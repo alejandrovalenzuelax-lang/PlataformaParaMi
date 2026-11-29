@@ -1,13 +1,3 @@
-const manifiesto = document.createElement('link');
-manifiesto.rel = 'manifest';
-manifiesto.href = '/app.webmanifest';
-document.head.append(manifiesto);
-
-const icono = document.createElement('link');
-icono.rel = 'apple-touch-icon';
-icono.href = '/iconos/pwa-192.png';
-document.head.append(icono);
-
 const destino = document.querySelector('main');
 if (destino && !document.querySelector('h1')?.textContent?.includes('Sin conexión')) {
   const aviso = document.createElement('p');

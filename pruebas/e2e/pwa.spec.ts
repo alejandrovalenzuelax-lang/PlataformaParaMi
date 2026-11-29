@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('ofrece instalación, abre sin red una lección ya cargada y muestra el aviso', async ({ context, page }) => {
   const leccion = '/materias/fp27/01-ejemplo/';
   await page.goto(leccion);
-  await expect(page.locator('link[rel=manifest]')).toHaveAttribute('href', '/app.webmanifest');
+  await expect(page.locator('head link[rel=manifest]')).toHaveAttribute('href', '/app.webmanifest');
   const manifiesto = await (await page.request.get('/app.webmanifest')).json();
   expect(manifiesto.display).toBe('standalone');
   expect(manifiesto.icons.map(({ sizes }: { sizes: string }) => sizes)).toEqual(['192x192', '512x512']);
