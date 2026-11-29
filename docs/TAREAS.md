@@ -58,7 +58,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `scripts/noticias/recolectar.ts` hace los 9 pasos de `ARQUITECTURA.md` §5; `fuentes.json` con las fuentes de `FUENTES-NOTICIAS.md` **comprobadas una por una** (quita o corrige las que no respondan y actualiza la tabla); `filtros.json`; resumen con Gemini si hay `GEMINI_API_KEY` y recorte del feed si no; pruebas con feeds de ejemplo guardados en `scripts/noticias/__fixtures__/` (limpieza, filtros, duplicados, respaldo sin llave, texto del feed tratado como dato). Se corre con `npm run noticias`.
 
 ### P-08 · Automatización y página de noticias
-- **Estado:** pendiente · depende de P-07
+- **Estado:** en curso (codex) · depende de P-07
 - **Hecho cuando:** `.github/workflows/noticias.yml` corre cada 6 horas y a mano, hace commit solo si hubo cambios y borra archivos de más de 30 días; página `/noticias` con pestañas por categoría, tarjetas (título, fuente, fecha, resumen, "también en", "Leer en la fuente"), guardar y "convertir en apunte"; vacía y error bien resueltos.
 
 ### P-09 · Cursos gratis y becas

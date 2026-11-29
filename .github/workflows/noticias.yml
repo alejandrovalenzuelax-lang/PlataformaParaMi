@@ -1,0 +1,69 @@
+name: Actualizar noticias
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: actualizar-noticias
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RAMA_NOTICIAS: bot/noticias
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Preparar la rama de noticias
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch origin "$RAMA_NOTICIAS"; then
+            git switch -c "$RAMA_NOTICIAS" FETCH_HEAD
+            git merge --no-edit origin/main
+            if ! git diff --quiet origin/main HEAD -- . ':(exclude)src/content/noticias/**'; then
+              echo 'La rama del bot contiene cambios fuera de los lotes de noticias.' >&2
+              exit 1
+            fi
+          else
+            git switch -c "$RAMA_NOTICIAS" origin/main
+          fi
+      - run: npm ci
+      - name: Descargar noticias
+        run: npm run noticias
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Retirar lotes de más de 30 días
+        run: node scripts/noticias/retencion.ts
+      - name: Publicar cambios para revisión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- src/content/noticias
+          if ! git diff --cached --quiet; then
+            git commit -m 'Actualiza los lotes de noticias'
+            git push origin "HEAD:refs/heads/$RAMA_NOTICIAS"
+          fi
+          if git diff --quiet origin/main HEAD -- src/content/noticias; then
+            exit 0
+          fi
+          pr=$(gh pr list --head "$RAMA_NOTICIAS" --base main --state open --json number --jq '.[0].number // empty')
+          if [[ -z "$pr" ]]; then
+            gh pr create --base main --head "$RAMA_NOTICIAS" \
+              --title 'Actualiza los lotes de noticias' \
+              --body 'Lotes generados por el recolector de noticias. Incluye la retención de 30 días.'
+          fi
