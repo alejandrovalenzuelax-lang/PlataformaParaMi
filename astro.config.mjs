@@ -6,5 +6,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   integrations: [mdx(), react()],
   build: { inlineStylesheets: 'never' },
-  vite: { plugins: [tailwind()] },
+  vite: { plugins: [tailwind()], build: { assetsInlineLimit: 0 } },
 });
