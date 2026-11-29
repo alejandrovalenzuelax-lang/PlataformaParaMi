@@ -19,7 +19,7 @@ Costo de operación: $0 (Cloudflare Pages + GitHub Actions + nivel gratuito de G
 | [docs/FUENTES-NOTICIAS.md](docs/FUENTES-NOTICIAS.md) | Fuentes de noticias aceptadas |
 
 ## Estado
-Documentación y plan listos. Siguiente: P-01 (esqueleto), G-01 (diseño) y A-01 (ruta), en paralelo.
+Esqueleto integrado. El sitio incluye las secciones principales y una lección de ejemplo de FP27.
 
 ## Desarrollo local
 
