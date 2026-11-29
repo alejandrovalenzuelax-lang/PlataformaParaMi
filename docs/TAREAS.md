@@ -74,7 +74,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** exportar e importar todo (JSON), borrar datos, tema claro/oscuro/sistema, "Reducir movimiento".
 
 ### P-12 · Contenido FO19 · Analítica e inteligencia de negocios
-- **Estado:** pendiente · depende de P-02 y H-01
+- **Estado:** en revisión · depende de P-02 y H-01
 - **Hecho cuando:** temario de la materia y sus lecciones según `GUIA-LECCIONES.md`, con un tablero interactivo sobre datos abiertos reales (INEGI o datos.gob.mx).
 
 ## Gemini — diseño, interactivos y contenido visual

@@ -1,0 +1,88 @@
+---
+titulo: "Modelar el censo con un esquema estrella"
+materia: FO19
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Declarar el grano antes de elegir columnas."
+  - "Distinguir hechos, dimensiones y relaciones."
+  - "Elegir un tratamiento para atributos que cambian."
+fuentes:
+  - titulo: "Comprender el esquema de estrella"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-bi/guidance/star-schema"
+  - titulo: "Técnicas de modelado dimensional"
+    autor: "Kimball Group"
+    url: "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+---
+
+import PracticaFo19 from '../../../componentes/interactivos/practica-fo19/PracticaFo19';
+
+El tablero de tu equipo obtiene población por municipio y año. Dos versiones del catálogo asignan nombres distintos a una misma clave. Si unes ambas al censo sin declarar el grano, cada población aparecerá dos veces.
+
+<Imagen src="/imagenes/fo19/05-modelo-estrella.png"
+        alt="Dimensión municipio. Clave, nombre y entidad. Hecho censal. Municipio × año y conteos. Dimensión año. Año del levantamiento"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Primero el grano
+
+Declara qué representa una fila: **el total de un municipio para un año censal**. El hecho guarda la clave municipal, el año, la población y las viviendas habitadas. La dimensión municipio da el contexto geográfico. La dimensión año permite agrupar por levantamiento cuando agregues más cortes.
+
+| Tabla | Clave | Ejemplos de campos | Relación con el hecho |
+| --- | --- | --- | --- |
+| Dimensión municipio | Clave municipal | Nombre, entidad | Un municipio puede aparecer en varios cortes |
+| Hechos censo | Clave municipal y año | Población, viviendas habitadas | Una fila por municipio y año |
+| Dimensión año | Año | Etiqueta del corte | Un año puede tener varios municipios |
+
+El **esquema estrella** conecta dimensiones directamente con los hechos. En un **copo de nieve**, una dimensión puede referenciar otra tabla. Si extraes entidad a su propia tabla y municipio la referencia, agregas una relación para llegar a la entidad. Para once municipios del mismo estado, mantener la entidad en la dimensión municipio simplifica el modelo.
+
+<PracticaFo19 client:visible tipo="estrella" />
+
+## Cuando cambia una dimensión
+
+Una corrección ortográfica puede sobrescribirse (**tipo 1**). Si la pregunta exige preservar el nombre vigente de cada corte, conserva una fila de dimensión por versión con una clave sustituta y fechas de vigencia (**tipo 2**). Cada fila de hechos debe apuntar a la versión que le toca. Si cambian los límites municipales, documenta la comparabilidad antes de calcular diferencias.
+
+<Clave>Suma los hechos aditivos al grano correcto. Calcula de nuevo las razones después de agregar los conteos.</Clave>
+
+En el proyecto, dibuja las dos relaciones uno a muchos. Señala el lado único de cada relación y escribe qué restricción evita dos filas de hechos para el mismo municipio y año. El JSON del sitio es una copia plana para mostrar un solo corte. El modelo documentado permite pensar cómo extenderlo.
+
+## Video de apoyo
+
+<Video youtube="VaOhNqNtGGE" inicio="7:11" fin="8:02"
+       titulo="Relacionar tablas en la vista de modelo" canal="Kevin Stratvert (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Una fila por vivienda","Una fila por municipio y año censal","Una fila por entidad, municipio y cada persona"]} correcta={1}
+          explicacion={["El tablero usa totales municipales.","Cada registro representa el total municipal de un corte.","La fuente seleccionada no trae microdatos de personas."]}>
+  ¿Qué grano corresponde al proyecto?
+</Pregunta>
+
+<Pregunta opciones={["En la dimensión municipio","En la medida población","En la dimensión año"]} correcta={0}
+          explicacion={["Es contexto descriptivo del municipio.","La medida es un conteo numérico.","El año describe el corte."]}>
+  ¿Dónde se guarda el nombre del municipio?
+</Pregunta>
+
+<Pregunta opciones={["Solo el valor más reciente","Copias idénticas sin fechas","Versiones distinguibles para mantener el contexto histórico"]} correcta={2}
+          explicacion={["Sobrescribir corresponde al tipo 1.","Sin clave ni vigencia no puedes seleccionar la versión correcta.","Cada hecho puede referenciar la versión que le corresponde."]}>
+  ¿Qué conserva una dimensión tipo 2?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "grano", frente: "¿Qué declara el grano de un hecho?", reverso: "Lo que representa cada fila." },
+  { id: "estrella", frente: "¿Cómo se conectan las tablas de una estrella?", reverso: "Las dimensiones se relacionan directamente con el hecho." },
+  { id: "copo", frente: "¿Qué cambia en un copo de nieve?", reverso: "Parte de una dimensión se modela en otras tablas." },
+  { id: "tipo-2", frente: "¿Cómo conserva historial una dimensión tipo 2?", reverso: "Crea una fila por versión y vincula los hechos con la versión aplicable." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-bi/guidance/star-schema">Comprender el esquema de estrella</Recurso>
+
+<Recurso tipo="lectura" proveedor="Kimball Group" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/">Técnicas de modelado dimensional</Recurso>
