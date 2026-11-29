@@ -1,0 +1,18 @@
+---
+interface Props {
+  items: { frente: string; reverso: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="my-6 grid gap-2">
+  {items.map(({ frente, reverso }) => (
+    <li>
+      <details class="rounded-control border border-borde bg-superficie px-3">
+        <summary class="min-h-toque cursor-pointer py-2 font-medium">{frente}</summary>
+        <p class="pb-3 text-secundario">{reverso}</p>
+      </details>
+    </li>
+  ))}
+</ul>

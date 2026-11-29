@@ -1,0 +1,79 @@
+[
+  {
+    "nombre": "Google AI Blog",
+    "categoria": "ia",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+  },
+  {
+    "nombre": "OpenAI News",
+    "categoria": "ia",
+    "url": "https://openai.com/news/rss.xml"
+  },
+  {
+    "nombre": "Hugging Face Blog",
+    "categoria": "ia",
+    "url": "https://huggingface.co/blog/feed.xml"
+  },
+  {
+    "nombre": "MIT Technology Review (IA)",
+    "categoria": "ia",
+    "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+  },
+  {
+    "nombre": "Ars Technica",
+    "categoria": "tecnologia",
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
+    "requiere_tema": "tecnologia"
+  },
+  {
+    "nombre": "The Verge",
+    "categoria": "tecnologia",
+    "url": "https://www.theverge.com/rss/index.xml",
+    "requiere_tema": "tecnologia"
+  },
+  {
+    "nombre": "Hacker News (más de 300 puntos)",
+    "categoria": "tecnologia",
+    "url": "https://hnrss.org/frontpage?points=300",
+    "requiere_tema": "tecnologia"
+  },
+  {
+    "nombre": "Krebs on Security",
+    "categoria": "ciberseguridad",
+    "url": "https://krebsonsecurity.com/feed/"
+  },
+  {
+    "nombre": "BleepingComputer",
+    "categoria": "ciberseguridad",
+    "url": "https://www.bleepingcomputer.com/feed/"
+  },
+  {
+    "nombre": "CISA Cybersecurity Advisories",
+    "categoria": "ciberseguridad",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  {
+    "nombre": "Class Central Report",
+    "categoria": "cursos",
+    "url": "https://www.classcentral.com/report/feed/",
+    "requiere_tema": "cursos"
+  },
+  {
+    "nombre": "freeCodeCamp News",
+    "categoria": "cursos",
+    "url": "https://www.freecodecamp.org/news/rss/",
+    "requiere_tema": "cursos"
+  },
+  {
+    "nombre": "El País Tecnología",
+    "categoria": "mexico-latam",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada",
+    "requiere_tema": "mexicoLatam"
+  },
+  {
+    "nombre": "El Economista",
+    "categoria": "mexico-latam",
+    "url": "https://www.eleconomista.com.mx/rss/ultimas-noticias",
+    "requiere_tema": "tecnologia"
+  }
+]

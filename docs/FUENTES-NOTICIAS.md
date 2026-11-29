@@ -8,12 +8,13 @@ Solo entra lo que está en esta lista. La lista real que usa el recolector es `s
 - No vive del clickbait ("no vas a creer…", "¡urgente!", "esto lo cambia todo").
 - Tiene RSS o Atom público.
 
-## Lista inicial
-Las URL de los feeds hay que **comprobarlas** en la tarea P-07; si una no responde, se busca la oficial en el sitio o se quita.
+## Lista activa
 
-| Categoría | Fuente | Feed (a comprobar) | Idioma |
+Feeds verificados con el recolector el 28 de noviembre de 2026.
+
+| Categoría | Fuente | Feed | Idioma |
 |---|---|---|---|
-| IA | Google AI Blog | https://blog.google/technology/ai/rss/ | en |
+| IA | Google AI Blog | https://blog.google/innovation-and-ai/technology/ai/rss/ | en |
 | IA | OpenAI News | https://openai.com/news/rss.xml | en |
 | IA | Hugging Face Blog | https://huggingface.co/blog/feed.xml | en |
 | IA | MIT Technology Review (IA) | https://www.technologyreview.com/topic/artificial-intelligence/feed | en |
@@ -23,12 +24,16 @@ Las URL de los feeds hay que **comprobarlas** en la tarea P-07; si una no respon
 | Ciberseguridad | Krebs on Security | https://krebsonsecurity.com/feed/ | en |
 | Ciberseguridad | BleepingComputer | https://www.bleepingcomputer.com/feed/ | en |
 | Ciberseguridad | CISA Cybersecurity Advisories | https://www.cisa.gov/cybersecurity-advisories/all.xml | en |
-| Ciberseguridad | INCIBE (avisos) | buscar el RSS oficial en incibe.es | es |
 | Cursos gratis | Class Central Report | https://www.classcentral.com/report/feed/ | en |
 | Cursos gratis | freeCodeCamp News | https://www.freecodecamp.org/news/rss/ | en |
-| Cursos gratis | Becas Santander | sin RSS: revisar la página de convocatorias (ver P-09) | es |
-| México y Latam | El País Tecnología | buscar el RSS de la sección | es |
-| México y Latam | El Economista (Tecnología) | buscar el RSS de la sección | es |
+| México y Latam | El País Tecnología | https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada | es |
+| México y Latam | El Economista | https://www.eleconomista.com.mx/rss/ultimas-noticias | es |
+
+El feed general de El Economista se filtra por tema tecnológico. El de El País Tecnología se filtra por países y términos de México y Latinoamérica. Los feeds de cursos también pasan por un filtro temático.
+
+La consulta a INCIBE no devolvió un feed comprobable. Las convocatorias de Becas Santander se agregan a mano en P-09.
+
+Para comprobar la lista sin guardar noticias ni consultar Gemini, ejecuta `npm run noticias -- --sin-guardar`. `npm run noticias` guarda el lote del día. P-08 conecta esa salida con GitHub Actions y retira archivos de más de 30 días.
 
 ## Filtros
 - **Palabras que descartan** (en `scripts/noticias/filtros.json`): frases de clickbait, sorteos, ofertas, "patrocinado".

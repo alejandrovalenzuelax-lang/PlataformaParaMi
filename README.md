@@ -19,7 +19,7 @@ Costo de operación: $0 (Cloudflare Pages + GitHub Actions + nivel gratuito de G
 | [docs/FUENTES-NOTICIAS.md](docs/FUENTES-NOTICIAS.md) | Fuentes de noticias aceptadas |
 
 ## Estado
-Esqueleto integrado. El sitio incluye las secciones principales y una lección de ejemplo de FP27.
+El sitio incluye páginas de materia, una lección de ejemplo de FP27 con avance de lectura y un catálogo de cursos y becas.
 
 ## Desarrollo local
 
