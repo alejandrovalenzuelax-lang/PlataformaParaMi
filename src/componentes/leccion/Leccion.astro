@@ -17,7 +17,8 @@ const apartados = encabezados.filter(({ depth }) => depth >= 2 && depth <= 3);
 ---
 
 <Base titulo={data.titulo}>
-  <article class="max-w-lectura">
+  <article class="max-w-lectura" data-pagefind-body data-materia={'materia' in data ? data.materia : data.ruta}
+    data-titulo={data.titulo} data-pagefind-meta="title[data-titulo], materia[data-materia], tipo:Lección">
     <a href={indice.url} class="text-acento underline underline-offset-4">{indice.titulo}</a>
     <p class="mt-2 text-sm text-secundario">{data.duracion_min} min · {data.estado === 'borrador' ? 'Borrador' : 'Revisada'}</p>
     <div class="sticky top-0 z-10 mt-4 bg-fondo py-2">

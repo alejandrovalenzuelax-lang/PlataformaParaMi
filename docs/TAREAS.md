@@ -46,7 +46,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** se marca una lección como vista y su porcentaje; `<Pregunta>` registra aciertos; `<Tarjetas>` entra a FSRS (`ts-fsrs`); página `/repasar` con las tarjetas de hoy (Otra vez / Difícil / Bien / Fácil). Pruebas de la lógica.
 
 ### P-05 · Búsqueda
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en curso (codex) · depende de P-02
 - **Hecho cuando:** Pagefind indexa lecciones y recursos; buscador con atajo `/` y resultados con su materia.
 
 ### P-06 · Fuera de línea (PWA)
