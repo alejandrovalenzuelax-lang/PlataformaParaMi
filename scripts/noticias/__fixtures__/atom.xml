@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://otro.example/">
+  <title>Otro feed de prueba</title>
+  <id>https://otro.example/</id>
+  <updated>2026-11-28T08:00:00Z</updated>
+  <entry>
+    <id>https://otro.example/curso</id>
+    <title>Nuevo curso de inteligencia artificial para programadores</title>
+    <link href="/curso" />
+    <published>2026-11-28T08:00:00Z</published>
+    <updated>2026-11-28T08:00:00Z</updated>
+    <summary type="html">&lt;p&gt;Segunda fuente para el curso.&lt;/p&gt;</summary>
+  </entry>
+</feed>
