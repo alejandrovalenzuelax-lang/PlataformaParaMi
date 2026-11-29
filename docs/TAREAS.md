@@ -102,7 +102,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** lecciones con galerías comparativas (boceto, wireframe, alta fidelidad), ejemplos reales y guía de pruebas con usuarios.
 
 ### G-06 · Interactivos de la ruta de ML
-- **Estado:** pendiente · depende de P-02 y A-01
+- **Estado:** en revisión · depende de P-02 y A-01
 - **Hecho cuando:** un perceptrón que se entrena en vivo con puntos que se pueden mover, un árbol de decisión que divide datos y una regresión lineal con deslizadores.
 
 ## Claude — arquitectura, ruta y seguridad
