@@ -4,6 +4,8 @@ Cola de trabajo. Cómo se toma y se entrega cada una: [`EQUIPO.md`](EQUIPO.md). 
 
 Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `bloqueada: motivo`.
 
+**Relevos (2026-11-28):** Codex y Gemini se quedaron sin tokens. Claude toma la cola de Codex (P-13, P-10, P-11) además de la suya; una sesión de Claude en Antigravity toma la de Gemini (#14, #15, G-07, G-08, G-03). Si vuelven, retoman su cola desde la primera tarea `pendiente`.
+
 **Trabajo en paralelo:** al inicio, Codex hace P-01 (el esqueleto) mientras Gemini hace G-01 (diseño) y Claude hace A-01 (la ruta). Al integrar P-01, todos los demás pueden avanzar a la vez sin tocar los mismos archivos.
 
 ---
@@ -38,19 +40,19 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** existen `<Imagen>`, `<Video>`, `<Clave>`, `<Cuidado>`, `<Pregunta>`, `<Tarjetas>`, `<Recurso>` como en `GUIA-LECCIONES.md`; página de lección con tabla de contenido, barra de avance de lectura, fuentes al final y botón "Siguiente"; página de materia con su temario y el avance de cada lección. `<Video>` usa `youtube-nocookie.com` y carga el reproductor solo al tocarlo.
 
 ### P-03 · Anotaciones
-- **Estado:** en revisión · depende de P-02
+- **Estado:** hecha · depende de P-02
 - **Hecho cuando:** al seleccionar texto en una lección aparece "Subrayar / Nota"; se guarda en IndexedDB con un ancla estable al párrafo; los subrayados se vuelven a pintar al abrir; panel lateral con las notas de la lección; página `/apuntes` con todas las notas, búsqueda y filtro por materia; exportar a Markdown. Pruebas de la lógica de anclas.
 
 ### P-04 · Progreso y repaso espaciado
-- **Estado:** en revisión · depende de P-02
+- **Estado:** hecha · depende de P-02
 - **Hecho cuando:** se marca una lección como vista y su porcentaje; `<Pregunta>` registra aciertos; `<Tarjetas>` entra a FSRS (`ts-fsrs`); página `/repasar` con las tarjetas de hoy (Otra vez / Difícil / Bien / Fácil). Pruebas de la lógica.
 
 ### P-05 · Búsqueda
-- **Estado:** en revisión · depende de P-02
+- **Estado:** hecha · depende de P-02
 - **Hecho cuando:** Pagefind indexa lecciones y recursos; buscador con atajo `/` y resultados con su materia.
 
 ### P-06 · Fuera de línea (PWA)
-- **Estado:** en revisión · depende de P-02
+- **Estado:** hecha · depende de P-02
 - **Hecho cuando:** se puede instalar en el celular; las lecciones ya abiertas y sus imágenes funcionan sin red; aviso "Sin conexión".
 
 ### P-07 · Recolector de noticias
@@ -58,7 +60,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `scripts/noticias/recolectar.ts` hace los 9 pasos de `ARQUITECTURA.md` §5; `fuentes.json` con las fuentes de `FUENTES-NOTICIAS.md` **comprobadas una por una** (quita o corrige las que no respondan y actualiza la tabla); `filtros.json`; resumen con Gemini si hay `GEMINI_API_KEY` y recorte del feed si no; pruebas con feeds de ejemplo guardados en `scripts/noticias/__fixtures__/` (limpieza, filtros, duplicados, respaldo sin llave, texto del feed tratado como dato). Se corre con `npm run noticias`.
 
 ### P-08 · Automatización y página de noticias
-- **Estado:** en revisión · depende de P-07
+- **Estado:** hecha · depende de P-07
 - **Hecho cuando:** `.github/workflows/noticias.yml` corre cada 6 horas y a mano, hace commit solo si hubo cambios y borra archivos de más de 30 días; página `/noticias` con pestañas por categoría, tarjetas (título, fuente, fecha, resumen, "también en", "Leer en la fuente"), guardar y "convertir en apunte"; vacía y error bien resueltos.
 
 ### P-09 · Cursos gratis y becas
@@ -78,18 +80,18 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** temario de la materia y sus lecciones según `GUIA-LECCIONES.md`, con un tablero interactivo sobre datos abiertos reales (INEGI o datos.gob.mx).
 
 ### P-13 · Páginas de la ruta
-- **Estado:** pendiente · depende de A-01
+- **Estado:** en curso (claude) · depende de A-01
 - **Hecho cuando:** `/ruta` muestra los cuatro caminos de `docs/RUTA.md` con sus etapas y el avance de cada lección; `/ruta/<camino>/<lección>` usa el mismo `Leccion.astro` que las materias (tabla de contenido, avance de lectura, fuentes, "Siguiente", anotaciones y repaso). Prueba e2e que abra una lección de `src/content/ruta/seguridad/`.
 
 ## Gemini — diseño, interactivos y contenido visual
 
 ### G-01 · Dirección visual
-- **Estado:** en revisión · no depende de nada; empieza ya
+- **Estado:** hecha · no depende de nada; empieza ya
 - **Skills:** `brainstorming`, `frontend-design`, `taste-skill`, `color-expert`, `theme-factory`.
 - **Hecho cuando:** `docs/DISENO.md` con 2 o 3 direcciones propuestas y una elegida (con razones), paleta clara y oscura con contraste AA comprobado, tipografías gratuitas, escala de espacios, estilo de las tarjetas de lección y noticia, y las reglas de movimiento. Los valores pasan a `src/estilos/tokens.css` en cuanto exista P-01.
 
 ### G-02 · Interactivos de Arquitectura de computadoras (FP27)
-- **Estado:** en revisión · depende de P-02
+- **Estado:** hecha · depende de P-02
 - **Skills:** `gsap-*`, `threejs-*`.
 - **Hecho cuando:** en `src/componentes/interactivos/`: compuertas lógicas para armar circuitos, sumador/ALU con bits que se encienden, ciclo de búsqueda y ejecución animado paso a paso, simulador de caché (aciertos y fallos) y un modelo 3D de las partes de una computadora. Cada uno con prueba de su lógica y versión sin movimiento.
 
@@ -98,15 +100,15 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** lecciones según el temario, usando los interactivos de G-02, con imágenes reales (chips, obleas, placas) y videos de apoyo comprobados.
 
 ### G-04 · Interactivos y contenido FP26 · Lenguajes de programación web
-- **Estado:** pendiente · depende de P-02 y H-01
+- **Estado:** en revisión · depende de P-02 y H-01
 - **Hecho cuando:** editor HTML/CSS/JS con vista previa **en un `iframe` con `sandbox`** (sin `allow-same-origin`), animación de una petición HTTP de ida y vuelta, explorador del modelo de cajas; lecciones del temario.
 
 ### G-05 · Contenido FA05 · Prototipado
-- **Estado:** pendiente · depende de P-02 y H-01
+- **Estado:** en revisión · depende de P-02 y H-01
 - **Hecho cuando:** lecciones con galerías comparativas (boceto, wireframe, alta fidelidad), ejemplos reales y guía de pruebas con usuarios.
 
 ### G-06 · Interactivos de la ruta de ML
-- **Estado:** en revisión · depende de P-02 y A-01
+- **Estado:** hecha · depende de P-02 y A-01
 - **Hecho cuando:** un perceptrón que se entrena en vivo con puntos que se pueden mover, un árbol de decisión que divide datos y una regresión lineal con deslizadores.
 
 ### G-07 · Lecciones de la ruta fullstack, etapa 1
@@ -121,7 +123,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 
 | Id | Tarea | Estado |
 |---|---|---|
-| A-01 | `docs/RUTA.md`: los cuatro caminos (fundamentos, fullstack, ML, seguridad), en orden, con lecciones, proyectos puente y recursos gratuitos comprobados | en revisión |
+| A-01 | `docs/RUTA.md`: los cuatro caminos (fundamentos, fullstack, ML, seguridad), en orden, con lecciones, proyectos puente y recursos gratuitos comprobados | hecha |
 | A-02 | Contenido FP25 · Ingeniería de software, con ejemplos de los proyectos de Howard (requisitos, arquitectura, pruebas) | pendiente · depende de P-02 y H-01 |
 | A-03 | Revisión de seguridad: CSP, `sandbox` del editor de G-04, el recolector (solo fuentes de la lista, tope de tamaño, texto de feed como dato) | pendiente · depende de P-07 y G-04 |
 | A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | en curso (claude) · 01, 02 y 04 en revisión; faltan 03, 05 y 06 |
