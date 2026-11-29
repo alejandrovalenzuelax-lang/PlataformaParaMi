@@ -32,7 +32,7 @@ interface BaseEstudio extends DBSchema {
 
 let conexion: ReturnType<typeof openDB<BaseEstudio>> | undefined;
 
-function abrirBase() {
+export function abrirBase() {
   conexion ??= openDB<BaseEstudio>('plataforma-para-mi', 3, {
     upgrade(base, version) {
       if (version < 1) base.createObjectStore('progreso', { keyPath: 'leccion' });

@@ -72,7 +72,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** lo de `VISION.md` §3: siguiente lección, tarjetas de hoy, 5 noticias, cursos que vencen, racha y avance.
 
 ### P-11 · Ajustes y respaldo
-- **Estado:** pendiente · depende de P-03 y P-04
+- **Estado:** en revisión · depende de P-03 y P-04
 - **Hecho cuando:** exportar e importar todo (JSON), borrar datos, tema claro/oscuro/sistema, "Reducir movimiento".
 
 ### P-12 · Contenido FO19 · Analítica e inteligencia de negocios

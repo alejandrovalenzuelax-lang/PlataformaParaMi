@@ -2,4 +2,51 @@
 import Base from '../disenos/Base.astro';
 ---
 
-<Base titulo="Ajustes" />
+<Base titulo="Ajustes">
+  <div data-ajustes class="grid max-w-lectura gap-6">
+    <p class="rounded-control bg-seleccion p-3 text-acento">
+      Tus notas, avance y tarjetas viven en este navegador. Exporta un respaldo de vez en cuando.
+    </p>
+
+    <fieldset class="rounded-control border border-borde bg-superficie p-4">
+      <legend class="px-1 text-xl font-semibold">Tema</legend>
+      <div class="mt-2 grid gap-1">
+        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tema" value="sistema" /> Como el sistema</label>
+        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tema" value="claro" /> Claro</label>
+        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tema" value="oscuro" /> Oscuro</label>
+      </div>
+    </fieldset>
+
+    <section class="rounded-control border border-borde bg-superficie p-4" aria-labelledby="movimiento">
+      <h2 id="movimiento" class="text-xl font-semibold">Movimiento</h2>
+      <label class="mt-2 flex min-h-toque items-center gap-2">
+        <input type="checkbox" data-reducir-movimiento /> Reducir movimiento
+      </label>
+      <p class="text-sm text-secundario">Apaga las animaciones aunque tu sistema no lo pida.</p>
+    </section>
+
+    <section class="rounded-control border border-borde bg-superficie p-4" aria-labelledby="respaldo">
+      <h2 id="respaldo" class="text-xl font-semibold">Respaldo</h2>
+      <p class="mt-1 text-sm text-secundario">Un archivo JSON con tus notas, avance, tarjetas, días de estudio, noticias guardadas y preferencias.</p>
+      <div class="mt-3 flex flex-wrap gap-3">
+        <button type="button" data-exportar class="min-h-toque rounded-control border border-acento px-4 font-semibold text-acento">Exportar respaldo</button>
+        <label class="inline-flex min-h-toque cursor-pointer items-center rounded-control border border-borde px-4 font-semibold">
+          Importar respaldo
+          <input type="file" accept="application/json,.json" data-archivo-respaldo class="sr-only" />
+        </label>
+      </div>
+    </section>
+
+    <section class="rounded-control border border-borde bg-superficie p-4" aria-labelledby="borrar">
+      <h2 id="borrar" class="text-xl font-semibold">Borrar datos</h2>
+      <p class="mt-1 text-sm text-secundario">Borra todo lo guardado en este navegador. No se puede deshacer: exporta antes un respaldo.</p>
+      <button type="button" data-borrar class="mt-3 min-h-toque rounded-control border border-error px-4 font-semibold text-error">Borrar todos mis datos</button>
+    </section>
+
+    <p data-estado-ajustes role="status" class="text-secundario"></p>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/ajustes';
+</script>
