@@ -1,0 +1,23 @@
+---
+import Base from '../disenos/Base.astro';
+
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
+---
+
+<Base titulo="Buscar">
+  <div class="max-w-lectura">
+    <form data-busqueda role="search" action="/buscar/" class="grid gap-2">
+      <label for="buscar-tema" class="font-semibold">Buscar lecciones y recursos</label>
+      <div class="flex flex-wrap gap-2">
+        <input id="buscar-tema" data-campo-busqueda type="search" name="q" maxlength="160" class="min-h-toque min-w-0 flex-1 rounded-control border border-borde bg-superficie px-3" />
+        <button type="submit" class="min-h-toque rounded-control bg-seleccion px-4 font-semibold text-acento">Buscar</button>
+      </div>
+    </form>
+    <p data-estado-busqueda role="status" class="my-4 text-sm text-secundario"></p>
+    <ol data-resultados-busqueda class="divide-y divide-borde"></ol>
+    <noscript><p>Activa JavaScript para usar el buscador.</p></noscript>
+  </div>
+</Base>
+
+<script src="../scripts/buscar.ts"></script>

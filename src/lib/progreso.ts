@@ -1,19 +1,42 @@
 import { openDB } from 'idb';
 import type { DBSchema } from 'idb';
+import type { Calificacion, ContenidoTarjeta, Tarjeta } from './repaso';
+
+type Progreso = {
+  leccion: string;
+  porcentaje: number;
+  vista?: boolean;
+  ultima_visita?: string;
+};
+
+type Respuesta = {
+  id: string;
+  leccion: string;
+  pregunta: string;
+  aciertos: number;
+  intentos: number;
+};
 
 interface BaseEstudio extends DBSchema {
-  progreso: {
+  progreso: { key: string; value: Progreso };
+  respuestas: { key: string; value: Respuesta };
+  tarjetas: {
     key: string;
-    value: { leccion: string; porcentaje: number };
+    value: Tarjeta;
+    indexes: { vencimiento: Date };
   };
 }
 
 let conexion: ReturnType<typeof openDB<BaseEstudio>> | undefined;
 
 function abrirBase() {
-  conexion ??= openDB<BaseEstudio>('plataforma-para-mi', 1, {
-    upgrade(base) {
-      base.createObjectStore('progreso', { keyPath: 'leccion' });
+  conexion ??= openDB<BaseEstudio>('plataforma-para-mi', 2, {
+    upgrade(base, version) {
+      if (version < 1) base.createObjectStore('progreso', { keyPath: 'leccion' });
+      if (version < 2) {
+        base.createObjectStore('respuestas', { keyPath: 'id' });
+        base.createObjectStore('tarjetas', { keyPath: 'id' }).createIndex('vencimiento', 'estado.dueAt');
+      }
     },
     blocking() {
       void conexion?.then((base) => base.close());
@@ -23,7 +46,6 @@ function abrirBase() {
     conexion = undefined;
     throw error;
   });
-
   return conexion;
 }
 
@@ -33,12 +55,66 @@ export async function leerAvance() {
   return new Map(registros.map(({ leccion, porcentaje }) => [leccion, porcentaje]));
 }
 
+export function actualizarAvance(anterior: Progreso | undefined, leccion: string, porcentaje: number, ahora: Date): Progreso {
+  return {
+    leccion,
+    porcentaje: Math.max(anterior?.porcentaje ?? 0, Math.max(0, Math.min(100, porcentaje))),
+    vista: true,
+    ultima_visita: ahora.toISOString(),
+  };
+}
+
 export async function guardarAvance(leccion: string, porcentaje: number) {
   const base = await abrirBase();
   const transaccion = base.transaction('progreso', 'readwrite');
   const anterior = await transaccion.store.get(leccion);
-  if (porcentaje > (anterior?.porcentaje ?? 0)) {
-    await transaccion.store.put({ leccion, porcentaje });
+  await transaccion.store.put(actualizarAvance(anterior, leccion, porcentaje, new Date()));
+  await transaccion.done;
+}
+
+export async function registrarRespuesta(leccion: string, pregunta: string, correcta: boolean) {
+  const base = await abrirBase();
+  const transaccion = base.transaction('respuestas', 'readwrite');
+  const id = JSON.stringify([leccion, pregunta]);
+  const respuesta = await transaccion.store.get(id);
+  await transaccion.store.put({
+    id, leccion, pregunta,
+    aciertos: (respuesta?.aciertos ?? 0) + Number(correcta),
+    intentos: (respuesta?.intentos ?? 0) + 1,
+  });
+  await transaccion.done;
+}
+
+export async function registrarTarjetas(leccion: string, nuevas: ContenidoTarjeta[]) {
+  if (!nuevas.length) return;
+  const { claveTarjeta, prepararTarjeta } = await import('./repaso');
+  const base = await abrirBase();
+  const transaccion = base.transaction('tarjetas', 'readwrite');
+  const ahora = new Date();
+  for (const contenido of nuevas) {
+    const id = claveTarjeta(leccion, contenido);
+    const claveAnterior = claveTarjeta(leccion, { frente: contenido.frente, reverso: contenido.reverso });
+    const actual = await transaccion.store.get(id);
+    const anterior = actual ?? (id !== claveAnterior ? await transaccion.store.get(claveAnterior) : undefined);
+    const tarjeta = prepararTarjeta(leccion, contenido, ahora, anterior);
+    if (tarjeta !== anterior) await transaccion.store.put(tarjeta);
+    if (anterior && anterior.id !== id) await transaccion.store.delete(anterior.id);
+  }
+  await transaccion.done;
+}
+
+export async function tarjetasPendientes(ahora = new Date()) {
+  const base = await abrirBase();
+  return base.getAllFromIndex('tarjetas', 'vencimiento', IDBKeyRange.upperBound(ahora));
+}
+
+export async function calificarTarjeta(tarjeta: Tarjeta, calificacion: Calificacion, ahora = new Date()) {
+  const { programarTarjeta } = await import('./repaso');
+  const base = await abrirBase();
+  const transaccion = base.transaction('tarjetas', 'readwrite');
+  const actual = await transaccion.store.get(tarjeta.id);
+  if (actual && actual.estado.reps === tarjeta.estado.reps && actual.estado.dueAt <= ahora) {
+    await transaccion.store.put(programarTarjeta(actual, calificacion, ahora));
   }
   await transaccion.done;
 }

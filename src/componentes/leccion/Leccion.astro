@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import type { z } from 'astro/zod';
 import type { leccionMateria, leccionRuta } from '../../lib/esquemas';
 import Base from '../../disenos/Base.astro';
+import Anotaciones from './Anotaciones.astro';
 
 interface Props {
   id: string;
@@ -17,53 +18,57 @@ const apartados = encabezados.filter(({ depth }) => depth >= 2 && depth <= 3);
 ---
 
 <Base titulo={data.titulo}>
-  <article class="max-w-lectura">
-    <a href={indice.url} class="text-acento underline underline-offset-4">{indice.titulo}</a>
-    <p class="mt-2 text-sm text-secundario">{data.duracion_min} min · {data.estado === 'borrador' ? 'Borrador' : 'Revisada'}</p>
-    <div class="sticky top-0 z-10 mt-4 bg-fondo py-2">
-      <label for="avance-lectura" class="block text-sm text-secundario">Avance de lectura</label>
-      <progress id="avance-lectura" data-avance-lectura value="0" max="100" class="block w-full accent-acento"></progress>
-    </div>
+  <div class="lg:grid lg:grid-cols-3 lg:gap-6">
+    <article class="min-w-0 max-w-lectura lg:col-span-2" data-pagefind-body data-materia={'materia' in data ? data.materia : data.ruta}
+      data-titulo={data.titulo} data-pagefind-meta="title[data-titulo], materia[data-materia], tipo:Lección">
+      <a href={indice.url} class="text-acento underline underline-offset-4">{indice.titulo}</a>
+      <p class="mt-2 text-sm text-secundario">{data.duracion_min} min · {data.estado === 'borrador' ? 'Borrador' : 'Revisada'}</p>
+      <div class="sticky top-0 z-10 mt-4 bg-fondo py-2">
+        <label for="avance-lectura" class="block text-sm text-secundario">Avance de lectura</label>
+        <progress id="avance-lectura" data-avance-lectura value="0" max="100" class="block w-full accent-acento"></progress>
+      </div>
 
-    <section class="mt-6">
-      <h2 class="mb-2 text-xl font-semibold">Objetivos</h2>
-      <ul class="list-disc ps-5">
-        {data.objetivos.map((objetivo) => <li>{objetivo}</li>)}
-      </ul>
-    </section>
+      <section class="mt-6">
+        <h2 class="mb-2 text-xl font-semibold">Objetivos</h2>
+        <ul class="list-disc ps-5">
+          {data.objetivos.map((objetivo) => <li>{objetivo}</li>)}
+        </ul>
+      </section>
 
-    {apartados.length > 0 && (
-      <nav aria-label="Contenido de la lección" class="my-6 rounded-control border border-borde p-4">
-        <h2 class="font-semibold">Contenido</h2>
-        <ul class="mt-2">
-          {apartados.map(({ depth, slug, text }) => (
-            <li class:list={[depth === 3 && 'ms-4']}>
-              <a href={`#${slug}`} class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">{text}</a>
-            </li>
+      {apartados.length > 0 && (
+        <nav aria-label="Contenido de la lección" class="my-6 rounded-control border border-borde p-4">
+          <h2 class="font-semibold">Contenido</h2>
+          <ul class="mt-2">
+            {apartados.map(({ depth, slug, text }) => (
+              <li class:list={[depth === 3 && 'ms-4']}>
+                <a href={`#${slug}`} class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      <div class="leccion mt-6" data-lectura={id}>
+        <slot />
+      </div>
+
+      <section class="mt-8 border-t border-borde pt-4">
+        <h2 class="mb-2 text-xl font-semibold">Fuentes</h2>
+        <ul class="list-disc ps-5">
+          {data.fuentes.map(({ titulo, autor, url }) => (
+            <li><a href={url} rel="noopener noreferrer" class="text-acento underline underline-offset-4">{titulo}</a> ({autor})</li>
           ))}
         </ul>
-      </nav>
-    )}
+      </section>
 
-    <div class="leccion mt-6" data-lectura={id}>
-      <slot />
-    </div>
-
-    <section class="mt-8 border-t border-borde pt-4">
-      <h2 class="mb-2 text-xl font-semibold">Fuentes</h2>
-      <ul class="list-disc ps-5">
-        {data.fuentes.map(({ titulo, autor, url }) => (
-          <li><a href={url} rel="noopener noreferrer" class="text-acento underline underline-offset-4">{titulo}</a> ({autor})</li>
-        ))}
-      </ul>
-    </section>
-
-    {siguiente && (
-      <a href={siguiente.url} rel="next" class="mt-8 flex min-h-toque items-center rounded-control bg-seleccion px-4 py-2 font-semibold text-acento hover:underline">
-        Siguiente · {siguiente.titulo}
-      </a>
-    )}
-  </article>
+      {siguiente && (
+        <a href={siguiente.url} rel="next" class="mt-8 flex min-h-toque items-center rounded-control bg-seleccion px-4 py-2 font-semibold text-acento hover:underline">
+          Siguiente · {siguiente.titulo}
+        </a>
+      )}
+    </article>
+    <Anotaciones leccion={id} titulo={data.titulo} materia={'materia' in data ? data.materia : data.ruta} />
+  </div>
 </Base>
 
 <script src="../../scripts/lectura.ts"></script>

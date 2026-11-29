@@ -1,14 +1,14 @@
 ---
 interface Props {
-  items: { frente: string; reverso: string }[];
+  items: { id?: string; frente: string; reverso: string }[];
 }
 
 const { items } = Astro.props;
 ---
 
-<ul class="my-6 grid gap-2">
-  {items.map(({ frente, reverso }) => (
-    <li>
+<ul data-tarjetas class="my-6 grid gap-2">
+  {items.map(({ id, frente, reverso }) => (
+    <li data-id-tarjeta={id} data-frente={frente} data-reverso={reverso}>
       <details class="rounded-control border border-borde bg-superficie px-3">
         <summary class="min-h-toque cursor-pointer py-2 font-medium">{frente}</summary>
         <p class="pb-3 text-secundario">{reverso}</p>
@@ -16,3 +16,15 @@ const { items } = Astro.props;
     </li>
   ))}
 </ul>
+
+<script>
+  import { registrarTarjetas } from '../../lib/progreso';
+
+  for (const lista of document.querySelectorAll('[data-tarjetas]')) {
+    const leccion = lista.closest<HTMLElement>('[data-lectura]')?.dataset.lectura;
+    if (!leccion) continue;
+    const tarjetas = [...lista.querySelectorAll<HTMLElement>('[data-frente][data-reverso]')]
+      .map(({ dataset }) => ({ id: dataset.idTarjeta, frente: dataset.frente!, reverso: dataset.reverso! }));
+    void registrarTarjetas(leccion, tarjetas).catch(() => {});
+  }
+</script>
