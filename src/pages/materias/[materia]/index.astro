@@ -37,6 +37,7 @@ const descripcion = indice ? await render(indice) : undefined;
 
   <section class="mt-8 max-w-lectura" aria-labelledby="lecciones">
     <h2 id="lecciones" class="mb-3 text-xl font-semibold">Lecciones</h2>
+    <a href="/repasar/" class="mb-3 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Repasar tarjetas</a>
     {lecciones.length > 0 ? (
       <ul class="divide-y divide-borde border-y border-borde">
         {lecciones.map(({ id, titulo, duracion_min, estado }) => (

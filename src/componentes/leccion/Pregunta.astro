@@ -42,6 +42,8 @@ if (opciones.length < 2 || !Number.isInteger(correcta) || !(correcta in opciones
 </pregunta-leccion>
 
 <script>
+  import { registrarRespuesta } from '../../lib/progreso';
+
   class PreguntaLeccion extends HTMLElement {
     connectedCallback() {
       this.addEventListener('click', (evento) => {
@@ -53,6 +55,11 @@ if (opciones.length < 2 || !Number.isInteger(correcta) || !(correcta in opciones
         pulsado.setAttribute('aria-pressed', 'true');
 
         const correcta = pulsado.dataset.correcta === 'si';
+        const leccion = this.closest<HTMLElement>('[data-lectura]')?.dataset.lectura;
+        const pregunta = this.querySelector('legend')?.textContent?.trim();
+        if (leccion && pregunta) {
+          void registrarRespuesta(leccion, pregunta, correcta).catch(() => {});
+        }
         resultado.textContent = `${correcta ? 'Correcto.' : 'Respuesta incorrecta.'} ${pulsado.dataset.explicacion}`;
       });
     }

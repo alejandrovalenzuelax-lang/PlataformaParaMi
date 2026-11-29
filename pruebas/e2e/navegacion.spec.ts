@@ -43,9 +43,9 @@ test('permite estudiar y conservar el avance a 320 px con la política de produc
   await expect(page.locator('iframe')).toBeVisible();
 
   await page.getByRole('button', { name: '1', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Respuesta incorrecta.');
+  await expect(page.locator('pregunta-leccion').getByRole('status')).toContainText('Respuesta incorrecta.');
   await page.getByRole('button', { name: '0', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Correcto.');
+  await expect(page.locator('pregunta-leccion').getByRole('status')).toContainText('Correcto.');
   await expect(page.getByRole('link', { name: 'Project 1: Boolean Logic' })).toHaveAttribute('rel', 'noopener noreferrer');
 
   await page.getByRole('heading', { name: 'Fuentes' }).scrollIntoViewIfNeeded();

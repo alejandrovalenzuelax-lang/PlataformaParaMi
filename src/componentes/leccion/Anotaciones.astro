@@ -1,0 +1,48 @@
+---
+interface Props {
+  leccion: string;
+  titulo: string;
+  materia: string;
+}
+
+const { leccion, titulo, materia } = Astro.props;
+---
+
+<aside
+  aria-labelledby="anotaciones-titulo"
+  data-anotaciones
+  data-leccion={leccion}
+  data-titulo={titulo}
+  data-materia={materia}
+  class="mt-8 self-start rounded-control border border-borde bg-superficie p-4 lg:sticky lg:top-4 lg:mt-0"
+>
+  <h2 id="anotaciones-titulo" class="font-semibold">Apuntes de esta lección</h2>
+  <p class="mt-2 text-sm text-secundario">Selecciona texto de un párrafo para subrayarlo o añadir una nota.</p>
+  <p data-estado-notas role="status" class="mt-3 text-sm text-secundario"></p>
+  <ul data-notas-leccion class="divide-y divide-borde"></ul>
+  <a href="/apuntes/" class="mt-3 inline-flex min-h-toque items-center text-sm text-acento underline underline-offset-4">Ver todos los apuntes</a>
+</aside>
+
+<div data-acciones-nota hidden class="fixed inset-x-4 bottom-4 z-20 mx-auto w-fit max-w-lectura rounded-control border border-borde bg-superficie px-3">
+  <div class="flex flex-wrap gap-3">
+    <button type="button" data-subrayar class="min-h-toque text-acento underline underline-offset-4">Subrayar</button>
+    <button type="button" data-abrir-nota class="min-h-toque text-acento underline underline-offset-4">Nota</button>
+    <button type="button" data-ocultar-nota class="min-h-toque text-secundario">Cerrar</button>
+  </div>
+</div>
+
+<dialog data-editor-nota aria-labelledby="editor-nota-titulo" class="fixed m-auto w-full max-w-lectura rounded-control border border-borde bg-superficie p-5 text-texto backdrop:bg-texto/40">
+  <form data-formulario-nota class="grid gap-3">
+    <h2 id="editor-nota-titulo" class="text-lg font-semibold">Añadir nota</h2>
+    <blockquote data-cita-nota class="border-s-2 border-acento ps-3 text-sm text-secundario"></blockquote>
+    <label for="texto-nota" class="font-medium">Tu nota</label>
+    <textarea id="texto-nota" name="nota" rows="4" required maxlength="4000" class="w-full rounded-control border border-borde bg-fondo p-2"></textarea>
+    <div class="flex flex-wrap gap-4">
+      <button type="submit" class="min-h-toque rounded-control bg-seleccion px-3 font-semibold text-acento">Guardar nota</button>
+      <button type="button" data-cancelar-nota class="min-h-toque text-acento">Cancelar</button>
+    </div>
+    <p data-error-nota role="status" class="text-sm text-secundario"></p>
+  </form>
+</dialog>
+
+<script src="../../scripts/anotaciones.ts"></script>
