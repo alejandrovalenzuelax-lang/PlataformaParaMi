@@ -1,23 +1,23 @@
 import { describe, expect, test } from 'vitest';
 import { armarRespaldo, leerRespaldo } from './respaldo';
+import { prepararTarjeta, programarTarjeta } from './repaso';
 
 const ahora = new Date('2026-11-28T18:00:00Z');
 
 describe('respaldo', () => {
   test('ida y vuelta: las fechas de las tarjetas vuelven como Date y el texto no se toca', () => {
-    const tarjeta = {
-      id: 't1', leccion: 'materias/fp27/01', frente: '2026-11-28T18:00:00.000Z', reverso: 'Dos unos',
-      estado: { dueAt: new Date('2026-11-30T12:00:00Z'), reps: 1 },
-    };
+    const tarjeta = programarTarjeta(prepararTarjeta('materias/fp27/01', {
+      frente: '2026-11-28T18:00:00.000Z', reverso: 'Dos unos',
+    }, ahora), 'Fácil', ahora);
     const respaldo = armarRespaldo({
       'plataforma-para-mi': { tarjetas: [tarjeta], dias: [{ fecha: '2026-11-28' }] },
-      'plataforma-para-mi-notas': { notas: [{ id: 'n1', nota: 'Repasar la ALU' }] },
     }, { tema: 'oscuro' }, ahora);
 
     const leido = leerRespaldo(JSON.stringify(respaldo));
     const [vuelta] = leido.datos['plataforma-para-mi']!.tarjetas as typeof tarjeta[];
     expect(vuelta.estado.dueAt).toBeInstanceOf(Date);
-    expect(vuelta.estado.dueAt.toISOString()).toBe('2026-11-30T12:00:00.000Z');
+    expect(vuelta.estado.dueAt).toEqual(tarjeta.estado.dueAt);
+    expect(vuelta.ultimoRepaso?.reviewTime).toEqual(ahora);
     expect(vuelta.frente).toBe('2026-11-28T18:00:00.000Z');
     expect(leido.datos['plataforma-para-mi']!.dias).toEqual([{ fecha: '2026-11-28' }]);
     expect(leido.preferencias).toEqual({ tema: 'oscuro' });

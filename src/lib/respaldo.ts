@@ -1,24 +1,55 @@
-/** Bases de IndexedDB y sus almacenes. Si se agrega uno, va aquí para que entre al respaldo. */
+import { z } from 'astro/zod';
+import { noticia } from './esquemas';
+
+const texto = z.string();
+const clave = texto.min(1);
+const fechaIso = z.iso.datetime({ offset: true });
+const fecha = fechaIso.transform((valor) => new Date(valor));
+const contador = z.number().int().nonnegative();
+
+const estado = z.looseObject({
+  cardId: clave, dueAt: fecha, lastReviewAt: fecha.nullable(),
+  stability: z.number(), stabilityFast: z.number(), difficulty: z.number(),
+  state: z.number().int().min(0).max(3), scheduleStatus: z.enum(['new', 'learning', 'review']),
+  reps: contador, lapses: contador, scheduledDays: z.number(), learningStep: contador,
+});
+
+const registros = {
+  progreso: z.looseObject({
+    leccion: clave, porcentaje: z.number().min(0).max(100), vista: z.boolean().optional(),
+    ultima_visita: fechaIso.optional(),
+  }),
+  respuestas: z.looseObject({ id: clave, leccion: clave, pregunta: clave, aciertos: contador, intentos: contador }),
+  tarjetas: z.looseObject({
+    id: clave, leccion: clave, frente: texto, reverso: texto, estado,
+    ultimoRepaso: z.looseObject({ dueAt: fecha, lastReviewAt: fecha.nullable(), reviewTime: fecha }).optional(),
+  }),
+  dias: z.object({ fecha: z.iso.date() }),
+  notas: z.looseObject({
+    id: clave, leccion: clave, titulo: texto, materia: texto, nota: texto, color: texto, fecha: fechaIso,
+    ancla: z.looseObject({ parrafo: texto, inicio: contador, cita: texto, anterior: texto, posterior: texto }),
+  }),
+  guardadas: noticia,
+};
+
 export const bases = {
   'plataforma-para-mi': ['progreso', 'respuestas', 'tarjetas', 'dias'],
   'plataforma-para-mi-notas': ['notas'],
   'plataforma-para-mi-noticias': ['guardadas'],
-} as const;
+} as const satisfies Record<string, readonly (keyof typeof registros)[]>;
 
 export type NombreBase = keyof typeof bases;
 export type Datos = { [B in NombreBase]?: { [A in (typeof bases)[B][number]]?: unknown[] } };
 export type Respaldo = { formato: 'plataforma-para-mi'; version: 1; exportado: string; preferencias?: unknown; datos: Datos };
-
-const fechaIso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+const encabezado = z.object({
+  formato: z.literal('plataforma-para-mi'), version: z.literal(1),
+  exportado: fechaIso, preferencias: z.unknown().optional(), datos: z.record(z.string(), z.unknown()),
+});
 
 export function armarRespaldo(datos: Datos, preferencias: unknown, ahora: Date): Respaldo {
   return { formato: 'plataforma-para-mi', version: 1, exportado: ahora.toISOString(), preferencias, datos };
 }
 
-/**
- * Lee un respaldo exportado y lo valida. Lanza un error con un mensaje para la
- * persona si el archivo no es un respaldo de esta plataforma.
- */
 export function leerRespaldo(texto: string): Respaldo {
   let valor: unknown;
   try {
@@ -26,49 +57,24 @@ export function leerRespaldo(texto: string): Respaldo {
   } catch {
     throw new Error('El archivo no es un JSON válido.');
   }
-  if (!valor || typeof valor !== 'object') throw new Error('El archivo no es un respaldo de PlataformaParaMi.');
-  const respaldo = valor as Partial<Respaldo>;
-  if (respaldo.formato !== 'plataforma-para-mi' || respaldo.version !== 1 || !respaldo.datos || typeof respaldo.datos !== 'object') {
-    throw new Error('El archivo no es un respaldo de PlataformaParaMi.');
-  }
+  const resultado = encabezado.safeParse(valor);
+  if (!resultado.success) throw new Error('El archivo no es un respaldo de PlataformaParaMi.');
 
   const datos: Datos = {};
-  for (const [base, almacenes] of Object.entries(respaldo.datos)) {
-    if (!(base in bases)) throw new Error(`El respaldo trae una base desconocida: ${base}.`);
-    if (!almacenes || typeof almacenes !== 'object') throw new Error(`La base ${base} no tiene un formato válido.`);
+  for (const [base, almacenes] of Object.entries(resultado.data.datos)) {
+    if (!Object.hasOwn(bases, base)) throw new Error(`El respaldo trae una base desconocida: ${base}.`);
+    if (!almacenes || typeof almacenes !== 'object' || Array.isArray(almacenes)) {
+      throw new Error(`La base ${base} no tiene un formato válido.`);
+    }
     const permitidos: readonly string[] = bases[base as NombreBase];
     const limpios: Record<string, unknown[]> = {};
-    for (const [almacen, registros] of Object.entries(almacenes)) {
+    for (const [almacen, entradas] of Object.entries(almacenes)) {
       if (!permitidos.includes(almacen)) throw new Error(`El respaldo trae un almacén desconocido: ${almacen}.`);
-      if (!Array.isArray(registros) || registros.some((registro) => !registro || typeof registro !== 'object')) {
-        throw new Error(`El almacén ${almacen} no tiene un formato válido.`);
-      }
-      limpios[almacen] = almacen === 'tarjetas' ? registros.map(revivirTarjeta) : registros;
+      const validos = z.array(registros[almacen as keyof typeof registros]).safeParse(entradas);
+      if (!validos.success) throw new Error(`El almacén ${almacen} no tiene un formato válido.`);
+      limpios[almacen] = validos.data;
     }
     (datos as Record<string, unknown>)[base] = limpios;
   }
-  return { ...respaldo, datos } as Respaldo;
-}
-
-function revivirFechas(valor: unknown): unknown {
-  if (typeof valor === 'string' && fechaIso.test(valor)) return new Date(valor);
-  if (Array.isArray(valor)) return valor.map(revivirFechas);
-  if (valor && typeof valor === 'object') {
-    return Object.fromEntries(Object.entries(valor).map(([clave, interno]) => [clave, revivirFechas(interno)]));
-  }
-  return valor;
-}
-
-/**
- * JSON convierte las fechas en texto; el índice de vencimiento de las tarjetas
- * necesita objetos Date. Solo se reviven las fechas del estado de repaso, nunca
- * el texto de la tarjeta.
- */
-export function revivirTarjeta(registro: unknown) {
-  const tarjeta = registro as { estado?: unknown; ultimoRepaso?: unknown };
-  return {
-    ...tarjeta,
-    ...(tarjeta.estado !== undefined && { estado: revivirFechas(tarjeta.estado) }),
-    ...(tarjeta.ultimoRepaso !== undefined && { ultimoRepaso: revivirFechas(tarjeta.ultimoRepaso) }),
-  };
+  return { ...resultado.data, datos };
 }

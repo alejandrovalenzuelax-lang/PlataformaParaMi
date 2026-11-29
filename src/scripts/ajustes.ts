@@ -59,13 +59,20 @@ async function importar(respaldo: Respaldo) {
     const almacenes = bases[nombre];
     await conBase(nombre, async (base) => {
       const transaccion = base.transaction([...almacenes] as never[], 'readwrite');
-      for (const almacen of almacenes) {
-        const store = transaccion.objectStore(almacen as never);
-        await store.clear();
-        const registros = (respaldo.datos[nombre] as Record<string, unknown[]> | undefined)?.[almacen] ?? [];
-        for (const registro of registros) await store.put(registro as never);
+      const escrituras: Promise<unknown>[] = [];
+      try {
+        for (const almacen of almacenes) {
+          const store = transaccion.objectStore(almacen as never);
+          escrituras.push(store.clear());
+          const registros = (respaldo.datos[nombre] as Record<string, unknown[]> | undefined)?.[almacen] ?? [];
+          for (const registro of registros) escrituras.push(store.put(registro as never));
+        }
+        await Promise.all([...escrituras, transaccion.done]);
+      } catch (error) {
+        try { transaccion.abort(); } catch { /* Ya abortó IndexedDB. */ }
+        await Promise.allSettled([...escrituras, transaccion.done]);
+        throw error;
       }
-      await transaccion.done;
     });
   }
   guardarPreferencias(normalizarPreferencias(respaldo.preferencias));
@@ -136,9 +143,14 @@ function iniciar(raiz: HTMLElement) {
     try {
       await Promise.all(nombres.map(borrarBase));
       localStorage.removeItem(clavePreferencias);
-      location.reload();
+      const preferencias = leerPreferencias();
+      aplicarPreferencias(document.documentElement, preferencias);
+      for (const opcion of temas) opcion.checked = opcion.value === preferencias.tema;
+      movimiento.checked = preferencias.reducirMovimiento;
+      estado.textContent = 'Datos borrados.';
     } catch {
       estado.textContent = 'No se pudieron borrar los datos. Cierra las otras pestañas de la plataforma e intenta de nuevo.';
     }
   });
+  raiz.inert = false;
 }
