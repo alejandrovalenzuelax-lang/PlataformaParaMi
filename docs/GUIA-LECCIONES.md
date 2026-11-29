@@ -33,12 +33,14 @@ Una lección no es un resumen de un libro: es una experiencia corta (15 a 40 min
 </Pregunta>
 
 <Tarjetas items={[
-  { frente: "Localidad temporal", reverso: "Lo que usaste hace poco lo volverás a usar pronto" },
+  { id: "localidad-temporal", frente: "Localidad temporal", reverso: "Lo que usaste hace poco lo volverás a usar pronto" },
 ]} />
 
 <Recurso tipo="curso" proveedor="Coursera" gratis certificado="de pago"
          duracion="6 semanas" url="https://…">Nombre del curso</Recurso>
 ```
+
+Elige un `id` único para cada tarjeta dentro de la lección y consérvalo si corriges el frente o el reverso.
 
 ## Imágenes reales
 - Fuentes preferidas: **Wikimedia Commons**, **Unsplash**, **Pexels**, documentación oficial con licencia que lo permita, o capturas propias.
