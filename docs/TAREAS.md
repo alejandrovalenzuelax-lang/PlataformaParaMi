@@ -80,7 +80,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 ## Gemini — diseño, interactivos y contenido visual
 
 ### G-01 · Dirección visual
-- **Estado:** pendiente · no depende de nada; empieza ya
+- **Estado:** en revisión · no depende de nada; empieza ya
 - **Skills:** `brainstorming`, `frontend-design`, `taste-skill`, `color-expert`, `theme-factory`.
 - **Hecho cuando:** `docs/DISENO.md` con 2 o 3 direcciones propuestas y una elegida (con razones), paleta clara y oscura con contraste AA comprobado, tipografías gratuitas, escala de espacios, estilo de las tarjetas de lección y noticia, y las reglas de movimiento. Los valores pasan a `src/estilos/tokens.css` en cuanto exista P-01.
 
