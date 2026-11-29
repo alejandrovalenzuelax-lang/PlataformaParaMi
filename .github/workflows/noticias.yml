@@ -11,14 +11,12 @@ concurrency:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   recolectar:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      RAMA_NOTICIAS: bot/noticias
     steps:
       - uses: actions/checkout@v6
         with:
@@ -28,20 +26,6 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-      - name: Preparar la rama de noticias
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git fetch origin "$RAMA_NOTICIAS"; then
-            git switch -c "$RAMA_NOTICIAS" FETCH_HEAD
-            git merge --no-edit origin/main
-            if ! git diff --quiet origin/main HEAD -- . ':(exclude)src/content/noticias/**'; then
-              echo 'La rama del bot contiene cambios fuera de los lotes de noticias.' >&2
-              exit 1
-            fi
-          else
-            git switch -c "$RAMA_NOTICIAS" origin/main
-          fi
       - run: npm ci
       - name: Descargar noticias
         run: npm run noticias
@@ -49,21 +33,35 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Retirar lotes de más de 30 días
         run: node scripts/noticias/retencion.ts
-      - name: Publicar cambios para revisión
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Publicar los lotes en main
+        shell: bash
         run: |
           git add -- src/content/noticias
-          if ! git diff --cached --quiet; then
-            git commit -m 'Actualiza los lotes de noticias'
-            git push origin "HEAD:refs/heads/$RAMA_NOTICIAS"
+          if ! git diff --cached --quiet -- . ':(exclude)src/content/noticias/**'; then
+            echo 'El commit contiene cambios fuera de src/content/noticias/.' >&2
+            exit 1
           fi
-          if git diff --quiet origin/main HEAD -- src/content/noticias; then
+          if git diff --cached --quiet; then
             exit 0
           fi
-          pr=$(gh pr list --head "$RAMA_NOTICIAS" --base main --state open --json number --jq '.[0].number // empty')
-          if [[ -z "$pr" ]]; then
-            gh pr create --base main --head "$RAMA_NOTICIAS" \
-              --title 'Actualiza los lotes de noticias' \
-              --body 'Lotes generados por el recolector de noticias. Incluye la retención de 30 días.'
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualiza los lotes de noticias'
+          if git push origin HEAD:main; then
+            exit 0
+          fi
+
+          base_anterior=$(git rev-parse HEAD^)
+          git pull --rebase origin main
+          if [[ "$(git rev-parse FETCH_HEAD)" == "$base_anterior" ]]; then
+            echo 'El push falló y main no avanzó.' >&2
+            exit 1
+          fi
+          if ! git diff --quiet FETCH_HEAD HEAD -- . ':(exclude)src/content/noticias/**'; then
+            echo 'El commit contiene cambios fuera de src/content/noticias/ tras actualizar main.' >&2
+            exit 1
+          fi
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]]; then
+            git push origin HEAD:main
           fi
