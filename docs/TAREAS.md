@@ -38,7 +38,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** existen `<Imagen>`, `<Video>`, `<Clave>`, `<Cuidado>`, `<Pregunta>`, `<Tarjetas>`, `<Recurso>` como en `GUIA-LECCIONES.md`; página de lección con tabla de contenido, barra de avance de lectura, fuentes al final y botón "Siguiente"; página de materia con su temario y el avance de cada lección. `<Video>` usa `youtube-nocookie.com` y carga el reproductor solo al tocarlo.
 
 ### P-03 · Anotaciones
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en revisión · depende de P-02
 - **Hecho cuando:** al seleccionar texto en una lección aparece "Subrayar / Nota"; se guarda en IndexedDB con un ancla estable al párrafo; los subrayados se vuelven a pintar al abrir; panel lateral con las notas de la lección; página `/apuntes` con todas las notas, búsqueda y filtro por materia; exportar a Markdown. Pruebas de la lógica de anclas.
 
 ### P-04 · Progreso y repaso espaciado
