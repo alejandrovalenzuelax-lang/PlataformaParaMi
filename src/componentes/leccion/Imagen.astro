@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: string | ImageMetadata;
+  alt: string;
+  credito: string;
+}
+
+const { src, alt, credito } = Astro.props;
+if (typeof src === 'string' && !/^\/imagenes\/(?!\/)/.test(src)) {
+  throw new Error('La imagen debe estar en public/imagenes o importarse desde src.');
+}
+---
+
+<figure class="my-6">
+  {typeof src === 'string'
+    ? <img src={src} alt={alt} loading="lazy" decoding="async" class="max-w-full rounded-control" />
+    : <Image src={src} alt={alt} loading="lazy" widths={[320, 640, 960]} sizes="(max-width: 44rem) 100vw, 44rem" format="webp" class="max-w-full rounded-control" />}
+  <figcaption class="mt-2 text-sm text-secundario">{credito}</figcaption>
+</figure>

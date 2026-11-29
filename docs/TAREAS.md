@@ -34,7 +34,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `npm run check` (tipos + pruebas + build) en verde. README con cómo correrlo.
 
 ### P-02 · Componentes de lección y página de materia
-- **Estado:** pendiente · depende de P-01
+- **Estado:** en revisión · depende de P-01
 - **Hecho cuando:** existen `<Imagen>`, `<Video>`, `<Clave>`, `<Cuidado>`, `<Pregunta>`, `<Tarjetas>`, `<Recurso>` como en `GUIA-LECCIONES.md`; página de lección con tabla de contenido, barra de avance de lectura, fuentes al final y botón "Siguiente"; página de materia con su temario y el avance de cada lección. `<Video>` usa `youtube-nocookie.com` y carga el reproductor solo al tocarlo.
 
 ### P-03 · Anotaciones

@@ -1,0 +1,62 @@
+---
+interface Props {
+  opciones: string[];
+  correcta: number;
+  explicacion: string[];
+}
+
+const { opciones, correcta, explicacion } = Astro.props;
+if (opciones.length < 2 || !Number.isInteger(correcta) || !(correcta in opciones) || explicacion.length !== opciones.length) {
+  throw new Error('Cada pregunta debe tener opciones, una respuesta válida y una explicación por opción.');
+}
+---
+
+<pregunta-leccion class="my-6 block rounded-control border border-borde bg-superficie p-4">
+  <fieldset>
+    <legend class="font-semibold"><slot /></legend>
+    <ul class="mt-2 grid gap-1">
+      {opciones.map((opcion, indice) => (
+        <li>
+          <button
+            type="button"
+            aria-pressed="false"
+            data-correcta={indice === correcta ? 'si' : 'no'}
+            data-explicacion={explicacion[indice]}
+            class="w-full min-h-toque rounded-control border border-borde px-3 py-2 text-start hover:underline aria-pressed:border-acento aria-pressed:bg-seleccion"
+          >{opcion}</button>
+        </li>
+      ))}
+    </ul>
+    <p data-resultado role="status" class="mt-2 text-secundario"></p>
+    <noscript>
+      <details class="mt-3">
+        <summary>Ver explicaciones</summary>
+        <ul class="list-disc ps-5">
+          {opciones.map((opcion, indice) => (
+            <li>{opcion} · {indice === correcta ? 'Correcta' : 'Incorrecta'}. {explicacion[indice]}</li>
+          ))}
+        </ul>
+      </details>
+    </noscript>
+  </fieldset>
+</pregunta-leccion>
+
+<script>
+  class PreguntaLeccion extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('click', (evento) => {
+        if (!(evento.target instanceof HTMLButtonElement) || !evento.target.hasAttribute('data-correcta')) return;
+        const pulsado = evento.target;
+        const resultado = this.querySelector('[data-resultado]');
+        if (!resultado) return;
+        this.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+        pulsado.setAttribute('aria-pressed', 'true');
+
+        const correcta = pulsado.dataset.correcta === 'si';
+        resultado.textContent = `${correcta ? 'Correcto.' : 'Respuesta incorrecta.'} ${pulsado.dataset.explicacion}`;
+      });
+    }
+  }
+
+  customElements.define('pregunta-leccion', PreguntaLeccion);
+</script>
