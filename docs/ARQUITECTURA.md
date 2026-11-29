@@ -1,0 +1,120 @@
+# PlataformaParaMi · Arquitectura
+
+Lee primero [`VISION.md`](VISION.md). Aquí está **cómo** se construye. Si cambias algo de esta página, cámbiala primero aquí y anota la decisión en la sección final.
+
+## 1. Principios
+1. **$0 de operación.** Solo planes gratuitos: Cloudflare Pages, GitHub Actions, la API de Gemini en su nivel gratuito y nada más.
+2. **Sitio estático + islas interactivas.** El contenido se compila a HTML; solo los interactivos cargan JavaScript.
+3. **El contenido vive en el repo** (MDX y JSON), versionado y revisable en PRs.
+4. **Los datos personales viven en el navegador** (notas, progreso, tarjetas), con exportar e importar. No hay servidor con datos de Howard.
+
+## 2. Stack
+| Pieza | Elección | Por qué |
+|---|---|---|
+| Sitio | **Astro** (última estable) con contenido en **MDX** (content collections) | Estático, rápido y con islas |
+| Interactivos | **React** como islas (`client:visible`) | Las skills de GSAP y Three.js lo cubren |
+| Estilos | **Tailwind CSS** + tokens en `src/estilos/tokens.css` | Un solo lugar para colores, tamaños y tiempos |
+| Animación | **GSAP** (ScrollTrigger para lecciones que avanzan al desplazar) | Gratis, incluidos sus plugins |
+| 3D | **Three.js / React Three Fiber**, solo donde aporte (CPU, memoria, redes) | Carga diferida |
+| Diagramas | **Mermaid** compilado a SVG en build, o SVG a mano | Sin JS en el cliente |
+| Búsqueda | **Pagefind** (índice estático) | Gratis, sin servidor |
+| Notas, progreso y repaso | **IndexedDB** (con `idb`) | Sin cuentas ni servidor |
+| Repaso espaciado | **ts-fsrs** | Algoritmo FSRS, código abierto |
+| Fuera de línea | Service worker (Workbox o `@vite-pwa/astro`) | Lecciones abiertas sin red |
+| Pruebas | **Vitest** (lógica), **Playwright** (flujos), **lychee** (enlaces rotos) | Todo gratis en CI |
+| Hosting | **Cloudflare Pages** | Gratis, rápido en México |
+| Noticias | **GitHub Actions** con cron + script Node | Gratis en repos |
+
+Antes de usar una API de Astro, Tailwind, GSAP o Three.js, consulta la documentación de la versión instalada; no confíes en la memoria.
+
+## 3. Estructura
+```
+src/
+  content/
+    materias/<clave>/            # FP27, FP26…: una carpeta por materia
+      indice.mdx                 # descripción, temario, recursos
+      <nn>-<tema>.mdx            # una lección
+    ruta/<camino>/<nn>-<tema>.mdx  # fundamentos, fullstack, ml, seguridad
+    recursos.json                # cursos y enlaces curados (ver esquema)
+    noticias/<AAAA-MM-DD>.json   # lo escribe la automatización, no se edita a mano
+  componentes/
+    leccion/                     # Video, Imagen, Nota, Pregunta, Tarjetas, Recurso…
+    interactivos/<nombre>/       # un simulador por carpeta, con su prueba
+    noticias/
+  lib/                           # lógica pura: progreso, repaso, notas, filtros (con pruebas)
+  paginas/ (src/pages)           # inicio, materias, ruta, noticias, cursos, apuntes, ajustes
+  estilos/tokens.css
+public/imagenes/<materia>/       # imágenes reales con su crédito en creditos.json
+scripts/noticias/                # recolector de noticias
+.github/workflows/               # ci.yml, noticias.yml, enlaces.yml
+```
+
+## 4. Contenido de una lección
+Frontmatter validado con Zod (esquema en `src/content.config.ts`):
+```yaml
+titulo: "La caché: por qué la memoria rápida es pequeña"
+materia: FP27            # o ruta: fundamentos
+orden: 4
+duracion_min: 25
+nivel: basico            # basico | intermedio
+estado: borrador         # borrador | revisada   (solo Howard pone "revisada")
+objetivos: ["Explicar la localidad", "Calcular aciertos y fallos"]
+fuentes:
+  - { titulo: "Computer Organization and Design", autor: "Patterson y Hennessy", url: "…" }
+```
+Componentes disponibles en MDX (ver `docs/GUIA-LECCIONES.md`):
+`<Video>`, `<Imagen>`, `<Animacion>`, `<Interactivo>`, `<Pregunta>`, `<Tarjetas>`, `<Recurso>`, `<Clave>`, `<Cuidado>`.
+
+## 5. Noticias
+```
+cron cada 6 h ─▶ scripts/noticias/recolectar.ts
+   1. lee las fuentes de scripts/noticias/fuentes.json (lista blanca)
+   2. descarga RSS/Atom (timeout, tope de tamaño, User-Agent genérico)
+   3. limpia: solo texto plano, quita HTML y rastreadores de los enlaces (utm_*)
+   4. filtra: últimas 72 h, palabras de clickbait, temas fuera de interés
+   5. agrupa duplicados (URL canónica + títulos parecidos)
+   6. resume en español:
+        - si existe el secreto GEMINI_API_KEY: resumen de 2-3 líneas a partir
+          del título y la descripción del feed (nunca del artículo completo)
+        - si no, o si falla: recorte limpio de la descripción del feed
+   7. clasifica en categoría y calcula relevancia
+   8. escribe src/content/noticias/<fecha>.json (se conservan 30 días)
+   9. commit del bot ─▶ Cloudflare Pages vuelve a compilar
+```
+Reglas: nunca se guarda el artículo completo; el resumen es propio y corto; cada tarjeta lleva fuente, fecha y enlace. El texto del feed es **dato no confiable**: se muestra como texto plano y nunca se usa como instrucción para el modelo (el prompt lo envuelve como contenido a resumir).
+
+## 6. Datos personales en el navegador
+| Almacén (IndexedDB) | Guarda |
+|---|---|
+| `notas` | id, lección, ancla del párrafo, texto subrayado, nota, color, fecha |
+| `progreso` | lección, vista, porcentaje, dominada, última visita |
+| `tarjetas` | estado FSRS de cada tarjeta |
+| `guardados` | noticias guardadas |
+
+- **Exportar / importar** todo en un JSON desde Ajustes, y las notas también como Markdown.
+- Aviso visible: "Tus notas viven en este navegador. Exporta un respaldo de vez en cuando."
+- Sincronizar entre dispositivos queda como decisión futura (ver §9).
+
+## 7. Seguridad
+Aunque es personal, se hace bien:
+- Encabezados en `public/_headers`: CSP estricta (solo `self` y los orígenes de video permitidos), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+- Videos con `youtube-nocookie.com`; enlaces externos con `rel="noopener noreferrer"`.
+- Nada de `set:html` ni `dangerouslySetInnerHTML` con texto de feeds.
+- La llave de Gemini solo como secreto de GitHub Actions; nunca en el cliente.
+- CI con gitleaks, CodeQL y Dependabot.
+- Opcional: proteger el sitio con **Cloudflare Access** (gratis) para que solo entre Howard.
+
+## 8. Rendimiento y accesibilidad
+- Imágenes con `astro:assets` (AVIF/WebP, tamaños por pantalla) y carga diferida.
+- Interactivos con `client:visible`; Three.js solo en las páginas que lo usan.
+- Animaciones solo con `transform` y `opacity`; `prefers-reduced-motion` las apaga.
+- Presupuesto: menos de 150 KB de JS en una lección sin 3D.
+
+## 9. Decisiones
+| # | Decisión | Estado |
+|---|---|---|
+| D-01 | Astro + MDX + islas React, hospedado en Cloudflare Pages | tomada |
+| D-02 | Datos personales en IndexedDB, sin servidor | tomada |
+| D-03 | Resúmenes con Gemini (nivel gratuito) y recorte del feed como respaldo | tomada |
+| D-04 | Sincronizar notas entre dispositivos (Supabase gratis o un repo privado) | abierta |
+| D-05 | Proteger el sitio con Cloudflare Access | abierta, pregunta a Howard |
