@@ -63,7 +63,7 @@ export function RegresionLineal() {
                   y1={aSvgY(p.y)}
                   x2={aSvgX(p.x)}
                   y2={aSvgY(yPred)}
-                  stroke="var(--color-error, #b91c1c)"
+                  stroke="var(--color-secundario)"
                   strokeWidth="1.5"
                   strokeDasharray="3 3"
                 />
@@ -141,7 +141,7 @@ export function RegresionLineal() {
             </div>
             <div className="mt-1 flex justify-between">
               <span className="font-sans text-secundario">MSE mínimo posible:</span>
-              <strong style={{ color: 'var(--color-exito, #156e3e)' }}>{mseOptimo.toFixed(3)}</strong>
+              <strong className="text-acento">{mseOptimo.toFixed(3)}</strong>
             </div>
           </div>
         </div>

@@ -70,7 +70,7 @@ export function ArbolDecision() {
                     y={y}
                     width={w}
                     height={h}
-                    fill={hoja.prediccion === 'A' ? 'var(--color-seleccion)' : 'var(--color-aviso-suave, #fef3e2)'}
+                    fill={hoja.prediccion === 'A' ? 'var(--color-seleccion)' : 'var(--color-superficie)'}
                     stroke="var(--color-borde)"
                     strokeWidth="1.5"
                   />
@@ -105,7 +105,7 @@ export function ArbolDecision() {
                   width="11"
                   height="11"
                   rx="2"
-                  fill="var(--color-aviso, #9a4a06)"
+                  fill="var(--color-texto)"
                   stroke="var(--color-superficie)"
                   strokeWidth="1.5"
                 />

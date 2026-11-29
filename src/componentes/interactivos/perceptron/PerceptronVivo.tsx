@@ -195,7 +195,7 @@ export function PerceptronVivo() {
                   width={seleccionado ? 16 : 13}
                   height={seleccionado ? 16 : 13}
                   rx="2"
-                  fill="var(--color-aviso, #9a4a06)"
+                  fill="var(--color-texto)"
                   stroke="var(--color-superficie)"
                   strokeWidth="2"
                   className="cursor-grab"
@@ -218,7 +218,7 @@ export function PerceptronVivo() {
             </div>
             <div className="mt-1 flex justify-between">
               <span className="font-sans text-secundario">Exactitud:</span>
-              <strong style={{ color: exactitud === 100 ? 'var(--color-exito, #156e3e)' : 'var(--color-texto)' }}>
+              <strong className={exactitud === 100 ? 'text-acento' : 'text-texto'}>
                 {exactitud}%
               </strong>
             </div>
