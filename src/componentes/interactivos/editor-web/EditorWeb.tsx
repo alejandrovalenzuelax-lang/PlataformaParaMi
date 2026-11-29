@@ -13,6 +13,7 @@ export function EditorWeb() {
   const [css, setCss] = useState(EJEMPLOS_WEB[0].css);
   const [js, setJs] = useState(EJEMPLOS_WEB[0].js);
   const [pestana, setPestana] = useState<PestanaCodigo>('html');
+  const [vistaActiva, setVistaActiva] = useState(false);
   const [version, setVersion] = useState(0);
 
   const cargarEjemplo = (id: string) => {
@@ -49,10 +50,13 @@ export function EditorWeb() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setVersion((v) => v + 1)}
+            onClick={() => {
+              setVistaActiva(true);
+              setVersion((v) => v + 1);
+            }}
             className="min-h-toque rounded-control border border-acento bg-seleccion px-3 text-xs font-semibold text-acento sm:text-sm"
           >
-            Recargar vista
+            {vistaActiva ? 'Recargar vista' : 'Ejecutar vista previa'}
           </button>
           <button
             type="button"
@@ -129,14 +133,32 @@ export function EditorWeb() {
             <span className="font-semibold text-texto">Vista previa</span>
             <span className="font-mono">sandbox=&quot;{ATRIBUTO_SANDBOX_SEGURO}&quot;</span>
           </div>
-          <iframe
-            key={version}
-            title="Vista previa del editor web"
-            sandbox={ATRIBUTO_SANDBOX_SEGURO}
-            referrerPolicy="no-referrer"
-            srcDoc={documento}
-            className="min-h-[240px] w-full flex-1 bg-white"
-          />
+          {vistaActiva ? (
+            <iframe
+              key={version}
+              title="Vista previa del editor web"
+              sandbox={ATRIBUTO_SANDBOX_SEGURO}
+              referrerPolicy="no-referrer"
+              srcDoc={documento}
+              className="min-h-[240px] w-full flex-1 bg-white"
+            />
+          ) : (
+            <div className="flex min-h-[240px] flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+              <p className="max-w-xs text-sm text-secundario">
+                La vista previa aislada se carga al tocar el botón para ahorrar recursos y respetar la política CSP.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setVistaActiva(true);
+                  setVersion((v) => v + 1);
+                }}
+                className="min-h-toque rounded-control border border-acento bg-seleccion px-4 text-sm font-semibold text-acento"
+              >
+                Ejecutar vista previa
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

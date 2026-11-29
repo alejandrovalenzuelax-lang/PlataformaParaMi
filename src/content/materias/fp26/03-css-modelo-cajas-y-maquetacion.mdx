@@ -1,0 +1,68 @@
+---
+titulo: "CSS: modelo de cajas y maquetación adaptable"
+materia: FP26
+orden: 3
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Predecir el ancho real de un elemento en content-box frente a border-box.
+  - Explicar la diferencia entre padding, border y margin.
+  - Diseñar maquetaciones desde celular (320 px) con Flexbox y Grid.
+fuentes:
+  - titulo: "Learn CSS"
+    autor: "web.dev"
+    url: "https://web.dev/learn/"
+  - titulo: "Aprende desarrollo web"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+---
+import { ModeloCajas } from '../../../componentes/interactivos/modelo-cajas/ModeloCajas';
+
+Uno de los bugs más frecuentes al empezar con CSS es declarar dos columnas de `width: 50%`, agregarles `padding: 16px` y ver cómo la segunda columna se cae a la siguiente fila. La causa es el **modelo de cajas**.
+
+## `content-box` frente a `border-box`
+
+Por defecto (`content-box`), CSS suma `padding` y `border` **por fuera** del `width` declarado. Con `box-sizing: border-box`, el `width` ya incluye contenido, relleno y borde: lo que declaras es lo que mide la caja.
+
+<ModeloCajas client:visible />
+
+<Clave>Activar `box-sizing: border-box` evita desbordamientos sorpresa cuando cambias padding o bordes.</Clave>
+
+## Maquetación desde el celular (320 px primero)
+
+1. Empieza con una sola columna legible desde `320 px`.
+2. Usa **Flexbox** para alinear elementos en una dimensión (barras de navegación, grupos de botones) y **CSS Grid** para rejillas de dos dimensiones (catálogos de tarjetas).
+3. Agrega columnas solo cuando el ancho lo permita con `@media (min-width: ...)`, nunca dejando scroll horizontal accidental.
+
+<Cuidado>Evita anchos fijos grandes (`width: 600px`) en tarjetas; prefiere `width: 100%` con `max-width`.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "200 px",
+    "240 px",
+    "220 px",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Sería 200 px solo con box-sizing: border-box.",
+    "Correcto: 200 + 16*2 (padding) + 4*2 (border) = 240 px.",
+    "Faltó sumar ambos lados (izquierdo y derecho) de padding y border.",
+  ]}
+>
+  Una caja tiene `box-sizing: content-box`, `width: 200px`, `padding: 16px` y `border: 4px`. ¿Cuál es su ancho visible total?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué incluye width cuando box-sizing es border-box?", reverso: "Contenido + padding + border (el margin siempre queda fuera)." },
+  { frente: "¿Cuándo preferir Flexbox frente a CSS Grid?", reverso: "Flexbox para una sola dirección (fila o columna); Grid para rejillas bidimensionales." },
+  { frente: "¿Qué significa diseñar 'celular primero'?", reverso: "Escribir los estilos base para pantallas angostas (320 px) y expandir con min-width." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="no" duracion="A tu ritmo" idioma="en" url="https://web.dev/learn/">
+  Curso completo de CSS moderno en web.dev
+</Recurso>

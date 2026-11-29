@@ -1,0 +1,81 @@
+---
+titulo: "Cómo funciona la web y el protocolo HTTP"
+materia: FP26
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Explicar qué ocurre desde que escribes una URL hasta que el navegador pinta la página.
+  - Distinguir métodos HTTP (GET, POST) y familias de códigos de estado (2xx, 4xx, 5xx).
+  - Interpretar encabezados básicos de petición y respuesta.
+fuentes:
+  - titulo: "RFC 9110: HTTP Semantics"
+    autor: "IETF HTTP Working Group"
+    url: "https://httpwg.org/specs/rfc9110.html"
+  - titulo: "Aprende desarrollo web"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+---
+import { PeticionHttp } from '../../../componentes/interactivos/peticion-http/PeticionHttp';
+
+Cada vez que abres un sitio en tu celular, tu navegador y un servidor lejano intercambian mensajes estructurados en milisegundos. Entender ese viaje te permite depurar APIs, formularios y errores de red sin adivinar.
+
+## El viaje completo de una petición
+
+Antes de recibir HTML o JSON, ocurren cuatro pasos clave: el navegador consulta **DNS** para obtener la dirección IP, negocia una conexión segura **TCP + TLS (HTTPS)**, envía una **petición HTTP** (método, ruta, encabezados y cuerpo opcional) y recibe una **respuesta HTTP** con código de estado.
+
+<PeticionHttp client:visible />
+
+<Clave>Un código 2xx significa éxito, 4xx señala un problema en la petición del cliente (como 401 o 404) y 5xx indica un fallo interno del servidor.</Clave>
+
+<Cuidado>Nunca uses GET para borrar o crear datos importantes: GET debe ser seguro y solo leer información.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "200 OK",
+    "201 Created",
+    "404 Not Found",
+  ]}
+  correcta={1}
+  explicacion={[
+    "200 indica éxito genérico, pero para creación de un recurso nuevo existe un código más específico.",
+    "Correcto: 201 Created comunica que la petición POST creó un nuevo recurso.",
+    "404 significa que la ruta o recurso no existe.",
+  ]}
+>
+  ¿Qué código HTTP es el más adecuado cuando una petición POST crea exitosamente un nuevo apunte en el servidor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Traducir un nombre de dominio a una dirección IP",
+    "Cifrar el HTML con contraseñas del usuario",
+    "Aplicar estilos CSS antes de cargar la página",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: DNS funciona como el directorio que traduce dominios legibles a direcciones IP.",
+    "El cifrado del transporte lo realiza TLS (HTTPS), no DNS.",
+    "Los estilos CSS se procesan en el navegador después de descargar el HTML y las hojas de estilo.",
+  ]}
+>
+  ¿Qué función cumple el sistema DNS al inicio de una conexión web?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué significa HTTP 401?", reverso: "Unauthorized: la petición requiere credenciales válidas de autenticación." },
+  { frente: "¿Qué significa HTTP 404?", reverso: "Not Found: el servidor no encontró el recurso solicitado en esa ruta." },
+  { frente: "¿Qué diferencia a HTTPS de HTTP?", reverso: "HTTPS añade cifrado y verificación de identidad mediante TLS sobre la conexión." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="especificacion" proveedor="IETF" gratis certificado="no" duracion="Referencia" idioma="en" url="https://httpwg.org/specs/rfc9110.html">
+  RFC 9110: Semántica oficial de HTTP
+</Recurso>
+<Recurso tipo="curso" proveedor="MDN" gratis certificado="no" duracion="A tu ritmo" idioma="es" url="https://developer.mozilla.org/es/docs/Learn_web_development">
+  Aprende desarrollo web en MDN (español)
+</Recurso>
