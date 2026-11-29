@@ -1,0 +1,52 @@
+---
+import { urlVideo } from '../../lib/video';
+
+interface Props {
+  youtube: string;
+  inicio: string;
+  fin: string;
+  titulo: string;
+  canal: string;
+}
+
+const { youtube, inicio, fin, titulo, canal } = Astro.props;
+const url = urlVideo(youtube, inicio, fin);
+---
+
+<video-leccion class="my-6 block rounded-control border border-borde bg-superficie p-4">
+  <p class="font-semibold">{titulo}</p>
+  <p class="mt-1 text-sm text-secundario">{canal} · {inicio} a {fin}</p>
+  <a
+    data-video={url}
+    data-titulo={titulo}
+    href={`https://www.youtube.com/watch?v=${youtube}&t=${new URL(url).searchParams.get('start')}s`}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-2 inline-flex min-h-toque items-center text-acento underline underline-offset-4"
+  >Reproducir video <span class="sr-only"> {titulo}</span></a>
+</video-leccion>
+
+<script>
+  class VideoLeccion extends HTMLElement {
+    connectedCallback() {
+      const enlace = this.querySelector<HTMLAnchorElement>('a[data-video]');
+      if (!enlace) return;
+
+      enlace.addEventListener('click', (evento) => {
+        if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+        evento.preventDefault();
+
+        const iframe = document.createElement('iframe');
+        iframe.src = enlace.dataset.video!;
+        iframe.title = enlace.dataset.titulo!;
+        iframe.className = 'mt-3 aspect-video min-h-52 w-full rounded-control';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+        iframe.allowFullscreen = true;
+        enlace.replaceWith(iframe);
+        iframe.focus();
+      });
+    }
+  }
+
+  customElements.define('video-leccion', VideoLeccion);
+</script>

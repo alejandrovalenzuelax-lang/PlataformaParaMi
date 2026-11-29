@@ -1,0 +1,144 @@
+import { parseFeed } from '@rowanmanning/feed-parser';
+import { convert } from 'html-to-text';
+import type { z } from 'astro/zod';
+import type { noticia } from './esquemas.ts';
+import filtros from '../../scripts/noticias/filtros.json' with { type: 'json' };
+
+export type Noticia = z.infer<typeof noticia>;
+export type Fuente = {
+  nombre: string;
+  categoria: Noticia['categoria'];
+  url: string;
+  requiere_tema?: keyof typeof filtros.temas;
+};
+export type Entrada = Omit<Noticia, 'resumen'> & { descripcion: string };
+
+const hora = 60 * 60 * 1000;
+const palabrasVacias = new Set(['de', 'el', 'la', 'los', 'las', 'un', 'una', 'the', 'a', 'an', 'and', 'y', 'for', 'para']);
+const rastreador = /^(utm_.+|fbclid|gclid|dclid|mc_cid|mc_eid|igshid)$/i;
+
+export function textoPlano(html: string) {
+  return convert(html, {
+    wordwrap: false,
+    selectors: [
+      { selector: 'a', options: { ignoreHref: true } },
+      { selector: 'img', format: 'skip' },
+      { selector: 'script', format: 'skip' },
+      { selector: 'style', format: 'skip' },
+    ],
+  }).replace(/\s+/g, ' ').trim();
+}
+
+export function recortar(texto: string, limite: number) {
+  const caracteres = Array.from(texto);
+  if (caracteres.length <= limite) return texto;
+  const corte = caracteres.slice(0, limite - 1).join('');
+  const espacio = corte.lastIndexOf(' ');
+  return (espacio >= corte.length * 0.75 ? corte.slice(0, espacio) : corte).trimEnd() + '…';
+}
+
+function normalizar(texto: string) {
+  return texto.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function contiene(texto: string, termino: string) {
+  return ` ${texto} `.includes(` ${normalizar(termino)} `);
+}
+
+export function canonizarUrl(enlace: string, origen: string) {
+  try {
+    const url = new URL(enlace, origen);
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return;
+    url.hash = '';
+    for (const parametro of [...url.searchParams.keys()]) {
+      if (rastreador.test(parametro)) url.searchParams.delete(parametro);
+    }
+    url.searchParams.sort();
+    if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/, '');
+    return url.href;
+  } catch {
+    return;
+  }
+}
+
+function clasificar(texto: string, categoria: Noticia['categoria']): Noticia['categoria'] {
+  if (categoria !== 'tecnologia') return categoria;
+  if (['cve', 'ciberseguridad', 'cybersecurity', 'zero day'].some((tema) => contiene(texto, tema))) return 'ciberseguridad';
+  if (['ia', 'ai', 'inteligencia artificial', 'artificial intelligence', 'machine learning'].some((tema) => contiene(texto, tema))) return 'ia';
+  return categoria;
+}
+
+export function extraerNoticias(xml: string, fuente: Fuente, ahora: Date): Entrada[] {
+  if (/<!\s*(?:DOCTYPE|ENTITY)\b/i.test(xml)) throw new Error('El feed contiene declaraciones XML prohibidas.');
+  const entradas = parseFeed(xml).items.flatMap((item): Entrada[] => {
+    const fecha = item.published ?? item.updated;
+    const edad = fecha ? ahora.getTime() - fecha.getTime() : NaN;
+    if (!fecha || !Number.isFinite(edad) || edad > 72 * hora || edad < 0) return [];
+
+    const titulo = recortar(textoPlano(item.title ?? ''), 260);
+    const descripcion = recortar(textoPlano(item.description ?? ''), 800);
+    const url = item.url && canonizarUrl(item.url, fuente.url);
+    if (!titulo || !url) return [];
+    const texto = normalizar(`${titulo} ${descripcion}`);
+
+    if (filtros.descartar.some((frase) => contiene(texto, frase))) return [];
+    if (fuente.requiere_tema && !filtros.temas[fuente.requiere_tema].some((tema) => contiene(texto, tema))) return [];
+
+    const relevancia = filtros.relevancia.filter((tema) => contiene(texto, tema)).length * 10
+      + Math.floor((72 * hora - edad) / (12 * hora));
+
+    return [{
+      titulo,
+      descripcion,
+      url,
+      categoria: clasificar(texto, fuente.categoria),
+      fuente: fuente.nombre,
+      fecha: fecha.toISOString(),
+      tambien_en: [],
+      relevancia,
+    }];
+  });
+
+  return entradas.sort(ordenar).slice(0, 5);
+}
+
+type Identidad = Pick<Noticia, 'url' | 'titulo' | 'fecha'>;
+function tokens(titulo: string) {
+  return new Set(normalizar(titulo).split(' ').filter((palabra) => palabra.length > 1 && !palabrasVacias.has(palabra)));
+}
+
+export function coinciden(a: Identidad, b: Identidad) {
+  if (a.url === b.url) return true;
+  if (Math.abs(Date.parse(a.fecha) - Date.parse(b.fecha)) > 48 * hora) return false;
+
+  const izquierda = tokens(a.titulo);
+  const derecha = tokens(b.titulo);
+  const comunes = [...izquierda].filter((token) => derecha.has(token)).length;
+  return comunes >= 4 && comunes / (izquierda.size + derecha.size - comunes) >= 0.75;
+}
+
+export function ordenar(a: Noticia | Entrada, b: Noticia | Entrada) {
+  return b.relevancia - a.relevancia || b.fecha.localeCompare(a.fecha) || a.url.localeCompare(b.url);
+}
+
+type Agrupable = Pick<Noticia, 'url' | 'titulo' | 'fecha' | 'fuente' | 'tambien_en'>;
+export function agrupar<T extends Agrupable>(entradas: T[], publicadas: Noticia[] = []) {
+  const agrupadas: T[] = [];
+  for (const entrada of entradas) {
+    if (publicadas.some((nota) => coinciden(nota, entrada) || nota.tambien_en.some(({ url }) => url === entrada.url))) continue;
+    const repetida = agrupadas.find((nota) => coinciden(nota, entrada) || nota.tambien_en.some(({ url }) => url === entrada.url)
+      || entrada.tambien_en.some(({ url }) => url === nota.url));
+    if (!repetida) {
+      agrupadas.push({ ...entrada, tambien_en: [...entrada.tambien_en] });
+      continue;
+    }
+
+    for (const alternativa of [{ fuente: entrada.fuente, url: entrada.url }, ...entrada.tambien_en]) {
+      if (alternativa.fuente !== repetida.fuente && alternativa.url !== repetida.url
+        && !repetida.tambien_en.some(({ url }) => url === alternativa.url)) {
+        repetida.tambien_en.push(alternativa);
+      }
+    }
+  }
+  return agrupadas;
+}
