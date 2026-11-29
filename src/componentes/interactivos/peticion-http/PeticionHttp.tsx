@@ -34,18 +34,18 @@ export function PeticionHttp() {
     setPasoIdx(0);
   };
 
-  const posicionPaquete =
+  const clasePosicionPaquete =
     pasoActual.direccion === 'ida'
       ? pasoIdx === 0
-        ? '18%'
+        ? 'left-[18%]'
         : pasoIdx === 1
-          ? '46%'
-          : '72%'
+          ? 'left-[46%]'
+          : 'left-[72%]'
       : pasoActual.direccion === 'servidor'
-        ? '88%'
+        ? 'left-[88%]'
         : pasoActual.direccion === 'vuelta'
-          ? '46%'
-          : '12%';
+          ? 'left-[46%]'
+          : 'left-[12%]';
 
   return (
     <section
@@ -124,8 +124,7 @@ export function PeticionHttp() {
           <div className="relative h-10">
             <div className="absolute top-1/2 right-0 left-0 h-0.5 -translate-y-1/2 bg-borde" />
             <div
-              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-control border border-acento bg-seleccion px-2.5 py-1 font-mono text-xs font-semibold text-acento transition-transform"
-              style={{ left: posicionPaquete }}
+              className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-control border border-acento bg-seleccion px-2.5 py-1 font-mono text-xs font-semibold text-acento transition-transform ${clasePosicionPaquete}`}
             >
               {pasoIdx < 3 ? escenario.metodo : escenario.codigo}
             </div>
@@ -155,12 +154,7 @@ export function PeticionHttp() {
 
         <div className={`rounded-lg border p-3 font-mono text-xs ${pasoIdx >= 4 ? 'border-acento bg-fondo' : 'border-borde bg-fondo opacity-80'}`}>
           <div className="mb-1.5 font-sans font-semibold text-texto">Respuesta (Response)</div>
-          <div
-            className="font-semibold"
-            style={{
-              color: escenario.codigo < 400 ? 'var(--color-exito, #156e3e)' : 'var(--color-error, #b91c1c)',
-            }}
-          >
+          <div className={escenario.codigo < 400 ? 'font-semibold text-acento' : 'font-semibold text-texto underline'}>
             HTTP/2 {escenario.estadoTexto}
           </div>
           {escenario.encabezadosRespuesta.map((h) => (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { calcularDimensionesCaja, type ModoBoxSizing } from './logica';
 
 export function ModeloCajas() {
@@ -8,6 +8,8 @@ export function ModeloCajas() {
   const [margen, setMargen] = useState(16);
   const [boxSizing, setBoxSizing] = useState<ModoBoxSizing>('border-box');
 
+  const vistaRef = useRef<HTMLDivElement>(null);
+
   const dim = calcularDimensionesCaja({
     anchoDeclarado,
     padding,
@@ -15,6 +17,15 @@ export function ModeloCajas() {
     margen,
     boxSizing,
   });
+
+  useEffect(() => {
+    const el = vistaRef.current;
+    if (!el) return;
+    el.style.setProperty('--caja-margen', `${margen}px`);
+    el.style.setProperty('--caja-ancho', `${dim.anchoVisible}px`);
+    el.style.setProperty('--caja-borde', `${borde}px`);
+    el.style.setProperty('--caja-padding', `${padding}px`);
+  }, [margen, dim.anchoVisible, borde, padding]);
 
   return (
     <section
@@ -48,31 +59,16 @@ export function ModeloCajas() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-        {/* Visualización concéntrica */}
-        <div className="flex min-h-[240px] items-center justify-center overflow-x-auto rounded-lg border border-borde bg-fondo p-4">
-          <div
-            className="rounded-control border border-dashed text-center font-mono text-xs"
-            style={{
-              padding: `${margen}px`,
-              borderColor: 'var(--color-aviso, #9a4a06)',
-              backgroundColor: 'var(--color-aviso-suave, #fef3e2)',
-            }}
-          >
-            <div className="mb-1 text-[10px] font-semibold" style={{ color: 'var(--color-aviso, #9a4a06)' }}>
+        {/* Visualización concéntrica sin atributo style en el marcado */}
+        <div
+          ref={vistaRef}
+          className="flex min-h-[240px] items-center justify-center overflow-x-auto rounded-lg border border-borde bg-fondo p-4"
+        >
+          <div className="rounded-control border border-dashed border-borde bg-superficie p-[var(--caja-margen)] text-center font-mono text-xs">
+            <div className="mb-1 text-[10px] font-semibold text-secundario">
               margin ({margen}px)
             </div>
-            <div
-              className="mx-auto rounded-control"
-              style={{
-                width: `${dim.anchoVisible}px`,
-                borderWidth: `${borde}px`,
-                borderStyle: 'solid',
-                borderColor: 'var(--color-texto)',
-                padding: `${padding}px`,
-                backgroundColor: 'var(--color-seleccion)',
-                boxSizing: 'border-box',
-              }}
-            >
+            <div className="mx-auto box-border w-[var(--caja-ancho)] rounded-control border-[length:var(--caja-borde)] border-solid border-texto bg-seleccion p-[var(--caja-padding)]">
               <div className="rounded-sm bg-superficie px-2 py-3 text-texto">
                 <div className="font-semibold">Contenido</div>
                 <div className="text-[11px] text-secundario">{dim.anchoContenido}px</div>
