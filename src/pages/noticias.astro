@@ -1,5 +1,68 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../disenos/Base.astro';
+import Tarjeta from '../componentes/noticias/Tarjeta.astro';
+import type { Noticia } from '../lib/noticias';
+
+const pestanas = {
+  todas: 'Todas',
+  ia: 'IA',
+  tecnologia: 'Tecnología',
+  ciberseguridad: 'Ciberseguridad',
+  cursos: 'Cursos y educación',
+  'mexico-latam': 'México y Latinoamérica',
+  guardadas: 'Guardadas',
+};
+
+let lote: Noticia[] = [];
+let error = false;
+try {
+  const entradas = await getCollection('noticias');
+  const ordenadas = entradas.flatMap(({ data }) => data.noticias).sort((a, b) =>
+    b.fecha.localeCompare(a.fecha) || b.relevancia - a.relevancia,
+  );
+  const urls = new Set<string>();
+  for (const nota of ordenadas) {
+    if (urls.has(nota.url)) continue;
+    urls.add(nota.url);
+    lote.push(nota);
+  }
+} catch {
+  error = true;
+}
 ---
 
-<Base titulo="Noticias" />
+<Base titulo="Noticias">
+  <section data-noticias data-lote={JSON.stringify(lote)} data-error-carga={error ? 'si' : 'no'} class="max-w-lectura">
+    <div role="tablist" aria-label="Categorías de noticias" class="flex flex-wrap gap-2">
+      {Object.entries(pestanas).map(([id, titulo]) => (
+        <button
+          type="button"
+          id={`tab-${id}`}
+          role="tab"
+          aria-selected={id === 'todas' ? 'true' : 'false'}
+          tabindex={id === 'todas' ? 0 : -1}
+          aria-controls="panel-noticias"
+          data-categoria={id}
+          class="min-h-toque rounded-control border border-borde px-3 text-sm hover:underline aria-selected:border-acento aria-selected:bg-seleccion aria-selected:font-semibold aria-selected:text-acento"
+        >{titulo}</button>
+      ))}
+    </div>
+    <div id="panel-noticias" role="tabpanel" aria-labelledby="tab-todas" tabindex="0" class="mt-6">
+      <p data-mensaje-noticias role="status" class="text-secundario">
+        {error ? 'No se pudo cargar el lote de noticias.' : 'Aún no hay noticias.'}
+      </p>
+      <ul data-tarjetas-noticias class="grid gap-3"></ul>
+    </div>
+    <Tarjeta />
+    <noscript>
+      <ul class="mt-4 list-disc ps-5">
+        {lote.map(({ titulo, url, fuente }) => (
+          <li><a href={url} rel="noopener noreferrer" class="text-acento underline">{titulo}</a> · {fuente}</li>
+        ))}
+      </ul>
+    </noscript>
+  </section>
+</Base>
+
+<script src="../scripts/pagina-noticias.ts"></script>

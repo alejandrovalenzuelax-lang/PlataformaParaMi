@@ -1,0 +1,16 @@
+<template data-tarjeta-noticia>
+  <li class="min-w-0 rounded-control border border-borde bg-superficie p-4">
+    <p data-meta-noticia class="text-sm text-secundario"></p>
+    <h2 data-titulo-noticia class="mt-1 break-words text-lg font-semibold"></h2>
+    <p data-resumen-noticia class="mt-2 break-words"></p>
+    <p data-mas-noticia hidden class="mt-2 text-sm text-secundario">
+      También en <span data-alternativas-noticia></span>
+    </p>
+    <div class="mt-2 flex flex-wrap gap-x-4">
+      <a data-fuente-noticia target="_blank" rel="noopener noreferrer" class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Leer en la fuente</a>
+      <button type="button" data-guardar-noticia aria-pressed="false" class="min-h-toque text-acento underline underline-offset-4">Guardar</button>
+      <button type="button" data-apuntar-noticia class="min-h-toque text-acento underline underline-offset-4">Convertir en apunte</button>
+    </div>
+    <p data-estado-noticia role="status" class="text-sm text-secundario"></p>
+  </li>
+</template>
