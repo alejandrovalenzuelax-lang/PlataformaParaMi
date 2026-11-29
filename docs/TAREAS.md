@@ -50,7 +50,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** Pagefind indexa lecciones y recursos; buscador con atajo `/` y resultados con su materia.
 
 ### P-06 · Fuera de línea (PWA)
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en revisión · depende de P-02
 - **Hecho cuando:** se puede instalar en el celular; las lecciones ya abiertas y sus imágenes funcionan sin red; aviso "Sin conexión".
 
 ### P-07 · Recolector de noticias

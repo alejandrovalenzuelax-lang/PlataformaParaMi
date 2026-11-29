@@ -3,6 +3,7 @@ import react from '@astrojs/react';
 import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import busqueda from './scripts/busqueda/integracion.mjs';
+import sinConexion from './scripts/pwa/integracion.mjs';
 
 // La política de scripts y estilos la arma Astro con hashes en un <meta> por página
 // (las islas inyectan <script> y <style> en línea). Lo que un <meta> no puede expresar
@@ -20,7 +21,7 @@ export const directivasCsp = [
 ];
 
 export default defineConfig({
-  integrations: [mdx(), react(), busqueda()],
+  integrations: [mdx(), react(), busqueda(), sinConexion()],
   build: { inlineStylesheets: 'never' },
   // Shiki pinta con atributos style="", que la CSP bloquea; Prism usa clases.
   markdown: { syntaxHighlight: 'prism' },
