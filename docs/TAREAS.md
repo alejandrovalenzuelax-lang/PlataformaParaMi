@@ -98,7 +98,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** editor HTML/CSS/JS con vista previa **en un `iframe` con `sandbox`** (sin `allow-same-origin`), animación de una petición HTTP de ida y vuelta, explorador del modelo de cajas; lecciones del temario.
 
 ### G-05 · Contenido FA05 · Prototipado
-- **Estado:** en curso (gemini) · depende de P-02 y H-01 (comparador interactivo y guía de pruebas listos; faltan lecciones con temario H-01)
+- **Estado:** en revisión · depende de P-02 y H-01 (basado en temario propuesto de docs/temarios/FA05.md)
 - **Hecho cuando:** lecciones con galerías comparativas (boceto, wireframe, alta fidelidad), ejemplos reales y guía de pruebas con usuarios.
 
 ### G-06 · Interactivos de la ruta de ML
