@@ -7,6 +7,7 @@ import {
   type PesosPerceptron,
   type PuntoPerceptron,
 } from './logica';
+import { usarReducirMovimiento } from '../usarReducirMovimiento';
 
 const PESOS_INICIALES: PesosPerceptron = { w1: 0.2, w2: -0.3, sesgo: 0.5 };
 
@@ -21,6 +22,7 @@ export function PerceptronVivo() {
   const [entrenando, setEntrenando] = useState(false);
 
   const svgRef = useRef<SVGSVGElement>(null);
+  const reducirMovimiento = usarReducirMovimiento();
 
   const exactitud = calcularExactitudPerceptron(pesos, puntos);
   const recta = calcularRectaFrontera(pesos);
@@ -38,7 +40,7 @@ export function PerceptronVivo() {
 
   useEffect(() => {
     if (!entrenando) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reducirMovimiento) {
       setEntrenando(false);
       return;
     }
