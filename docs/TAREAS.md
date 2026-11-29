@@ -12,7 +12,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 
 | Id | Tarea | Estado |
 |---|---|---|
-| H-01 | Subir a `docs/temarios/` el temario oficial de cada materia (PDF, foto o texto): FA05, FO18, FO19, FP25, FP26, FP27 | pendiente |
+| H-01 | Subir a `docs/temarios/` el temario oficial de cada materia (PDF, foto o texto): FA05, FO18, FO19, FP25, FP26, FP27 | pendiente · mientras tanto hay temarios `propuesto` en `docs/temarios/`: las tareas que dependen de H-01 pueden avanzar con ellos y ajustarse cuando lleguen los oficiales |
 | H-02 | Crear el proyecto en Cloudflare Pages conectado a este repo (plan gratis); comando `npm run build`, salida `dist` | pendiente |
 | H-03 | Sacar una llave gratis de la API de Gemini en Google AI Studio y guardarla en GitHub → Settings → Secrets → Actions como `GEMINI_API_KEY` | pendiente |
 | H-04 | Decidir D-05: ¿proteger el sitio con Cloudflare Access para que solo entres tú? | pendiente |
