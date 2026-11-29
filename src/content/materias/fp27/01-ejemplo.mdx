@@ -1,0 +1,32 @@
+---
+titulo: "Una decisión con dos bits"
+materia: FP27
+orden: 1
+duracion_min: 15
+nivel: basico
+estado: borrador
+objetivos:
+  - Identificar las dos entradas de una compuerta AND.
+  - Predecir la salida de una compuerta AND para cualquier par de bits.
+fuentes:
+  - titulo: "Project 1: Boolean Logic"
+    autor: "Noam Nisan y Shimon Schocken"
+    url: "https://www.nand2tetris.org/project01"
+---
+
+Imagina un gabinete que solo se abre si acercas una tarjeta válida y presionas el botón. Cada condición puede representarse con un bit: `1` si se cumple y `0` si no se cumple.
+
+## Cómo decide una compuerta AND
+
+La compuerta recibe los dos bits y devuelve `1` únicamente cuando ambas entradas valen `1`.
+
+| Tarjeta válida | Botón presionado | Abrir |
+| --- | --- | --- |
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+## Pruébalo
+
+Mantén la tarjeta cerca del lector. ¿Qué pasa con la salida al soltar el botón? Compruébalo comparando las últimas dos filas.

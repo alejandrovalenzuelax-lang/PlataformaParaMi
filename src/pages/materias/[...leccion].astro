@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../disenos/Base.astro';
+
+type EntradaMateria = CollectionEntry<'materias'>;
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('materias', ({ data }) => 'orden' in data);
+  return entradas.map((entrada) => ({ params: { leccion: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: EntradaMateria;
+}
+
+const { entrada } = Astro.props;
+const { data } = entrada;
+if (!('orden' in data)) throw new Error('Se esperaba una lección de materia.');
+const { Content } = await render(entrada);
+---
+
+<Base titulo={data.titulo}>
+  <article class="max-w-lectura">
+    <p class="text-sm text-secundario">{data.materia} · {data.duracion_min} min · {data.estado}</p>
+    <h2 class="mt-6 mb-2 text-xl font-semibold">Objetivos</h2>
+    <ul class="list-disc ps-5">
+      {data.objetivos.map((objetivo) => <li>{objetivo}</li>)}
+    </ul>
+    <div class="leccion mt-6">
+      <Content />
+    </div>
+    <h2 class="mt-6 mb-2 text-xl font-semibold">Fuentes</h2>
+    <ul class="list-disc ps-5">
+      {data.fuentes.map(({ titulo, autor, url }) => (
+        <li><a href={url} rel="noopener noreferrer" class="text-acento underline underline-offset-4">{titulo}</a> ({autor})</li>
+      ))}
+    </ul>
+  </article>
+</Base>
+
+<style>
+  @reference "../../estilos/tokens.css";
+
+  .leccion :global(h2) {
+    @apply mt-6 mb-2 text-xl font-semibold;
+  }
+
+  .leccion :global(table) {
+    @apply my-4 w-full border-collapse;
+  }
+
+  .leccion :global(th),
+  .leccion :global(td) {
+    @apply border border-borde p-2 text-start;
+  }
+
+  .leccion :global(th) {
+    @apply bg-superficie text-sm;
+  }
+</style>

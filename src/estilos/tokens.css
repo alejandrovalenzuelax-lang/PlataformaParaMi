@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --color-fondo: #f7f9fc;
+  --color-superficie: #ffffff;
+  --color-texto: #172b43;
+  --color-secundario: #465c74;
+  --color-acento: #1556a0;
+  --color-seleccion: #e5eef9;
+  --color-borde: #cbd6e4;
+  --spacing: 0.25rem;
+  --spacing-toque: 2.75rem;
+  --container-contenido: 64rem;
+  --container-lectura: 44rem;
+  --radius-control: 0.375rem;
+  --default-transition-duration: 150ms;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fondo: #111c2a;
+    --color-superficie: #172536;
+    --color-texto: #edf4ff;
+    --color-secundario: #b3c5da;
+    --color-acento: #aaccff;
+    --color-seleccion: #223d5c;
+    --color-borde: #3b5169;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-fondo text-texto font-sans;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-acento;
+  }
+}

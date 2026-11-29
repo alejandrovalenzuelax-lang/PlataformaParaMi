@@ -1,0 +1,64 @@
+---
+import '../estilos/tokens.css';
+
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+const sitio = 'PlataformaParaMi';
+const rutaActual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const navegacion = [
+  { texto: 'Inicio', url: '/' },
+  { texto: 'Materias', url: '/materias' },
+  { texto: 'Ruta', url: '/ruta' },
+  { texto: 'Noticias', url: '/noticias' },
+  { texto: 'Cursos', url: '/cursos' },
+  { texto: 'Apuntes', url: '/apuntes' },
+];
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{rutaActual === '/' ? sitio : `${titulo} | ${sitio}`}</title>
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:block focus:bg-superficie focus:p-3">
+      Saltar al contenido
+    </a>
+    <header class="border-b border-borde bg-superficie">
+      <div class="mx-auto max-w-contenido px-4 pt-4 sm:px-6 lg:flex lg:items-center lg:justify-between lg:py-4">
+        <p class="text-lg font-bold tracking-tight">{sitio}</p>
+        <nav aria-label="Principal" class="py-2 lg:py-0">
+          <ul class="grid grid-cols-3 gap-1 sm:flex sm:flex-wrap">
+            {navegacion.map(({ texto, url }) => {
+              const actual = rutaActual === url;
+              const seccion = actual || (url !== '/' && rutaActual.startsWith(`${url}/`));
+              return (
+                <li>
+                  <a
+                    href={url}
+                    aria-current={actual ? 'page' : undefined}
+                    class:list={[
+                      'flex min-h-toque items-center justify-center rounded-control px-2 text-sm font-medium hover:underline sm:px-3',
+                      seccion ? 'bg-seleccion text-acento font-semibold' : 'text-secundario',
+                    ]}
+                  >
+                    {texto}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1" class="mx-auto max-w-contenido px-4 py-8 sm:px-6 sm:py-12">
+      <h1 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">{titulo}</h1>
+      <slot />
+    </main>
+  </body>
+</html>

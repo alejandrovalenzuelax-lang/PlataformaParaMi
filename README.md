@@ -20,3 +20,21 @@ Costo de operación: $0 (Cloudflare Pages + GitHub Actions + nivel gratuito de G
 
 ## Estado
 Documentación y plan listos. Siguiente: P-01 (esqueleto), G-01 (diseño) y A-01 (ruta), en paralelo.
+
+## Desarrollo local
+
+Con Node.js 24 y npm instalados, ejecuta:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run dev
+```
+
+Abre `http://localhost:4321`. En Linux, si faltan las bibliotecas de Chromium, usa `npx playwright install --with-deps chromium`.
+
+`npm run check` valida tipos, ejecuta Vitest, compila el sitio en `dist/` y prueba el resultado con Playwright. `npm run preview` sirve la compilación local.
+
+El esqueleto incluye una lección de ejemplo de FP27 en la sección Materias.
+
+CodeQL se ejecuta en repositorios públicos o cuando el repositorio privado tiene GitHub Code Security habilitado y la variable de Actions `CODEQL_HABILITADO` vale `true`. CI ejecuta Gitleaks en ambos casos.
