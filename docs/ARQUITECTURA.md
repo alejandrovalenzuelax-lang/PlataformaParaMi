@@ -97,7 +97,8 @@ Reglas: nunca se guarda el artículo completo; el resumen es propio y corto; cad
 
 ## 7. Seguridad
 Aunque es personal, se hace bien:
-- Encabezados en `public/_headers`: CSP estricta (solo `self` y los orígenes de video permitidos), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+- CSP estricta (solo `self` y los orígenes de video permitidos) en dos partes: Astro (`security.csp` en `astro.config.mjs`) escribe en cada página un `<meta>` con `script-src` y `style-src` por hashes y las directivas de recursos; `public/_headers` agrega lo que un `<meta>` no puede (`frame-ancestors`) y `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+- Nada de atributos `style="…"` en el marcado (tampoco `style={{…}}` en React ni Shiki): la CSP los bloquea. Colores y tamaños con clases de Tailwind sobre los tokens; el código se resalta con Prism (clases). `pruebas/e2e/csp.spec.ts` recorre todas las páginas y falla si el navegador bloquea algo.
 - Videos con `youtube-nocookie.com`; enlaces externos con `rel="noopener noreferrer"`.
 - Nada de `set:html` ni `dangerouslySetInnerHTML` con texto de feeds.
 - La llave de Gemini solo como secreto de GitHub Actions; nunca en el cliente.

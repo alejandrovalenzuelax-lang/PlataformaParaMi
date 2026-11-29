@@ -12,7 +12,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 
 | Id | Tarea | Estado |
 |---|---|---|
-| H-01 | Subir a `docs/temarios/` el temario oficial de cada materia (PDF, foto o texto): FA05, FO18, FO19, FP25, FP26, FP27 | pendiente |
+| H-01 | Subir a `docs/temarios/` el temario oficial de cada materia (PDF, foto o texto): FA05, FO18, FO19, FP25, FP26, FP27 | pendiente · mientras tanto hay temarios `propuesto` en `docs/temarios/`: las tareas que dependen de H-01 pueden avanzar con ellos y ajustarse cuando lleguen los oficiales |
 | H-02 | Crear el proyecto en Cloudflare Pages conectado a este repo (plan gratis); comando `npm run build`, salida `dist` | pendiente |
 | H-03 | Sacar una llave gratis de la API de Gemini en Google AI Studio y guardarla en GitHub → Settings → Secrets → Actions como `GEMINI_API_KEY` | pendiente |
 | H-04 | Decidir D-05: ¿proteger el sitio con Cloudflare Access para que solo entres tú? | pendiente |
@@ -54,7 +54,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** se puede instalar en el celular; las lecciones ya abiertas y sus imágenes funcionan sin red; aviso "Sin conexión".
 
 ### P-07 · Recolector de noticias
-- **Estado:** en revisión · depende de P-01
+- **Estado:** hecha · depende de P-01
 - **Hecho cuando:** `scripts/noticias/recolectar.ts` hace los 9 pasos de `ARQUITECTURA.md` §5; `fuentes.json` con las fuentes de `FUENTES-NOTICIAS.md` **comprobadas una por una** (quita o corrige las que no respondan y actualiza la tabla); `filtros.json`; resumen con Gemini si hay `GEMINI_API_KEY` y recorte del feed si no; pruebas con feeds de ejemplo guardados en `scripts/noticias/__fixtures__/` (limpieza, filtros, duplicados, respaldo sin llave, texto del feed tratado como dato). Se corre con `npm run noticias`.
 
 ### P-08 · Automatización y página de noticias
@@ -105,15 +105,24 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de P-02 y A-01
 - **Hecho cuando:** un perceptrón que se entrena en vivo con puntos que se pueden mover, un árbol de decisión que divide datos y una regresión lineal con deslizadores.
 
+### G-07 · Lecciones de la ruta fullstack, etapa 1
+- **Estado:** pendiente · depende de A-01 y G-04
+- **Hecho cuando:** lecciones 01 a 04 del camino fullstack de `docs/RUTA.md` en `src/content/ruta/fullstack/`, según `GUIA-LECCIONES.md`, usando el editor web y el modelo de cajas de G-04; la 04 guía el sitio para un negocio local de principio a fin.
+
+### G-08 · Lecciones de la ruta de ML, etapa 2
+- **Estado:** pendiente · depende de A-01 y G-06
+- **Hecho cuando:** lecciones 01 a 05 del camino de ML de `docs/RUTA.md` en `src/content/ruta/ml/`, con datos reales (INEGI o datos.gob.mx) y los interactivos de G-06.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
 |---|---|---|
-| A-01 | `docs/RUTA.md`: los cuatro caminos (fundamentos, fullstack, ML, seguridad), en orden, con lecciones, proyectos puente y recursos gratuitos comprobados | pendiente |
+| A-01 | `docs/RUTA.md`: los cuatro caminos (fundamentos, fullstack, ML, seguridad), en orden, con lecciones, proyectos puente y recursos gratuitos comprobados | en revisión |
 | A-02 | Contenido FP25 · Ingeniería de software, con ejemplos de los proyectos de Howard (requisitos, arquitectura, pruebas) | pendiente · depende de P-02 y H-01 |
 | A-03 | Revisión de seguridad: CSP, `sandbox` del editor de G-04, el recolector (solo fuentes de la lista, tope de tamaño, texto de feed como dato) | pendiente · depende de P-07 y G-04 |
 | A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | pendiente · depende de A-01 |
 | R-01 | Revisar cada PR de Codex, Gemini y Copilot | continua |
+| A-05 | Lecciones de fundamentos 01 a 07 de `docs/RUTA.md` (etapa 1: terminal, Git, matemáticas discretas, Python) | pendiente · depende de A-01 |
 
 ## Copilot — tareas chicas (se asignan desde un Issue)
 
