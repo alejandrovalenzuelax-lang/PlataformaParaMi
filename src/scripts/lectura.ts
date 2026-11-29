@@ -31,6 +31,7 @@ if (contenido && indicador && contenido.dataset.lectura) {
 
   window.addEventListener('scroll', programar, { passive: true });
   window.addEventListener('pageshow', programar);
+  void guardarAvance(leccion, 0).catch(() => {});
   new ResizeObserver(programar).observe(document.documentElement);
   actualizar();
 }

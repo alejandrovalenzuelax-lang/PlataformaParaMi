@@ -38,19 +38,19 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** existen `<Imagen>`, `<Video>`, `<Clave>`, `<Cuidado>`, `<Pregunta>`, `<Tarjetas>`, `<Recurso>` como en `GUIA-LECCIONES.md`; página de lección con tabla de contenido, barra de avance de lectura, fuentes al final y botón "Siguiente"; página de materia con su temario y el avance de cada lección. `<Video>` usa `youtube-nocookie.com` y carga el reproductor solo al tocarlo.
 
 ### P-03 · Anotaciones
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en revisión · depende de P-02
 - **Hecho cuando:** al seleccionar texto en una lección aparece "Subrayar / Nota"; se guarda en IndexedDB con un ancla estable al párrafo; los subrayados se vuelven a pintar al abrir; panel lateral con las notas de la lección; página `/apuntes` con todas las notas, búsqueda y filtro por materia; exportar a Markdown. Pruebas de la lógica de anclas.
 
 ### P-04 · Progreso y repaso espaciado
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en revisión · depende de P-02
 - **Hecho cuando:** se marca una lección como vista y su porcentaje; `<Pregunta>` registra aciertos; `<Tarjetas>` entra a FSRS (`ts-fsrs`); página `/repasar` con las tarjetas de hoy (Otra vez / Difícil / Bien / Fácil). Pruebas de la lógica.
 
 ### P-05 · Búsqueda
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en revisión · depende de P-02
 - **Hecho cuando:** Pagefind indexa lecciones y recursos; buscador con atajo `/` y resultados con su materia.
 
 ### P-06 · Fuera de línea (PWA)
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en revisión · depende de P-02
 - **Hecho cuando:** se puede instalar en el celular; las lecciones ya abiertas y sus imágenes funcionan sin red; aviso "Sin conexión".
 
 ### P-07 · Recolector de noticias
