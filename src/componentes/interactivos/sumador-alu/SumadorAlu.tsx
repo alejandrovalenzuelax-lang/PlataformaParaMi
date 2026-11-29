@@ -157,8 +157,9 @@ export function SumadorAlu() {
                   {paso.a}+{paso.b}+{paso.acarreoEntrada}
                 </div>
                 <div
-                  className="mt-0.5 font-semibold"
-                  style={{ color: paso.acarreoSalida ? 'var(--color-aviso, #9a4a06)' : 'var(--color-secundario)' }}
+                  className={`mt-0.5 font-semibold ${
+                    paso.acarreoSalida ? 'text-acento' : 'text-secundario'
+                  }`}
                 >
                   C={paso.acarreoSalida}
                 </div>
@@ -183,12 +184,11 @@ export function SumadorAlu() {
               <div
                 key={`res-${PESOS[idx]}`}
                 data-bit-resultado
-                className="flex min-h-toque flex-col items-center justify-center rounded-control border font-mono"
-                style={{
-                  borderColor: bit === 1 ? 'var(--color-exito, #156e3e)' : 'var(--color-borde)',
-                  color: bit === 1 ? 'var(--color-exito, #156e3e)' : 'var(--color-secundario)',
-                  backgroundColor: 'var(--color-superficie)',
-                }}
+                className={`flex min-h-toque flex-col items-center justify-center rounded-control border font-mono ${
+                  bit === 1
+                    ? 'border-acento bg-seleccion text-acento'
+                    : 'border-borde bg-superficie text-secundario'
+                }`}
               >
                 <span className="text-lg font-bold leading-none">{bit}</span>
                 <span className="mt-1 text-[10px]">{PESOS[idx]}</span>

@@ -242,11 +242,9 @@ export function Computadora3D() {
                       activa ? 'border-acento bg-seleccion text-acento' : 'border-borde bg-superficie text-texto'
                     }`}
                   >
-                    <span
-                      className="mb-1.5 inline-block h-2.5 w-6 rounded-sm"
-                      style={{ backgroundColor: parte.colorCss }}
-                      aria-hidden="true"
-                    />
+                    <span className="mb-1.5 inline-block rounded-control bg-seleccion px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-acento">
+                      {parte.id}
+                    </span>
                     <div className="text-xs font-semibold">{parte.nombre}</div>
                     <div className="text-[11px] text-secundario">{parte.rolCorto}</div>
                   </button>
@@ -266,11 +264,9 @@ export function Computadora3D() {
         {/* Ficha del componente seleccionado */}
         <article aria-live="polite" className="rounded-lg border border-borde bg-fondo p-4">
           <div className="flex items-center gap-2">
-            <span
-              className="inline-block h-3 w-3 shrink-0 rounded-sm"
-              style={{ backgroundColor: infoActual.colorCss }}
-              aria-hidden="true"
-            />
+            <span className="rounded-control bg-seleccion px-2 py-0.5 font-mono text-xs font-semibold uppercase text-acento">
+              {infoActual.id}
+            </span>
             <h4 className="text-base font-semibold text-texto">{infoActual.nombre}</h4>
           </div>
           <p className="mt-1 text-xs font-medium text-acento">{infoActual.rolCorto}</p>

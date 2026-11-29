@@ -3,8 +3,26 @@ import react from '@astrojs/react';
 import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
+// La política de scripts y estilos la arma Astro con hashes en un <meta> por página
+// (las islas inyectan <script> y <style> en línea). Lo que un <meta> no puede expresar
+// (frame-ancestors) vive en public/_headers. Ver docs/ARQUITECTURA.md §7.
+export const directivasCsp = [
+  "default-src 'self'",
+  "img-src 'self'",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "media-src 'self'",
+  'frame-src https://www.youtube-nocookie.com',
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+];
+
 export default defineConfig({
   integrations: [mdx(), react()],
   build: { inlineStylesheets: 'never' },
-  vite: { plugins: [tailwind()] },
+  // Shiki pinta con atributos style="", que la CSP bloquea; Prism usa clases.
+  markdown: { syntaxHighlight: 'prism' },
+  security: { csp: { directives: directivasCsp } },
+  vite: { plugins: [tailwind()], build: { assetsInlineLimit: 0 } },
 });

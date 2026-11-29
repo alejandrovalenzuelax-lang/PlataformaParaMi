@@ -182,13 +182,9 @@ export function CicloFetchExecute() {
           <div className="mt-1 flex h-10 w-36 items-center justify-center rounded-control border border-borde bg-fondo">
             <span
               data-paquete-bus
-              className="rounded-control px-2 py-0.5 font-mono text-xs font-semibold"
-              style={{
-                backgroundColor:
-                  estado.busActivo === 'ninguno' ? 'transparent' : 'var(--color-seleccion)',
-                color:
-                  estado.busActivo === 'ninguno' ? 'var(--color-secundario)' : 'var(--color-acento)',
-              }}
+              className={`rounded-control px-2 py-0.5 font-mono text-xs font-semibold ${
+                estado.busActivo === 'ninguno' ? 'text-secundario' : 'bg-seleccion text-acento'
+              }`}
             >
               {estado.busActivo === 'ninguno' ? 'En reposo' : estado.mdr}
             </span>

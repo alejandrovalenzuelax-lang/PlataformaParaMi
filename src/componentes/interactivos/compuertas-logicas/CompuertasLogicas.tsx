@@ -59,7 +59,7 @@ export function CompuertasLogicas() {
     setCompuertaSalida('XOR');
   };
 
-  const colorCable = (bit: Bit) => (bit === 1 ? 'var(--color-exito, #156e3e)' : 'var(--color-borde, #cbd3df)');
+  const colorCable = (bit: Bit) => (bit === 1 ? 'var(--color-acento)' : 'var(--color-borde)');
 
   return (
     <section
@@ -220,8 +220,9 @@ export function CompuertasLogicas() {
         >
           <span className="text-xs font-medium text-secundario">Salida Q</span>
           <span
-            className="mt-1 font-mono text-3xl font-bold"
-            style={{ color: resultado.salida === 1 ? 'var(--color-exito, #156e3e)' : 'var(--color-secundario)' }}
+            className={`mt-1 font-mono text-3xl font-bold ${
+              resultado.salida === 1 ? 'text-acento' : 'text-secundario'
+            }`}
           >
             {resultado.salida}
           </span>

@@ -112,13 +112,13 @@ export function SimuladorCache() {
         <div className="grid grid-cols-3 gap-2 text-center font-mono text-xs" aria-live="polite">
           <div className="rounded-control border border-borde bg-fondo p-2">
             <div className="font-sans text-[11px] text-secundario">Aciertos</div>
-            <div className="text-base font-bold" style={{ color: 'var(--color-exito, #156e3e)' }}>
+            <div className="text-base font-bold text-acento">
               {estado.aciertos}
             </div>
           </div>
           <div className="rounded-control border border-borde bg-fondo p-2">
             <div className="font-sans text-[11px] text-secundario">Fallos</div>
-            <div className="text-base font-bold" style={{ color: 'var(--color-error, #b91c1c)' }}>
+            <div className="text-base font-bold text-texto">
               {estado.fallos}
             </div>
           </div>
@@ -187,11 +187,7 @@ export function SimuladorCache() {
           </div>
           {ultimoEvento && (
             <p data-ultimo-evento aria-live="polite" className="mt-2 text-xs text-texto">
-              <strong
-                style={{
-                  color: ultimoEvento.acierto ? 'var(--color-exito, #156e3e)' : 'var(--color-error, #b91c1c)',
-                }}
-              >
+              <strong className={ultimoEvento.acierto ? 'text-acento' : 'text-texto underline'}>
                 {ultimoEvento.acierto ? 'ACIERTO' : 'FALLO'}
               </strong>{' '}
               en dir. <code className="font-mono">{ultimoEvento.direccion}</code> (conjunto {ultimoEvento.conjunto},
