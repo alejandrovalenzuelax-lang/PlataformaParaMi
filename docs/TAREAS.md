@@ -85,7 +85,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `docs/DISENO.md` con 2 o 3 direcciones propuestas y una elegida (con razones), paleta clara y oscura con contraste AA comprobado, tipografías gratuitas, escala de espacios, estilo de las tarjetas de lección y noticia, y las reglas de movimiento. Los valores pasan a `src/estilos/tokens.css` en cuanto exista P-01.
 
 ### G-02 · Interactivos de Arquitectura de computadoras (FP27)
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en revisión · depende de P-02
 - **Skills:** `gsap-*`, `threejs-*`.
 - **Hecho cuando:** en `src/componentes/interactivos/`: compuertas lógicas para armar circuitos, sumador/ALU con bits que se encienden, ciclo de búsqueda y ejecución animado paso a paso, simulador de caché (aciertos y fallos) y un modelo 3D de las partes de una computadora. Cada uno con prueba de su lógica y versión sin movimiento.
 
