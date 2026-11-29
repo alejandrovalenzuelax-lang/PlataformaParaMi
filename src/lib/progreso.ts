@@ -1,6 +1,6 @@
 import { openDB } from 'idb';
 import type { DBSchema } from 'idb';
-import type { Calificacion, Tarjeta } from './repaso';
+import type { Calificacion, ContenidoTarjeta, Tarjeta } from './repaso';
 
 type Progreso = {
   leccion: string;
@@ -85,17 +85,20 @@ export async function registrarRespuesta(leccion: string, pregunta: string, corr
   await transaccion.done;
 }
 
-export async function registrarTarjetas(leccion: string, nuevas: { frente: string; reverso: string }[]) {
+export async function registrarTarjetas(leccion: string, nuevas: ContenidoTarjeta[]) {
   if (!nuevas.length) return;
-  const { claveTarjeta, crearTarjeta } = await import('./repaso');
+  const { claveTarjeta, prepararTarjeta } = await import('./repaso');
   const base = await abrirBase();
   const transaccion = base.transaction('tarjetas', 'readwrite');
   const ahora = new Date();
-  for (const { frente, reverso } of nuevas) {
-    const id = claveTarjeta(leccion, frente, reverso);
-    if (!(await transaccion.store.getKey(id))) {
-      await transaccion.store.add(crearTarjeta(leccion, frente, reverso, ahora));
-    }
+  for (const contenido of nuevas) {
+    const id = claveTarjeta(leccion, contenido);
+    const claveAnterior = claveTarjeta(leccion, { frente: contenido.frente, reverso: contenido.reverso });
+    const actual = await transaccion.store.get(id);
+    const anterior = actual ?? (id !== claveAnterior ? await transaccion.store.get(claveAnterior) : undefined);
+    const tarjeta = prepararTarjeta(leccion, contenido, ahora, anterior);
+    if (tarjeta !== anterior) await transaccion.store.put(tarjeta);
+    if (anterior && anterior.id !== id) await transaccion.store.delete(anterior.id);
   }
   await transaccion.done;
 }

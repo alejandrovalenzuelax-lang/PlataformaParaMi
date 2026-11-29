@@ -18,12 +18,20 @@ export type Tarjeta = {
   ultimoRepaso?: ReturnType<typeof algoritmo.review>['revlog'];
 };
 
-export function claveTarjeta(leccion: string, frente: string, reverso: string) {
-  return JSON.stringify([leccion, frente, reverso]);
+export type ContenidoTarjeta = { id?: string; frente: string; reverso: string };
+
+export function claveTarjeta(leccion: string, { id, frente, reverso }: ContenidoTarjeta) {
+  return JSON.stringify(id ? [leccion, id] : [leccion, frente, reverso]);
 }
 
-export function crearTarjeta(leccion: string, frente: string, reverso: string, ahora: Date): Tarjeta {
-  return { id: claveTarjeta(leccion, frente, reverso), leccion, frente, reverso, estado: algoritmo.newCard({ now: ahora }) };
+export function prepararTarjeta(leccion: string, contenido: ContenidoTarjeta, ahora: Date, anterior?: Tarjeta): Tarjeta {
+  const id = claveTarjeta(leccion, contenido);
+  const { frente, reverso } = contenido;
+  if (anterior?.id === id && anterior.frente === frente && anterior.reverso === reverso) return anterior;
+
+  return anterior
+    ? { ...anterior, id, frente, reverso }
+    : { id, leccion, frente, reverso, estado: algoritmo.newCard({ now: ahora }) };
 }
 
 export function programarTarjeta(tarjeta: Tarjeta, calificacion: Calificacion, ahora: Date): Tarjeta {
