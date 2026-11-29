@@ -1,0 +1,53 @@
+import { z } from 'astro/zod';
+
+const texto = z.string().trim().min(1);
+const url = z.url({ protocol: /^https?$/ });
+
+export const materia = z.enum(['FA05', 'FO18', 'FO19', 'FP25', 'FP26', 'FP27']);
+export const camino = z.enum(['fundamentos', 'fullstack', 'ml', 'seguridad']);
+
+const leccion = z.object({
+  titulo: texto,
+  orden: z.number().int().positive(),
+  duracion_min: z.number().int().positive(),
+  nivel: z.enum(['basico', 'intermedio']),
+  estado: z.enum(['borrador', 'revisada']),
+  objetivos: z.array(texto).min(2).max(4),
+  fuentes: z.array(z.object({ titulo: texto, autor: texto, url })).min(1),
+});
+
+export const leccionMateria = leccion.extend({ materia }).strict();
+export const leccionRuta = leccion.extend({ ruta: camino }).strict();
+
+export const indiceMateria = z.strictObject({
+  titulo: texto,
+  materia,
+  temario: z.array(texto),
+});
+
+export const recurso = z.strictObject({
+  id: texto,
+  titulo: texto,
+  proveedor: texto,
+  tema: texto,
+  materia: materia.optional(),
+  camino: camino.optional(),
+  gratis: z.boolean(),
+  certificado: z.enum(['gratis', 'de pago', 'sin certificado']),
+  duracion: texto,
+  idioma: texto,
+  fecha_limite: z.iso.date().optional(),
+  url,
+  comprobado_el: z.iso.date(),
+});
+
+export const noticia = z.strictObject({
+  titulo: texto,
+  fuente: texto,
+  fecha: z.iso.datetime({ offset: true }),
+  categoria: z.enum(['ia', 'tecnologia', 'ciberseguridad', 'cursos', 'mexico-latam']),
+  resumen: texto,
+  url,
+  tambien_en: z.array(z.object({ fuente: texto, url })),
+  relevancia: z.number().nonnegative(),
+});

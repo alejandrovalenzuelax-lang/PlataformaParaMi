@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../disenos/Base.astro';
+
+const ejemplos = await getCollection('materias', ({ data }) => 'orden' in data);
+---
+
+<Base titulo="Materias">
+  <ul class="max-w-lectura divide-y divide-borde border-y border-borde">
+    {ejemplos.map(({ id, data }) => (
+      <li>
+        <a href={`/materias/${id}/`} class="flex min-h-toque items-center gap-3 py-3 text-acento underline underline-offset-4">
+          <span class="text-sm text-secundario">{data.materia}</span>
+          {data.titulo}
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

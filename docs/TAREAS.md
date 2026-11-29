@@ -21,7 +21,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 ## Codex — la plataforma (cola larga, en orden)
 
 ### P-01 · Esqueleto del proyecto
-- **Estado:** pendiente · **bloquea a casi todo; hazla primero**
+- **Estado:** en revisión · **bloquea a casi todo; hazla primero**
 - **Hecho cuando:**
   - Astro (última estable) con MDX, React y Tailwind; TypeScript estricto.
   - `src/content.config.ts` con las colecciones `materias`, `ruta`, `recursos` y `noticias`, y el esquema Zod de `ARQUITECTURA.md` §4.
