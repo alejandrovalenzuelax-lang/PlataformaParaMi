@@ -1,0 +1,24 @@
+---
+import Base from '../disenos/Base.astro';
+
+const respuestas = ['Otra vez', 'Difícil', 'Bien', 'Fácil'];
+---
+
+<Base titulo="Repasar">
+  <section data-repaso class="max-w-lectura">
+    <p data-total-repaso role="status" class="text-secundario"></p>
+    <div data-tarjeta-repaso hidden class="mt-6 rounded-control border border-borde bg-superficie p-5">
+      <h2 data-frente-repaso tabindex="-1" class="text-xl font-semibold"></h2>
+      <p data-reverso-repaso hidden class="mt-3 whitespace-pre-wrap"></p>
+      <button type="button" data-voltear-repaso class="mt-4 min-h-toque rounded-control bg-seleccion px-3 font-semibold text-acento">Mostrar respuesta</button>
+      <div data-respuestas-repaso hidden class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {respuestas.map((respuesta) => <button type="button" data-calificacion={respuesta} class="min-h-toque rounded-control border border-borde px-2 hover:underline">{respuesta}</button>)}
+      </div>
+      <p data-error-repaso role="status" class="mt-3 text-sm text-secundario"></p>
+    </div>
+    <a href="/materias/" class="mt-4 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Ir a Materias</a>
+    <noscript><p>Activa JavaScript para ver las tarjetas guardadas en tu navegador.</p></noscript>
+  </section>
+</Base>
+
+<script src="../scripts/repasar.ts"></script>

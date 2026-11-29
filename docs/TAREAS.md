@@ -42,7 +42,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** al seleccionar texto en una lección aparece "Subrayar / Nota"; se guarda en IndexedDB con un ancla estable al párrafo; los subrayados se vuelven a pintar al abrir; panel lateral con las notas de la lección; página `/apuntes` con todas las notas, búsqueda y filtro por materia; exportar a Markdown. Pruebas de la lógica de anclas.
 
 ### P-04 · Progreso y repaso espaciado
-- **Estado:** pendiente · depende de P-02
+- **Estado:** en curso (codex) · depende de P-02
 - **Hecho cuando:** se marca una lección como vista y su porcentaje; `<Pregunta>` registra aciertos; `<Tarjetas>` entra a FSRS (`ts-fsrs`); página `/repasar` con las tarjetas de hoy (Otra vez / Difícil / Bien / Fácil). Pruebas de la lógica.
 
 ### P-05 · Búsqueda
