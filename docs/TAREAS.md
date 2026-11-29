@@ -62,7 +62,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `.github/workflows/noticias.yml` corre cada 6 horas y a mano, hace commit solo si hubo cambios y borra archivos de más de 30 días; página `/noticias` con pestañas por categoría, tarjetas (título, fuente, fecha, resumen, "también en", "Leer en la fuente"), guardar y "convertir en apunte"; vacía y error bien resueltos.
 
 ### P-09 · Cursos gratis y becas
-- **Estado:** pendiente · depende de P-01
+- **Estado:** en revisión · depende de P-01
 - **Hecho cuando:** esquema de `recursos.json` (proveedor, tema, materia o camino, gratis, certificado, duración, idioma, fecha límite, url, comprobado_el); página `/cursos` con filtros; aviso de los que vencen en 14 días; las convocatorias de Becas Santander se agregan a mano o con un script que solo lee la página pública de convocatorias. Mínimo 30 recursos reales y comprobados.
 
 ### P-10 · Inicio

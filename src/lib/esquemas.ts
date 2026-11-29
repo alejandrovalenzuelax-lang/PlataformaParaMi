@@ -29,6 +29,7 @@ export const recurso = z.strictObject({
   id: texto,
   titulo: texto,
   proveedor: texto,
+  tipo: z.enum(['curso', 'modulo', 'beca']).optional(),
   tema: texto,
   materia: materia.optional(),
   camino: camino.optional(),
