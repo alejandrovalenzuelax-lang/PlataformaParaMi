@@ -1,0 +1,91 @@
+---
+titulo: "Heurísticas de usabilidad y pruebas con usuarios"
+materia: FA05
+orden: 3
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Aplicar las heurísticas de Nielsen para detectar problemas evidentes antes de probar con usuarios.
+  - Diseñar y moderar una sesión de prueba de usabilidad con 5 personas.
+  - Priorizar hallazgos y preparar una entrega clara para desarrollo (handoff).
+fuentes:
+  - titulo: "10 Usability Heuristics for User Interface Design"
+    autor: "Jakob Nielsen, Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+  - titulo: "Why You Only Need to Test with 5 Users"
+    autor: "Jakob Nielsen, Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+---
+
+Tu interfaz te parece obvia porque tú la diseñaste. En cuanto se la pones enfrente a alguien que nunca la ha visto, aparecen botones que nadie nota, mensajes de error crípticos y pasos redundantes.
+
+## Evaluación heurística rápida
+
+Antes de citar usuarios, revisa tu prototipo contra las heurísticas clave de Jakob Nielsen:
+1. **Visibilidad del estado del sistema:** el usuario siempre sabe qué pasó (guardado, cargando, error).
+2. **Coincidencia con el mundo real:** palabras claras en español común, no jerga técnica interna.
+3. **Control y libertad:** deshacer, cancelar y volver atrás sin perder trabajo.
+4. **Prevención de errores:** confirmar acciones destructivas y validar antes de enviar.
+5. **Consistencia y estándares:** un mismo botón o color significa lo mismo en todas las pantallas.
+
+<Clave>No necesitas un laboratorio caro: 5 usuarios reales suelen revelar alrededor del 80% de los problemas graves de usabilidad.</Clave>
+
+## Cómo correr una prueba con usuarios sin arruinarla
+
+- **Prepara 3 tareas realistas** (ejemplo: *"Encuentra un curso gratis de Python que dé certificado"*), nunca digas *"Haz clic en el filtro de arriba"*.
+- **Pide pensar en voz alta** y aclara que estás probando el prototipo, no a la persona.
+- **Guarda silencio cuando duden:** ese silencio de 5 segundos es justo el hallazgo que buscabas.
+- **Mide tres cosas simples:** tasa de éxito, tiempo aproximado y dónde hubo errores o retrocesos.
+
+<Cuidado>Si explicas cómo usar la pantalla durante la prueba, invalidas el resultado: en producción no estarás junto al usuario para darle pistas.</Cuidado>
+
+## Iterar y entregar a desarrollo (*handoff*)
+
+Clasifica los hallazgos en **críticos** (impiden completar la tarea), **importantes** (causan confusión) y **menores**. Corrige primero los críticos, vuelve a probar y entrega a desarrollo especificando tokens (colores, espacios, tipografía), comportamiento en 320 px y estados de error.
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Intervenir de inmediato y señalarle el botón correcto",
+    "Anotar dónde dudó y esperar unos segundos para observar qué intenta hacer",
+    "Cambiar la tarea por una más fácil",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ayudar oculta el problema real de diseño.",
+    "Correcto: observar qué espera encontrar el usuario te dice cómo rediseñarlo.",
+    "Saltar la tarea elimina justo la evidencia más valiosa.",
+  ]}
+>
+  Durante una prueba de usabilidad, el participante busca durante 10 segundos cómo guardar un apunte y no encuentra el botón. ¿Qué debes hacer?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Visibilidad del estado del sistema",
+    "Diseño minimalista extremo",
+    "Decoración consistente",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: mostrar 'Guardado' o 'Error al guardar' informa en todo momento qué ocurrió.",
+    "Ocultar retroalimentación empeora la usabilidad.",
+    "La estética por sí sola no informa el estado de una acción.",
+  ]}
+>
+  Un botón "Exportar respaldo" no muestra ningún mensaje al hacer clic y el usuario no sabe si funcionó. ¿Qué heurística de Nielsen se incumple?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cuántos usuarios bastan para una ronda de pruebas?", reverso: "Alrededor de 5 usuarios del perfil real suelen revelar ~80% de los fallos principales." },
+  { frente: "¿Qué es la heurística 'Visibilidad del estado del sistema'?", reverso: "Informar siempre al usuario qué está pasando con retroalimentación clara y oportuna." },
+  { frente: "¿Qué se entrega en un buen handoff a desarrollo?", reverso: "Tokens de color/espacio/tipografía, pantallas responsivas (320 px a escritorio) y estados vacío/error/foco." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="articulo" proveedor="Nielsen Norman Group" gratis certificado="no" duracion="10 min" idioma="en" url="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/">
+  Por qué bastan 5 usuarios para detectar la mayoría de fallos de usabilidad
+</Recurso>
