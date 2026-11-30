@@ -68,20 +68,36 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** esquema de `recursos.json` (proveedor, tema, materia o camino, gratis, certificado, duración, idioma, fecha límite, url, comprobado_el); página `/cursos` con filtros; aviso de los que vencen en 14 días; las convocatorias de Becas Santander se agregan a mano o con un script que solo lee la página pública de convocatorias. Mínimo 30 recursos reales y comprobados.
 
 ### P-10 · Inicio
-- **Estado:** en revisión · depende de P-04, P-08 y P-09
+- **Estado:** hecha · depende de P-04, P-08 y P-09
 - **Hecho cuando:** lo de `VISION.md` §3: siguiente lección, tarjetas de hoy, 5 noticias, cursos que vencen, racha y avance.
 
 ### P-11 · Ajustes y respaldo
-- **Estado:** en revisión · depende de P-03 y P-04
+- **Estado:** hecha · depende de P-03 y P-04
 - **Hecho cuando:** exportar e importar todo (JSON), borrar datos, tema claro/oscuro/sistema, "Reducir movimiento".
 
 ### P-12 · Contenido FO19 · Analítica e inteligencia de negocios
-- **Estado:** en revisión · depende de P-02 y H-01
+- **Estado:** hecha · depende de P-02 y H-01
 - **Hecho cuando:** temario de la materia y sus lecciones según `GUIA-LECCIONES.md`, con un tablero interactivo sobre datos abiertos reales (INEGI o datos.gob.mx).
 
 ### P-13 · Páginas de la ruta
-- **Estado:** en revisión · depende de A-01
+- **Estado:** hecha · depende de A-01
 - **Hecho cuando:** `/ruta` muestra los cuatro caminos de `docs/RUTA.md` con sus etapas y el avance de cada lección; `/ruta/<camino>/<lección>` usa el mismo `Leccion.astro` que las materias (tabla de contenido, avance de lectura, fuentes, "Siguiente", anotaciones y repaso). Prueba e2e que abra una lección de `src/content/ruta/seguridad/`.
+
+### P-14 · Vista previa segura del editor web (toma #14)
+- **Estado:** pendiente · Gemini no tiene tokens; trabaja en la rama de #14 (`gemini/G-04-interactivos-fp26`)
+- **Hecho cuando:** la vista previa del editor ya no usa `srcdoc` (hereda la CSP del sitio y el código de Howard no corre). En su lugar, `public/vista-previa.html` con su script en `public/vista-previa.js`, que escucha `message`, comprueba `event.source === window.parent` y escribe el documento recibido. En `public/_headers`, una regla para `/vista-previa.html` que reemplaza la CSP general (`! Content-Security-Policy`) por `default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'`, sin `connect-src`. El componente usa `<iframe src="/vista-previa.html" sandbox="allow-scripts">` y envía `{html, css, js}` con `postMessage`. Prueba e2e: un script escrito en el editor corre dentro del iframe y `parent.document` lanza error. Como el servidor de vista previa no lee `_headers`, la prueba inyecta esa CSP igual que `csp.spec.ts`.
+
+### P-15 · Accesibilidad automática
+- **Estado:** pendiente
+- **Hecho cuando:** `@axe-core/playwright` recorre todas las páginas de `dist/` (como `csp.spec.ts`), en claro y en oscuro y a 320 px, y falla con cualquier violación `serious` o `critical`. Se corrige todo lo que salga. Cubre parte de C-04.
+
+### P-16 · Presupuesto de rendimiento en la CI
+- **Estado:** pendiente
+- **Hecho cuando:** un script sobre `dist/` suma el JS que carga cada página de lección (lo que referencia su HTML, sin `three`) y falla si pasa de 150 KB comprimido (`ARQUITECTURA.md` §8). Además, Lighthouse CI corre en la CI sobre el inicio, una lección y `/noticias` con mínimo 90 en rendimiento y accesibilidad en perfil móvil (`VISION.md`). Todo gratis y sin servicios externos de pago.
+
+### P-17 · Mantenimiento de recursos
+- **Estado:** pendiente
+- **Hecho cuando:** `npm run recursos` revisa `src/content/recursos.json`: los que ya vencieron (`fecha_limite` pasada), los que no se comprueban hace más de 90 días (`comprobado_el`) y los enlaces que no responden (con tiempo límite y User-Agent genérico). Un workflow semanal (`.github/workflows/recursos.yml`, solo `issues: write`) abre o actualiza un Issue con la lista. No modifica el archivo: los cambios entran por PR. Lógica en `src/lib/` con prueba.
 
 ## Gemini — diseño, interactivos y contenido visual
 
@@ -126,7 +142,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 | A-01 | `docs/RUTA.md`: los cuatro caminos (fundamentos, fullstack, ML, seguridad), en orden, con lecciones, proyectos puente y recursos gratuitos comprobados | hecha |
 | A-02 | Contenido FP25 · Ingeniería de software, con ejemplos de los proyectos de Howard (requisitos, arquitectura, pruebas) | pendiente · depende de P-02 y H-01 |
 | A-03 | Revisión de seguridad: CSP, `sandbox` del editor de G-04, el recolector (solo fuentes de la lista, tope de tamaño, texto de feed como dato) | pendiente · depende de P-07 y G-04 |
-| A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | en curso (claude) · 01, 02 y 04 en revisión; faltan 03, 05 y 06 |
+| A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | en curso (claude) · 01, 02 y 04 hechas; faltan 03, 05 y 06 |
 | R-01 | Revisar cada PR de Codex, Gemini y Copilot | continua |
 | A-05 | Lecciones de fundamentos 01 a 07 de `docs/RUTA.md` (etapa 1: terminal, Git, matemáticas discretas, Python) | pendiente · depende de A-01 |
 
