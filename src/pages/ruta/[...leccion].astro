@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import Leccion from '../../componentes/leccion/Leccion.astro';
+import { componentesLeccion } from '../../componentes/leccion/mdx';
+import { caminos, leccionesDeCamino } from '../../lib/ruta';
+
+export async function getStaticPaths() {
+  const lecciones = await getCollection('ruta');
+
+  return caminos.flatMap(({ clave, titulo }) => {
+    const ordenadas = leccionesDeCamino(lecciones, clave);
+    return ordenadas.map((entrada, indice) => {
+      const proxima = ordenadas[indice + 1];
+      return {
+        params: { leccion: entrada.id },
+        props: {
+          entrada,
+          indice: { url: `/ruta/#${clave}`, titulo },
+          siguiente: proxima && { url: `/ruta/${proxima.id}/`, titulo: proxima.data.titulo },
+        },
+      };
+    });
+  });
+}
+
+const { entrada, indice, siguiente } = Astro.props;
+const { Content, headings } = await render(entrada);
+---
+
+<Leccion id={`ruta/${entrada.id}`} data={entrada.data} encabezados={headings} {indice} {siguiente}>
+  <Content components={componentesLeccion} />
+</Leccion>

@@ -1,0 +1,88 @@
+---
+titulo: "Fuentes y calidad de datos"
+materia: FO19
+orden: 3
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Elegir una fuente acorde con formato, cobertura y permisos."
+  - "Distinguir faltantes, duplicados e inconsistencias de valores válidos."
+  - "Verificar la granularidad antes de sumar datos abiertos."
+fuentes:
+  - titulo: "Diccionario y estructura de los resultados por localidad"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf"
+  - titulo: "Herramientas de generación de perfiles de datos"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-query/data-profiling-tools"
+  - titulo: "Términos de uso de la información"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/inegi/terminos.html"
+---
+
+Abres el CSV de Aguascalientes y ves nombres repetidos. Hay una fila para el estado, totales por municipio y datos por localidad. Una suma rápida de todas las filas daría una cifra inflada.
+
+<Imagen src="/imagenes/fo19/03-fuentes-y-calidad.png"
+        alt="Identificar. Entidad, municipio, localidad. Perfilar. Tipos, vacíos y claves. Conciliar. Comparar con total estatal"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Qué aporta cada fuente
+
+| Fuente | Qué resuelve | Qué revisar |
+| --- | --- | --- |
+| Base transaccional | Registra movimientos, como cada venta | Permisos, claves y cambios de esquema |
+| Hoja de cálculo o CSV | Permite compartir y revisar un corte | Separador, codificación y ceros iniciales |
+| API | Entrega datos por consultas acordadas | Paginación, cuotas y versión |
+| Datos abiertos | Permiten reutilizar series o cortes públicos | Diccionario, cobertura, corte y términos de uso |
+
+En ITER, el diccionario de INEGI explica campos, niveles geográficos y valores marcados con asteriscos para proteger la confidencialidad. Para el tablero solo se toman totales de municipios: entidad `01`, localidad `0000` y municipio distinto de `000`. La fila estatal queda disponible para comprobar las sumas.
+
+## Tres controles antes de publicar
+
+- **Completitud.** Cuenta registros sin un campo necesario. El cero es un valor y el faltante indica que no se dispone de uno; registra ambos por separado.
+- **Unicidad.** Usa la clave geográfica completa para detectar duplicados. Buscar duplicados por nombre puede confundir municipios homónimos.
+- **Exactitud y consistencia.** Contrasta el corte y las unidades con el diccionario. Después cruza los totales con una referencia oficial. Un campo de tipo entero puede contener un entero incorrecto.
+
+<Cuidado>Las hojas de cálculo pueden convertir la clave 01001 en el número 1001. Importa identificadores como texto.</Cuidado>
+
+Abre el diccionario y busca `POBTOT` y `TVIVHAB`. Escribe su unidad de medida y cómo marcarías un dato faltante en un reporte. Luego explica por qué una fila de localidad y un total municipal pueden coexistir sin ser duplicados.
+
+{/* VERIFICAR: Confirmar el minuto exacto de una demostración de descarga de ITER y lectura del diccionario. */}
+
+## Práctica
+
+<Pregunta opciones={["Todas las filas del archivo","Solo la fila estatal","Un total por municipio"]} correcta={2}
+          explicacion={["Mezcla niveles y cuenta población más de una vez.","Da el total de control, pero no permite comparar municipios.","Las filas de totales municipales tienen el mismo grano."]}>
+  ¿Qué filas se comparan en el tablero?
+</Pregunta>
+
+<Pregunta opciones={["Conservarlo como ausente con su motivo","Cambiarlo por cero","Copiar el valor de otra localidad"]} correcta={0}
+          explicacion={["Preserva la diferencia entre falta de dato y valor real.","Cero implica que se observó un conteo nulo.","La sustitución produciría un dato sin respaldo."]}>
+  ¿Cómo tratar un dato suprimido para confidencialidad?
+</Pregunta>
+
+<Pregunta opciones={["Nombre del municipio","Clave de entidad más clave de municipio, como texto","Población total"]} correcta={1}
+          explicacion={["Puede repetirse o cambiar de escritura.","Identifica el municipio sin perder ceros iniciales.","Dos municipios pueden tener el mismo conteo."]}>
+  ¿Qué campo puede funcionar como clave municipal?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "granularidad", frente: "¿Qué describe la granularidad?", reverso: "Lo que representa cada fila." },
+  { id: "completitud", frente: "¿Qué comprueba la completitud?", reverso: "Que estén los campos y las filas necesarios para el análisis." },
+  { id: "unicidad", frente: "¿Cómo detectar duplicados municipales?", reverso: "Buscar varias filas para la misma clave al grano esperado." },
+  { id: "conciliar", frente: "¿Para qué sirve la fila estatal?", reverso: "Para contrastar las sumas municipales sin contabilizarla de nuevo." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf">Diccionario y estructura de los resultados por localidad</Recurso>
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-query/data-profiling-tools">Herramientas de generación de perfiles de datos</Recurso>
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/inegi/terminos.html">Términos de uso de la información</Recurso>

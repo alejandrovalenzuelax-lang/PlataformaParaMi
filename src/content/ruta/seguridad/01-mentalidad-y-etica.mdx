@@ -1,0 +1,99 @@
+---
+titulo: "Pensar como atacante, actuar con permiso"
+ruta: seguridad
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Explicar la tríada confidencialidad, integridad y disponibilidad con ejemplos propios.
+  - Aplicar las cuatro preguntas del modelado de amenazas a un sistema pequeño.
+  - Distinguir una prueba de seguridad autorizada de un delito.
+fuentes:
+  - titulo: "Threat Modeling Manifesto"
+    autor: "Zoe Braiterman, Adam Shostack y otros"
+    url: "https://www.threatmodelingmanifesto.org/"
+  - titulo: "Código Penal Federal, artículos 211 bis 1 a 211 bis 7"
+    autor: "Cámara de Diputados del H. Congreso de la Unión"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+  - titulo: "OWASP Top 10:2025"
+    autor: "OWASP Foundation"
+    url: "https://owasp.org/Top10/2025/"
+---
+
+{/* VERIFICAR: falta una imagen real para el gancho y un video de apoyo comprobado. */}
+
+Imagina que publicas el sitio de una cafetería y en el formulario de pedidos cambias `pedido=41` por `pedido=42` en la dirección. Si aparece el pedido de otra persona, con su nombre y su teléfono, acabas de encontrar una falla real. Quien piensa en seguridad no se pregunta solo "¿funciona?", sino "¿qué pasa si alguien lo usa como no lo pensé?".
+
+## Qué se protege: la tríada CIA
+
+Casi todo problema de seguridad rompe una de estas tres propiedades:
+
+| Propiedad | Significa | Se rompe cuando… |
+|---|---|---|
+| **Confidencialidad** | Solo quien debe ve la información | Un desconocido lee los pedidos de otros clientes |
+| **Integridad** | Nadie la cambia sin permiso | Alguien modifica el precio de un producto desde el navegador |
+| **Disponibilidad** | Está ahí cuando se necesita | El sitio se cae el día de la promoción |
+
+<Clave>Antes de hablar de herramientas, pregunta qué propiedad estás protegiendo y para quién.</Clave>
+
+## Modelar amenazas en cuatro preguntas
+
+El modelado de amenazas suena complicado, pero se resume en cuatro preguntas:
+
+1. **¿En qué estamos trabajando?** Dibuja el sistema: el navegador, el servidor, la base de datos y por dónde viajan los datos.
+2. **¿Qué puede salir mal?** Recorre cada flecha del dibujo y piensa en la tríada: ¿alguien puede leer, cambiar o tirar lo que pasa por ahí?
+3. **¿Qué vamos a hacer al respecto?** Para cada riesgo: corregirlo, reducirlo, aceptarlo conscientemente o quitar esa función.
+4. **¿Lo hicimos suficientemente bien?** Prueba que la defensa funciona; no basta con creerlo.
+
+Hazlo en 15 minutos con papel antes de programar algo nuevo. Esta misma plataforma lo hizo: el texto de las noticias se trata como dato no confiable porque la respuesta a la pregunta 2 fue "un feed puede traer HTML o instrucciones maliciosas".
+
+## Permiso o delito
+
+La diferencia entre un hacker ético y un delincuente no es la técnica: es el **permiso**. En México, el Código Penal Federal castiga a quien, sin autorización, conozca o copie información de un sistema protegido por algún mecanismo de seguridad (artículo 211 bis 1), y las penas suben si el sistema es del Estado o de una institución financiera.
+
+Por eso, antes de probar cualquier cosa:
+
+- **Que sea tuyo** (tu computadora, tu app, un laboratorio local como OWASP Juice Shop) o que tengas **permiso por escrito** con su alcance: qué se puede probar, cuándo y cómo.
+- Las plataformas de práctica (picoCTF, TryHackMe, Web Security Academy) te dan ese permiso dentro de sus reglas.
+- Si encuentras una falla en un sitio ajeno sin buscarla, no la explotes ni la "compruebes" de más: repórtala por el canal del sitio (muchos publican un archivo `/.well-known/security.txt`).
+
+<Cuidado>"Solo estaba probando" no es una defensa. Sin autorización, entrar, copiar o modificar ya puede ser delito aunque no hagas daño.</Cuidado>
+
+## Pruébalo
+
+<Pregunta opciones={["Confidencialidad", "Integridad", "Disponibilidad"]} correcta={1}
+          explicacion={["La información no se filtra: lo que cambia es su contenido.", "Alguien modificó un dato sin permiso: se rompe la integridad.", "El sitio sigue en línea; el problema es que el dato es falso."]}>
+  Un usuario cambia el precio de un producto a $1 editando la petición en su navegador. ¿Qué propiedad se rompe?
+</Pregunta>
+
+<Pregunta opciones={["¿Qué herramienta usamos?", "¿Qué puede salir mal?", "¿Cuánto cuesta?"]} correcta={1}
+          explicacion={["Las herramientas vienen después; el modelado empieza por el sistema y sus riesgos.", "Es la segunda de las cuatro preguntas, después de entender en qué trabajamos.", "El costo importa al decidir qué hacer, pero no es una de las cuatro preguntas."]}>
+  Después de dibujar tu sistema, ¿qué pregunta toca en el modelado de amenazas?
+</Pregunta>
+
+<Pregunta opciones={["Sí, si no causas daño", "Solo si es un sitio pequeño", "No, sin autorización puede ser delito"]} correcta={2}
+          explicacion={["La ley castiga conocer o copiar información sin autorización, aunque no haya daño.", "El tamaño del sitio no cambia nada: lo que importa es el permiso.", "Correcto: el artículo 211 bis 1 castiga el acceso sin autorización a sistemas protegidos."]}>
+  ¿Puedes probar si el sitio de tu escuela tiene una inyección SQL "solo para ver"?
+</Pregunta>
+
+<Pregunta opciones={["Explotarla para demostrar que es real", "Publicarla en redes para presionar", "Reportarla por el canal del sitio sin explotarla"]} correcta={2}
+          explicacion={["Explotarla sin permiso es justo lo que la ley castiga.", "Publicarla antes de que la corrijan expone a los usuarios.", "La divulgación responsable da tiempo a corregir y te protege a ti."]}>
+  Notas por accidente que una página ajena muestra datos de otros usuarios. ¿Qué haces?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "Tríada CIA", reverso: "Confidencialidad, integridad y disponibilidad: las tres propiedades que protege la seguridad." },
+  { frente: "Las cuatro preguntas del modelado de amenazas", reverso: "¿En qué trabajamos? ¿Qué puede salir mal? ¿Qué haremos al respecto? ¿Lo hicimos suficientemente bien?" },
+  { frente: "Qué separa al hacker ético del delincuente", reverso: "El permiso: sistema propio o autorización por escrito con alcance definido." },
+  { frente: "Artículo 211 bis 1 del Código Penal Federal", reverso: "Castiga modificar, destruir, conocer o copiar sin autorización información de sistemas protegidos." },
+  { frente: "security.txt", reverso: "Archivo en /.well-known/ donde un sitio dice cómo reportarle una vulnerabilidad." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="guía" proveedor="Threat Modeling Manifesto" gratis={true} certificado="sin certificado" duracion="20 minutos" idioma="inglés" url="https://www.threatmodelingmanifesto.org/">Valores y principios del modelado de amenazas</Recurso>
+
+<Recurso tipo="estándar" proveedor="securitytxt.org" gratis={true} certificado="sin certificado" duracion="10 minutos" idioma="inglés" url="https://securitytxt.org/">Cómo funciona security.txt</Recurso>
+
+<Recurso tipo="laboratorio" proveedor="OWASP" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://owasp.org/www-project-juice-shop/">OWASP Juice Shop: una tienda vulnerable para practicar con permiso</Recurso>

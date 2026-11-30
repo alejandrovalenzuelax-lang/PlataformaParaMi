@@ -1,0 +1,93 @@
+---
+titulo: "Encontrar patrones en los datos"
+materia: FO19
+orden: 6
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Distinguir resumen, tendencia, segmento y cohorte."
+  - "Comparar población y viviendas con los filtros del tablero."
+  - "Interpretar una asociación sin atribuirle causalidad."
+fuentes:
+  - titulo: "Medidas de tendencia central"
+    autor: "NIST"
+    url: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+  - titulo: "Diagramas de dispersión"
+    autor: "NIST"
+    url: "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm"
+  - titulo: "Diccionario y estructura de los resultados por localidad"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf"
+---
+
+import TableroFo19 from '../../../componentes/interactivos/tablero-fo19/TableroFo19';
+
+¿El municipio más poblado también tiene más habitantes por vivienda habitada? Las dos preguntas usan los mismos registros, pero responden a necesidades distintas. Explora en qué cambia el orden antes de explicar el resultado.
+
+<Imagen src="/imagenes/fo19/06-analisis.png"
+        alt="Conteo. Personas o viviendas. Razón. Personas por vivienda. Corte. Aguascalientes en 2020"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Explora el tablero
+
+<TableroFo19 client:visible />
+
+1. Con todos los municipios, compara el primer lugar por población con el primer lugar por habitantes por vivienda habitada.
+2. Filtra el municipio de Aguascalientes. Registra sus conteos de población y viviendas y divide el primero entre el segundo.
+3. Quita el filtro. Explica por qué la razón estatal divide los dos totales. Promediar las once razones daría el mismo peso a cada municipio aunque tengan cantidades muy distintas de viviendas.
+
+La razón usa población total y viviendas habitadas de ITER. Lee su definición antes de compararla con un indicador oficial de ocupantes por vivienda particular.
+
+## Qué puedes afirmar con el corte
+
+La **media** suma y divide entre el número de observaciones. La **mediana** toma el centro después de ordenar. Si un municipio concentra una parte grande de la población, la media municipal sube y la mediana puede describir mejor el tamaño de un municipio típico. El rango resta el mínimo al máximo y da una primera medida de dispersión.
+
+Un **segmento** es un subconjunto definido por una característica, como municipios con menos de 50,000 habitantes en 2020. Una **cohorte** comparte un evento de entrada durante un periodo, como municipios que se sumaron a un programa en 2021. Una tendencia necesita varios cortes comparables, y seguir cohortes requiere observarlas a lo largo del tiempo.
+
+<Cuidado>Si población y viviendas suben juntas entre municipios, la asociación no demuestra que construir viviendas cause crecimiento poblacional.</Cuidado>
+
+Haz dos anotaciones: una comparación respaldada por el tablero y una pregunta que requiera incorporar otros años. Para esta última, explica cómo revisarías cambios de límites y definiciones.
+
+## Video de apoyo
+
+<Recurso tipo="video" proveedor="Khan Academy" gratis certificado="sin certificado" duracion="0:00 a 3:55" idioma="español"
+         url="https://es.khanacademy.org/math/math1/x89d82521517266d4%3Adata-dist/x89d82521517266d4%3Asummarizing-center/v/mean-median-and-mode">Calcular la media, la mediana y la moda paso a paso</Recurso>
+
+## Práctica
+
+<Pregunta opciones={["Sumando las once razones municipales","Con un promedio simple de las razones","Dividiendo la población estatal entre las viviendas habitadas del estado"]} correcta={2}
+          explicacion={["Las razones no son aditivas.","El promedio simple da el mismo peso a municipios con distinto número de viviendas.","Los totales definen la razón del conjunto."]}>
+  ¿Cómo calculas la razón estatal habitantes por vivienda?
+</Pregunta>
+
+<Pregunta opciones={["La mediana","La media","El máximo"]} correcta={0}
+          explicacion={["Usa la posición central, por lo que un extremo pesa menos.","La magnitud de todos los valores entra en la suma.","El máximo puede ser precisamente el extremo."]}>
+  ¿Qué medida suele resistir mejor un valor extremo?
+</Pregunta>
+
+<Pregunta opciones={["Una tendencia anual","Una comparación entre municipios en 2020","La causa de una diferencia observada"]} correcta={1}
+          explicacion={["Se requerirían varios años comparables.","Todos los municipios del tablero comparten el mismo corte.","Una comparación descriptiva no identifica causas."]}>
+  ¿Qué respalda el censo 2020 por sí solo?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "media", frente: "¿Cómo se calcula la media?", reverso: "Suma los valores y divide por la cantidad de observaciones." },
+  { id: "mediana", frente: "¿Cómo encuentras la mediana?", reverso: "Ordena y toma el centro, o promedia los dos del centro si la cantidad es par." },
+  { id: "cohorte", frente: "¿Qué define una cohorte?", reverso: "Un evento de entrada compartido en un periodo." },
+  { id: "razon", frente: "¿Cómo agregas razones de municipios con poblaciones distintas?", reverso: "Suma numeradores y denominadores por separado y divide las dos sumas." },
+  { id: "corte", frente: "¿Qué se necesita para hablar de tendencia?", reverso: "Varios cortes comparables con el mismo significado de las medidas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="NIST" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm">Medidas de tendencia central</Recurso>
+
+<Recurso tipo="lectura" proveedor="NIST" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm">Diagramas de dispersión</Recurso>
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf">Diccionario y estructura de los resultados por localidad</Recurso>

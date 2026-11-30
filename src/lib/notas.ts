@@ -21,7 +21,7 @@ interface BaseNotas extends DBSchema {
   };
 }
 
-async function abrir() {
+export async function abrir() {
   return openDB<BaseNotas>('plataforma-para-mi-notas', 1, {
     upgrade(base) {
       base.createObjectStore('notas', { keyPath: 'id' }).createIndex('leccion', 'leccion');

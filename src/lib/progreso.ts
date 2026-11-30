@@ -1,5 +1,6 @@
 import { openDB } from 'idb';
 import type { DBSchema } from 'idb';
+import { diaLocal } from './inicio';
 import type { Calificacion, ContenidoTarjeta, Tarjeta } from './repaso';
 
 type Progreso = {
@@ -25,18 +26,21 @@ interface BaseEstudio extends DBSchema {
     value: Tarjeta;
     indexes: { vencimiento: Date };
   };
+  /** Un registro por día de México en que hubo estudio; sirve para la racha. */
+  dias: { key: string; value: { fecha: string } };
 }
 
 let conexion: ReturnType<typeof openDB<BaseEstudio>> | undefined;
 
-function abrirBase() {
-  conexion ??= openDB<BaseEstudio>('plataforma-para-mi', 2, {
+export function abrirBase() {
+  conexion ??= openDB<BaseEstudio>('plataforma-para-mi', 3, {
     upgrade(base, version) {
       if (version < 1) base.createObjectStore('progreso', { keyPath: 'leccion' });
       if (version < 2) {
         base.createObjectStore('respuestas', { keyPath: 'id' });
         base.createObjectStore('tarjetas', { keyPath: 'id' }).createIndex('vencimiento', 'estado.dueAt');
       }
+      if (version < 3) base.createObjectStore('dias', { keyPath: 'fecha' });
     },
     blocking() {
       void conexion?.then((base) => base.close());
@@ -47,6 +51,21 @@ function abrirBase() {
     throw error;
   });
   return conexion;
+}
+
+async function registrarDia(ahora = new Date()) {
+  const base = await abrirBase();
+  await base.put('dias', { fecha: diaLocal(ahora) });
+}
+
+export async function leerDiasEstudio() {
+  const base = await abrirBase();
+  return (await base.getAllKeys('dias')).map(String);
+}
+
+export async function leerRegistrosProgreso() {
+  const base = await abrirBase();
+  return base.getAll('progreso');
 }
 
 export async function leerAvance() {
@@ -70,6 +89,7 @@ export async function guardarAvance(leccion: string, porcentaje: number) {
   const anterior = await transaccion.store.get(leccion);
   await transaccion.store.put(actualizarAvance(anterior, leccion, porcentaje, new Date()));
   await transaccion.done;
+  await registrarDia();
 }
 
 export async function registrarRespuesta(leccion: string, pregunta: string, correcta: boolean) {
@@ -83,6 +103,7 @@ export async function registrarRespuesta(leccion: string, pregunta: string, corr
     intentos: (respuesta?.intentos ?? 0) + 1,
   });
   await transaccion.done;
+  await registrarDia();
 }
 
 export async function registrarTarjetas(leccion: string, nuevas: ContenidoTarjeta[]) {
@@ -117,4 +138,5 @@ export async function calificarTarjeta(tarjeta: Tarjeta, calificacion: Calificac
     await transaccion.store.put(programarTarjeta(actual, calificacion, ahora));
   }
   await transaccion.done;
+  await registrarDia(ahora);
 }

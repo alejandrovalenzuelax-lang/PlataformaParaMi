@@ -53,21 +53,5 @@ const descripcion = indice ? await render(indice) : undefined;
 </Base>
 
 <script>
-  import { leerAvance } from '../../../lib/progreso';
-
-  async function mostrarAvance() {
-    try {
-      const avance = await leerAvance();
-      for (const indicador of document.querySelectorAll<HTMLElement>('[data-progreso]')) {
-        indicador.textContent = `Avance: ${avance.get(indicador.dataset.progreso ?? '') ?? 0} %`;
-      }
-    } catch {
-      // El listado se puede usar sin IndexedDB.
-      for (const indicador of document.querySelectorAll<HTMLElement>('[data-progreso]')) {
-        indicador.textContent = 'Avance no disponible';
-      }
-    }
-  }
-
-  window.addEventListener('pageshow', mostrarAvance);
+  import '../../../scripts/avance-lecciones';
 </script>
