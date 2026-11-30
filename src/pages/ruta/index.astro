@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../disenos/Base.astro';
+import { caminos, leccionesDeCamino, leerEtapas, leerPlan } from '../../lib/ruta';
+import rutaMd from '../../../docs/RUTA.md?raw';
+
+// docs/RUTA.md es la fuente del plan: etapas y lecciones planeadas de cada camino.
+const etapas = leerEtapas(rutaMd);
+const lecciones = await getCollection('ruta');
+---
+
+<Base titulo="Ruta">
+  <p class="max-w-lectura text-secundario">
+    Cuatro caminos para tener bases fuertes, que avanzan junto con la carrera en cuatro etapas.
+  </p>
+
+  {caminos.map(({ clave, titulo, descripcion }) => {
+    const escritas = leccionesDeCamino(lecciones, clave);
+    const plan = leerPlan(rutaMd, clave);
+    const planeadas = new Set(plan.map(({ orden }) => orden));
+    const sueltas = escritas.filter(({ data }) => !planeadas.has(data.orden));
+    return (
+      <section id={clave} class="mt-8 max-w-lectura" aria-labelledby={`camino-${clave}`}>
+        <h2 id={`camino-${clave}`} class="text-xl font-semibold">{titulo}</h2>
+        <p class="mt-1 text-sm text-secundario">{descripcion}</p>
+
+        {etapas.map((etapa) => {
+          const delaEtapa = plan.filter(({ etapa: numero }) => numero === etapa.numero);
+          if (!delaEtapa.length) return null;
+          return (
+            <div class="mt-4">
+              <h3 class="font-semibold">Etapa {etapa.numero} · {etapa.cuando}</h3>
+              <ul class="mt-2 divide-y divide-borde border-y border-borde">
+                {delaEtapa.map(({ orden, titulo: planeado, objetivo }) => {
+                  const leccion = escritas.find(({ data }) => data.orden === orden);
+                  return (
+                    <li class="py-3">
+                      {leccion
+                        ? <a href={`/ruta/${leccion.id}/`} class="font-medium text-acento underline underline-offset-4">{leccion.data.titulo}</a>
+                        : <span class="font-medium">{planeado}</span>}
+                      <p class="text-sm text-secundario">{objetivo}</p>
+                      {leccion
+                        ? <span class="text-sm text-secundario" data-progreso={`ruta/${leccion.id}`}>Avance: 0 %</span>
+                        : <span class="text-sm text-secundario">Próximamente</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+
+        {sueltas.length > 0 && (
+          <div class="mt-4">
+            <h3 class="font-semibold">Otras lecciones</h3>
+            <ul class="mt-2 divide-y divide-borde border-y border-borde">
+              {sueltas.map(({ id, data }) => (
+                <li class="py-3">
+                  <a href={`/ruta/${id}/`} class="font-medium text-acento underline underline-offset-4">{data.titulo}</a>
+                  <span class="block text-sm text-secundario" data-progreso={`ruta/${id}`}>Avance: 0 %</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    );
+  })}
+</Base>
+
+<script>
+  import '../../scripts/avance-lecciones';
+</script>

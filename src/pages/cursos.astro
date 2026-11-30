@@ -63,6 +63,7 @@ const formato = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone
       const area = materia ?? (camino && grupos[camino]);
       return (
         <li
+          id={`recurso-${recurso.id}`}
           data-recurso
           data-tipo={tipo}
           data-proveedor={proveedor}

@@ -1,0 +1,93 @@
+---
+titulo: "Diseñar un tablero que responda una pregunta"
+materia: FO19
+orden: 7
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Elegir gráficas según la comparación que importa."
+  - "Redactar una conclusión con unidad, lugar, corte y límite."
+  - "Verificar escala, filtros y acceso con teclado."
+fuentes:
+  - titulo: "Tipos de visualizaciones"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-visualizations-overview"
+  - titulo: "Introducción a los paneles de Power BI"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-bi/create-reports/service-dashboards"
+  - titulo: "Diccionario y estructura de los resultados por localidad"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf"
+---
+
+import TableroFo19 from '../../../componentes/interactivos/tablero-fo19/TableroFo19';
+
+Dos gráficas muestran los mismos municipios. Una los ordena por nombre y otra por población. Si necesitas saber dónde se concentra la población, el orden puede ahorrarte revisar once cifras una por una.
+
+<Imagen src="/imagenes/fo19/07-visualizacion.png"
+        alt="Pregunta. Comparar municipios. Gráfica. Barras desde cero. Conclusión. Cifra, corte y límite"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Escoge la gráfica por lo que debe mostrar
+
+| Pregunta | Vista | Qué cuidar |
+| --- | --- | --- |
+| ¿Qué municipio tiene más población? | Barras ordenadas por conteo | Eje desde cero y etiquetas con valores |
+| ¿Cómo cambió una medida entre cortes? | Línea con periodos comparables | Fechas e intervalos visibles |
+| ¿Cómo se relacionan dos medidas? | Dispersión | Ejes con unidades y valores extremos |
+| ¿Cuánto dice la fuente para un municipio? | Tabla o cifra destacada | Valor exacto y fuente a la vista |
+
+Para este corte, un resumen identifica el indicador y el territorio. Las barras permiten comparar municipios en la misma escala. Al filtrar uno, la escala conserva el mayor valor del conjunto para que la barra mantenga su significado. Al cambiar de indicador cambia la unidad.
+
+## Revisa el tablero con una pregunta concreta
+
+<TableroFo19 client:visible />
+
+Selecciona **Viviendas habitadas**, recorre los controles con Tab y elige un municipio con las flechas. Verifica si puedes leer el valor actualizado sin depender de la barra. Cambia a población y escribe una conclusión de una línea que diga **qué**, **dónde** y **cuándo**. Ejemplo: el municipio de Aguascalientes registró 948,990 personas en el Censo 2020. Completa con una decisión que esa cifra pueda orientar y con la información que todavía necesitarías.
+
+<Clave>Diseña la vista alrededor de la pregunta. Deja a la vista la unidad, el periodo, la fuente y el filtro activo.</Clave>
+
+Para la entrega del proyecto adjunta el modelo estrella, la receta ETL y una nota sobre confidencialidad y límites del corte. Prueba la lectura con teclado y revisa que las conclusiones sobrevivan a una impresión sin color.
+
+## Video de apoyo
+
+<Video youtube="VaOhNqNtGGE" inicio="8:02" fin="10:52"
+       titulo="Combinar una gráfica, una tarjeta y una tabla filtrable" canal="Kevin Stratvert (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Una línea que conecte sus nombres","Barras ordenadas desde cero","Un mapa cuyos colores no tengan leyenda"]} correcta={1}
+          explicacion={["Los nombres no forman una secuencia temporal.","Longitudes con una base común facilitan la comparación.","Sin leyenda no puedes interpretar los colores."]}>
+  ¿Qué gráfica ayuda a comparar conteos entre once municipios?
+</Pregunta>
+
+<Pregunta opciones={["Para que la longitud conserve el significado de la comparación","Para dar el mismo valor a todas las barras","Para ocultar la unidad del indicador"]} correcta={0}
+          explicacion={["Una escala estable permite comparar la misma cifra entre vistas.","Se conserva el significado, no la longitud de todos los valores.","La unidad sigue siendo indispensable."]}>
+  ¿Por qué mantener la escala al filtrar un municipio?
+</Pregunta>
+
+<Pregunta opciones={["Usar varios tonos del mismo color","Mostrar los valores solo al pasar el puntero","Mostrar etiquetas y valores y usar controles operables con teclado"]} correcta={2}
+          explicacion={["El color solo no permite recuperar el valor.","Deja fuera a quien usa teclado o no puede apuntar.","Proporciona la información y permite usar los filtros sin puntero."]}>
+  ¿Qué hace accesibles las barras del tablero?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "barras", frente: "¿Qué pregunta contestan bien las barras?", reverso: "Comparaciones de magnitud entre categorías." },
+  { id: "lineas", frente: "¿Cuándo conviene una línea?", reverso: "Cuando interesa cómo cambia una medida en periodos comparables." },
+  { id: "contexto", frente: "¿Qué información acompaña a una cifra?", reverso: "Unidad, lugar o grupo, periodo, fuente y filtro activo." },
+  { id: "contraste", frente: "¿Cómo evitar depender del color en una gráfica?", reverso: "Añadir etiquetas y valores, y dar acceso a la misma información con el teclado." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-visualizations-overview">Tipos de visualizaciones</Recurso>
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-bi/create-reports/service-dashboards">Introducción a los paneles de Power BI</Recurso>
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf">Diccionario y estructura de los resultados por localidad</Recurso>

@@ -1,0 +1,83 @@
+---
+titulo: "Datos para decidir"
+materia: FO19
+orden: 1
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Distinguir un dato de una interpretación y una acción."
+  - "Formular una pregunta de negocio con población, medida y periodo."
+  - "Asignar responsabilidades en un flujo de BI."
+fuentes:
+  - titulo: "¿Qué es Power BI?"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-bi/fundamentals/power-bi-overview"
+  - titulo: "Introducción a los paneles de Power BI"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-bi/create-reports/service-dashboards"
+---
+
+En una papelería frente a la escuela se acaba el papel antes de los exámenes. La dueña necesita decidir cuánto pedir para la próxima semana. Tiene tickets, un inventario y un calendario escolar. Cada fuente responde una parte de la pregunta.
+
+<Imagen src="/imagenes/fo19/01-datos-para-decidir.png"
+        alt="Dato. Tickets y existencias. Información. Ventas por día y horario. Decisión. Ajustar el siguiente pedido"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## De una observación a una decisión
+
+Un **dato** es un registro. “Cuatro paquetes a las 10:12” describe un ticket. La **información** organiza registros para responder una pregunta: por ejemplo, cuántos paquetes se vendieron cada mañana. El **conocimiento** incorpora el contexto para actuar. Si el pico coincide con las entregas escolares y el proveedor tarda dos días, la encargada puede hacer el pedido antes.
+
+Una decisión **operativa** ajusta el pedido del día. Una **táctica** cambia la frecuencia de compra durante el semestre. Una **estratégica** decide si abrir otra sucursal. Cada una requiere un periodo y un nivel de detalle distintos.
+
+## El ciclo de BI
+
+1. Acordar la decisión y la pregunta.
+2. Obtener datos, comprobar su calidad y preparar un modelo.
+3. Analizar el resultado, compartirlo con quien decide y registrar la acción.
+4. Medir qué pasó después y ajustar la pregunta si hace falta.
+
+La ingeniería de datos mantiene la extracción y las validaciones. El análisis define medidas y contrasta explicaciones. La persona responsable del negocio decide y aporta el contexto que los tickets omiten.
+
+<Clave>Una pregunta medible aclara qué se cuenta, dónde, cuándo y quién usará la respuesta.</Clave>
+
+Para el proyecto FO19, escribe una pregunta que el censo municipal de Aguascalientes pueda contestar con un solo corte. Por ejemplo, ¿en qué municipios se concentra la población de 2020? Anota qué otra fuente necesitarías para planear una ruta de servicio hoy.
+
+## Video de apoyo
+
+<Video youtube="VaOhNqNtGGE" inicio="0:00" fin="0:16"
+       titulo="Qué pasos se siguen para producir un informe" canal="Kevin Stratvert (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["¿Cómo vende la tienda?","¿Cuántos paquetes se venden cada mañana hábil en semanas de examen?","¿La tienda es popular?"]} correcta={1}
+          explicacion={["Falta el producto, el periodo y la medida.","Fija el producto, la medida y el periodo comparable.","Popularidad podría significar visitas, compras o satisfacción."]}>
+  ¿Cuál pregunta permite preparar el siguiente pedido?
+</Pregunta>
+
+<Pregunta opciones={["Ingeniería de datos","Encargada de tienda","Cliente"]} correcta={0}
+          explicacion={["Mantiene el flujo y sus validaciones.","La encargada conoce el proceso y usa el resultado para decidir.","El cliente genera eventos de compra."]}>
+  ¿Qué rol automatiza la carga de los tickets?
+</Pregunta>
+
+<Pregunta opciones={["Reordenar mañana","Revisar inventario a las 10","Abrir otra sucursal"]} correcta={2}
+          explicacion={["Es una decisión operativa de corto plazo.","Es una actividad operativa.","Cambia la capacidad y el alcance del negocio a largo plazo."]}>
+  ¿Cuál es un ejemplo de decisión estratégica?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "dato", frente: "¿Qué es un dato?", reverso: "Un registro de una observación o evento." },
+  { id: "informacion", frente: "¿Cómo se obtiene información de los tickets?", reverso: "Al organizarlos para responder una pregunta concreta." },
+  { id: "ciclo-bi", frente: "¿Qué ocurre después de comunicar un hallazgo?", reverso: "Se actúa, se mide el resultado y se ajusta la pregunta." },
+  { id: "pregunta", frente: "¿Qué precisa una pregunta medible?", reverso: "Medida, población o lugar, periodo y decisión." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-bi/fundamentals/power-bi-overview">¿Qué es Power BI?</Recurso>
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-bi/create-reports/service-dashboards">Introducción a los paneles de Power BI</Recurso>

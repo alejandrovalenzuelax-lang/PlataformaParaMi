@@ -1,0 +1,110 @@
+---
+titulo: "Tu primera línea de defensa eres tú"
+ruta: seguridad
+orden: 2
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - Elegir contraseñas según NIST SP 800-63B y guardarlas en un gestor.
+  - Activar un segundo factor y saber cuál resiste el phishing.
+  - Reconocer las señales de un correo o mensaje de phishing.
+fuentes:
+  - titulo: "NIST SP 800-63B-4: Authentication and Authenticator Management"
+    autor: "National Institute of Standards and Technology"
+    url: "https://pages.nist.gov/800-63-4/sp800-63b.html"
+  - titulo: "Secure Our World"
+    autor: "CISA"
+    url: "https://www.cisa.gov/secure-our-world"
+  - titulo: "Have I Been Pwned"
+    autor: "Troy Hunt"
+    url: "https://haveibeenpwned.com/"
+---
+
+{/* VERIFICAR: falta una imagen real para el gancho y un video de apoyo comprobado. */}
+
+La mayoría de las cuentas no se roban con una técnica sofisticada: se roban con una contraseña repetida que ya se filtró en otro sitio, o con un mensaje que te pide "confirmar tus datos". Si vas a cuidar los sistemas de otros, empieza por los tuyos.
+
+## Contraseñas: largo le gana a raro
+
+La guía del NIST (SP 800-63B, revisión 4) cambió lo que muchos creen sobre contraseñas:
+
+- **Largo:** si la contraseña es el único factor, al menos **15 caracteres**; si va con un segundo factor, al menos 8.
+- **Sin reglas de composición:** no se exige "una mayúscula, un número y un símbolo". Esas reglas producen contraseñas como `Verano2026!`, fáciles de adivinar.
+- **Sin cambios periódicos obligatorios:** solo se cambia cuando hay evidencia de que se filtró.
+- **Lista de bloqueo:** el sistema rechaza contraseñas comunes o filtradas.
+- **Gestores de contraseñas permitidos:** los sitios deben dejar pegar y autocompletar.
+
+Una frase de varias palabras al azar (`cactus lámpara órbita mezcal`) es larga y fácil de recordar. Pero lo mejor es no recordarlas: usa un **gestor de contraseñas** (Bitwarden o KeePassXC son gratuitos) con una contraseña distinta y aleatoria para cada sitio, y memoriza solo la del gestor.
+
+<Clave>Una contraseña única por sitio hace que una filtración en un lugar no abra todas tus cuentas.</Clave>
+
+## El segundo factor
+
+Un segundo factor pide algo más que la contraseña. No todos protegen igual:
+
+| Factor | Cómo funciona | Resiste phishing |
+|---|---|---|
+| Código por SMS | Te llega un número por mensaje | No: te lo pueden pedir o desviar tu línea |
+| App de códigos (TOTP) | Una app genera un número cada 30 segundos | No del todo: un sitio falso puede pedírtelo en el momento |
+| Llave de seguridad o *passkey* | El dispositivo firma solo para el sitio verdadero | Sí: no funciona en un dominio falso |
+
+Cualquier segundo factor es mucho mejor que ninguno. Actívalo primero en tu correo: quien controla tu correo puede restablecer casi todas tus demás cuentas.
+
+## Phishing: las señales
+
+Un mensaje de phishing intenta que hagas algo rápido sin pensar. Desconfía cuando hay:
+
+- **Urgencia o miedo:** "tu cuenta se cerrará hoy", "detectamos un cargo".
+- **Un enlace que no coincide:** el texto dice `banco.com.mx` pero el destino es otro dominio. En el celular, mantén presionado el enlace para ver a dónde va.
+- **Peticiones que nadie legítimo hace:** tu contraseña, el código que te llegó por SMS, tu NIP.
+- **Archivos inesperados:** un "comprobante" en `.zip` o un documento que pide habilitar macros.
+
+Ante la duda, no uses el enlace: entra tú escribiendo la dirección o llama al número oficial.
+
+<Cuidado>Ningún banco, escuela ni servicio serio te pedirá el código que te acaba de llegar. Si alguien te lo pide, es un intento de robo.</Cuidado>
+
+## Respaldos
+
+El ransomware cifra tus archivos y pide rescate. La defensa es aburrida y efectiva: respaldos frecuentes, al menos uno **fuera** de tu computadora (un disco que desconectas o la nube) y prueba de vez en cuando que puedes recuperar un archivo.
+
+## Pruébalo
+
+<Pregunta opciones={["Verano2026!", "cactus lámpara órbita mezcal", "P@ssw0rd"]} correcta={1}
+          explicacion={["Cumple reglas de composición, pero es corta y sigue un patrón muy común.", "Es larga (más de 15 caracteres) y sus palabras son al azar.", "Está en todas las listas de contraseñas filtradas."]}>
+  Según NIST SP 800-63B, ¿cuál es la mejor contraseña para usar sola?
+</Pregunta>
+
+<Pregunta opciones={["Código por SMS", "App de códigos", "Llave de seguridad o passkey"]} correcta={2}
+          explicacion={["El código se puede pedir con engaños o desviar con un cambio de SIM.", "Un sitio falso puede pedirte el código y usarlo en el momento.", "La llave solo firma para el dominio verdadero, así que un sitio falso no obtiene nada útil."]}>
+  ¿Qué segundo factor resiste mejor el phishing?
+</Pregunta>
+
+<Pregunta opciones={["Cada 90 días", "Solo cuando hay evidencia de que se filtró", "Nunca, pase lo que pase"]} correcta={1}
+          explicacion={["El NIST indica no exigir cambios periódicos: llevan a contraseñas predecibles.", "Correcto: se cambia cuando hay evidencia de que se comprometió.", "Si se filtra, hay que cambiarla de inmediato."]}>
+  ¿Cuándo conviene cambiar una contraseña?
+</Pregunta>
+
+<Pregunta opciones={["Dárselo, si el mensaje trae el logo del banco", "No dárselo y entrar por la app oficial", "Responder pidiendo más datos"]} correcta={1}
+          explicacion={["El logo se copia fácil; ningún banco pide ese código.", "Correcto: verifica por un canal que tú controlas.", "Seguir la conversación le da al atacante más oportunidades."]}>
+  Te escriben "del banco" y te piden el código que te acaba de llegar por SMS. ¿Qué haces?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "Largo mínimo de una contraseña usada sola (NIST SP 800-63B rev. 4)", reverso: "15 caracteres; 8 si va acompañada de un segundo factor." },
+  { frente: "¿Exige el NIST mayúsculas, números y símbolos?", reverso: "No: prohíbe imponer reglas de composición." },
+  { frente: "Segundo factor que resiste phishing", reverso: "Llave de seguridad o passkey: solo funciona en el dominio verdadero." },
+  { frente: "Primera cuenta en la que activar el segundo factor", reverso: "El correo: con él se restablecen casi todas las demás." },
+  { frente: "Señales de phishing", reverso: "Urgencia, enlace que no coincide, piden contraseña o código, archivo inesperado." },
+  { frente: "Regla de los respaldos", reverso: "Frecuentes, al menos uno fuera de la computadora, y probar que se pueden recuperar." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="herramienta" proveedor="Bitwarden" gratis={true} certificado="sin certificado" duracion="15 minutos" idioma="español" url="https://bitwarden.com/">Bitwarden: gestor de contraseñas gratuito</Recurso>
+
+<Recurso tipo="herramienta" proveedor="KeePassXC" gratis={true} certificado="sin certificado" duracion="15 minutos" idioma="inglés" url="https://keepassxc.org/">KeePassXC: gestor de contraseñas local y de código abierto</Recurso>
+
+<Recurso tipo="herramienta" proveedor="Have I Been Pwned" gratis={true} certificado="sin certificado" duracion="5 minutos" idioma="inglés" url="https://haveibeenpwned.com/">Revisa si tu correo aparece en filtraciones conocidas</Recurso>
+
+<Recurso tipo="guía" proveedor="CISA" gratis={true} certificado="sin certificado" duracion="20 minutos" idioma="inglés" url="https://www.cisa.gov/secure-our-world">Secure Our World: hábitos básicos de seguridad</Recurso>

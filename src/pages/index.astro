@@ -1,7 +1,97 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../disenos/Base.astro';
+import { materias } from '../lib/materias';
+import { caminos, leccionesDeCamino } from '../lib/ruta';
+import type { LeccionCatalogo } from '../lib/inicio';
+import type { Noticia } from '../lib/noticias';
+
+// Catálogo de lecciones en orden de estudio: materias y después la ruta.
+const entradasMaterias = await getCollection('materias');
+const catalogo: LeccionCatalogo[] = Object.entries(materias).flatMap(([clave]) =>
+  entradasMaterias
+    .flatMap((entrada) => 'orden' in entrada.data && entrada.data.materia.toLowerCase() === clave
+      ? [{ id: entrada.id, titulo: entrada.data.titulo, orden: entrada.data.orden }] : [])
+    .sort((a, b) => a.orden - b.orden || a.id.localeCompare(b.id, 'es-MX'))
+    .map(({ id, titulo }) => ({ id: `materias/${id}`, titulo, url: `/materias/${id}/`, grupo: clave.toUpperCase() })),
+);
+const entradasRuta = await getCollection('ruta');
+for (const { clave, titulo } of caminos) {
+  for (const { id, data } of leccionesDeCamino(entradasRuta, clave)) {
+    catalogo.push({ id: `ruta/${id}`, titulo: data.titulo, url: `/ruta/${id}/`, grupo: titulo });
+  }
+}
+
+// Las 5 noticias más relevantes del lote más reciente.
+let noticias: Noticia[] = [];
+try {
+  const lotes = (await getCollection('noticias')).sort((a, b) => b.id.localeCompare(a.id));
+  noticias = (lotes[0]?.data.noticias ?? [])
+    .toSorted((a, b) => b.relevancia - a.relevancia || b.fecha.localeCompare(a.fecha))
+    .slice(0, 5);
+} catch {
+  noticias = [];
+}
+const formatoFecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone: 'America/Mexico_City' });
+
+// Recursos con fecha límite; el navegador muestra solo los que cierran en 14 días.
+const conCierre = (await getCollection('recursos'))
+  .flatMap(({ data }) => data.fecha_limite ? [{ ...data, fecha_limite: data.fecha_limite }] : [])
+  .sort((a, b) => a.fecha_limite.localeCompare(b.fecha_limite));
 ---
 
 <Base titulo="Inicio">
-  <p class="max-w-lectura text-secundario">Estudia tus materias y consulta noticias y cursos.</p>
+  <div class="grid max-w-contenido gap-6 lg:grid-cols-2" data-inicio data-catalogo={JSON.stringify(catalogo)}>
+    <section aria-labelledby="hoy" class="rounded-control border border-borde bg-superficie p-4">
+      <h2 id="hoy" class="text-xl font-semibold">Hoy te toca</h2>
+      <p data-siguiente class="mt-2 text-secundario">Cargando tu avance…</p>
+      <p class="mt-2">
+        <a href="/repasar/" data-tarjetas-hoy class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Repasar tarjetas</a>
+      </p>
+      <p data-racha class="mt-1 text-sm text-secundario"></p>
+    </section>
+
+    <section aria-labelledby="avance" class="rounded-control border border-borde bg-superficie p-4">
+      <h2 id="avance" class="text-xl font-semibold">Tu avance</h2>
+      {catalogo.length > 0
+        ? <ul data-avance-grupos class="mt-2 grid gap-2"></ul>
+        : <p class="mt-2 text-secundario">Aún no hay lecciones.</p>}
+    </section>
+
+    <section aria-labelledby="noticias-hoy" class="rounded-control border border-borde bg-superficie p-4 lg:col-span-2">
+      <h2 id="noticias-hoy" class="text-xl font-semibold">Noticias del día</h2>
+      {noticias.length > 0 ? (
+        <ol class="mt-2 divide-y divide-borde">
+          {noticias.map(({ titulo, fuente, fecha, resumen, url }) => (
+            <li class="py-3">
+              <a href={url} rel="noopener noreferrer" class="font-medium text-acento underline underline-offset-4">{titulo}</a>
+              <p class="text-sm text-secundario">{fuente} · {formatoFecha.format(new Date(fecha))}</p>
+              <p class="mt-1 text-sm">{resumen}</p>
+            </li>
+          ))}
+        </ol>
+      ) : <p class="mt-2 text-secundario">Aún no hay noticias. El recolector las trae varias veces al día.</p>}
+      <a href="/noticias/" class="mt-2 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Ver todas las noticias</a>
+    </section>
+
+    <section aria-labelledby="cierres" class="rounded-control border border-borde bg-superficie p-4 lg:col-span-2">
+      <h2 id="cierres" class="text-xl font-semibold">Cursos que cierran pronto</h2>
+      <ul class="mt-2 divide-y divide-borde">
+        {conCierre.map(({ id, titulo, proveedor, fecha_limite }) => (
+          <li data-cierre={fecha_limite} hidden class="py-3">
+            <a href={`/cursos/#recurso-${id}`} class="font-medium text-acento underline underline-offset-4">{titulo}</a>
+            <p class="text-sm text-secundario">{proveedor} · cierra el <time datetime={fecha_limite}>{formatoFecha.format(new Date(`${fecha_limite}T12:00:00Z`))}</time></p>
+          </li>
+        ))}
+      </ul>
+      <p data-sin-cierres class="mt-2 text-secundario">Ningún curso cierra en los próximos 14 días.</p>
+      <a href="/cursos/" class="mt-2 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Ver todos los cursos</a>
+    </section>
+  </div>
+
+  <a href="/buscar/" class="mt-6 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Buscar lecciones y recursos</a>
 </Base>
+
+<script>
+  import '../scripts/inicio';
+</script>
