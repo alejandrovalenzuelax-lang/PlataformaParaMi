@@ -4,7 +4,7 @@ test('registra el avance, agrega la tarjeta y conserva su próxima fecha despué
   await page.goto('/materias/fp27/01-ejemplo/');
   await page.getByRole('button', { name: '0', exact: true }).click();
   await expect.poll(() => page.evaluate(() => new Promise<number>((resolve, reject) => {
-    const apertura = indexedDB.open('plataforma-para-mi', 2);
+    const apertura = indexedDB.open('plataforma-para-mi');
     apertura.onerror = reject;
     apertura.onsuccess = () => {
       const base = apertura.result;
@@ -24,7 +24,7 @@ test('registra el avance, agrega la tarjeta y conserva su próxima fecha despué
   await expect(page.getByText('No tienes tarjetas listas para repasar.')).toBeVisible();
 
   const datos = await page.evaluate(() => new Promise<{ vista?: boolean; aciertos?: number }>((resolve, reject) => {
-    const apertura = indexedDB.open('plataforma-para-mi', 2);
+    const apertura = indexedDB.open('plataforma-para-mi');
     apertura.onerror = reject;
     apertura.onsuccess = () => {
       const base = apertura.result;

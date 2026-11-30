@@ -68,7 +68,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** esquema de `recursos.json` (proveedor, tema, materia o camino, gratis, certificado, duración, idioma, fecha límite, url, comprobado_el); página `/cursos` con filtros; aviso de los que vencen en 14 días; las convocatorias de Becas Santander se agregan a mano o con un script que solo lee la página pública de convocatorias. Mínimo 30 recursos reales y comprobados.
 
 ### P-10 · Inicio
-- **Estado:** pendiente · depende de P-04, P-08 y P-09
+- **Estado:** en revisión · depende de P-04, P-08 y P-09
 - **Hecho cuando:** lo de `VISION.md` §3: siguiente lección, tarjetas de hoy, 5 noticias, cursos que vencen, racha y avance.
 
 ### P-11 · Ajustes y respaldo
