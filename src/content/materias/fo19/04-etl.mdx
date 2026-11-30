@@ -1,0 +1,100 @@
+---
+titulo: "ETL reproducible con Power Query y SQL"
+materia: FO19
+orden: 4
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Distinguir extracción, transformación y carga."
+  - "Explicar el papel de SELECT, JOIN y GROUP BY."
+  - "Documentar los pasos que generan los registros del tablero."
+fuentes:
+  - titulo: "¿Qué es Power Query?"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-query/power-query-what-is-power-query"
+  - titulo: "Referencia de SELECT en Transact-SQL"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/sql/t-sql/queries/select-transact-sql?view=sql-server-ver17"
+  - titulo: "Diccionario y estructura de los resultados por localidad"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf"
+---
+
+import PracticaFo19 from '../../../componentes/interactivos/practica-fo19/PracticaFo19';
+
+Un compañero abre el mismo CSV que tú y obtiene otro total. Uno filtró municipios y el otro incluyó la fila estatal. El proyecto necesita pasos que ambos puedan repetir y comprobar.
+
+<Imagen src="/imagenes/fo19/04-etl.png"
+        alt="Extraer. Guardar el ZIP original. Transformar. Filtrar, tipar y verificar. Cargar. Publicar un JSON local"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Un flujo para el censo
+
+En la **extracción**, conserva la versión descargada, la fecha, el archivo y su diccionario. En la **transformación**, filtra los renglones de totales municipales, conserva las claves como texto y convierte los conteos a enteros. En la **carga**, publica el resultado y verifica que tenga las 11 claves esperadas y que sus totales coincidan con el control estatal.
+
+En Power Query, importa el CSV, revisa la detección de tipos y comprueba la codificación con un nombre acentuado. Aplica el filtro antes de convertir columnas que contengan marcas de ausencia. La lista de pasos permite revisar transformaciones en orden y repetirlas con la misma entrada.
+
+<PracticaFo19 client:visible tipo="etl" />
+
+## Expresar la idea en SQL
+
+Supón que `hechos_censo` contiene una fila por municipio y año y que `dim_municipio` tiene una fila por clave. Este ejemplo devuelve la población y la vivienda para cada estado:
+
+```sql
+SELECT m.entidad,
+       SUM(h.poblacion) AS poblacion,
+       SUM(h.viviendas_habitadas) AS viviendas_habitadas
+FROM hechos_censo AS h
+JOIN dim_municipio AS m ON m.clave = h.clave_municipio
+WHERE h.anio = 2020
+GROUP BY m.entidad;
+```
+
+`SELECT` define las columnas. `JOIN` recupera la entidad a partir de la clave. `GROUP BY` crea el grupo que recibe cada suma. Si la dimensión tiene dos filas para la misma clave, la unión multiplicará la fila de hechos; comprueba la unicidad antes del cálculo.
+
+<Clave>Dos ejecuciones con el mismo archivo y las mismas reglas deben producir los mismos registros.</Clave>
+
+Escribe una receta con entrada, filtro, tipos, destino y totales de verificación. Después describe qué harías si faltara un municipio. La prueba de conciliación debe reportar el problema antes de reemplazar el JSON.
+
+## Video de apoyo
+
+<Video youtube="VaOhNqNtGGE" inicio="4:05" fin="5:40"
+       titulo="Limpiar columnas y revisar los pasos de Power Query" canal="Kevin Stratvert (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Extracción","Transformación","Carga"]} correcta={1}
+          explicacion={["Extraer obtiene la copia de origen.","Convertir un campo cambia su representación.","Cargar deposita el resultado ya preparado."]}>
+  ¿En qué fase se convierte POBTOT de texto a entero?
+</Pregunta>
+
+<Pregunta opciones={["SUM elimina duplicados","WHERE genera filas nuevas","Cada coincidencia produce una fila unida"]} correcta={2}
+          explicacion={["SUM incluye todos los valores del grupo.","WHERE filtra filas.","Dos coincidencias duplican la contribución a la suma."]}>
+  ¿Por qué se multiplica una venta al unir por una clave duplicada?
+</Pregunta>
+
+<Pregunta opciones={["Conciliar claves y totales con el control estatal","Comprobar que el archivo termina en .json","Ordenar nombres alfabéticamente"]} correcta={0}
+          explicacion={["Revisa cobertura y consistencia de los conteos.","La extensión no informa qué registros hay.","Ordenar no detecta las filas ausentes."]}>
+  ¿Qué prueba permite detectar que faltó un municipio?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "extraccion", frente: "¿Qué conserva la extracción?", reverso: "Una copia identificable de la fuente y su versión." },
+  { id: "transformacion", frente: "¿Qué cambia la transformación?", reverso: "Selecciona, tipa, limpia y valida registros." },
+  { id: "carga", frente: "¿Cuándo se carga el JSON?", reverso: "Cuando las validaciones se cumplen y está listo el destino." },
+  { id: "group-by", frente: "¿Qué hace GROUP BY?", reverso: "Define qué filas comparten un solo resultado agregado." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-query/power-query-what-is-power-query">¿Qué es Power Query?</Recurso>
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/sql/t-sql/queries/select-transact-sql?view=sql-server-ver17">Referencia de SELECT en Transact-SQL</Recurso>
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf">Diccionario y estructura de los resultados por localidad</Recurso>

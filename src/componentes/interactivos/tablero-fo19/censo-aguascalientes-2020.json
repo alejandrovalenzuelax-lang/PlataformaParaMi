@@ -1,0 +1,74 @@
+{
+  "fuente": "INEGI, Censo de Población y Vivienda 2020, ITER Aguascalientes",
+  "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/iter/iter_01_cpv2020_csv.zip",
+  "descargadoEl": "2026-11-29",
+  "anio": 2020,
+  "municipios": [
+    {
+      "clave": "01001",
+      "municipio": "Aguascalientes",
+      "poblacion": 948990,
+      "viviendasHabitadas": 266942
+    },
+    {
+      "clave": "01002",
+      "municipio": "Asientos",
+      "poblacion": 51536,
+      "viviendasHabitadas": 12544
+    },
+    {
+      "clave": "01003",
+      "municipio": "Calvillo",
+      "poblacion": 58250,
+      "viviendasHabitadas": 15556
+    },
+    {
+      "clave": "01004",
+      "municipio": "Cosío",
+      "poblacion": 17000,
+      "viviendasHabitadas": 3938
+    },
+    {
+      "clave": "01005",
+      "municipio": "Jesús María",
+      "poblacion": 129929,
+      "viviendasHabitadas": 33229
+    },
+    {
+      "clave": "01006",
+      "municipio": "Pabellón de Arteaga",
+      "poblacion": 47646,
+      "viviendasHabitadas": 11470
+    },
+    {
+      "clave": "01007",
+      "municipio": "Rincón de Romos",
+      "poblacion": 57369,
+      "viviendasHabitadas": 13584
+    },
+    {
+      "clave": "01008",
+      "municipio": "San José de Gracia",
+      "poblacion": 9552,
+      "viviendasHabitadas": 2381
+    },
+    {
+      "clave": "01009",
+      "municipio": "Tepezalá",
+      "poblacion": 22485,
+      "viviendasHabitadas": 5425
+    },
+    {
+      "clave": "01010",
+      "municipio": "El Llano",
+      "poblacion": 20853,
+      "viviendasHabitadas": 5211
+    },
+    {
+      "clave": "01011",
+      "municipio": "San Francisco de los Romo",
+      "poblacion": 61997,
+      "viviendasHabitadas": 16391
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+.tablero-fo19-barra {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--spacing);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-completo);
+  background: var(--color-superficie-alt);
+  color: var(--color-acento);
+}
+
+.tablero-fo19-barra::-webkit-progress-bar {
+  background: var(--color-superficie-alt);
+}
+
+.tablero-fo19-barra::-webkit-progress-value {
+  background: var(--color-acento);
+}
+
+.tablero-fo19-barra::-moz-progress-bar {
+  background: var(--color-acento);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reducir-movimiento='true']) .tablero-fo19-entrada {
+    animation: entrada-tablero-fo19 var(--duracion-base) var(--curva-estandar);
+  }
+}
+
+@keyframes entrada-tablero-fo19 {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

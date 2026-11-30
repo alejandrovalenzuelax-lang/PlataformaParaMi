@@ -1,0 +1,84 @@
+---
+titulo: "Elegir indicadores que guíen una acción"
+materia: FO19
+orden: 2
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar métricas de KPIs vinculados a metas."
+  - "Proponer cinco KPIs con fórmula, periodo y responsable."
+  - "Distinguir indicadores adelantados y rezagados."
+fuentes:
+  - titulo: "Visualizaciones de indicadores clave de rendimiento"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-visualization-kpi?tabs=powerbi-service"
+  - titulo: "Introducción a los paneles de Power BI"
+    autor: "Microsoft Learn"
+    url: "https://learn.microsoft.com/es-es/power-bi/create-reports/service-dashboards"
+---
+
+Una cafetería reporta 200 pedidos y, aun así, pierde ventas cuando se le acaba la leche. El conteo de pedidos ayuda a entender la actividad. Para reducir los faltantes necesita medir otra cosa y acordar cuándo actuar.
+
+<Imagen src="/imagenes/fo19/02-indicadores.png"
+        alt="Objetivo. Reducir los faltantes. Indicador. Turnos con faltante. Acción. Cambiar el pedido"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## De la métrica al KPI
+
+Una métrica cuantifica algo. Un **KPI** es una métrica elegida para seguir un objetivo y tomar una decisión. Su ficha incluye fórmula, unidad, fuente, frecuencia, meta y responsable. Si cambia el denominador, conserva la definición anterior o aclara el cambio antes de comparar.
+
+Una meta **SMART** es específica, medible, alcanzable, relevante y acotada en el tiempo. En este ejemplo ficticio, bajar de 12 % a 6 % la proporción de turnos de mañana con faltante de leche en ocho semanas es una meta comprobable. El objetivo y la capacidad del proveedor determinan si es alcanzable.
+
+## Cinco fichas para una cafetería
+
+| KPI | Fórmula o fuente | Meta de ejemplo a ocho semanas | Responsable |
+| --- | --- | --- | --- |
+| Turnos con faltante | Turnos afectados / turnos abiertos | Hasta 6 % por semana | Compras |
+| Cobertura proyectada | Litros disponibles / consumo diario previsto | Dos días en cada cierre | Compras |
+| Entregas a tiempo | Recepciones puntuales / recepciones programadas | Al menos 95 % por semana | Compras |
+| Merma | Litros descartados / litros recibidos | Hasta 3 % por semana | Cocina |
+| Espera típica | Mediana de los minutos entre pago y entrega | Hasta cinco minutos por semana | Barra |
+
+Con respecto a la falta de leche, la cobertura es un indicador **adelantado**: avisa antes de que se materialice el problema. El porcentaje de turnos afectados es **rezagado**: mide qué ocurrió. Si la cobertura cae y la merma sube, pedir más sin revisar el horario de entrega puede empeorar la merma.
+
+<Clave>Antes de publicar una cifra, escribe qué decisión cambia cuando se rebasa su umbral.</Clave>
+
+Elige un negocio real que conozcas y redacta cinco fichas propias. Distingue metas acordadas de metas hipotéticas y explica quién puede actuar sobre cada medida.
+
+{/* VERIFICAR: Validar los minutos de un video reconocido sobre objetivos y KPIs. */}
+
+## Práctica
+
+<Pregunta opciones={["Turnos con faltantes de la semana pasada","Días de cobertura proyectada","Ventas del mes cerrado"]} correcta={1}
+          explicacion={["Es un resultado histórico.","Conecta inventario y consumo previsto con la capacidad de surtir.","Las ventas pasadas explican actividad, pero por sí solas no calculan cobertura."]}>
+  ¿Cuál medida avisa antes de un faltante?
+</Pregunta>
+
+<Pregunta opciones={["Un color para representarla","Un segundo negocio de referencia","Una magnitud, un plazo y una medición definida"]} correcta={2}
+          explicacion={["El color solo ayuda a mostrar un resultado.","La meta puede acordarse con la operación de esta cafetería.","Esos datos permiten verificar el logro."]}>
+  ¿Qué falta en la meta «bajar la merma»?
+</Pregunta>
+
+<Pregunta opciones={["Todos los turnos abiertos del periodo","Solo los turnos con faltantes","La cantidad de bebidas vendidas"]} correcta={0}
+          explicacion={["La base incluye las oportunidades de observar el faltante.","Usar solo los afectados daría siempre 100 % si hubo algún caso.","Contar bebidas cambia la unidad de observación."]}>
+  ¿Cuál es el denominador de turnos con faltante?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "kpi", frente: "¿Qué convierte una métrica en KPI?", reverso: "Vincularla con un objetivo y una acción." },
+  { id: "smart", frente: "¿Qué exige SMART?", reverso: "Especificidad, medición, factibilidad, relevancia y un plazo." },
+  { id: "adelantado", frente: "¿Qué hace un indicador adelantado?", reverso: "Advierte de un resultado futuro que todavía puede cambiar." },
+  { id: "rezagado", frente: "¿Qué hace un indicador rezagado?", reverso: "Registra un resultado ya observado." },
+  { id: "denominador", frente: "¿Por qué documentar el denominador?", reverso: "Define a qué población se refiere la proporción." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-visualization-kpi?tabs=powerbi-service">Visualizaciones de indicadores clave de rendimiento</Recurso>
+
+<Recurso tipo="lectura" proveedor="Microsoft Learn" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://learn.microsoft.com/es-es/power-bi/create-reports/service-dashboards">Introducción a los paneles de Power BI</Recurso>
