@@ -8,7 +8,7 @@ estado: borrador
 objetivos:
   - Nombrar las diez categorías del OWASP Top 10:2025 y dar un ejemplo de cada una.
   - Reconocer en código una falla de control de acceso y una inyección, y corregirlas.
-  - Levantar OWASP Juice Shop en tu computadora para practicar con permiso.
+  - Escribir pruebas que comprueben la autorización y que la entrada se trate como texto.
 fuentes:
   - titulo: "OWASP Top 10:2025"
     autor: "OWASP Foundation"
@@ -85,7 +85,7 @@ const filas = await db.query(
 );
 ```
 
-Si alguien busca `' OR '1'='1`, la consulta queda `WHERE nombre = '' OR '1'='1'`, que es verdadera para todas las filas. La defensa es la **consulta parametrizada**: el texto de la consulta es fijo y los datos viajan aparte, así que nunca se interpretan como SQL.
+El problema es que una comilla en el texto del usuario cierra la cadena de SQL antes de tiempo, y lo que sigue se interpreta como parte de la consulta: puede cambiar qué filas devuelve o qué hace. La defensa es la **consulta parametrizada**: el texto de la consulta es fijo y los datos viajan aparte, así que nunca se interpretan como SQL.
 
 ```js
 // Corregido: consulta parametrizada
@@ -97,15 +97,26 @@ const filas = await db.query(
 
 La misma idea aplica a XSS en la web: el texto del usuario se muestra como texto (`textContent`), nunca como HTML. Así lo hace esta plataforma con las noticias y tus notas.
 
-## Practica en tu computadora
+## Practica: comprueba tus defensas con pruebas
 
-OWASP Juice Shop es una tienda en línea hecha a propósito con decenas de fallas del Top 10, con un marcador de retos. Es legal porque corre en tu máquina. Con Docker instalado:
+La forma segura de practicar es escribir pruebas que demuestren que tu propio código se defiende. Con Vitest y una base de prueba local, dos comprobaciones cubren lo de esta lección:
 
-```bash
-docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+```js
+test('un cliente no puede leer el pedido de otro', async () => {
+  const respuesta = await pedir('/api/pedidos/42', { como: 'cliente-b' });
+  expect(respuesta.status).toBe(404);
+});
+
+test('la búsqueda trata la entrada como texto', async () => {
+  const textoRaro = "café' con comillas";
+  const filas = await buscarProductos(textoRaro);
+  expect(filas).toEqual([]); // no hay producto con ese nombre exacto, y la consulta no cambió
+});
 ```
 
-Abre `http://localhost:3000`. El `127.0.0.1` hace que solo tu computadora pueda entrar: no expongas una aplicación vulnerable a tu red. Empieza por encontrar la página del marcador de retos y luego intenta un reto de control de acceso y uno de inyección.
+La primera falla si olvidas la comprobación de dueño; la segunda, si alguien vuelve a armar el SQL pegando texto. Déjalas en tu suite para que la CI las corra siempre.
+
+Cuando quieras ir más allá, hay laboratorios hechos para practicar con permiso, como OWASP Juice Shop o la Web Security Academy (en "Para ir más lejos"): corren en tu máquina o en el sitio de quien los publica, nunca contra sistemas ajenos.
 
 ## Pruébalo
 
@@ -129,9 +140,9 @@ Abre `http://localhost:3000`. El `127.0.0.1` hace que solo tu computadora pueda 
   Una librería popular de npm publica una versión con código malicioso y tu proyecto la instala. ¿Qué categoría es?
 </Pregunta>
 
-<Pregunta opciones={["Para que cualquiera en tu red pueda practicar", "Para que solo tu computadora pueda entrar a la app vulnerable", "Porque Docker no funciona sin esa dirección"]} correcta={1}
-          explicacion={["Exponer una app vulnerable a la red es justo lo que hay que evitar.", "Correcto: limita el puerto a tu propia máquina.", "Docker funciona sin ella; la ponemos por seguridad."]}>
-  ¿Por qué el comando de Juice Shop usa `127.0.0.1:3000:3000`?
+<Pregunta opciones={["Que la ruta responda rápido", "Que un usuario no pueda leer el recurso de otro", "Que el botón no se vea"]} correcta={1}
+          explicacion={["La velocidad no dice nada de la autorización.", "Correcto: la prueba pide el recurso como otro usuario y espera que se niegue.", "Ocultar el botón no protege la ruta del servidor."]}>
+  ¿Qué debe comprobar una prueba de control de acceso?
 </Pregunta>
 
 <Tarjetas items={[
@@ -142,7 +153,7 @@ Abre `http://localhost:3000`. El `127.0.0.1` hace que solo tu computadora pueda 
   { frente: "Defensa contra inyección SQL", reverso: "Consultas parametrizadas: el SQL es fijo y los datos viajan aparte." },
   { frente: "Defensa contra XSS", reverso: "Mostrar el texto del usuario como texto (textContent), nunca como HTML." },
   { frente: "Por qué responder 404 y no 403 a un recurso ajeno", reverso: "Para no confirmar que el recurso existe." },
-  { frente: "OWASP Juice Shop", reverso: "Tienda vulnerable a propósito para practicar el Top 10 en tu computadora." },
+  { frente: "Cómo se prueba una defensa", reverso: "Con una prueba automática: pedir el recurso como otro usuario y meter texto con comillas a la búsqueda." },
 ]} />
 
 ## Para ir más lejos
