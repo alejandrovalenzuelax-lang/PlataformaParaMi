@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { prepararCodigoVistaPrevia } from '../../../lib/vista-previa';
 import {
   ATRIBUTO_SANDBOX_SEGURO,
-  construirDocumentoSeguro,
   EJEMPLOS_WEB,
 } from './logica';
 
@@ -26,13 +26,29 @@ export function EditorWeb() {
     setVersion((v) => v + 1);
   };
 
-  const documento = construirDocumentoSeguro(html, css, js);
+  const marco = useRef<HTMLIFrameElement>(null);
+  useLayoutEffect(() => {
+    const destino = marco.current?.contentWindow;
+    if (!destino) return;
+
+    let enviado = false;
+    function enviarCodigo(evento: MessageEvent) {
+      if (enviado || evento.source !== destino || evento.origin !== 'null' || evento.data !== 'vista-previa-lista') return;
+      enviado = true;
+      // El origen del iframe es opaco. Cada documento recibe el código una sola vez.
+      destino?.postMessage(prepararCodigoVistaPrevia(html, css, js), '*');
+    }
+
+    window.addEventListener('message', enviarCodigo);
+    return () => window.removeEventListener('message', enviarCodigo);
+  }, [vistaActiva, version, html, css, js]);
 
   const valorActual = pestana === 'html' ? html : pestana === 'css' ? css : js;
   const cambiarActual = (valor: string) => {
     if (pestana === 'html') setHtml(valor);
     else if (pestana === 'css') setCss(valor);
     else setJs(valor);
+    if (vistaActiva) setVersion((actual) => actual + 1);
   };
 
   return (
@@ -139,7 +155,8 @@ export function EditorWeb() {
               title="Vista previa del editor web"
               sandbox={ATRIBUTO_SANDBOX_SEGURO}
               referrerPolicy="no-referrer"
-              srcDoc={documento}
+              ref={marco}
+              src="/vista-previa.html"
               className="min-h-[240px] w-full flex-1 bg-white"
             />
           ) : (

@@ -1,0 +1,92 @@
+---
+titulo: "Ética y gobierno de datos"
+materia: FO19
+orden: 8
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Distinguir datos personales de totales agregados y reconocer límites."
+  - "Detectar sesgos de cobertura y visualización."
+  - "Documentar responsabilidades, acceso y cambios de un tablero."
+fuentes:
+  - titulo: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares"
+    autor: "Cámara de Diputados"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+  - titulo: "Diccionario y estructura de los resultados por localidad"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf"
+  - titulo: "Términos de uso de la información"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/inegi/terminos.html"
+---
+
+Una asociación quiere decidir dónde abrir un punto de atención. Alguien propone publicar un Excel con nombres y domicilios para mostrar quién vive más lejos. El equipo puede informar la decisión con totales municipales y mantener privados los registros individuales.
+
+<Imagen src="/imagenes/fo19/08-etica-y-gobierno.png"
+        alt="Minimizar. Recoger solo lo necesario. Validar. Revisar cobertura y sesgo. Gobernar. Asignar acceso y custodia"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Privacidad en el ciclo de datos
+
+Los **datos personales** son información sobre una persona identificada o identificable. En México, el tratamiento por particulares está regulado por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Para el caso, empieza por preguntar qué finalidad exige datos identificables y quién necesita acceso. Si una combinación de atributos permite identificar a alguien, quitar su nombre puede ser insuficiente. INEGI documenta supresiones para proteger confidencialidad en localidades pequeñas.
+
+| Decisión de gobierno | Ejemplo del proyecto |
+| --- | --- |
+| Fuente y alcance | Censo 2020, once municipios de Aguascalientes |
+| Custodia y acceso | Una persona revisa los datos antes de publicar el JSON |
+| Cambios | Registrar la versión, la fecha y cualquier corrección |
+| Minimización | Compartir conteos; omitir domicilios o identificadores personales |
+
+## Sesgos que puedes detectar
+
+El **sesgo de cobertura** aparece si la fuente deja grupos fuera de la observación. Un registro de clientes que compran en línea omite a quienes no tienen internet. En una gráfica, omitir ese contexto puede aparentar que un grupo tiene poca demanda cuando se sabe poco de él.
+
+El **sesgo de visualización** aparece cuando una elección de diseño distorsiona cómo se perciben los datos. Imagina dos barras con valores de 94 y 98 que arrancan en 90. Verías segmentos de 4 y 8, una diferencia visual de dos a uno, aunque los valores reales estén muy cerca. Represéntalas desde cero y compara el efecto.
+
+<Cuidado>Un valor ausente no equivale a cero. Una razón calculada sobre una población distinta tampoco permite una comparación justa.</Cuidado>
+
+Vuelve al tablero censal y revisa qué fecha indica, qué excluye y qué decisiones quedarían sin respuesta. Anota quién actualizaría la fuente y quién aprobaría publicar un corte nuevo. Conserva esas notas como parte de la entrega.
+
+## Video de apoyo
+
+<Video youtube="E91bGT9BjYk" inicio="0:40" fin="1:31"
+       titulo="Cómo un eje recortado exagera diferencias" canal="TED-Ed (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["La exposición directa de registros personales","La necesidad de documentar la fuente","La posibilidad de sesgo de cobertura"]} correcta={0}
+          explicacion={["La vista resume un grupo sin mostrar domicilios individuales.","La fuente y el corte siguen siendo necesarios.","Agregar no incorpora a los grupos que faltan."]}>
+  ¿Qué reducen los totales municipales frente a publicar domicilios?
+</Pregunta>
+
+<Pregunta opciones={["El orden de las dos categorías","La diferencia numérica entre las etiquetas","La longitud percibida de cada barra respecto al valor"]} correcta={2}
+          explicacion={["La barra de 98 sigue siendo mayor.","Las etiquetas conservan cuatro unidades de diferencia.","La base recortada hace que parezcan 4 frente a 8."]}>
+  ¿Qué distorsiona un eje de barras que comienza en 90 para dibujar 94 y 98?
+</Pregunta>
+
+<Pregunta opciones={["Quitar la fecha para simplificar la vista","Asignar quién valida y registra cambios de la fuente","Copiar datos personales a una hoja pública"]} correcta={1}
+          explicacion={["La fecha define el alcance del dato.","Establece responsabilidad y trazabilidad.","La publicación requiere evaluar finalidad, acceso y minimización."]}>
+  ¿Cuál es un ejemplo de gobierno de datos?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "personal", frente: "¿Qué hace que un dato sea personal?", reverso: "Se refiere a una persona identificada o identificable." },
+  { id: "minimizacion", frente: "¿Qué pregunta ayuda a aplicar minimización?", reverso: "Qué datos son necesarios para esta finalidad." },
+  { id: "cobertura", frente: "¿Qué es un sesgo de cobertura?", reverso: "La fuente deja fuera parte de la población que queremos describir." },
+  { id: "gobierno", frente: "¿Qué documenta el gobierno de datos?", reverso: "Quién puede acceder, quién responde por la calidad y cómo se registran cambios." },
+  { id: "barras-truncadas", frente: "¿Qué problema causa recortar la base de barras?", reverso: "La longitud aparente deja de representar la magnitud original." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Cámara de Diputados" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf">Ley Federal de Protección de Datos Personales en Posesión de los Particulares</Recurso>
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_iter_cpv2020.pdf">Diccionario y estructura de los resultados por localidad</Recurso>
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/inegi/terminos.html">Términos de uso de la información</Recurso>

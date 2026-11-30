@@ -1,0 +1,167 @@
+---
+titulo: "OWASP Top 10: los errores que más se repiten"
+ruta: seguridad
+orden: 4
+duracion_min: 40
+nivel: basico
+estado: borrador
+objetivos:
+  - Nombrar las diez categorías del OWASP Top 10:2025 y dar un ejemplo de cada una.
+  - Reconocer en código una falla de control de acceso y una inyección, y corregirlas.
+  - Escribir pruebas que comprueben la autorización y que la entrada se trate como texto.
+fuentes:
+  - titulo: "OWASP Top 10:2025"
+    autor: "OWASP Foundation"
+    url: "https://owasp.org/Top10/2025/"
+  - titulo: "SQL Injection Prevention Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+  - titulo: "Authorization Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+  - titulo: "OWASP Juice Shop"
+    autor: "Björn Kimminich y colaboradores"
+    url: "https://owasp.org/www-project-juice-shop/"
+---
+
+{/* VERIFICAR: falta una imagen real para el gancho y un video de apoyo comprobado. */}
+
+OWASP (Open Worldwide Application Security Project) es una fundación sin fines de lucro que cada pocos años publica las diez categorías de riesgo más importantes en aplicaciones web, a partir de datos de aplicaciones reales y de una encuesta a la comunidad. No es una lista de ataques de moda: es la lista de **errores que los programadores seguimos cometiendo**. Conocerla es lo mínimo para escribir software que alguien pueda usar con confianza.
+
+## Las diez categorías de 2025
+
+| # | Categoría | En una frase | Ejemplo |
+|---|---|---|---|
+| A01 | Control de acceso roto | El servidor no revisa si *tú* puedes hacer eso | Cambias `pedido=41` por `42` y ves el pedido de otro |
+| A02 | Configuración insegura | Algo quedó con su valor por defecto o expuesto | Un panel de administración público con la contraseña de fábrica |
+| A03 | Fallas en la cadena de suministro | Confías en código o servicios de terceros que se comprometen | Una dependencia de npm publicada por un atacante |
+| A04 | Fallas criptográficas | Datos sensibles sin cifrar o mal cifrados | Contraseñas guardadas con MD5 o sin hash |
+| A05 | Inyección | Datos del usuario se mezclan con código | Inyección SQL o XSS |
+| A06 | Diseño inseguro | El problema está en el diseño, no en una línea | Recuperar la cuenta con una "pregunta secreta" fácil de investigar |
+| A07 | Fallas de autenticación | Entrar es demasiado fácil | Sin límite de intentos ni segundo factor |
+| A08 | Fallas de integridad de software o datos | Se acepta código o datos sin verificar su origen | Una actualización que se instala sin verificar su firma |
+| A09 | Fallas de registro y alertas | Nadie se entera del ataque | No queda registro de los inicios de sesión fallidos |
+| A10 | Mal manejo de condiciones excepcionales | Un error deja el sistema en un estado inseguro | Un error muestra la consulta SQL completa al usuario |
+
+<Clave>Casi todas las categorías se reducen a una idea: el servidor nunca debe confiar en lo que llega del cliente.</Clave>
+
+## A01 en código: control de acceso roto
+
+Esta ruta de una API devuelve un pedido por su número:
+
+```js
+// Vulnerable: cualquiera con sesión ve cualquier pedido
+app.get('/api/pedidos/:id', requiereSesion, async (req, res) => {
+  const pedido = await db.pedidos.buscar(req.params.id);
+  res.json(pedido);
+});
+```
+
+Tiene sesión, pero no **autorización**: nunca revisa que el pedido sea de quien lo pide. La corrección es comprobarlo en el servidor, siempre:
+
+```js
+// Corregido: el pedido debe pertenecer a quien lo pide
+app.get('/api/pedidos/:id', requiereSesion, async (req, res) => {
+  const pedido = await db.pedidos.buscar(req.params.id);
+  if (!pedido || pedido.clienteId !== req.usuario.id) {
+    return res.status(404).json({ error: 'no_encontrado' });
+  }
+  res.json(pedido);
+});
+```
+
+Devolver `404` en lugar de `403` evita confirmar que ese pedido existe.
+
+<Cuidado>Ocultar un botón en la interfaz no es control de acceso. Cualquiera puede mandar la petición directo al servidor.</Cuidado>
+
+## A05 en código: inyección SQL
+
+Armar la consulta pegando texto del usuario es el error clásico:
+
+```js
+// Vulnerable: el texto del usuario se vuelve parte del SQL
+const filas = await db.query(
+  "SELECT * FROM productos WHERE nombre = '" + req.query.q + "'"
+);
+```
+
+El problema es que una comilla en el texto del usuario cierra la cadena de SQL antes de tiempo, y lo que sigue se interpreta como parte de la consulta: puede cambiar qué filas devuelve o qué hace. La defensa es la **consulta parametrizada**: el texto de la consulta es fijo y los datos viajan aparte, así que nunca se interpretan como SQL.
+
+```js
+// Corregido: consulta parametrizada
+const filas = await db.query(
+  'SELECT * FROM productos WHERE nombre = $1',
+  [req.query.q]
+);
+```
+
+La misma idea aplica a XSS en la web: el texto del usuario se muestra como texto (`textContent`), nunca como HTML. Así lo hace esta plataforma con las noticias y tus notas.
+
+## Practica: comprueba tus defensas con pruebas
+
+La forma segura de practicar es escribir pruebas que demuestren que tu propio código se defiende. Con Vitest y una base de prueba local, dos comprobaciones cubren lo de esta lección:
+
+```js
+test('un cliente no puede leer el pedido de otro', async () => {
+  const respuesta = await pedir('/api/pedidos/42', { como: 'cliente-b' });
+  expect(respuesta.status).toBe(404);
+});
+
+test('la búsqueda trata la entrada como texto', async () => {
+  const textoRaro = "café' con comillas";
+  const filas = await buscarProductos(textoRaro);
+  expect(filas).toEqual([]); // no hay producto con ese nombre exacto, y la consulta no cambió
+});
+```
+
+La primera falla si olvidas la comprobación de dueño; la segunda, si alguien vuelve a armar el SQL pegando texto. Déjalas en tu suite para que la CI las corra siempre.
+
+Cuando quieras ir más allá, hay laboratorios hechos para practicar con permiso, como OWASP Juice Shop o la Web Security Academy (en "Para ir más lejos"): corren en tu máquina o en el sitio de quien los publica, nunca contra sistemas ajenos.
+
+## Pruébalo
+
+<Pregunta opciones={["Inyección", "Control de acceso roto", "Configuración insegura"]} correcta={1}
+          explicacion={["No se mezcla texto del usuario con código: se pide un recurso ajeno.", "El servidor no comprueba que el recurso pertenezca a quien lo pide.", "La configuración puede estar bien; falta una comprobación en el código."]}>
+  Cambias el número en `/api/facturas/1001` por `1002` y ves la factura de otra persona. ¿Qué categoría es?
+</Pregunta>
+
+<Pregunta opciones={["Escapar las comillas a mano", "Validar en el navegador que no haya comillas", "Usar una consulta parametrizada"]} correcta={2}
+          explicacion={["Escapar a mano es frágil: un caso olvidado basta para abrir la puerta.", "El atacante puede saltarse el navegador y mandar la petición directo.", "Los datos viajan separados del SQL y nunca se interpretan como código."]}>
+  ¿Cuál es la defensa principal contra la inyección SQL?
+</Pregunta>
+
+<Pregunta opciones={["Sí, porque el usuario no ve el botón", "No: el servidor debe revisar los permisos en cada petición", "Sí, si además se usa HTTPS"]} correcta={1}
+          explicacion={["Cualquiera puede mandar la petición sin usar la interfaz.", "Correcto: la autorización se comprueba siempre del lado del servidor.", "HTTPS protege el viaje de los datos, no decide quién puede hacer qué."]}>
+  Una app oculta el botón "Borrar usuario" a quien no es administrador. ¿Basta con eso?
+</Pregunta>
+
+<Pregunta opciones={["Fallas en la cadena de suministro", "Fallas de registro y alertas", "Diseño inseguro"]} correcta={0}
+          explicacion={["Correcto: confiar en código de terceros comprometido es la categoría A03:2025.", "El problema no es que nadie se entere, sino el código que se instaló.", "El diseño puede ser bueno; el riesgo viene de una dependencia."]}>
+  Una librería popular de npm publica una versión con código malicioso y tu proyecto la instala. ¿Qué categoría es?
+</Pregunta>
+
+<Pregunta opciones={["Que la ruta responda rápido", "Que un usuario no pueda leer el recurso de otro", "Que el botón no se vea"]} correcta={1}
+          explicacion={["La velocidad no dice nada de la autorización.", "Correcto: la prueba pide el recurso como otro usuario y espera que se niegue.", "Ocultar el botón no protege la ruta del servidor."]}>
+  ¿Qué debe comprobar una prueba de control de acceso?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "A01:2025", reverso: "Control de acceso roto: el servidor no revisa si puedes hacer o ver eso." },
+  { frente: "A03:2025", reverso: "Fallas en la cadena de suministro: dependencias o servicios de terceros comprometidos." },
+  { frente: "A05:2025", reverso: "Inyección: datos del usuario interpretados como código (SQL, XSS, comandos)." },
+  { frente: "Autenticación frente a autorización", reverso: "Autenticación: quién eres. Autorización: qué puedes hacer." },
+  { frente: "Defensa contra inyección SQL", reverso: "Consultas parametrizadas: el SQL es fijo y los datos viajan aparte." },
+  { frente: "Defensa contra XSS", reverso: "Mostrar el texto del usuario como texto (textContent), nunca como HTML." },
+  { frente: "Por qué responder 404 y no 403 a un recurso ajeno", reverso: "Para no confirmar que el recurso existe." },
+  { frente: "Cómo se prueba una defensa", reverso: "Con una prueba automática: pedir el recurso como otro usuario y meter texto con comillas a la búsqueda." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="documentación" proveedor="OWASP" gratis={true} certificado="sin certificado" duracion="1 hora" idioma="inglés" url="https://owasp.org/Top10/2025/">OWASP Top 10:2025 completo</Recurso>
+
+<Recurso tipo="laboratorio" proveedor="PortSwigger Web Security Academy" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://portswigger.net/web-security/sql-injection">Laboratorios de inyección SQL</Recurso>
+
+<Recurso tipo="laboratorio" proveedor="PortSwigger Web Security Academy" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://portswigger.net/web-security/access-control">Laboratorios de control de acceso</Recurso>
+
+<Recurso tipo="laboratorio" proveedor="OWASP" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://owasp.org/www-project-juice-shop/">OWASP Juice Shop</Recurso>

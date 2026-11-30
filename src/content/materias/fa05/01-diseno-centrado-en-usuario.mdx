@@ -1,0 +1,84 @@
+---
+titulo: "Diseño centrado en el usuario e investigación"
+materia: FA05
+orden: 1
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - Explicar por qué prototipar antes de programar reduce riesgo y retrabajo.
+  - Distinguir una entrevista útil de una pregunta sesgada.
+  - Construir una persona y un mapa de recorrido (journey map) con datos reales.
+fuentes:
+  - titulo: "User-Centered Design Basics"
+    autor: "Usability.gov / Digital.gov"
+    url: "https://digital.gov/topics/usability/"
+  - titulo: "10 Usability Heuristics for User Interface Design"
+    autor: "Jakob Nielsen, Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+---
+
+Imagina pasar tres semanas programando una pantalla de pedidos para un negocio local y descubrir el día de la entrega que el dueño la usa con una sola mano desde su celular mientras atiende clientes. Un prototipo probado antes de escribir código evita ese golpe.
+
+## Por qué se prototipa antes de programar
+
+En ingeniería de software el costo de cambiar una pantalla en papel es de minutos; cambiarla después de construir base de datos, API y componentes puede costar días. El diseño centrado en el usuario sigue un ciclo corto: **entender → definir → idear → prototipar → probar**.
+
+<Clave>Prototipar no es decorar: es hacer preguntas baratas antes de comprometer código caro.</Clave>
+
+## Investigar sin sesgar las respuestas
+
+Cuando entrevistas a un usuario real, evita preguntar "¿te gustaría tener un botón verde para exportar?". La gente suele decir que sí por cortesía. Pregunta por comportamientos pasados y observables: *"Muéstrame cómo hiciste esto la última vez y dónde te atoraste."*
+
+<Cuidado>Una "persona" inventada en el escritorio sin hablar con usuarios reales solo valida tus propios prejuicios.</Cuidado>
+
+## De hallazgos a ideas priorizadas
+
+Una vez que observas dónde falla el flujo actual, genera varias opciones rápidas (por ejemplo, 8 bocetos en 8 minutos con *Crazy 8s*) y prioriza usando una matriz simple de **impacto para el usuario frente a esfuerzo de construcción**.
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "¿Verdad que nuestra nueva barra de búsqueda es más rápida?",
+    "¿Cómo buscaste tus apuntes la última vez que estudiaste antes de un examen?",
+    "¿Te gustaría que agregáramos un modo con 10 colores nuevos?",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Induce la respuesta y presiona al entrevistado a decir que sí.",
+    "Correcto: indaga en un hecho concreto del pasado y revela problemas reales.",
+    "Pregunta por deseos hipotéticos en lugar de necesidades comprobadas.",
+  ]}
+>
+  ¿Cuál de estas preguntas funciona mejor en una entrevista de investigación de usuarios?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Programar toda la app y probarla al final",
+    "Elegir la primera idea que parezca bonita",
+    "Generar varias opciones y priorizar por impacto frente a esfuerzo",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Probar solo al final vuelve carísimo corregir errores de flujo.",
+    "Apegarse a la primera idea suele ocultar soluciones más simples.",
+    "Correcto: ayuda a invertir tiempo primero en lo que más valor entrega.",
+  ]}
+>
+  ¿Qué práctica evita desperdiciar semanas construyendo funciones poco útiles?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué prototipar antes de programar?", reverso: "Porque detectar errores de flujo en papel o Figma cuesta minutos en lugar de semanas de código." },
+  { frente: "¿Qué pregunta evitar en entrevistas?", reverso: "Preguntas cerradas o hipotéticas ('¿te gustaría...?'); pregunta por hechos pasados reales." },
+  { frente: "¿Qué es un journey map?", reverso: "Un mapa paso a paso de lo que hace, piensa y siente el usuario al completar una tarea, señalando puntos de fricción." },
+  { frente: "¿Para qué sirve Crazy 8s?", reverso: "Para forzar 8 variaciones rápidas en 8 minutos y salir de la primera idea obvia." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="guia" proveedor="Nielsen Norman Group" gratis certificado="no" duracion="15 min" idioma="en" url="https://www.nngroup.com/articles/ten-usability-heuristics/">
+  Las 10 heurísticas de usabilidad de Jakob Nielsen
+</Recurso>

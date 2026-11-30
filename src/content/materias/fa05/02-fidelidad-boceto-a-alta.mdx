@@ -1,0 +1,88 @@
+---
+titulo: "Del boceto a la alta fidelidad"
+materia: FA05
+orden: 2
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Elegir el nivel de fidelidad adecuado (boceto, wireframe o alta fidelidad) según lo que necesitas validar.
+  - Explicar por qué los wireframes usan texto real y escala de grises.
+  - Preparar un prototipo navegable en Figma con componentes y estados.
+fuentes:
+  - titulo: "Figma for Education"
+    autor: "Figma"
+    url: "https://www.figma.com/education/"
+  - titulo: "Web Content Accessibility Guidelines (WCAG)"
+    autor: "W3C WAI"
+    url: "https://www.w3.org/WAI/standards-guidelines/wcag/"
+---
+import { ComparadorFidelidad } from '../../../componentes/interactivos/comparador-fidelidad/ComparadorFidelidad';
+
+Un error común al diseñar una interfaz es abrir Figma y ponerse a elegir sombras, degradados e íconos desde el minuto uno. Cuando el diseño ya parece "terminado", tanto tú como los usuarios se enfocan en el color del botón y dejan pasar fallos graves en el flujo.
+
+## Tres niveles de fidelidad, tres preguntas distintas
+
+Cada nivel responde una duda diferente:
+- **Boceto (papel):** ¿qué pantallas existen y en qué orden?
+- **Wireframe (escala de grises):** ¿se entiende la estructura con textos reales en pantalla chica y grande?
+- **Alta fidelidad (Figma con tokens):** ¿el contraste AA, la tipografía y las micro-interacciones funcionan juntos?
+
+<ComparadorFidelidad client:visible />
+
+<Clave>Sube de fidelidad solo cuando ya validaste la pregunta del nivel anterior.</Clave>
+
+<Cuidado>Usar "Lorem ipsum" en wireframes oculta títulos largos, tablas que se rompen en 320 px y etiquetas confusas.</Cuidado>
+
+## Qué hace útil a un prototipo en Figma
+
+Antes de pasar a desarrollo (FP26), ordena tu archivo con cuatro piezas: **marcos responsivos** (celular y escritorio), **auto layout** para que los bloques crezcan con el texto, **componentes reutilizables** (botón, tarjeta, campo) y **estados reales** (vacío, cargando, error y foco de teclado).
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Alta fidelidad con animaciones completas",
+    "Boceto en papel o wireframe en escala de grises",
+    "Código final en producción",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Consume demasiado tiempo cuando aún no sabes si el flujo tiene sentido.",
+    "Correcto: permite descartar y reorganizar pantallas en minutos.",
+    "Es la opción más cara para explorar estructura.",
+  ]}
+>
+  Acabas de definir una idea nueva y quieres probar tres flujos distintos esta misma tarde. ¿Qué fidelidad conviene usar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para que el archivo pese menos",
+    "Porque revela desbordamientos, saltos de línea y etiquetas ambiguas antes de programar",
+    "Porque Figma no permite textos de relleno",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El peso del texto es mínimo; la razón es de diseño y usabilidad.",
+    "Correcto: el contenido real muestra problemas que el texto falso esconde.",
+    "Figma sí permite cualquier texto, pero el texto de relleno engaña.",
+  ]}
+>
+  ¿Por qué se recomienda usar textos reales desde la etapa de wireframe?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué se valida en un boceto?", reverso: "El flujo general de pantallas y qué elementos sobran, sin discutir colores ni tipografías." },
+  { frente: "¿Qué se valida en un wireframe?", reverso: "La arquitectura de información, etiquetas reales y navegación en celular y escritorio." },
+  { frente: "¿Qué estados debe incluir un prototipo de alta fidelidad?", reverso: "Estado normal, vacío, cargando, error y foco de teclado con contraste AA." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="herramienta" proveedor="Figma" gratis certificado="no" duracion="Plan estudiantil" idioma="en" url="https://www.figma.com/education/">
+  Figma for Education (gratis con correo universitario)
+</Recurso>
+<Recurso tipo="estandar" proveedor="W3C" gratis certificado="no" duracion="Referencia" idioma="en" url="https://www.w3.org/WAI/standards-guidelines/wcag/">
+  Pautas de accesibilidad WCAG (contraste y teclado)
+</Recurso>

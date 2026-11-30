@@ -7,7 +7,6 @@ export interface EjemploWeb {
 }
 
 export const ATRIBUTO_SANDBOX_SEGURO = 'allow-scripts' as const;
-export const TAMANO_MAXIMO_CODIGO = 20_000;
 
 export const EJEMPLOS_WEB: EjemploWeb[] = [
   {
@@ -56,39 +55,3 @@ document.getElementById('sumar')?.addEventListener('click', () => { n++; if (cue
 document.getElementById('cero')?.addEventListener('click', () => { n = 0; if (cuenta) cuenta.textContent = '0'; });`,
   },
 ];
-
-function recortar(texto: string): string {
-  return texto.slice(0, TAMANO_MAXIMO_CODIGO);
-}
-
-/**
- * Construye un documento HTML aislado para `iframe[srcDoc]` con CSP interna
- * estricta (`default-src 'none'`) y escape de etiquetas de cierre.
- */
-export function construirDocumentoSeguro(html: string, css: string, js: string): string {
-  const cssSeguro = recortar(css).replace(/<\/style/gi, '<\\/style');
-  const jsSeguro = recortar(js).replace(/<\/script/gi, '<\\/script');
-  const htmlSeguro = recortar(html);
-
-  return `<!doctype html>
-<html lang="es-MX">
-<head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
-  <style>${cssSeguro}</style>
-</head>
-<body>
-${htmlSeguro}
-<script>
-try {
-${jsSeguro}
-} catch (err) {
-  const pre = document.createElement('pre');
-  pre.style.color = '#b91c1c';
-  pre.textContent = 'Error JS: ' + (err && err.message ? err.message : String(err));
-  document.body.appendChild(pre);
-}
-</script>
-</body>
-</html>`;
-}

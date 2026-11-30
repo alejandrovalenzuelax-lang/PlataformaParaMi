@@ -14,6 +14,8 @@ Cuatro IAs y una persona trabajan en este repo al mismo tiempo. Este archivo dic
 
 Si a una IA se le acaban los tokens, otra puede tomar su tarea: todo el contexto está en el repo, no en la conversación.
 
+El prompt con el que cada IA trabaja sola (revisa lo suyo, espera la CI y sigue) está en [`PROMPTS.md`](PROMPTS.md).
+
 ## La cola de trabajo
 
 Las tareas viven en [`docs/TAREAS.md`](TAREAS.md). Cada una dice responsable, de qué depende y cómo se sabe que está terminada.

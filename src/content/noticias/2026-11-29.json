@@ -1,0 +1,154 @@
+{
+  "noticias": [
+    {
+      "titulo": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-27T08:06:58.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A 12-year-old critical vulnerability in the Linux kernel's Network File System (NFS) server, tracked as CVE-2026-99362, allows remote attackers to gain root privileges. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges",
+      "tambien_en": [],
+      "relevancia": 21
+    },
+    {
+      "titulo": "Dirigencia del OISS 2026-2028 asume agenda ante rezago en toma de decisiones, IA y jornada laboral",
+      "fuente": "El Economista",
+      "fecha": "2026-11-29T18:25:19.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El OISS surgió hace tres años con el respaldo de la Fundación Friedrich Ebert en México y reúne a confederaciones como la CTM, la CROC y la CROM.",
+      "url": "https://www.eleconomista.com.mx/empresas/dirigencia-oiss-2026-2028-asume-agenda-rezago-toma-decisiones-ia-jornada-laboral-20261129-846376.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "¿Qué adoramos hoy? Giovanni DeCunto responde desde la pintura",
+      "fuente": "El Economista",
+      "fecha": "2026-11-28T22:03:32.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El pintor estadounidense Giovanni DeCunto presenta The God Series: Capítulo Uno, México, un proyecto inspirado en deidades mexicas y mayas que establece un diálogo entre las creencias antiguas y las nuevas formas de poder. El artista reflexiona sobre la espiritualidad, la…",
+      "url": "https://www.eleconomista.com.mx/arteseideas/adoramos-hoy-giovanni-decunto-responde-pintura-20261128-846339.html",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "“Welcome to America”: Exjefe de la DEA pide entregar a Rocha Moya y al “Chapo Isidro” a Estados Unidos",
+      "fuente": "El Economista",
+      "fecha": "2026-11-28T21:25:24.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El exdirector interino de la DEA expresó su deseo de que ambos sean enviados a territorio estadounidense para enfrentar los cargos en su contra. Su publicación ocurre en medio de las tensiones entre México y Estados Unidos por la cooperación en materia de seguridad.",
+      "url": "https://www.eleconomista.com.mx/internacionales/welcome-to-america-exjefe-dea-pide-entregar-rocha-moya-chapo-isidro-estados-unidos-20261128-846338.html",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Pemex y Petrobras negocian inversión mixta para explorar aguas profundas del Golfo de México",
+      "fuente": "El Economista",
+      "fecha": "2026-11-28T17:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "México busca aprovechar la tecnología de la petrolera brasileña para fortalecer la exploración de hidrocarburos y reducir los tiempos de desarrollo de nuevos yacimientos.",
+      "url": "https://www.eleconomista.com.mx/politica/pemex-petrobras-negocian-inversion-mixta-explorar-aguas-profundas-golfo-mexico-20261128-846221.html",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Unpatched Cacti zero-day with public PoC gives remote code execution",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-27T17:06:13.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution",
+      "tambien_en": [],
+      "relevancia": 12
+    },
+    {
+      "titulo": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-11-27T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. * CVE-2026-120705 OSGeo GeoServer XML Injection Vulnerability * CVE-2026-129243 OSGeo GeoServer Incorrect Authorization Vulnerability *…",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "tambien_en": [],
+      "relevancia": 11
+    },
+    {
+      "titulo": "Drupal warns of new site takeover flaw exploited in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-27T10:10:15.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The Drupal security team says attackers are exploiting a second critical vulnerability that lets them breach and hijack unpatched websites. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks",
+      "tambien_en": [],
+      "relevancia": 11
+    },
+    {
+      "titulo": "RuneScape breached, dev says change your password ASAP",
+      "fuente": "The Verge",
+      "fecha": "2026-11-29T20:02:26.000Z",
+      "categoria": "tecnologia",
+      "resumen": "RuneScape and Old School RuneScape went offline Saturday after developer Jagex detected unauthorized access to its systems. It later confirmed a breach that exposed millions of player email addresses and potentially hashed passwords and authenticator information. Service has…",
+      "url": "https://www.theverge.com/tech/1045947/runescape-breach",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Salman Rushdie en la FIL: “Si no te gusta el libro, lee otro”",
+      "fuente": "El Economista",
+      "fecha": "2026-11-29T18:50:40.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En respuesta a El Economista, el escritor reflexiona sobre los alcances del humor y el derecho a disentir. Cuestiona la censura, rechaza la inteligencia artificial y reivindica su regreso a la ficción.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/salman-rushdie-fil-te-gusta-libro-lee-20261129-846379.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "New Balance Japan suffers breach exposing 3.7 million customer records",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-29T15:16:42.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Webz.io launches self-service dark web APIs with free monthly credits",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-29T14:20:29.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Compras navideñas 2026: ¿cómo identificar tiendas falsas y evitar fraudes por internet?",
+      "fuente": "El Economista",
+      "fecha": "2026-11-29T14:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Descuentos excesivos, páginas que imitan a comercios reconocidos y solicitudes de transferencias bancarias son algunas señales de alerta que los consumidores deben considerar antes de comprar en línea.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/compras-navidenas-2026-identificar-tiendas-falsas-evitar-fraudes-internet-20261129-846017.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Reino Unido lanza mayor ensayo mundial de detección del cáncer de mama asistida por IA",
+      "fuente": "El Economista",
+      "fecha": "2026-11-29T13:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las mujeres convocadas se someterán a una mamografía convencional, pero las imágenes también serán analizadas por una herramienta de IA.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/reino-unido-lanza-mayor-ensayo-mundial-deteccion-cancer-mama-asistida-ia-20261129-846364.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The AO3 outage that threw the fanfic world into chaos",
+      "fuente": "The Verge",
+      "fecha": "2026-11-29T13:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on internet culture, follow Stevie Bonifield. The Stepback arrives in our subscribers' inboxes at 8AM ET. Opt in for The Stepback here. How it started Everything seems to…",
+      "url": "https://www.theverge.com/column/1042107/ao3-outage-fanfic",
+      "tambien_en": [],
+      "relevancia": 5
+    }
+  ]
+}
