@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check": "npm run tipos && npm test && npm run build && npm run test:e2e",
-    "noticias": "node scripts/noticias/recolectar.ts"
+    "noticias": "node scripts/noticias/recolectar.ts",
+    "recursos": "node scripts/recursos/revisar.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
