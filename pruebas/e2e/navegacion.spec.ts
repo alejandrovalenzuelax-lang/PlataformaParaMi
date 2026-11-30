@@ -18,13 +18,13 @@ test('permite estudiar y conservar el avance a 320 px con la política de produc
 
   await page.goto('/');
   const navegacion = page.getByRole('navigation', { name: 'Principal' });
-  await expect(navegacion.getByRole('link')).toHaveCount(6);
+  await expect(navegacion.getByRole('link')).toHaveCount(7);
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
 
-  for (const seccion of ['Ruta', 'Noticias', 'Cursos', 'Apuntes', 'Materias']) {
+  for (const seccion of ['Ruta', 'Noticias', 'Cursos', 'Apuntes', 'Ajustes', 'Materias']) {
     await navegacion.getByRole('link', { name: seccion }).click();
     await expect(navegacion.getByRole('link', { name: seccion })).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('heading', { level: 1, name: seccion })).toBeVisible();

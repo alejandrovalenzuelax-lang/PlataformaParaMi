@@ -16,6 +16,7 @@ const navegacion = [
   { texto: 'Noticias', url: '/noticias' },
   { texto: 'Cursos', url: '/cursos' },
   { texto: 'Apuntes', url: '/apuntes' },
+  { texto: 'Ajustes', url: '/ajustes' },
 ];
 ---
 
@@ -24,6 +25,14 @@ const navegacion = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const p = JSON.parse(localStorage.getItem('preferencias') || '{}');
+        const r = document.documentElement;
+        if (p.tema === 'claro' || p.tema === 'oscuro') r.dataset.tema = p.tema;
+        if (p.reducirMovimiento === true) r.dataset.reducirMovimiento = 'true';
+      } catch {}
+    </script>
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="apple-touch-icon" href="/iconos/pwa-192.png" />
     <title>{rutaActual === '/' ? sitio : `${titulo} | ${sitio}`}</title>
@@ -36,7 +45,7 @@ const navegacion = [
       <div class="mx-auto max-w-contenido px-4 pt-4 sm:px-6 lg:flex lg:items-center lg:justify-between lg:py-4">
         <p class="text-lg font-bold tracking-tight">{sitio}</p>
         <nav aria-label="Principal" class="py-2 lg:py-0">
-          <ul class="grid grid-cols-3 gap-1 sm:flex sm:flex-wrap">
+          <ul class="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap">
             {navegacion.map(({ texto, url }) => {
               const actual = rutaActual === url;
               const seccion = actual || (url !== '/' && rutaActual.startsWith(`${url}/`));

@@ -6,7 +6,7 @@ interface ArchivoNoticias extends DBSchema {
   guardadas: { key: string; value: Noticia };
 }
 
-async function abrirGuardadas() {
+export async function abrirGuardadas() {
   return openDB<ArchivoNoticias>('plataforma-para-mi-noticias', 1, {
     upgrade(base) {
       base.createObjectStore('guardadas', { keyPath: 'url' });
