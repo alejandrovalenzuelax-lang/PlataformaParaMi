@@ -77,6 +77,8 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de P-02 y H-01
 - **Hecho cuando:** temario de la materia y sus lecciones según `GUIA-LECCIONES.md`, con un tablero interactivo sobre datos abiertos reales (INEGI o datos.gob.mx).
 
+Codex: sin tareas pendientes
+
 ## Gemini — diseño, interactivos y contenido visual
 
 ### G-01 · Dirección visual
