@@ -54,6 +54,7 @@ test('exporta, borra e importa nota, avance y tarjeta consultable por vencimient
 
   await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
   page.once('dialog', (confirmacion) => confirmacion.accept());
+  await expect(page.locator('[data-ajustes]')).toHaveJSProperty('inert', false);
   await page.getByLabel('Importar respaldo').setInputFiles(archivo);
   await expect(page.getByRole('status')).toHaveText(/Respaldo del .* importado/);
 
