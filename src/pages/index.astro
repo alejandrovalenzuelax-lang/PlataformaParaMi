@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../disenos/Base.astro';
 import { materias } from '../lib/materias';
 import { caminos, leccionesDeCamino } from '../lib/ruta';
-import type { LeccionCatalogo } from '../lib/inicio';
+import { avancePorGrupo, siguienteLeccion, type LeccionCatalogo } from '../lib/inicio';
 import type { Noticia } from '../lib/noticias';
 
 // Catálogo de lecciones en orden de estudio: materias y después la ruta.
@@ -21,6 +21,9 @@ for (const { clave, titulo } of caminos) {
     catalogo.push({ id: `ruta/${id}`, titulo: data.titulo, url: `/ruta/${id}/`, grupo: titulo });
   }
 }
+
+const propuestaInicial = siguienteLeccion(catalogo, []);
+const gruposIniciales = avancePorGrupo(catalogo, new Map());
 
 // Las 5 noticias más relevantes del lote más reciente.
 let noticias: Noticia[] = [];
@@ -44,17 +47,31 @@ const conCierre = (await getCollection('recursos'))
   <div class="grid max-w-contenido gap-6 lg:grid-cols-2" data-inicio data-catalogo={JSON.stringify(catalogo)}>
     <section aria-labelledby="hoy" class="rounded-control border border-borde bg-superficie p-4">
       <h2 id="hoy" class="text-xl font-semibold">Hoy te toca</h2>
-      <p data-siguiente class="mt-2 text-secundario">Cargando tu avance…</p>
-      <p class="mt-2">
-        <a href="/repasar/" data-tarjetas-hoy class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Repasar tarjetas</a>
+      <p data-siguiente class="mt-2 text-secundario">
+        {propuestaInicial
+          ? <>Empieza: <a href={propuestaInicial.leccion.url} class="font-medium text-acento underline underline-offset-4">{propuestaInicial.leccion.titulo}</a></>
+          : 'Aún no hay lecciones.'}
       </p>
-      <p data-racha class="mt-1 text-sm text-secundario"></p>
+      <p class="mt-2">
+        <a href="/repasar/" data-tarjetas-hoy class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">No tienes tarjetas por repasar hoy</a>
+      </p>
+      <p data-racha class="mt-1 text-sm text-secundario">Sin racha todavía: estudia hoy para empezar una.</p>
     </section>
 
     <section aria-labelledby="avance" class="rounded-control border border-borde bg-superficie p-4">
       <h2 id="avance" class="text-xl font-semibold">Tu avance</h2>
       {catalogo.length > 0
-        ? <ul data-avance-grupos class="mt-2 grid gap-2"></ul>
+        ? <ul class="mt-2 grid gap-2">
+            {gruposIniciales.map(({ grupo, lecciones }) => (
+              <li data-avance-grupo={grupo}>
+                <p class="flex flex-wrap justify-between text-sm">
+                  <span>{grupo}</span>
+                  <span><span data-porcentaje>0</span> % · {lecciones} {lecciones === 1 ? 'lección' : 'lecciones'}</span>
+                </p>
+                <progress max="100" value="0" class="block w-full accent-acento" aria-label={`Avance de ${grupo}`}></progress>
+              </li>
+            ))}
+          </ul>
         : <p class="mt-2 text-secundario">Aún no hay lecciones.</p>}
     </section>
 
