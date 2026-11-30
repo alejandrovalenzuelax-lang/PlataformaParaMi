@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { caminos, leccionesDeCamino } from './ruta';
+import { caminos, leccionesDeCamino, leerEtapas, leerPlan } from './ruta';
 
 test('ordena las lecciones de un camino y deja fuera las de otros', () => {
   const lecciones = [
@@ -15,4 +15,41 @@ test('ordena las lecciones de un camino y deja fuera las de otros', () => {
 
 test('los caminos coinciden con los de docs/RUTA.md', () => {
   expect(caminos.map(({ clave }) => clave)).toEqual(['fundamentos', 'fullstack', 'ml', 'seguridad']);
+});
+
+const ruta = `# Ruta
+
+## Etapas
+
+| Etapa | Cuándo | Meta |
+|---|---|---|
+| 1 | Bloque actual | Bases |
+| 2 | Bloque 2 | Más |
+
+## 4. Ciberseguridad
+
+| # | Lección | Etapa | Objetivo | Adelanta | Recurso |
+|---|---|---|---|---|---|
+| 01 | Mentalidad y ética | 1 | Tríada CIA | FO18 | — |
+| 04 | OWASP Top 10 | 2 | Las 10 categorías | FP28 | [OWASP](https://owasp.org/) |
+
+**Proyecto:** algo.
+
+## Proyectos puente
+
+| Proyecto | Une | Etapa | Idea |
+|---|---|---|---|
+| App | Fullstack | 3 | Algo |
+`;
+
+test('lee las etapas y el plan de un camino desde docs/RUTA.md', () => {
+  expect(leerEtapas(ruta)).toEqual([
+    { numero: 1, cuando: 'Bloque actual', meta: 'Bases' },
+    { numero: 2, cuando: 'Bloque 2', meta: 'Más' },
+  ]);
+  expect(leerPlan(ruta, 'seguridad')).toEqual([
+    { orden: 1, titulo: 'Mentalidad y ética', etapa: 1, objetivo: 'Tríada CIA' },
+    { orden: 4, titulo: 'OWASP Top 10', etapa: 2, objetivo: 'Las 10 categorías' },
+  ]);
+  expect(leerPlan(ruta, 'ml')).toEqual([]);
 });
