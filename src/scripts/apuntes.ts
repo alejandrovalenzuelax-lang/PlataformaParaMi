@@ -26,7 +26,7 @@ function iniciar(formulario: HTMLFormElement, lista: HTMLUListElement, estado: H
       titulo.className = 'font-semibold';
       titulo.textContent = nota.titulo;
 
-      if (/^materias\/[a-z0-9-]+\/[a-z0-9-]+$/.test(nota.leccion)) {
+      if (/^(materias|ruta)\/[a-z0-9-]+\/[a-z0-9-]+$/.test(nota.leccion)) {
         const enlace = document.createElement('a');
         enlace.href = `/${nota.leccion}/#${encodeURIComponent(nota.ancla.parrafo)}`;
         enlace.className = 'text-acento underline underline-offset-4';
