@@ -11,6 +11,16 @@
       "relevancia": 21
     },
     {
+      "titulo": "Dirigencia del OISS 2026-2028 asume agenda ante rezago en toma de decisiones, IA y jornada laboral",
+      "fuente": "El Economista",
+      "fecha": "2026-11-29T18:25:19.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El OISS surgió hace tres años con el respaldo de la Fundación Friedrich Ebert en México y reúne a confederaciones como la CTM, la CROC y la CROM.",
+      "url": "https://www.eleconomista.com.mx/empresas/dirigencia-oiss-2026-2028-asume-agenda-rezago-toma-decisiones-ia-jornada-laboral-20261129-846376.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
       "titulo": "¿Qué adoramos hoy? Giovanni DeCunto responde desde la pintura",
       "fuente": "El Economista",
       "fecha": "2026-11-28T22:03:32.000Z",
@@ -71,6 +81,26 @@
       "relevancia": 11
     },
     {
+      "titulo": "RuneScape breached, dev says change your password ASAP",
+      "fuente": "The Verge",
+      "fecha": "2026-11-29T20:02:26.000Z",
+      "categoria": "tecnologia",
+      "resumen": "RuneScape and Old School RuneScape went offline Saturday after developer Jagex detected unauthorized access to its systems. It later confirmed a breach that exposed millions of player email addresses and potentially hashed passwords and authenticator information. Service has…",
+      "url": "https://www.theverge.com/tech/1045947/runescape-breach",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Salman Rushdie en la FIL: “Si no te gusta el libro, lee otro”",
+      "fuente": "El Economista",
+      "fecha": "2026-11-29T18:50:40.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En respuesta a El Economista, el escritor reflexiona sobre los alcances del humor y el derecho a disentir. Cuestiona la censura, rechaza la inteligencia artificial y reivindica su regreso a la ficción.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/salman-rushdie-fil-te-gusta-libro-lee-20261129-846379.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
       "titulo": "New Balance Japan suffers breach exposing 3.7 million customer records",
       "fuente": "BleepingComputer",
       "fecha": "2026-11-29T15:16:42.000Z",
@@ -119,16 +149,6 @@
       "url": "https://www.theverge.com/column/1042107/ao3-outage-fanfic",
       "tambien_en": [],
       "relevancia": 5
-    },
-    {
-      "titulo": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-      "fuente": "Hugging Face Blog",
-      "fecha": "2026-11-27T00:00:00.000Z",
-      "categoria": "ia",
-      "resumen": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-      "url": "https://huggingface.co/blog/video-trainium3",
-      "tambien_en": [],
-      "relevancia": 0
     }
   ]
 }
