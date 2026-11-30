@@ -1,0 +1,54 @@
+{
+  "noticias": [
+    {
+      "titulo": "Destacan impacto económico de la vivienda",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T06:01:15.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Sheinbaum Pardo afirmó que el fin de semana pasado fue histórico porque se demostró que México puede, “que Pemex puede, que tenemos talento, capacidad, tecnología y voluntad para levantar nuestra industria”.",
+      "url": "https://www.eleconomista.com.mx/politica/destacan-impacto-economico-vivienda-20261130-846475.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Robótica e IA definirán futuro de los sistemas de salud: CEO de Medtronic",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T05:49:41.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En todo el mundo, los sistemas de salud están en crisis, pero los mayores avances se están dando en los lugares donde hay mayor apertura al uso de la innovación tecnológica, dice Geoff Martha CEO de la mayor Medtech del mundo.",
+      "url": "https://www.eleconomista.com.mx/empresas/robotica-e-ia-definiran-futuro-sistemas-salud-ceo-medtronic-20261129-846470.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Aplicación de cobros digitales exige infraestructura y mayor participación de fintech",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T03:52:32.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Autoridades pueden aprovechar las capacidades desarrolladas por las instituciones de tecnología financiera.",
+      "url": "https://www.eleconomista.com.mx/sectorfinanciero/aplicacion-cobros-digitales-exige-infraestructura-mayor-participacion-fintech-20261129-846439.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Dow Jones cierra su mejor semana desde 2022, por la IA",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T02:54:39.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los analistas aseguraron que el avance bursátil estuvo impulsado por el sector tecnológico y un récord en el consumo en línea durante las festividades en EU.",
+      "url": "https://www.eleconomista.com.mx/mercados/dow-jones-cierra-mejor-semana-2022-ia-20261129-846429.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "College Board confirms data breach after unauthorized password changes",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-28T17:45:59.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes",
+      "tambien_en": [],
+      "relevancia": 2
+    }
+  ]
+}
