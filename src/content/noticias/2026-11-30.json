@@ -1,6 +1,56 @@
 {
   "noticias": [
     {
+      "titulo": "State of Open Source on Hugging Face: Fall 2026",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-11-30T22:15:02.000Z",
+      "categoria": "ia",
+      "resumen": "State of Open Source on Hugging Face: Fall 2026",
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Regulación de IA está en la agenda del Senado: Yeidckol Polevnsky",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T19:49:51.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La inteligencia artificial está redefiniendo el futuro del empleo, la educación y la competitividad, mientras México enfrenta el desafío de construir una regulación flexible y ética que impulse la innovación, fortalezca al talento y prepare a las nuevas generaciones para las…",
+      "url": "https://www.eleconomista.com.mx/capital-humano/regulacion-ia-agenda-senado-yeidckol-polevnsky-20261130-846551.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Alzas salariales, cuotas de seguridad social y reducción de jornada presionarán costos de empresas en 2027: WTW",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T17:36:31.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Durante 2027, las empresas en México enfrentarán presiones en sus costos de nómina por la convergencia de tres factores: los incrementos al salario mínimo, el alza en las cuotas de seguridad social y el inicio de la transición hacia la reducción de la jornada de trabajo, de…",
+      "url": "https://www.eleconomista.com.mx/empresas/alzas-salariales-cuotas-seguridad-social-reduccion-jornada-presionaran-costos-empresas-2027-wtw-20261130-846537.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Entre el miedo y la soberanía. Las líneas de denuncia de la DEA dividen a México",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T17:12:32.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "México entero vuelve a debatirse entre dos de sus grandes obsesiones nacionales: la seguridad y la soberanía.",
+      "url": "https://www.eleconomista.com.mx/opinion/miedo-soberania-lineas-denuncia-dea-dividen-mexico-20261130-846533.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-30T16:20:14.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Hackers are actively exploiting a critical flaw, tracked as CVE-2026-125812, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
       "titulo": "Destacan impacto económico de la vivienda",
       "fuente": "El Economista",
       "fecha": "2026-11-30T06:01:15.000Z",
@@ -9,6 +59,256 @@
       "url": "https://www.eleconomista.com.mx/politica/destacan-impacto-economico-vivienda-20261130-846475.html",
       "tambien_en": [],
       "relevancia": 15
+    },
+    {
+      "titulo": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-11-30T12:24:47.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://github.com/QuixiAI/nvdriver Comments URL: https://news.ycombinator.com/item?id=50698903 Points: 801 # Comments: 400",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-11-30T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. * CVE-2026-61500 Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability *…",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-11-30T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "PURPOSE CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model…",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "A Alessandro Baricco le gusta el reguetón y no le teme a la IA",
+      "fuente": "El Economista",
+      "fecha": "2026-12-01T01:15:49.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "“Amo vivir en un mundo en donde hay también tanto mal gusto”, reconoce el escritor italiano en conversación con medios dentro de la edición 40.ª de la FIL Guadalajara, feria en la que, paradójicamente, presentó un libro sobre la historia de la música clásica.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/alessandro-baricco-le-gusta-regueton-le-teme-ia-20261130-846612.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Lula nombra a su vicepresidente Geraldo Alckmin como ministro de Seguridad",
+      "fuente": "El Economista",
+      "fecha": "2026-11-30T23:39:34.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El presidente de Brasil, Luiz Inácio Lula da Silva, designó este lunes al vicepresidente, Geraldo Alckmin, como ministro de la futura cartera de Seguridad Pública, que tendrá la responsabilidad de enfrentar al crimen organizado.",
+      "url": "https://www.eleconomista.com.mx/internacionales/lula-nombra-vicepresidente-geraldo-alckmin-ministro-seguridad-20261130-846593.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "New Google Authenticator update locks iOS 27 users out of accounts",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-30T23:16:29.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Anthropic says its AI hasn’t broken current encryption standards",
+      "fuente": "The Verge",
+      "fecha": "2026-11-30T23:06:28.000Z",
+      "categoria": "ia",
+      "resumen": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford,…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
+      "fuente": "Ars Technica",
+      "fecha": "2026-11-30T22:19:21.000Z",
+      "categoria": "ia",
+      "resumen": "Platform review process can't keep up with \"the recent substantial increase in games.\"",
+      "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "China’s new export rules may block US access to robotics hardware",
+      "fuente": "Ars Technica",
+      "fecha": "2026-11-30T22:07:30.000Z",
+      "categoria": "tecnologia",
+      "resumen": "US companies like Tesla still depend heavily on China’s robotics supply chain.",
+      "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Turnitin confirms student data exposed in education platform breach",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-30T21:26:26.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The College Board says SAT test taker data was breached with help from AI",
+      "fuente": "The Verge",
+      "fecha": "2026-11-30T20:32:52.000Z",
+      "categoria": "ia",
+      "resumen": "The College Board says it suffered a data breach that exposed the names and email addresses belonging to students and professionals connected to its SAT and Advanced Placement tests, as reported earlier by NPR. In a blog post, the College Board says the attacker may have used…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "German drugstore dm discloses Bazaarvoice customer data breach",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-30T20:18:59.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Amazon takes another shot at productivity software, this time with AI agents",
+      "fuente": "Ars Technica",
+      "fecha": "2026-11-30T20:13:36.000Z",
+      "categoria": "ia",
+      "resumen": "AI agents can make edits, leave comments on documents, spreadsheets, presentations.",
+      "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "CrowdGPT – A Collaboratively Trained AI",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-11-30T19:48:01.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.crowdgpt.net/ Comments URL: https://news.ycombinator.com/item?id=50705136 Points: 304 # Comments: 118",
+      "url": "https://www.crowdgpt.net/",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Philip Emanuel Weidmann, developer of Heretic, found dead",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-11-30T19:15:22.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/ Comments URL: https://news.ycombinator.com/item?id=50704546 Points: 405 # Comments: 145",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "AI has helped crack the No. 1 problem in math. What now?",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-11-30T18:19:07.000Z",
+      "categoria": "ia",
+      "resumen": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. At a conference in the UK’s Houses of Parliament last week, Timothy Gowers, a mathematician at the University of Cambridge who won the…",
+      "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Anthropic delays AI model training to address safety, \"self improvement\" concerns",
+      "fuente": "Ars Technica",
+      "fecha": "2026-11-30T17:22:08.000Z",
+      "categoria": "ia",
+      "resumen": "And a new 14-day waiting period is meant to impose a \"speed limit\" on AI \"self-improvement.\"",
+      "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "How agents are reshaping software engineering",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-11-30T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Portrait of Google Antigravity lead Varun Mohan smiling outdoors, wearing glasses and a dark green knit polo shirt.",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Here’s what you need to know about AI’s potential threat to encryption",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-11-30T16:40:30.000Z",
+      "categoria": "ia",
+      "resumen": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes…",
+      "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-11-30T16:17:39.000Z",
+      "categoria": "ia",
+      "resumen": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Cryptanalytic result from Anthropic: paper title leaked",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-11-30T15:41:36.000Z",
+      "categoria": "tecnologia",
+      "resumen": "See also https://www.theguardian.com/technology/2026/nov/30/anthropic... https://scottaaronson.blog/?p=10405 ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50701252 Points: 515 # Comments: 710",
+      "url": "https://twitter.com/justalexoki/status/2127397764250456277",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-11-30T15:10:01.000Z",
+      "categoria": "ia",
+      "resumen": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "AI agents can cut security corners—and you wouldn’t even notice",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-11-30T15:01:11.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks.…",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "We're rolling out a new model training control for Search Services History.",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-11-30T15:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Manage your Google data with a new setting that lets you opt out of AI training while keeping your Search, Maps, and Shopping history. Update yours.",
+      "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "fuente": "Ars Technica",
+      "fecha": "2026-11-30T14:40:03.000Z",
+      "categoria": "ia",
+      "resumen": "The former AI partners are trading accusations as they prepare to compete in hardware.",
+      "url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions",
+      "tambien_en": [],
+      "relevancia": 5
     },
     {
       "titulo": "Robótica e IA definirán futuro de los sistemas de salud: CEO de Medtronic",
@@ -39,6 +339,86 @@
       "url": "https://www.eleconomista.com.mx/mercados/dow-jones-cierra-mejor-semana-2022-ia-20261129-846429.html",
       "tambien_en": [],
       "relevancia": 5
+    },
+    {
+      "titulo": "AutoFA: Towards Targeted AI Improvement",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-11-30T13:56:10.000Z",
+      "categoria": "ia",
+      "resumen": "AutoFA: Towards Targeted AI Improvement",
+      "url": "https://huggingface.co/blog/nvidia/autofa",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "We Must Pace the Frontier, Part 2",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-11-30T13:35:52.000Z",
+      "categoria": "ia",
+      "resumen": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-model... ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50699609 Points: 367 # Comments: 747",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Greater Zurich: A frontier lab for physical AI",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-11-30T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a sense of touch. A robot can recognize a drinking glass in a…",
+      "url": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Edge AI in wonderland",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-11-30T11:16:32.000Z",
+      "categoria": "ia",
+      "resumen": "Edge AI in wonderland",
+      "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "AI learns from us. How can we learn from AI?",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-11-30T10:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal, which explored how AI was fundamentally changing science. The resulting book, The Prediction Revolution: AI and the Future of Science is coming out on…",
+      "url": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Netomi unlocks the agentic web for the enterprise",
+      "fuente": "OpenAI News",
+      "fecha": "2026-11-30T08:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
+      "url": "https://openai.com/business/customer-stories/netomi-2026",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Smart Biz iT builds a cyber coach for small businesses with dots",
+      "fuente": "OpenAI News",
+      "fecha": "2026-11-30T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
+      "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+      "tambien_en": [],
+      "relevancia": 3
+    },
+    {
+      "titulo": "People must remain in control of the future",
+      "fuente": "OpenAI News",
+      "fecha": "2026-11-30T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "tambien_en": [],
+      "relevancia": 3
     },
     {
       "titulo": "College Board confirms data breach after unauthorized password changes",
