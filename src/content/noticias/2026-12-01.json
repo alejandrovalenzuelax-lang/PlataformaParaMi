@@ -1,0 +1,274 @@
+{
+  "noticias": [
+    {
+      "titulo": "La formación universitaria en México se reinventa frente a la Inteligencia Artificial",
+      "fuente": "El Economista",
+      "fecha": "2026-12-01T18:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las universidades mexicanas adaptan sus programas académicos ante el avance de la inteligencia artificial, mediante microcredenciales, educación continua y nuevas competencias.",
+      "url": "https://www.eleconomista.com.mx/capital-humano/formacion-universitaria-mexico-reinventa-frente-inteligencia-artificial-20261201-846598.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "WAGO OS Linux",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-01T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters, including device addressing and SSA settings. The following versions of…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Nextgen Healthcare Mirth Connect",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-01T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of these vulnerabilities could allow an attacker to execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack. The following versions of Nextgen Healthcare Mirth Connect…",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "OFFIS DCMTK (DICOM Toolkit)",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-01T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of these vulnerabilities could allow an attacker to make unauthorized changes, which would impact the integrity and availability of the product. The following versions of OFFIS DCMTK (DICOM Toolkit) are affected: * Toolkit…",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Industria de seguridad privada busca evitar informalidad con certificaciones ante la SEP",
+      "fuente": "El Economista",
+      "fecha": "2026-12-02T00:02:03.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "A diferencia de una constancia interna, este aval otorga validez oficial en todo el país y certifica capacidades como control de accesos, supervisión de bienes y vehículos, recorridos de vigilancia, atención de emergencias y apego al marco legal.",
+      "url": "https://www.eleconomista.com.mx/empresas/industria-seguridad-privada-busca-evitar-informalidad-certificaciones-sep-20261201-846793.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Congress passed a giant infrastructure bill",
+      "fuente": "The Verge",
+      "fecha": "2026-12-01T22:59:01.000Z",
+      "categoria": "ia",
+      "resumen": "A sweeping bill that overhauls how the US builds energy infrastructure just cleared the House, and President Donald Trump is expected to sign it into law. The Bipartisan American Affordability and Jobs Act (BAAJA) is designed to fast-track power projects - including those for…",
+      "url": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Jensen Huang’s congressional gauntlet is just getting started",
+      "fuente": "The Verge",
+      "fecha": "2026-12-01T22:53:54.000Z",
+      "categoria": "ia",
+      "resumen": "Nvidia's newly reinstated CEO Jensen Huang began a blockbuster week on Capitol Hill in chaos. As he entered the Rayburn House Office Building, he was quickly swarmed by reporters lining the hall and waiting for his arrival, shouting questions about the company's compliance with…",
+      "url": "https://www.theverge.com/policy/1048479/nvidia-ceo-jensen-huang-capitol-hill",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google will allow you to opt out of AI training without losing your search history",
+      "fuente": "The Verge",
+      "fecha": "2026-12-01T22:15:33.000Z",
+      "categoria": "ia",
+      "resumen": "Google is rolling out a new setting that lets you block its AI models from training on your activity without turning off your search history, as reported earlier by TechCrunch. It's a reversal of a policy change from earlier this year, which required you to switch off the…",
+      "url": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Docker Sandboxes bug could leak AI API keys via malicious updates",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-01T21:59:05.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Anthropic seemed poised to end privacy — then its research dropped",
+      "fuente": "The Verge",
+      "fecha": "2026-12-01T21:07:43.000Z",
+      "categoria": "ia",
+      "resumen": "For days, the AI world's rumor mill has been running rampant - not about alleged Chinese spies or massive IPOs, but the end of internet encryption as we know it. High-profile commentators feared an internal Anthropic AI model had cracked 2048-bit RSA, an encryption standard…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+      "fuente": "The Verge",
+      "fecha": "2026-12-01T20:45:10.000Z",
+      "categoria": "ia",
+      "resumen": "Google plans to turn Search into a \"personal knowledge agent\" that knows your interests and can take action on your behalf, according to a report from Business Insider. In an internal roadmap outlining plans for 2027 and beyond, Google Search head Liz Reid reportedly says she…",
+      "url": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Fake 2FA and AI apps on Microsoft Store hide backdoors",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-01T20:35:25.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "UK probes suspected AI-powered cyberattack on pensions department",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-01T19:59:41.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Hacienda buscará ampliar la base fiscal; empresas exigen condiciones para reducir informalidad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-01T19:59:28.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los empresarios advirtieron que esos mecanismos no bastarán mientras la formalidad implique mayores costos y no esté acompañada de mejores servicios públicos, seguridad, Estado de derecho e incentivos tributarios.",
+      "url": "https://www.eleconomista.com.mx/sectorfinanciero/hacienda-buscara-ampliar-base-fiscal-empresas-exigen-condiciones-reducir-informalidad-20261201-846756.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "La IA gestiona llamadas y conecta clientes con tu equipo desde una plataforma",
+      "fuente": "El Economista",
+      "fecha": "2026-12-01T19:15:55.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Para cualquier pyme, emprendedor o profesionista independiente, una llamada perdida suele tener un costo inmediato: si un prospecto llama para preguntar por un servicio o para agendar una cita y nadie responde, con toda probabilidad, colgará y buscará en la competencia en…",
+      "url": "https://www.eleconomista.com.mx/empresas/ia-gestiona-llamadas-conecta-clientes-equipo-plataforma-20261201-846741.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Jefe de la nube de Amazon rechaza sustituir a nuevos empleados por la IA",
+      "fuente": "El Economista",
+      "fecha": "2026-12-01T19:13:24.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El jefe de la división de servicios en la nube de Amazon afirmó que sería un error sustituir a los trabajadores de nivel inicial por inteligencia artificial.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/jefe-nube-amazon-rechaza-sustituir-nuevos-empleados-ia-20261201-846747.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Canada says AI-driven attack breached its export permit system",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-01T18:07:57.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Anthropic cryptography disclosure draws backlash after RSA panic",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-01T17:50:15.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "OpenAI and AWS expand partnership at re:Invent",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-01T16:30:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-01T16:27:59.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.requesty.ai/blog/claude-5-minute-prompt-cache Comments URL: https://news.ycombinator.com/item?id=50717029 Points: 335 # Comments: 147",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-01T15:56:55.000Z",
+      "categoria": "ia",
+      "resumen": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+      "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-01T15:50:26.000Z",
+      "categoria": "ia",
+      "resumen": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Learn Cybersecurity for Back End Developers",
+      "fuente": "freeCodeCamp News",
+      "fecha": "2026-12-01T15:48:08.000Z",
+      "categoria": "cursos",
+      "resumen": "STRIDE is a checklist for spotting what could go wrong in an application at design time, and the OWASP Top 10 is a shared list of the web vulnerabilities that developers most often release into live a",
+      "url": "https://www.freecodecamp.org/news/learn-cybersecurity-for-back-end-developers",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Building the next cognitive network",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-01T15:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "For decades, classical binary computing has formed the foundation of modern digital technology. This deterministic, rule-based system is highly precise and predictable—perfect for mathematical logic, spreadsheets, and database management. But today’s workloads are far more…",
+      "url": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Securing the enterprise with AI detection and response",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-01T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "A sales manager asks an AI agent to prepare a customer briefing. It searches internal files, the customer relationship management (CRM) system, and email threads, then invokes productivity tools and summarizes the results. The results look credible, but no one can explain which…",
+      "url": "https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Raising the stakes for enterprise networks with AI modernization",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-01T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Enterprise networks are under severe strain. As companies rush to deploy artificial intelligence, the technology is quickly becoming the biggest source of demand on the network. Now, agentic AI is adding to the load. Tasks conducted by AI agents generate an estimated 450% more…",
+      "url": "https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-01T10:25:16.000Z",
+      "categoria": "ia",
+      "resumen": "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers. The news, which comes after days of speculation among AI and security researchers about a…",
+      "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+      "tambien_en": [],
+      "relevancia": 4
+    }
+  ]
+}
