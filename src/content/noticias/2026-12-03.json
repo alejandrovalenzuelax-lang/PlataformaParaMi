@@ -1,0 +1,264 @@
+{
+  "noticias": [
+    {
+      "titulo": "Auge de exportaciones de IA impulsa crecimiento de México; energía limita su potencial: IIF",
+      "fuente": "El Economista",
+      "fecha": "2026-12-03T04:51:22.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las exportaciones mexicanas crecieron 30.3% anual a octubre, impulsadas por un avance de 45.4% en las manufacturas no automotrices",
+      "url": "https://www.eleconomista.com.mx/economia/auge-exportaciones-ia-impulsa-crecimiento-mexico-energia-limita-potencial-iif-20261202-847071.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-03T05:01:31.000Z",
+      "categoria": "ia",
+      "resumen": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Inteligencia artificial, mieles mayas y pesca responsable: La apuesta gastronómica de Iberostar",
+      "fuente": "El Economista",
+      "fecha": "2026-12-03T04:12:17.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Desde la reducción del desperdicio en los buffets mediante inteligencia artificial hasta el acercamiento a los apicultores de la península de Yucatán, el grupo hotelero busca transformar su modelo gastronómico en favor de la sostenibilidad.",
+      "url": "https://www.eleconomista.com.mx/bistronomie/inteligencia-artificial-mieles-mayas-pesca-responsable-apuesta-gastronomica-iberostar-20261202-847059.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Bolsas asiáticas se mantienen firmes ante las turbulencias de la IA y Nvidia",
+      "fuente": "El Economista",
+      "fecha": "2026-12-03T03:31:51.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Hacia las 02:20 GMT en la bolsa de Tokio, el índice de referencia Nikkei subía un 1.42% hasta los 61,493 puntos. En Seúl, el Kospi ganaba un 2.74 por ciento.",
+      "url": "https://www.eleconomista.com.mx/mercados/bolsas-asiaticas-mantienen-firmes-turbulencias-ia-nvidia-20261202-847060.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Nvidia’s head lawyer just made Jensen Huang look even worse",
+      "fuente": "The Verge",
+      "fecha": "2026-12-03T02:27:25.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Compared to Nvidia CEO Jensen Huang's frustrating 11-hour interview, House committee leaders seemed to get far more answers from general counsel Tim Teter on Wednesday. But the answers they got only seemed to raise more questions about Nvidia's impact on US national security -…",
+      "url": "https://www.theverge.com/policy/1049204/tim-teter-jensen-huang-congress-interview",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "GS1 presenta a empresas de Jalisco QR's que sustituirán códigos de barras",
+      "fuente": "El Economista",
+      "fecha": "2026-12-03T01:36:48.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La nueva tecnología permitirá a las cadenas comerciales incorporar información sobre lotes y caducidades para optimizar inventarios, reducir desperdicios y mejorar procesos de venta.",
+      "url": "https://www.eleconomista.com.mx/estados/gs1-presenta-empresas-jalisco-qr-s-sustituiran-codigos-barras-20261202-847041.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Muere la democracia si el déspota monopoliza el futuro",
+      "fuente": "El Economista",
+      "fecha": "2026-12-03T00:58:11.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Nunca habíamos tenido tanto acceso a la información, tanta capacidad tecnológica y tantos recursos para comunicarnos. Sin embargo, pocas veces las sociedades democráticas habían mostrado semejante dificultad para comprender la realidad, confiar unas en otras e imaginar un…",
+      "url": "https://www.eleconomista.com.mx/opinion/muere-democracia-despota-monopoliza-futuro-20261202-847030.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Osaic Wealth data breach impacts personal info of 3.3 million people",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-02T22:32:39.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-02T21:26:00.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html Comments URL: https://news.ycombinator.com/item?id=50736464 Points: 675 # Comments: 147",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-02T21:06:22.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "New TZRat Android malware silently livestreams victims’ screens",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-02T20:57:23.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-02T20:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
+      "url": "https://openai.com/business/customer-stories/leave-a-nest",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The demand for frontier intelligence",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-02T20:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-02T19:30:57.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Hackers using the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Foxconn confirms security breach after hackers demand $15 million",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-02T19:28:48.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
+      "fuente": "The Verge",
+      "fecha": "2026-12-02T19:01:43.000Z",
+      "categoria": "ia",
+      "resumen": "Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation. As part of this update, Google is rolling out a \"proactive video\" option to developers, which allows the AI chatbot to…",
+      "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Jensen Huang’s 11-hour crash course on how to lose friends and alienate Congress",
+      "fuente": "The Verge",
+      "fecha": "2026-12-02T18:23:07.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Jensen Huang has previously managed to dazzle a once-skeptical Donald Trump, based on the president's own telling. But 11 hours in a room on Capitol Hill produced unsatisfying results for four of his sharpest critics investigating Nvidia's compliance with US export controls and…",
+      "url": "https://www.theverge.com/policy/1048879/jensen-huang-tim-teter-nvidia-congress",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "The end of freelance web development",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-02T18:00:41.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://marcarea.com/weblog/2026/11/04/ai-and-me Comments URL: https://news.ycombinator.com/item?id=50732864 Points: 460 # Comments: 396",
+      "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "How new materials can beat copper for internal chip wiring",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-02T17:05:18.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Wiring connections between transistors is a major bottleneck on chip performance.",
+      "url": "https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-02T15:59:23.000Z",
+      "categoria": "ia",
+      "resumen": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Lawmakers Probe Data Security at ID Verification Firms",
+      "fuente": "Krebs on Security",
+      "fecha": "2026-12-02T15:17:48.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States…",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-02T15:06:47.000Z",
+      "categoria": "ia",
+      "resumen": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Joint statement on transition to post-quantum cryptography",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-02T08:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-02T01:05:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "tambien_en": [],
+      "relevancia": 3
+    },
+    {
+      "titulo": "Voice Code Bench joins the Open ASR Leaderboard",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-02T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Voice Code Bench joins the Open ASR Leaderboard",
+      "url": "https://huggingface.co/blog/voice-code-bench",
+      "tambien_en": [],
+      "relevancia": 3
+    },
+    {
+      "titulo": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-02T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
+      "url": "https://openai.com/business/customer-stories/godaddy",
+      "tambien_en": [],
+      "relevancia": 3
+    }
+  ]
+}
