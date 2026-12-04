@@ -1,0 +1,344 @@
+{
+  "noticias": [
+    {
+      "titulo": "Honda Civic Hybrid 2027 llega a México con S+ Shift, igual de eficiente, pero más deportivo",
+      "fuente": "El Economista",
+      "fecha": "2026-12-03T23:19:40.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Esta tecnología debutó en el Prelude y emula el funcionamiento de una transmisión deportiva.",
+      "url": "https://www.eleconomista.com.mx/autos/honda-civic-hybrid-2027-llega-mexico-s-shift-igual-eficiente-deportivo-20261203-847212.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Nissan Frontier 2027 llega a México, la nueva generación estrena diseño, tecnología y equipo",
+      "fuente": "El Economista",
+      "fecha": "2026-12-03T22:25:28.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Conserva chasis y motores, pero estrena frente, cabina digital y mejores materiales. Hay siete versiones, con gasolina o diésel y tracción 4x4.",
+      "url": "https://www.eleconomista.com.mx/autos/nissan-frontier-2027-llega-mexico-nueva-generacion-estrena-diseno-tecnologia-equipo-20261203-847202.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-03T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. * CVE-2026-87887 Acronis Backup Incorrect Authorization Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber…",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Microsoft: November Windows updates break Autodesk cloud sync",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-03T10:20:08.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043). [...]",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Hackers exploit new Acronis Backup vulnerability in the wild",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T07:37:14.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Capitán Milei golpea a periodistas a través de IA",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T04:55:10.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Un video generado con inteligencia artificial del Javier Milei, en el que golpea a periodistas fue replicado por el mandatario en redes sociales, lo que provocó el repudio de una entidad de prensa que llevará el caso a la ONU.",
+      "url": "https://www.eleconomista.com.mx/internacionales/capitan-milei-golpea-periodistas-traves-ia-20261203-847291.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Buscan reforzar seguridad en registro y traspasos de afores",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T04:04:19.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La Consar ha detectado traspasos de usuarios de una afore a otra sin su autorización, esto a través de engaños o incluso mediante el robo de identidad.",
+      "url": "https://www.eleconomista.com.mx/sectorfinanciero/buscan-reforzar-seguridad-registro-traspasos-afores-20261203-847279.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "EU y Perú firman acuerdo sobre datos migratorios y detección de grupos criminales y terroristas",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T03:39:10.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La suscripción de este acuerdo entre Estados Unidos y Perú sigue a otro firmado esta semana con Chile sobre seguridad fronteriza, aduanera y combate contra el narcotráfico.",
+      "url": "https://www.eleconomista.com.mx/internacionales/eu-peru-firman-acuerdo-sobre-datos-migratorios-deteccion-grupos-criminales-terroristas-20261203-847273.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Qwen4-35B-A3B",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T02:12:12.000Z",
+      "categoria": "ia",
+      "resumen": "https://artificialanalysis.ai/models/qwen4-35b-a3b ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50755448 Points: 561 # Comments: 124",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "DoorDash discloses data breach caused by AI-powered cyberattack",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T01:08:48.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "I quit big tech to build with AI",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T00:55:48.000Z",
+      "categoria": "ia",
+      "resumen": "Author here. I’m a career mechanical/product-design engineer (23 years in hardware, first real software build) who left Big Tech in April to build a first-principles engineering physics engine solo with coding agents (LLMs formulate symbolic residual equations R(x) = 0), and an…",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-04T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Silicon Valley, is this your king?",
+      "fuente": "The Verge",
+      "fecha": "2026-12-03T23:15:00.000Z",
+      "categoria": "ia",
+      "resumen": "You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he was ferociously competent and had negotiated supply chain deals no one else possibly could. And what…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Rumors of the encryption AI apocalypse keep coming",
+      "fuente": "The Verge",
+      "fecha": "2026-12-03T22:59:14.000Z",
+      "categoria": "ia",
+      "resumen": "The warnings have become dire. \"Do not ignore this. Do not underestimate it,\" Cloudflare CEO Matthew Prince wrote on X. \"hearing … it's probably over for [Bitcoin],\" read a popular X post. More advanced encryption standards are needed \"as soon as possible,\" declared a group of…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Fake Meta Ads Manager apps in App Store stole Facebook accounts",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-03T22:14:03.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "9 big moments from Jensen Huang’s hearing",
+      "fuente": "The Verge",
+      "fecha": "2026-12-03T21:47:18.000Z",
+      "categoria": "ia",
+      "resumen": "Nvidia CEO Jensen Huang just spent around three hours before the Senate Banking Committee, where lawmakers grilled him on national security concerns and AI chip smuggling to China. They also questioned him about his affairs with former Megaspeed executive and alleged Chinese…",
+      "url": "https://www.theverge.com/tech/1049951/jensen-huang-congress-testimony-biggest-moments",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "American Bar Association battles AI-powered cyberattack",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-03T21:39:06.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Amazon tightens safety rules after AI toys teach kids about knives and sex",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-03T21:38:30.000Z",
+      "categoria": "ia",
+      "resumen": "Chatbot-powered toys need \"pre-approval,\" content filtering before being sold.",
+      "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Congress to Jensen: Seriously?",
+      "fuente": "The Verge",
+      "fecha": "2026-12-03T21:36:56.000Z",
+      "categoria": "tecnologia",
+      "resumen": "In his first public hearing since his affair with a suspected Chinese spy came to light, Nvidia CEO Jensen Huang presented himself as a chastened man. For the last several years, he's led one of the most valuable companies in the world at the forefront of a rapidly developing…",
+      "url": "https://www.theverge.com/policy/1049918/jensen-huang-nvidia-senate-banking-hearing",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "OpenAI slapped with a human rights complaint over its climate pollution",
+      "fuente": "The Verge",
+      "fecha": "2026-12-03T20:22:46.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI is failing to prevent \"human rights harms\" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleges. The complaint makes the case that OpenAI is \"failing to take adequate…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Ukraine’s robot missions and Russian war casualties both reach record highs",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-03T19:50:34.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Ukraine quadruples-down on robots as Russia commits more human soldiers.",
+      "url": "https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Introducing mid-conversation instructions in the Gemini API",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-03T18:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Mid-conversation instruction and tool changes preview",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "The latest AI news we announced in November 2026",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-03T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "iframe showing a hero asset moving through image cards depicting different AI news updates",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-03T15:55:32.000Z",
+      "categoria": "ia",
+      "resumen": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-03T15:52:34.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://github.com/MiniMax-AI/MiniMax-M4 Comments URL: https://news.ycombinator.com/item?id=50747624 Points: 479 # Comments: 158",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent",
+      "fuente": "freeCodeCamp News",
+      "fecha": "2026-12-03T15:50:52.000Z",
+      "categoria": "cursos",
+      "resumen": "An AI agent is an LLM that is given a goal, a set of tools, and the autonomy to decide which tools to use in a loop until the goal is complete. The agent built in this course researches each new sales",
+      "url": "https://www.freecodecamp.org/news/ai-agents-for-beginners-from-architecture-to-a-working-sales-lead-enrichment-agent",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "3 Gemini holiday trends — and prompts to try",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-03T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Three angled card overlays side-by-side: wrapped holiday presents under a tree on the left, a person taking a photo of cooking ingredients with a smartphone in the center, and a view of a city from an airplane window with a text prompt on the right.",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-03T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Rethinking governance for AI at scale",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-03T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully designed machine displays operational controls where users…",
+      "url": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Building for two complementary modes of AI work",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-03T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "To decide how much authority to grant an AI system, first ask whether having a human in the loop would actually improve the outcome. With Gartner predicting that AI will resolve 80% of common customer service issues by 2029, more companies are weighing where to draw the line…",
+      "url": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "AMD gives Ryzen 8000 lineup a second run with 7 new variants",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-03T12:15:38.000Z",
+      "categoria": "tecnologia",
+      "resumen": "New chip models match old variants, with 100 MHz trimmed off the clock speed.",
+      "url": "https://arstechnica.com/gadgets/2026/12/amd-gives-ryzen-8000-lineup-a-second-run-with-seven-new-variants",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "How we measure alignment",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-03T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Pillsbury is rethinking access to its collective legal knowledge",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-03T08:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
+      "url": "https://openai.com/business/customer-stories/pillsbury",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Defense Critical Infrastructure Community Coordination Guide",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-02T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Military installations depend on critical infrastructure—including electricity, water, transportation, communications, fuel and other essential services—often owned and operated by private utilities, commercial partners, and local government. This guide, developed by the U.S.…",
+      "url": "https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide",
+      "tambien_en": [],
+      "relevancia": 2
+    }
+  ]
+}
