@@ -1,6 +1,46 @@
 {
   "noticias": [
     {
+      "titulo": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T19:18:19.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents",
+      "tambien_en": [],
+      "relevancia": 25
+    },
+    {
+      "titulo": "La adopción de IA en educación superior triplica la de educación básica en México",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T14:56:21.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La adopción de inteligencia artificial en las escuelas mexicanas también presenta una brecha por tamaño, con 42.7% entre los planteles grandes y 2.2% entre los pequeños analizados por Centro México Digital.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/adopcion-ia-educacion-superior-triplica-educacion-basica-mexico-20261204-847338.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "OpenEMR healthcare software bugs exploited for credential theft",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T13:05:24.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-04T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. * CVE-2026-80325 Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability * CVE-2026-80326 Ping Identity…",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
       "titulo": "Honda Civic Hybrid 2027 llega a México con S+ Shift, igual de eficiente, pero más deportivo",
       "fuente": "El Economista",
       "fecha": "2026-12-03T23:19:40.000Z",
@@ -39,6 +79,186 @@
       "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync",
       "tambien_en": [],
       "relevancia": 14
+    },
+    {
+      "titulo": "Ars Live: How to make sure AI benefits society",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-04T19:48:39.000Z",
+      "categoria": "ia",
+      "resumen": "Join us for a talk with Alondra Nelson, who helped develop an AI Bill of Rights.",
+      "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "El bitcoin cae por debajo de los 50,000 dólares por primera vez desde agosto de 2024",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T19:05:56.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El bitcoin cayó este viernes por debajo de la barrera simbólica de los 50,000 dólares, un nuevo revés en medio de preocupaciones sobre la seguridad del cifrado que protege a las criptomonedas conforme avanza la inteligencia artificial.",
+      "url": "https://www.eleconomista.com.mx/mercados/bitcoin-cae-debajo-50-000-dolares-primera-vez-agosto-20261204-847378.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T18:09:49.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Robot dogs and drones win DARPA's disaster triage challenge",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-04T17:37:42.000Z",
+      "categoria": "tecnologia",
+      "resumen": "How a university team mixed people and tech to decide who needs treatment fast.",
+      "url": "https://arstechnica.com/science/2026/12/robot-dogs-and-drones-win-darpas-disaster-triage-challenge",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "How to Build an LLM Traffic-Aware AI Inference Platform on Kubernetes with Prefix-Cache Aware Routing and Openrouter Fallback",
+      "fuente": "freeCodeCamp News",
+      "fecha": "2026-12-04T16:25:40.000Z",
+      "categoria": "cursos",
+      "resumen": "In this article, you'll learn how to make a multi-model inference serving platform on Kubernetes. You'll serve two models, one with one replica and another with two, on a total of 3 GPUs. You'll use t",
+      "url": "https://www.freecodecamp.org/news/how-to-build-an-llm-traffic-aware-ai-inference-platform-on-kubernetes-with-prefix-cache-aware-routing-and-openrouter-fallback",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "ADO abre una nueva carretera con permiso para vender Internet y telefonía móvil",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T16:22:26.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El grupo de autotransporte, que moviliza a más de 480 millones de viajeros al año y dispone de 10,500 autobuses, consiguió dos autorizaciones para comercializar servicios de telecomunicaciones por 10 años y ya ofrece conectividad satelital de Starlink en algunas de sus unidades.",
+      "url": "https://www.eleconomista.com.mx/empresas/ado-abre-nueva-carretera-permiso-vender-internet-telefonia-movil-20261204-847356.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T16:00:11.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://an.dywa.ng/ecc.html Comments URL: https://news.ycombinator.com/item?id=50762585 Points: 530 # Comments: 350",
+      "url": "https://an.dywa.ng/ecc.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Expanding AI access for California’s public servants",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-04T16:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Ash: a leading Physical AI model built for the edge",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-04T15:30:06.000Z",
+      "categoria": "ia",
+      "resumen": "Ash: a leading Physical AI model built for the edge",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Vibe hacking: AI lowers the bar for tinkerers and attackers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T15:00:10.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they…",
+      "url": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Los ingresos de OpenAI se estacan en los 50,000 millones de dólares",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T14:49:23.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "OpenAI cerró el mes de noviembre con unos ingresos anualizados de 50,000 millones de dólares, misma cifra que hace dos meses y hasta un 20% por debajo del objetivo interno de la 'startup' de IA liderada por Sam Altman, según informa The Wall Street Journal.",
+      "url": "https://www.eleconomista.com.mx/mercados/ingresos-openai-estacan-50-000-millones-dolares-20261204-847337.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Hackers use 820 YouTube videos to spread Roblox-themed malware",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T14:15:23.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Planeamos hasta las refacciones, pero con la gente improvisamos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T14:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Identificar los puestos críticos para el negocio, anticipar el desarrollo de habilidades y aprovechar el tiempo que libera la tecnología deben ser prioridades en los planes de talento para 2027.",
+      "url": "https://www.eleconomista.com.mx/capital-humano/planeamos-refacciones-gente-improvisamos-20261204-847268.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The Kindle is finally a great gadget",
+      "fuente": "The Verge",
+      "fecha": "2026-12-04T14:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "I don't think I've ever described a Kindle as an impressive piece of hardware. Come to think of it, I'm not sure I've ever really described a Kindle at all. What is there to say? For so many years, Amazon's wildly successful e-readers have been relatively featureless…",
+      "url": "https://www.theverge.com/tech/1049015/kindle-paperwhite-colorsoft-review",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "DoorDash systems were hacked using ‘automated AI tools’",
+      "fuente": "The Verge",
+      "fecha": "2026-12-04T13:57:34.000Z",
+      "categoria": "ia",
+      "resumen": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using \"automated AI tools,\" and users who have had their…",
+      "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T13:35:38.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/ Comments URL: https://news.ycombinator.com/item?id=50760520 Points: 491 # Comments: 296",
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T12:37:52.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/ Comments URL: https://news.ycombinator.com/item?id=50759957 Points: 551 # Comments: 212",
+      "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Win hardware, collectibles, and more in the 2026 Ars Technica Charity Drive",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-04T12:00:10.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Help yourself to prizes by helping us raise money for good causes.",
+      "url": "https://arstechnica.com/gaming/2026/12/win-hardware-collectibles-and-more-in-the-2026-ars-technica-charity-drive",
+      "tambien_en": [],
+      "relevancia": 5
     },
     {
       "titulo": "Hackers exploit new Acronis Backup vulnerability in the wild",
@@ -199,6 +419,16 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
       "tambien_en": [],
       "relevancia": 5
+    },
+    {
+      "titulo": "Keeping HTTPS Connections Safe in Chrome",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T05:16:56.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://blog.google/security/keeping-https-connections-safe-in-chrome/ Comments URL: https://news.ycombinator.com/item?id=50756729 Points: 475 # Comments: 256",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome",
+      "tambien_en": [],
+      "relevancia": 4
     },
     {
       "titulo": "Ukraine’s robot missions and Russian war casualties both reach record highs",
