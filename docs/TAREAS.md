@@ -135,6 +135,8 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de A-01 y G-06
 - **Hecho cuando:** lecciones 01 a 05 del camino de ML de `docs/RUTA.md` en `src/content/ruta/ml/`, con datos reales (INEGI o datos.gob.mx) y los interactivos de G-06.
 
+Gemini: sin tareas pendientes
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
