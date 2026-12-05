@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'pre'>;
+---
+
+<pre {...Astro.props} tabindex="0"><slot /></pre>

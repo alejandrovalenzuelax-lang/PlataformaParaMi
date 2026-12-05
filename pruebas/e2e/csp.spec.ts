@@ -1,6 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { paginasCompiladas } from './paginas-compiladas';
 
 // Recorre cada página compilada con la política de producción (encabezado de
 // public/_headers + <meta> con hashes que arma Astro) y falla si el navegador
@@ -9,17 +9,7 @@ import { expect, test } from '@playwright/test';
 // en silencio al publicarse.
 const encabezado = /^  Content-Security-Policy: (.+)$/m.exec(readFileSync('public/_headers', 'utf8'))![1];
 
-function paginas(directorio = 'dist'): string[] {
-  return readdirSync(directorio, { withFileTypes: true }).flatMap((entrada) => {
-    const ruta = join(directorio, entrada.name);
-    if (entrada.isDirectory()) return paginas(ruta);
-    if (entrada.name !== 'index.html') return [];
-    const url = `/${relative('dist', directorio).split(sep).join('/')}`;
-    return [url === '/' ? url : `${url}/`.replace('//', '/')];
-  });
-}
-
-for (const url of paginas()) {
+for (const url of paginasCompiladas()) {
   test(`la CSP no bloquea nada en ${url}`, async ({ page }) => {
     const bloqueos: string[] = [];
     page.on('console', (mensaje) => {

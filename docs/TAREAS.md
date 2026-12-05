@@ -88,7 +88,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** la vista previa del editor ya no usa `srcdoc` (hereda la CSP del sitio y el código de Howard no corre). En su lugar, `public/vista-previa.html` con su script en `public/vista-previa.js`, que escucha `message`, comprueba `event.source === window.parent` y escribe el documento recibido. En `public/_headers`, una regla para `/vista-previa.html` que reemplaza la CSP general (`! Content-Security-Policy`) por `default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'`, sin `connect-src`. El componente usa `<iframe src="/vista-previa.html" sandbox="allow-scripts">` y envía `{html, css, js}` con `postMessage`. Prueba e2e: un script escrito en el editor corre dentro del iframe y `parent.document` lanza error. Como el servidor de vista previa no lee `_headers`, la prueba inyecta esa CSP igual que `csp.spec.ts`.
 
 ### P-15 · Accesibilidad automática
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** `@axe-core/playwright` recorre todas las páginas de `dist/` (como `csp.spec.ts`), en claro y en oscuro y a 320 px, y falla con cualquier violación `serious` o `critical`. Se corrige todo lo que salga. Cubre parte de C-04.
 
 ### P-16 · Presupuesto de rendimiento en la CI
