@@ -1,0 +1,62 @@
+name: Mantenimiento de recursos
+
+on:
+  schedule:
+    - cron: '23 15 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mantenimiento-recursos
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    name: Revisar catálogo y enlaces
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      informe: ${{ steps.catalogo.outputs.informe }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: catalogo
+        run: npm run recursos
+
+  informar:
+    name: Publicar informe en un Issue
+    needs: revisar
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          INFORME_RECURSOS_B64: ${{ needs.revisar.outputs.informe }}
+        with:
+          script: |
+            const informe = process.env.INFORME_RECURSOS_B64;
+            if (!informe) throw new Error('No llegó el informe del catálogo.');
+            const marca = '<!-- mantenimiento-recursos -->';
+            const title = 'Mantenimiento semanal de recursos';
+            const body = marca + '\n\n' + Buffer.from(informe, 'base64').toString('utf8');
+            const repo = context.repo;
+            const abiertos = await github.paginate(github.rest.issues.listForRepo, {
+              ...repo, state: 'open', creator: 'github-actions[bot]', per_page: 100,
+            });
+            const anterior = abiertos.find((issue) =>
+              !issue.pull_request && issue.body?.startsWith(marca)
+            );
+            if (anterior) {
+              await github.rest.issues.update({ ...repo, issue_number: anterior.number, body });
+            } else {
+              await github.rest.issues.create({ ...repo, title, body });
+            }
