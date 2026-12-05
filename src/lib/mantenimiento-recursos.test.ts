@@ -1,0 +1,40 @@
+import { expect, it, vi } from 'vitest';
+import { clasificarFechasRecursos, comprobarEnlaceRecurso, informeMantenimientoRecursos } from './mantenimiento-recursos';
+
+const ahora = new Date('2026-12-01T02:00:00Z');
+const base = { id: 'curso', titulo: 'Curso [intro]', url: 'https://example.com/curso' };
+
+it('usa el día de México y respeta los límites de vencimiento y 90 días', () => {
+  const vencido = { ...base, fecha_limite: '2026-11-29', comprobado_el: '2026-08-31' };
+  const vigente = { ...base, fecha_limite: '2026-11-30', comprobado_el: '2026-09-01' };
+  const sinCierre = { ...base, comprobado_el: '2026-11-26' };
+  expect(clasificarFechasRecursos([vencido, vigente, sinCierre], ahora)).toEqual({
+    vencidos: [vencido],
+    porComprobar: [vencido],
+  });
+});
+
+it('reporta los hallazgos de fechas y enlaces con el ID del catálogo', () => {
+  const recurso = { ...base, fecha_limite: '2026-11-29', comprobado_el: '2026-11-28' };
+  const informe = informeMantenimientoRecursos([recurso], new Map([[base.url, 'HTTP 404']]), '2026-11-30', ahora);
+  expect(informe).toContain('Vencidos (1)');
+  expect(informe).toContain('Sin comprobar en más de 90 días (0)');
+  expect(informe).toContain('HTTP 404');
+  expect(informe).toContain('Curso \\[intro\\] (curso)');
+});
+
+it('distingue una respuesta válida, un estado HTTP y un error de transporte', async () => {
+  const consulta = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(new Response('página', { status: 200 }))
+    .mockResolvedValueOnce(new Response(null, { status: 404 }))
+    .mockRejectedValueOnce(new TypeError('fallo de red'))
+    .mockRejectedValueOnce(new DOMException('tiempo agotado', 'TimeoutError'));
+  await expect(comprobarEnlaceRecurso(base.url, consulta)).resolves.toBeUndefined();
+  await expect(comprobarEnlaceRecurso(base.url, consulta)).resolves.toBe('HTTP 404');
+  await expect(comprobarEnlaceRecurso(base.url, consulta)).resolves.toBe('Sin respuesta');
+  await expect(comprobarEnlaceRecurso(base.url, consulta)).resolves.toBe('Tiempo de espera agotado');
+  expect(consulta).toHaveBeenCalledWith(base.url, {
+    headers: { 'user-agent': 'Mozilla/5.0' },
+    signal: expect.any(AbortSignal),
+  });
+});
