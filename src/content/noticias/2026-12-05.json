@@ -1,6 +1,116 @@
 {
   "noticias": [
     {
+      "titulo": "Simifest 2026: Desplegarán más de 1,900 policías en Iztacalco; conoce las alternativas viales",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T17:01:35.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La SSC de la Ciudad de México implementará un operativo de seguridad y vialidad este sábado 5 de diciembre en las inmediaciones del Autódromo Hermanos Rodríguez y el Estadio GNP Seguros, con motivo del festival musical.",
+      "url": "https://www.eleconomista.com.mx/estados/simifest-2026-desplegaran-1-900-policias-iztacalco-conoce-alternativas-viales-20261205-847469.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+      "fuente": "The Verge",
+      "fecha": "2026-12-05T19:49:32.000Z",
+      "categoria": "tecnologia",
+      "resumen": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "¿Cuáles son los juguetes tecnológicos que marcan tendencia este 2026?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T19:48:03.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La inteligencia artificial, los robots programables y la realidad aumentada forman parte de las innovaciones que están transformando la industria juguetera de cara a Navidad y Reyes Magos",
+      "url": "https://www.eleconomista.com.mx/videos/son-juguetes-tecnologicos-marcan-tendencia-20261205-847483.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-05T19:29:11.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Vive Latino 2027: conoce el cartel por día y cuándo inicia la preventa de boletos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T18:53:46.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Mötley Crüe, Carla Morrison, Latin Mafia, Placebo, Residente y Kasabian forman parte de la programación de la edición 27 del festival, que se realizará el 13 y 14 de marzo en el Estadio GNP Seguros.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/vive-latino-2027-conoce-cartel-dia-inicia-preventa-boletos-20261205-847479.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Opositores a María Corina Machado atacan con piedras y botellas su caravana",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T17:47:49.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El incidente es el primero desde el regreso de Machado al país en octubre, que miembros de la oposición han enfrentado una amenaza pública de seguridad.",
+      "url": "https://www.eleconomista.com.mx/internacionales/opositores-maria-corina-machado-atacan-piedras-botellas-caravana-20261205-847474.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Inteligencia británica alerta sobre los riesgos de la IA para la seguridad mundial",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T16:24:40.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En su segunda intervención pública desde que asumió el cargo, la jefa del Servicio Secreto de Inteligencia británico, Blaise Metreweli, declaró en una conferencia celebrada en Doha que el peligro que supone la IA es real y que, en un contexto de tensiones globales, podría…",
+      "url": "https://www.eleconomista.com.mx/internacionales/inteligencia-britanica-alerta-sobre-riesgos-ia-seguridad-mundial-20261205-847467.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "GL.iNet admits using reverse shells on routers during breach response",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-05T15:05:15.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "How to train your robot, with Odyssey CEO Oliver Cameron",
+      "fuente": "The Verge",
+      "fecha": "2026-12-05T15:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world. Oliver spent…",
+      "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "CTM360: Fake Google Play and App Store pages push casino scams",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-05T14:10:19.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "[...]",
+      "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-05T09:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
       "titulo": "Incendio en un túnel vial causa 26 muertos en el este de China",
       "fuente": "El Economista",
       "fecha": "2026-12-05T03:38:09.000Z",
