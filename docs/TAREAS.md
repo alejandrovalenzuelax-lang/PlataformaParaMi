@@ -84,7 +84,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `/ruta` muestra los cuatro caminos de `docs/RUTA.md` con sus etapas y el avance de cada lección; `/ruta/<camino>/<lección>` usa el mismo `Leccion.astro` que las materias (tabla de contenido, avance de lectura, fuentes, "Siguiente", anotaciones y repaso). Prueba e2e que abra una lección de `src/content/ruta/seguridad/`.
 
 ### P-14 · Vista previa segura del editor web (toma #14)
-- **Estado:** pendiente · Gemini no tiene tokens; trabaja en la rama de #14 (`gemini/G-04-interactivos-fp26`)
+- **Estado:** en revisión · Gemini no tiene tokens; trabaja en la rama de #14 (`gemini/G-04-interactivos-fp26`)
 - **Hecho cuando:** la vista previa del editor ya no usa `srcdoc` (hereda la CSP del sitio y el código de Howard no corre). En su lugar, `public/vista-previa.html` con su script en `public/vista-previa.js`, que escucha `message`, comprueba `event.source === window.parent` y escribe el documento recibido. En `public/_headers`, una regla para `/vista-previa.html` que reemplaza la CSP general (`! Content-Security-Policy`) por `default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'`, sin `connect-src`. El componente usa `<iframe src="/vista-previa.html" sandbox="allow-scripts">` y envía `{html, css, js}` con `postMessage`. Prueba e2e: un script escrito en el editor corre dentro del iframe y `parent.document` lanza error. Como el servidor de vista previa no lee `_headers`, la prueba inyecta esa CSP igual que `csp.spec.ts`.
 
 ### P-15 · Accesibilidad automática
@@ -116,7 +116,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** lecciones según el temario, usando los interactivos de G-02, con imágenes reales (chips, obleas, placas) y videos de apoyo comprobados.
 
 ### G-04 · Interactivos y contenido FP26 · Lenguajes de programación web
-- **Estado:** en revisión · depende de P-02 y H-01
+- **Estado:** en revisión · depende de P-02 y H-01 (basado en temario propuesto de docs/temarios/FP26.md)
 - **Hecho cuando:** editor HTML/CSS/JS con vista previa **en un `iframe` con `sandbox`** (sin `allow-same-origin`), animación de una petición HTTP de ida y vuelta, explorador del modelo de cajas; lecciones del temario.
 
 ### G-05 · Contenido FA05 · Prototipado

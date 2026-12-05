@@ -14,7 +14,7 @@ export const directivasCsp = [
   "font-src 'self'",
   "connect-src 'self'",
   "media-src 'self'",
-  'frame-src https://www.youtube-nocookie.com',
+  "frame-src 'self' https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",

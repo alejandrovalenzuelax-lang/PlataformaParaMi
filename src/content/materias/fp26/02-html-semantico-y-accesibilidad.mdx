@@ -1,0 +1,70 @@
+---
+titulo: "HTML semántico y accesibilidad desde el inicio"
+materia: FP26
+orden: 2
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Elegir etiquetas semánticas (header, nav, main, article, button) en lugar de divs genéricos.
+  - Asociar etiquetas label con controles de formulario y textos alt descriptivos en imágenes.
+  - Probar cambios de HTML, CSS y JavaScript en un entorno aislado.
+fuentes:
+  - titulo: "HTML: Lenguaje de etiquetas de hipertexto"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+  - titulo: "Learn Accessibility"
+    autor: "web.dev"
+    url: "https://web.dev/learn/"
+---
+import { EditorWeb } from '../../../componentes/interactivos/editor-web/EditorWeb';
+
+Dos páginas pueden verse idénticas en pantalla y comportarse de forma completamente distinta para alguien que navega con teclado, un lector de pantalla o un buscador. La diferencia está en usar **HTML semántico**.
+
+## Por qué importan las etiquetas con significado
+
+Un `<button>` ya trae soporte de foco con `Tab`, activación con `Enter` y `Espacio`, y anuncia su rol como botón. Un `<div>` con un evento `click` no hace nada de eso sin código extra.
+
+- Usa `<header>`, `<nav>`, `<main>`, `<article>`, `<section>` y `<footer>` para estructurar la página.
+- Respeta la jerarquía de encabezados (`<h1>` único por página, seguido de `<h2>`, `<h3>` sin saltos).
+- Toda entrada de formulario lleva su `<label>` vinculado y toda imagen informativa lleva `alt`.
+
+## Practica en el editor aislado
+
+Prueba modificar las etiquetas HTML, los estilos CSS o el evento en JavaScript. El resultado corre dentro de un `iframe` con `sandbox` sin acceso a tu sesión ni al resto de la plataforma.
+
+<EditorWeb client:visible />
+
+<Clave>Si un elemento ejecuta una acción en la página usa `<button>`; si lleva a otra URL usa `<a href>`.</Clave>
+
+<Cuidado>No uses encabezados (`<h1>`–`<h4>`) solo para hacer texto más grande; usa CSS para el tamaño y HTML para la jerarquía.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "<div onclick='guardar()'>Guardar</div>",
+    "<button type='button'>Guardar</button>",
+    "<a href='#'>Guardar</a>",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un div no es enfocable con teclado ni anuncia rol de botón de forma nativa.",
+    "Correcto: button ofrece accesibilidad de teclado y semántica nativa.",
+    "Los enlaces <a> sirven para navegar a una URL, no para disparar acciones.",
+  ]}
+>
+  ¿Qué elemento HTML es el correcto para un control que guarda una nota dentro de la misma página?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cuándo usar <a> frente a <button>?", reverso: "<a> para navegar a otra dirección o ancla; <button> para ejecutar una acción en la interfaz." },
+  { frente: "¿Qué logra asociar <label for='id'> con un <input>?", reverso: "Aumenta el área clicable y permite que lectores de pantalla anuncien qué pide el campo." },
+  { frente: "¿Para qué sirve el atributo alt en <img>?", reverso: "Describe la imagen si no carga o cuando alguien usa un lector de pantalla." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://web.dev/learn/">
+  Cursos gratuitos de HTML y accesibilidad en web.dev
+</Recurso>
