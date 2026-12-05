@@ -33,7 +33,7 @@ async function mostrarEstudio(raiz: HTMLElement, catalogo: LeccionCatalogo[]) {
   const siguiente = raiz.querySelector<HTMLElement>('[data-siguiente]')!;
   const tarjetas = raiz.querySelector<HTMLAnchorElement>('[data-tarjetas-hoy]')!;
   const racha = raiz.querySelector<HTMLElement>('[data-racha]')!;
-  const grupos = raiz.querySelector<HTMLUListElement>('[data-avance-grupos]');
+  const grupos = raiz.querySelectorAll<HTMLElement>('[data-avance-grupo]');
 
   try {
     const [registros, avance, dias, pendientes] = await Promise.all([
@@ -54,19 +54,12 @@ async function mostrarEstudio(raiz: HTMLElement, catalogo: LeccionCatalogo[]) {
     racha.textContent = dias_seguidos === 0 ? 'Sin racha todavía: estudia hoy para empezar una.'
       : dias_seguidos === 1 ? 'Racha: 1 día' : `Racha: ${dias_seguidos} días seguidos`;
 
-    grupos?.replaceChildren(...avancePorGrupo(catalogo, avance).map(({ grupo, lecciones, porcentaje }) => {
-      const elemento = document.createElement('li');
-      const etiqueta = document.createElement('label');
-      etiqueta.className = 'flex justify-between text-sm';
-      etiqueta.append(grupo, ` · ${porcentaje} % (${lecciones} ${lecciones === 1 ? 'lección' : 'lecciones'})`);
-      const barra = document.createElement('progress');
-      barra.max = 100;
-      barra.value = porcentaje;
-      barra.className = 'block w-full accent-acento';
-      barra.setAttribute('aria-label', `Avance de ${grupo}`);
-      elemento.append(etiqueta, barra);
-      return elemento;
-    }));
+    const porGrupo = new Map(avancePorGrupo(catalogo, avance).map(({ grupo, porcentaje }) => [grupo, porcentaje]));
+    for (const grupo of grupos) {
+      const porcentaje = porGrupo.get(grupo.dataset.avanceGrupo ?? '') ?? 0;
+      grupo.querySelector<HTMLElement>('[data-porcentaje]')!.textContent = String(porcentaje);
+      grupo.querySelector<HTMLProgressElement>('progress')!.value = porcentaje;
+    }
   } catch {
     siguiente.textContent = 'Tu avance no está disponible en este navegador.';
     racha.textContent = '';

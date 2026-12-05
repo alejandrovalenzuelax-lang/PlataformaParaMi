@@ -1,0 +1,89 @@
+---
+titulo: "JavaScript en el navegador, APIs y seguridad web"
+materia: FP26
+orden: 4
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Manipular el DOM y escuchar eventos sin inyectar HTML no confiable.
+  - Consumir datos asíncronos con async/await y fetch manejando errores.
+  - Explicar cómo prevenir XSS con textContent y una política CSP estricta.
+fuentes:
+  - titulo: "Aprende desarrollo web"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+  - titulo: "Web Content Accessibility Guidelines (WCAG)"
+    autor: "W3C WAI"
+    url: "https://www.w3.org/WAI/standards-guidelines/wcag/"
+---
+
+JavaScript convierte una página estática en una aplicación interactiva: valida formularios, guarda progreso local, consulta APIs y actualiza la interfaz sin recargar. Pero esa misma potencia exige disciplina de seguridad.
+
+## DOM, eventos y `textContent`
+
+Cuando insertas texto que proviene de un usuario o de un servicio externo (como un feed de noticias), usa siempre `elemento.textContent = dato`. Nunca concatenes texto externo dentro de `innerHTML`, porque cualquier etiqueta `<script>` o atributo `onerror` se ejecutaría en el navegador de la víctima (**XSS**).
+
+## Asincronía con `fetch` y `async/await`
+
+```js
+async function cargarCursos(url) {
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) {
+    throw new Error(`Error HTTP ${respuesta.status}`);
+  }
+  return respuesta.json();
+}
+```
+
+Nota el `if (!respuesta.ok)`: `fetch` solo rechaza la promesa por fallos de red; un `404` o `500` sigue resolviendo la promesa y debes revisarlo explícitamente.
+
+<Clave>Combina `textContent` (tratar datos externos como texto plano) con una CSP estricta (`Content-Security-Policy`) para bloquear scripts no autorizados.</Clave>
+
+<Cuidado>Un `iframe` con `sandbox="allow-scripts allow-same-origin"` permite que el código dentro del iframe se quite su propio sandbox. Por eso el editor de esta plataforma omite `allow-same-origin`.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "elemento.innerHTML = comentarioUsuario",
+    "elemento.textContent = comentarioUsuario",
+    "document.write(comentarioUsuario)",
+  ]}
+  correcta={1}
+  explicacion={[
+    "innerHTML interpreta etiquetas HTML y abre la puerta a ataques XSS.",
+    "Correcto: textContent inserta texto plano sin ejecutar código.",
+    "document.write también interpreta HTML y es inseguro y obsoleto.",
+  ]}
+>
+  ¿Cuál es la forma segura de mostrar en pantalla un texto escrito por un usuario o traído de una API externa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Rechaza automáticamente la promesa y entra al catch",
+    "Resuelve la promesa con respuesta.ok === false",
+    "Reintenta la petición tres veces por defecto",
+  ]}
+  correcta={1}
+  explicacion={[
+    "fetch solo rechaza por fallos de red o abortos, no por códigos HTTP 4xx/5xx.",
+    "Correcto: debes verificar respuesta.ok antes de leer el cuerpo.",
+    "fetch no reintenta automáticamente.",
+  ]}
+>
+  ¿Qué hace `fetch()` cuando el servidor responde con `404 Not Found`?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué evitar innerHTML con datos externos?", reverso: "Porque permite inyección de scripts (XSS); usa textContent." },
+  { frente: "¿Cuándo rechaza la promesa fetch()?", reverso: "Solo ante errores de red o cancelación; los errores HTTP 4xx/5xx devuelven respuesta.ok === false." },
+  { frente: "¿Qué protege una Content-Security-Policy (CSP)?", reverso: "Limita qué orígenes y scripts/estilos puede ejecutar el navegador, mitigando XSS." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="MDN" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://developer.mozilla.org/es/docs/Learn_web_development">
+  Guía de JavaScript y APIs web en MDN
+</Recurso>
