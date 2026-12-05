@@ -1,0 +1,74 @@
+{
+  "noticias": [
+    {
+      "titulo": "Incendio en un túnel vial causa 26 muertos en el este de China",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T03:38:09.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los accidentes de tránsito mortales suelen ocurrir con frecuencia en China debido a las laxas normas de seguridad y a conductores imprudentes.",
+      "url": "https://www.eleconomista.com.mx/internacionales/incendio-tunel-vial-causa-26-muertos-china-20261204-847447.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
+      "fuente": "The Verge",
+      "fecha": "2026-12-04T23:32:35.000Z",
+      "categoria": "ia",
+      "resumen": "Chamberlain Group, the company behind the vast majority of garage door openers in the United States through its LiftMaster, MyQ, and Chamberlain brands, seems to be giving itself the right to reach into your home and do anything it likes with what it sees. On January 6th, 2027,…",
+      "url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "G.SKILL website hacked to distribute malware in software downloads",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-04T21:56:42.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Respalda Felifer Macías formación de nuevos policías para Querétaro",
+      "fuente": "El Economista",
+      "fecha": "2026-12-04T20:51:16.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El presidente municipal de Querétaro, Felipe Fernando Macías, asistió a la ceremonia \"Un legado de 900 Policías al Servicio de Querétaro\", en la que se reconoció la formación de nuevos elementos que se integrarán a las corporaciones de seguridad del estado, como parte de las…",
+      "url": "https://www.eleconomista.com.mx/politica/respalda-felifer-macias-formacion-nuevos-policias-queretaro-20261204-847392.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Claude still falls for old jailbreak exploits",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T18:03:19.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://spectrum.ieee.org/anthropic-ipo-security Comments URL: https://news.ycombinator.com/item?id=50764475 Points: 346 # Comments: 196",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Intellectual Debt After Generative AI",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-04T07:24:44.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.noemamag.com/intellectual-debt-after-generative-ai/ Comments URL: https://news.ycombinator.com/item?id=50757517 Points: 552 # Comments: 380",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai",
+      "tambien_en": [],
+      "relevancia": 3
+    },
+    {
+      "titulo": "Sierra completes 3 months of work in 2 days with Codex",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-04T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "tambien_en": [],
+      "relevancia": 3
+    }
+  ]
+}
