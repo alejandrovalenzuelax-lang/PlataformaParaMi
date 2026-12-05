@@ -92,7 +92,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `@axe-core/playwright` recorre todas las páginas de `dist/` (como `csp.spec.ts`), en claro y en oscuro y a 320 px, y falla con cualquier violación `serious` o `critical`. Se corrige todo lo que salga. Cubre parte de C-04.
 
 ### P-16 · Presupuesto de rendimiento en la CI
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** un script sobre `dist/` suma el JS que carga cada página de lección (lo que referencia su HTML, sin `three`) y falla si pasa de 150 KB comprimido (`ARQUITECTURA.md` §8). Además, Lighthouse CI corre en la CI sobre el inicio, una lección y `/noticias` con mínimo 90 en rendimiento y accesibilidad en perfil móvil (`VISION.md`). Todo gratis y sin servicios externos de pago.
 
 ### P-17 · Mantenimiento de recursos
