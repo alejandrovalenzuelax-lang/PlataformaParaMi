@@ -132,7 +132,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** lecciones 01 a 04 del camino fullstack de `docs/RUTA.md` en `src/content/ruta/fullstack/`, según `GUIA-LECCIONES.md`, usando el editor web y el modelo de cajas de G-04; la 04 guía el sitio para un negocio local de principio a fin.
 
 ### G-08 · Lecciones de la ruta de ML, etapa 2
-- **Estado:** pendiente · depende de A-01 y G-06
+- **Estado:** en revisión · depende de A-01 y G-06
 - **Hecho cuando:** lecciones 01 a 05 del camino de ML de `docs/RUTA.md` en `src/content/ruta/ml/`, con datos reales (INEGI o datos.gob.mx) y los interactivos de G-06.
 
 ## Claude — arquitectura, ruta y seguridad

@@ -1,0 +1,98 @@
+---
+titulo: "Álgebra lineal: vectores, producto punto y fronteras lineales"
+ruta: ml
+orden: 3
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Representar cada ejemplo de datos como un vector de características y un conjunto como una matriz.
+  - Interpretar el producto punto w · x geométricamente como proyección y lado de una recta.
+  - Observar cómo actualizar un vector de pesos mueve la frontera de decisión en un perceptrón.
+fuentes:
+  - titulo: "Essence of Linear Algebra"
+    autor: "3Blue1Brown (Grant Sanderson)"
+    url: "https://www.3blue1brown.com/topics/linear-algebra"
+  - titulo: "Machine Learning Crash Course"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+---
+import { PerceptronVivo } from '../../../componentes/interactivos/perceptron/PerceptronVivo';
+
+En Machine Learning no trabajas con "personas" ni "imágenes" directamente: todo se convierte en **vectores** de números. Una fila de tu tabla (por ejemplo `[poblacion, viviendas]`) es un vector; toda la tabla es una **matriz**.
+
+## El producto punto como regla de decisión
+
+Dados un vector de pesos `w = (w1, w2)` y un punto `x = (x1, x2)`, su **producto punto** es `w · x = w1·x1 + w2·x2`. Cuando sumas un sesgo `b`, la ecuación `w1·x1 + w2·x2 + b = 0` dibuja una **recta** que parte el plano en dos mitades: positiva (`≥ 0`, clase 1) y negativa (`< 0`, clase 0).
+
+## Mueve los puntos y entrena el producto punto en vivo
+
+Arrastra cualquier punto (o muévelo con teclado) y pulsa **+1 época** o **+10 épocas** para ver cómo el perceptrón ajusta `w1`, `w2` y `b` para separar ambas clases.
+
+<PerceptronVivo client:visible />
+
+<Clave>Una neurona artificial elemental (perceptrón) no es magia: calcula un producto punto `w · x + b` y decide de qué lado de la frontera cae el punto.</Clave>
+
+<Cuidado>Si mezclas los puntos de modo que ninguna línea recta pueda separarlos (como el patrón XOR), un solo perceptrón nunca llegará al 100% de exactitud: ahí se necesitan múltiples capas o modelos no lineales.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={["(2×3) + (4×1) = 10", "(2+3) × (4+1) = 25", "(2×4) + (3×1) = 11"]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el producto punto multiplica componente a componente y suma: 6 + 4 = 10.",
+    "Sumar componentes antes de multiplicar no es el producto punto.",
+    "Debes multiplicar cada componente de w con la misma posición de x.",
+  ]}
+>
+  ¿Cuál es el producto punto entre `w = (2, 4)` y `x = (3, 1)`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una recta (o hiperplano en más dimensiones) que divide el espacio en dos regiones",
+    "Siempre una circunferencia centrada en el origen",
+    "Un árbol con múltiples ramas perpendiculares",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: es una frontera lineal cuyo vector normal es w.",
+    "Una circunferencia requiere términos cuadráticos (x² + y²).",
+    "Los cortes perpendiculares por regiones corresponden a árboles de decisión.",
+  ]}
+>
+  ¿Qué figura geométrica define la ecuación `w1·x1 + w2·x2 + b = 0` en el plano 2D?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando los datos son linealmente separables",
+    "Cuando los datos forman un patrón XOR que ninguna recta puede separar",
+    "Cuando hay dos clases bien separadas en esquinas opuestas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "En datos linealmente separables el perceptrón converge garantizadamente.",
+    "Correcto: una sola recta no puede separar un patrón XOR; se requieren capas ocultas o transformaciones no lineales.",
+    "Dos grupos en esquinas opuestas sí son linealmente separables.",
+  ]}
+>
+  ¿En qué caso un perceptrón simple de una sola capa no puede alcanzar 100% de exactitud?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cómo se representa un conjunto de datos tabular en álgebra lineal?", reverso: "Como una matriz X donde cada fila es un ejemplo (vector) y cada columna una característica." },
+  { frente: "¿Qué calcula el producto punto w · x?", reverso: "La suma de los productos componente a componente: Σ wi · xi." },
+  { frente: "¿Qué papel juega el sesgo (bias b) en w · x + b = 0?", reverso: "Permite desplazar la recta frontera fuera del origen (0, 0)." },
+  { frente: "¿Por qué las GPUs aceleran tanto el álgebra lineal de ML?", reverso: "Porque pueden multiplicar miles de filas y columnas de matrices en paralelo." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="3Blue1Brown" gratis certificado="sin certificado" duracion="3 horas" idioma="inglés" url="https://www.3blue1brown.com/topics/linear-algebra">
+  Essence of Linear Algebra (intuición visual de vectores y matrices)
+</Recurso>
+<Recurso tipo="curso" proveedor="Google Developers" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course">
+  Curso intensivo de Machine Learning de Google
+</Recurso>

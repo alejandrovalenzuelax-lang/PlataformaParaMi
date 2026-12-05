@@ -1,0 +1,109 @@
+---
+titulo: "Qué es aprender: entrenamiento, validación y sobreajuste"
+ruta: ml
+orden: 4
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Diferenciar aprendizaje supervisado y no supervisado con ejemplos concretos.
+  - Explicar por qué se separan los datos en entrenamiento, validación y prueba.
+  - Identificar subajuste y sobreajuste al cambiar la complejidad de un árbol de decisión.
+fuentes:
+  - titulo: "Machine Learning Crash Course"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+  - titulo: "Getting Started with scikit-learn"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/getting_started.html"
+---
+import { ArbolDecision } from '../../../componentes/interactivos/arbol-decision/ArbolDecision';
+
+Un modelo que saca 100% de exactitud sobre los mismos datos con los que estudió no demuestra haber aprendido: puede que solo haya **memorizado** los ejemplos. El objetivo real del Machine Learning es **generalizar** sobre datos que nunca ha visto.
+
+## Supervisado frente a no supervisado
+
+- **Aprendizaje supervisado:** cada ejemplo trae su respuesta correcta (*etiqueta*). Si predices un número continuo (como viviendas o precio) es **regresión**; si predices una categoría (spam o legítimo) es **clasificación**.
+- **Aprendizaje no supervisado:** no hay etiquetas; el algoritmo agrupa elementos parecidos (*clustering*) o reduce dimensiones para descubrir estructura.
+
+## Observa la complejidad en un árbol de decisión
+
+Cambia la **profundidad máxima** (`0` a `3`) para ver cómo el árbol parte el espacio con cortes por impureza Gini. Con profundidad `0` hay **subajuste** (no capta el patrón); demasiada profundidad en datos con ruido memoriza excepciones (**sobreajuste**).
+
+<ArbolDecision client:visible />
+
+## División entrenamiento / validación / prueba
+
+1. **Entrenamiento (~70%):** el modelo ajusta sus parámetros aquí.
+2. **Validación (~15%):** sirve para elegir hiperparámetros (como la profundidad del árbol) sin hacer trampa.
+3. **Prueba (~15%):** se guarda bajo llave hasta el final para medir de forma honesta cómo rendirá en el mundo real.
+
+<Clave>Si ajustas tu modelo mirando repetidamente el conjunto de prueba, contaminas la evaluación (*data leakage*) y tu métrica deja de ser confiable.</Clave>
+
+<Cuidado>Un árbol muy profundo puede alcanzar 100% en entrenamiento y fallar estrepitosamente en datos nuevos si se ajusta al ruido.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Subajuste (underfitting)",
+    "Sobreajuste (overfitting)",
+    "Generalización perfecta",
+  ]}
+  correcta={1}
+  explicacion={[
+    "En subajuste el modelo falla tanto en entrenamiento como en validación.",
+    "Correcto: memorizó los datos de entrenamiento y no generaliza a ejemplos nuevos.",
+    "Con 61% en validación claramente no generaliza bien.",
+  ]}
+>
+  Un modelo obtiene 99% de exactitud en entrenamiento pero solo 61% en validación. ¿Qué problema presenta?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para entrenar el modelo tres veces más lento",
+    "Para ajustar hiperparámetros en validación y conservar una medición honesta en prueba",
+    "Porque scikit-learn no acepta archivos de más de 100 filas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La división protege la validez científica de la evaluación, no es una limitación técnica.",
+    "Correcto: evita autoengañarse al elegir el mejor modelo.",
+    "scikit-learn maneja conjuntos grandes sin problema.",
+  ]}
+>
+  ¿Por qué se separan los datos en entrenamiento, validación y prueba?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Predecir la población estimada de una colonia nueva (número continuo)",
+    "Agrupar clientes sin etiquetas previas",
+    "Comprimir un archivo ZIP",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: predecir una cantidad continua a partir de ejemplos etiquetados es regresión supervisada.",
+    "Agrupar sin etiquetas es aprendizaje no supervisado (clustering).",
+    "Comprimir archivos es codificación determinista, no ML.",
+  ]}
+>
+  ¿Cuál de estos problemas corresponde a **regresión supervisada**?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es generalizar en ML?", reverso: "Mantener buen desempeño en datos nuevos que el modelo nunca vio durante el entrenamiento." },
+  { frente: "¿Qué diferencia a regresión de clasificación?", reverso: "Regresión predice un valor numérico continuo; clasificación predice una categoría discreta." },
+  { frente: "¿Qué mide la impureza Gini en un árbol de decisión?", reverso: "Qué tan mezcladas están las clases dentro de una región (0 significa nodo 100% puro)." },
+  { frente: "¿Para qué sirve el conjunto de prueba (test set)?", reverso: "Para estimar al final, una sola vez, el desempeño real del modelo en producción." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Google Developers" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course">
+  Curso intensivo de Machine Learning de Google
+</Recurso>
+<Recurso tipo="guia" proveedor="scikit-learn" gratis certificado="sin certificado" duracion="30 min" idioma="inglés" url="https://scikit-learn.org/stable/getting_started.html">
+  Guía de inicio oficial de scikit-learn
+</Recurso>
