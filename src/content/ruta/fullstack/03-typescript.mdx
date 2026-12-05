@@ -1,0 +1,106 @@
+---
+titulo: "TypeScript estricto: tipos, interfaces y genéricos"
+ruta: fullstack
+orden: 3
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Modelar datos de dominio con type, interface y uniones discriminadas.
+  - Usar genéricos básicos para reutilizar funciones sin perder seguridad de tipos.
+  - Explicar por qué evitar any y validar entradas externas en tiempo de ejecución.
+fuentes:
+  - titulo: "The TypeScript Handbook"
+    autor: "Microsoft TypeScript"
+    url: "https://www.typescriptlang.org/docs/handbook/intro.html"
+  - titulo: "Full Stack Open · Parte 9 (TypeScript)"
+    autor: "Universidad de Helsinki"
+    url: "https://fullstackopen.com/es/"
+---
+
+En JavaScript un error de escritura como `curso.fecahLimite` pasa desapercibido hasta que un usuario abre esa pantalla en producción. **TypeScript** atrapa esos errores antes de compilar, sin agregar un solo byte extra al JavaScript que llega al navegador.
+
+## Tipos, interfaces y uniones discriminadas
+
+```ts
+export type EstadoCarga<T> =
+  | { estado: 'cargando' }
+  | { estado: 'listo'; datos: T }
+  | { estado: 'error'; mensaje: string };
+
+export function primerElemento<T>(lista: readonly T[]): T | undefined {
+  return lista[0];
+}
+```
+
+Las **uniones discriminadas** obligan a cubrir todos los casos posibles (`cargando`, `listo`, `error`), y los **genéricos** (`<T>`) te permiten escribir utilidades reutilizables conservando el tipo exacto de retorno.
+
+<Clave>Activa `"strict": true` desde el día uno y usa `unknown` en lugar de `any` cuando recibes datos cuya forma aún no validas.</Clave>
+
+<Cuidado>Los tipos de TypeScript desaparecen al compilar a JavaScript. Todo dato que llega de una API, de un formulario o de `localStorage` debe validarse en tiempo de ejecución (por ejemplo con Zod).</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Sí, valida automáticamente el JSON que devuelve fetch en el navegador",
+    "No, los tipos se borran al compilar y los datos externos deben validarse en ejecución",
+    "Solo valida números, no cadenas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "TypeScript solo verifica en tiempo de compilación.",
+    "Correcto: necesitas validación en runtime (como Zod o comprobaciones explícitas) en las fronteras externas.",
+    "Todos los tipos de TypeScript se eliminan al emitir JS.",
+  ]}
+>
+  ¿TypeScript garantiza por sí solo que el JSON que llega de una API externa cumpla con tu interfaz?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "any desactiva la verificación de tipos; unknown obliga a comprobar el tipo antes de usarlo",
+    "Son exactamente equivalentes",
+    "unknown solo funciona con arreglos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: unknown es la alternativa segura a any.",
+    "any apaga el compilador, mientras unknown mantiene la seguridad.",
+    "unknown acepta cualquier valor, pero exige estrechar el tipo (narrowing) antes de operar.",
+  ]}
+>
+  ¿Cuál es la diferencia práctica entre `any` y `unknown`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para duplicar la misma función con nombres distintos",
+    "Para escribir funciones o tipos reutilizables que preservan el tipo exacto que reciben",
+    "Para desactivar strictNullChecks",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Al contrario: los genéricos evitan duplicar código.",
+    "Correcto: por ejemplo EstadoCarga<T> sirve para cursos, noticias o apuntes sin perder tipado.",
+    "Los genéricos no desactivan ninguna regla estricta.",
+  ]}
+>
+  ¿Para qué sirven los genéricos (`<T>`) en TypeScript?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cuándo desaparecen los tipos de TypeScript?", reverso: "En tiempo de compilación: el navegador solo ejecuta JavaScript estándar." },
+  { frente: "¿Por qué preferir unknown sobre any?", reverso: "Porque unknown obliga a validar o estrechar el tipo antes de acceder a sus propiedades." },
+  { frente: "¿Qué es una unión discriminada?", reverso: "Una unión de objetos con una propiedad literal común (como estado: 'listo' | 'error') que permite al compilador verificar cada rama." },
+  { frente: "¿Qué activa strict: true en tsconfig.json?", reverso: "Comprobaciones estrictas de null/undefined, parámetros sin tipo implícito any y funciones seguras." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="guia" proveedor="TypeScript" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.typescriptlang.org/docs/handbook/intro.html">
+  Handbook oficial de TypeScript
+</Recurso>
+<Recurso tipo="curso" proveedor="Universidad de Helsinki" gratis certificado="gratis" duracion="A tu ritmo" idioma="español" url="https://fullstackopen.com/es/">
+  Full Stack Open en español (Parte 9 dedicada a TypeScript)
+</Recurso>
