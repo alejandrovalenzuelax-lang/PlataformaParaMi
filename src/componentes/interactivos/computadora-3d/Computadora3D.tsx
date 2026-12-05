@@ -57,10 +57,18 @@ export function Computadora3D() {
         controls.maxDistance = 12;
         controls.maxPolarAngle = Math.PI / 2.05;
 
-        const luzDir = new THREE.DirectionalLight(0xffffff, 2.2);
+        const estilosRaiz = getComputedStyle(document.documentElement);
+        const leerColorToken = (token: string) => {
+          const valor = estilosRaiz.getPropertyValue(token).trim();
+          return new THREE.Color(valor || undefined);
+        };
+        const colorResalte = leerColorToken('--color-acento');
+        const colorSinResalte = new THREE.Color(0, 0, 0);
+
+        const luzDir = new THREE.DirectionalLight(new THREE.Color(1, 1, 1), 2.2);
         luzDir.position.set(5, 8, 6);
         scene.add(luzDir);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        scene.add(new THREE.AmbientLight(new THREE.Color(1, 1, 1), 0.7));
 
         const mallas = new Map<IdPartePc, import('three').Mesh>();
         const objetosRay: import('three').Object3D[] = [];
@@ -68,7 +76,7 @@ export function Computadora3D() {
         for (const parte of PARTES_COMPUTADORA) {
           const geom = new THREE.BoxGeometry(...parte.dimensiones);
           const mat = new THREE.MeshStandardMaterial({
-            color: parte.colorHex,
+            color: leerColorToken(parte.tokenColor),
             roughness: 0.45,
             metalness: 0.15,
           });
@@ -124,7 +132,7 @@ export function Computadora3D() {
 
             const mat = mesh.material as import('three').MeshStandardMaterial;
             const esActiva = parte.id === seleccionadaRef.current;
-            mat.emissive.setHex(esActiva ? 0x1652c9 : 0x000000);
+            mat.emissive.copy(esActiva ? colorResalte : colorSinResalte);
             mat.emissiveIntensity = esActiva ? 0.35 : 0;
           }
 

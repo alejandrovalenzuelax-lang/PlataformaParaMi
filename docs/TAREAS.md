@@ -135,6 +135,10 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de A-01 y G-06
 - **Hecho cuando:** lecciones 01 a 05 del camino de ML de `docs/RUTA.md` en `src/content/ruta/ml/`, con datos reales (INEGI o datos.gob.mx) y los interactivos de G-06.
 
+### G-09 · Pendientes de diseño
+- **Estado:** en revisión · depende de G-01 y G-02
+- **Hecho cuando:** IBM Plex Sans y Mono autoalojadas con `@fontsource` (solo `latin` y `latin-ext`), colores de `computadora-3d/logica.ts` leídos de tokens con `getComputedStyle` sin hex, token duplicado `--color-texto-secundario` eliminado y `src/estilos/codigo.css` con la paleta de la dirección visual.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
