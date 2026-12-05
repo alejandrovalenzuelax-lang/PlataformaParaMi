@@ -1,0 +1,95 @@
+---
+titulo: "Aritmética digital y la Unidad Aritmético-Lógica (ALU)"
+materia: FP27
+orden: 4
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - Construir la lógica de un medio sumador y un sumador completo con acarreo.
+  - Predecir el resultado y la propagación de acarreo en una ALU de 4 bits.
+  - Interpretar las banderas de estado Z (cero), C (acarreo), N (negativo) y V (desbordamiento).
+fuentes:
+  - titulo: "Project 2: Boolean Arithmetic"
+    autor: "Noam Nisan y Shimon Schocken (nand2tetris)"
+    url: "https://www.nand2tetris.org/project02"
+  - titulo: "Computer Systems: A Programmer's Perspective (CS:APP)"
+    autor: "Randal E. Bryant y David R. O'Hallaron"
+    url: "https://csapp.cs.cmu.edu/"
+---
+import { SumadorAlu } from '../../../componentes/interactivos/sumador-alu/SumadorAlu';
+
+Sumar dos números en binario funciona exactamente igual que en primaria: sumas columna por columna desde la derecha y pasas lo que "llevas" (**acarreo**) a la siguiente columna. En hardware, esa idea se traduce en solo dos compuertas para el primer bit.
+
+## Del medio sumador al sumador de 4 bits
+
+- **Medio sumador:** recibe `A` y `B`. La suma es `A XOR B` y el acarreo de salida es `A AND B`.
+- **Sumador completo:** además recibe el acarreo de la columna anterior (`Cin`). Al encadenar 4 sumadores completos en serie obtenemos un **sumador con propagación de acarreo** (*ripple-carry adder*).
+
+## Explora la ALU y sus banderas
+
+Alterna los bits de `A` y `B`, cambia entre suma, resta (en complemento a dos) y operaciones lógicas, y observa cuándo se encienden las banderas `Z`, `C`, `N` y `V`.
+
+<SumadorAlu client:visible />
+
+<Clave>Las banderas `Z`, `C`, `N` y `V` permiten al CPU tomar decisiones (`if`, ciclos `while`) sin circuitos extra: basta restar dos números y revisar si `Z = 1` o `N = 1`.</Clave>
+
+<Cuidado>Confundir acarreo (`C`) con desbordamiento con signo (`V`) es un error clásico: en 4 bits, `5 + 3 = 8` (`1000`) no genera acarreo (`C = 0`), pero sí desbordamiento con signo (`V = 1`) porque dos positivos dieron un negativo (`-8`).</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={["Suma = 0, Acarreo = 1", "Suma = 1, Acarreo = 1", "Suma = 1, Acarreo = 0"]}
+  correcta={1}
+  explicacion={[
+    "Eso ocurriría si solo dos entradas valieran 1.",
+    "Correcto: 1 + 1 + 1 = 3, que en binario es 11 (suma 1, acarreo 1).",
+    "Eso sería 1 + 0 + 0.",
+  ]}
+>
+  ¿Qué produce un sumador completo cuando sus tres entradas (`A`, `B`, `Cin`) valen `1`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Invierte los bits de B y pone el acarreo inicial Cin en 1",
+    "Usa un circuito completamente separado del sumador",
+    "Resta 1 al registro A antes de sumar",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: A + (~B) + 1 calcula A + (-B) en complemento a dos reutilizando el mismo sumador.",
+    "Reutilizar el sumador ahorra área y energía en el chip.",
+    "Restar 1 a A daría un resultado incorrecto.",
+  ]}
+>
+  ¿Cómo realiza la resta `A - B` una ALU que trabaja en complemento a dos?
+</Pregunta>
+
+<Pregunta
+  opciones={["Solo Z", "C y Z", "Solo N"]}
+  correcta={1}
+  explicacion={[
+    "También sale un acarreo del bit más significativo porque 15 + 1 = 16.",
+    "Correcto: el resultado en 4 bits es 0000 (Z = 1) y el bit extra sale en acarreo (C = 1).",
+    "El bit de signo de 0000 es 0, así que N = 0.",
+  ]}
+>
+  En una ALU de 4 bits, ¿qué banderas se activan al sumar `15 + 1` (`1111 + 0001`)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué compuertas forman un medio sumador?", reverso: "XOR para el bit de suma y AND para el bit de acarreo." },
+  { frente: "¿Cuándo se enciende la bandera Z (Zero)?", reverso: "Cuando todos los bits del resultado de la ALU valen 0." },
+  { frente: "¿Cuándo ocurre desbordamiento con signo (V)?", reverso: "Cuando al sumar dos números del mismo signo el resultado tiene el signo contrario (Cin ≠ Cout en el MSB)." },
+  { frente: "¿Por qué la ALU también hace AND, OR y XOR?", reverso: "Porque las operaciones bit a bit (máscaras, permisos, criptografía) se ejecutan en un solo ciclo junto con la aritmética." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="proyecto" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="3 horas" idioma="inglés" url="https://www.nand2tetris.org/project02">
+  Proyecto 2 de nand2tetris: construye sumadores y la ALU Hack
+</Recurso>
+<Recurso tipo="libro" proveedor="Carnegie Mellon (CS:APP)" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://csapp.cs.cmu.edu/">
+  CS:APP: aritmética entera y desbordamiento en hardware
+</Recurso>

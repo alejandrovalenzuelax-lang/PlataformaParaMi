@@ -48,7 +48,7 @@ test('exporta, borra e importa nota, avance y tarjeta consultable por vencimient
   await page.goto('/apuntes/');
   await expect(page.getByText('No hay apuntes para mostrar.')).toBeVisible();
   await page.goto('/materias/fp27/');
-  await expect(page.getByText('Avance: 0 %')).toBeVisible();
+  await expect(page.locator('[data-progreso="materias/fp27/01-ejemplo"]')).toHaveText('Avance: 0 %');
   await page.goto('/repasar/');
   await expect(page.getByText('No tienes tarjetas listas para repasar.')).toBeVisible();
 

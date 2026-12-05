@@ -1,0 +1,112 @@
+---
+titulo: "El CPU, su lenguaje (RISC-V) y el ciclo de ejecución"
+materia: FP27
+orden: 6
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar la arquitectura de von Neumann y el papel de la unidad de control.
+  - Seguir paso a paso el ciclo búsqueda, decodificación, ejecución y actualización del PC.
+  - Traducir una condición simple (if) o suma en memoria a instrucciones tipo RISC-V.
+fuentes:
+  - titulo: "RISC-V Technical Specifications"
+    autor: "RISC-V International"
+    url: "https://riscv.org/specifications/"
+  - titulo: "Project 5: Computer Architecture"
+    autor: "Noam Nisan y Shimon Schocken (nand2tetris)"
+    url: "https://www.nand2tetris.org/project05"
+---
+import { CicloFetchExecute } from '../../../componentes/interactivos/ciclo-fetch-execute/CicloFetchExecute';
+
+Cuando compilas un programa en C o Rust, no se ejecuta texto: el compilador traduce cada línea a **instrucciones de máquina** (números binarios) que viven en la misma memoria RAM que tus datos. Esa es la idea central de la **arquitectura de von Neumann**.
+
+## Conjunto de instrucciones (ISA) y RISC-V
+
+La **ISA** (*Instruction Set Architecture*) es el contrato entre el software y el hardware: qué registros existen y qué instrucciones entiende el CPU. En **RISC-V** (una arquitectura abierta y limpia), las instrucciones siguen un formato regular de carga y almacenamiento (*load/store*): la ALU solo opera sobre registros rápidos, y para tocar RAM usa `lw` (cargar) y `sw` (guardar).
+
+```text
+# Ejemplo RISC-V: si x5 == x6, salta a 'iguales'
+beq  x5, x6, iguales
+addi x7, x0, 0       # rama else: x7 = 0
+jal  x0, fin
+iguales:
+addi x7, x0, 1       # rama if: x7 = 1
+fin:
+```
+
+## Recorre el ciclo de búsqueda y ejecución
+
+Avanza paso a paso para observar cómo `PC`, `MAR`, `MDR`, `IR`, la ALU y el acumulador `ACC` colaboran para sumar `5 + 7` y guardar el resultado en memoria.
+
+<CicloFetchExecute client:visible />
+
+<Clave>Todo procesador repite sin descanso el mismo ciclo: **Buscar (Fetch)** la instrucción apuntada por `PC`, **Decodificar (Decode)** qué operación pide, **Ejecutar (Execute)** en la ALU o memoria y **Actualizar `PC`**.</Clave>
+
+<Cuidado>Como en von Neumann el código y los datos comparten la misma RAM, un error que sobrescribe memoria (como un desbordamiento de búfer) puede alterar el flujo de ejecución del programa.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Guarda la instrucción que se está decodificando actualmente",
+    "Almacena el resultado final en el disco duro",
+    "Mide la temperatura del procesador",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el registro de instrucción (IR) retiene la instrucción recién traída de RAM.",
+    "El disco es almacenamiento secundario externo al CPU.",
+    "Los sensores térmicos son circuitos independientes de control.",
+  ]}
+>
+  ¿Qué función cumple el registro `IR` (*Instruction Register*) durante el ciclo del CPU?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permite operar directamente sobre dos direcciones de RAM en una sola instrucción",
+    "La ALU opera sobre registros y solo instrucciones explícitas (load/store) acceden a RAM",
+    "No tiene registros internos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso es más cercano a estilos CISC antiguos.",
+    "Correcto: las arquitecturas RISC como RISC-V y ARM separan cómputo en registros y acceso a memoria.",
+    "RISC-V tiene 32 registros de propósito general.",
+  ]}
+>
+  ¿Qué caracteriza a una arquitectura *load/store* como RISC-V?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Decodificar → Buscar → Ejecutar",
+    "Buscar → Decodificar → Ejecutar → Actualizar PC",
+    "Ejecutar → Actualizar PC → Buscar",
+  ]}
+  correcta={1}
+  explicacion={[
+    "No puedes decodificar una instrucción antes de traerla de memoria.",
+    "Correcto: ese es el ciclo fundamental de ejecución.",
+    "Sin buscar ni decodificar primero, el CPU no sabe qué ejecutar.",
+  ]}
+>
+  ¿Cuál es el orden correcto de las etapas del ciclo básico de instrucción?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es la arquitectura de von Neumann?", reverso: "Modelo donde las instrucciones del programa y los datos residen en la misma memoria direccionable." },
+  { frente: "¿Qué es una ISA?", reverso: "El contrato de instrucciones, registros y modos de direccionamiento que el hardware expone al software." },
+  { frente: "¿Qué hacen los registros MAR y MDR?", reverso: "MAR guarda la dirección de memoria a consultar y MDR guarda el dato leído o por escribir." },
+  { frente: "¿Cómo se traduce un if en ensamblador?", reverso: "Con una instrucción de comparación y salto condicional (como beq en RISC-V) hacia una etiqueta." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="especificacion" proveedor="RISC-V International" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://riscv.org/specifications/">
+  Especificación oficial abierta de RISC-V
+</Recurso>
+<Recurso tipo="proyecto" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="4 horas" idioma="inglés" url="https://www.nand2tetris.org/project05">
+  Proyecto 5 de nand2tetris: ensambla el CPU y la computadora completa
+</Recurso>

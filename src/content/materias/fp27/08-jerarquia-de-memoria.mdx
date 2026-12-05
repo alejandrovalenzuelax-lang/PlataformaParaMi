@@ -1,0 +1,108 @@
+---
+titulo: "Jerarquía de memoria: localidad, caché y memoria virtual"
+materia: FP27
+orden: 8
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar localidad temporal y localidad espacial con ejemplos de código.
+  - Comparar caché de mapeo directo frente a asociativa de 2 vías con política LRU.
+  - Describir cómo la memoria virtual aísla procesos mediante tablas de páginas.
+fuentes:
+  - titulo: "Computer Systems: A Programmer's Perspective (CS:APP)"
+    autor: "Randal E. Bryant y David R. O'Hallaron"
+    url: "https://csapp.cs.cmu.edu/"
+  - titulo: "The Elements of Computing Systems"
+    autor: "nand2tetris"
+    url: "https://www.nand2tetris.org/"
+---
+import { SimuladorCache } from '../../../componentes/interactivos/simulador-cache/SimuladorCache';
+
+Acceder a un registro del CPU toma menos de 1 nanosegundo; ir hasta la memoria RAM principal toma alrededor de 100 nanosegundos. Si el procesador esperara a la RAM en cada instrucción, pasaría casi todo el tiempo detenido. La solución es la **jerarquía de memoria**.
+
+## Por qué la caché funciona: localidad
+
+Los programas reales no leen direcciones al azar; exhiben dos patrones:
+- **Localidad temporal:** si usaste un dato hace un instante (como el contador de un bucle), es muy probable que vuelvas a usarlo pronto.
+- **Localidad espacial:** si leíste `arreglo[i]`, es muy probable que enseguida leas `arreglo[i + 1]`. Por eso la caché trae bloques completos (*líneas de caché*, típicamente de 64 bytes) en vez de un solo byte.
+
+## Experimenta aciertos, fallos y conflictos
+
+Prueba la secuencia **Conflicto de mapeo directo** (`0, 4, 0, 4...`) en mapeo directo y luego cámbiala a **Asociativo 2 vías (LRU)** para ver cómo sube la tasa de aciertos.
+
+<SimuladorCache client:visible />
+
+<Clave>Recorrer una matriz por filas (memoria contigua) aprovecha la localidad espacial y puede ser mucho más rápido que recorrerla por columnas.</Clave>
+
+## Memoria virtual y paginación
+
+Cada programa cree tener su propio espacio continuo de direcciones desde cero. El sistema operativo y la **MMU** (*Memory Management Unit*) dividen la memoria en bloques fijos llamados **páginas** (comúnmente de 4 KB) y traducen direcciones virtuales a físicas usando tablas de páginas aceleradas por una caché especial llamada **TLB**. Así un proceso no puede leer ni corromper la memoria de otro.
+
+<Cuidado>Más caché no siempre es instantáneamente mejor: una caché más grande cuesta más energía, ocupa más silicio y tiene mayor latencia de búsqueda (por eso existen niveles L1, L2 y L3).</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Localidad temporal",
+    "Localidad espacial",
+    "Memoria virtual",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La localidad temporal se refiere a reusar la misma dirección repetidamente.",
+    "Correcto: leer elementos contiguos en memoria aprovecha la línea de caché cargada.",
+    "La memoria virtual aísla espacios de direcciones entre procesos.",
+  ]}
+>
+  ¿Qué tipo de localidad aprovecha recorrer un arreglo elemento tras elemento en orden (`a[0], a[1], a[2]...`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un fallo por conflicto donde dos direcciones compiten por la misma línea",
+    "Un error físico de la RAM",
+    "Una falla de sintaxis del compilador",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: en mapeo directo cada dirección solo tiene un lugar posible, generando expulsiones repetidas.",
+    "La RAM funciona bien; el problema es el patrón de mapeo de la caché.",
+    "El código es válido, aunque ineficiente en caché.",
+  ]}
+>
+  En una caché de mapeo directo de 4 líneas, alternar lecturas entre las direcciones `0` y `4` da 0% de aciertos. ¿Cómo se llama este fenómeno?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aislar los espacios de memoria de cada proceso y mapear direcciones virtuales a físicas",
+    "Duplicar la velocidad física de los chips de RAM",
+    "Eliminar la necesidad de discos SSD",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la memoria virtual da seguridad, aislamiento y simplifica la gestión de memoria.",
+    "La velocidad física de la RAM no cambia; la TLB solo acelera la traducción.",
+    "De hecho, la memoria virtual puede usar almacenamiento secundario como intercambio (swap).",
+  ]}
+>
+  ¿Cuál es uno de los propósitos principales de la memoria virtual con paginación?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es la localidad temporal?", reverso: "La tendencia de un programa a volver a acceder pronto a datos usados recientemente." },
+  { frente: "¿Qué es la localidad espacial?", reverso: "La tendencia a acceder a direcciones cercanas a las que se acaban de leer." },
+  { frente: "¿Qué significa la política de reemplazo LRU?", reverso: "Least Recently Used: cuando el conjunto está lleno, se expulsa la línea usada hace más tiempo." },
+  { frente: "¿Para qué sirve la TLB?", reverso: "Es una caché rápida dentro del CPU que guarda traducciones recientes de direcciones virtuales a físicas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="libro" proveedor="Carnegie Mellon (CS:APP)" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://csapp.cs.cmu.edu/">
+  CS:APP: jerarquía de memoria y código amigable con la caché
+</Recurso>
+<Recurso tipo="curso" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.nand2tetris.org/">
+  Arquitectura de memoria en nand2tetris
+</Recurso>

@@ -124,7 +124,6 @@ export function SumadorAlu() {
                   type="button"
                   disabled={deshabilitado}
                   aria-pressed={bit === 1}
-                  aria-label={`${nombre}, bit de peso ${PESOS[idx]}, valor ${bit}`}
                   onClick={() => alternarBit(bits, idx, setter)}
                   className={`flex min-h-toque flex-col items-center justify-center rounded-control border font-mono ${
                     deshabilitado
@@ -134,8 +133,10 @@ export function SumadorAlu() {
                         : 'border-borde bg-superficie text-secundario'
                   }`}
                 >
+                  <span className="sr-only">{nombre}, valor </span>
                   <span className="text-base leading-none">{bit}</span>
-                  <span className="mt-1 text-[10px] opacity-80">{PESOS[idx]}</span>
+                  <span className="sr-only"> peso </span>
+                  <span className="mt-1 text-[10px]">{PESOS[idx]}</span>
                 </button>
               ))}
             </div>

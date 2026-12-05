@@ -12,7 +12,7 @@ test('abre el buscador con / y encuentra lecciones y recursos con su materia', a
 
   await campo.fill('compuerta');
   await expect(page.getByRole('link', { name: 'Una decisión con dos bits' })).toBeVisible();
-  await expect(page.getByText('Lección · FP27')).toBeVisible();
+  await expect(page.getByText('Lección · FP27').first()).toBeVisible();
 
   await campo.fill('power bi');
   await expect(page.getByRole('link', { name: 'Fundamentos de Power BI' })).toBeVisible();

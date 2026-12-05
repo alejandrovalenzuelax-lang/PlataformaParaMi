@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="Diagrama de reloj y registro D: el dato D se captura únicamente en el flanco de subida del reloj">
+  <rect width="680" height="210" rx="10" fill="#F7F8FA" stroke="#CBD3DF" stroke-width="1.5"/>
+  <text x="24" y="32" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#141923">Flip-Flop D y señal de reloj (memoria de 1 bit)</text>
+  <text x="24" y="72" font-family="monospace" font-size="13" font-weight="700" fill="#9A4A06">CLK</text>
+  <path d="M 70 80 H 130 V 54 H 210 V 80 H 290 V 54 H 370 V 80 H 450" fill="none" stroke="#9A4A06" stroke-width="2.5"/>
+  <polygon points="130,54 125,64 135,64" fill="#9A4A06"/>
+  <polygon points="290,54 285,64 295,64" fill="#9A4A06"/>
+  <text x="24" y="124" font-family="monospace" font-size="13" font-weight="700" fill="#1652C9">D (in)</text>
+  <path d="M 70 130 H 110 V 104 H 240 V 130 H 450" fill="none" stroke="#1652C9" stroke-width="2.5"/>
+  <text x="24" y="176" font-family="monospace" font-size="13" font-weight="700" fill="#156E3E">Q (out)</text>
+  <path d="M 70 182 H 130 V 156 H 290 V 182 H 450" fill="none" stroke="#156E3E" stroke-width="2.5"/>
+  <line x1="130" y1="50" x2="130" y2="188" stroke="#6D7A8F" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="290" y1="50" x2="290" y2="188" stroke="#6D7A8F" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="478" y="64" width="178" height="106" rx="8" fill="#FFFFFF" stroke="#1652C9" stroke-width="1.5"/>
+  <text x="567" y="92" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#141923">Registro (DFF)</text>
+  <text x="567" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#434D5E">Captura D solo en el</text>
+  <text x="567" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#434D5E">flanco de subida ↑ de CLK</text>
+  <text x="567" y="156" text-anchor="middle" font-family="monospace" font-size="11" fill="#156E3E">Q(t) = D(t-1)</text>
+</svg>

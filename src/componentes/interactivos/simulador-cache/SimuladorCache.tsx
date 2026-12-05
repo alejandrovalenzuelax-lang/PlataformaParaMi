@@ -199,7 +199,7 @@ export function SimuladorCache() {
       </div>
 
       {/* Tabla de conjuntos y líneas de caché */}
-      <div className="overflow-x-auto rounded-lg border border-borde">
+      <div tabIndex={0} role="region" aria-label="Tabla de conjuntos y líneas de caché" className="overflow-x-auto rounded-lg border border-borde">
         <table className="w-full border-collapse text-left font-mono text-xs sm:text-sm">
           <thead className="bg-fondo text-secundario">
             <tr>

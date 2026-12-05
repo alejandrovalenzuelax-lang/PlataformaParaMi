@@ -1,0 +1,107 @@
+---
+titulo: "Lógica secuencial: reloj, flip-flops, registros y RAM"
+materia: FP27
+orden: 5
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Explicar la diferencia entre lógica combinacional y lógica secuencial.
+  - Describir cómo un flip-flop D captura y retiene un bit sincronizado con el reloj.
+  - Relacionar flip-flops, registros, contador de programa (PC) y memoria RAM.
+fuentes:
+  - titulo: "Project 3: Sequential Logic"
+    autor: "Noam Nisan y Shimon Schocken (nand2tetris)"
+    url: "https://www.nand2tetris.org/project03"
+  - titulo: "The Elements of Computing Systems"
+    autor: "nand2tetris"
+    url: "https://www.nand2tetris.org/"
+---
+
+Con compuertas combinacionales ya podemos sumar, pero en cuanto cambian las entradas el resultado desaparece. Para ejecutar programas necesitamos **estado**: circuitos capaces de recordar valores entre un paso y el siguiente.
+
+<Imagen
+  src="/imagenes/fp27/05-reloj-y-registro.svg"
+  alt="Diagrama de señal de reloj CLK, entrada D y salida Q de un flip-flop D que actualiza Q solo en cada flanco de subida"
+  credito="Diagrama original de PlataformaParaMi, CC0 1.0"
+/>
+
+## El reloj y el flip-flop D
+
+Un **reloj** es un oscilador que alterna entre `0` y `1` a miles de millones de ciclos por segundo (por ejemplo, `3 GHz` = 3 mil millones de ciclos por segundo). El elemento básico de memoria síncrona es el **flip-flop tipo D** (*Data Flip-Flop*): ignora los cambios intermedios de su entrada `D` y copia `D` a su salida `Q` únicamente en el instante del **flanco de subida** del reloj. Así las señales tienen tiempo de estabilizarse antes de leerse.
+
+## De 1 bit a registros, PC y RAM
+
+- **Registro de `n` bits:** simplemente `n` flip-flops D en paralelo con una señal `load` (si `load = 1` guarda el dato nuevo; si `load = 0` conserva el anterior).
+- **Contador de programa (`PC`):** un registro especial que guarda la dirección de la siguiente instrucción y sabe incrementarse (`PC + 1`), saltar a otra dirección o reiniciarse a `0`.
+- **RAM (Memoria de Acceso Aleatorio):** miles de millones de celdas organizadas por direcciones; un decodificador elige qué dirección leer o escribir en tiempo constante sin importar en qué posición esté.
+
+<Clave>Sin reloj no hay orden: el reloj separa "el valor del paso anterior" del "valor nuevo" y evita que la salida se mezcle consigo misma.</Clave>
+
+<Cuidado>La frecuencia del reloj (GHz) no puede subir sin límite: si el periodo es más corto que el tiempo que tarda la señal en atravesar la ALU, el flip-flop capturará basura.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "En todo instante en que cambie la entrada D",
+    "Únicamente en el flanco activo del reloj (por ejemplo, de 0 a 1)",
+    "Solo cuando la ALU termina una multiplicación",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Si cambiara en todo instante sería un circuito combinacional o transparente, no un flip-flop síncrono.",
+    "Correcto: la sincronización por flanco garantiza que las señales ya se estabilizaron.",
+    "El flip-flop responde a la señal periódica del reloj, no a una operación específica.",
+  ]}
+>
+  ¿En qué momento actualiza su salida `Q` un flip-flop D síncrono?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Guardar la dirección de la siguiente instrucción por ejecutar",
+    "Almacenar archivos permanentes cuando se apaga la computadora",
+    "Convertir binario a texto UTF-8",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el PC guía al CPU a través del programa paso a paso y en saltos.",
+    "Los archivos permanentes viven en SSD/HDD; el PC es un registro volátil dentro del CPU.",
+    "La codificación de texto ocurre en software.",
+  ]}
+>
+  ¿Cuál es el papel del Contador de Programa (`PC`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que devuelve valores al azar",
+    "Que acceder a cualquier dirección tarda prácticamente el mismo tiempo",
+    "Que solo se puede leer en orden secuencial como una cinta",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Aleatorio en RAM se refiere al acceso directo por dirección, no a datos impredecibles.",
+    "Correcto: leer la dirección 0 o la dirección 1,000,000 cuesta lo mismo.",
+    "Leer en orden es acceso secuencial, lo opuesto a RAM.",
+  ]}
+>
+  ¿Qué significa "acceso aleatorio" en memoria RAM?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué diferencia a la lógica secuencial de la combinacional?", reverso: "La lógica secuencial tiene memoria (estado) y depende del tiempo/reloj." },
+  { frente: "¿Qué hace la señal load en un registro?", reverso: "Controla si el registro guarda el dato de entrada (load=1) o mantiene su valor actual (load=0)." },
+  { frente: "¿Qué relación hay entre un flip-flop y un registro de 64 bits?", reverso: "Un registro de 64 bits agrupa 64 celdas de 1 bit (flip-flops) que comparten reloj y control." },
+  { frente: "¿Qué pasa si el reloj corre más rápido que el retardo de la ALU?", reverso: "Los registros capturan señales incompletas y el procesador produce resultados erróneos." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="proyecto" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="3 horas" idioma="inglés" url="https://www.nand2tetris.org/project03">
+  Proyecto 3 de nand2tetris: construye registros, RAM y PC desde DFF
+</Recurso>
+<Recurso tipo="curso" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.nand2tetris.org/">
+  Documentación y capítulos públicos de nand2tetris
+</Recurso>

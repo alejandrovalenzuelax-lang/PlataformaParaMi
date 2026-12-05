@@ -1,0 +1,110 @@
+---
+titulo: "Entrada/salida, buses, multinúcleo y GPUs"
+materia: FP27
+orden: 9
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Identificar las partes principales de una computadora y cómo se conectan por buses.
+  - Distinguir espera activa (polling), interrupciones y acceso directo a memoria (DMA).
+  - Explicar por qué una GPU entrena redes neuronales mucho más rápido que un CPU y en qué difiere un SSD de un HDD.
+fuentes:
+  - titulo: "Computer Systems: A Programmer's Perspective (CS:APP)"
+    autor: "Randal E. Bryant y David R. O'Hallaron"
+    url: "https://csapp.cs.cmu.edu/"
+  - titulo: "The Elements of Computing Systems"
+    autor: "nand2tetris"
+    url: "https://www.nand2tetris.org/"
+---
+import { Computadora3D } from '../../../componentes/interactivos/computadora-3d/Computadora3D';
+
+Un procesador aislado no sirve de nada si no puede leer del disco, recibir teclas o enviar paquetes por red. Y cuando una sola tarea implica millones de multiplicaciones de matrices —como entrenar un modelo de Machine Learning—, un único núcleo de CPU ya no alcanza.
+
+## Explora las partes de la computadora
+
+Gira el modelo 3D (o cambia a vista explotada / esquema 2D sin movimiento) y selecciona cada componente para ver su función y el bus que lo conecta.
+
+<Computadora3D client:visible />
+
+## Cómo habla el CPU con los dispositivos: interrupciones y DMA
+
+- **Espera activa (*polling*):** el CPU pregunta repetidamente "¿ya terminó el disco?", desperdiciando ciclos.
+- **Interrupciones:** el dispositivo avisa al CPU con una señal eléctrica solo cuando terminó; mientras tanto el CPU ejecuta otros programas.
+- **DMA (*Direct Memory Access*):** un controlador dedicado copia bloques grandes entre SSD/red y RAM directamente, interrumpiendo al CPU únicamente al finalizar.
+
+## Multinúcleo, GPU y almacenamiento (SSD frente a HDD)
+
+- **CPU multinúcleo:** tiene pocos núcleos (por ejemplo, 4 a 16), pero cada uno es muy complejo, con cachés grandes y predicción de saltos avanzada para código secuencial y con muchos `if`.
+- **GPU:** sacrifica control complejo para meter miles de unidades aritméticas simples en paralelo (**SIMD / SIMT**). Cuando multiplicas matrices enormes en gráficos 3D o redes neuronales, aplicar la misma operación a miles de números a la vez es órdenes de magnitud más rápido.
+- **SSD NVMe frente a HDD:** un disco duro mecánico (HDD) depende de platos giratorios y cabezales móviles (milisegundos de latencia); un **SSD NVMe** usa memoria flash sobre PCIe (microsegundos y sin partes móviles).
+
+<Clave>El CPU optimiza **baja latencia** para tareas complejas y secuenciales; la GPU optimiza **alto paralelismo** para aplicar la misma operación a miles de datos a la vez.</Clave>
+
+<Cuidado>Transferir datos pequeños una y otra vez entre RAM y GPU por el bus PCIe puede costar más tiempo que el cálculo mismo; en ML se procesan lotes (*batches*) para amortizar ese traslado.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Porque su reloj corre a 100 GHz",
+    "Porque tiene miles de núcleos simples especializados en operar muchos datos en paralelo",
+    "Porque no utiliza memoria RAM",
+  ]}
+  correcta={1}
+  explicacion={[
+    "De hecho, una GPU suele correr a una frecuencia menor que un CPU moderno.",
+    "Correcto: el paralelismo masivo encaja perfecto con operaciones matriciales y píxeles.",
+    "Las GPUs tienen su propia memoria de altísimo ancho de banda (VRAM).",
+  ]}
+>
+  ¿Por qué una GPU suele entrenar redes neuronales mucho más rápido que un CPU?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Transferir bloques grandes entre un dispositivo y la RAM sin ocupar al CPU en cada byte",
+    "Enfriar el procesador con ventiladores",
+    "Cifrar contraseñas automáticamente",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: DMA libera al CPU mientras se mueven bloques grandes de red o disco.",
+    "El enfriamiento es mecánico/térmico.",
+    "DMA es un mecanismo de transferencia de datos, no de cifrado.",
+  ]}
+>
+  ¿Qué problema resuelve el Acceso Directo a Memoria (`DMA`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un HDD no tiene partes móviles y es más rápido en lecturas aleatorias",
+    "Un SSD NVMe usa memoria flash sobre PCIe y evita la latencia mecánica de giro",
+    "Ambos tienen exactamente la misma latencia de acceso aleatorio",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Al contrario: el HDD es el que tiene platos giratorios y brazo mecánico.",
+    "Correcto: la ausencia de movimiento mecánico reduce la latencia de milisegundos a microsegundos.",
+    "La diferencia en accesos aleatorios es de órdenes de magnitud.",
+  ]}
+>
+  ¿Cuál es la diferencia técnica principal entre un SSD NVMe y un disco duro tradicional (HDD)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué ventaja tienen las interrupciones sobre el polling?", reverso: "El CPU no desperdicia ciclos preguntando al dispositivo; solo atiende cuando llega la señal." },
+  { frente: "¿Qué hace el DMA?", reverso: "Copia datos entre dispositivos de E/S y la RAM directamente sin intervención constante del CPU." },
+  { frente: "¿Para qué tipo de carga conviene un CPU frente a una GPU?", reverso: "CPU para lógica secuencial con muchos saltos; GPU para cómputo paralelo masivo (matrices, 3D, ML)." },
+  { frente: "¿Qué función cumple la placa base (motherboard)?", reverso: "Interconecta CPU, RAM, almacenamiento, GPU y energía mediante buses estandarizados." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="libro" proveedor="Carnegie Mellon (CS:APP)" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://csapp.cs.cmu.edu/">
+  CS:APP: entrada/salida, jerarquía de buses y concurrencia
+</Recurso>
+<Recurso tipo="curso" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.nand2tetris.org/">
+  Proyecto completo de arquitectura en nand2tetris
+</Recurso>

@@ -38,5 +38,20 @@
     "autor": "PlataformaParaMi",
     "licencia": "CC0 1.0",
     "origen": "Diagrama original para FO19"
+  },
+  "/imagenes/fp27/02-ieee754-bits.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP27"
+  },
+  "/imagenes/fp27/05-reloj-y-registro.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP27"
+  },
+  "/imagenes/fp27/07-pipeline-5-etapas.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP27"
   }
 }

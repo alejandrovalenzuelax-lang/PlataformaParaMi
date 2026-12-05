@@ -1,0 +1,111 @@
+---
+titulo: "Rendimiento, Ley de Amdahl y segmentación (pipeline)"
+materia: FP27
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Calcular la mejora máxima posible de una optimización usando la Ley de Amdahl.
+  - Explicar la ecuación de tiempo de CPU (instrucciones, CPI y periodo de reloj).
+  - Identificar riesgos de datos y de control en un pipeline de 5 etapas.
+fuentes:
+  - titulo: "Computer Systems: A Programmer's Perspective (CS:APP)"
+    autor: "Randal E. Bryant y David R. O'Hallaron"
+    url: "https://csapp.cs.cmu.edu/"
+  - titulo: "RISC-V Technical Specifications"
+    autor: "RISC-V International"
+    url: "https://riscv.org/specifications/"
+---
+
+Optimizar la parte equivocada de un programa desperdicia horas sin mover el reloj. En arquitectura de computadoras el rendimiento se mide, no se adivina: depende de cuántas instrucciones ejecutas, cuántos ciclos toma cada una (**CPI**) y cuánto dura cada ciclo.
+
+## Ecuación de rendimiento y Ley de Amdahl
+
+El tiempo de ejecución de un programa es:
+`Tiempo = Instrucciones × CPI × Periodo_reloj`
+
+Si aceleras solo una fracción `f` del tiempo total por un factor `S`, la **Ley de Amdahl** limita la ganancia global a `1 / ((1 - f) + f / S)`. Aunque hicieras infinitamente rápida una función que solo ocupa el 20% del tiempo, el programa completo nunca correrá más de `1 / 0.8 = 1.25×` más rápido.
+
+<Imagen
+  src="/imagenes/fp27/07-pipeline-5-etapas.svg"
+  alt="Diagrama de un pipeline de 5 etapas (IF, ID, EX, MEM, WB) ejecutando tres instrucciones solapadas en 7 ciclos"
+  credito="Diagrama original de PlataformaParaMi, CC0 1.0"
+/>
+
+## Cómo funciona la segmentación (pipeline)
+
+Como una línea de ensamblaje de autos, un **pipeline de 5 etapas** (`IF`, `ID`, `EX`, `MEM`, `WB`) permite que mientras una instrucción se ejecuta en la ALU, la siguiente ya se esté decodificando y una tercera se esté buscando en memoria. Una instrucción individual sigue tardando 5 ciclos (**latencia**), pero el CPU termina casi una instrucción por ciclo (**throughput**).
+
+## Riesgos (hazards) y predicción de saltos
+
+El pipeline se complica por tres tipos de riesgos:
+1. **Riesgo de datos:** la instrucción 2 necesita el resultado de la instrucción 1 antes de que llegue a `WB`. Se mitiga con **reenvío (*forwarding*)** directo desde la salida de `EX` o insertando una burbuja (*stall*).
+2. **Riesgo de control:** un salto condicional (`if`, ciclo) cambia cuál es la siguiente instrucción. El CPU usa un **predictor de saltos** para adivinar la rama; si acierta no pierde ciclos, pero si falla debe vaciar las instrucciones mal especuladas.
+3. **Riesgo estructural:** dos etapas intentan usar la misma memoria o unidad al mismo tiempo (por eso existen cachés L1 separadas de instrucciones y datos).
+
+<Clave>La segmentación aumenta el número de instrucciones completadas por segundo (*throughput*), no reduce el tiempo que tarda una sola instrucción aislada.</Clave>
+
+<Cuidado>Un código con muchos saltos impredecibles (`if` sobre datos aleatorios) provoca fallos frecuentes del predictor de saltos y puede volver un bucle varias veces más lento.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={["5× más rápido", "2× más rápido", "10× más rápido"]}
+  correcta={1}
+  explicacion={[
+    "El 50% restante sin optimizar impide superar 2×.",
+    "Correcto: si f = 0.5 y S → ∞, la mejora máxima por la Ley de Amdahl es 1 / (1 - 0.5) = 2×.",
+    "La parte secuencial no acelerada siempre domina el límite.",
+  ]}
+>
+  Según la Ley de Amdahl, si una función consume el 50% del tiempo total y logras volverla instantánea, ¿cuál es la mejora máxima del programa completo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Reduce el tiempo de cada instrucción individual a 1 ciclo",
+    "Aumenta el rendimiento (throughput) al solapar varias instrucciones en etapas distintas",
+    "Elimina la necesidad de usar memoria RAM",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La latencia individual incluso puede subir ligeramente por los registros entre etapas.",
+    "Correcto: solapar etapas acerca el CPI efectivo a 1.",
+    "El pipeline sigue leyendo instrucciones y datos desde la jerarquía de memoria.",
+  ]}
+>
+  ¿Qué beneficio principal aporta un pipeline de 5 etapas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Riesgo de datos",
+    "Riesgo de control",
+    "Desbordamiento aritmético",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: existe dependencia directa porque la segunda instrucción lee un registro que la primera aún no escribió.",
+    "El riesgo de control aparece con instrucciones de salto o desvío.",
+    "El desbordamiento es un resultado fuera de rango en la ALU, no un riesgo del pipeline.",
+  ]}
+>
+  La instrucción `ADD x1, x2, x3` va seguida inmediatamente por `SUB x4, x1, x5`. ¿Qué tipo de riesgo de pipeline provoca esta dependencia?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué mide el CPI?", reverso: "Ciclos por instrucción promedio que tarda un programa en ejecutarse." },
+  { frente: "¿Qué enseña la Ley de Amdahl?", reverso: "Que la mejora total está limitada por la fracción del programa que NO se optimizó." },
+  { frente: "¿Qué es el forwarding (reenvío) en un pipeline?", reverso: "Pasar el resultado recién calculado en EX directo a la siguiente instrucción sin esperar a WB." },
+  { frente: "¿Por qué existe un predictor de saltos?", reverso: "Para seguir alimentando el pipeline ante un if o bucle sin detenerse a esperar la evaluación de la condición." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="libro" proveedor="Carnegie Mellon (CS:APP)" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://csapp.cs.cmu.edu/">
+  CS:APP: optimización de rendimiento y arquitectura segmentada
+</Recurso>
+<Recurso tipo="especificacion" proveedor="RISC-V International" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://riscv.org/specifications/">
+  Especificación RISC-V (base ideal para estudiar pipelines de 5 etapas)
+</Recurso>
