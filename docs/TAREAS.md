@@ -128,7 +128,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** un perceptrón que se entrena en vivo con puntos que se pueden mover, un árbol de decisión que divide datos y una regresión lineal con deslizadores.
 
 ### G-07 · Lecciones de la ruta fullstack, etapa 1
-- **Estado:** pendiente · depende de A-01 y G-04
+- **Estado:** en revisión · depende de A-01 y G-04
 - **Hecho cuando:** lecciones 01 a 04 del camino fullstack de `docs/RUTA.md` en `src/content/ruta/fullstack/`, según `GUIA-LECCIONES.md`, usando el editor web y el modelo de cajas de G-04; la 04 guía el sitio para un negocio local de principio a fin.
 
 ### G-08 · Lecciones de la ruta de ML, etapa 2

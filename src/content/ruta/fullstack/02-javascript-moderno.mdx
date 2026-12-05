@@ -1,0 +1,112 @@
+---
+titulo: "JavaScript moderno: módulos, DOM y asincronía"
+ruta: fullstack
+orden: 2
+duracion_min: 35
+nivel: basico
+estado: borrador
+objetivos:
+  - Separar lógica pura en módulos ES (import/export) fáciles de probar.
+  - Manipular el DOM con eventos y textContent sin abrir huecos XSS.
+  - Manejar promesas, async/await y errores de red o HTTP con fetch.
+fuentes:
+  - titulo: "Aprende desarrollo web (JavaScript)"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+  - titulo: "freeCodeCamp en español"
+    autor: "freeCodeCamp"
+    url: "https://www.freecodecamp.org/espanol/"
+---
+import { EditorWeb } from '../../../componentes/interactivos/editor-web/EditorWeb';
+
+Antes de tocar cualquier framework como React o Astro, necesitas sentirte cómodo con JavaScript moderno: funciones puras, módulos ES, manipulación segura del DOM y llamadas asíncronas con `fetch`.
+
+## Módulos ES y lógica pura
+
+Divide tu código en dos capas:
+1. **Lógica pura** (`export function calcularTotal(items)`): recibe datos y devuelve resultados sin tocar `document` ni `window`. Así puedes probarla en milisegundos con Vitest.
+2. **Capa de interfaz:** conecta botones, formularios y `textContent` con esas funciones puras.
+
+## DOM seguro y asincronía con `async/await`
+
+```js
+export async function obtenerCatalogo(url) {
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) {
+    throw new Error(`No se pudo cargar (${respuesta.status})`);
+  }
+  return respuesta.json();
+}
+```
+
+<Clave>Usa siempre `const` por defecto, `let` solo cuando reasignes, `textContent` para insertar texto y `try/catch` + `respuesta.ok` en cada `fetch`.</Clave>
+
+## Prueba eventos y DOM en el editor
+
+Cambia a la pestaña **JavaScript** (o carga el ejemplo **Contador en JS**) y modifica la lógica del botón en vivo.
+
+<EditorWeb client:visible />
+
+<Cuidado>Evita `innerHTML` con texto que viene de un formulario o de una API externa: es la causa número uno de ataques XSS en la web.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Porque corre más rápido en navegadores antiguos",
+    "Porque no depende del DOM y puede probarse de forma aislada y determinista",
+    "Porque evita usar archivos JSON",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La ventaja principal es arquitectura y mantenibilidad, no velocidad en navegadores viejos.",
+    "Correcto: separar lógica pura del DOM facilita pruebas unitarias y reutilización.",
+    "JSON es independiente de cómo estructures tus funciones.",
+  ]}
+>
+  ¿Por qué conviene separar la lógica pura de la manipulación del DOM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Lanza una excepción automática",
+    "Devuelve un objeto Response con respuesta.ok === false",
+    "Devuelve null",
+  ]}
+  correcta={1}
+  explicacion={[
+    "fetch solo rechaza por fallos de red o cancelación.",
+    "Correcto: siempre debes verificar if (!respuesta.ok) antes de leer json().",
+    "fetch siempre resuelve a un objeto Response cuando el servidor contesta.",
+  ]}
+>
+  ¿Qué sucede con `await fetch('/api/dato')` si el servidor responde `500 Internal Server Error`?
+</Pregunta>
+
+<Pregunta
+  opciones={["innerHTML", "textContent", "eval"]}
+  correcta={1}
+  explicacion={[
+    "innerHTML interpreta HTML y puede ejecutar scripts maliciosos.",
+    "Correcto: textContent trata cualquier cadena como texto literal seguro.",
+    "eval ejecuta código arbitrario y debe evitarse por completo.",
+  ]}
+>
+  ¿Qué propiedad debes usar para pintar en pantalla el nombre que escribió un usuario?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Para qué sirven export e import?", reverso: "Para dividir el código en módulos reutilizables con dependencias explícitas." },
+  { frente: "¿Qué devuelve una función marcada con async?", reverso: "Siempre devuelve una Promesa." },
+  { frente: "¿Cómo detectas errores HTTP 4xx/5xx en fetch?", reverso: "Revisando respuesta.ok (es true solo para códigos 200–299)." },
+  { frente: "¿Por qué usar delegar eventos o addEventListener?", reverso: "Separa el comportamiento del HTML y funciona bajo políticas CSP estrictas sin onclick en línea." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="freeCodeCamp" gratis certificado="gratis" duracion="A tu ritmo" idioma="español" url="https://www.freecodecamp.org/espanol/">
+  Currículo gratuito de JavaScript y desarrollo web en español
+</Recurso>
+<Recurso tipo="guia" proveedor="MDN Web Docs" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://developer.mozilla.org/es/docs/Learn_web_development">
+  Módulos, promesas y DOM en MDN
+</Recurso>

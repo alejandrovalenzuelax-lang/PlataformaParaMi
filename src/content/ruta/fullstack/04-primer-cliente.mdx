@@ -1,0 +1,115 @@
+---
+titulo: "Primer cliente: sitio real para un negocio local en producción"
+ruta: fullstack
+orden: 4
+duracion_min: 40
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Levantar requisitos concretos de un negocio local sin perderse en funciones innecesarias.
+  - Estructurar, diseñar y construir un sitio estático rápido, accesible y adaptable desde 320 px.
+  - Publicar el sitio gratis con HTTPS en Cloudflare Pages y entregarlo con lista de verificación.
+fuentes:
+  - titulo: "Cloudflare Pages"
+    autor: "Cloudflare"
+    url: "https://pages.cloudflare.com/"
+  - titulo: "Learn Performance y Accessibility"
+    autor: "web.dev"
+    url: "https://web.dev/learn/"
+---
+
+Tu primer proyecto publicado para un negocio real —una cafetería, taller mecánico, consultorio, papelería o estética local— vale más en tu portafolio que diez clones de tutoriales, y además puede convertirse en tu primer ingreso como desarrollador.
+
+## Paso 1: Levantamiento breve (30 minutos)
+
+Antes de abrir el editor, reúne exactamente lo que el cliente necesita comunicar en la primera pantalla:
+1. **Qué vende y dónde está** (colonia/ciudad, horarios, enlace a mapa).
+2. **Acción principal única** (pedir por WhatsApp, agendar cita o ver menú/servicios).
+3. **Material real:** fotos propias con buena luz, precios vigentes y logotipo (si no tiene fotos, tómalas tú con buena luz natural antes de inventar imágenes).
+
+## Paso 2: Boceto → HTML semántico → CSS limpio
+
+- Dibuja las 4 secciones en papel: **Portada con acción principal**, **Servicios/Menú con precios claros**, **Ubicación y horarios**, y **Contacto directo**.
+- Maqueta desde `320 px` con `box-sizing: border-box`, imágenes optimizadas en WebP con `alt`, contraste AA comprobado y botones táctiles de al menos `44 × 44 px`.
+
+<Clave>Un negocio local no necesita un panel de administración complejo ni una base de datos de pago: un sitio estático bien hecho carga en menos de 1 segundo, cuesta $0 al mes y posiciona mejor en Google.</Clave>
+
+## Paso 3: Lista de verificación antes de publicar
+
+- **Rendimiento y accesibilidad:** corre Lighthouse en perfil móvil y apunta a `≥ 90` en rendimiento, accesibilidad, buenas prácticas y SEO.
+- **Metadatos:** `<title>`, `<meta name="description">`, `lang="es-MX"` y vista previa limpia al compartir por WhatsApp.
+- **Seguridad básica:** enlaces externos con `rel="noopener noreferrer"` y archivo `public/_headers` con encabezados de seguridad.
+
+## Paso 4: Publicación gratis en Cloudflare Pages
+
+1. Sube el proyecto a un repositorio en GitHub.
+2. Conecta el repositorio en **Cloudflare Pages** (plan gratuito: HTTPS automático, CDN global rápida en México y despliegues en cada `git push`).
+3. Si el negocio compra un dominio `.com` o `.mx`, se apunta a Cloudflare DNS en minutos; si no, queda en `*.pages.dev` a costo `$0`.
+
+<Cuidado>Acuerda por escrito desde el inicio qué incluye la entrega (número de revisiones, quién paga el dominio si lo quieren y cómo se actualizan precios u horarios después).</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Un sitio estático rápido hospedado en Cloudflare Pages",
+    "Un clúster de microservicios con tres bases de datos",
+    "Una app nativa solo para iOS",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: costo $0 de operación, velocidad instantánea, HTTPS incluido y mantenimiento mínimo.",
+    "Sobreingeniería costosa e innecesaria para un sitio informativo.",
+    "La mayoría de clientes locales buscan en Google o abren un enlace desde WhatsApp en Android.",
+  ]}
+>
+  ¿Qué arquitectura conviene más para el sitio informativo de una cafetería local con menú, horarios y botón de WhatsApp?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Mostrar qué ofrece el negocio, dónde está y su acción principal clara",
+    "Un carrusel automático de 10 fotos pesadas sin texto",
+    "Una pantalla de registro obligatorio de cuenta",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: resuelve en segundos lo que busca el visitante desde su celular.",
+    "Los carruseles lentos empeoran el rendimiento móvil y rara vez se leen.",
+    "Pedir registro a alguien que solo busca el horario hace que cierre la página.",
+  ]}
+>
+  ¿Qué debe resolver la primera pantalla al abrir el sitio de un negocio local en celular?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Entregar sin probar en celular porque en laptop se ve bien",
+    "Verificar Lighthouse móvil ≥ 90, enlaces funcionando y alcance acordado por escrito",
+    "Usar imágenes de 8 MB directo de la cámara",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La mayoría del tráfico local llega desde celulares en datos móviles.",
+    "Correcto: garantiza calidad real y una relación profesional clara con el cliente.",
+    "Fotos sin comprimir arruinan el tiempo de carga en red móvil.",
+  ]}
+>
+  ¿Qué práctica profesional distingue una entrega confiable para tu primer cliente?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué conviene Cloudflare Pages para sitios de negocios locales?", reverso: "Plan gratuito con HTTPS automático, CDN rápida en México y despliegue directo desde GitHub." },
+  { frente: "¿Qué 3 cosas debe ver primero un visitante de un negocio local?", reverso: "Qué ofrece el negocio, dónde/cuándo atiende y la acción principal (llamar, WhatsApp o reservar)." },
+  { frente: "¿Qué tamaño mínimo táctil deben tener los botones en celular?", reverso: "Al menos 44 × 44 px para tocarse sin errores con el pulgar." },
+  { frente: "¿Qué debes acordar por escrito antes de empezar?", reverso: "Alcance, número de rondas de cambios, quién entrega fotos/textos y costo del dominio si aplica." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="plataforma" proveedor="Cloudflare" gratis certificado="sin certificado" duracion="Plan gratuito" idioma="inglés" url="https://pages.cloudflare.com/">
+  Cloudflare Pages para publicar sitios estáticos gratis con HTTPS
+</Recurso>
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://web.dev/learn/">
+  Guías de rendimiento y SEO técnico en web.dev
+</Recurso>

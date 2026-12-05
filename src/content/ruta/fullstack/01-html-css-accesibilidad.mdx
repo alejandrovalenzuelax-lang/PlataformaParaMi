@@ -1,0 +1,101 @@
+---
+titulo: "HTML, CSS y accesibilidad desde 320 px"
+ruta: fullstack
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - Construir páginas semánticas navegables por teclado y lectores de pantalla.
+  - Dominar el modelo de cajas con border-box y maquetación adaptable celular primero.
+  - Verificar contraste AA y estructura limpia antes de escribir JavaScript.
+fuentes:
+  - titulo: "Aprende desarrollo web"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+  - titulo: "Learn CSS y Learn Accessibility"
+    autor: "web.dev"
+    url: "https://web.dev/learn/"
+---
+import { EditorWeb } from '../../../componentes/interactivos/editor-web/EditorWeb';
+import { ModeloCajas } from '../../../componentes/interactivos/modelo-cajas/ModeloCajas';
+
+Un sitio rápido, bien estructurado y accesible en un celular de gama media te abre las puertas tanto para entregar proyectos reales a negocios locales como para pasar entrevistas técnicas. Todo empieza con HTML semántico y CSS predecible.
+
+## Estructura semántica antes que estilo
+
+Organiza cada página con regiones claras: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` y `<footer>`. Respeta un solo `<h1>` por página y asegúrate de que cualquier acción use `<button>` y cualquier navegación use `<a href>`.
+
+## Domina el modelo de cajas
+
+Ajusta `width`, `padding`, `border` y `margin` y compara cómo cambia el tamaño real al pasar de `content-box` a `border-box`.
+
+<ModeloCajas client:visible />
+
+<Clave>Con `box-sizing: border-box` y diseño desde `320 px` (una columna base que crece con `@media (min-width: ...)`), tu maquetación nunca se desborda en celular.</Clave>
+
+## Practica HTML y CSS en vivo
+
+Prueba editar la tarjeta o la cuadrícula Flexbox en el editor aislado y ejecuta la vista previa.
+
+<EditorWeb client:visible />
+
+<Cuidado>No ocultes el anillo de foco (`outline: none`) sin ofrecer una alternativa visible de contraste AA: dejas ciego a quien navega con `Tab`.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={["<div onclick='abrir()'>", "<button type='button'>", "<span role='text'>"]}
+  correcta={1}
+  explicacion={[
+    "Un div no es enfocable con teclado de forma nativa.",
+    "Correcto: button incluye foco por teclado, Enter/Espacio y semántica nativa.",
+    "Un span no es un control interactivo.",
+  ]}
+>
+  ¿Qué etiqueta debes usar para abrir un menú o ejecutar una acción en la misma página?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El padding y el border se suman fuera del width declarado",
+    "El width declarado ya incluye contenido, padding y border",
+    "El margin desaparece por completo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso ocurre en content-box.",
+    "Correcto: en border-box el ancho visible respeta exactamente el width declarado.",
+    "El margin siempre se calcula por fuera de la caja.",
+  ]}
+>
+  ¿Qué cambia al activar `box-sizing: border-box`?
+</Pregunta>
+
+<Pregunta
+  opciones={["4.5:1", "2.0:1", "1.5:1"]}
+  correcta={0}
+  explicacion={[
+    "Correcto: WCAG 2.1 AA pide mínimo 4.5:1 para texto normal (y 3:1 para texto grande y controles).",
+    "2.0:1 es ilegible en exteriores o pantallas económicas.",
+    "1.5:1 falla severamente accesibilidad.",
+  ]}
+>
+  ¿Cuál es la relación mínima de contraste WCAG AA para texto normal?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué empezar el CSS desde 320 px?", reverso: "Asegura que el contenido funcione en celulares angostos sin scroll horizontal y simplifica las media queries." },
+  { frente: "¿Qué hace :focus-visible?", reverso: "Muestra el anillo de foco claramente al navegar con teclado sin ensuciar el clic con ratón." },
+  { frente: "¿Cuál es la diferencia entre Flexbox y Grid?", reverso: "Flexbox alinea en una dimensión (fila o columna); Grid controla filas y columnas a la vez." },
+  { frente: "¿Por qué toda imagen informativa necesita alt?", reverso: "Para lectores de pantalla y cuando la red falla al descargar la foto." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="MDN Web Docs" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://developer.mozilla.org/es/docs/Learn_web_development">
+  Aprende desarrollo web en MDN (HTML, CSS y accesibilidad)
+</Recurso>
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://web.dev/learn/">
+  Cursos gratuitos de CSS y accesibilidad en web.dev
+</Recurso>
