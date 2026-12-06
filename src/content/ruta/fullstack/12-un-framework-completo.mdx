@@ -1,0 +1,99 @@
+---
+titulo: Un framework completo
+ruta: fullstack
+orden: 12
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Comparar renderizado estático (SSG), renderizado en servidor (SSR) e hidratación parcial por islas.
+  - Entender cómo un framework moderno organiza enrutamiento basado en archivos, carga de datos y activos.
+  - Elegir la arquitectura de renderizado adecuada según si el contenido cambia por usuario o es público.
+fuentes:
+  - titulo: Astro · Getting Started
+    autor: Equipo de Astro
+    url: https://docs.astro.build/en/getting-started/
+  - titulo: MDN · Desarrollo web desde cero
+    autor: MDN Web Docs
+    url: https://developer.mozilla.org/es/docs/Learn_web_development
+---
+
+Cuando construyes solo con React en el cliente (SPA), el navegador descarga primero un paquete grande de JavaScript antes de pintar el texto principal. Los frameworks completos como **Astro** o **Next.js** resuelven esto generando HTML real antes de llegar al navegador y enviando solo el JavaScript necesario.
+
+## SSG, SSR e islas: qué elegir y cuándo
+
+- **SSG (Generación Estática):** compila todas las páginas a archivos HTML puros al momento del *build*. Es rapidísimo, barato de alojar en un CDN y perfecto para documentación, blogs y plataformas educativas como esta.
+- **SSR (Renderizado en Servidor):** genera el HTML en cada petición HTTP. Es indispensable cuando la respuesta depende del usuario autenticado o de datos que cambian segundo a segundo (un carrito, un saldo bancario).
+- **Arquitectura de islas:** envía HTML estático para el contenido de lectura y solo hidrata con JavaScript los bloques interactivos concretos (por ejemplo, `client:visible` en un simulador), manteniendo el peso de JS muy bajo.
+
+## Enrutamiento por archivos y fronteras claras
+
+En un framework completo, la carpeta `src/pages/` define las URLs del sitio (rutas estáticas y rutas dinámicas como `[materia].astro`). Separar qué código corre en el servidor o en compilación (leer colecciones, consultar la base de datos) y qué código corre en el navegador (eventos, estado de interfaz) evita filtrar secretos al cliente y acelera la carga inicial.
+
+<Video youtube="dsTXcSeAZq8" inicio="0:00" fin="2:30" titulo="Astro in 100 Seconds" canal="Fireship (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Cuando cada usuario ve su saldo privado actualizado al segundo",
+    "Cuando el contenido es público y cambia solo al publicar nuevas versiones (documentación, catálogo, lecciones)",
+    "Cuando necesitas abrir una conexión WebSocket en el servidor en cada vista",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Datos privados y en tiempo real requieren SSR o consultas autenticadas en el servidor.",
+    "Correcto: el HTML pregenerado se sirve directo desde caché/CDN con latencia mínima.",
+    "WebSockets requieren un servidor activo persistente, no solo archivos estáticos.",
+  ]}
+>
+  ¿En qué escenario destaca la generación estática (SSG)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Hidratar toda la página con JavaScript aunque sea texto estático",
+    "Enviar HTML puro para el contenido estático e hidratar con JS solo los componentes interactivos necesarios",
+    "Eliminar por completo el uso de CSS en el navegador",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso es justamente lo que la arquitectura de islas busca evitar para mejorar rendimiento.",
+    "Correcto: reduce drásticamente el JavaScript descargado y mejora el tiempo hasta que la página es interactiva.",
+    "Las islas reducen JS innecesario, no CSS.",
+  ]}
+>
+  ¿En qué consiste la arquitectura de islas que usa Astro?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque el navegador no puede ejecutar funciones asíncronas",
+    "Porque cualquier código enviado al cliente puede ser inspeccionado por el usuario y nunca debe contener secretos ni consultas directas a la BD",
+    "Porque el servidor no soporta TypeScript",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los navegadores soportan async/await y fetch sin problema.",
+    "Correcto: mantener credenciales y lógica sensible del lado del servidor protege datos y arquitectura.",
+    "Node.js, Astro y Next.js trabajan nativamente con TypeScript en servidor.",
+  ]}
+>
+  ¿Por qué es importante respetar la frontera entre código de servidor y código de cliente?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es SSG (Static Site Generation)?", reverso: "Generación de páginas HTML completas en tiempo de compilación para servirlas rápido desde un CDN." },
+  { frente: "¿Qué es SSR (Server-Side Rendering)?", reverso: "Generación del HTML en el servidor en el momento de cada petición HTTP, útil para datos dinámicos o privados." },
+  { frente: "¿Qué ventaja da client:visible en Astro?", reverso: "Difiere la descarga e hidratación del JavaScript de una isla hasta que el usuario se acerca a ella al desplazarse." },
+  { frente: "¿Qué es el enrutamiento basado en archivos?", reverso: "Convención donde la estructura de carpetas y archivos en src/pages/ determina automáticamente las URLs de la aplicación." },
+  { frente: "¿Por qué conviene reducir el JavaScript enviado al navegador?", reverso: "Porque en celulares de gama media descargar, parsear y ejecutar mucho JS degrada la velocidad y la batería." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="Equipo de Astro" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://docs.astro.build/en/getting-started/">
+  Astro · Documentación oficial — Guía práctica de islas, colecciones de contenido, SSG y SSR.
+</Recurso>

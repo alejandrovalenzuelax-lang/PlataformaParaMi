@@ -1,0 +1,109 @@
+---
+titulo: Móvil con web
+ruta: fullstack
+orden: 13
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Convertir una aplicación web en una PWA instalable con manifiesto, Service Worker y soporte sin conexión.
+  - Aplicar principios de ergonomía táctil en móvil (áreas de toque de 44 px, rendimiento y red intermitente).
+  - Comparar cuándo basta una PWA frente a cuándo conviene construir con React Native o nativo.
+fuentes:
+  - titulo: Learn PWA
+    autor: web.dev (Google)
+    url: https://web.dev/learn/pwa
+  - titulo: Full Stack Open
+    autor: Universidad de Helsinki
+    url: https://fullstackopen.com/es/
+---
+
+Muchas veces un negocio o un proyecto escolar no necesita pasar por la revisión de dos tiendas de aplicaciones ni mantener tres bases de código distintas. Con tecnologías web modernas puedes ofrecer una experiencia móvil fluida, instalable en la pantalla de inicio y capaz de abrirse sin conexión a internet.
+
+## Anatomía de una PWA (Progressive Web App)
+
+Una aplicación web progresiva suma tres ingredientes sobre un sitio adaptable servido por HTTPS:
+
+1. **Web App Manifest (`manifest.webmanifest`):** archivo JSON con nombre, íconos, color de tema y modo de pantalla (`standalone`) para que el sistema permita instalarla como app.
+2. **Service Worker:** script en segundo plano que intercepta peticiones de red y guarda activos clave en caché para arrancar rápido incluso con conexión lenta o en modo avión.
+3. **Almacenamiento local (IndexedDB):** permite conservar notas, formularios o progreso del usuario en el dispositivo aunque se pierda la señal.
+
+## Ergonomía móvil que sí se nota
+
+Diseñar para móvil no es solo «encoger el escritorio»:
+
+- **Áreas de toque cómodas:** botones y enlaces interactivos de al menos `44 × 44 px` para evitar toques accidentales.
+- **Presupuesto de peso:** en redes móviles reales, cada 100 KB extra de JavaScript retrasa la interactividad.
+- **Estados sin red claros:** avisa con calma cuando algo está guardado en local o pendiente de sincronizar.
+
+## ¿PWA o React Native?
+
+Usa una **PWA** cuando tu app es informativa, educativa, de formularios, tableros o gestión y quieres llegar rápido a cualquier teléfono con un enlace. Elige **React Native** (o desarrollo nativo) cuando necesitas acceso profundo a hardware del teléfono (Bluetooth de bajo consumo en segundo plano, NFC avanzado, sensores continuos) o distribución obligatoria en App Store y Google Play.
+
+<Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30" titulo="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" canal="Fireship (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Un archivo CSS especial para pantallas pequeñas",
+    "Un archivo manifest.webmanifest, HTTPS y un Service Worker",
+    "Un compilador de Swift instalado en el servidor",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El diseño adaptable es necesario, pero por sí solo no hace instalable ni offline a la app.",
+    "Correcto: HTTPS garantiza integridad, el manifiesto describe la app y el Service Worker gestiona caché y modo sin conexión.",
+    "Las PWA corren en el motor del navegador sin compilar código nativo de iOS.",
+  ]}
+>
+  ¿Qué piezas técnicas básicas convierten un sitio web en una PWA instalable con soporte sin conexión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Al menos 44 × 44 píxeles CSS",
+    "Exactamente 12 × 12 píxeles CSS",
+    "No importa mientras el texto sea legible",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: 44 px (o 48 px) reduce errores de toque en pantallas táctiles y mejora la accesibilidad.",
+    "12 px es demasiado pequeño para el dedo y provoca pulsaciones erróneas.",
+    "Un texto legible puede ser casi imposible de tocar si su área clicable es diminuta.",
+  ]}
+>
+  ¿Cuál es el tamaño mínimo recomendado para un área táctil cómoda y accesible en dispositivos móviles?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un catálogo informativo con formularios para un negocio local",
+    "Una app que necesita leer sensores Bluetooth en segundo plano todo el día",
+    "Una plataforma de apuntes y tarjetas de estudio personales",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un catálogo o sitio de negocio funciona excelente como sitio estático o PWA.",
+    "Correcto: integraciones profundas de hardware en segundo plano justifican React Native o desarrollo nativo.",
+    "Una plataforma de estudio con IndexedDB y Service Worker encaja muy bien como PWA.",
+  ]}
+>
+  ¿En cuál de estos casos tiene más sentido elegir React Native o desarrollo nativo en lugar de una PWA?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué define el archivo manifest.webmanifest en una PWA?", reverso: "Nombre de la aplicación, íconos, URL de inicio, color de tema y modo de visualización al instalarla." },
+  { frente: "¿Qué función cumple un Service Worker?", reverso: "Intercepta peticiones de red en segundo plano para servir archivos desde caché y habilitar funcionamiento sin conexión." },
+  { frente: "¿Por qué una PWA requiere HTTPS?", reverso: "Porque un Service Worker puede interceptar todas las respuestas del sitio; sin HTTPS sería vulnerable a manipulación en la red." },
+  { frente: "¿Qué ventaja tiene una PWA frente a apps de tienda para proyectos pequeños?", reverso: "Se comparte con un enlace, se actualiza al instante y mantiene una sola base de código para web y móvil." },
+  { frente: "¿Qué tamaño mínimo se recomienda para controles táctiles?", reverso: "Al menos 44 × 44 px CSS para evitar toques fallidos." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="web.dev (Google)" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://web.dev/learn/pwa">
+  Learn PWA — Curso gratuito y detallado sobre manifiestos, estrategias de caché, instalación y capacidades web modernas.
+</Recurso>
