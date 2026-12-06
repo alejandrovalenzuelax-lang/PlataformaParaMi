@@ -160,7 +160,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** las 8 unidades de `docs/temarios/FP26.md` quedan cubiertas. Hoy hay 4 lecciones (01 a 04): léelas primero y escribe las que faltan (desde la 05) sin repetir lo que ya explican, más `indice.mdx` con el temario. Usa el editor web, la petición HTTP y el modelo de cajas donde ayuden. Proyecto final de la materia descrito paso a paso.
 
 ### G-13 · Completar FA05 · Prototipado
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** las 8 unidades de `docs/temarios/FA05.md` quedan cubiertas. Hoy hay 3 lecciones (01 a 03): léelas primero y escribe las que faltan (desde la 04) sin repetir, más `indice.mdx`. Plantillas descargables (persona, mapa de empatía, plan de prueba con usuarios) como Markdown o PDF propios en `public/descargas/fa05/`. Ejemplos visuales como SVG propios; nada de capturas de productos ajenos sin licencia.
 
 ### G-14 · Ruta fullstack, etapa 2

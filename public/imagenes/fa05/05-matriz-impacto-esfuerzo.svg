@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" aria-labelledby="t-mat d-mat">
+  <title id="t-mat">Matriz de priorización impacto frente a esfuerzo</title>
+  <desc id="d-mat">Cuatro cuadrantes para clasificar ideas tras Crazy 8s: Victorias rápidas (alto impacto, bajo esfuerzo), Proyectos clave (alto impacto, alto esfuerzo), Relleno (bajo impacto, bajo esfuerzo) y Descartar por ahora (bajo impacto, alto esfuerzo).</desc>
+  <rect width="820" height="340" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">Priorización tras ideación · Matriz Impacto vs. Esfuerzo</text>
+
+  <!-- Ejes -->
+  <text x="36" y="190" transform="rotate(-90 36 190)" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#141923">IMPACTO EN EL USUARIO ↑</text>
+  <text x="430" y="324" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#141923">ESFUERZO DE CONSTRUCCIÓN →</text>
+
+  <!-- Cuadrantes -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="68" y="54" width="356" height="120" rx="8" fill="#e5f5ec" stroke="#156e3e" stroke-width="1.8"/>
+    <text x="84" y="80" font-size="14" font-weight="700" fill="#156e3e">1. Hacer primero (Victorias rápidas)</text>
+    <text x="84" y="102" font-size="12" fill="#141923">Alto impacto · Bajo esfuerzo</text>
+    <text x="84" y="124" font-size="11" fill="#434d5e">Ej.: botones más grandes (44 px), mensajes claros</text>
+    <text x="84" y="142" font-size="11" fill="#434d5e">de error y atajo de búsqueda con /.</text>
+
+    <rect x="436" y="54" width="356" height="120" rx="8" fill="#e6eefc" stroke="#1652c9" stroke-width="1.8"/>
+    <text x="452" y="80" font-size="14" font-weight="700" fill="#1652c9">2. Planear por fases (Proyectos clave)</text>
+    <text x="452" y="102" font-size="12" fill="#141923">Alto impacto · Alto esfuerzo</text>
+    <text x="452" y="124" font-size="11" fill="#434d5e">Ej.: modo sin conexión completo (PWA) o</text>
+    <text x="452" y="142" font-size="11" fill="#434d5e">sincronización multi-dispositivo.</text>
+
+    <rect x="68" y="184" width="356" height="114" rx="8" fill="#edf0f5" stroke="#cbd3df" stroke-width="1.5"/>
+    <text x="84" y="210" font-size="14" font-weight="700" fill="#434d5e">3. Si sobra tiempo (Relleno)</text>
+    <text x="84" y="232" font-size="12" fill="#141923">Bajo impacto · Bajo esfuerzo</text>
+    <text x="84" y="254" font-size="11" fill="#434d5e">Ej.: detalles cosméticos secundarios o</text>
+    <text x="84" y="272" font-size="11" fill="#434d5e">variantes extra de color de marcador.</text>
+
+    <rect x="436" y="184" width="356" height="114" rx="8" fill="#fdecec" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="452" y="210" font-size="14" font-weight="700" fill="#b91c1c">4. Descartar por ahora</text>
+    <text x="452" y="232" font-size="12" fill="#141923">Bajo impacto · Alto esfuerzo</text>
+    <text x="452" y="254" font-size="11" fill="#434d5e">Ej.: animaciones 3D decorativas en formularios</text>
+    <text x="452" y="272" font-size="11" fill="#434d5e">o redes sociales integradas fuera de alcance.</text>
+  </g>
+</svg>

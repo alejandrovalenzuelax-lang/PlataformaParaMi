@@ -1,0 +1,156 @@
+---
+titulo: "Arquitectura de información, flujos de usuario y baja fidelidad"
+materia: FA05
+orden: 6
+duracion_min: 22
+nivel: basico
+estado: borrador
+objetivos:
+  - Organizar menús y secciones mediante arquitectura de información y clasificación de tarjetas (card sorting).
+  - Trazar flujos de usuario completos que contemplen tanto la ruta feliz como rutas de error y estados vacíos.
+  - Construir un flujo completo de wireframes en baja fidelidad en menos de 30 minutos.
+fuentes:
+  - titulo: "10 Usability Heuristics for User Interface Design"
+    autor: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+  - titulo: "Web Content Accessibility Guidelines (WCAG)"
+    autor: "W3C WAI"
+    url: "https://www.w3.org/WAI/standards-guidelines/wcag/"
+---
+
+En la lección 2 comparaste boceto, wireframe y alta fidelidad. Ahora vas a aprender qué hay **debajo** de un buen wireframe: cómo ordenar las pantallas para que cualquier persona encuentre lo que busca a la primera (**arquitectura de información**) y cómo conectar esas pantallas sin callejones sin salida (**flujos de usuario**).
+
+## Arquitectura de información y *card sorting*
+
+La **arquitectura de información (AI)** decide cómo se agrupan y nombran las secciones de tu aplicación. Una técnica rápida y gratuita para validarla es el ***card sorting***:
+
+1. Escribe cada sección o función en una tarjeta (por ejemplo: *Mis notas, Repasar tarjetas, Cursos gratis, Exportar respaldo, Tema oscuro*).
+2. Pide a 3–5 usuarios que las agrupen como les parezca más lógico y pongan un nombre a cada grupo.
+3. Si 4 de 5 personas colocan *Exportar respaldo* dentro de *Ajustes*, ya sabes dónde debe vivir en la navegación.
+
+## Flujos de usuario: ruta feliz y rutas de error
+
+Un error típico al diseñar flujos es dibujar solo el «camino feliz» donde todo sale perfecto. En la vida real fallan las contraseñas, se cae el internet y el usuario se equivoca de campo. Todo flujo profesional incluye **decisiones y recuperación**:
+
+<Imagen
+  src="/imagenes/fa05/06-arquitectura-informacion-flujo.svg"
+  alt="Diagrama de flujo de usuario desde Catálogo hacia Formulario, con un rombo de validación que ramifica hacia Confirmación (ruta feliz) o Error accionable que regresa al formulario sin borrar datos"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+## Cómo bocetar un flujo completo en 30 minutos
+
+1. **Minutos 0–5:** escribe la lista de pasos del flujo (inicio → acción → validación → confirmación / error).
+2. **Minutos 5–20:** dibuja cada pantalla en rectángulos tamaño celular (`320 px` de referencia) usando **etiquetas reales** («Enviar cotización», nunca «Botón 1»).
+3. **Minutos 20–30:** dibuja flechas desde cada botón hacia la pantalla destino y revisa si existe algún callejón sin salida (¿cómo cancelo?, ¿cómo vuelvo atrás?).
+
+<Clave>
+  Si una pantalla no tiene forma clara de regresar, cancelar o corregir un error, el flujo está incompleto (heurística #3 de Nielsen: control y libertad del usuario).
+</Clave>
+
+<Cuidado>
+  Evita menús principales con 10 o 12 enlaces de primer nivel. Agrupar en 5 o 6 destinos claros (como Inicio, Materias, Ruta, Noticias, Cursos, Apuntes) reduce la carga cognitiva en pantallas móviles.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Elegir los colores de los botones según la moda actual.',
+    'Pedir a usuarios reales que agrupen funciones en tarjetas para descubrir cómo esperan encontrarlas en la navegación.',
+    'Ordenar los archivos CSS alfabéticamente.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El color es diseño visual, no arquitectura de información.',
+    'Correcto: el card sorting alinea la estructura de menús con el modelo mental del usuario en lugar del organigrama interno.',
+    'Ordenar CSS es organización de código, no navegación para usuarios.',
+  ]}
+>
+  ¿Para qué sirve la técnica de *card sorting* en arquitectura de información?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Borrar todos los campos del formulario para que empiece desde cero.',
+    'Mostrar un mensaje claro indicando qué corregir, llevar el foco al campo y conservar lo que ya escribió.',
+    'Mostrar únicamente el texto «Error 400».',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Borrar lo escrito frustra al usuario y aumenta el abandono.',
+    'Correcto: cumple las heurísticas de prevención y recuperación de errores con lenguaje claro.',
+    'Un código HTTP crudo no explica al usuario cómo arreglar el problema.',
+  ]}
+>
+  Al diseñar la ruta de error de un formulario en tu flujo de usuario, ¿qué comportamiento debes especificar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Comprobar si cada pantalla tiene salida clara (avanzar, cancelar, volver) y contempla estados vacío y error.',
+    'Agregar sombras suaves y degradados a las flechas.',
+    'Asegurarte de que el usuario necesite al menos 8 clics para terminar.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la revisión estructural en baja fidelidad detecta callejones sin salida antes de invertir horas en alta fidelidad.',
+    'Los detalles estéticos no pertenecen a baja fidelidad.',
+    'Menos pasos innecesarios casi siempre producen mejor usabilidad.',
+  ]}
+>
+  ¿Qué debes verificar en los últimos minutos al terminar un boceto de flujo en baja fidelidad?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fa05-06-1',
+      frente: '¿Qué resuelve la arquitectura de información (AI)?',
+      reverso: 'Cómo se organizan, agrupan y nombran las pantallas y contenidos para que las personas encuentren lo que buscan sin adivinar.',
+    },
+    {
+      id: 'fa05-06-2',
+      frente: '¿Qué diferencia a un flujo de usuario de una pantalla aislada?',
+      reverso: 'El flujo conecta múltiples pantallas, decisiones, rutas de error y salidas a lo largo de una tarea completa.',
+    },
+    {
+      id: 'fa05-06-3',
+      frente: '¿Qué es un estado vacío (empty state)?',
+      reverso: 'Lo que muestra una pantalla cuando aún no hay datos (por ejemplo, «Todavía no guardas apuntes»), guiando al usuario sobre qué hacer primero.',
+    },
+    {
+      id: 'fa05-06-4',
+      frente: '¿Por qué conviene bocetar primero en proporción de celular?',
+      reverso: 'Porque el espacio reducido te obliga a priorizar lo verdaderamente importante antes de expandir a escritorio.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Referencia de diseño"
+  proveedor="Nielsen Norman Group"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.nngroup.com/articles/ten-usability-heuristics/"
+>
+  Las 10 heurísticas de usabilidad aplicadas a flujos, prevención de errores y control del usuario.
+</Recurso>
+
+<Recurso
+  tipo="Estándar oficial"
+  proveedor="W3C WAI"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.w3.org/WAI/standards-guidelines/wcag/"
+>
+  Pautas WCAG sobre navegación consistente, orden lógico de foco e identificación clara de errores.
+</Recurso>
