@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../disenos/Base.astro';
+import { PanelProgreso } from '../componentes/interactivos/panel-progreso/PanelProgreso';
+import type { LeccionPanel } from '../lib/dominio';
+import { materias } from '../lib/materias';
+import { caminos, leccionesDeCamino } from '../lib/ruta';
+
+const entradasMaterias = await getCollection('materias');
+const catalogo: LeccionPanel[] = Object.entries(materias).flatMap(([clave]) =>
+  entradasMaterias
+    .flatMap((entrada) => 'orden' in entrada.data && entrada.data.materia.toLowerCase() === clave
+      ? [{ id: entrada.id, titulo: entrada.data.titulo, orden: entrada.data.orden }] : [])
+    .sort((a, b) => a.orden - b.orden || a.id.localeCompare(b.id, 'es-MX'))
+    .map(({ id, titulo }) => ({
+      id: `materias/${id}`,
+      titulo,
+      url: `/materias/${id}/`,
+      grupo: clave.toUpperCase(),
+      tipo: 'materia' as const,
+    })),
+);
+
+const entradasRuta = await getCollection('ruta');
+for (const { clave, titulo } of caminos) {
+  for (const { id, data } of leccionesDeCamino(entradasRuta, clave)) {
+    catalogo.push({
+      id: `ruta/${id}`,
+      titulo: data.titulo,
+      url: `/ruta/${id}/`,
+      grupo: titulo,
+      tipo: 'camino',
+    });
+  }
+}
+---
+
+<Base titulo="Progreso y dominio">
+  <PanelProgreso client:load catalogo={catalogo} />
+</Base>
