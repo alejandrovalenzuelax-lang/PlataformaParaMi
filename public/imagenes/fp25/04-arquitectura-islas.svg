@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" role="img" aria-labelledby="titulo-arq desc-arq">
+  <title id="titulo-arq">Arquitectura estática con islas de PlataformaParaMi</title>
+  <desc id="desc-arq">Tres capas principales: repositorio con MDX y JSON compilado por Astro, cliente navegador con HTML estático, islas React e IndexedDB local, y automatización en GitHub Actions.</desc>
+  <rect width="860" height="360" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">Arquitectura de PlataformaParaMi · Sitio estático + islas</text>
+
+  <!-- Bloque 1: Repo y Build -->
+  <rect x="24" y="58" width="248" height="270" rx="10" fill="#ffffff" stroke="#1652c9" stroke-width="1.8"/>
+  <text x="40" y="84" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1652c9">1. Repositorio y Compilación</text>
+  <rect x="40" y="102" width="216" height="44" rx="6" fill="#edf0f5" stroke="#cbd3df"/>
+  <text x="52" y="122" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">Contenido (MDX + JSON)</text>
+  <text x="52" y="138" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Validado por Zod en build</text>
+
+  <rect x="40" y="158" width="216" height="44" rx="6" fill="#e6eefc" stroke="#1652c9"/>
+  <text x="52" y="178" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">Astro Static Build</text>
+  <text x="52" y="194" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">HTML + CSS + índice Pagefind</text>
+
+  <rect x="40" y="214" width="216" height="44" rx="6" fill="#edf0f5" stroke="#cbd3df"/>
+  <text x="52" y="234" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">Cloudflare Pages ($0)</text>
+  <text x="52" y="250" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">CDN global + _headers CSP</text>
+
+  <text x="40" y="294" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Decisión D-01: sin servidor</text>
+  <text x="40" y="310" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">ni base de datos remota.</text>
+
+  <!-- Bloque 2: Navegador -->
+  <rect x="308" y="58" width="276" height="270" rx="10" fill="#ffffff" stroke="#156e3e" stroke-width="1.8"/>
+  <text x="324" y="84" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#156e3e">2. Navegador del estudiante</text>
+
+  <rect x="324" y="102" width="244" height="44" rx="6" fill="#e5f5ec" stroke="#156e3e"/>
+  <text x="336" y="122" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">HTML estático (0 JS por defecto)</text>
+  <text x="336" y="138" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Lectura rápida y Service Worker</text>
+
+  <rect x="324" y="158" width="244" height="44" rx="6" fill="#fef3e2" stroke="#9a4a06"/>
+  <text x="336" y="178" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">Islas React (client:visible)</text>
+  <text x="336" y="194" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Solo cargan JS cuando se ven</text>
+
+  <rect x="324" y="214" width="244" height="44" rx="6" fill="#e4f4f8" stroke="#0e6278"/>
+  <text x="336" y="234" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">IndexedDB local (D-02)</text>
+  <text x="336" y="250" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Notas, progreso y FSRS (exportable)</text>
+
+  <text x="324" y="294" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Presupuesto: &lt; 150 KB JS gzip</text>
+  <text x="324" y="310" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">por lección sin 3D.</text>
+
+  <!-- Bloque 3: Automatización -->
+  <rect x="620" y="58" width="216" height="270" rx="10" fill="#ffffff" stroke="#434d5e" stroke-width="1.8"/>
+  <text x="636" y="84" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#141923">3. Automatización</text>
+
+  <rect x="636" y="102" width="184" height="58" rx="6" fill="#edf0f5" stroke="#cbd3df"/>
+  <text x="648" y="122" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">GitHub Actions</text>
+  <text x="648" y="138" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">ci.yml · noticias.yml</text>
+  <text x="648" y="152" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">recursos.yml</text>
+
+  <rect x="636" y="174" width="184" height="54" rx="6" fill="#edf0f5" stroke="#cbd3df"/>
+  <text x="648" y="194" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">API Gemini (D-03)</text>
+  <text x="648" y="210" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Solo en CI, nunca cliente</text>
+
+  <text x="636" y="264" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Secretos aislados en</text>
+  <text x="636" y="280" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">GitHub Actions; el sitio</text>
+  <text x="636" y="296" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">estático no expone llaves.</text>
+
+  <!-- Flechas -->
+  <line x1="272" y1="180" x2="306" y2="180" stroke="#1652c9" stroke-width="2.2"/>
+  <polygon points="308,180 299,175 299,185" fill="#1652c9"/>
+  <line x1="620" y1="130" x2="274" y2="130" stroke="#434d5e" stroke-width="1.6" stroke-dasharray="4 3"/>
+</svg>

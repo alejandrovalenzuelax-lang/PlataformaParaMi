@@ -53,5 +53,30 @@
     "autor": "PlataformaParaMi",
     "licencia": "CC0 1.0",
     "origen": "Diagrama vectorial original para FP27"
+  },
+  "/imagenes/fp25/03-uml-secuencia-recolector.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP25"
+  },
+  "/imagenes/fp25/04-arquitectura-islas.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP25"
+  },
+  "/imagenes/fp25/06-piramide-pruebas.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP25"
+  },
+  "/imagenes/fp25/07-pipeline-ci.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP25"
+  },
+  "/imagenes/fp25/08-kanban-tareas.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP25"
   }
 }

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" role="img" aria-labelledby="titulo-kanban desc-kanban">
+  <title id="titulo-kanban">Tablero Kanban de docs/TAREAS.md</title>
+  <desc id="desc-kanban">Cuatro columnas de flujo: pendiente, en curso, en revisión y hecha, mostrando cómo avanzan las tareas con límite de trabajo en curso y criterios Hecho cuando.</desc>
+  <rect width="860" height="300" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">Flujo Kanban · La cola de docs/TAREAS.md</text>
+
+  <!-- Columna 1 -->
+  <rect x="24" y="56" width="192" height="220" rx="8" fill="#edf0f5" stroke="#cbd3df"/>
+  <text x="40" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#434d5e">PENDIENTE</text>
+  <rect x="36" y="96" width="168" height="54" rx="6" fill="#ffffff" stroke="#cbd3df"/>
+  <text x="46" y="116" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">P-19 · Fundamentos</text>
+  <text x="46" y="134" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Criterio "Hecho cuando"</text>
+  <rect x="36" y="162" width="168" height="54" rx="6" fill="#ffffff" stroke="#cbd3df"/>
+  <text x="46" y="182" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">G-11 · Videos</text>
+  <text x="46" y="200" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Espera lecciones listas</text>
+
+  <!-- Columna 2 -->
+  <rect x="232" y="56" width="192" height="220" rx="8" fill="#e6eefc" stroke="#1652c9"/>
+  <text x="248" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1652c9">EN CURSO (WIP: 1)</text>
+  <rect x="244" y="96" width="168" height="68" rx="6" fill="#ffffff" stroke="#1652c9"/>
+  <text x="254" y="116" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">P-18 · Contenido FP25</text>
+  <text x="254" y="134" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Rama propia desde main</text>
+  <text x="254" y="150" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">1 tarea activa a la vez</text>
+
+  <!-- Columna 3 -->
+  <rect x="440" y="56" width="192" height="220" rx="8" fill="#fef3e2" stroke="#9a4a06"/>
+  <text x="456" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#9a4a06">EN REVISIÓN</text>
+  <rect x="452" y="96" width="168" height="68" rx="6" fill="#ffffff" stroke="#9a4a06"/>
+  <text x="462" y="116" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">G-10 · Contenido FO18</text>
+  <text x="462" y="134" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">PR abierto + CI verde</text>
+  <text x="462" y="150" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Revisión cruzada (R-01)</text>
+
+  <!-- Columna 4 -->
+  <rect x="648" y="56" width="188" height="220" rx="8" fill="#e5f5ec" stroke="#156e3e"/>
+  <text x="664" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#156e3e">HECHA</text>
+  <rect x="660" y="96" width="164" height="54" rx="6" fill="#ffffff" stroke="#156e3e"/>
+  <text x="670" y="116" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141923">P-01 a P-17 · G-01 a G-09</text>
+  <text x="670" y="134" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Integrado en main</text>
+</svg>

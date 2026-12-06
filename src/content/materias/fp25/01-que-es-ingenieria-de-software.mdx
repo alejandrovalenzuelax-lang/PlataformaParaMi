@@ -1,0 +1,154 @@
+---
+titulo: "Qué es la ingeniería de software y sus modelos de proceso"
+materia: FP25
+orden: 1
+duracion_min: 18
+nivel: basico
+estado: borrador
+objetivos:
+  - Distinguir entre programar código aislado y aplicar ingeniería de software en un producto real.
+  - Comparar los modelos cascada, incremental y ágil para justificar cuál conviene en cada contexto.
+  - Explicar por qué PlataformaParaMi se construye mediante tareas cortas, ramas y Pull Requests.
+fuentes:
+  - titulo: "Guide to the Software Engineering Body of Knowledge (SWEBOK v4)"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+  - titulo: "The Scrum Guide"
+    autor: "Ken Schwaber y Jeff Sutherland"
+    url: "https://scrumguides.org/"
+---
+
+Escribir un script de 50 líneas que corre en tu computadora es programar. Construir un sistema que otras personas usan todos los días, que sigue funcionando meses después, que resiste cambios de requisitos y que otro desarrollador puede entender sin preguntarte por teléfono es **ingeniería de software**.
+
+## El ciclo de vida del software
+
+Sin importar el lenguaje o framework, todo producto atraviesa actividades fundamentales:
+
+1. **Especificación (requisitos):** acordar qué problema se resuelve y qué queda fuera de alcance.
+2. **Diseño y arquitectura:** decidir cómo se dividen las piezas, qué datos se guardan y qué límites de seguridad o costo existen.
+3. **Construcción:** escribir el código, versionarlo y revisarlo en equipo.
+4. **Verificación y validación (pruebas):** comprobar que el software funciona bien y que resuelve el problema correcto.
+5. **Despliegue y evolución:** entregarlo a usuarios reales, monitorear y mantenerlo sin romper lo existente.
+
+## Modelos de proceso: cascada, incremental y ágil
+
+| Modelo | Cómo avanza | Cuándo conviene | Riesgo principal |
+|---|---|---|---|
+| **Cascada (*Waterfall*)** | Fases secuenciales rígidas; no se avanza hasta cerrar la anterior. | Sistemas regulados con requisitos muy estables (aviónica, hardware embebido crítico). | Descubrir errores de diseño o requisitos meses después, cuando cambiar es carísimo. |
+| **Incremental** | Entrega el sistema en versiones funcionales crecientes. | Productos donde es vital entregar valor temprano y probar supuestos. | Sin arquitectura clara, los incrementos se vuelven parches difíciles de mantener. |
+| **Ágil** | Iteraciones cortas con retroalimentación continua, pruebas automáticas y adaptación al cambio. | Software web, aplicaciones educativas y productos donde el entendimiento madura al usarlos. | Confundir «ágil» con improvisar sin documentación ni criterios de calidad. |
+
+<Clave>
+  En `PlataformaParaMi` se eligió un proceso **incremental y ágil**: primero se construyó el esqueleto mínimo verificable (`P-01`), luego los componentes de lección (`P-02`), y después cada módulo (anotaciones, repaso, noticias, interactivos) entró por tareas pequeñas con criterio de aceptación y Pull Request revisado.
+</Clave>
+
+## Roles y ética en la práctica
+
+En un proyecto real conviven distintos roles —producto (quien decide prioridades y aprueba entregas), arquitectura, desarrollo, pruebas y revisión— aunque en equipos chicos una misma persona o agente asuma varios. La ingeniería profesional exige honestidad sobre riesgos, respeto por la calidad y no entregar código sin verificar solo por cumplir una fecha.
+
+<Cuidado>
+  Usar un enfoque ágil no significa omitir el diseño ni la documentación. Este proyecto tiene documentos breves y vivos (`VISION.md`, `ARQUITECTURA.md`, `CONVENCIONES.md`) que evitan retrabajo sin caer en manuales gigantes que nadie lee.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Programar siempre requiere más líneas de código que la ingeniería de software.',
+    'La ingeniería de software abarca requisitos, diseño, pruebas, mantenimiento y trabajo en equipo, no solo escribir código.',
+    'La ingeniería de software solo aplica en empresas con más de 100 empleados.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La cantidad de líneas no define la ingeniería; muchas veces mejor ingeniería significa menos código más claro.',
+    'Correcto: la ingeniería aplica disciplina sistemática a todo el ciclo de vida para entregar software confiable y mantenible.',
+    'Incluso en proyectos personales como PlataformaParaMi, aplicar requisitos claros, pruebas y CI ahorra horas de errores.',
+  ]}
+>
+  ¿Cuál es la diferencia esencial entre programar y hacer ingeniería de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cascada estricto, cerrando seis meses de documentación antes de escribir una sola línea.',
+    'Incremental y ágil, entregando el esqueleto primero y sumando módulos verificados por PRs cortos.',
+    'Improvisación directa en la rama main sin pruebas ni revisión.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En una plataforma viva cuyos temarios y necesidades evolucionan, esperar meses retrasa toda retroalimentación real.',
+    'Correcto: entregas cortas con CI y revisión permiten usar la plataforma desde el primer incremento y ajustar sin romper nada.',
+    'Trabajar directo en main sin pruebas introduce regresiones y deuda técnica inmediata.',
+  ]}
+>
+  ¿Qué modelo de proceso justifica mejor cómo se construye PlataformaParaMi?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque ágil prohíbe escribir cualquier tipo de documentación.',
+    'Porque combinar documentación ligera y viva con entregas cortas evita tanto la parálisis como el caos.',
+    'Porque las pruebas automáticas reemplazan por completo el diseño.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El enfoque ágil valora software funcionando sobre documentación excesiva, no cero documentación.',
+    'Correcto: documentos cortos como VISION.md y ARQUITECTURA.md alinean decisiones mientras los PRs entregan valor continuo.',
+    'Las pruebas comprueban comportamiento, pero no reemplazan pensar una arquitectura limpia.',
+  ]}
+>
+  ¿Por qué PlataformaParaMi mantiene documentos de visión y arquitectura aunque trabaje de forma ágil?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-01-1',
+      frente: '¿Cuáles son las cinco actividades centrales del ciclo de vida del software?',
+      reverso: 'Especificación (requisitos), diseño/arquitectura, construcción, verificación/validación (pruebas) y despliegue/evolución.',
+    },
+    {
+      id: 'fp25-01-2',
+      frente: '¿Cuál es el riesgo principal del modelo en cascada?',
+      reverso: 'Detectar errores de requisitos o diseño demasiado tarde en el proyecto, cuando corregirlos es mucho más costoso.',
+    },
+    {
+      id: 'fp25-01-3',
+      frente: '¿Qué ventaja ofrece entregar en incrementos pequeños con PRs?',
+      reverso: 'Permite probar cada cambio aislado, recibir revisión temprana y mantener la rama principal siempre funcional.',
+    },
+    {
+      id: 'fp25-01-4',
+      frente: '¿Qué es el SWEBOK?',
+      reverso: 'Software Engineering Body of Knowledge: guía de la IEEE Computer Society que organiza las áreas de conocimiento de la ingeniería de software.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="IEEE Computer Society"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="45 min"
+  idioma="inglés"
+  url="https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+>
+  SWEBOK v4 — mapa completo de las áreas de conocimiento de la ingeniería de software profesional.
+</Recurso>
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="Scrum Guides"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://scrumguides.org/"
+>
+  The Scrum Guide — referencia concisa del marco ágil más usado en la industria.
+</Recurso>

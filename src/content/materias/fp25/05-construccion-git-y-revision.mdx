@@ -1,0 +1,159 @@
+---
+titulo: "Construcción: Git, Pull Requests, revisión y deuda técnica"
+materia: FP25
+orden: 5
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - Aplicar un flujo de trabajo profesional con ramas cortas, commits claros y Pull Requests revisados.
+  - Explicar cómo las convenciones y la revisión cruzada de docs/EQUIPO.md y docs/CONVENCIONES.md previenen errores.
+  - Distinguir deuda técnica consciente de código descuidado y planear cómo pagarla.
+fuentes:
+  - titulo: "Git Reference Documentation"
+    autor: "Git SCM"
+    url: "https://git-scm.com/doc"
+  - titulo: "The Missing Semester — Version Control (Git)"
+    autor: "MIT CSAIL"
+    url: "https://missing.csail.mit.edu/"
+---
+
+Escribir código que «funciona en mi máquina» es apenas la mitad de la construcción. La otra mitad consiste en integrar tu trabajo con el resto del proyecto sin romper la rama principal, dejar un historial entendible y facilitar que otra persona revise tus cambios en pocos minutos.
+
+## El flujo de ramas y Pull Requests de `docs/EQUIPO.md`
+
+En `PlataformaParaMi` rige una regla estricta: **nunca se hace push directo a `main`**. Todo cambio sigue el mismo ciclo:
+
+1. **Partir de `main` actualizado:** crear una rama con nombre descriptivo (`gemini/G-10-fo18`, `gemini/P-18-fp25`).
+2. **Commits enfocados y en español:** cada commit describe una unidad lógica de cambio con un mensaje directo y sin ruido.
+3. **Verificación local antes de subir:** correr `npm run check` para detectar errores de tipos, pruebas o accesibilidad antes de abrir el PR.
+4. **Pull Request con contexto:** explicar **qué cambia**, **cómo se probó** y **qué falta**.
+5. **Revisión cruzada y CI verde:** quien escribió el código no lo aprueba ni lo integra; otra persona revisa los cambios y valida que las pruebas automáticas pasen.
+
+<Clave>
+  La revisión de código no es un trámite burocrático ni un ataque personal: es el mecanismo más barato para detectar errores lógicos, enlaces rotos, problemas de accesibilidad y brechas de seguridad antes de que lleguen a producción.
+</Clave>
+
+## Convenciones compartidas (`docs/CONVENCIONES.md`)
+
+Las convenciones eliminan discusiones repetitivas sobre formato y nomenclatura para que el equipo concentre su energía en el diseño:
+
+- **Idioma consistente:** texto, rutas, nombres de dominio y commits en español (`es-MX`).
+- **Separación de estilos y CSP:** sin atributos `style` en el marcado ni colores hexadecimales sueltos; todo sale de `src/estilos/tokens.css`.
+- **Alcance acotado por PR:** en `docs/TAREAS.md`, cada PR modifica solo la línea de estado de su propia tarea para evitar conflictos de fusión (*merge conflicts*) con otros PRs abiertos en paralelo.
+
+## Deuda técnica: qué es y cómo gestionarla
+
+La **deuda técnica** ocurre cuando eliges una solución rápida pero subóptima para entregar antes, sabiendo que después costará más tiempo mantener o corregirla.
+
+- **Deuda consciente y controlada:** por ejemplo, publicar lecciones con el temario `propuesto` en `estado: borrador` mientras llega el temario oficial (`H-01`), dejando claro qué habrá que ajustar.
+- **Deuda accidental (descuido):** duplicar tokens de color (como ocurrió con `--color-texto-secundario` antes de limpiarlo en `G-09`), dejar enlaces sin comprobar o copiar lógica sin pruebas.
+
+La regla práctica es sencilla: **siempre anota la deuda consciente** (como tarea en `TAREAS.md`) y págala en PRs dedicados antes de que frene las entregas futuras.
+
+<Cuidado>
+  Un Pull Request gigantesco que mezcla tres tareas distintas (por ejemplo, rediseño CSS + nuevas lecciones + refactor de pruebas) es casi imposible de revisar bien y multiplica los conflictos con `main`. Un PR, un propósito claro.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Permite que cualquiera modifique producción sin esperar pruebas.',
+    'Garantiza que todo cambio pase por pruebas automáticas (CI) y revisión cruzada antes de integrarse.',
+    'Evita tener que escribir mensajes de commit.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Al contrario: protege la rama principal de cambios no verificados.',
+    'Correcto: las ramas cortas y PRs aseguran que main permanezca estable y auditable.',
+    'Al trabajar en ramas, los mensajes de commit claros son aún más importantes para la revisión.',
+  ]}
+>
+  ¿Por qué `docs/EQUIPO.md` prohíbe hacer push directo a `main`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un PR que reordena toda la tabla de TAREAS.md para «dejarla más bonita».',
+    'Un PR que cambia únicamente la línea de estado de su propia tarea.',
+    'Un PR que no actualiza el estado de la tarea nunca.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Tocar muchas líneas de un archivo compartido genera conflictos inmediatos con otros PRs paralelos.',
+    'Correcto: acotar el cambio a una sola línea minimiza conflictos de fusión cuando hay varias ramas abiertas.',
+    'Dejar el estado desactualizado hace que dos personas puedan tomar la misma tarea por error.',
+  ]}
+>
+  Cuando hay varias ramas abiertas en paralelo, ¿qué práctica en `docs/TAREAS.md` reduce los conflictos de Git?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Avanzar con el temario propuesto en estado borrador, dejando registrada la tarea de ajuste cuando llegue el oficial.',
+    'Dejar colores hexadecimales duplicados y pruebas deshabilitadas sin documentarlo en ningún lado.',
+    'Hacer commits sin correr npm run check.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: es una decisión deliberada, acotada y documentada que permite entregar valor sin perder trazabilidad.',
+    'Ocultar problemas o apagar pruebas es descuido que acumula errores silenciosos.',
+    'Saltarse la verificación local traslada errores evitables a la CI y al revisor.',
+  ]}
+>
+  ¿Cuál de estos casos representa una deuda técnica consciente y bien gestionada?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-05-1',
+      frente: '¿Qué tres secciones debe incluir la descripción de un buen Pull Request?',
+      reverso: 'Qué cambia, cómo se probó y qué falta (o qué limitaciones quedan pendientes).',
+    },
+    {
+      id: 'fp25-05-2',
+      frente: '¿Cuál es el propósito principal de la revisión cruzada de código?',
+      reverso: 'Detectar defectos lógicos, de seguridad, accesibilidad o diseño antes de fusionar a main y compartir conocimiento del sistema.',
+    },
+    {
+      id: 'fp25-05-3',
+      frente: '¿Qué es la deuda técnica?',
+      reverso: 'El costo futuro de mantenimiento generado por elegir hoy una solución más rápida o temporal en lugar de la más limpia.',
+    },
+    {
+      id: 'fp25-05-4',
+      frente: '¿Por qué conviene mantener ramas y PRs enfocados en una sola tarea?',
+      reverso: 'Facilitan la revisión rápida, reducen conflictos de fusión y permiten revertir un cambio sin afectar otros.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Git SCM"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://git-scm.com/doc"
+>
+  Documentación oficial de Git sobre ramas, merge, rebase y resolución de conflictos.
+</Recurso>
+
+<Recurso
+  tipo="Curso abierto"
+  proveedor="MIT CSAIL"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="45 min"
+  idioma="inglés"
+  url="https://missing.csail.mit.edu/"
+>
+  Módulo de control de versiones (Git) de The Missing Semester — explica el modelo de datos interno de Git.
+</Recurso>

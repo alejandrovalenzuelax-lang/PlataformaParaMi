@@ -1,0 +1,167 @@
+---
+titulo: "Metodologías ágiles: Scrum, Kanban y métricas de flujo"
+materia: FP25
+orden: 8
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - Explicar los roles, eventos y artefactos fundamentales de Scrum según la Guía oficial.
+  - Aplicar principios de Kanban (visualizar flujo, limitar trabajo en curso) usando docs/TAREAS.md como tablero real.
+  - Interpretar métricas básicas de flujo (WIP, lead time y cycle time) para detectar cuellos de botella.
+fuentes:
+  - titulo: "The Scrum Guide"
+    autor: "Ken Schwaber y Jeff Sutherland"
+    url: "https://scrumguides.org/"
+  - titulo: "Guide to the Software Engineering Body of Knowledge (SWEBOK v4)"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+---
+
+Las metodologías ágiles no existen para «programar más rápido sin parar», sino para **aprender rápido con entregas frecuentes y reducir desperdicio**. Los dos marcos más usados en equipos reales de software son **Scrum** y **Kanban**.
+
+## Scrum en una página
+
+Scrum organiza el trabajo en iteraciones de duración fija llamadas **Sprints** (normalmente de 1 a 2 semanas):
+
+- **Roles (responsabilidades):**
+  - *Product Owner:* define qué aporta más valor y ordena el *Product Backlog*.
+  - *Developers:* construyen, prueban y entregan el incremento de calidad.
+  - *Scrum Master:* elimina bloqueos y ayuda al equipo a aplicar bien el proceso.
+- **Artefactos:** *Product Backlog* (lista priorizada), *Sprint Backlog* (plan del sprint actual) e *Increment* (software funcional que cumple la *Definition of Done*).
+- **Eventos:** planeación del sprint, reunión diaria breve (*Daily*, 15 min), revisión del incremento con interesados (*Sprint Review*) y retrospectiva para mejorar el proceso (*Sprint Retrospective*).
+
+## Kanban: el tablero real de `docs/TAREAS.md`
+
+A diferencia de Scrum, **Kanban** no exige sprints fijos: se enfoca en un flujo continuo donde cada tarea atraviesa columnas claras y se limita cuántas tareas están abiertas a la vez (**límite WIP**, *Work In Progress*).
+
+En `PlataformaParaMi`, el archivo `docs/TAREAS.md` funciona exactamente como un tablero Kanban en texto plano versionado con Git:
+
+<Imagen
+  src="/imagenes/fp25/08-kanban-tareas.svg"
+  alt="Tablero Kanban basado en docs/TAREAS.md con cuatro columnas: pendiente, en curso con límite WIP de 1, en revisión y hecha"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+Observa por qué funciona tan bien:
+
+1. **Estados explícitos:** `pendiente` → `en curso` → `en revisión` → `hecha` (más `bloqueada: motivo` cuando algo impide avanzar).
+2. **Límite WIP = 1 por responsable:** terminar una tarea, dejar su CI en verde y abrir su PR antes de empezar la siguiente evita tener cinco ramas a medio hacer que envejecen y generan conflictos.
+3. **Dependencias visibles:** una tarea solo se toma cuando sus dependencias ya están en `hecha`.
+
+## Tres métricas de flujo que importan
+
+- **WIP (*Work In Progress*):** cuántas tareas están abiertas simultáneamente. Demasiado WIP aumenta cambios de contexto y frena las entregas.
+- ***Lead time* (tiempo total):** desde que se crea una tarea en el backlog hasta que llega a `hecha`.
+- ***Cycle time* (tiempo de ciclo):** desde que alguien toma la tarea (`en curso`) hasta que se integra en `main`. Si se acumulan muchos PRs en `en revisión`, el cuello de botella no es programar más rápido, sino agilizar la revisión.
+
+<Clave>
+  «Deja de empezar y empieza a terminar» es la regla práctica de Kanban: reducir el trabajo en curso (WIP) suele acortar el *cycle time* y elevar la calidad mucho más que trabajar en cuatro cosas a la vez.
+</Clave>
+
+<Cuidado>
+  Estimar tareas en horas exactas como si fueran promesas contractuales suele fallar en software porque siempre aparecen incógnitas técnicas. Estimar por complejidad relativa y dividir tareas grandes en entregas pequeñas produce planes mucho más realistas.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Mantener tantas tareas en curso como sea posible para parecer ocupado.',
+    'Limitar el trabajo en curso (WIP) para terminar e integrar tareas completas antes de abrir nuevas.',
+    'Evitar escribir criterios de aceptación para avanzar más rápido.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Abrir muchas tareas a la vez aumenta cambios de contexto, conflictos de Git y entregas incompletas.',
+    'Correcto: limitar el WIP reduce el tiempo de ciclo y hace visibles los cuellos de botella (como revisiones acumuladas).',
+    'Sin criterios de aceptación («Hecho cuando») no se puede saber cuándo una tarea terminó realmente.',
+  ]}
+>
+  ¿Cuál es un principio central de Kanban que aplica directamente al trabajo en `docs/TAREAS.md`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Sprint Review (mostrar el incremento funcional a interesados).',
+    'Sprint Retrospective (analizar cómo trabajó el equipo y acordar mejoras al proceso).',
+    'Daily Scrum (sincronización diaria de 15 minutos).',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La Review inspecciona el producto entregado y ajusta el backlog.',
+    'Correcto: la Retrospectiva inspecciona el proceso, herramientas y colaboración para mejorar en el siguiente sprint.',
+    'La Daily sirve para coordinar el trabajo de las siguientes 24 horas.',
+  ]}
+>
+  ¿En qué evento de Scrum se enfoca el equipo en mejorar su propio proceso de trabajo y herramientas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Abrir todavía más tareas en curso para que nadie espere.',
+    'Atender primero los PRs en revisión y despejar el cuello de botella antes de abrir trabajo nuevo.',
+    'Saltarse la revisión cruzada para vaciar la columna.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Agregar más trabajo en curso solo hace crecer la fila en revisión y dispara los conflictos con main.',
+    'Correcto: en gestión de flujo siempre se desbloquea el cuello de botella (revisión) antes de introducir más trabajo al sistema.',
+    'Saltarse la revisión sacrifica calidad y seguridad.',
+  ]}
+>
+  Si un equipo nota que tiene 8 PRs atascados en la columna `en revisión` y ninguno avanzando a `hecha`, ¿qué medida mejora el flujo real?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-08-1',
+      frente: '¿Qué diferencia a Lead Time de Cycle Time?',
+      reverso: 'Lead time mide desde que nace la tarea en el backlog hasta que se entrega; cycle time mide desde que empieza a trabajarse (en curso) hasta que se integra.',
+    },
+    {
+      id: 'fp25-08-2',
+      frente: '¿Qué es el límite WIP en Kanban?',
+      reverso: 'El número máximo de tareas permitidas simultáneamente en una columna (por ejemplo, en curso) para evitar saturación y acelerar entregas completas.',
+    },
+    {
+      id: 'fp25-08-3',
+      frente: '¿Cuáles son los tres artefactos de Scrum?',
+      reverso: 'Product Backlog, Sprint Backlog e Increment (cada uno con su compromiso: Product Goal, Sprint Goal y Definition of Done).',
+    },
+    {
+      id: 'fp25-08-4',
+      frente: '¿Qué ventaja tiene usar un archivo Markdown (TAREAS.md) como tablero en un repo pequeño?',
+      reverso: 'Vive junto al código, queda versionado en Git, cambia en los mismos PRs y no depende de servicios externos de pago.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="Scrum Guides"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://scrumguides.org/"
+>
+  The Scrum Guide — documento oficial, corto y sin adornos sobre roles, artefactos y eventos de Scrum.
+</Recurso>
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="IEEE Computer Society"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+>
+  SWEBOK v4 — gestión de proyectos, ciclos adaptativos y métricas de proceso.
+</Recurso>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-labelledby="titulo-uml desc-uml">
+  <title id="titulo-uml">Diagrama de secuencia UML del recolector de noticias</title>
+  <desc id="desc-uml">Secuencia en 9 pasos desde el cron de GitHub Actions hasta el commit del archivo JSON y despliegue en Cloudflare Pages.</desc>
+  <rect width="880" height="470" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">Diagrama de secuencia UML · Recolector de noticias (9 pasos)</text>
+
+  <!-- Participantes -->
+  <g font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <rect x="24" y="52" width="120" height="36" rx="6" fill="#e6eefc" stroke="#1652c9" stroke-width="1.5"/>
+    <text x="84" y="75" fill="#141923">Cron (6 h)</text>
+    <line x1="84" y1="88" x2="84" y2="445" stroke="#6d7a8f" stroke-dasharray="5 5"/>
+
+    <rect x="184" y="52" width="144" height="36" rx="6" fill="#e6eefc" stroke="#1652c9" stroke-width="1.5"/>
+    <text x="256" y="75" fill="#141923">recolectar.ts</text>
+    <line x1="256" y1="88" x2="256" y2="445" stroke="#6d7a8f" stroke-dasharray="5 5"/>
+
+    <rect x="368" y="52" width="136" height="36" rx="6" fill="#ffffff" stroke="#434d5e" stroke-width="1.5"/>
+    <text x="436" y="75" fill="#141923">Feeds RSS/Atom</text>
+    <line x1="436" y1="88" x2="436" y2="445" stroke="#6d7a8f" stroke-dasharray="5 5"/>
+
+    <rect x="544" y="52" width="136" height="36" rx="6" fill="#ffffff" stroke="#434d5e" stroke-width="1.5"/>
+    <text x="612" y="75" fill="#141923">API Gemini</text>
+    <line x1="612" y1="88" x2="612" y2="445" stroke="#6d7a8f" stroke-dasharray="5 5"/>
+
+    <rect x="720" y="52" width="136" height="36" rx="6" fill="#e5f5ec" stroke="#156e3e" stroke-width="1.5"/>
+    <text x="788" y="75" fill="#141923">Git / Pages</text>
+    <line x1="788" y1="88" x2="788" y2="445" stroke="#6d7a8f" stroke-dasharray="5 5"/>
+  </g>
+
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1652c9"/>
+    </marker>
+    <marker id="flecha-retorno" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#434d5e"/>
+    </marker>
+  </defs>
+
+  <!-- Mensajes -->
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#141923">
+    <line x1="84" y1="118" x2="250" y2="118" stroke="#1652c9" stroke-width="1.8" marker-end="url(#flecha)"/>
+    <text x="94" y="112">1. Ejecuta workflow</text>
+
+    <path d="M 256 142 H 316 V 162 H 262" fill="none" stroke="#1652c9" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <text x="266" y="137">1b. Lee lista blanca fuentes.json</text>
+
+    <line x1="256" y1="186" x2="430" y2="186" stroke="#1652c9" stroke-width="1.8" marker-end="url(#flecha)"/>
+    <text x="266" y="180">2. Descarga RSS (timeout y tope)</text>
+
+    <line x1="436" y1="212" x2="262" y2="212" stroke="#434d5e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#flecha-retorno)"/>
+    <text x="278" y="206" fill="#434d5e">XML/Atom crudo (dato no confiable)</text>
+
+    <path d="M 256 238 H 336 V 262 H 262" fill="none" stroke="#1652c9" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <text x="266" y="233">3-5. Limpia texto, filtra 72 h y agrupa duplicados</text>
+
+    <line x1="256" y1="294" x2="606" y2="294" stroke="#1652c9" stroke-width="1.8" marker-end="url(#flecha)"/>
+    <text x="266" y="288">6. Solicita resumen corto (si existe GEMINI_API_KEY)</text>
+
+    <line x1="612" y1="322" x2="262" y2="322" stroke="#434d5e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#flecha-retorno)"/>
+    <text x="278" y="316" fill="#434d5e">Resumen 2-3 líneas (o recorte local de respaldo)</text>
+
+    <path d="M 256 348 H 336 V 370 H 262" fill="none" stroke="#1652c9" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <text x="266" y="343">7-8. Clasifica, ordena y escribe noticias/AAAA-MM-DD.json</text>
+
+    <line x1="256" y1="406" x2="782" y2="406" stroke="#156e3e" stroke-width="1.8" marker-end="url(#flecha)"/>
+    <text x="266" y="400" fill="#156e3e" font-weight="600">9. Commit automático si hubo cambios → Cloudflare Pages compila</text>
+  </g>
+</svg>

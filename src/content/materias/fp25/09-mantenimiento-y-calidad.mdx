@@ -1,0 +1,180 @@
+---
+titulo: "Mantenimiento, calidad (ISO/IEC 25010) y seguridad continua"
+materia: FP25
+orden: 9
+duracion_min: 22
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Aplicar los atributos de calidad del estándar ISO/IEC 25010 para evaluar un producto de software.
+  - Planear refactorizaciones seguras apoyadas en pruebas automáticas y medición antes/después.
+  - Explicar cómo se integra la seguridad en todo el ciclo de vida a partir de la revisión A-03 de este repositorio.
+fuentes:
+  - titulo: "ISO/IEC 25010 Software Product Quality Model"
+    autor: "ISO 25000 Portal"
+    url: "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010"
+  - titulo: "Refactoring Guru — Refactoring"
+    autor: "Refactoring Guru"
+    url: "https://refactoring.guru/"
+  - titulo: "OWASP Top 10"
+    autor: "OWASP Foundation"
+    url: "https://owasp.org/Top10/"
+---
+
+La mayoría de la vida útil de un sistema de software no ocurre al escribir la versión 1.0, sino durante su **mantenimiento**: corregir errores, actualizar dependencias, adaptar funcionalidades a nuevos requisitos y cerrar vulnerabilidades que no existían cuando se lanzó.
+
+## Calidad de software: modelo ISO/IEC 25010
+
+Para hablar de calidad con precisión y sin adjetivos vagos, la norma **ISO/IEC 25010** divide la calidad de un producto en características concretas. Mira cómo se traducen directamente en decisiones de `PlataformaParaMi`:
+
+| Característica ISO/IEC 25010 | Qué pregunta | Cómo se verifica en este repo |
+|---|---|---|
+| **Adecuación funcional** | ¿Cumple lo que promete? | Criterios «Hecho cuando» + pruebas Vitest y Playwright. |
+| **Eficiencia de desempeño** | ¿Es rápido y ligero? | Presupuesto `< 150 KB` JS gzip + Lighthouse móvil `≥ 90`. |
+| **Usabilidad / Accesibilidad** | ¿Cualquiera puede usarlo? | `@axe-core/playwright` en claro/oscuro y 320 px + teclado. |
+| **Fiabilidad** | ¿Tolera fallos sin romperse? | Respaldo local sin `GEMINI_API_KEY` + modo sin conexión (PWA). |
+| **Seguridad** | ¿Protege datos y ejecución? | CSP estricta, `sandbox` en `iframe`, Gitleaks, CodeQL, Dependabot. |
+| **Mantenibilidad** | ¿Es fácil entenderlo y cambiarlo? | TypeScript estricto, lógica separada, tokens CSS y convenciones. |
+
+## Refactorización disciplinada
+
+**Refactorizar** es mejorar la estructura interna del código **sin cambiar su comportamiento externo**. Un ejemplo real de este proyecto fue la tarea `G-09 · Pendientes de diseño`:
+
+- Eliminar el token duplicado `--color-texto-secundario` para usar únicamente `--color-secundario`.
+- Quitar colores hexadecimales fijos en `computadora-3d/logica.ts` y leerlos dinámicamente desde los tokens CSS.
+- Autoalojar las tipografías con `@fontsource` para eliminar dependencias de red externas.
+
+La regla de oro para refactorizar sin romper producción es: **nunca mezcles refactorización grande con nuevas funciones**, corre todas las pruebas antes y después, y mide el efecto (peso del bundle, contraste o tiempo de carga).
+
+## Seguridad en el ciclo de vida: el caso de la revisión `A-03`
+
+La seguridad no es una capa de pintura que se añade al final del proyecto; se diseña y se audita continuamente. En `docs/TAREAS.md`, la tarea `A-03` audita tres superficies concretas de `PlataformaParaMi`:
+
+1. **CSP estricta (`csp.spec.ts` y `public/_headers`):** bloquea scripts y estilos inline no autorizados, reduciendo drásticamente el impacto de un posible XSS.
+2. **Aislamiento del editor web (`P-14`):** el código HTML/CSS/JS que escribe el estudiante corre en un `iframe` con `sandbox="allow-scripts"` (sin `allow-same-origin`) y su propia CSP sin `connect-src`, de modo que `parent.document` es inaccesible.
+3. **Entrada no confiable en el recolector de noticias (`P-07`):** solo lee feeds de la lista blanca, aplica límites de tamaño y tiempo, elimina HTML crudo y trata el texto del feed estrictamente como **dato** (nunca como instrucción para el modelo de IA).
+
+Además, el mantenimiento continuo incluye automatizaciones periódicas: **Dependabot** propone actualizaciones de paquetes vulnerables, **CodeQL** analiza flujos inseguros en JavaScript/TypeScript y el workflow `recursos.yml` (`P-17`) detecta semanalmente cursos vencidos o enlaces caídos.
+
+<Clave>
+  Un software de alta calidad no es el que «nunca tiene problemas», sino el que cuenta con pruebas, métricas y automatizaciones para detectar degradaciones de rendimiento, enlaces rotos o vulnerabilidades en días en vez de años.
+</Clave>
+
+<Cuidado>
+  Un antipatrón frecuente en mantenimiento es «si funciona, no lo toques» aplicado a dependencias con vulnerabilidades críticas o a código duplicado que ya nadie entiende. Ignorar el mantenimiento convierte pequeños arreglos en reescrituras completas.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Agregar tres nuevas páginas mientras cambias el formato de todo el proyecto.',
+    'Mejorar la estructura interna del código sin alterar su comportamiento observable, respaldado por pruebas.',
+    'Borrar las pruebas que fallan para acelerar la compilación.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Mezclar nuevas funciones con refactorización dificulta aislar la causa si algo falla.',
+    'Correcto: refactorizar mejora legibilidad, cohesión o mantenibilidad manteniendo intacto el comportamiento verificado por pruebas.',
+    'Borrar pruebas destruye la red de seguridad del mantenimiento.',
+  ]}
+>
+  ¿Qué define una refactorización correcta en ingeniería de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Eficiencia de desempeño.',
+    'Mantenibilidad.',
+    'Seguridad.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El rendimiento mide velocidad y uso de recursos, no aislamiento de ejecución.',
+    'La mantenibilidad mide facilidad de cambio y comprensión del código.',
+    'Correcto: aislar código no confiable en un iframe sandbox sin allow-same-origin responde directamente a la característica de Seguridad de ISO/IEC 25010.',
+  ]}
+>
+  En el estándar ISO/IEC 25010, ¿a qué característica de calidad pertenece aislar el editor web dentro de un `iframe` con `sandbox="allow-scripts"` sin `allow-same-origin`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque el texto de un RSS externo es dato no confiable y podría contener HTML malicioso o intentos de inyección de instrucciones.',
+    'Porque los feeds RSS siempre están escritos en otro idioma.',
+    'Porque Node.js no puede leer texto largo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: tratar contenido externo como dato no confiable (sanitizar HTML, limitar tamaño y aislarlo del prompt) previene XSS e inyección de prompts.',
+    'El idioma no es un riesgo de seguridad.',
+    'Node.js procesa texto grande sin problema; el tope de tamaño protege contra denegación de servicio y consumo excesivo.',
+  ]}
+>
+  En la revisión de seguridad `A-03`, ¿por qué el recolector de noticias limpia el HTML y envuelve el texto del feed como dato al resumirlo?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-09-1',
+      frente: '¿Para qué sirve la norma ISO/IEC 25010?',
+      reverso: 'Define un modelo estándar de características de calidad de software (funcionalidad, desempeño, usabilidad, fiabilidad, seguridad, mantenibilidad, compatibilidad y portabilidad).',
+    },
+    {
+      id: 'fp25-09-2',
+      frente: '¿Qué es refactorizar?',
+      reverso: 'Reestructurar código interno para hacerlo más limpio y mantenible sin modificar su comportamiento externo, verificándolo con pruebas automáticas.',
+    },
+    {
+      id: 'fp25-09-3',
+      frente: '¿Qué tres herramientas automatizan el mantenimiento de seguridad en este repositorio?',
+      reverso: 'Dependabot (actualizaciones de dependencias), CodeQL (análisis estático de seguridad) y Gitleaks (detección de secretos en Git).',
+    },
+    {
+      id: 'fp25-09-4',
+      frente: '¿Por qué el iframe del editor web omite allow-same-origin en su atributo sandbox?',
+      reverso: 'Para que el código ejecutado por el usuario no pueda acceder al DOM, cookies ni IndexedDB de la página principal.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Referencia de estándar"
+  proveedor="ISO 25000 Portal"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://iso25000.com/index.php/en/iso-25000-standards/iso-25010"
+>
+  ISO/IEC 25010 — desglose de características y subcaracterísticas de calidad de producto de software.
+</Recurso>
+
+<Recurso
+  tipo="Guía práctica"
+  proveedor="Refactoring Guru"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="35 min"
+  idioma="inglés"
+  url="https://refactoring.guru/"
+>
+  Catálogo de técnicas de refactorización y malos olores de código (*code smells*).
+</Recurso>
+
+<Recurso
+  tipo="Referencia técnica"
+  proveedor="OWASP"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://owasp.org/Top10/"
+>
+  OWASP Top 10 — lista de los riesgos de seguridad más críticos en aplicaciones web.
+</Recurso>
