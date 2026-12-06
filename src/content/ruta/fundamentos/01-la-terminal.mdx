@@ -1,0 +1,188 @@
+---
+titulo: "La terminal: moverte, buscar, tuberías y permisos"
+ruta: fundamentos
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Navegar directorios, crear, mover y buscar archivos desde la terminal sin usar el ratón.
+  - Encadenar comandos con tuberías (|) y redirecciones (>, >>) para procesar texto.
+  - Interpretar y modificar permisos básicos de archivos en sistemas tipo Unix (chmod).
+fuentes:
+  - titulo: "The Missing Semester of Your CS Education — Course overview & the shell"
+    autor: "MIT CSAIL"
+    url: "https://missing.csail.mit.edu/"
+  - titulo: "Bandit Wargame"
+    autor: "OverTheWire"
+    url: "https://overthewire.org/wargames/bandit/"
+---
+
+Las interfaces gráficas son cómodas para una acción aislada, pero cuando necesitas renombrar 200 archivos, buscar una variable en todo un repositorio o diagnosticar un servidor remoto por SSH, la terminal es insustituible. Aprender a usarla bien desde el principio te adelanta a sistemas operativos (`FP30`) y ciberseguridad (`FI40`).
+
+## Moverte y manipular archivos
+
+La terminal siempre tiene un **directorio de trabajo actual**. Estos seis comandos cubren la mayor parte de tu día a día:
+
+```bash
+pwd                     # muestra en qué carpeta estás
+ls -la                  # lista archivos, incluidos ocultos y permisos
+cd proyectos/mi-app     # entra a una carpeta (cd .. sube un nivel)
+mkdir -p notas/2026     # crea carpetas anidadas
+cp archivo.txt copia.txt
+mv copia.txt notas/     # mueve o renombra
+```
+
+Rutas clave que conviene memorizar: `.` es la carpeta actual, `..` es la carpeta padre y `~` es tu carpeta personal (*home*).
+
+## Tuberías (`|`) y redirecciones (`>`, `>>`)
+
+La filosofía Unix consiste en combinar programas pequeños que hacen una sola cosa bien. Cada comando tiene tres canales estándar: entrada (`stdin`), salida (`stdout`) y errores (`stderr`).
+
+- `>` redirige la salida a un archivo **sobrescribiéndolo**.
+- `>>` agrega la salida **al final** del archivo.
+- `|` (*pipe*) conecta la salida de un comando con la entrada del siguiente.
+
+```bash
+# Busca líneas con "ERROR", las ordena y cuenta cuántas son
+grep -i "ERROR" servidor.log | sort | wc -l
+
+# Guarda los archivos .mdx de un proyecto en un inventario
+find src/content -name "*.mdx" | sort > inventario.txt
+```
+
+<Clave>
+  Una tubería no crea archivos temporales: transmite un flujo de texto directamente en memoria de un programa al siguiente.
+</Clave>
+
+## Permisos en Linux/macOS
+
+Al ejecutar `ls -l`, la primera columna muestra diez caracteres como `-rwxr-xr--`:
+
+- El primer carácter indica el tipo (`-` archivo regular, `d` directorio).
+- Los siguientes nueve se dividen en tres grupos de tres: **dueño (u)**, **grupo (g)** y **otros (o)**.
+- Cada letra tiene un valor octal: lectura `r = 4`, escritura `w = 2`, ejecución `x = 1`.
+
+Así, `chmod 755 script.sh` asigna `rwx` (`4+2+1=7`) al dueño y `r-x` (`4+0+1=5`) al grupo y a otros. Para archivos privados (como una llave SSH), se usa `chmod 600` (`rw-------`).
+
+<Cuidado>
+  `rm -rf` borra carpetas y archivos de forma permanente **sin pasar por la papelera**. Antes de ejecutarlo, comprueba con `pwd` y `ls` exactamente qué vas a borrar.
+</Cuidado>
+
+## Ejercicio práctico en tu terminal
+
+Abre una terminal (Bash, Zsh o WSL/Git Bash en Windows) y ejecuta esta secuencia paso a paso:
+
+```bash
+mkdir -p ~/practica-terminal/logs
+cd ~/practica-terminal/logs
+printf "INFO inicio\nERROR conexion\nINFO ok\nERROR timeout\n" > app.log
+grep "ERROR" app.log | wc -l
+chmod 600 app.log
+ls -l app.log
+```
+
+Comprueba que el conteo devuelva `2` y que los permisos de `app.log` aparezcan como `-rw-------`.
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Copia el primer comando dentro del segundo archivo.',
+    'Conecta la salida estándar (stdout) del primer comando con la entrada estándar (stdin) del segundo.',
+    'Ejecuta ambos comandos solo si el primero falla.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El operador | no copia archivos; conecta flujos de datos entre procesos.',
+    'Correcto: la tubería permite encadenar herramientas pequeñas para filtrar, ordenar y resumir texto.',
+    'Eso correspondería a || en shells POSIX, no a |.',
+  ]}
+>
+  ¿Qué hace el operador de tubería (`|`) entre dos comandos en la terminal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Solo el dueño puede leer y escribir; grupo y otros no tienen permisos.',
+    'Todo el mundo puede leer, escribir y ejecutar el archivo.',
+    'El dueño puede leer, escribir y ejecutar; grupo y otros pueden leer y ejecutar.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 6 = 4 (r) + 2 (w) para el dueño, y 0 para grupo y otros (-rw-------). Es el permiso estándar para llaves privadas.',
+    'Eso sería chmod 777, una práctica insegura que debe evitarse.',
+    'Eso corresponde a chmod 755.',
+  ]}
+>
+  ¿Qué permisos asigna el comando `chmod 600 clave.pem`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '> agrega al final sin borrar; >> sobrescribe el archivo.',
+    '> sobrescribe el archivo desde cero; >> agrega las líneas nuevas al final.',
+    'Ambos hacen exactamente lo mismo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Es al revés: un solo signo mayor (>) trunca y sobrescribe el destino.',
+    'Correcto: usa >> cuando quieras conservar registros previos en un archivo de log.',
+    'La diferencia es crítica para no perder contenido previo.',
+  ]}
+>
+  ¿Cuál es la diferencia entre `comando > salida.txt` y `comando >> salida.txt`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-01-1',
+      frente: '¿Qué significan los símbolos ., .. y ~ en rutas de terminal?',
+      reverso: 'El punto (.) es el directorio actual, dos puntos (..) el directorio padre y la virgulilla (~) tu carpeta personal.',
+    },
+    {
+      id: 'fund-01-2',
+      frente: '¿Qué valores numéricos tienen r, w y x en chmod?',
+      reverso: 'Lectura r = 4, escritura w = 2 y ejecución x = 1. Se suman por cada grupo (dueño, grupo, otros).',
+    },
+    {
+      id: 'fund-01-3',
+      frente: '¿Para qué sirve la tubería (|) en Unix?',
+      reverso: 'Para enviar la salida estándar de un comando directamente como entrada estándar del siguiente comando.',
+    },
+    {
+      id: 'fund-01-4',
+      frente: '¿Por qué es peligroso ejecutar rm -rf sin verificar?',
+      reverso: 'Porque elimina directorios y archivos recursivamente sin pedir confirmación ni enviarlos a la papelera.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso abierto"
+  proveedor="MIT CSAIL"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h 30 min"
+  idioma="inglés"
+  url="https://missing.csail.mit.edu/"
+>
+  The Missing Semester — lecciones 1 y 2 sobre la shell, scripting y herramientas de línea de comandos.
+</Recurso>
+
+<Recurso
+  tipo="Práctica interactiva"
+  proveedor="OverTheWire"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="3 h"
+  idioma="inglés"
+  url="https://overthewire.org/wargames/bandit/"
+>
+  Bandit — retos progresivos por SSH para dominar archivos ocultos, permisos, grep y tuberías en Linux real.
+</Recurso>

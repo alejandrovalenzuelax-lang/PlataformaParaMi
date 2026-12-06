@@ -1,0 +1,196 @@
+---
+titulo: "Git de verdad: ramas, merge, rebase y conflictos"
+ruta: fundamentos
+orden: 2
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Explicar el modelo interno de Git (instantáneas, commits, ramas como punteros y HEAD).
+  - Crear ramas, integrar cambios con merge o rebase y abrir Pull Requests limpios.
+  - Resolver un conflicto de fusión en la terminal sin perder trabajo de ninguna rama.
+fuentes:
+  - titulo: "Learn Git Branching"
+    autor: "Peter Cottle"
+    url: "https://learngitbranching.js.org/?locale=es_AR"
+  - titulo: "Git Documentation"
+    autor: "Git SCM"
+    url: "https://git-scm.com/doc"
+---
+
+Mucha gente usa Git memorizando tres comandos (`add`, `commit`, `push`) hasta que aparece el primer conflicto de fusión y entra en pánico. El secreto para perderle el miedo a Git es entender su modelo mental: **una rama no es una copia pesada de carpetas, sino una etiqueta ligera que apunta a un commit**.
+
+## Instantáneas, áreas y punteros
+
+Cada archivo en un repositorio Git pasa por tres estados:
+
+1. **Directorio de trabajo (*working tree*):** archivos que estás editando ahora.
+2. **Área de preparación (*staging area / index*):** cambios exactos que seleccionaste con `git add` para el próximo commit.
+3. **Historial (`.git`):** instantáneas inmutables identificadas por un hash SHA, enlazadas a su commit padre.
+
+`HEAD` es simplemente un puntero que indica en qué rama (o commit) estás parado en este momento.
+
+## Ramas, `merge` y `rebase`
+
+Al trabajar en una tarea nueva, siempre creas una rama desde `main`:
+
+```bash
+git checkout main
+git pull --ff-only origin main
+git checkout -b feat/agregar-filtro
+```
+
+Cuando `main` avanzó mientras trabajabas en tu rama, existen dos formas principales de actualizarla:
+
+- **`git merge main`:** crea un commit de fusión que une ambas historias conservando intactos los hashes originales. Es seguro incluso en ramas compartidas.
+- **`git rebase main`:** vuelve a aplicar tus commits uno por uno sobre la punta actual de `main`, dejando un historial lineal y limpio. **Regla de oro:** nunca hagas `rebase` sobre commits que ya compartiste en `main` o en una rama donde colaboran otras personas.
+
+<Clave>
+  Si una rama ya está publicada en un PR donde nadie más trabaja, `git merge origin/main` es siempre una opción segura y predecible para resolver conflictos antes de volver a empujar.
+</Clave>
+
+## Cómo resolver un conflicto sin pánico
+
+Un conflicto solo significa que dos ramas editaron las **mismas líneas** del mismo archivo y Git te pide decidir qué conservar. Git inserta marcadores explícitos:
+
+```text
+<<<<<<< HEAD
+const limite = 150;
+=======
+const limite = 120;
+>>>>>>> origin/main
+```
+
+Para resolverlo:
+
+1. Abre el archivo, decide el resultado correcto y **borra** las tres líneas de marcadores (`<<<<<<<`, `=======`, `>>>>>>>`).
+2. Corre las pruebas (`npm test`) para verificar que todo sigue funcionando.
+3. Marca el archivo como resuelto con `git add <archivo>` y completa con `git commit`.
+
+<Cuidado>
+  Evita `git push --force` sobre ramas compartidas y mucho más sobre `main`: reescribe el historial remoto y puede borrar trabajo de tus compañeros. Si alguna vez necesitas actualizar una rama personal tras un rebase, usa `git push --force-with-lease`.
+</Cuidado>
+
+## Ejercicio práctico en tu terminal
+
+Crea un repositorio de práctica local y provoca un conflicto controlado para resolverlo tú mismo:
+
+```bash
+mkdir ~/practica-git
+cd ~/practica-git
+git init -b main
+echo "version=1" > config.txt
+git add config.txt && git commit -m "Version inicial"
+git checkout -b rama-a
+echo "version=2-a" > config.txt
+git commit -am "Cambio en rama A"
+git checkout main
+echo "version=2-main" > config.txt
+git commit -am "Cambio en main"
+git merge rama-a
+```
+
+Verás el conflicto en `config.txt`. Edítalo para dejar `version=2-final`, ejecuta `git add config.txt`, `git commit -m "Resuelve conflicto en config"` y revisa el grafo con `git log --oneline --graph --all`.
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Una copia física completa de todos los archivos del proyecto en otra carpeta.',
+    'Un puntero ligero y móvil que señala a un commit específico del historial.',
+    'Un archivo comprimido en GitHub que solo se crea al hacer push.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Git no duplica carpetas al crear ramas; por eso crear una rama es instantáneo.',
+    'Correcto: una rama es apenas un archivo de texto de pocos bytes con el hash del commit al que apunta.',
+    'Las ramas existen localmente sin necesidad de conexión a GitHub.',
+  ]}
+>
+  ¿Qué es internamente una rama (*branch*) en Git?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Hacer rebase sobre commits públicos de la rama main donde trabajan otras personas.',
+    'Hacer merge de main hacia tu rama de trabajo para actualizarla.',
+    'Usar git status antes de hacer commit.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: rebase reescribe los hashes de los commits; hacerlo en ramas públicas rompe el historial local de todo el equipo.',
+    'Traer main hacia tu rama con merge es una práctica segura y estándar.',
+    'Revisar git status es siempre recomendable.',
+  ]}
+>
+  ¿Cuál de estas operaciones de Git debes evitar porque reescribe historia compartida?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Borrar todo el repositorio y volver a clonarlo.',
+    'Editar el archivo eliminando los marcadores de conflicto, probar el código, ejecutar git add y luego git commit.',
+    'Dejar los marcadores <<<<<<< dentro del archivo y hacer push.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Clonar de nuevo pierde tus cambios locales y no resuelve la causa.',
+    'Correcto: el conflicto se resuelve eligiendo el código final, verificando pruebas y registrando la resolución con add + commit.',
+    'Los marcadores rompen la compilación del lenguaje inmediatamente.',
+  ]}
+>
+  Al hacer `git merge` aparece un conflicto en un archivo. ¿Cuál es el procedimiento correcto?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-02-1',
+      frente: '¿Qué es HEAD en Git?',
+      reverso: 'Un puntero que indica la rama o commit exacto en el que se encuentra actualmente tu directorio de trabajo.',
+    },
+    {
+      id: 'fund-02-2',
+      frente: '¿Qué diferencia a git merge de git rebase?',
+      reverso: 'Merge une dos historias creando un commit de fusión sin alterar hashes; rebase reaplica tus commits sobre otra base creando un historial lineal con nuevos hashes.',
+    },
+    {
+      id: 'fund-02-3',
+      frente: '¿Para qué sirve git pull --ff-only?',
+      reverso: 'Actualiza tu rama solo si puede avanzar limpiamente en línea recta (fast-forward), evitando crear commits de fusión accidentales.',
+    },
+    {
+      id: 'fund-02-4',
+      frente: '¿Qué muestra git log --oneline --graph --all?',
+      reverso: 'Un mapa compacto en texto de todas las ramas, commits y fusiones del repositorio.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Simulador interactivo"
+  proveedor="Learn Git Branching"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="español"
+  url="https://learngitbranching.js.org/?locale=es_AR"
+>
+  Learn Git Branching — retos visuales paso a paso sobre ramas, merge, rebase, cherry-pick y remotos.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Git SCM"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="inglés"
+  url="https://git-scm.com/doc"
+>
+  Libro Pro Git y referencia oficial de comandos en línea.
+</Recurso>
