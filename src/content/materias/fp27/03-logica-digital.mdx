@@ -1,0 +1,103 @@
+---
+titulo: "Lógica digital: álgebra booleana, compuertas y multiplexores"
+materia: FP27
+orden: 3
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - Combinar compuertas básicas (AND, OR, NOT, NAND, XOR) para construir circuitos combinacionales.
+  - Leer y verificar una tabla de verdad completa de 3 entradas.
+  - Explicar cómo un multiplexor selecciona entre varias señales usando bits de control.
+fuentes:
+  - titulo: "Project 1: Boolean Logic"
+    autor: "Noam Nisan y Shimon Schocken (nand2tetris)"
+    url: "https://www.nand2tetris.org/project01"
+  - titulo: "The Elements of Computing Systems"
+    autor: "nand2tetris"
+    url: "https://www.nand2tetris.org/"
+---
+import { CompuertasLogicas } from '../../../componentes/interactivos/compuertas-logicas/CompuertasLogicas';
+
+Un procesador moderno contiene miles de millones de transistores, pero conceptualmente todo se reduce a conectar **compuertas lógicas** simples. De hecho, cualquier circuito digital puede construirse usando únicamente compuertas **NAND**.
+
+## Álgebra booleana y tablas de verdad
+
+La **lógica combinacional** produce salidas que dependen únicamente de las entradas actuales (sin memoria). Sus leyes principales —como las leyes de De Morgan: `¬(A · B) = ¬A + ¬B`— permiten simplificar circuitos para usar menos transistores y gastar menos energía. Los **mapas de Karnaugh** ayudan a agrupar unos adyacentes visualmente para reducir expresiones de hasta 4 variables.
+
+## Arma y prueba tu circuito
+
+Cambia las entradas `A`, `B`, `C`, elige distintas compuertas y abre la tabla de verdad para comprobar cómo se propaga cada señal.
+
+<CompuertasLogicas client:visible />
+
+<Clave>NAND y NOR son compuertas universales: con solo NAND puedes construir NOT, AND, OR, XOR y un CPU completo.</Clave>
+
+## Multiplexores y decodificadores
+
+- **Multiplexor (Mux):** actúa como un selector de canal. Con 1 bit de control (`sel`) elige si a la salida pasa la entrada `A` o la entrada `B`. Así es como el CPU decide qué dato entra a la ALU.
+- **Decodificador:** recibe una dirección binaria de `n` bits y activa exactamente una de `2^n` líneas de salida (por ejemplo, para seleccionar una celda de memoria).
+
+<Cuidado>En circuitos combinacionales no puedes conectar la salida de una compuerta de vuelta a su propia entrada sin un reloj: eso crea oscilaciones inestables.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={["AND", "XOR", "NAND"]}
+  correcta={2}
+  explicacion={[
+    "Con solo AND nunca puedes invertir un 0 en un 1.",
+    "XOR por sí sola no permite construir una AND.",
+    "Correcto: NAND es universal y con ella se arma cualquier otra compuerta.",
+  ]}
+>
+  ¿Cuál de estas compuertas es funcionalmente completa (universal) por sí sola?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Devuelve 1 cuando las dos entradas son iguales",
+    "Devuelve 1 cuando las dos entradas son distintas",
+    "Siempre invierte la entrada A",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso corresponde a XNOR.",
+    "Correcto: XOR (OR exclusiva) es clave en sumadores y verificación de paridad.",
+    "Eso corresponde a NOT.",
+  ]}
+>
+  ¿Cuándo devuelve `1` una compuerta `XOR` de dos entradas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Guardar un bit entre ciclos de reloj",
+    "Seleccionar cuál de varias entradas pasa a la salida según bits de control",
+    "Convertir voltaje alterno en directo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Guardar bits es tarea de la lógica secuencial (flip-flops).",
+    "Correcto: un multiplexor enruta datos dentro del procesador.",
+    "Eso lo hace la fuente de poder (PSU).",
+  ]}
+>
+  ¿Qué hace un multiplexor (Mux) dentro de un procesador?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un circuito combinacional?", reverso: "Un circuito cuya salida depende solo de sus entradas actuales, sin memoria de estados pasados." },
+  { frente: "¿Qué dicen las leyes de De Morgan?", reverso: "¬(A · B) = ¬A + ¬B y ¬(A + B) = ¬A · ¬B." },
+  { frente: "¿Para qué sirve un multiplexor?", reverso: "Para elegir una entre varias entradas de datos usando uno o más bits de selección." },
+  { frente: "¿Cuántas líneas de salida activa un decodificador de 3 bits?", reverso: "Activa 1 de 8 salidas posibles (2^3 = 8)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="proyecto" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="3 horas" idioma="inglés" url="https://www.nand2tetris.org/project01">
+  Proyecto 1 de nand2tetris: construye 15 compuertas desde NAND
+</Recurso>
+<Recurso tipo="curso" proveedor="nand2tetris" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.nand2tetris.org/">
+  Sitio oficial y simulador de hardware de nand2tetris
+</Recurso>

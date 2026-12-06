@@ -112,7 +112,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** en `src/componentes/interactivos/`: compuertas lógicas para armar circuitos, sumador/ALU con bits que se encienden, ciclo de búsqueda y ejecución animado paso a paso, simulador de caché (aciertos y fallos) y un modelo 3D de las partes de una computadora. Cada uno con prueba de su lógica y versión sin movimiento.
 
 ### G-03 · Contenido FP27 · Arquitectura de computadoras
-- **Estado:** pendiente · depende de G-02 y H-01
+- **Estado:** en revisión · depende de G-02 y H-01 (con el temario propuesto de docs/temarios/FP27.md)
 - **Hecho cuando:** lecciones según el temario, usando los interactivos de G-02, con imágenes reales (chips, obleas, placas) y videos de apoyo comprobados.
 
 ### G-04 · Interactivos y contenido FP26 · Lenguajes de programación web

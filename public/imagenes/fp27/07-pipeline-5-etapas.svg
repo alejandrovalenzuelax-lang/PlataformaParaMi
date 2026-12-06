@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" role="img" aria-label="Pipeline de 5 etapas (IF, ID, EX, MEM, WB) ejecutando 3 instrucciones solapadas en 7 ciclos">
+  <rect width="680" height="220" rx="10" fill="#F7F8FA" stroke="#CBD3DF" stroke-width="1.5"/>
+  <text x="24" y="32" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#141923">Segmentación (Pipeline de 5 etapas en paralelo)</text>
+  <text x="120" y="56" font-family="monospace" font-size="12" fill="#556174">C1</text>
+  <text x="195" y="56" font-family="monospace" font-size="12" fill="#556174">C2</text>
+  <text x="270" y="56" font-family="monospace" font-size="12" fill="#556174">C3</text>
+  <text x="345" y="56" font-family="monospace" font-size="12" fill="#556174">C4</text>
+  <text x="420" y="56" font-family="monospace" font-size="12" fill="#556174">C5</text>
+  <text x="495" y="56" font-family="monospace" font-size="12" fill="#556174">C6</text>
+  <text x="570" y="56" font-family="monospace" font-size="12" fill="#556174">C7</text>
+  <text x="24" y="90" font-family="monospace" font-size="13" font-weight="700" fill="#141923">Inst 1</text>
+  <rect x="96" y="68" width="68" height="32" rx="5" fill="#E6EEFC" stroke="#1652C9"/><text x="130" y="89" text-anchor="middle" font-family="monospace" font-size="12" fill="#1652C9">IF</text>
+  <rect x="171" y="68" width="68" height="32" rx="5" fill="#E4F4F8" stroke="#0E6278"/><text x="205" y="89" text-anchor="middle" font-family="monospace" font-size="12" fill="#0E6278">ID</text>
+  <rect x="246" y="68" width="68" height="32" rx="5" fill="#FEF3E2" stroke="#9A4A06"/><text x="280" y="89" text-anchor="middle" font-family="monospace" font-size="12" fill="#9A4A06">EX</text>
+  <rect x="321" y="68" width="68" height="32" rx="5" fill="#EDF0F5" stroke="#434D5E"/><text x="355" y="89" text-anchor="middle" font-family="monospace" font-size="12" fill="#434D5E">MEM</text>
+  <rect x="396" y="68" width="68" height="32" rx="5" fill="#E5F5EC" stroke="#156E3E"/><text x="430" y="89" text-anchor="middle" font-family="monospace" font-size="12" fill="#156E3E">WB</text>
+  <text x="24" y="132" font-family="monospace" font-size="13" font-weight="700" fill="#141923">Inst 2</text>
+  <rect x="171" y="110" width="68" height="32" rx="5" fill="#E6EEFC" stroke="#1652C9"/><text x="205" y="131" text-anchor="middle" font-family="monospace" font-size="12" fill="#1652C9">IF</text>
+  <rect x="246" y="110" width="68" height="32" rx="5" fill="#E4F4F8" stroke="#0E6278"/><text x="280" y="131" text-anchor="middle" font-family="monospace" font-size="12" fill="#0E6278">ID</text>
+  <rect x="321" y="110" width="68" height="32" rx="5" fill="#FEF3E2" stroke="#9A4A06"/><text x="355" y="131" text-anchor="middle" font-family="monospace" font-size="12" fill="#9A4A06">EX</text>
+  <rect x="396" y="110" width="68" height="32" rx="5" fill="#EDF0F5" stroke="#434D5E"/><text x="430" y="131" text-anchor="middle" font-family="monospace" font-size="12" fill="#434D5E">MEM</text>
+  <rect x="471" y="110" width="68" height="32" rx="5" fill="#E5F5EC" stroke="#156E3E"/><text x="505" y="131" text-anchor="middle" font-family="monospace" font-size="12" fill="#156E3E">WB</text>
+  <text x="24" y="174" font-family="monospace" font-size="13" font-weight="700" fill="#141923">Inst 3</text>
+  <rect x="246" y="152" width="68" height="32" rx="5" fill="#E6EEFC" stroke="#1652C9"/><text x="280" y="173" text-anchor="middle" font-family="monospace" font-size="12" fill="#1652C9">IF</text>
+  <rect x="321" y="152" width="68" height="32" rx="5" fill="#E4F4F8" stroke="#0E6278"/><text x="355" y="173" text-anchor="middle" font-family="monospace" font-size="12" fill="#0E6278">ID</text>
+  <rect x="396" y="152" width="68" height="32" rx="5" fill="#FEF3E2" stroke="#9A4A06"/><text x="430" y="173" text-anchor="middle" font-family="monospace" font-size="12" fill="#9A4A06">EX</text>
+  <rect x="471" y="152" width="68" height="32" rx="5" fill="#EDF0F5" stroke="#434D5E"/><text x="505" y="173" text-anchor="middle" font-family="monospace" font-size="12" fill="#434D5E">MEM</text>
+  <rect x="546" y="152" width="68" height="32" rx="5" fill="#E5F5EC" stroke="#156E3E"/><text x="580" y="173" text-anchor="middle" font-family="monospace" font-size="12" fill="#156E3E">WB</text>
+  <text x="24" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#434D5E">3 instrucciones terminan en 7 ciclos en lugar de 15: aumenta el rendimiento (throughput), no la latencia individual.</text>
+</svg>
