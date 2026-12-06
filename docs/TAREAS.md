@@ -164,7 +164,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** las 8 unidades de `docs/temarios/FA05.md` quedan cubiertas. Hoy hay 3 lecciones (01 a 03): léelas primero y escribe las que faltan (desde la 04) sin repetir, más `indice.mdx`. Plantillas descargables (persona, mapa de empatía, plan de prueba con usuarios) como Markdown o PDF propios en `public/descargas/fa05/`. Ejemplos visuales como SVG propios; nada de capturas de productos ajenos sin licencia.
 
 ### G-14 · Ruta fullstack, etapa 2
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** lecciones 05 a 08 del camino fullstack de `docs/RUTA.md` (React, SQL, modelado de datos, backend con Node.js) en `src/content/ruta/fullstack/`. Un interactivo de consultas SQL en `src/componentes/interactivos/consultas-sql/` sobre una base de ejemplo con datos ficticios (nombres como "Café de ejemplo A"): si `sql.js` cabe en el presupuesto de JS (o carga diferida) y la CSP lo permite, úsalo; si no, un evaluador propio de `SELECT` con `WHERE`, `JOIN` y `GROUP BY` sobre arreglos. Lógica con prueba.
 
 ### G-15 · Ruta de fundamentos, etapa 2
