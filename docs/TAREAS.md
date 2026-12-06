@@ -152,7 +152,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** una lección por unidad de `docs/temarios/FO18.md` (8 unidades) en `src/content/materias/fo18/`, más su `indice.mdx`, en `borrador`. Cada lección gira en torno a uno o dos casos reales y documentados de tecnología (con fuente confiable enlazada), con decisiones que se eligen en `<Pregunta>` y la explicación de cada opción según los marcos de la unidad 2 y el Código de Ética de la ACM. Un interactivo reutilizable de "decisión con consecuencias" en `src/componentes/interactivos/`.
 
 ### G-11 · Videos de apoyo comprobados
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** cada lección sin `<Video>` (FP26, FP27, FA05 y las rutas de seguridad, fullstack y ML) tiene 1 o 2 videos de canales reconocidos, con el minuto de inicio y fin que importa. Cada ID se comprueba con el oEmbed de YouTube (que exista y que título y canal coincidan) y se anota en el PR. Si no hay un video bueno, la lección se queda sin él.
 
 ## Claude — arquitectura, ruta y seguridad
