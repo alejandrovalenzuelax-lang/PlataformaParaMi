@@ -8,6 +8,7 @@ describe('catálogo del modelo 3D de computadora', () => {
       expect(parte.nombre.length).toBeGreaterThan(2);
       expect(parte.descripcion.length).toBeGreaterThan(20);
       expect(parte.dimensiones).toHaveLength(3);
+      expect(parte.tokenColor.startsWith('--color-')).toBe(true);
     }
   });
 

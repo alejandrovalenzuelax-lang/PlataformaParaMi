@@ -1,31 +1,63 @@
 /* Resaltado de código de Prism (clases, sin style="" para respetar la CSP).
-   Solo usa tokens de tokens.css; la paleta final la define G-01. */
+   Usa únicamente tokens de src/estilos/tokens.css (Dirección A: Cuaderno de Ingeniería). */
 @reference "./tokens.css";
 
 pre[class*='language-'] {
-  @apply my-6 overflow-x-auto rounded-control border border-borde bg-superficie p-4 font-mono text-sm;
+  @apply my-6 overflow-x-auto rounded-control border border-borde bg-superficie-alt p-4 font-mono text-sm leading-relaxed text-texto;
+}
+
+pre[class*='language-'] code {
+  @apply bg-transparent p-0 text-texto;
 }
 
 .token.comment,
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  @apply text-secundario italic;
+  @apply text-texto-tenue italic;
+}
+
+.token.punctuation {
+  @apply text-secundario;
 }
 
 .token.keyword,
-.token.boolean,
-.token.important,
 .token.atrule,
 .token.selector,
-.token.tag {
+.token.tag,
+.token.important {
   @apply text-acento font-semibold;
 }
 
 .token.string,
 .token.char,
 .token.attr-value,
-.token.regex,
-.token.number {
-  @apply text-secundario;
+.token.inserted {
+  @apply text-exito;
+}
+
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol,
+.token.regex {
+  @apply text-aviso;
+}
+
+.token.function,
+.token.class-name,
+.token.builtin,
+.token.attr-name,
+.token.property {
+  @apply text-info;
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+  @apply text-secundario font-medium;
+}
+
+.token.deleted {
+  @apply text-error;
 }
