@@ -1,0 +1,74 @@
+{
+  "noticias": [
+    {
+      "titulo": "¿Hasta dónde debemos dejar que la inteligencia artificial decida por nosotros? Esto plantea la UNAM",
+      "fuente": "El Economista",
+      "fecha": "2026-12-06T00:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La UNAM llama a preservar el criterio humano frente a la automatización de servicios y el uso de información personal mediante herramientas tecnológicas.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/debemos-dejar-inteligencia-artificial-decida-esto-plantea-unam-20261205-847382.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "El reto de refrigerar los centros de datos que alimentan a la Inteligencia Artificial",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T23:10:59.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Cada vez que compartimos una fotografía en redes sociales, realizamos una búsqueda en Google o interactuamos con ChatGPT, ponemos en funcionamiento centros de datos remotos que requieren grandes cantidades de energía y generan calor. Según la Agencia Internacional de la…",
+      "url": "https://www.eleconomista.com.mx/tecnologia/reto-refrigerar-centros-datos-alimentan-inteligencia-artificial-20261205-847501.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+      "fuente": "The Verge",
+      "fecha": "2026-12-05T22:46:47.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "¿Vas al Cruz Azul vs Toluca? Esto debes saber sobre el operativo de seguridad en el Estadio Banorte",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T22:24:36.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La SSC desplegará más de 2,000 policías, drones y un helicóptero para garantizar la seguridad de los aficionados; también implementará un dispositivo vial en las inmediaciones del inmueble",
+      "url": "https://www.eleconomista.com.mx/deportes/vas-cruz-azul-vs-toluca-esto-debes-sobre-operativo-seguridad-estadio-banorte-20261205-847497.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Marina y SSPC abaten a 8 presuntos narcos al repeler ataque durante operativo de búsqueda en Sinaloa",
+      "fuente": "El Economista",
+      "fecha": "2026-12-05T21:48:01.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En la sierra de Sinaloa y Durango, elementos del Gabinete de Seguridad localizaron e inhabilitaron dos laboratorios clandestinos.",
+      "url": "https://www.eleconomista.com.mx/politica/marina-sspc-abaten-8-presuntos-narcos-repeler-ataque-operativo-busqueda-sinaloa-20261205-847494.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Mixpanel discloses new security breach impacting customers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-05T20:33:30.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Mistral Vibe: The coding agent for chonky codebases",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-05T15:38:36.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://mistral.ai/products/vibe/ Comments URL: https://news.ycombinator.com/item?id=50774578 Points: 380 # Comments: 131",
+      "url": "https://mistral.ai/products/vibe",
+      "tambien_en": [],
+      "relevancia": 4
+    }
+  ]
+}
