@@ -175,6 +175,8 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente
 - **Hecho cuando:** lecciones 06 a 09 del camino de ML de `docs/RUTA.md` (clasificación, árboles y ensambles, scikit-learn, cálculo para ML) en `src/content/ruta/ml/`, con los datos de `public/datos/ml/` u otros datos abiertos reales y chicos guardados en el repo con su fuente. Usa el árbol de decisión y el perceptrón existentes. Una matriz de confusión interactiva (precisión, exhaustividad) con lógica y prueba.
 
+Gemini: sin tareas pendientes
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
