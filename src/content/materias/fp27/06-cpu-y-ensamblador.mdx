@@ -21,6 +21,13 @@ import { CicloFetchExecute } from '../../../componentes/interactivos/ciclo-fetch
 
 Cuando compilas un programa en C o Rust, no se ejecuta texto: el compilador traduce cada línea a **instrucciones de máquina** (números binarios) que viven en la misma memoria RAM que tus datos. Esa es la idea central de la **arquitectura de von Neumann**.
 
+
+<Imagen
+  src="/imagenes/fp27/06-microprocesador-die.webp"
+  alt="Fotografía macro del circuito integrado interno (die) de un microprocesador con sus pistas metálicas y bloques de lógica"
+  credito="Pauli Rautakorpi · Wikimedia Commons (CC BY 3.0)"
+/>
+
 ## Conjunto de instrucciones (ISA) y RISC-V
 
 La **ISA** (*Instruction Set Architecture*) es el contrato entre el software y el hardware: qué registros existen y qué instrucciones entiende el CPU. En **RISC-V** (una arquitectura abierta y limpia), las instrucciones siguen un formato regular de carga y almacenamiento (*load/store*): la ALU solo opera sobre registros rápidos, y para tocar RAM usa `lw` (cargar) y `sw` (guardar).
