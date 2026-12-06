@@ -1,0 +1,101 @@
+---
+titulo: "Estadística y probabilidad para Machine Learning"
+ruta: ml
+orden: 2
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - Distinguir cuándo usar media frente a mediana en distribuciones sesgadas.
+  - Interpretar varianza y desviación estándar como medida de dispersión.
+  - Aplicar probabilidad condicional y el teorema de Bayes a ejemplos de clasificación.
+fuentes:
+  - titulo: "Estadística y probabilidad"
+    autor: "Khan Academy en español"
+    url: "https://es.khanacademy.org/math/statistics-probability"
+  - titulo: "Censo de Población y Vivienda 2020"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+---
+
+En los 11 municipios de Aguascalientes (INEGI 2020), la **media** de población municipal es de ~129,600 habitantes, pero 9 de los 11 municipios tienen menos de 62,000 habitantes y la **mediana** es 51,536 (Asientos). Un solo valor extremo —la capital, con 948,990 habitantes— jala la media hacia arriba.
+
+## Media, mediana y dispersión
+
+- **Media:** promedio aritmético; sensible a valores extremos (*outliers*).
+- **Mediana:** valor central al ordenar los datos; mucho más representativa en distribuciones sesgadas (como poblaciones, salarios o precios de vivienda).
+- **Varianza y desviación estándar:** miden qué tan alejados están los datos respecto a la media. Dos conjuntos pueden tener la misma media y comportamientos opuestos si uno tiene desviación pequeña y el otro enorme.
+
+<Clave>Antes de resumir una variable numérica con la media, revisa si tiene cola larga o valores extremos; si los tiene, reporta también la mediana y percentiles.</Clave>
+
+## Probabilidad condicional y regla de Bayes
+
+En clasificación de ML casi siempre preguntamos: *"Dado que un correo contiene estas palabras (`E`), ¿cuál es la probabilidad de que sea spam (`H`)?"*. Eso es **probabilidad condicional** `P(H | E)`:
+
+`P(H | E) = P(E | H) × P(H) / P(E)`
+
+La **tasa base** `P(H)` importa muchísimo: si un fraude ocurre solo en 1 de cada 1,000 transacciones, un detector con 5% de falsos positivos marcará muchas más operaciones legítimas que fraudes reales.
+
+<Cuidado>Ignorar la tasa base en eventos raros (fraude, enfermedades poco comunes, intrusiones) lleva a sobreestimar el rendimiento de un modelo.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={["La media", "La mediana", "La suma total"]}
+  correcta={1}
+  explicacion={[
+    "La media se distorsiona fuertemente con un municipio mucho más grande que los demás.",
+    "Correcto: la mediana resiste valores extremos y refleja mejor el municipio típico.",
+    "La suma total da la población estatal, no un valor típico municipal.",
+  ]}
+>
+  En los 11 municipios de Aguascalientes (donde la capital concentra dos tercios de la población), ¿qué medida describe mejor el tamaño de un municipio típico?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Qué tan dispersos están los datos alrededor de la media",
+    "El valor más frecuente de la tabla",
+    "El número total de filas del archivo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una desviación estándar alta indica datos muy separados del promedio.",
+    "El valor más frecuente es la moda.",
+    "El número de filas es el tamaño de muestra n.",
+  ]}
+>
+  ¿Qué mide la desviación estándar de una variable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "La tasa base (qué tan raro es el evento en la población)",
+    "El color de la gráfica",
+    "El orden alfabético de las columnas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: según Bayes, la probabilidad previa P(H) impacta directamente cuántos falsos positivos aparecen.",
+    "La visualización no cambia la probabilidad matemática.",
+    "El orden de columnas no afecta P(H | E).",
+  ]}
+>
+  Al evaluar una alerta de fraude en transacciones bancarias, ¿qué factor suele olvidarse y dispara los falsos positivos?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué la mediana resiste outliers?", reverso: "Porque depende solo de la posición central al ordenar, no de la magnitud de los extremos." },
+  { frente: "¿Qué relación hay entre varianza y desviación estándar?", reverso: "La desviación estándar es la raíz cuadrada de la varianza y está en las mismas unidades que los datos." },
+  { frente: "¿Qué significa P(A | B)?", reverso: "La probabilidad de que ocurra A sabiendo que ya ocurrió B." },
+  { frente: "¿Por qué importa la tasa base en Bayes?", reverso: "Porque cuando un evento es muy raro, incluso un detector con pocos falsos positivos puede generar más falsas alarmas que casos reales." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Khan Academy" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://es.khanacademy.org/math/statistics-probability">
+  Curso gratuito de Estadística y Probabilidad en español
+</Recurso>
+<Recurso tipo="datos" proveedor="INEGI" gratis certificado="sin certificado" duracion="Datos abiertos" idioma="español" url="https://www.inegi.org.mx/programas/ccpv/2020/">
+  Datos abiertos del Censo 2020 (INEGI)
+</Recurso>

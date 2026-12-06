@@ -1,0 +1,107 @@
+---
+titulo: "Regresión lineal: función de pérdida, MSE y gradiente"
+ruta: ml
+orden: 5
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Ajustar una recta y = mx + b midiendo el error cuadrático medio (MSE).
+  - Explicar la diferencia entre solución cerrada (mínimos cuadrados) y descenso de gradiente.
+  - Interpretar pendiente e intercepto sobre datos reales de población y vivienda del INEGI.
+fuentes:
+  - titulo: "Machine Learning Crash Course (Linear Regression)"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+  - titulo: "Getting Started with scikit-learn"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/getting_started.html"
+---
+import { RegresionLineal } from '../../../componentes/interactivos/regresion-lineal/RegresionLineal';
+
+En los datos del INEGI para Aguascalientes (`censo-aguascalientes-2020.csv`), cuando un municipio tiene más viviendas habitadas, su población crece casi en proporción directa (entre 3.6 y 4.3 personas por vivienda según el municipio; la recta de mínimos cuadrados sobre los 11 municipios da una pendiente de unas 3.5 personas por vivienda, porque la capital pesa mucho). La **regresión lineal** captura exactamente esa relación con una recta `ŷ = m·x + b`.
+
+## Medir qué tan buena es una recta (MSE)
+
+Para cada dato real `y` y su predicción `ŷ`, el error vertical (*residual*) es `y - ŷ`. El **Error Cuadrático Medio (MSE)** eleva cada error al cuadrado (para que positivos y negativos no se cancelen y para castigar más los errores grandes) y calcula su promedio.
+
+## Ajusta la recta a mano y compárala con el óptimo
+
+Mueve los deslizadores de **pendiente (`m`)** e **intercepto (`b`)** para reducir las líneas de error verticales y luego pulsa **Ajuste óptimo** para ver la solución de mínimos cuadrados.
+
+<RegresionLineal client:visible />
+
+## Mínimos cuadrados frente a descenso de gradiente
+
+- **Mínimos cuadrados (solución cerrada):** calcula el mínimo exacto de la parábola del MSE con una fórmula directa; ideal para tablas pequeñas.
+- **Descenso de gradiente:** empieza con parámetros arbitrarios y da pasos pequeños en la dirección contraria a la derivada de la pérdida (`m ← m - α · ∂MSE/∂m`). Escala a millones de filas y es el motor que entrena redes neuronales profundas.
+
+<Clave>Todo entrenamiento en aprendizaje supervisado sigue tres piezas: un **modelo** (`ŷ = mx + b`), una **función de pérdida** (MSE) y un **algoritmo de optimización** (mínimos cuadrados o descenso de gradiente).</Clave>
+
+<Cuidado>Si la tasa de aprendizaje `α` del descenso de gradiente es demasiado grande, los pasos rebotan y el error diverge en lugar de bajar.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Para que los errores positivos y negativos no se cancelen y castigar más los errores grandes",
+    "Para hacer que el MSE siempre sea negativo",
+    "Para eliminar el intercepto b de la ecuación",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: además, el cuadrado produce una función suave y derivable para descenso de gradiente.",
+    "Al elevar al cuadrado el MSE siempre es mayor o igual a 0.",
+    "El intercepto b sigue formando parte de la predicción.",
+  ]}
+>
+  ¿Por qué el Error Cuadrático Medio (MSE) eleva cada error `(y - ŷ)` al cuadrado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El cambio esperado en y por cada unidad adicional en x",
+    "El valor de y cuando x vale 0",
+    "El número de datos del conjunto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: en el ejemplo de INEGI, la pendiente aproxima cuántas personas hay por cada vivienda adicional.",
+    "Ese es el intercepto b.",
+    "El número de datos es n, no la pendiente.",
+  ]}
+>
+  En una regresión lineal `ŷ = m·x + b`, ¿qué representa la pendiente `m`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Converge instantáneamente en un paso",
+    "Puede pasarse del mínimo, oscilar y divergir",
+    "Se convierte automáticamente en un árbol de decisión",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un paso demasiado grande suele saltar al otro lado del valle de pérdida.",
+    "Correcto: elegir una tasa de aprendizaje adecuada es clave en optimización.",
+    "La tasa de aprendizaje no cambia el tipo de modelo.",
+  ]}
+>
+  ¿Qué ocurre en el descenso de gradiente si eliges una tasa de aprendizaje (`α`) demasiado grande?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un residual en regresión lineal?", reverso: "La diferencia vertical (y - ŷ) entre el valor real observado y el valor predicho por la recta." },
+  { frente: "¿Qué es la función de pérdida MSE?", reverso: "El promedio de los cuadrados de los errores: (1/n) Σ (y - ŷ)²." },
+  { frente: "¿En qué dirección mueve los pesos el descenso de gradiente?", reverso: "En la dirección negativa del gradiente (cuesta abajo en la curva de error)." },
+  { frente: "¿Cuándo preferir descenso de gradiente sobre la fórmula cerrada?", reverso: "Cuando hay millones de ejemplos o miles de variables donde invertir matrices es muy costoso." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Google Developers" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course">
+  Módulo de Regresión Lineal y Descenso de Gradiente (Google ML Crash Course)
+</Recurso>
+<Recurso tipo="guia" proveedor="scikit-learn" gratis certificado="sin certificado" duracion="30 min" idioma="inglés" url="https://scikit-learn.org/stable/getting_started.html">
+  Cómo entrenar modelos lineales paso a paso en scikit-learn
+</Recurso>

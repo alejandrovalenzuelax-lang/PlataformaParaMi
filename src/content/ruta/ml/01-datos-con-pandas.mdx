@@ -1,0 +1,109 @@
+---
+titulo: "Datos con pandas: cargar, limpiar y agrupar"
+ruta: ml
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - Cargar un archivo CSV real en un DataFrame de pandas e inspeccionar tipos y nulos.
+  - Filtrar filas, crear columnas derivadas y agrupar métricas sin modificar el archivo original.
+  - Explicar por qué la limpieza de datos consume la mayor parte de un proyecto de ML.
+fuentes:
+  - titulo: "Getting started tutorials (pandas)"
+    autor: "pandas development team"
+    url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+  - titulo: "Censo de Población y Vivienda 2020"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+---
+
+Antes de entrenar cualquier modelo de Machine Learning necesitas entender los datos que le vas a dar. Con datos sucios, duplicados o con tipos mezclados, hasta el algoritmo más moderno aprende basura.
+
+## Tu primer análisis con datos reales del INEGI
+
+En este repositorio guardamos un conjunto pequeño y real de los 11 municipios de Aguascalientes (`public/datos/ml/censo-aguascalientes-2020.csv`, INEGI Censo 2020, descargado el 2026-11-29). Así se carga y analiza con **pandas**:
+
+```python
+import pandas as pd
+
+df = pd.read_csv("censo-aguascalientes-2020.csv", dtype={"clave": str})
+df["personas_por_vivienda"] = df["poblacion"] / df["viviendas_habitadas"]
+
+# Top 3 municipios con más habitantes
+print(df.sort_values("poblacion", ascending=False).head(3))
+```
+
+## Inspeccionar antes de transformar
+
+Cuatro llamadas obligatorias cada vez que abres un CSV nuevo:
+1. `df.shape` y `df.info()`: cuántas filas/columnas hay y qué tipo infirió pandas (por ejemplo, si leyó `"01001"` como número entero y perdió el cero inicial).
+2. `df.isna().sum()`: dónde faltan datos.
+3. `df.describe()`: mínimos, máximos y posibles valores atípicos.
+4. `df.duplicated().sum()`: registros repetidos que inflarían tus métricas.
+
+<Clave>Lee siempre las claves geográficas o códigos postales como texto (`dtype={"clave": str}`) para no perder ceros a la izquierda.</Clave>
+
+<Cuidado>Nunca sobrescribas el archivo CSV crudo al limpiar; guarda un script reproducible que lea el crudo y genere la tabla limpia.</Cuidado>
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Porque ocupa menos memoria RAM",
+    "Porque evita que pandas elimine ceros a la izquierda como en '01001'",
+    "Porque pandas no soporta números enteros",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las cadenas incluso pueden ocupar más memoria que enteros, pero preservan el código exacto.",
+    "Correcto: una clave geográfica es un identificador, no una cantidad aritmética.",
+    "pandas soporta enteros nativamente.",
+  ]}
+>
+  ¿Por qué conviene leer la columna `clave` del INEGI con `dtype={"clave": str}`?
+</Pregunta>
+
+<Pregunta
+  opciones={["df.isna().sum()", "df.sort_values()", "df.head()"]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cuenta exactamente cuántos valores faltantes (NaN) tiene cada columna.",
+    "sort_values ordena filas, no resume nulos.",
+    "head() solo muestra las primeras 5 filas y puede ocultar nulos más abajo.",
+  ]}
+>
+  ¿Qué expresión de pandas muestra cuántos valores faltantes hay en cada columna?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Editar el CSV a mano en Excel y borrar el original",
+    "Conservar el archivo crudo intacto y limpiar mediante un script reproducible",
+    "Eliminar al azar las filas que se vean raras",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Editar a mano impide auditar qué cambió y repetir el proceso con datos nuevos.",
+    "Correcto: la reproducibilidad permite verificar cada transformación.",
+    "Borrar filas sin criterio introduce sesgo en el análisis.",
+  ]}
+>
+  ¿Cuál es la práctica recomendada para limpiar un conjunto de datos?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un DataFrame en pandas?", reverso: "Una tabla bidimensional con columnas tipadas y etiquetas de fila (índice)." },
+  { frente: "¿Qué hace df.info()?", reverso: "Muestra nombres de columnas, conteo de no-nulos y tipos de datos (dtypes)." },
+  { frente: "¿Qué hace df.groupby('region')['poblacion'].sum()?", reverso: "Divide las filas por región y suma la población de cada grupo." },
+  { frente: "¿Por qué no confiar solo en df.head()?", reverso: "Porque errores, nulos o valores atípicos suelen aparecer después de las primeras filas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="guia" proveedor="pandas" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html">
+  Tutoriales oficiales de inicio con pandas
+</Recurso>
+<Recurso tipo="datos" proveedor="INEGI" gratis certificado="sin certificado" duracion="Datos abiertos" idioma="español" url="https://www.inegi.org.mx/programas/ccpv/2020/">
+  Censo de Población y Vivienda 2020 (INEGI)
+</Recurso>
