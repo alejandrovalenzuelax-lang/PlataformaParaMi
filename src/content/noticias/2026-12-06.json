@@ -1,6 +1,106 @@
 {
   "noticias": [
     {
+      "titulo": "Making Open-Source Models Reliable Research Assistants for Mathematicians",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-06T16:04:41.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://hy.tencent.ai/research/hymath?langVersion=en Comments URL: https://news.ycombinator.com/item?id=50784883 Points: 592 # Comments: 224",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "México buscará regular la inteligencia artificial en 2027: ¿qué implicaciones tendría para empresas y escuelas?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-06T15:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La discusión abarcará empresas, escuelas y servicios públicos, en un contexto de creciente adopción de esta tecnología en el país.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/mexico-buscara-regular-inteligencia-artificial-2027-implicaciones-tendria-empresas-escuelas-20261206-847374.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Participa Felifer Macías en el Queretagaming 2026, que reunió a más de 2,000 personas",
+      "fuente": "El Economista",
+      "fecha": "2026-12-06T19:26:20.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El presidente municipal de Querétaro, Felifer Macías, participó en la tercera edición del Queretagaming 2026, un encuentro que reunió a más de dos mil personas en el Centro de Innovación y Tecnología Creativa BLOQUE, en torno a los videojuegos, la tecnología y la convivencia de…",
+      "url": "https://www.eleconomista.com.mx/politica/participa-felifer-macias-queretagaming-2026-reunio-2-000-personas-20261206-847543.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Cierra Mara Lezama la puerta a la corrupción y a prácticas irregulares en la propiedad de la tierra con la modernización del Registro Público de la Propiedad en Q.Roo",
+      "fuente": "El Economista",
+      "fecha": "2026-12-06T19:19:22.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Con el uso de la tecnología, en tres años se fortaleció el Registro Público de la Propiedad, se digitalizaron los trámites y se establecieron nuevos controles para verificar la autenticidad de los documentos y acreditar el origen legal de los terrenos.Quintana Roo avanzó 24…",
+      "url": "https://www.eleconomista.com.mx/politica/cierra-mara-lezama-puerta-corrupcion-practicas-irregulares-propiedad-tierra-modernizacion-registro-publico-propiedad-q-roo-20261206-847541.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Apple could build an App Store for AI agents",
+      "fuente": "The Verge",
+      "fecha": "2026-12-06T19:11:59.000Z",
+      "categoria": "ia",
+      "resumen": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg's Mark Gurman…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Principal Financial Group hit by cyberattack, takes systems offline",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-06T18:36:49.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "FBI urges automated defenses against AI-powered cyberattacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-06T17:23:14.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these attacks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Edomex ha logrado operativos de seguridad exitosos en coordinación con la Presidenta Sheinbaum: Secretario Horacio Duarte",
+      "fuente": "El Economista",
+      "fecha": "2026-12-06T17:16:37.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El Secretario General de Gobierno agradeció la coordinación con la Fuerzas Armadas y autoridades federales en el combate a la delincuencia.Duarte Olivares resaltó la inversión de más de 100 mil millones de pesos en obras públicas en el Plan Integral Oriente",
+      "url": "https://www.eleconomista.com.mx/politica/edomex-logrado-operativos-seguridad-exitosos-coordinacion-presidenta-sheinbaum-secretario-horacio-duarte-20261206-847533.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "YouTube is demonetizing AI music",
+      "fuente": "The Verge",
+      "fecha": "2026-12-06T16:21:15.000Z",
+      "categoria": "ia",
+      "resumen": "YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It's also launching a new likeness detection tool for…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Monash IVF data breach exposes fertility, patient data",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-06T15:13:25.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
       "titulo": "¿Hasta dónde debemos dejar que la inteligencia artificial decida por nosotros? Esto plantea la UNAM",
       "fuente": "El Economista",
       "fecha": "2026-12-06T00:00:00.000Z",
@@ -59,6 +159,16 @@
       "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers",
       "tambien_en": [],
       "relevancia": 5
+    },
+    {
+      "titulo": "MAI Transcribe 2.5: The new frontier of speech recognition",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-06T04:03:56.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://microsoft.ai/news/mai-transcribe-2-5/ Comments URL: https://news.ycombinator.com/item?id=50780836 Points: 387 # Comments: 117",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5",
+      "tambien_en": [],
+      "relevancia": 4
     },
     {
       "titulo": "Mistral Vibe: The coding agent for chonky codebases",
