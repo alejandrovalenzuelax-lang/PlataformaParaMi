@@ -1,0 +1,182 @@
+---
+titulo: "Propiedad intelectual, licencias y software libre"
+materia: FO18
+orden: 7
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - Distinguir entre licencias permisivas (MIT, Apache-2.0), licencias copyleft (GPLv3) y licencias Creative Commons.
+  - Explicar por qué el código público sin licencia explícita no es de uso libre y cómo evitar el plagio de código.
+  - Analizar casos reales como Google v. Oracle y el uso práctico de créditos de licencia en esta plataforma.
+fuentes:
+  - titulo: "Choose an open source license"
+    autor: "GitHub"
+    url: "https://choosealicense.com/"
+  - titulo: "The MIT License & GNU GPLv3"
+    autor: "Open Source Initiative (OSI)"
+    url: "https://opensource.org/licenses"
+  - titulo: "About CC Licenses"
+    autor: "Creative Commons"
+    url: "https://creativecommons.org/share-your-work/cclicenses/"
+  - titulo: "Google LLC v. Oracle America, Inc. (Opinion 18-956)"
+    autor: "Supreme Court of the United States"
+    url: "https://www.supremecourt.gov/opinions/20pdf/18-956_d18f.pdf"
+---
+
+import DecisionEtica from '../../../componentes/interactivos/decision-etica/DecisionEtica.tsx';
+
+Un error muy común al empezar a programar es pensar: «está público en GitHub, así que puedo copiarlo y usarlo donde quiera». Legal y éticamente ocurre justo lo contrario: por defecto, toda obra original (código, texto, imagen o diagrama) está protegida por derechos de autor desde que se crea. Si un repositorio **no tiene archivo `LICENSE`**, en estricto sentido nadie tiene permiso para copiarlo, modificarlo ni redistribuirlo.
+
+## Licencias de software que debes conocer
+
+Las licencias de código abierto otorgan permisos explícitos bajo condiciones claras. Se agrupan en dos grandes familias:
+
+| Familia | Ejemplos | Qué te permite | Qué te exige |
+|---|---|---|---|
+| **Permisivas** | MIT, BSD, Apache-2.0 | Usar, modificar, redistribuir e integrar incluso en software propietario. | Conservar el aviso de copyright y el texto de la licencia (Apache-2.0 añade cláusula de patentes). |
+| **Copyleft** | GPLv3, AGPLv3 | Usar, estudiar, modificar y redistribuir libremente. | Si distribuyes una obra derivada, debes compartir su código fuente bajo la **misma licencia** (no puedes cerrarlo). |
+
+## Licencias para documentación, imágenes y diagramas: Creative Commons
+
+Para recursos no-código (como fotografías, ilustraciones o textos educativos), se usan licencias **Creative Commons (CC)**:
+
+- **CC0 1.0:** dedicación al dominio público (sin restricciones).
+- **CC BY 4.0:** libre uso y adaptación **dando crédito** al autor original.
+- **CC BY-SA 4.0:** exige crédito y que las obras derivadas mantengan la misma licencia (*ShareAlike*).
+- **CC BY-NC:** prohíbe uso comercial.
+
+En esta misma plataforma, cada imagen y diagrama SVG tiene su registro de autor, licencia y origen en `public/imagenes/creditos.json` precisamente para cumplir con el principio ACM 1.5 (respetar el trabajo creativo y dar crédito adecuado).
+
+<Clave>
+  «Código abierto» no significa «sin reglas». Respetar la licencia y conservar los avisos de autoría es el contrato social que hace posible que existan miles de bibliotecas gratuitas.
+</Clave>
+
+## Un caso real emblemático: *Google v. Oracle* (2021)
+
+Durante más de una década, Oracle demandó a Google por copiar unas 11 500 líneas de declaraciones de interfaz (APIs) de Java SE para construir Android, aunque Google escribió desde cero su propia implementación interna. En abril de 2021, la Suprema Corte de Estados Unidos resolvió que copiar únicamente esas declaraciones de interfaz para permitir interoperabilidad de programadores constituía **uso justo (*fair use*)**. El caso dejó clara la diferencia entre reutilizar una interfaz estándar para interoperar y copiar directamente el código fuente de implementación de otra empresa sin permiso.
+
+<Cuidado>
+  Copiar una solución de un sitio de preguntas, de un repositorio o de un compañero sin atribuirla ni verificar su licencia constituye plagio de código. En un trabajo profesional puede generar litigios; en la universidad, sanciones académicas graves.
+</Cuidado>
+
+## Ponlo a prueba: código GPL en producto cerrado
+
+Revisa qué ocurre si en una revisión de código alguien propone copiar archivos GPLv3 sin sus encabezados dentro de una aplicación comercial cerrada.
+
+<DecisionEtica client:visible escenarioId="licencia" />
+
+## Practica con decisiones reales
+
+<Pregunta
+  opciones={[
+    'Es de dominio público y puedes copiarlo libremente en cualquier proyecto.',
+    'Está protegido por derechos de autor por defecto: sin licencia explícita no tienes permiso para copiarlo ni redistribuirlo.',
+    'Automáticamente tiene licencia MIT por estar alojado en GitHub.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La visibilidad pública no equivale a renunciar a los derechos de autor.',
+    'Correcto: sin un archivo LICENSE, todos los derechos quedan reservados al autor.',
+    'GitHub no asigna licencias automáticas; el autor debe elegir y publicar una.',
+  ]}
+>
+  Encuentras una biblioteca útil en un repositorio público de internet, pero no incluye ningún archivo de licencia. ¿Qué puedes asumir?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'MIT, porque solo exige conservar el aviso de copyright y la licencia.',
+    'GPLv3, porque obliga a que las obras derivadas distribuidas también liberen su código bajo GPLv3.',
+    'CC0, porque elimina cualquier condición.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'MIT es permisiva: permite integrar el código en productos propietarios.',
+    'Correcto: GPLv3 es una licencia copyleft fuerte diseñada para que las derivaciones distribuidas sigan siendo software libre.',
+    'CC0 dedica la obra al dominio público sin condiciones de reciprocidad.',
+  ]}
+>
+  Si publicas una herramienta de software libre y quieres garantizar que cualquiera que distribuya una versión modificada también tenga que compartir sus mejoras como software libre, ¿qué licencia encaja mejor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar la imagen sin mencionar al autor porque era gratuita.',
+    'Incluir el nombre del autor, la licencia y el enlace al origen (como en creditos.json).',
+    'Recortar la marca de agua y subirla como propia.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Gratuita no significa sin condiciones: la cláusula BY exige atribución.',
+    'Correcto: cumple con la licencia CC BY 4.0 y con el principio ACM 1.5.',
+    'Eliminar créditos viola la licencia y constituye infracción de derechos de autor.',
+  ]}
+>
+  Descargas una fotografía de un microprocesador publicada bajo licencia CC BY 4.0 para una presentación técnica. ¿Qué debes hacer para usarla correctamente?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-07-1',
+      frente: '¿Qué diferencia una licencia permisiva (MIT) de una copyleft (GPLv3)?',
+      reverso: 'La permisiva permite integrar el código en software propietario conservando el aviso de copyright; la copyleft exige que las obras derivadas distribuidas mantengan la misma licencia libre.',
+    },
+    {
+      id: 'fo18-07-2',
+      frente: '¿Qué pasa si un repositorio público no tiene archivo LICENSE?',
+      reverso: 'Todos los derechos quedan reservados por defecto; no existe permiso legal para copiar, modificar ni redistribuir el código.',
+    },
+    {
+      id: 'fo18-07-3',
+      frente: '¿Qué significa la sigla BY en una licencia Creative Commons (CC BY)?',
+      reverso: 'Atribución: debes dar crédito claro al autor original, indicar la licencia y señalar si hiciste cambios.',
+    },
+    {
+      id: 'fo18-07-4',
+      frente: '¿Qué resolvió la Suprema Corte de EE. UU. en Google v. Oracle (2021)?',
+      reverso: 'Que reutilizar únicamente las declaraciones de interfaz (APIs) de Java para interoperabilidad en Android constituyó uso justo (fair use), distinto de copiar código de implementación.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Herramienta interactiva"
+  proveedor="GitHub"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="15 min"
+  idioma="inglés"
+  url="https://choosealicense.com/"
+>
+  Choose a License — comparador claro para elegir la licencia adecuada para un repositorio de software.
+</Recurso>
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="Creative Commons"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="15 min"
+  idioma="inglés"
+  url="https://creativecommons.org/share-your-work/cclicenses/"
+>
+  Guía oficial de licencias Creative Commons para imágenes, textos y materiales educativos.
+</Recurso>
+
+<Recurso
+  tipo="Sentencia oficial"
+  proveedor="Supreme Court of the United States"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="40 min"
+  idioma="inglés"
+  url="https://www.supremecourt.gov/opinions/20pdf/18-956_d18f.pdf"
+>
+  Opinión oficial de Google LLC v. Oracle America, Inc. sobre APIs y uso justo en software.
+</Recurso>

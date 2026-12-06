@@ -1,0 +1,170 @@
+---
+titulo: "Ética en inteligencia artificial: sesgo, explicabilidad y autoría"
+materia: FO18
+orden: 5
+duracion_min: 22
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Identificar cómo el sesgo histórico en los datos produce decisiones discriminatorias en modelos de aprendizaje automático.
+  - Analizar casos documentados como COMPAS (ProPublica) y el estudio de reconocimiento facial del NIST.
+  - Aplicar criterios de explicabilidad, supervisión humana y uso honesto de la IA generativa.
+fuentes:
+  - titulo: "Machine Bias"
+    autor: "ProPublica"
+    url: "https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing"
+  - titulo: "NIST Study Evaluates Effects of Race, Age, Sex on Face Recognition Software"
+    autor: "National Institute of Standards and Technology (NIST)"
+    url: "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software"
+  - titulo: "AI Risk Management Framework (AI RMF)"
+    autor: "NIST"
+    url: "https://www.nist.gov/itl/ai-risk-management-framework"
+---
+
+import DecisionEtica from '../../../componentes/interactivos/decision-etica/DecisionEtica.tsx';
+
+Un mito frecuente en tecnología es que «los algoritmos son objetivos porque solo hacen matemáticas». En realidad, un modelo de aprendizaje automático aprende patrones de datos generados por sociedades humanas, con sus desigualdades, errores de medición y decisiones históricas. Si esos datos están sesgados, el modelo no elimina el sesgo: lo automatiza a gran escala.
+
+## Dos casos reales y documentados
+
+### 1. COMPAS y las predicciones de reincidencia (ProPublica, 2016)
+
+ProPublica analizó más de 7 000 evaluaciones de riesgo generadas por el sistema propietario COMPAS, usado en tribunales de Estados Unidos para estimar la probabilidad de que una persona reincidiera. Aunque el modelo no incluía explícitamente la raza como variable de entrada, los resultados mostraron una asimetría fuerte en los errores: acusados afroamericanos que no reincidieron fueron etiquetados como de «alto riesgo» casi al doble de tasa que acusados blancos en la misma situación. Además, al ser un algoritmo propietario cerrado, las personas afectadas no podían auditar cómo se calculó su puntaje.
+
+### 2. Sesgo demográfico en reconocimiento facial (NIST, 2019)
+
+El Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST) evaluó 189 algoritmos comerciales de reconocimiento facial con millones de imágenes. El estudio encontró tasas de falsos positivos entre 10 y 100 veces mayores en rostros de personas asiáticas y afroamericanas que en rostros caucásicos en tareas de coincidencia uno-a-uno, así como mayores errores en mujeres y adultos mayores. Usar un sistema así para control policial o acceso sin auditar sus tasas de error por subgrupo expone a personas inocentes a detenciones erróneas.
+
+<Clave>
+  Quitar una columna sensible (como género o etnia) del conjunto de datos **no elimina el sesgo**: otras variables correlacionadas (*proxies*), como código postal, escuela o redacción, permiten al modelo reconstruir el patrón discriminatorio.
+</Clave>
+
+## Explicabilidad y gestión de riesgos (NIST AI RMF)
+
+El marco **NIST AI RMF** organiza la gobernanza de sistemas de IA en cuatro funciones continuas:
+
+1. **Gobernar (*Govern*):** definir responsabilidades claras antes de entrenar o comprar un modelo.
+2. **Mapear (*Map*):** documentar en qué contexto se usará, quién puede resultar dañado y qué supuestos tienen los datos.
+3. **Medir (*Measure*):** evaluar no solo exactitud global, sino tasas de falsos positivos y falsos negativos desagregadas por grupo.
+4. **Gestionar (*Manage*):** decidir mitigaciones, límites de uso o directamente **no desplegar** el modelo cuando el riesgo es inaceptable.
+
+## IA generativa y autoría
+
+Con herramientas de IA generativa (código, texto, imágenes) surgen tres deberes prácticos:
+
+- **Transparencia:** declarar el uso de herramientas de IA cuando una institución, cliente o política académica lo requiere.
+- **Verificación:** los modelos pueden inventar citas, funciones o vulnerabilidades (*alucinaciones*); la responsabilidad final siempre es de la persona que firma o sube el código.
+- **Privacidad y licencias:** no pegar datos personales, contraseñas ni código propietario en servicios externos sin autorización.
+
+<Cuidado>
+  Una métrica promedio alta (por ejemplo, «92 % de exactitud») puede ocultar un desempeño pésimo en un subgrupo minoritario. Auditar por subgrupos es obligatorio en cualquier sistema que afecte crédito, empleo, salud o justicia.
+</Cuidado>
+
+## Ponlo a prueba: modelo de filtrado de currículums
+
+Evalúa qué decisión tomarías cuando detectas que un modelo de selección de personal penaliza patrones asociados a un género por culpa del historial de contrataciones.
+
+<DecisionEtica client:visible escenarioId="sesgoIa" />
+
+## Practica con decisiones reales
+
+<Pregunta
+  opciones={[
+    'Que basta con eliminar la columna de raza o género para garantizar un modelo justo.',
+    'Que un modelo puede producir tasas de error muy desiguales entre grupos incluso sin usar explícitamente el atributo sensible.',
+    'Que los algoritmos propietarios nunca necesitan auditorías independientes.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Las variables sustitutas (proxies) correlacionadas permiten que el sesgo persista.',
+    'Correcto: el análisis de COMPAS mostró disparidades claras en falsos positivos pese a no incluir la raza directamente, violando la equidad (ACM 1.4).',
+    'Al contrario: la opacidad en decisiones de alto impacto dificulta el derecho a defensa y la rendición de cuentas.',
+  ]}
+>
+  ¿Qué demostró la investigación de ProPublica sobre el sistema COMPAS?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Revisar únicamente la exactitud promedio sobre todo el conjunto de prueba.',
+    'Medir falsos positivos y falsos negativos separados por grupos demográficos y evaluar el impacto del error.',
+    'Aumentar el número de capas de la red neuronal sin revisar los datos.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un promedio alto puede esconder tasas de error inaceptables en grupos menos representados.',
+    'Correcto: el estudio del NIST y el marco NIST AI RMF muestran que auditar métricas desagregadas es indispensable antes de desplegar.',
+    'Más complejidad sin auditar datos suele memorizar o amplificar el sesgo existente.',
+  ]}
+>
+  Antes de usar un sistema de reconocimiento facial para control de acceso o identificación, ¿qué verificación técnica es éticamente indispensable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El proveedor del modelo asume toda la responsabilidad por cualquier fallo en producción.',
+    'Quien revisa, integra y publica el código sigue siendo responsable de verificarlo, probarlo y proteger secretos.',
+    'Si el código fue generado por IA ya no requiere pruebas unitarias ni revisión de seguridad.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Una herramienta no tiene responsabilidad profesional ni legal en tu entrega.',
+    'Correcto: bajo ACM 2.1 (calidad) y 2.5 (evaluación de riesgos), quien integra el código responde por su exactitud y seguridad.',
+    'El código generado por IA puede introducir errores sutiles o vulnerabilidades; requiere las mismas pruebas y revisión que el código escrito a mano.',
+  ]}
+>
+  Al usar un asistente de IA generativa para escribir una función en un proyecto real, ¿quién responde por errores o vulnerabilidades en ese código?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-05-1',
+      frente: '¿Qué es una variable sustituta (proxy) en sesgo algorítmico?',
+      reverso: 'Un dato aparentemente neutral (como código postal o redacción) que correlaciona fuertemente con un atributo protegido y reproduce discriminación aunque se borre la columna sensible.',
+    },
+    {
+      id: 'fo18-05-2',
+      frente: '¿Qué halló el estudio del NIST (2019) sobre reconocimiento facial?',
+      reverso: 'Tasas de falsos positivos entre 10 y 100 veces mayores en ciertos grupos demográficos respecto a otros en algoritmos comerciales.',
+    },
+    {
+      id: 'fo18-05-3',
+      frente: '¿Cuáles son las cuatro funciones del marco NIST AI RMF?',
+      reverso: 'Gobernar (Govern), Mapear (Map), Medir (Measure) y Gestionar (Manage).',
+    },
+    {
+      id: 'fo18-05-4',
+      frente: '¿Por qué no basta la exactitud global para validar un modelo que afecta personas?',
+      reverso: 'Porque un promedio alto puede ocultar tasas graves de falsos positivos o falsos negativos en grupos minoritarios.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Investigación periodística"
+  proveedor="ProPublica"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing"
+>
+  Machine Bias — investigación documentada sobre el sistema COMPAS y disparidades de error algorítmico.
+</Recurso>
+
+<Recurso
+  tipo="Marco técnico"
+  proveedor="NIST"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://www.nist.gov/itl/ai-risk-management-framework"
+>
+  NIST AI Risk Management Framework — guía práctica para identificar, medir y gestionar riesgos en sistemas de IA.
+</Recurso>
