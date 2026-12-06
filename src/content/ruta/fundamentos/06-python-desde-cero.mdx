@@ -1,0 +1,193 @@
+---
+titulo: "Python desde cero: tipos, colecciones, funciones y archivos"
+ruta: fundamentos
+orden: 6
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - Elegir la estructura de datos adecuada en Python (list, tuple, dict, set) según el problema.
+  - Escribir funciones claras con anotaciones de tipo y sin efectos secundarios inesperados.
+  - Leer y escribir archivos de texto y JSON de forma segura usando administradores de contexto (with) y módulos estándar.
+fuentes:
+  - titulo: "El tutorial de Python (versión en español)"
+    autor: "Python Software Foundation"
+    url: "https://docs.python.org/es/3/tutorial/"
+  - titulo: "Python Track — Ejercicios prácticos con pruebas"
+    autor: "Exercism"
+    url: "https://exercism.org/tracks/python"
+---
+
+Python es la navaja suiza de la ingeniería moderna: te sirve para automatizar tareas en la terminal, analizar datos abiertos del INEGI en `FO19`, entrenar modelos de Machine Learning en la etapa 2 y escribir scripts rápidos de ciberseguridad. Dominar bien sus fundamentos evita horas de errores innecesarios.
+
+## Tipos básicos y las cuatro colecciones esenciales
+
+Además de `int`, `float`, `str` y `bool`, casi todo programa en Python gira alrededor de cuatro colecciones integradas:
+
+| Colección | Sintaxis | Ordenada / Mutable | Cuándo usarla |
+|---|---|---|---|
+| **Lista (`list`)** | `[10, 20, 30]` | Sí / Sí | Secuencias que crecen, se ordenan o cambian. |
+| **Tupla (`tuple`)** | `(21.88, -102.29)` | Sí / No | Registros fijos e inmutables (coordenadas, pares clave-valor). |
+| **Diccionario (`dict`)** | `{"clave": "FO18"}` | Sí / Sí | Búsqueda instantánea por clave (`O(1)` promedio). |
+| **Conjunto (`set`)** | `{"git", "python"}` | No / Sí | Eliminar duplicados y comprobar pertenencia rápida (`x in s`). |
+
+## Funciones limpias y listas por comprensión
+
+Una función buena recibe datos explícitos, hace una tarea clara y devuelve un resultado en lugar de modificar variables globales:
+
+```python
+def promedio_aprobados(calificaciones: list[float], minimo: float = 7.0) -> float:
+    aprobadas = [c for c in calificaciones if c >= minimo]
+    if not aprobadas:
+        return 0.0
+    return sum(aprobadas) / len(aprobadas)
+```
+
+Fíjate en dos hábitos útiles desde el día uno:
+
+1. **Anotaciones de tipo (`list[float] -> float`):** documentan el contrato de la función para ti y para tu editor.
+2. **Compresiones legibles:** `[c for c in calificaciones if c >= minimo]` reemplaza bucles repetitivos de filtrado y transformación en una línea clara.
+
+## Archivos y módulos de la biblioteca estándar
+
+Para leer o escribir archivos usa siempre `with open(..., encoding="utf-8")`: garantiza que el archivo se cierre automáticamente incluso si ocurre una excepción.
+
+```python
+import json
+from pathlib import Path
+
+ruta = Path("resumen.json")
+datos = {"materia": "Fundamentos", "completadas": 6}
+ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+
+cargado = json.loads(ruta.read_text(encoding="utf-8"))
+print(cargado["materia"])
+```
+
+<Clave>
+  La biblioteca estándar de Python (`pathlib`, `json`, `csv`, `collections`, `statistics`, `unittest`) resuelve la mayoría de tareas prácticas sin instalar paquetes externos.
+</Clave>
+
+<Cuidado>
+  Nunca uses una lista o diccionario mutable como valor por defecto de un parámetro (`def agregar(item, lista=[]):`). En Python ese valor por defecto se crea **una sola vez** al definir la función y se comparte entre todas las llamadas. Usa `lista: list[str] | None = None` y crea la lista dentro.
+</Cuidado>
+
+## Ejercicio práctico en Python
+
+Guarda este script como `contador_palabras.py` y ejecútalo con `python contador_palabras.py` (o `python3 contador_palabras.py`):
+
+```python
+from collections import Counter
+
+texto = "python sirve para datos python sirve para web y seguridad"
+palabras = texto.lower().split()
+conteo = Counter(palabras)
+
+for palabra, veces in conteo.most_common(3):
+    print(f"{palabra}: {veces}")
+```
+
+Modifícalo para leer el texto desde un archivo `.txt` con `Path("entrada.txt").read_text(encoding="utf-8")` y guardar el resultado en `conteo.json`.
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Una lista (list) recorrida con un bucle cada vez.',
+    'Un conjunto (set) o diccionario (dict), que buscan por hash en tiempo promedio O(1).',
+    'Una cadena de texto separada por comas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Buscar x in lista recorre elementos uno por uno (O(n)), lo que se vuelve lento con muchos datos.',
+    'Correcto: set y dict usan tablas hash internas, ofreciendo pertenencia y búsqueda en tiempo promedio constante.',
+    'Buscar subcadenas en texto es lineal y propenso a falsos positivos parciales.',
+  ]}
+>
+  Si tienes 100 000 identificadores únicos y necesitas comprobar miles de veces si un identificador existe, ¿qué estructura de Python es más adecuada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque hace que el archivo ocupe la mitad de espacio en disco.',
+    'Porque garantiza que el archivo se cierre automáticamente al salir del bloque, incluso si ocurre un error.',
+    'Porque solo así Python permite leer caracteres ASCII.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El bloque with no comprime archivos.',
+    'Correcto: el administrador de contexto asegura la liberación del descriptor de archivo ante excepciones.',
+    'La codificación se controla con encoding="utf-8", independiente de with.',
+  ]}
+>
+  ¿Por qué se recomienda abrir archivos con `with open(...)` en Python?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque Python no permite listas dentro de funciones.',
+    'Porque el objeto lista se crea una sola vez al definir la función y conserva elementos entre llamadas distintas.',
+    'Porque genera un error de sintaxis al compilar.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Las listas se usan libremente dentro de funciones.',
+    'Correcto: los valores por defecto mutables se evalúan una vez; usa None y crea una lista nueva dentro de la función.',
+    'Es sintácticamente válido, lo que vuelve este error aún más tramposo.',
+  ]}
+>
+  ¿Por qué es un error clásico escribir `def agregar(x, items=[]):` en Python?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-06-1',
+      frente: '¿Qué diferencia a una lista (list) de una tupla (tuple) en Python?',
+      reverso: 'La lista es mutable (puedes añadir, quitar o cambiar elementos); la tupla es inmutable y puede usarse como clave de diccionario.',
+    },
+    {
+      id: 'fund-06-2',
+      frente: '¿Cómo se evita el bug de argumentos por defecto mutables en Python?',
+      reverso: 'Usando None como valor por defecto y creando la lista o diccionario nuevo dentro de la función si es None.',
+    },
+    {
+      id: 'fund-06-3',
+      frente: '¿Para qué sirve el módulo estándar pathlib?',
+      reverso: 'Para manipular rutas de archivos de forma portable entre Windows, Linux y macOS, y leer/escribir archivos limpiamente.',
+    },
+    {
+      id: 'fund-06-4',
+      frente: '¿Por qué conviene especificar encoding="utf-8" al abrir archivos de texto en Python?',
+      reverso: 'Para evitar errores con acentos y la letra ñ entre sistemas operativos con codificaciones por defecto distintas (como Windows).',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Python"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="4 h"
+  idioma="español"
+  url="https://docs.python.org/es/3/tutorial/"
+>
+  El tutorial oficial de Python en español — la referencia más confiable y actualizada del lenguaje.
+</Recurso>
+
+<Recurso
+  tipo="Práctica guiada"
+  proveedor="Exercism"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="6 h"
+  idioma="inglés"
+  url="https://exercism.org/tracks/python"
+>
+  Exercism Python Track — ejercicios progresivos con pruebas automáticas locales y mentoría comunitaria gratuita.
+</Recurso>

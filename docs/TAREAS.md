@@ -104,7 +104,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** una lección por unidad de `docs/temarios/FP25.md` (9 unidades) en `src/content/materias/fp25/`, más su `indice.mdx`, según `GUIA-LECCIONES.md` y en `borrador`. Cada unidad usa como ejemplo real este repo: `docs/VISION.md` y los "Hecho cuando" (requisitos), el recolector de noticias (UML de secuencia), `ARQUITECTURA.md` §9 (decisiones), `EQUIPO.md` (Git, PRs y revisión), Vitest y Playwright (pruebas), `ci.yml` (CI/CD) y `TAREAS.md` (Kanban). Diagramas como SVG propios, sin JS en el cliente.
 
 ### P-19 · Lecciones de fundamentos, etapa 1
-- **Estado:** pendiente · viene de A-05
+- **Estado:** en curso (gemini) · en revisión · viene de A-05
 - **Hecho cuando:** lecciones 01 a 07 del camino de fundamentos de `docs/RUTA.md` en `src/content/ruta/fundamentos/` (terminal, Git, lógica, conjuntos y grafos, aritmética modular, Python, pensar como programador), con `ruta: fundamentos` y el `orden` de RUTA.md, ejercicios para hacer en la terminal o en Python y los recursos de RUTA.md comprobados.
 
 ## Gemini — diseño, interactivos y contenido visual

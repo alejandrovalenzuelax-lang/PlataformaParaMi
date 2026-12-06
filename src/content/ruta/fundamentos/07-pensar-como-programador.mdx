@@ -1,0 +1,189 @@
+---
+titulo: "Pensar como programador: descomponer, depurar y probar"
+ruta: fundamentos
+orden: 7
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Descomponer un problema abierto en subproblemas pequeños, casos límite y entradas/salidas claras antes de programar.
+  - Aplicar un método sistemático de depuración (reproducir, aislar, inspeccionar hipótesis) en lugar de cambiar código al azar.
+  - Escribir pruebas simples con assert o unittest en Python para confirmar que una solución funciona y no se rompe después.
+fuentes:
+  - titulo: "CS50x: Introduction to Computer Science"
+    autor: "Harvard University"
+    url: "https://cs50.harvard.edu/x/"
+  - titulo: "El tutorial de Python — Errores, excepciones y pruebas"
+    autor: "Python Software Foundation"
+    url: "https://docs.python.org/es/3/tutorial/"
+---
+
+Aprender la sintaxis de un lenguaje toma semanas; aprender a resolver problemas nuevos sin quedarte bloqueado frente a la pantalla en blanco es la habilidad que sirve en **todas** las materias de la carrera. Pensar como programador significa convertir un problema difuso en pasos verificables.
+
+## Paso 1: Entender y descomponer antes de teclear
+
+Antes de escribir la primera línea de código, responde cuatro preguntas en papel o en un comentario:
+
+1. **Entradas y salidas:** ¿qué recibe exactamente mi función y qué debe devolver?
+2. **Ejemplo a mano:** resuelve un caso pequeño tú mismo; si no puedes resolverlo a mano, todavía no puedes programarlo.
+3. **Casos límite (*edge cases*):** ¿qué pasa con una lista vacía, un cero, un número negativo, acentos o datos repetidos?
+4. **División en piezas:** separa lectura/formato de la lógica principal en funciones cortas.
+
+## Paso 2: Depurar con método científico (no por ensayo y error)
+
+Cuando un programa falla, el impulso novato es cambiar tres líneas al azar esperando que compile. El método profesional es científico:
+
+1. **Lee el error completo (*traceback*):** la última línea dice **qué** falló y las líneas anteriores dicen **en qué archivo y línea**.
+2. **Reproduce el fallo con el caso más chico posible:** reduce una entrada de 1 000 filas a las 2 filas que disparan el error.
+3. **Formula una hipótesis:** «creo que `indice` se pasa de rango cuando la lista tiene un solo elemento».
+4. **Inspecciona el estado real:** usa `print(f"{variable=}")` o el depurador (`breakpoint()` en Python) para confirmar o refutar tu hipótesis.
+5. **Corrige la causa raíz y convierte el caso que falló en una prueba permanente.**
+
+<Clave>
+  Explicar el problema en voz alta paso a paso (técnica del «patito de hule» o *rubber duck debugging*) te obliga a verificar cada suposición oculta; muchas veces encuentras el error a mitad de la explicación.
+</Clave>
+
+## Paso 3: Pruebas simples que te ahorran horas
+
+No necesitas un framework complejo para probar tus scripts de la universidad. Python trae `assert` y `unittest` incorporados:
+
+```python
+def normalizar_correo(correo: str) -> str:
+    return correo.strip().lower()
+
+assert normalizar_correo("  Ana@Ejemplo.MX \n") == "ana@ejemplo.mx"
+assert normalizar_correo("") == ""
+print("Todas las pruebas pasaron")
+```
+
+Cada vez que arregles un error, agrega un `assert` con ese caso exacto. Así construyes tu propia red de seguridad contra regresiones.
+
+<Cuidado>
+  Un error sutil es silenciar excepciones con `except Exception: pass`. Ocultar un fallo hace que el programa siga corriendo con datos corruptos y te esconde la pista exacta que necesitabas para arreglarlo.
+</Cuidado>
+
+## Ejercicio práctico en Python
+
+La siguiente función intenta devolver el segundo número más grande de una lista, pero tiene **dos errores** en casos límite (listas con duplicados y listas con números negativos):
+
+```python
+def segundo_mayor(numeros: list[int]) -> int:
+    mayor = 0
+    segundo = 0
+    for n in numeros:
+        if n > mayor:
+            segundo = mayor
+            mayor = n
+        elif n > segundo:
+            segundo = n
+    return segundo
+```
+
+Tu reto en Python:
+
+1. Escribe pruebas con `assert` para `[3, 7, 7, 2]` (debe devolver `3`) y `[-10, -3, -5]` (debe devolver `-5`), y observa cómo fallan.
+2. Reescribe `segundo_mayor` usando un conjunto de valores únicos (`sorted(set(numeros))`) y lanza `ValueError` si hay menos de dos valores distintos.
+3. Ejecuta tus `assert` y confirma que todos pasen.
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Empezar a escribir código de inmediato y ver qué pasa.',
+    'Definir entradas/salidas, resolver un ejemplo pequeño a mano y listar casos límite antes de programar.',
+    'Buscar una librería externa gigante para no pensar el algoritmo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Programar sin entender bien las entradas y casos límite suele producir soluciones llenas de parches.',
+    'Correcto: descomponer y probar a mano un ejemplo chico aclara la lógica y revela casos límite temprano.',
+    'Las librerías ayudan, pero no reemplazan entender el problema.',
+  ]}
+>
+  ¿Cuál es el primer paso recomendado antes de escribir código para un problema nuevo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cambiar varias líneas distintas al azar hasta que desaparezca el error.',
+    'Leer el traceback completo, reproducir el fallo con un caso mínimo e inspeccionar las variables reales.',
+    'Envolver todo el programa en try / except: pass para que no muestre errores.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Cambiar código al azar puede introducir errores nuevos sin resolver la causa raíz.',
+    'Correcto: aislar un caso mínimo e inspeccionar el estado real convierte la depuración en un proceso rápido y predecible.',
+    'Silenciar excepciones oculta fallos reales y corrompe resultados.',
+  ]}
+>
+  ¿Qué enfoque es más efectivo cuando aparece un error inesperado en tu programa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Para asegurar que ese mismo error no vuelva a reaparecer silenciosamente en futuros cambios (regresión).',
+    'Para hacer el archivo fuente más largo.',
+    'Porque Python exige al menos un assert en cada función.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: cada bug corregido convertido en prueba (prueba de regresión) fortalece permanentemente tu código.',
+    'El objetivo es confiabilidad, no longitud.',
+    'Python no exige asserts, pero usarlos vuelve tus scripts verificables en un segundo.',
+  ]}
+>
+  ¿Por qué conviene agregar una prueba con el caso exacto que falló justo después de corregir un error?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-07-1',
+      frente: '¿Qué es un caso límite (edge case)?',
+      reverso: 'Una entrada extrema o inusual (lista vacía, cero, negativos, duplicados, texto vacío) donde suelen fallar las implementaciones ingenuas.',
+    },
+    {
+      id: 'fund-07-2',
+      frente: '¿Qué pasos sigue la depuración sistemática?',
+      reverso: 'Leer el error completo, reproducirlo con un caso mínimo, formular una hipótesis, inspeccionar el estado real, corregir la causa raíz y agregar una prueba.',
+    },
+    {
+      id: 'fund-07-3',
+      frente: '¿Para qué sirve breakpoint() en Python?',
+      reverso: 'Detiene la ejecución en esa línea y abre el depurador interactivo (pdb) para inspeccionar variables y avanzar paso a paso.',
+    },
+    {
+      id: 'fund-07-4',
+      frente: '¿Qué es una prueba de regresión?',
+      reverso: 'Una prueba automatizada que verifica que un error ya corregido no vuelva a ocurrir al modificar el código en el futuro.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="Harvard University"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="10 semanas"
+  idioma="inglés"
+  url="https://cs50.harvard.edu/x/"
+>
+  CS50x — curso introductorio de ciencias de la computación enfocado en descomposición de problemas, depuración y pensamiento algorítmico.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Python"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="español"
+  url="https://docs.python.org/es/3/tutorial/"
+>
+  Tutorial oficial de Python — capítulo 8 sobre manejo de errores y excepciones.
+</Recurso>

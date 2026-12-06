@@ -1,0 +1,189 @@
+---
+titulo: "Conjuntos, relaciones y grafos para modelar problemas"
+ruta: fundamentos
+orden: 4
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Aplicar operaciones de conjuntos (unión, intersección, diferencia) para modelar datos y consultas SQL.
+  - Identificar propiedades de relaciones (reflexiva, simétrica, transitiva) y su uso en equivalencias y órdenes.
+  - Representar un grafo con listas de adyacencia en Python y modelar dependencias o redes reales.
+fuentes:
+  - titulo: "Mathematics for Computer Science (6.042J)"
+    autor: "MIT OpenCourseWare"
+    url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+  - titulo: "Python Official Tutorial — Estructuras de datos (conjuntos y diccionarios)"
+    autor: "Python Software Foundation"
+    url: "https://docs.python.org/es/3/tutorial/"
+---
+
+Detrás de casi cualquier problema real de software hay un conjunto o un grafo disfrazado: el mapa de seriación de tus materias universitarias es un grafo dirigido sin ciclos; las tablas de una base de datos SQL (`FP32`) son relaciones sobre conjuntos; y las rutas de internet o de transporte son grafos con pesos.
+
+## Conjuntos en código y en bases de datos
+
+Un **conjunto** es una colección sin elementos repetidos y sin orden fijo. Sus operaciones básicas aparecen directamente en Python (`set`) y en SQL:
+
+- **Unión (`A ∪ B`, `a | b`):** elementos que están en `A`, en `B`, o en ambos.
+- **Intersección (`A ∩ B`, `a & b`):** elementos comunes a `A` y `B`.
+- **Diferencia (`A \ B`, `a - b`):** elementos que están en `A` pero no en `B`.
+- **Cardinalidad (`|A|`, `len(a)`):** número de elementos del conjunto.
+
+Ejemplo real: si `requeridas` son las tareas necesarias para publicar y `hechas` son las completadas, `requeridas - hechas` te dice exactamente qué falta.
+
+## Relaciones y sus propiedades
+
+Una **relación** vincula elementos de dos conjuntos (como `(estudiante, materia)`). Cuando la relación conecta elementos de un mismo conjunto, tres propiedades clasifican su comportamiento:
+
+- **Reflexiva:** todo elemento se relaciona consigo mismo (`a ≤ a`).
+- **Simétrica:** si `a` se relaciona con `b`, entonces `b` se relaciona con `a` (amistad mutua).
+- **Transitiva:** si `a` se relaciona con `b` y `b` con `c`, entonces `a` se relaciona con `c` (seriación de materias: si `FP25` es requisito de `FP29` y `FP29` de un taller, `FP25` precede al taller).
+
+Una relación reflexiva, simétrica y transitiva forma una **relación de equivalencia** (agrupa elementos en clases disjuntas).
+
+## Grafos: nodos, aristas y listas de adyacencia
+
+Un **grafo** `G = (V, E)` se compone de vértices o nodos `V` y aristas `E` que los conectan:
+
+- **No dirigido:** las conexiones son bidireccionales (calles de doble sentido).
+- **Dirigido (*digrafo*):** las aristas tienen dirección (dependencias entre tareas en `TAREAS.md`, enlaces entre páginas web).
+- **DAG (*Directed Acyclic Graph*):** grafo dirigido sin ciclos; exactamente la estructura de un historial de commits en Git o de un plan de estudios con seriación.
+
+La representación más práctica en programación es la **lista de adyacencia** (un diccionario donde cada nodo apunta a sus vecinos):
+
+```python
+seriacion = {
+    "FP25": ["FP29"],
+    "FP27": ["FP30"],
+    "FP29": ["FI45"],
+    "FP30": [],
+    "FI45": [],
+}
+```
+
+<Clave>
+  Modelar bien el problema como grafo suele resolver la mitad del algoritmo: en cuanto reconoces que buscas «el camino más corto sin pesos» sabes que necesitas búsqueda en anchura (BFS); si buscas «un orden válido de materias», ordenamiento topológico sobre un DAG.
+</Clave>
+
+<Cuidado>
+  Un ciclo en un grafo de dependencias (A depende de B y B depende de A) provoca bloqueos imposibles de resolver tanto en gestores de paquetes como en planes de estudio o colas de tareas.
+</Cuidado>
+
+## Ejercicio práctico en Python
+
+Ejecuta este script en Python para practicar operaciones de conjuntos y recorrer vecinos en un grafo de seriación:
+
+```python
+completadas = {"FP25", "FP26", "FP27"}
+bloque_actual = {"FP25", "FP26", "FP27", "FO18", "FO19", "FA05"}
+
+pendientes = bloque_actual - completadas
+print("Faltan:", sorted(pendientes))
+
+grafo = {"P-01": ["P-02", "P-07"], "P-02": ["P-03", "P-04"], "P-07": ["P-08"]}
+for origen, destinos in grafo.items():
+    print(f"{origen} desbloquea -> {', '.join(destinos)}")
+```
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Unión (A | B).',
+    'Intersección (A & B).',
+    'Diferencia (A - B).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La unión juntaría todas las materias cursadas y requeridas sin distinguir cuáles faltan.',
+    'La intersección devolvería las materias que ya cursaste y además son requeridas.',
+    'Correcto: la diferencia A - B devuelve los elementos presentes en A (requeridas) que todavía no están en B (cursadas).',
+  ]}
+>
+  Si `A` es el conjunto de materias requeridas para titularte y `B` el conjunto de materias que ya aprobaste, ¿qué operación te da exactamente las que te faltan?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Grafo no dirigido completo.',
+    'Grafo dirigido acíclico (DAG).',
+    'Relación simétrica.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En un grafo no dirigido no se distingue qué materia va antes que otra.',
+    'Correcto: las dependencias tienen dirección (A antes que B) y no pueden formar ciclos; eso define un DAG.',
+    'Si fuera simétrica, A sería requisito de B y B requisito de A al mismo tiempo.',
+  ]}
+>
+  ¿Qué estructura modela mejor el historial de commits de Git o las dependencias entre tareas de `docs/TAREAS.md`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un diccionario donde cada nodo mapea a la lista o conjunto de sus nodos vecinos.',
+    'Una cadena de texto con todos los nombres pegados sin separador.',
+    'Un único número entero.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la lista de adyacencia es compacta para grafos dispersos y permite consultar vecinos directamente.',
+    'Sin estructura de pares o vecinos no se pueden consultar conexiones eficientemente.',
+    'Un solo entero no puede almacenar qué nodos están conectados entre sí.',
+  ]}
+>
+  ¿Cómo se implementa normalmente una lista de adyacencia en Python?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-04-1',
+      frente: '¿Qué operadores usa Python para unión, intersección y diferencia de conjuntos (set)?',
+      reverso: 'Unión: | , intersección: & , diferencia: - .',
+    },
+    {
+      id: 'fund-04-2',
+      frente: '¿Qué tres propiedades definen una relación de equivalencia?',
+      reverso: 'Reflexiva (aRa), simétrica (aRb ⇒ bRa) y transitiva (aRb y bRc ⇒ aRc).',
+    },
+    {
+      id: 'fund-04-3',
+      frente: '¿Qué es un DAG (Directed Acyclic Graph)?',
+      reverso: 'Un grafo dirigido sin ciclos; modela dependencias de tareas, seriación de materias e historial de commits en Git.',
+    },
+    {
+      id: 'fund-04-4',
+      frente: '¿Por qué es útil la lista de adyacencia frente a una matriz de adyacencia en grafos grandes con pocas aristas?',
+      reverso: 'Porque usa memoria proporcional a vértices más aristas O(V + E) en lugar de O(V²).',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="MIT OpenCourseWare"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="6 h"
+  idioma="inglés"
+  url="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+>
+  MIT 6.042J — secciones de teoría de conjuntos, relaciones, grafos dirigidos y árboles.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Python"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="español"
+  url="https://docs.python.org/es/3/tutorial/"
+>
+  Tutorial oficial de Python — capítulo 5 sobre conjuntos (`set`) y diccionarios (`dict`).
+</Recurso>

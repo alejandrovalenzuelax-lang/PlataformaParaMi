@@ -1,0 +1,184 @@
+---
+titulo: "Aritmética modular: divisibilidad, primos y base de la criptografía"
+ruta: fundamentos
+orden: 5
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Operar con congruencias módulo n y calcular residuos, divisibilidad y máximo común divisor (algoritmo de Euclides).
+  - Explicar el papel de los números primos y el inverso modular en funciones hash y criptografía moderna.
+  - Implementar en Python exponenciación modular rápida y el algoritmo de Euclides.
+fuentes:
+  - titulo: "Mathematics for Computer Science (6.042J) — Number Theory"
+    autor: "MIT OpenCourseWare"
+    url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+  - titulo: "Python Official Tutorial"
+    autor: "Python Software Foundation"
+    url: "https://docs.python.org/es/3/tutorial/"
+---
+
+Ya usas aritmética modular cada día sin darte cuenta: si son las 22:00 y pasan 5 horas, no son las 27:00 sino las 03:00 (`(22 + 5) mod 24 = 3`). Esa misma «aritmética del reloj» sostiene las tablas hash, los números aleatorios, los códigos de verificación y la criptografía de clave pública (RSA y Diffie-Hellman) que protege cada conexión HTTPS.
+
+## Divisibilidad, módulo y congruencia
+
+Decimos que un entero `a` divide a `b` (`a | b`) si el residuo de dividir `b` entre `a` es cero. Dos enteros `a` y `b` son **congruentes módulo `n`** —escrito `a ≡ b (mod n)`— cuando dejan el mismo residuo al dividirse entre `n` (o equivalentemente, cuando `n` divide a `a - b`).
+
+Propiedad fundamental para programar: puedes reducir módulo `n` **en cada paso** de sumas y multiplicaciones sin alterar el resultado final:
+
+- `(a + b) mod n = ((a mod n) + (b mod n)) mod n`
+- `(a · b) mod n = ((a mod n) · (b mod n)) mod n`
+
+Esto evita desbordamientos numéricos al calcular potencias enormes como `7^1000000 mod 13`.
+
+## Algoritmo de Euclides y números primos
+
+El **máximo común divisor** `mcd(a, b)` es el mayor entero que divide a ambos. El algoritmo de Euclides se basa en una identidad elegante:
+
+```text
+mcd(a, b) = mcd(b, a mod b)   hasta que b = 0
+```
+
+Cuando `mcd(a, n) = 1`, decimos que `a` y `n` son **coprimos**. Solo cuando `a` y `n` son coprimos existe un **inverso modular** `a⁻¹ mod n` tal que `a · a⁻¹ ≡ 1 (mod n)`.
+
+## Por qué esto es la base de la criptografía
+
+En protocolos como RSA y Diffie-Hellman ocurre una asimetría matemática clave:
+
+- **Fácil en un sentido:** multiplicar dos primos gigantes `p · q` o calcular una potencia modular `g^x mod p` toma milisegundos con exponenciación binaria (`pow(base, exp, mod)` en Python).
+- **Muy difícil en sentido inverso:** dado solo el producto `n = p · q` (con cientos de dígitos), factorizarlo o hallar el exponente secreto `x` (logaritmo discreto) es computacionalmente inviable con computadoras clásicas.
+
+<Clave>
+  En Python nunca escribas `(base ** exp) % mod` para exponentes grandes: primero construiría un número gigante en memoria. Usa siempre la función nativa `pow(base, exp, mod)`, que aplica exponenciación modular rápida en tiempo logarítmico `O(log exp)`.
+</Clave>
+
+<Cuidado>
+  Un error común al pasar de Python a C o JavaScript es el residuo de números negativos: en Python `-1 % 5` devuelve `4` (siempre en `[0, n-1]`), mientras en JavaScript `-1 % 5` devuelve `-1`. Para índices circulares en JS usa `((x % n) + n) % n`.
+</Cuidado>
+
+## Ejercicio práctico en Python
+
+Abre Python y prueba el algoritmo de Euclides, el inverso modular y una simulación mini de intercambio de claves Diffie-Hellman:
+
+```python
+def mcd(a: int, b: int) -> int:
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print("mcd(48, 18) =", mcd(48, 18))          # 6
+print("Inverso de 3 mod 11 =", pow(3, -1, 11))  # 4, porque 3*4 = 12 ≡ 1 (mod 11)
+
+# Mini Diffie-Hellman (solo educativo; en producción p tiene cientos de dígitos)
+p, g = 23, 5
+secreto_a, secreto_b = 6, 15
+publica_a = pow(g, secreto_a, p)
+publica_b = pow(g, secreto_b, p)
+clave_compartida_a = pow(publica_b, secreto_a, p)
+clave_compartida_b = pow(publica_a, secreto_b, p)
+assert clave_compartida_a == clave_compartida_b
+print("Clave compartida:", clave_compartida_a)
+```
+
+## Practica
+
+<Pregunta
+  opciones={[
+    '1',
+    '3',
+    '5',
+  ]}
+  correcta={1}
+  explicacion={[
+    '27 = 24 + 3, así que el residuo al dividir entre 12 no es 1.',
+    'Correcto: 27 = 2·12 + 3, por lo que 27 ≡ 3 (mod 12).',
+    '5 sería el residuo de 29 mod 12.',
+  ]}
+>
+  ¿Cuál es el valor de `27 mod 12`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que a sea menor que n.',
+    'Que mcd(a, n) = 1 (es decir, que a y n sean coprimos).',
+    'Que n sea siempre un número par.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Que sea menor no basta: 2 < 4, pero 2 no tiene inverso módulo 4 porque ningún múltiplo de 2 deja residuo 1 al dividirse entre 4.',
+    'Correcto: el inverso modular existe si y solo si a y n no comparten factores mayores que 1.',
+    'Los módulos primos (que son impares salvo el 2) son precisamente los más usados porque todo entero 1..p-1 es coprimo con p.',
+  ]}
+>
+  ¿Qué condición matemática garantiza que exista el inverso modular de `a` módulo `n`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'pow(base, exp, mod) es solo azúcar sintáctico y hace exactamente el mismo cálculo lento que (base ** exp) % mod.',
+    'pow(base, exp, mod) reduce módulo mod en cada paso mediante exponenciación binaria, evitando construir números gigantes.',
+    'pow(base, exp, mod) solo funciona cuando exp es menor que 10.',
+  ]}
+  correcta={1}
+  explicacion={[
+    '(base ** exp) % mod calcula primero la potencia completa y puede agotar la memoria o tardar minutos.',
+    'Correcto: la exponenciación modular rápida corre en O(log exp) multiplicaciones y mantiene los números acotados por mod.',
+    'Funciona incluso con exponentes de miles de bits, como en RSA.',
+  ]}
+>
+  ¿Por qué se recomienda `pow(base, exp, mod)` en lugar de `(base ** exp) % mod` en Python?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-05-1',
+      frente: '¿Qué significa a ≡ b (mod n)?',
+      reverso: 'Que a y b dejan el mismo residuo al dividirse entre n (o de forma equivalente, que n divide a a - b).',
+    },
+    {
+      id: 'fund-05-2',
+      frente: '¿En qué paso iterativo se basa el algoritmo de Euclides para mcd(a, b)?',
+      reverso: 'En reemplazar (a, b) por (b, a mod b) repetidamente hasta que b sea 0; entonces a es el mcd.',
+    },
+    {
+      id: 'fund-05-3',
+      frente: '¿Cuándo tiene inverso modular un entero a módulo n?',
+      reverso: 'Si y solo si mcd(a, n) = 1 (son coprimos).',
+    },
+    {
+      id: 'fund-05-4',
+      frente: '¿Cómo se calcula una potencia modular rápida en Python?',
+      reverso: 'Con la función incorporada pow(base, exponente, modulo).',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="MIT OpenCourseWare"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="5 h"
+  idioma="inglés"
+  url="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+>
+  MIT 6.042J — capítulo de Teoría de Números (Euclides, teorema de Euler, inversos modulares y RSA).
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Python"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="español"
+  url="https://docs.python.org/es/3/tutorial/"
+>
+  Tutorial oficial de Python — aritmética de enteros de precisión arbitraria y funciones numéricas.
+</Recurso>

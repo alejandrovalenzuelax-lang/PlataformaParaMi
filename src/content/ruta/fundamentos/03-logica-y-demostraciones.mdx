@@ -1,0 +1,186 @@
+---
+titulo: "Lógica proposicional, cuantificadores e inducción"
+ruta: fundamentos
+orden: 3
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Simplificar expresiones booleanas usando tablas de verdad y leyes de De Morgan.
+  - Traducir requisitos y condiciones de código con cuantificadores universales (∀) y existenciales (∃).
+  - Escribir una demostración básica por inducción matemática y relacionarla con la recursión en programación.
+fuentes:
+  - titulo: "Mathematics for Computer Science (6.042J)"
+    autor: "MIT OpenCourseWare"
+    url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+  - titulo: "Python Official Tutorial"
+    autor: "Python Software Foundation"
+    url: "https://docs.python.org/es/3/tutorial/"
+---
+
+Cada `if`, cada cláusula `WHERE` de SQL y cada compuerta lógica de un procesador (`FP27`) obedece las mismas leyes de la lógica matemática. Entender implicaciones, negaciones e inducción evita errores sutiles en condicionales y te prepara para analizar algoritmos (`FP34`).
+
+## Proposiciones y leyes de De Morgan
+
+Una **proposición** es un enunciado que es verdadero (`V`) o falso (`F`). Los conectivos fundamentales son conjunción (`∧`, `and`), disyunción (`∨`, `or`), negación (`¬`, `not`) e implicación (`P → Q`, «si P entonces Q»).
+
+Un detalle que sorprende a muchos al programar: **`P → Q` solo es falsa cuando `P` es verdadera y `Q` es falsa**. Además, es lógicamente equivalente a `¬P ∨ Q` y a su contrapositiva `¬Q → ¬P`.
+
+En código, las **leyes de De Morgan** te salvan de condiciones confusas todos los días:
+
+- `¬(A ∧ B) ≡ (¬A) ∨ (¬B)`
+- `¬(A ∨ B) ≡ (¬A) ∧ (¬B)`
+
+Ejemplo práctico: negar «el usuario es administrador **y** su cuenta está activa» no es «no es administrador y no está activa», sino «no es administrador **o** no está activa».
+
+## Cuantificadores (`∀` y `∃`)
+
+Cuando razonas sobre colecciones (listas, tablas, arreglos), necesitas cuantificadores:
+
+- **Universal (`∀x, P(x)`):** *para todo* elemento `x`, se cumple `P(x)`. En Python equivale a `all(P(x) for x in lista)`.
+- **Existencial (`∃x, P(x)`):** *existe al menos un* elemento `x` que cumple `P(x)`. En Python equivale a `any(P(x) for x in lista)`.
+
+Sus negaciones siguen una regla gemela a De Morgan:
+
+- `¬(∀x, P(x)) ≡ ∃x, ¬P(x)` (para refutar «todos pasan», basta un solo contraejemplo).
+- `¬(∃x, P(x)) ≡ ∀x, ¬P(x)` (si no existe ninguno que falle, entonces todos pasan).
+
+<Clave>
+  En pruebas de software, encontrar un único caso de prueba que rompa una función equivale matemáticamente a refutar un enunciado universal (`∀`) mediante un contraejemplo (`∃`).
+</Clave>
+
+## Inducción matemática y recursión
+
+¿Cómo pruebas que una propiedad vale para **todos** los enteros `n ≥ 1` (como la suma `1 + 2 + … + n = n(n + 1) / 2`) sin revisar infinitos números? Con **inducción**:
+
+1. **Caso base:** comprueba que funciona para `n = 1` (`1 = 1·2/2 = 1`).
+2. **Hipótesis inductiva:** supone que funciona para un entero arbitrario `k`.
+3. **Paso inductivo:** demuestra que entonces también funciona para `k + 1`:
+   `(1 + … + k) + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2`.
+
+La inducción es exactamente el espejo matemático de una **función recursiva**: el caso base detiene la recursión y el paso inductivo garantiza que, si la llamada para `k` devuelve el resultado correcto, la llamada para `k + 1` también lo hará.
+
+<Cuidado>
+  Confundir `P → Q` con su recíproca `Q → P` es un error lógico clásico. Que «si llueve, la calle está mojada» sea verdadero no garantiza que «si la calle está mojada, entonces llovió» (pudo pasar una pipa de agua).
+</Cuidado>
+
+## Ejercicio práctico en Python
+
+Abre Python en tu terminal (`python3` o `python`) y verifica las leyes de De Morgan y los cuantificadores por fuerza bruta sobre todas las combinaciones:
+
+```python
+for a in (False, True):
+    for b in (False, True):
+        assert (not (a and b)) == ((not a) or (not b))
+        assert (not (a or b)) == ((not a) and (not b))
+print("Leyes de De Morgan verificadas")
+
+numeros = [2, 4, 6, 9, 10]
+todos_pares = all(n % 2 == 0 for n in numeros)
+existe_impar = any(n % 2 != 0 for n in numeros)
+assert (not todos_pares) == existe_impar
+print("Negacion de cuantificador verificada")
+```
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'not edad_valida and not tiene_permiso',
+    'not edad_valida or not tiene_permiso',
+    'edad_valida or tiene_permiso',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Eso solo sería verdadero cuando faltan ambas cosas a la vez; si falta solo una, la condición original ya era falsa.',
+    'Correcto: por la ley de De Morgan, ¬(A ∧ B) equivale exactamente a (¬A) ∨ (¬B).',
+    'Eso no niega ninguna de las dos condiciones.',
+  ]}
+>
+  Según las leyes de De Morgan, ¿a qué equivale la expresión `not (edad_valida and tiene_permiso)`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que todos los enlaces estén rotos.',
+    'Que exista al menos un enlace roto.',
+    'Que no haya enlaces en la página.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'No hace falta que fallen todos para refutar «todos funcionan».',
+    'Correcto: ¬(∀x, P(x)) ≡ ∃x, ¬P(x). Basta un único enlace roto para refutar la afirmación universal.',
+    'Si no hay enlaces, la afirmación universal es vacuamente verdadera.',
+  ]}
+>
+  ¿Qué se necesita demostrar para refutar el enunciado «todos los enlaces del sitio funcionan»?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque sirve únicamente para comprobar que el compilador funciona.',
+    'Porque garantiza el punto de partida sobre el cual se apoya la cadena del paso inductivo; sin caso base puedes «probar» falsedades.',
+    'Porque reemplaza completamente al paso inductivo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El caso base es un requisito lógico de validez, no una prueba de compilación.',
+    'Correcto: sin caso base, el efecto dominó nunca empieza a caer (y una recursión sin caso base nunca termina).',
+    'Se necesitan ambos: caso base y paso inductivo.',
+  ]}
+>
+  ¿Por qué es indispensable probar el caso base en una demostración por inducción?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-03-1',
+      frente: '¿Cuáles son las dos leyes de De Morgan?',
+      reverso: '¬(A ∧ B) ≡ (¬A) ∨ (¬B) y ¬(A ∨ B) ≡ (¬A) ∧ (¬B).',
+    },
+    {
+      id: 'fund-03-2',
+      frente: '¿Cuándo es falsa una implicación lógica P → Q?',
+      reverso: 'Únicamente cuando la hipótesis P es verdadera y la conclusión Q es falsa.',
+    },
+    {
+      id: 'fund-03-3',
+      frente: '¿Cómo se niega el cuantificador universal ∀x, P(x)?',
+      reverso: 'Como un cuantificador existencial negado: ∃x, ¬P(x) (existe al menos un contraejemplo).',
+    },
+    {
+      id: 'fund-03-4',
+      frente: '¿Qué relación tiene la inducción matemática con la programación?',
+      reverso: 'Es la base formal para demostrar la corrección de funciones recursivas e invariantes de bucles.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="MIT OpenCourseWare"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="6 h"
+  idioma="inglés"
+  url="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+>
+  MIT 6.042J Mathematics for Computer Science — unidad 1 sobre demostraciones, lógica e inducción con apuntes completos gratuitos.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Python"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="español"
+  url="https://docs.python.org/es/3/tutorial/"
+>
+  Tutorial oficial de Python en español — expresiones booleanas, funciones `all()` y `any()`.
+</Recurso>
