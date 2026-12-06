@@ -4,7 +4,7 @@ Cola de trabajo. Cómo se toma y se entrega cada una: [`EQUIPO.md`](EQUIPO.md). 
 
 Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `bloqueada: motivo`.
 
-**Reparto (2026-12-05):** Codex toma P-18 (FP25) y P-19 (fundamentos); Gemini toma G-10 (FO18) y G-11 (videos); Claude hace A-03 (revisión de seguridad) y termina A-04.
+**Reparto (2026-12-06):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Gemini toma G-12 a G-16; Claude hace A-03 (revisión de seguridad), termina A-04 y revisa.
 
 **Trabajo en paralelo:** al inicio, Codex hace P-01 (el esqueleto) mientras Gemini hace G-01 (diseño) y Claude hace A-01 (la ruta). Al integrar P-01, todos los demás pueden avanzar a la vez sin tocar los mismos archivos.
 
@@ -154,6 +154,26 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 ### G-11 · Videos de apoyo comprobados
 - **Estado:** en revisión
 - **Hecho cuando:** cada lección sin `<Video>` (FP26, FP27, FA05 y las rutas de seguridad, fullstack y ML) tiene 1 o 2 videos de canales reconocidos, con el minuto de inicio y fin que importa. Cada ID se comprueba con el oEmbed de YouTube (que exista y que título y canal coincidan) y se anota en el PR. Si no hay un video bueno, la lección se queda sin él.
+
+### G-12 · Completar FP26 · Lenguajes de programación web
+- **Estado:** pendiente
+- **Hecho cuando:** las 8 unidades de `docs/temarios/FP26.md` quedan cubiertas. Hoy hay 4 lecciones (01 a 04): léelas primero y escribe las que faltan (desde la 05) sin repetir lo que ya explican, más `indice.mdx` con el temario. Usa el editor web, la petición HTTP y el modelo de cajas donde ayuden. Proyecto final de la materia descrito paso a paso.
+
+### G-13 · Completar FA05 · Prototipado
+- **Estado:** pendiente
+- **Hecho cuando:** las 8 unidades de `docs/temarios/FA05.md` quedan cubiertas. Hoy hay 3 lecciones (01 a 03): léelas primero y escribe las que faltan (desde la 04) sin repetir, más `indice.mdx`. Plantillas descargables (persona, mapa de empatía, plan de prueba con usuarios) como Markdown o PDF propios en `public/descargas/fa05/`. Ejemplos visuales como SVG propios; nada de capturas de productos ajenos sin licencia.
+
+### G-14 · Ruta fullstack, etapa 2
+- **Estado:** pendiente
+- **Hecho cuando:** lecciones 05 a 08 del camino fullstack de `docs/RUTA.md` (React, SQL, modelado de datos, backend con Node.js) en `src/content/ruta/fullstack/`. Un interactivo de consultas SQL en `src/componentes/interactivos/consultas-sql/` sobre una base de ejemplo con datos ficticios (nombres como "Café de ejemplo A"): si `sql.js` cabe en el presupuesto de JS (o carga diferida) y la CSP lo permite, úsalo; si no, un evaluador propio de `SELECT` con `WHERE`, `JOIN` y `GROUP BY` sobre arreglos. Lógica con prueba.
+
+### G-15 · Ruta de fundamentos, etapa 2
+- **Estado:** pendiente
+- **Hecho cuando:** lecciones 08 a 12 del camino de fundamentos de `docs/RUTA.md` (redes del cable a HTTP, redes en la práctica, C y la memoria, complejidad, estructuras de datos) en `src/content/ruta/fundamentos/`. Dos interactivos con lógica y prueba: calculadora de subredes (IP, máscara, red, difusión, rango de hosts) y visualizador de pila, cola y tabla hash con pasos.
+
+### G-16 · Ruta de ML, etapa 3
+- **Estado:** pendiente
+- **Hecho cuando:** lecciones 06 a 09 del camino de ML de `docs/RUTA.md` (clasificación, árboles y ensambles, scikit-learn, cálculo para ML) en `src/content/ruta/ml/`, con los datos de `public/datos/ml/` u otros datos abiertos reales y chicos guardados en el repo con su fuente. Usa el árbol de decisión y el perceptrón existentes. Una matriz de confusión interactiva (precisión, exhaustividad) con lógica y prueba.
 
 ## Claude — arquitectura, ruta y seguridad
 
