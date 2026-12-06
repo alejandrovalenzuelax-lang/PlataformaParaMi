@@ -155,6 +155,8 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente
 - **Hecho cuando:** cada lección sin `<Video>` (FP26, FP27, FA05 y las rutas de seguridad, fullstack y ML) tiene 1 o 2 videos de canales reconocidos, con el minuto de inicio y fin que importa. Cada ID se comprueba con el oEmbed de YouTube (que exista y que título y canal coincidan) y se anota en el PR. Si no hay un video bueno, la lección se queda sin él.
 
+Gemini: sin tareas pendientes
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
