@@ -1,0 +1,168 @@
+---
+titulo: "Códigos profesionales: ACM e IEEE-CS/ACM"
+materia: FO18
+orden: 3
+duracion_min: 18
+nivel: basico
+estado: borrador
+objetivos:
+  - Identificar la estructura y los principios clave del Código de Ética de la ACM (2018) y del Código de Ingeniería de Software de IEEE-CS/ACM.
+  - Citar el principio profesional pertinente para respaldar una postura técnica en un caso real.
+  - Explicar la jerarquía de prioridades cuando el interés del público choca con el de un empleador o cliente.
+fuentes:
+  - titulo: "IEEE-CS/ACM Software Engineering Code of Ethics and Professional Practice"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/code-of-ethics"
+  - titulo: "Association for Computing Machinery (referencia institucional y Código de Ética)"
+    autor: "Wikipedia / ACM"
+    url: "https://en.wikipedia.org/wiki/Association_for_Computing_Machinery"
+  - titulo: "Computer and Information Ethics"
+    autor: "Stanford Encyclopedia of Philosophy"
+    url: "https://plato.stanford.edu/entries/ethics-computer/"
+---
+
+Cuando te opones a una decisión riesgosa en un equipo, decir «a mí no me parece bien» suena a opinión personal. Citar un código profesional reconocido internacionalmente convierte tu observación en un estándar de la disciplina: no es un capricho tuyo, es lo que define ejercer bien la ingeniería.
+
+## Los dos códigos de referencia en computación
+
+### 1. Código de Ética y Conducta Profesional de la ACM (actualización 2018)
+
+Organiza las responsabilidades en cuatro bloques:
+
+1. **Principios éticos generales (1.1 a 1.7):** contribuir a la sociedad y al bienestar humano, evitar el daño, ser honesto y digno de confianza, ser justo y no discriminar, respetar el trabajo creativo (propiedad intelectual), respetar la privacidad y honrar la confidencialidad.
+2. **Responsabilidades profesionales (2.1 a 2.9):** buscar alta calidad, mantener competencia profesional, conocer y respetar leyes vigentes, aceptar y dar revisiones profesionales, realizar evaluaciones exhaustivas de riesgos (2.5), trabajar solo dentro del área de competencia, fomentar conciencia pública, acceder a sistemas solo con autorización (2.8) y diseñar sistemas seguros.
+3. **Principios de liderazgo profesional (3.1 a 3.7):** asegurar que el bien público sea el centro de todo trabajo profesional, gestionar equipos respetando a las personas y cuidar los sistemas que se integran en infraestructura social.
+4. **Cumplimiento del código (4.1 y 4.2):** sostener y promover los principios del código y tratar sus violaciones como incompatibles con la membresía profesional.
+
+### 2. Código de Ética y Práctica Profesional de Ingeniería de Software (IEEE-CS/ACM)
+
+Está centrado específicamente en quienes diseñan, construyen y mantienen software. Se organiza en ocho principios jerarquizados:
+
+1. **Público:** actuar de manera congruente con el interés público.
+2. **Cliente y empleador:** actuar en el mejor interés del cliente y del empleador, **siempre en congruencia con el interés público**.
+3. **Producto:** asegurar que los productos y sus modificaciones cumplan los estándares profesionales más altos posibles.
+4. **Juicio:** mantener integridad e independencia en el juicio profesional.
+5. **Gestión:** promover un enfoque ético en la gestión del desarrollo y mantenimiento.
+6. **Profesión:** impulsar la integridad y reputación de la profesión en congruencia con el interés público.
+7. **Colegas:** ser justo y solidario con los compañeros de profesión.
+8. **Uno mismo:** participar en el aprendizaje continuo y promover una práctica ética.
+
+<Clave>
+  Ambos códigos coinciden en una regla de oro de prioridad: **el bienestar y el interés público están por encima del interés del empleador, del cliente o del propio equipo** cuando entran en conflicto.
+</Clave>
+
+## Comparación rápida para citar en casos
+
+| Situación real | Principio ACM (2018) | Principio IEEE-CS/ACM |
+|---|---|---|
+| Un software médico o vehicular pone en riesgo vidas | 1.2 Evitar el daño · 2.5 Evaluar riesgos | 1. Público · 3. Producto |
+| Se recolectan datos sin avisar al usuario | 1.6 Respetar la privacidad · 1.3 Honestidad | 1. Público · 4. Juicio |
+| Se copia código sin respetar licencia | 1.5 Respetar el trabajo creativo | 6. Profesión · 7. Colegas |
+| Se descubre un acceso no autorizado en producción | 2.8 Acceder solo con autorización · 2.9 Seguridad | 1. Público · 3. Producto |
+
+<Cuidado>
+  Un código profesional no sustituye tu criterio ni te da inmunidad legal automática, pero documentar tus alertas citando principios concretos fortalece tu argumentación técnica y deja evidencia clara de diligencia profesional.
+</Cuidado>
+
+## Practica citando principios
+
+<Pregunta
+  opciones={[
+    'El principio de Cliente y empleador siempre tiene prioridad sobre el del Público.',
+    'El principio del Público tiene prioridad cuando entra en conflicto con peticiones del cliente o empleador.',
+    'Todos los principios tienen exactamente el mismo peso y se eligen por votación.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El propio código IEEE-CS/ACM condiciona el principio 2 a que sea congruente con el interés público.',
+    'Correcto: tanto IEEE-CS/ACM (principio 1) como ACM (1.1 y 3.1) colocan el bienestar público en primer lugar.',
+    'Los códigos establecen explícitamente que la seguridad y el interés público prevalecen.',
+  ]}
+>
+  Si un cliente exige publicar un sistema con una falla grave de seguridad que compromete a usuarios finales, ¿cómo resuelve el conflicto el código IEEE-CS/ACM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'ACM 1.5 (Respetar el trabajo necesario para producir obras creativas).',
+    'ACM 2.5 (Dar evaluaciones exhaustivas y completas de los sistemas informáticos y sus impactos).',
+    'ACM 4.2 (Tratar las violaciones del código como incompatibles con la membresía).',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El principio 1.5 trata sobre propiedad intelectual y crédito por obras creativas.',
+    'Correcto: ACM 2.5 exige ser objetivo, riguroso y transparente al reportar riesgos, limitaciones y posibles impactos de un sistema.',
+    'El principio 4.2 se refiere a la adhesión general al código, no específicamente a las evaluaciones de riesgo.',
+  ]}
+>
+  ¿Qué principio del Código de la ACM respalda a una ingeniera cuando redacta un informe honesto sobre las limitaciones y riesgos de un algoritmo antes de lanzarlo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'ACM 2.8 (Acceder a recursos informáticos y de comunicación solo cuando se cuenta con autorización).',
+    'ACM 1.4 (Ser justo y no discriminar).',
+    'IEEE-CS/ACM 8 (Aprendizaje continuo).',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: ACM 2.8 prohíbe acceder a sistemas sin autorización explícita, salvo cuando exista una justificación imperativa de bien público evaluada con extremo cuidado.',
+    'El principio 1.4 se enfoca en equidad y no discriminación.',
+    'El aprendizaje continuo no autoriza entrar a servidores ajenos sin permiso.',
+  ]}
+>
+  Un desarrollador revisa servidores de un cliente fuera del alcance pactado «solo por curiosidad técnica». ¿Qué principio vulnera directamente?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-03-1',
+      frente: '¿Cuáles son las cuatro secciones del Código de Ética de la ACM (2018)?',
+      reverso: '1. Principios éticos generales, 2. Responsabilidades profesionales, 3. Principios de liderazgo profesional y 4. Cumplimiento del código.',
+    },
+    {
+      id: 'fo18-03-2',
+      frente: '¿Cuál es el principio número 1 del código IEEE-CS/ACM de Ingeniería de Software?',
+      reverso: 'Público: actuar de manera congruente con el interés público, por encima de intereses particulares cuando haya conflicto.',
+    },
+    {
+      id: 'fo18-03-3',
+      frente: '¿Qué exige el principio ACM 2.5?',
+      reverso: 'Realizar evaluaciones exhaustivas y completas de los sistemas informáticos y sus impactos, incluyendo el análisis de posibles riesgos.',
+    },
+    {
+      id: 'fo18-03-4',
+      frente: '¿Por qué es útil citar un código profesional en una revisión técnica?',
+      reverso: 'Porque traslada la objeción de una opinión personal a un estándar reconocido internacionalmente por la disciplina.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Estándar profesional"
+  proveedor="IEEE Computer Society"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.computer.org/education/code-of-ethics"
+>
+  Software Engineering Code of Ethics and Professional Practice (IEEE-CS/ACM) — texto completo de los ocho principios.
+</Recurso>
+
+<Recurso
+  tipo="Artículo de referencia"
+  proveedor="Stanford Encyclopedia of Philosophy"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://plato.stanford.edu/entries/ethics-computer/"
+>
+  Sección sobre códigos de conducta profesional en computación y su alcance práctico.
+</Recurso>

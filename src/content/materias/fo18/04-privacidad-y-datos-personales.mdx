@@ -1,0 +1,180 @@
+---
+titulo: "Privacidad, datos personales y derechos ARCO"
+materia: FO18
+orden: 4
+duracion_min: 22
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Aplicar los principios de consentimiento informado y minimización de datos al revisar una aplicación.
+  - Explicar los derechos ARCO en el marco de la LFPDPPP en México y su paralelo con el GDPR europeo.
+  - Analizar las causas éticas y técnicas de filtraciones documentadas como Equifax (2017) y Cambridge Analytica.
+fuentes:
+  - titulo: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)"
+    autor: "Cámara de Diputados de México"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/ref/lfpdppp.htm"
+  - titulo: "2017 Equifax data breach (resumen con fuentes primarias de GAO y FTC)"
+    autor: "Wikipedia / referencias GAO-18-559 y FTC"
+    url: "https://en.wikipedia.org/wiki/2017_Equifax_data_breach"
+  - titulo: "General Data Protection Regulation (GDPR)"
+    autor: "Intersoft Consulting"
+    url: "https://gdpr-info.eu/"
+  - titulo: "Privacy Issues"
+    autor: "Electronic Frontier Foundation (EFF)"
+    url: "https://www.eff.org/issues/privacy"
+---
+
+import DecisionEtica from '../../../componentes/interactivos/decision-etica/DecisionEtica.tsx';
+
+En 2017, la agencia de crédito Equifax sufrió una filtración que expuso nombres, fechas de nacimiento y números de seguridad social de aproximadamente 147 millones de personas. Según el informe de la Oficina de Rendición de Cuentas del Gobierno de Estados Unidos (GAO-18-559), la intrusión ocurrió a través de una vulnerabilidad conocida en Apache Struts para la cual ya existía parche desde meses antes, agravada por certificados vencidos que impidieron inspeccionar el tráfico cifrado.
+
+Un año después, el escándalo Facebook–Cambridge Analytica mostró la otra cara del mismo problema: no hace falta un atacante externo para vulnerar la privacidad cuando una plataforma permite recolectar datos de millones de personas sin su consentimiento real para perfilamiento político.
+
+## Principios básicos de privacidad desde el diseño
+
+1. **Minimización de datos:** recolecta únicamente los datos estrictamente necesarios para la función que pidió la persona usuaria. Los datos que no guardas no pueden filtrarse ni venderse.
+2. **Consentimiento informado y libre:** explicar en lenguaje claro qué se recolecta, para qué y con quién se comparte, sin esconderlo en cláusulas interminables ni activarlo por defecto.
+3. **Limitación de finalidad:** usar los datos solo para el propósito informado originalmente. Recolectar ubicación para mostrar el clima y venderla a corredores de datos rompe este principio.
+4. **Seguridad proporcional:** proteger los datos personales con cifrado, control de acceso y actualización oportuna de parches.
+
+<Clave>
+  En arquitectura de software, la privacidad más fuerte es la estructural: si una app del clima funciona con el nombre de la ciudad o un código postal aproximado, guardar coordenadas GPS exactas en segundo plano es un riesgo innecesario.
+</Clave>
+
+## Marco legal en México: LFPDPPP y derechos ARCO
+
+En México, la **Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)** regula cómo las empresas privadas deben tratar información personal y obliga a publicar un **Aviso de Privacidad** claro. Además reconoce los cuatro **derechos ARCO** que toda aplicación debe poder atender:
+
+- **Acceso:** saber qué datos personales tuyos tiene una organización y cómo los usa.
+- **Rectificación:** corregir datos inexactos o incompletos.
+- **Cancelación:** pedir la eliminación de tus datos cuando ya no sean necesarios para la finalidad original.
+- **Oposición:** negarte al uso de tus datos para fines específicos (por ejemplo, mercadotecnia o perfilamiento).
+
+A nivel internacional, el Reglamento General de Protección de Datos de la Unión Europea (**GDPR**) establece principios equivalentes (minimización, base legal, portabilidad y notificación de brechas) y se ha convertido en referencia global para productos web.
+
+<Cuidado>
+  Un «dato anonimizado» de ubicación rara vez es realmente anónimo. Con solo cuatro puntos espacio-temporales (casa, escuela/trabajo y horarios habituales), es posible reidentificar a una persona específica con alta precisión.
+</Cuidado>
+
+## Ponlo a prueba: la app que monetiza ubicaciones
+
+Analiza el caso de una app del clima a la que quieren integrarle un SDK para vender coordenadas GPS. Compara qué ocurre con cada alternativa.
+
+<DecisionEtica client:visible escenarioId="ubicacion" />
+
+## Practica con decisiones reales
+
+<Pregunta
+  opciones={[
+    'Guardar el máximo de datos posibles «por si en el futuro sirven para analítica».',
+    'Recolectar únicamente el código postal o ciudad cuando la persona abre la app, sin rastreo en segundo plano.',
+    'Ocultar el aviso de privacidad en un enlace al final de la configuración.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Acumular datos sin propósito concreto viola el principio de minimización y multiplica el daño en caso de brecha.',
+    'Correcto: cumple con minimización de datos, privacidad desde el diseño y el principio ACM 1.6.',
+    'El consentimiento informado exige transparencia visible antes de recolectar datos.',
+  ]}
+>
+  Al diseñar una aplicación de pronóstico del clima, ¿qué decisión refleja mejor el principio de minimización de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Derecho de Acceso.',
+    'Derecho de Rectificación.',
+    'Derecho de Cancelación.',
+    'Derecho de Oposición.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Acceso sirve para consultar qué datos tiene la organización.',
+    'Rectificación sirve para corregir datos erróneos o desactualizados.',
+    'Correcto: la Cancelación permite solicitar el borrado de tus datos personales cuando ya no son necesarios para la finalidad original.',
+    'Oposición sirve para frenar usos secundarios específicos sin necesariamente borrar toda la cuenta.',
+  ]}
+>
+  Una usuaria cierra su cuenta en una tienda en línea y solicita que eliminen su historial de direcciones porque ya no existe relación comercial. ¿Qué derecho ARCO está ejerciendo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que la seguridad depende únicamente de contratar un seguro cibernético.',
+    'Que descuidar parches conocidos y controles básicos sobre bases masivas de datos personales viola el deber ético de protección.',
+    'Que las vulnerabilidades de software de terceros nunca son responsabilidad de la empresa que los usa.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un seguro no revierte el robo de identidad sufrido por millones de personas.',
+    'Correcto: en Equifax (GAO-18-559) existía un parche desde meses antes; proteger datos sensibles implica mantenimiento activo y auditoría.',
+    'Quien custodia datos personales es responsable de mantener actualizadas sus dependencias críticas.',
+  ]}
+>
+  ¿Qué lección ética y técnica dejó la filtración de Equifax (2017)?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-04-1',
+      frente: '¿Qué significa el principio de minimización de datos?',
+      reverso: 'Recolectar y conservar únicamente los datos estrictamente necesarios para cumplir el propósito legítimo que solicitó la persona usuaria.',
+    },
+    {
+      id: 'fo18-04-2',
+      frente: '¿Qué significan las siglas ARCO en protección de datos en México?',
+      reverso: 'Acceso, Rectificación, Cancelación y Oposición (reconocidos por la LFPDPPP).',
+    },
+    {
+      id: 'fo18-04-3',
+      frente: '¿Qué causó técnicamente la brecha de Equifax en 2017 según la GAO?',
+      reverso: 'No aplicar a tiempo un parche disponible para Apache Struts, sumado a certificados vencidos que cegaron la detección del tráfico exfiltrado.',
+    },
+    {
+      id: 'fo18-04-4',
+      frente: '¿Por qué las coordenadas GPS «anonimizadas» siguen siendo datos sensibles?',
+      reverso: 'Porque los patrones de domicilio, trabajo y rutinas diarias permiten reidentificar fácilmente a una persona específica.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Marco legal"
+  proveedor="Cámara de Diputados de México"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="español"
+  url="https://www.diputados.gob.mx/LeyesBiblio/ref/lfpdppp.htm"
+>
+  Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) — texto vigente en México.
+</Recurso>
+
+<Recurso
+  tipo="Artículo documentado"
+  proveedor="Wikipedia (fuentes GAO y FTC)"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://en.wikipedia.org/wiki/2017_Equifax_data_breach"
+>
+  Cronología y referencias oficiales de la filtración de datos de Equifax (2017) y el informe GAO-18-559.
+</Recurso>
+
+<Recurso
+  tipo="Guía de referencia"
+  proveedor="Electronic Frontier Foundation (EFF)"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://www.eff.org/issues/privacy"
+>
+  Recursos actualizados de la EFF sobre vigilancia digital, privacidad en apps y protección de datos.
+</Recurso>

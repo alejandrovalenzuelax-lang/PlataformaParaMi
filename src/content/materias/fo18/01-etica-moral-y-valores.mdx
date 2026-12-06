@@ -1,0 +1,163 @@
+---
+titulo: "Ética, moral y valores en la ingeniería de software"
+materia: FO18
+orden: 1
+duracion_min: 18
+nivel: basico
+estado: borrador
+objetivos:
+  - Distinguir entre moral personal, ética profesional y cumplimiento legal en decisiones de tecnología.
+  - Identificar cuándo un problema técnico oculta un dilema ético con impacto en terceros.
+  - Reconocer la responsabilidad profesional a partir de casos documentados como Dieselgate y Therac-25.
+fuentes:
+  - titulo: "Learn About Volkswagen Violations"
+    autor: "U.S. Environmental Protection Agency (EPA)"
+    url: "https://www.epa.gov/vw"
+  - titulo: "Volkswagen AG Agrees to Plead Guilty and Pay $4.3 Billion in Criminal and Civil Penalties"
+    autor: "U.S. Department of Justice"
+    url: "https://www.justice.gov/archives/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six"
+  - titulo: "Computer and Information Ethics"
+    autor: "Stanford Encyclopedia of Philosophy"
+    url: "https://plato.stanford.edu/entries/ethics-computer/"
+---
+
+import DecisionEtica from '../../../componentes/interactivos/decision-etica/DecisionEtica.tsx';
+
+En septiembre de 2015, la Agencia de Protección Ambiental de Estados Unidos (EPA) hizo público que cientos de miles de vehículos diésel de Volkswagen incluían software diseñado para detectar cuándo el automóvil estaba siendo evaluado en un laboratorio de emisiones. En la prueba, el motor reducía la emisión de óxidos de nitrógeno para cumplir la norma; en carretera, la desactivaba y emitía hasta cuarenta veces más contaminantes que el límite legal.
+
+El código funcionaba exactamente como se había especificado: no era un error de programación, sino una decisión de diseño. Ese tipo de casos muestra por qué la ética profesional no es un adorno teórico, sino parte del criterio técnico.
+
+## Moral, ética profesional y ley
+
+En la conversación cotidiana solemos usar estas tres palabras como sinónimos, pero en la práctica profesional cumplen papeles distintos:
+
+- **Moral personal:** conjunto de normas y creencias que cada persona adopta en su familia, cultura o comunidad.
+- **Ética profesional:** reflexión sistemática y estándares compartidos por una disciplina (como la computación o la ingeniería) sobre cómo proteger al público que confía en su trabajo.
+- **Ley:** reglas obligatorias impuestas por el Estado. Lo ilegal suele ser poco ético, pero **no todo lo legal es ético**: la legislación tecnológica suele ir años detrás de las nuevas capacidades del software.
+
+<Clave>
+  Un problema es puramente técnico cuando el objetivo es legítimo y solo se busca la mejor implementación; se convierte en un dilema ético cuando la solución afecta derechos, seguridad, salud o confianza de personas que no están en la sala donde se decide.
+</Clave>
+
+## Dos casos reales que marcaron la disciplina
+
+### 1. El software de emisiones de Volkswagen (2015)
+
+Según el Departamento de Justicia de Estados Unidos, el mecanismo de evasión (*defeat device*) se instaló en alrededor de 590 000 vehículos solo en ese país (y cerca de 11 millones en el mundo). La empresa acordó pagar miles de millones de dólares en sanciones y compensaciones, y varios directivos e ingenieros enfrentaron cargos penales. La lección central es que «seguir órdenes» no elimina la responsabilidad profesional cuando sabes que el software engaña a una prueba de salud pública.
+
+### 2. La máquina de radioterapia Therac-25 (1985-1987)
+
+El acelerador médico Therac-25 sustituyó bloqueos físicos de seguridad de modelos anteriores por controles puramente de software. Condiciones de carrera en el código permitieron administrar dosis letales de radiación a pacientes. Aunque aquí no hubo intención fraudulenta como en Volkswagen, sí hubo negligencia ética: reutilizar software crítico sin pruebas exhaustivas, minimizar reportes de fallos iniciales y confiar en que un operador notaría mensajes de error crípticos.
+
+<Cuidado>
+  Pensar que «yo solo escribo el código y negocio decide» es una falacia peligrosa. Quien construye el sistema suele ser la única persona capaz de detectar riesgos técnicos ocultos antes de que dañen a usuarios reales.
+</Cuidado>
+
+## Ponlo a prueba: decide en el escenario
+
+Explora las opciones del siguiente simulador inspirado en el caso de detección de pruebas de emisiones y observa cómo cambian las consecuencias y el marco que evalúa cada decisión.
+
+<DecisionEtica client:visible escenarioId="emisiones" />
+
+## Practica con decisiones reales
+
+<Pregunta
+  opciones={[
+    'Es un problema puramente técnico porque el código compilaba y pasaba pruebas de laboratorio.',
+    'Es un dilema ético y legal porque el software engañó deliberadamente a una norma de salud pública.',
+    'Solo es responsabilidad del área de ventas porque ingeniería únicamente siguió especificaciones.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Que el código cumpla una especificación no vuelve legítimo el objetivo si daña la salud pública.',
+    'Correcto: el daño a la población y la falsificación de pruebas violan tanto la ley como principios básicos de ética profesional (ACM 1.2 y 1.3).',
+    'En ingeniería, la responsabilidad profesional no desaparece al obedecer instrucciones que causan daño previsible.',
+  ]}
+>
+  En el caso del software de emisiones de Volkswagen, ¿por qué se considera un fallo de ética profesional?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Si una práctica de recolección de datos todavía no está prohibida por ley, entonces es automáticamente ética.',
+    'La ética profesional exige evaluar impactos sobre las personas incluso cuando la ley aún no regula una tecnología.',
+    'La ética profesional se reduce a seguir las creencias personales de cada programador.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La regulación suele llegar tarde; algo legal hoy puede causar daño grave y ser profesionalmente inaceptable.',
+    'Correcto: la ética profesional ofrece criterios compartidos para proteger al público más allá del mínimo legal.',
+    'La ética profesional no es arbitraria; se apoya en códigos de la disciplina y argumentos públicos.',
+  ]}
+>
+  ¿Cuál es la relación correcta entre ley y ética profesional en tecnología?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que los errores de concurrencia solo importan en videojuegos o servidores web.',
+    'Que reemplazar protecciones físicas por software sin auditoría rigurosa es una falla ética de seguridad.',
+    'Que el software médico nunca debe usarse en hospitales.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En sistemas críticos de seguridad, una condición de carrera puede costar vidas humanas.',
+    'Correcto: Therac-25 demostró que la calidad, las pruebas y atender reportes de incidentes son deberes éticos, no solo técnicos.',
+    'El software médico aporta beneficios enormes cuando se diseña y verifica con rigor de seguridad.',
+  ]}
+>
+  ¿Qué enseñanza principal dejó el caso Therac-25 para la ingeniería de software?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-01-1',
+      frente: '¿Qué diferencia a la ética profesional de la moral personal?',
+      reverso: 'La moral personal proviene de valores individuales o culturales; la ética profesional establece estándares públicos y compartidos para proteger a quienes dependen de una disciplina.',
+    },
+    {
+      id: 'fo18-01-2',
+      frente: '¿Por qué «es legal» no equivale a «es ético»?',
+      reverso: 'Porque las leyes suelen rezagarse frente a la tecnología y fijan pisos mínimos, mientras la ética exige evitar daños previsibles aunque no exista todavía una sanción específica.',
+    },
+    {
+      id: 'fo18-01-3',
+      frente: '¿Qué demostró el caso Volkswagen (Dieselgate) en ética de software?',
+      reverso: 'Que escribir código para burlar pruebas regulatorias implica responsabilidad profesional y legal directa, incluso cuando existe presión gerencial.',
+    },
+    {
+      id: 'fo18-01-4',
+      frente: '¿Cuál fue el fallo ético central en el caso Therac-25?',
+      reverso: 'Eliminar bloqueos físicos de seguridad confiando en software mal probado y minimizar reportes de fallos graves en pacientes.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Artículo de referencia"
+  proveedor="Stanford Encyclopedia of Philosophy"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="35 min"
+  idioma="inglés"
+  url="https://plato.stanford.edu/entries/ethics-computer/"
+>
+  Computer and Information Ethics — panorama riguroso sobre el origen y problemas actuales de la ética en computación.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="EPA"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="15 min"
+  idioma="inglés"
+  url="https://www.epa.gov/vw"
+>
+  Resumen oficial de la EPA sobre las violaciones de software de emisiones en vehículos Volkswagen.
+</Recurso>

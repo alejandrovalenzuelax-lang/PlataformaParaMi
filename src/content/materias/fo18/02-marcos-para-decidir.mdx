@@ -1,0 +1,179 @@
+---
+titulo: "Marcos para decidir ante un dilema tecnológico"
+materia: FO18
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - Aplicar el consecuencialismo, la deontología y la ética de la virtud a un mismo caso real de tecnología.
+  - Seguir un método estructurado paso a paso para justificar una decisión profesional.
+  - Detectar cuándo un argumento ético es solo una racionalización de conveniencia.
+fuentes:
+  - titulo: "A Framework for Ethical Decision Making"
+    autor: "Markkula Center for Applied Ethics, Santa Clara University"
+    url: "https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/"
+  - titulo: "Consequentialism"
+    autor: "Stanford Encyclopedia of Philosophy"
+    url: "https://plato.stanford.edu/entries/consequentialism/"
+  - titulo: "Deontological Ethics"
+    autor: "Stanford Encyclopedia of Philosophy"
+    url: "https://plato.stanford.edu/entries/ethics-deontological/"
+  - titulo: "Virtue Ethics"
+    autor: "Stanford Encyclopedia of Philosophy"
+    url: "https://plato.stanford.edu/entries/ethics-virtue/"
+---
+
+Imagina que en una actualización urgente descubres que el módulo de pagos registra temporalmente códigos de seguridad de tarjetas en un archivo de depuración. Retrasar el lanzamiento 24 horas cuesta dinero a la empresa; lanzar hoy expone a clientes si alguien accede a los registros. ¿Cómo decides sin guiarte solo por el instinto o la presión del momento?
+
+Los marcos éticos no son recetas automáticas: son lentes distintos que obligan a mirar un problema desde ángulos complementarios antes de actuar.
+
+## Tres lentes clásicos aplicados a la ingeniería
+
+### 1. Consecuencialismo (evaluar los resultados)
+
+Pregunta central: **¿qué acción produce el mayor beneficio neto y el menor daño total para todas las personas afectadas?**
+
+- En ingeniería se parece al análisis de riesgos e impacto: cuentas usuarios afectados, gravedad del daño, probabilidad de ocurrencia y costos de remediación.
+- Su punto ciego: puede tentar a sacrificar los derechos de una minoría pequeña para beneficiar a una mayoría grande.
+
+### 2. Deontología (evaluar deberes y derechos)
+
+Pregunta central: **¿esta acción respeta deberes básicos y derechos de las personas, aunque cueste más a corto plazo?**
+
+- Se enfoca en principios no negociables: no engañar, respetar el consentimiento informado, proteger la seguridad, cumplir la palabra dada.
+- Prueba práctica: *¿aceptaría que cualquier otra empresa actuara igual si yo fuera el usuario afectado?*
+- Su punto ciego: cuando dos deberes chocan (por ejemplo, confidencialidad frente a prevenir un daño público), requiere criterio adicional para priorizar.
+
+### 3. Ética de la virtud (evaluar el carácter profesional)
+
+Pregunta central: **¿qué haría una ingeniera o un ingeniero íntegro, prudente y valiente en esta situación?**
+
+- Mira los hábitos que construyes con cada decisión: honestidad, rigor técnico, humildad para reconocer errores y coraje para decir que no.
+- Su punto ciego: por sí sola puede ser vaga si no se combina con análisis concreto de consecuencias y deberes.
+
+<Clave>
+  Analizar un caso con dos o tres marcos a la vez evita puntos ciegos. Si todos coinciden en rechazar una opción, tienes una señal fuerte; si chocan, sabes exactamente dónde está la tensión que debes documentar.
+</Clave>
+
+## Un método práctico en cinco pasos
+
+El Centro Markkula de Ética Aplicada propone una secuencia útil para equipos de software:
+
+1. **Reconoce el problema ético:** ¿hay daño posible, engaño, discriminación o violación de privacidad?
+2. **Reúne los hechos:** separa datos verificados de suposiciones y lista a todos los actores afectados (usuarios, equipo, terceros no usuarios).
+3. **Evalúa opciones con al menos dos marcos:** compara consecuencias netas (consecuencialismo), derechos/deberes (deontología) e integridad profesional (virtud).
+4. **Toma una decisión y pruébala:** pregúntate cómo explicarías tu decisión en un reporte público sin avergonzarte.
+5. **Actúa y documenta lo aprendido:** deja registro escrito de la decisión y ajusta procesos para que el dilema no se repita.
+
+<Cuidado>
+  Desconfía de las racionalizaciones típicas en equipos bajo presión: «todos en la industria lo hacen», «lo arreglamos en el siguiente sprint» o «es solo un porcentaje pequeño de usuarios». Ninguna de esas frases responde si el daño es aceptable.
+</Cuidado>
+
+## Practica aplicando los marcos
+
+<Pregunta
+  opciones={[
+    'Consecuencialismo, porque mide daños y beneficios totales de cada alternativa.',
+    'Deontología, porque parte del deber de no engañar al usuario independientemente de las ganancias.',
+    'Ética de la virtud, porque evalúa únicamente la velocidad de entrega del equipo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El consecuencialismo pesaría resultados netos, no un deber absoluto previo.',
+    'Correcto: la deontología afirma que ciertas acciones (como engañar o violar el consentimiento) son incorrectas por principio aunque generen beneficios.',
+    'La ética de la virtud examina cualidades morales como la honestidad o prudencia, no la velocidad de entrega.',
+  ]}
+>
+  Un equipo descarta usar un botón engañoso («patrón oscuro») para activar suscripciones diciendo: «aunque aumente los ingresos, engañar al usuario viola un deber básico de respeto». ¿Qué marco está aplicando?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Consecuencialismo: calcula el daño masivo probable frente al costo de retrasar 24 horas el despliegue.',
+    'Deontología pura: ignora por completo el costo y los riesgos futuros.',
+    'Ninguno, porque retrasar un lanzamiento siempre es un error de negocio.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: comparar el costo operativo de retrasar un día contra el daño potencial de filtrar datos de tarjetas es un razonamiento consecuencialista clásico.',
+    'Aquí sí se están comparando resultados esperados y magnitudes de daño.',
+    'Prevenir una filtración protege tanto a los clientes como la continuidad del negocio.',
+  ]}
+>
+  Si decides detener el lanzamiento del módulo de pagos 24 horas porque el daño de una filtración masiva supera por mucho el costo del retraso, ¿qué marco guía principalmente tu cálculo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Saltar directamente a votar en el equipo sin revisar hechos técnicos.',
+    'Identificar hechos verificados y listar a todas las personas afectadas antes de elegir.',
+    'Consultar únicamente al área comercial para reducir conflictos.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Votar sin hechos claros suele convertir un dilema ético en una lucha de opiniones.',
+    'Correcto: sin hechos precisos y sin mapear a los afectados (incluidos usuarios finales), cualquier marco ético trabaja a ciegas.',
+    'Excluir a las personas usuarias o al equipo técnico sesga el análisis desde el inicio.',
+  ]}
+>
+  En el método de decisión paso a paso, ¿qué debes hacer inmediatamente después de detectar que existe un dilema ético?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-02-1',
+      frente: '¿En qué se enfoca el consecuencialismo?',
+      reverso: 'En los resultados netos de una acción: maximizar beneficios y minimizar el daño total para todas las personas afectadas.',
+    },
+    {
+      id: 'fo18-02-2',
+      frente: '¿En qué se enfoca la deontología?',
+      reverso: 'En deberes, principios y derechos que deben respetarse independientemente de si producen ganancia a corto plazo.',
+    },
+    {
+      id: 'fo18-02-3',
+      frente: '¿Qué pregunta hace la ética de la virtud?',
+      reverso: 'Qué carácter y hábitos profesionales construye la acción (honestidad, prudencia, responsabilidad, coraje).',
+    },
+    {
+      id: 'fo18-02-4',
+      frente: '¿Por qué conviene aplicar al menos dos marcos a un mismo caso?',
+      reverso: 'Porque cada marco tiene puntos ciegos; combinarlos revela tensiones ocultas entre eficiencia, derechos y carácter profesional.',
+    },
+    {
+      id: 'fo18-02-5',
+      frente: '¿Qué es la prueba de publicidad al decidir?',
+      reverso: 'Preguntarse si podrías explicar y defender tu decisión de forma transparente ante usuarios y colegas si se hiciera pública.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía práctica"
+  proveedor="Markkula Center for Applied Ethics"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/"
+>
+  A Framework for Ethical Decision Making — guía paso a paso para analizar dilemas con múltiples lentes éticos.
+</Recurso>
+
+<Recurso
+  tipo="Artículo de referencia"
+  proveedor="Stanford Encyclopedia of Philosophy"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://plato.stanford.edu/entries/ethics-deontological/"
+>
+  Deontological Ethics — fundamentos de la ética basada en deberes y derechos.
+</Recurso>

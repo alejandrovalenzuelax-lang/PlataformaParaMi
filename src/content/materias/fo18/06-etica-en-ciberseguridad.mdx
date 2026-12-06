@@ -1,0 +1,183 @@
+---
+titulo: "Ética en ciberseguridad y divulgación responsable"
+materia: FO18
+orden: 6
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Distinguir el hacking ético autorizado del acceso ilícito a sistemas informáticos.
+  - Explicar el proceso de divulgación coordinada de vulnerabilidades (CVD) y el papel de los programas de bug bounty.
+  - Analizar el impacto de la respuesta coordinada ante vulnerabilidades críticas como Log4Shell.
+fuentes:
+  - titulo: "Coordinated Vulnerability Disclosure Process"
+    autor: "Cybersecurity and Infrastructure Security Agency (CISA)"
+    url: "https://www.cisa.gov/coordinated-vulnerability-disclosure-process"
+  - titulo: "Apache Log4j Vulnerability Guidance"
+    autor: "CISA"
+    url: "https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance"
+  - titulo: "Vulnerability Reporting FAQ"
+    autor: "Electronic Frontier Foundation (EFF)"
+    url: "https://www.eff.org/issues/coders/vulnerability-reporting-faq"
+  - titulo: "OWASP Top 10"
+    autor: "OWASP Foundation"
+    url: "https://owasp.org/Top10/"
+---
+
+import DecisionEtica from '../../../componentes/interactivos/decision-etica/DecisionEtica.tsx';
+
+En diciembre de 2021 se hizo pública **Log4Shell** (CVE-2021-44228), una vulnerabilidad crítica de ejecución remota de código en la biblioteca Java Apache Log4j, usada por millones de servidores en todo el mundo. Un investigador de seguridad había reportado el fallo al equipo de Apache semanas antes para que pudieran preparar un parche antes de la divulgación pública. Aun así, horas después de publicarse los detalles, escáneres automáticos ya intentaban explotarlo globalmente.
+
+Este incidente muestra el equilibrio delicado de la ciberseguridad: encontrar vulnerabilidades protege a todos, pero **cómo** las pruebas y **cómo** las reportas marca la diferencia entre defender usuarios o ponerlos en peligro.
+
+## Qué hace ético (y legal) el hacking ético
+
+La misma herramienta (un escáner de puertos, un proxy de intercepción o una prueba de inyección) puede usarse para proteger o para atacar. Tres condiciones distinguen una prueba ética y legal:
+
+1. **Autorización explícita y por escrito:** permiso verificable de la organización dueña del sistema (contrato de pentest o política pública de *bug bounty*).
+2. **Alcance definido (*scope*):** probar únicamente los dominios, IP, entornos y tipos de prueba autorizados; nunca salirte del alcance ni afectar disponibilidad sin permiso.
+3. **Protección de datos encontrados:** si pruebas que una falla existe, detente con la evidencia mínima necesaria; nunca descargues bases de datos reales ni extorsiones al proveedor.
+
+<Clave>
+  Sin autorización escrita previa ni programa público con alcance claro, probar vulnerabilidades activamente contra un servidor ajeno puede constituir un delito informático aunque tu intención sea «ayudar».
+</Clave>
+
+## Divulgación coordinada de vulnerabilidades (CVD)
+
+La agencia estadounidense **CISA** y la comunidad de seguridad recomiendan la **divulgación coordinada (CVD)** frente a dos extremos dañinos: ocultar fallos para siempre o publicarlos sin aviso mientras millones de sistemas siguen expuestos.
+
+El flujo estándar de CVD sigue cuatro pasos:
+
+1. **Reporte privado:** enviar detalles reproducibles por el canal oficial (`security.txt`, programa de *bug bounty* o equipo de respuesta CERT/CSIRT).
+2. **Confirmación y evaluación:** el proveedor reproduce el fallo, asigna severidad y desarrolla la corrección.
+3. **Ventana de remediación:** se acuerda un plazo razonable (comúnmente 45 a 90 días, o menos si ya existe explotación activa) para lanzar el parche.
+4. **Publicación transparente:** una vez disponible el parche, se publican el aviso (CVE) y las recomendaciones para que todos los administradores actualicen.
+
+## Programas de *bug bounty* y políticas VDP
+
+Muchas organizaciones publican una **Política de Divulgación de Vulnerabilidades (VDP)** o un programa de **recompensas (*bug bounty*)**. Estos documentos actúan como permiso anticipado con reglas claras: qué sistemas entran en alcance, qué pruebas están prohibidas (por ejemplo, denegación de servicio o ingeniería social contra empleados) y qué compromiso de «puerto seguro» (*safe harbor*) ofrece la organización a investigadores de buena fe.
+
+<Cuidado>
+  Un hallazgo accidental (como ver un parámetro sospechoso en una URL) no te autoriza a escalar privilegios ni a extraer información de otras cuentas. Detente de inmediato y reporta solo lo mínimo necesario para que el equipo responsable corrija el fallo.
+</Cuidado>
+
+## Ponlo a prueba: falla en un portal universitario
+
+Decide cómo actuarías si detectas de forma accidental un fallo de control de acceso (IDOR) sin tener permiso escrito de pruebas de penetración.
+
+<DecisionEtica client:visible escenarioId="vulnerabilidad" />
+
+## Practica con decisiones reales
+
+<Pregunta
+  opciones={[
+    'Tener buenas intenciones y no pedir dinero a cambio.',
+    'Contar con autorización explícita, respetar el alcance definido y no extraer datos innecesarios.',
+    'Usar únicamente herramientas de código abierto.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Las buenas intenciones no sustituyen el consentimiento legal ni el principio ACM 2.8.',
+    'Correcto: permiso verificable, respeto estricto al alcance y manejo responsable de la evidencia son los pilares del hacking ético.',
+    'La licencia de la herramienta no vuelve legal un acceso no autorizado.',
+  ]}
+>
+  ¿Qué elemento es indispensable para que una prueba de penetración sea ética y legal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Dar tiempo razonable al proveedor para publicar un parche antes de difundir detalles técnicos explotables.',
+    'Ocultar la vulnerabilidad indefinidamente para proteger la reputación del proveedor.',
+    'Vender el fallo al mejor postor antes de avisar a los usuarios.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la divulgación coordinada (CVD) equilibra la protección inmediata de los usuarios (ACM 1.2) con la transparencia pública una vez disponible la mitigación.',
+    'Ocultar fallos indefinidamente deja a los usuarios vulnerables ante otros atacantes que los descubran después.',
+    'Comercializar vulnerabilidades sin corregir pone en riesgo directo a miles de organizaciones y personas.',
+  ]}
+>
+  ¿Cuál es el objetivo central de la divulgación coordinada de vulnerabilidades (CVD)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Extraer 500 registros de muestra para que el administrador «te crea».',
+    'Detener las pruebas, no consultar registros de terceros y enviar un reporte privado con los pasos mínimos de reproducción.',
+    'Publicar la URL vulnerable en un foro para acelerar la solución.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Acceder a registros de terceros viola la privacidad (ACM 1.6) y puede tipificarse como acceso ilícito.',
+    'Correcto: minimizas el daño, respetas la privacidad y permites una corrección segura.',
+    'Publicar la URL expone inmediatamente los datos de todas las personas afectadas a explotación masiva.',
+  ]}
+>
+  Si detectas por accidente que una aplicación expone datos de otras cuentas al cambiar un número en la dirección web, ¿cuál es la conducta ética correcta?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-06-1',
+      frente: '¿Qué tres requisitos definen una prueba de hacking ético?',
+      reverso: 'Autorización escrita previa, respeto estricto al alcance (scope) y manejo responsable y mínimo de cualquier dato encontrado.',
+    },
+    {
+      id: 'fo18-06-2',
+      frente: '¿Qué es la divulgación coordinada de vulnerabilidades (CVD)?',
+      reverso: 'El proceso de reportar un fallo en privado al responsable y acordar una ventana razonable para desarrollar y distribuir un parche antes de hacer públicos los detalles.',
+    },
+    {
+      id: 'fo18-06-3',
+      frente: '¿Qué establece una política VDP o de bug bounty?',
+      reverso: 'El alcance autorizado, las reglas de reporte y las condiciones de protección (safe harbor) para investigadores de seguridad de buena fe.',
+    },
+    {
+      id: 'fo18-06-4',
+      frente: '¿Por qué Log4Shell ilustró la urgencia de la respuesta coordinada?',
+      reverso: 'Porque en cuanto los detalles fueron públicos, atacantes automatizados comenzaron a explotarlo en horas sobre millones de servidores que aún no habían aplicado el parche.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="CISA"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://www.cisa.gov/coordinated-vulnerability-disclosure-process"
+>
+  Coordinated Vulnerability Disclosure Process — pasos, plazos y buenas prácticas para reportar fallos de seguridad.
+</Recurso>
+
+<Recurso
+  tipo="Guía legal y práctica"
+  proveedor="Electronic Frontier Foundation (EFF)"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.eff.org/issues/coders/vulnerability-reporting-faq"
+>
+  Vulnerability Reporting FAQ — preguntas frecuentes sobre derechos y riesgos al reportar vulnerabilidades.
+</Recurso>
+
+<Recurso
+  tipo="Referencia técnica"
+  proveedor="OWASP"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://owasp.org/Top10/"
+>
+  OWASP Top 10 — contexto técnico de las vulnerabilidades web más críticas.
+</Recurso>

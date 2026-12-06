@@ -148,7 +148,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** IBM Plex Sans y Mono autoalojadas con `@fontsource` (solo `latin` y `latin-ext`), colores de `computadora-3d/logica.ts` leídos de tokens con `getComputedStyle` sin hex, token duplicado `--color-texto-secundario` eliminado y `src/estilos/codigo.css` con la paleta de la dirección visual.
 
 ### G-10 · Contenido FO18 · Ética profesional y valores
-- **Estado:** pendiente · viene de C-01
+- **Estado:** en revisión · viene de C-01
 - **Hecho cuando:** una lección por unidad de `docs/temarios/FO18.md` (8 unidades) en `src/content/materias/fo18/`, más su `indice.mdx`, en `borrador`. Cada lección gira en torno a uno o dos casos reales y documentados de tecnología (con fuente confiable enlazada), con decisiones que se eligen en `<Pregunta>` y la explicación de cada opción según los marcos de la unidad 2 y el Código de Ética de la ACM. Un interactivo reutilizable de "decisión con consecuencias" en `src/componentes/interactivos/`.
 
 ### G-11 · Videos de apoyo comprobados

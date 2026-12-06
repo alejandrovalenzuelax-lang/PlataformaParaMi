@@ -1,0 +1,177 @@
+---
+titulo: "Profesión y sociedad: accesibilidad, sustentabilidad e integridad"
+materia: FO18
+orden: 8
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar por qué la accesibilidad digital (WCAG) es un deber ético de inclusión y no solo un requisito técnico.
+  - Identificar el impacto ambiental del software y medidas concretas de ingeniería verde.
+  - Construir un argumento ético profesional con hechos verificados, marcos teóricos y fuentes confiables.
+fuentes:
+  - titulo: "Introduction to Web Accessibility"
+    autor: "W3C Web Accessibility Initiative (WAI)"
+    url: "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+  - titulo: "Web Content Accessibility Guidelines (WCAG) 2.2"
+    autor: "W3C"
+    url: "https://www.w3.org/TR/WCAG22/"
+  - titulo: "Green Software Foundation"
+    autor: "Green Software Foundation"
+    url: "https://greensoftware.foundation/"
+---
+
+Cada aplicación que sale a producción decide, en silencio, a quién incluye y a quién deja fuera. Cuando un portal bancario, de salud o universitario solo funciona con ratón, tiene contraste ilegible o requiere descargar megabytes innecesarios en una conexión móvil lenta, convierte una decisión de desarrollo en una barrera social real.
+
+## Accesibilidad digital como deber ético
+
+El Consorcio de la Web (**W3C**) define la accesibilidad a través de cuatro principios (POUR en WCAG 2.2): el contenido debe ser **Perceptible**, **Operable**, **Comprensible** y **Robusto**.
+
+En la práctica, eso implica acciones concretas que también verificamos en esta plataforma:
+
+- **Contraste suficiente (AA):** al menos 4.5:1 para texto normal, en modo claro y oscuro.
+- **Navegación completa por teclado:** todo botón, enlace o interactivo debe operarse sin ratón y mostrar un indicador de foco visible.
+- **Alternativas textuales:** `alt` descriptivo en imágenes informativas y etiquetas claras en controles.
+- **Respeto a preferencias del usuario:** reducir animaciones cuando `prefers-reduced-motion` está activo.
+
+<Clave>
+  El principio ACM 1.4 (Ser justo y no discriminar) y 1.1 (Contribuir a la sociedad) establecen que diseñar interfaces inaccesibles excluye sistemáticamente a personas con discapacidad visual, motriz o cognitiva, además de perjudicar a cualquiera que use un celular bajo el sol o con una mano ocupada.
+</Clave>
+
+## Sustentabilidad e ingeniería de software verde
+
+La infraestructura digital consume electricidad y agua en centros de datos y redes. La **Green Software Foundation** resume el enfoque práctico en tres palancas que sí están en manos de quien programa:
+
+1. **Eficiencia energética:** evitar trabajo inútil en el navegador y servidor (código compacto, carga diferida de módulos pesados como 3D, evitar re-renderizados innecesarios).
+2. **Eficiencia de hardware:** no forzar a usuarios a cambiar de dispositivo cada dos años por software inflado; probar en celulares sencillos y redes lentas.
+3. **Conciencia de carbono:** ejecutar tareas pesadas por lotes (entrenamiento de modelos o procesamiento nocturno) en horarios o regiones con mayor energía limpia cuando sea posible.
+
+## Integridad académica y defensa de una postura
+
+La ética profesional comienza en la etapa estudiantil. Presentar código ajeno como propio, inventar fuentes o maquillar resultados de experimentos destruye la confianza en tu trabajo futuro.
+
+Para el proyecto integrador de esta materia (analizar un caso real de tecnología), una postura profesional sólida siempre tiene cuatro piezas:
+
+1. **Hechos verificables:** qué pasó, cuándo y con qué fuentes primarias comprobadas.
+2. **Actores afectados:** quién gana, quién asume el riesgo y quién no tuvo voz en la decisión.
+3. **Evaluación con marcos y códigos:** qué dicen el consecuencialismo, la deontología, la virtud y los principios ACM / IEEE-CS.
+4. **Recomendación accionable:** qué cambio técnico, organizacional o de proceso propones para prevenir que vuelva a ocurrir.
+
+<Cuidado>
+  Un ensayo o dictamen técnico que cita «se dice que…» o inventa estadísticas sin enlace verificable pierde toda credibilidad profesional. Si un dato no puede comprobarse, no se usa como hecho.
+</Cuidado>
+
+## Practica con decisiones reales
+
+<Pregunta
+  opciones={[
+    'Agregar accesibilidad solo si el cliente la pide como extra al final del proyecto.',
+    'Integrar contraste AA, navegación con teclado y texto alternativo desde el diseño y las pruebas automáticas.',
+    'Crear una versión separada y reducida del sitio solo para lectores de pantalla.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Dejar la accesibilidad para el final suele ser más caro y casi siempre se recorta por falta de tiempo.',
+    'Correcto: cumplir WCAG 2.2 desde el inicio garantiza inclusión equitativa (ACM 1.4) y mejora la calidad general para todas las personas.',
+    'Las versiones separadas suelen quedar desactualizadas y excluyen a los usuarios de la experiencia completa.',
+  ]}
+>
+  ¿Cuál es la práctica profesional adecuada respecto a la accesibilidad web en un proyecto nuevo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cargar 5 MB de JavaScript en cada página aunque no se use.',
+    'Mantener un presupuesto ligero de JavaScript, diferir módulos pesados y asegurar buen rendimiento en móviles modestos.',
+    'Deshabilitar el almacenamiento en caché para que el servidor trabaje más.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Enviar código innecesario desperdicia batería, datos móviles y energía en servidores y dispositivos.',
+    'Correcto: la eficiencia de código y hardware prolonga la vida útil de los dispositivos y reduce el consumo energético.',
+    'Deshabilitar la caché multiplica transferencias repetidas e innecesarias.',
+  ]}
+>
+  ¿Qué decisión técnica refleja mejor los principios de ingeniería de software sustentable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Opiniones personales fuertes sin necesidad de fuentes.',
+    'Hechos documentados con fuentes verificables, actores afectados, marcos/códigos aplicados y una recomendación concreta.',
+    'Copiar un artículo de noticias completo sin análisis propio.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Sin hechos ni criterios compartidos, una postura se vuelve difícil de defender en un entorno técnico.',
+    'Correcto: esa estructura permite auditar tus argumentos y convertir el análisis ético en decisiones de ingeniería.',
+    'Copiar sin análisis ni atribución incumple la integridad académica y no resuelve el dilema.',
+  ]}
+>
+  ¿Qué elementos debe incluir el análisis profesional de un caso real de ética en tecnología?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fo18-08-1',
+      frente: '¿Qué significan los cuatro principios POUR de WCAG 2.2?',
+      reverso: 'Perceptible, Operable, Comprensible y Robusto.',
+    },
+    {
+      id: 'fo18-08-2',
+      frente: '¿Qué relación tiene la accesibilidad web con el Código de Ética de la ACM?',
+      reverso: 'Responde directamente a los principios 1.1 (contribuir a la sociedad) y 1.4 (ser justo y evitar la discriminación o exclusión).',
+    },
+    {
+      id: 'fo18-08-3',
+      frente: '¿Qué busca la eficiencia de hardware en software sustentable?',
+      reverso: 'Construir software ligero que funcione bien en equipos modestos para evitar la obsolescencia prematura de dispositivos.',
+    },
+    {
+      id: 'fo18-08-4',
+      frente: '¿Qué cuatro partes estructuran un análisis ético defendible?',
+      reverso: '1. Hechos con fuentes verificables, 2. Actores afectados, 3. Evaluación con marcos y códigos profesionales, 4. Recomendación accionable.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía introductoria"
+  proveedor="W3C WAI"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+>
+  Introduction to Web Accessibility — fundamentos de accesibilidad digital e impacto en personas usuarias.
+</Recurso>
+
+<Recurso
+  tipo="Estándar oficial"
+  proveedor="W3C"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="45 min"
+  idioma="inglés"
+  url="https://www.w3.org/TR/WCAG22/"
+>
+  WCAG 2.2 — pautas técnicas de accesibilidad para contenido web.
+</Recurso>
+
+<Recurso
+  tipo="Comunidad y guía"
+  proveedor="Green Software Foundation"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://greensoftware.foundation/"
+>
+  Green Software Foundation — principios y patrones para reducir el impacto ambiental del software.
+</Recurso>
