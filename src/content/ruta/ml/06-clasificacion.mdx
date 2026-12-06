@@ -1,0 +1,157 @@
+---
+titulo: "Clasificación: regresión logística, k-NN y matriz de confusión"
+ruta: ml
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Distinguir clasificación binaria de regresión y explicar cómo la función sigmoide convierte puntajes en probabilidades.
+  - Comparar regresión logística frente a k-vecinos más cercanos (k-NN) y elegir cuándo escalar variables.
+  - Interpretar una matriz de confusión (VP, FP, FN, VN) y equilibrar precisión, exhaustividad (recall) y F1 según el problema.
+fuentes:
+  - titulo: "Machine Learning Crash Course — Classification"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+  - titulo: "scikit-learn Getting Started"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/getting_started.html"
+---
+
+import MatrizConfusion from '../../../componentes/interactivos/matriz-confusion/MatrizConfusion.tsx';
+
+Imagina un detector de fraude bancario donde solo el 1 % de las transacciones son fraudulentas. Si un modelo «tonto» responde siempre *«no es fraude»*, obtiene **99 % de exactitud (*accuracy*)** y sin embargo **deja pasar el 100 % de los fraudes**. En clasificación, la exactitud global engaña; necesitas la **matriz de confusión**.
+
+## Dos algoritmos clásicos de clasificación
+
+1. **Regresión logística:** pese a su nombre, resuelve **clasificación**. Calcula una combinación lineal `z = w·x + b` y la pasa por la función **sigmoide** `σ(z) = 1 / (1 + e⁻ᶻ)` para obtener una probabilidad entre `0` y `1`. Después aplicas un **umbral** (por defecto `0.50`) para decidir clase positiva o negativa.
+2. ***k*-vecinos más cercanos (*k-NN*):** no aprende pesos lineales; clasifica un punto nuevo buscando los `k` ejemplos más cercanos en el espacio de características y votando por mayoría. Como mide distancias, exige **normalizar o escalar** todas las columnas para que una columna en miles (como población municipal en `public/datos/ml/censo-aguascalientes-2020.csv`) no aplaste a una columna en decenas.
+
+## Matriz de confusión: precisión, exhaustividad y F1
+
+Al comparar predicciones contra la realidad aparecen cuatro conteos: **Verdaderos Positivos (VP)**, **Falsos Positivos (FP)**, **Falsos Negativos (FN)** y **Verdaderos Negativos (VN)**. De ahí nacen tres métricas clave:
+
+- **Precisión (*Precision*):** `VP / (VP + FP)` — de todo lo que marqué como positivo, ¿cuánto lo era de verdad? Crucial en filtros de spam (no quieres perder correos legítimos).
+- **Exhaustividad (*Recall*):** `VP / (VP + FN)` — de todos los positivos reales, ¿cuántos logré atrapar? Crucial en detección de fraude o cáncer (dejar pasar un caso real es gravísimo).
+- **Puntaje F1:** media armónica entre precisión y exhaustividad `2 · (P · R) / (P + R)`.
+
+Mueve el deslizador de umbral en el siguiente simulador y observa la tensión directa entre precisión y exhaustividad en ambos escenarios:
+
+<MatrizConfusion client:visible />
+
+<Clave>
+  Ajustar el **umbral de decisión** cambia el equilibrio entre falsos positivos y falsos negativos sin necesidad de volver a entrenar el modelo: bajar el umbral sube la exhaustividad; subirlo sube la precisión.
+</Clave>
+
+<Cuidado>
+  Nunca evalúes un problema con clases desbalanceadas (como fraude, intrusiones o enfermedades raras) usando únicamente exactitud (*accuracy*). Reporta siempre matriz de confusión, precisión, exhaustividad y F1.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="yIYKR4sgzI8" inicio="0:00" fin="8:30" titulo="StatQuest: Logistic Regression — de la recta a la probabilidad sigmoide" canal="StatQuest with Josh Starmer (inglés)" />
+
+<Video youtube="Kdsp6soqA7o" inicio="0:00" fin="7:00" titulo="Machine Learning Fundamentals: The Confusion Matrix" canal="StatQuest with Josh Starmer (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Exactitud global (Accuracy).',
+    'Exhaustividad (Recall), porque mide qué proporción de fraudes reales logró detectar el modelo.',
+    'Error cuadrático medio (MSE).',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Con clases muy desbalanceadas, un modelo que nunca alerta fraude tendría ~99 % de exactitud siendo inútil.',
+    'Correcto: priorizar exhaustividad minimiza los falsos negativos (fraudes que se escapan sin alerta).',
+    'El MSE es una métrica de regresión continua, no de clasificación binaria.',
+  ]}
+>
+  En un sistema de alerta médica o detección de fraude donde dejar pasar un caso positivo real (falso negativo) es muy costoso, ¿qué métrica debes vigilar con mayor prioridad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Baja la precisión y suben los falsos positivos.',
+    'Se vuelve más exigente para predecir positivo: suelen bajar los falsos positivos (sube precisión) pero pueden subir los falsos negativos (baja exhaustividad).',
+    'El modelo cambia automáticamente a regresión lineal.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Subir el umbral hace al clasificador más conservador, reduciendo (no aumentando) los falsos positivos.',
+    'Correcto: exigir mayor probabilidad antes de marcar positivo reduce falsas alarmas a costa de dejar pasar algunos positivos dudosos.',
+    'El umbral solo afecta la regla de decisión sobre las probabilidades ya calculadas.',
+  ]}
+>
+  Si subes el umbral de decisión de una regresión logística de `0.50` a `0.85`, ¿qué efecto típico observas en la matriz de confusión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque k-NN calcula distancias y una columna con números grandes dominaría por completo sobre columnas con números pequeños.',
+    'Porque Python no puede sumar números con decimales sin escalar.',
+    'Porque escalar elimina automáticamente todos los valores faltantes.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en distancias euclidianas, una variable en millones eclipsa a una variable entre 0 y 1 si no se estandarizan.',
+    'Python maneja flotantes directamente; el motivo es geométrico.',
+    'La imputación de valores faltantes es un paso distinto al escalado.',
+  ]}
+>
+  ¿Por qué es obligatorio escalar las variables antes de entrenar un modelo *k-NN*?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'ml-06-1',
+      frente: '¿Qué salida devuelve la función sigmoide en regresión logística?',
+      reverso: 'Un número continuo entre 0 y 1 interpretable como la probabilidad estimada de pertenecer a la clase positiva.',
+    },
+    {
+      id: 'ml-06-2',
+      frente: '¿Cuál es la fórmula de Precisión (Precision)?',
+      reverso: 'VP / (VP + FP): proporción de predicciones positivas que fueron realmente positivas.',
+    },
+    {
+      id: 'ml-06-3',
+      frente: '¿Cuál es la fórmula de Exhaustividad (Recall)?',
+      reverso: 'VP / (VP + FN): proporción de casos positivos reales que el modelo logró detectar.',
+    },
+    {
+      id: 'ml-06-4',
+      frente: '¿Por qué es útil el puntaje F1?',
+      reverso: 'Porque combina precisión y exhaustividad mediante su media armónica, penalizando modelos donde una de las dos sea muy baja.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso interactivo"
+  proveedor="Google Developers"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h 30 min"
+  idioma="inglés"
+  url="https://developers.google.com/machine-learning/crash-course"
+>
+  Machine Learning Crash Course — módulo de Clasificación, umbrales, precisión y exhaustividad.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="scikit-learn"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://scikit-learn.org/stable/getting_started.html"
+>
+  Documentación oficial de `LogisticRegression`, `KNeighborsClassifier` y `confusion_matrix`.
+</Recurso>

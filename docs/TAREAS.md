@@ -172,7 +172,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** lecciones 08 a 12 del camino de fundamentos de `docs/RUTA.md` (redes del cable a HTTP, redes en la práctica, C y la memoria, complejidad, estructuras de datos) en `src/content/ruta/fundamentos/`. Dos interactivos con lógica y prueba: calculadora de subredes (IP, máscara, red, difusión, rango de hosts) y visualizador de pila, cola y tabla hash con pasos.
 
 ### G-16 · Ruta de ML, etapa 3
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** lecciones 06 a 09 del camino de ML de `docs/RUTA.md` (clasificación, árboles y ensambles, scikit-learn, cálculo para ML) en `src/content/ruta/ml/`, con los datos de `public/datos/ml/` u otros datos abiertos reales y chicos guardados en el repo con su fuente. Usa el árbol de decisión y el perceptrón existentes. Una matriz de confusión interactiva (precisión, exhaustividad) con lógica y prueba.
 
 ## Claude — arquitectura, ruta y seguridad
