@@ -4,7 +4,7 @@ Cola de trabajo. Cómo se toma y se entrega cada una: [`EQUIPO.md`](EQUIPO.md). 
 
 Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `bloqueada: motivo`.
 
-**Relevos (2026-11-28):** Codex y Gemini se quedaron sin tokens. Claude toma la cola de Codex (P-13, P-10, P-11) además de la suya; una sesión de Claude en Antigravity toma la de Gemini (#14, #15, G-07, G-08, G-03). Si vuelven, retoman su cola desde la primera tarea `pendiente`.
+**Reparto (2026-12-05):** Codex toma P-18 (FP25) y P-19 (fundamentos); Gemini toma G-10 (FO18) y G-11 (videos); Claude hace A-03 (revisión de seguridad) y termina A-04.
 
 **Trabajo en paralelo:** al inicio, Codex hace P-01 (el esqueleto) mientras Gemini hace G-01 (diseño) y Claude hace A-01 (la ruta). Al integrar P-01, todos los demás pueden avanzar a la vez sin tocar los mismos archivos.
 
@@ -84,20 +84,28 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `/ruta` muestra los cuatro caminos de `docs/RUTA.md` con sus etapas y el avance de cada lección; `/ruta/<camino>/<lección>` usa el mismo `Leccion.astro` que las materias (tabla de contenido, avance de lectura, fuentes, "Siguiente", anotaciones y repaso). Prueba e2e que abra una lección de `src/content/ruta/seguridad/`.
 
 ### P-14 · Vista previa segura del editor web (toma #14)
-- **Estado:** en revisión · Gemini no tiene tokens; trabaja en la rama de #14 (`gemini/G-04-interactivos-fp26`)
+- **Estado:** hecha · Gemini no tiene tokens; trabaja en la rama de #14 (`gemini/G-04-interactivos-fp26`)
 - **Hecho cuando:** la vista previa del editor ya no usa `srcdoc` (hereda la CSP del sitio y el código de Howard no corre). En su lugar, `public/vista-previa.html` con su script en `public/vista-previa.js`, que escucha `message`, comprueba `event.source === window.parent` y escribe el documento recibido. En `public/_headers`, una regla para `/vista-previa.html` que reemplaza la CSP general (`! Content-Security-Policy`) por `default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'`, sin `connect-src`. El componente usa `<iframe src="/vista-previa.html" sandbox="allow-scripts">` y envía `{html, css, js}` con `postMessage`. Prueba e2e: un script escrito en el editor corre dentro del iframe y `parent.document` lanza error. Como el servidor de vista previa no lee `_headers`, la prueba inyecta esa CSP igual que `csp.spec.ts`.
 
 ### P-15 · Accesibilidad automática
-- **Estado:** en revisión
+- **Estado:** hecha
 - **Hecho cuando:** `@axe-core/playwright` recorre todas las páginas de `dist/` (como `csp.spec.ts`), en claro y en oscuro y a 320 px, y falla con cualquier violación `serious` o `critical`. Se corrige todo lo que salga. Cubre parte de C-04.
 
 ### P-16 · Presupuesto de rendimiento en la CI
-- **Estado:** en revisión
+- **Estado:** hecha
 - **Hecho cuando:** un script sobre `dist/` suma el JS que carga cada página de lección (lo que referencia su HTML, sin `three`) y falla si pasa de 150 KB comprimido (`ARQUITECTURA.md` §8). Además, Lighthouse CI corre en la CI sobre el inicio, una lección y `/noticias` con mínimo 90 en rendimiento y accesibilidad en perfil móvil (`VISION.md`). Todo gratis y sin servicios externos de pago.
 
 ### P-17 · Mantenimiento de recursos
-- **Estado:** en revisión
+- **Estado:** hecha
 - **Hecho cuando:** `npm run recursos` revisa `src/content/recursos.json`: los que ya vencieron (`fecha_limite` pasada), los que no se comprueban hace más de 90 días (`comprobado_el`) y los enlaces que no responden (con tiempo límite y User-Agent genérico). Un workflow semanal (`.github/workflows/recursos.yml`, solo `issues: write`) abre o actualiza un Issue con la lista. No modifica el archivo: los cambios entran por PR. Lógica en `src/lib/` con prueba.
+
+### P-18 · Contenido FP25 · Ingeniería de software
+- **Estado:** pendiente · viene de A-02
+- **Hecho cuando:** una lección por unidad de `docs/temarios/FP25.md` (9 unidades) en `src/content/materias/fp25/`, más su `indice.mdx`, según `GUIA-LECCIONES.md` y en `borrador`. Cada unidad usa como ejemplo real este repo: `docs/VISION.md` y los "Hecho cuando" (requisitos), el recolector de noticias (UML de secuencia), `ARQUITECTURA.md` §9 (decisiones), `EQUIPO.md` (Git, PRs y revisión), Vitest y Playwright (pruebas), `ci.yml` (CI/CD) y `TAREAS.md` (Kanban). Diagramas como SVG propios, sin JS en el cliente.
+
+### P-19 · Lecciones de fundamentos, etapa 1
+- **Estado:** pendiente · viene de A-05
+- **Hecho cuando:** lecciones 01 a 07 del camino de fundamentos de `docs/RUTA.md` en `src/content/ruta/fundamentos/` (terminal, Git, lógica, conjuntos y grafos, aritmética modular, Python, pensar como programador), con `ruta: fundamentos` y el `orden` de RUTA.md, ejercicios para hacer en la terminal o en Python y los recursos de RUTA.md comprobados.
 
 ## Gemini — diseño, interactivos y contenido visual
 
@@ -112,11 +120,11 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** en `src/componentes/interactivos/`: compuertas lógicas para armar circuitos, sumador/ALU con bits que se encienden, ciclo de búsqueda y ejecución animado paso a paso, simulador de caché (aciertos y fallos) y un modelo 3D de las partes de una computadora. Cada uno con prueba de su lógica y versión sin movimiento.
 
 ### G-03 · Contenido FP27 · Arquitectura de computadoras
-- **Estado:** en revisión · depende de G-02 y H-01 (con el temario propuesto de docs/temarios/FP27.md)
+- **Estado:** hecha · depende de G-02 y H-01 (con el temario propuesto de docs/temarios/FP27.md)
 - **Hecho cuando:** lecciones según el temario, usando los interactivos de G-02, con imágenes reales (chips, obleas, placas) y videos de apoyo comprobados.
 
 ### G-04 · Interactivos y contenido FP26 · Lenguajes de programación web
-- **Estado:** en revisión · depende de P-02 y H-01 (basado en temario propuesto de docs/temarios/FP26.md)
+- **Estado:** hecha · depende de P-02 y H-01 (basado en temario propuesto de docs/temarios/FP26.md)
 - **Hecho cuando:** editor HTML/CSS/JS con vista previa **en un `iframe` con `sandbox`** (sin `allow-same-origin`), animación de una petición HTTP de ida y vuelta, explorador del modelo de cajas; lecciones del temario.
 
 ### G-05 · Contenido FA05 · Prototipado
@@ -128,33 +136,41 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** un perceptrón que se entrena en vivo con puntos que se pueden mover, un árbol de decisión que divide datos y una regresión lineal con deslizadores.
 
 ### G-07 · Lecciones de la ruta fullstack, etapa 1
-- **Estado:** en revisión · depende de A-01 y G-04
+- **Estado:** hecha · depende de A-01 y G-04
 - **Hecho cuando:** lecciones 01 a 04 del camino fullstack de `docs/RUTA.md` en `src/content/ruta/fullstack/`, según `GUIA-LECCIONES.md`, usando el editor web y el modelo de cajas de G-04; la 04 guía el sitio para un negocio local de principio a fin.
 
 ### G-08 · Lecciones de la ruta de ML, etapa 2
-- **Estado:** en revisión · depende de A-01 y G-06
+- **Estado:** hecha · depende de A-01 y G-06
 - **Hecho cuando:** lecciones 01 a 05 del camino de ML de `docs/RUTA.md` en `src/content/ruta/ml/`, con datos reales (INEGI o datos.gob.mx) y los interactivos de G-06.
 
 ### G-09 · Pendientes de diseño
-- **Estado:** en revisión · depende de G-01 y G-02
+- **Estado:** hecha · depende de G-01 y G-02
 - **Hecho cuando:** IBM Plex Sans y Mono autoalojadas con `@fontsource` (solo `latin` y `latin-ext`), colores de `computadora-3d/logica.ts` leídos de tokens con `getComputedStyle` sin hex, token duplicado `--color-texto-secundario` eliminado y `src/estilos/codigo.css` con la paleta de la dirección visual.
+
+### G-10 · Contenido FO18 · Ética profesional y valores
+- **Estado:** pendiente · viene de C-01
+- **Hecho cuando:** una lección por unidad de `docs/temarios/FO18.md` (8 unidades) en `src/content/materias/fo18/`, más su `indice.mdx`, en `borrador`. Cada lección gira en torno a uno o dos casos reales y documentados de tecnología (con fuente confiable enlazada), con decisiones que se eligen en `<Pregunta>` y la explicación de cada opción según los marcos de la unidad 2 y el Código de Ética de la ACM. Un interactivo reutilizable de "decisión con consecuencias" en `src/componentes/interactivos/`.
+
+### G-11 · Videos de apoyo comprobados
+- **Estado:** pendiente
+- **Hecho cuando:** cada lección sin `<Video>` (FP26, FP27, FA05 y las rutas de seguridad, fullstack y ML) tiene 1 o 2 videos de canales reconocidos, con el minuto de inicio y fin que importa. Cada ID se comprueba con el oEmbed de YouTube (que exista y que título y canal coincidan) y se anota en el PR. Si no hay un video bueno, la lección se queda sin él.
 
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
 |---|---|---|
 | A-01 | `docs/RUTA.md`: los cuatro caminos (fundamentos, fullstack, ML, seguridad), en orden, con lecciones, proyectos puente y recursos gratuitos comprobados | hecha |
-| A-02 | Contenido FP25 · Ingeniería de software, con ejemplos de los proyectos de Howard (requisitos, arquitectura, pruebas) | pendiente · depende de P-02 y H-01 |
-| A-03 | Revisión de seguridad: CSP, `sandbox` del editor de G-04, el recolector (solo fuentes de la lista, tope de tamaño, texto de feed como dato) | pendiente · depende de P-07 y G-04 |
+| A-02 | Contenido FP25 · Ingeniería de software, con ejemplos de los proyectos de Howard (requisitos, arquitectura, pruebas) | pasa a Codex como P-18 |
+| A-03 | Revisión de seguridad: CSP, `sandbox` del editor de G-04, el recolector (solo fuentes de la lista, tope de tamaño, texto de feed como dato) | en curso (claude) |
 | A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | en curso (claude) · 01, 02 y 04 hechas; faltan 03, 05 y 06 |
 | R-01 | Revisar cada PR de Codex, Gemini y Copilot | continua |
-| A-05 | Lecciones de fundamentos 01 a 07 de `docs/RUTA.md` (etapa 1: terminal, Git, matemáticas discretas, Python) | pendiente · depende de A-01 |
+| A-05 | Lecciones de fundamentos 01 a 07 de `docs/RUTA.md` (etapa 1: terminal, Git, matemáticas discretas, Python) | pasa a Codex como P-19 |
 
 ## Copilot — tareas chicas (se asignan desde un Issue)
 
 | Id | Tarea | Estado |
 |---|---|---|
-| C-01 | Contenido FO18 · Ética profesional: casos reales de tecnología con decisiones que se eligen (`<Pregunta>`) y fuentes | pendiente · depende de P-02 y H-01 |
+| C-01 | Contenido FO18 · Ética profesional: casos reales de tecnología con decisiones que se eligen (`<Pregunta>`) y fuentes | pasa a Gemini como G-10 |
 | C-02 | Arreglar los enlaces rotos que reporte lychee | continua |
 | C-03 | Pruebas que falten en `src/lib/` | pendiente · depende de P-03 |
 | C-04 | Revisar `alt` de imágenes, etiquetas de botones y orden de foco en todas las páginas | pendiente · depende de P-02 |
