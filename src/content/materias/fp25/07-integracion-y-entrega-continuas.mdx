@@ -1,0 +1,165 @@
+---
+titulo: "Integración y entrega continuas (CI/CD)"
+materia: FP25
+orden: 7
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar qué resuelven la integración continua (CI) y la entrega continua (CD) en un proyecto real.
+  - Leer paso a paso el archivo .github/workflows/ci.yml y justificar cada compuerta de calidad.
+  - Identificar buenas prácticas de seguridad en pipelines (permisos mínimos, secretos y reproducibilidad).
+fuentes:
+  - titulo: "GitHub Actions Documentation"
+    autor: "GitHub"
+    url: "https://docs.github.com/en/actions"
+  - titulo: "Guide to the Software Engineering Body of Knowledge (SWEBOK v4)"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+---
+
+Antes de la integración continua, los equipos desarrollaban en ramas separadas durante semanas y, el día de entregar, intentaban juntarlo todo a la vez. El resultado tenía nombre propio: *integration hell*. La **Integración Continua (CI)** resuelve eso ejecutando un conjunto automático de verificaciones cada vez que alguien sube un commit o abre un Pull Request. La **Entrega Continua (CD)** extiende la automatización para que cada cambio aprobado en `main` quede listo y se despliegue automáticamente en producción (en este proyecto, Cloudflare Pages).
+
+## Anatomía real de `.github/workflows/ci.yml`
+
+Cada Pull Request en `PlataformaParaMi` dispara dos trabajos (*jobs*) en paralelo en GitHub Actions:
+
+<Imagen
+  src="/imagenes/fp25/07-pipeline-ci.svg"
+  alt="Diagrama del pipeline de Integración Continua de ci.yml con los pasos de tipos, pruebas unitarias, build, Playwright, presupuesto JS, Lighthouse, lychee y Gitleaks en paralelo"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+Observa qué protege cada compuerta de `ci.yml`:
+
+1. **`npm ci` (no `npm install`):** instala las versiones exactas fijadas en `package-lock.json` para que el entorno de CI sea 100 % reproducible.
+2. **`npm run check`:** encadena `astro check` (tipos y esquemas Zod), `vitest run` (lógica), `astro build` (compilación estática + índice Pagefind) y `playwright test` (E2E, CSP y accesibilidad).
+3. **`npm run presupuesto:js`:** suma el JavaScript comprimido que carga cada lección (sin `three`) y falla si supera **150 KB**.
+4. **Lighthouse CI móvil (`lhci autorun`):** audita el inicio, una lección y `/noticias` en perfil móvil y exige **≥ 90** en rendimiento y accesibilidad.
+5. **lychee (`fail: true`):** revisa todos los enlaces internos y externos en `dist/**/*.html` y `docs/**/*.md` para evitar enlaces rotos.
+6. **Gitleaks (job `secretos`):** escanea todo el historial de Git para impedir que se filtre una llave o contraseña.
+
+## Seguridad en el propio pipeline
+
+Un detalle de ingeniería senior visible en `.github/workflows/ci.yml` es el principio de **mínimo privilegio**:
+
+```yaml
+permissions: {}
+jobs:
+  verificar:
+    permissions:
+      contents: read
+```
+
+El workflow arranca con cero permisos por defecto y solo concede lectura del código (`contents: read`), además de desactivar la persistencia de credenciales en `actions/checkout` (`persist-credentials: false`). Así, incluso si una dependencia fallara, no podría escribir en el repositorio.
+
+<Clave>
+  Una CI buena es **rápida en fallar y estricta en proteger**: detecta errores de tipos, accesibilidad, presupuesto de rendimiento, enlaces rotos y secretos filtrados antes de que cualquier persona revise el PR.
+</Clave>
+
+<Cuidado>
+  Desactivar temporalmente una compuerta de la CI «para poder pasar este PR» casi siempre termina dejando el problema olvidado para siempre. Si la CI sale roja, se lee el registro, se corrige la causa raíz en la misma rama y se vuelve a esperar verde.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Instalar las versiones más recientes disponibles aunque rompan el proyecto.',
+    'Reproducir exactamente el árbol de dependencias registrado en package-lock.json.',
+    'Saltarse la descarga de paquetes de desarrollo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Eso haría que la CI cambie de comportamiento sin cambios en el código.',
+    'Correcto: npm ci borra node_modules e instala exactamente las versiones bloqueadas en package-lock.json, garantizando builds reproducibles.',
+    'npm ci instala también devDependencies (como Vitest y Playwright), necesarias para correr la CI.',
+  ]}
+>
+  ¿Por qué `.github/workflows/ci.yml` usa `npm ci` en lugar de `npm install`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Gitleaks.',
+    'lychee.',
+    'Lighthouse CI.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Gitleaks busca secretos y llaves filtradas en el historial de Git.',
+    'Correcto: lychee analiza el HTML compilado y los documentos Markdown para detectar URLs que devuelven error (404, 403, timeout).',
+    'Lighthouse CI evalúa rendimiento y accesibilidad móvil.',
+  ]}
+>
+  ¿Qué herramienta de `.github/workflows/ci.yml` detecta si una fuente o enlace de `<Recurso>` dejó de responder?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Acelerar la descarga de Chromium.',
+    'Aplicar el principio de mínimo privilegio para que el job solo pueda leer el repositorio y nunca modificarlo.',
+    'Permitir que el workflow haga merge automático a main.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Los permisos del token de GitHub no afectan la velocidad de descarga de Chromium.',
+    'Correcto: declarar permissions: {} a nivel global y contents: read en el job reduce drásticamente el impacto de un posible compromiso.',
+    'Para hacer merge se necesitarían permisos de escritura, precisamente lo que aquí se restringe.',
+  ]}
+>
+  ¿Por qué `ci.yml` declara `permissions: {}` al principio y solo `contents: read` en el job `verificar`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-07-1',
+      frente: '¿Qué diferencia a CI (Integración Continua) de CD (Entrega Continua)?',
+      reverso: 'CI verifica y prueba automáticamente cada cambio al integrarlo; CD automatiza el empaquetado y despliegue hacia producción cuando el cambio pasa las compuertas.',
+    },
+    {
+      id: 'fp25-07-2',
+      frente: '¿Qué seis verificaciones principales corre .github/workflows/ci.yml?',
+      reverso: 'Tipos y pruebas (npm run check), presupuesto de JS (< 150 KB), Lighthouse móvil (≥ 90), enlaces rotos (lychee) y escaneo de secretos (Gitleaks).',
+    },
+    {
+      id: 'fp25-07-3',
+      frente: '¿Por qué se usa npm ci en lugar de npm install en CI?',
+      reverso: 'Porque instala las versiones exactas de package-lock.json de forma limpia y reproducible, y falla si el lock está desincronizado.',
+    },
+    {
+      id: 'fp25-07-4',
+      frente: '¿Para qué sirve Gitleaks en el pipeline?',
+      reverso: 'Recorre todo el historial de commits para detectar y bloquear llaves de API, tokens o contraseñas subidas por accidente.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="GitHub"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://docs.github.com/en/actions"
+>
+  GitHub Actions Documentation — workflows, triggers, secretos, permisos mínimos y cachés en CI/CD.
+</Recurso>
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="IEEE Computer Society"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+>
+  SWEBOK v4 — gestión de configuración, integración continua y automatización de entregas.
+</Recurso>

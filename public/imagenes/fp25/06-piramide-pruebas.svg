@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" aria-labelledby="titulo-piramide desc-piramide">
+  <title id="titulo-piramide">Pirámide de pruebas en PlataformaParaMi</title>
+  <desc id="desc-piramide">Tres niveles: base amplia de pruebas unitarias con Vitest, nivel medio de esquemas y flujos de integración, y cima estrecha de pruebas extremo a extremo con Playwright, CSP y axe-core.</desc>
+  <rect width="820" height="340" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">Pirámide de pruebas · Estrategia de PlataformaParaMi</text>
+
+  <!-- Nivel superior: E2E -->
+  <polygon points="240,66 310,144 170,144" fill="#fdecec" stroke="#b91c1c" stroke-width="2"/>
+  <text x="240" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">E2E</text>
+
+  <!-- Nivel medio: Integración -->
+  <polygon points="170,152 310,152 360,224 120,224" fill="#fef3e2" stroke="#9a4a06" stroke-width="2"/>
+  <text x="240" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#9a4a06">Integración y contratos</text>
+
+  <!-- Base: Unitarias -->
+  <polygon points="120,232 360,232 410,308 70,308" fill="#e5f5ec" stroke="#156e3e" stroke-width="2"/>
+  <text x="240" y="276" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#156e3e">Pruebas unitarias (Vitest)</text>
+
+  <!-- Descripciones a la derecha -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="440" y="68" width="356" height="72" rx="8" fill="#ffffff" stroke="#cbd3df"/>
+    <text x="456" y="90" font-size="13" font-weight="700" fill="#b91c1c">Playwright (navegador real)</text>
+    <text x="456" y="109" font-size="12" fill="#434d5e">Verifica flujos completos, CSP (csp.spec.ts),</text>
+    <text x="456" y="126" font-size="12" fill="#434d5e">sandbox del editor y accesibilidad (axe-core).</text>
+
+    <rect x="440" y="152" width="356" height="72" rx="8" fill="#ffffff" stroke="#cbd3df"/>
+    <text x="456" y="174" font-size="13" font-weight="700" fill="#9a4a06">Astro check + Zod + Build</text>
+    <text x="456" y="193" font-size="12" fill="#434d5e">Comprueba tipos, frontmatter estricto, rutas</text>
+    <text x="456" y="210" font-size="12" fill="#434d5e">estáticas y presupuesto de JavaScript.</text>
+
+    <rect x="440" y="236" width="356" height="72" rx="8" fill="#ffffff" stroke="#cbd3df"/>
+    <text x="456" y="258" font-size="13" font-weight="700" fill="#156e3e">Vitest (lógica pura en milisegundos)</text>
+    <text x="456" y="277" font-size="12" fill="#434d5e">Prueba lógica de interactivos, anclas, FSRS,</text>
+    <text x="456" y="294" font-size="12" fill="#434d5e">recolector de noticias y respaldo JSON.</text>
+  </g>
+</svg>

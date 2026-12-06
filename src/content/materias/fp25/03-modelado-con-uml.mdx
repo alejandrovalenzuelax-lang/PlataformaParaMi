@@ -1,0 +1,156 @@
+---
+titulo: "Modelado con UML: diagramas útiles y secuencia real"
+materia: FP25
+orden: 3
+duracion_min: 22
+nivel: basico
+estado: borrador
+objetivos:
+  - Elegir el diagrama UML adecuado según se quiera modelar estructura (clases) o comportamiento (secuencia, actividades, estados).
+  - Interpretar y diseñar un diagrama de secuencia UML sobre un flujo real de nueve pasos.
+  - Explicar cómo el recolector de noticias de PlataformaParaMi coordina fuentes externas, respaldo y publicación.
+fuentes:
+  - titulo: "Guide to the Software Engineering Body of Knowledge (SWEBOK v4)"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+  - titulo: "The Missing Semester of Your CS Education"
+    autor: "MIT CSAIL"
+    url: "https://missing.csail.mit.edu/"
+---
+
+Un diagrama sirve para pensar antes de programar y para explicar un sistema complejo en un minuto. **UML (*Unified Modeling Language*)** no existe para llenar carpetas de burocracia, sino para dar un vocabulario visual compartido entre desarrolladores.
+
+## Cinco diagramas UML que sí se usan en la práctica
+
+| Diagrama | Tipo | Qué responde | Ejemplo en PlataformaParaMi |
+|---|---|---|---|
+| **Casos de uso** | Comportamiento | ¿Quién interactúa con el sistema y qué metas cumple? | Estudiante: leer lección, subrayar, repasar tarjetas, exportar respaldo. |
+| **Clases** | Estructura | ¿Qué entidades existen, qué campos tienen y cómo se relacionan? | Esquemas Zod en `src/lib/esquemas.ts`: `leccionMateria`, `recurso`, `noticia`. |
+| **Secuencia** | Comportamiento | ¿En qué orden intercambian mensajes los componentes a lo largo del tiempo? | El recolector de noticias (`scripts/noticias/recolectar.ts`) en 9 pasos. |
+| **Actividades** | Comportamiento | ¿Qué ramas de decisión y pasos paralelos sigue un flujo? | `ci.yml` corriendo `verificar` y `secretos` en paralelo. |
+| **Estados** | Comportamiento | ¿Por qué estados pasa una entidad y qué evento dispara cada transición? | Una tarea en `TAREAS.md`: `pendiente` → `en curso` → `en revisión` → `hecha`. |
+
+## Caso real: diagrama de secuencia del recolector de noticias
+
+En `docs/ARQUITECTURA.md` §5, el recolector de noticias ejecuta nueve pasos ordenados desde el disparador `cron` hasta el despliegue automático en Cloudflare Pages. Fíjate cómo el diagrama de secuencia hace visibles tres decisiones críticas de diseño:
+
+1. **Aislamiento de entrada no confiable:** los feeds RSS/Atom regresan texto crudo que se limpia antes de tocar cualquier modelo o plantilla.
+2. **Respaldo sin fallo:** si no existe `GEMINI_API_KEY` o la API falla, el sistema recorta localmente la descripción del feed en lugar de romper el flujo.
+3. **Publicación idempotente:** solo se crea un commit si realmente cambió el archivo JSON del día.
+
+<Imagen
+  src="/imagenes/fp25/03-uml-secuencia-recolector.svg"
+  alt="Diagrama de secuencia UML en nueve pasos del recolector de noticias desde el cron cada seis horas hasta el commit automático y compilación en Cloudflare Pages"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+<Clave>
+  En un diagrama de secuencia, el eje horizontal muestra los **participantes** (cron, script, servicios externos, repositorio) y el eje vertical muestra el **tiempo** de arriba hacia abajo. Las flechas sólidas representan llamadas o acciones; las punteadas, respuestas.
+</Clave>
+
+<Cuidado>
+  Un error común es dibujar diagramas demasiado detallados con cada `if` o variable temporal. Un buen diagrama UML omite ruido de implementación para destacar fronteras, contratos, tiempos de espera y rutas de error.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Diagrama de clases.',
+    'Diagrama de secuencia.',
+    'Diagrama de casos de uso.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El diagrama de clases muestra estructura estática y relaciones entre tipos, no orden cronológico de llamadas.',
+    'Correcto: el diagrama de secuencia modela exactamente qué mensajes viajan entre participantes y en qué orden temporal.',
+    'Casos de uso muestra actores y objetivos de alto nivel, no el intercambio paso a paso entre componentes.',
+  ]}
+>
+  Si necesitas explicar a otro desarrollador el orden exacto de llamadas entre el cron, `recolectar.ts`, los feeds RSS y la API de Gemini, ¿qué diagrama UML eliges?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Diagrama de estados.',
+    'Diagrama de secuencia.',
+    'Diagrama de paquetes.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el diagrama de estados modela el ciclo de vida de una entidad y las transiciones válidas (pendiente → en curso → en revisión → hecha).',
+    'Secuencia modela mensajes entre múltiples objetos a lo largo del tiempo.',
+    'Paquetes agrupa módulos o carpetas de código.',
+  ]}
+>
+  ¿Qué diagrama UML representa mejor los estados por los que pasa una lección (`borrador` → `revisada`) o una tarea en `TAREAS.md`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El recolector falla por completo y borra las noticias anteriores.',
+    'El recolector usa un recorte limpio de la descripción del feed como respaldo y continúa el flujo.',
+    'El navegador del estudiante llama directamente a la API de Gemini.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El diseño contempla degradación elegante para no interrumpir la actualización.',
+    'Correcto: en el paso 6 de ARQUITECTURA.md §5 el respaldo local garantiza que el pipeline siga funcionando sin llave o ante errores de red.',
+    'Nunca se llama a la API de Gemini desde el navegador porque expondría la llave y violaría la arquitectura estática.',
+  ]}
+>
+  Según el modelo del recolector de noticias, ¿qué ocurre en el paso 6 si no existe `GEMINI_API_KEY`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-03-1',
+      frente: '¿Qué representa el eje vertical en un diagrama de secuencia UML?',
+      reverso: 'El paso del tiempo de arriba hacia abajo, ordenando los mensajes que intercambian los participantes.',
+    },
+    {
+      id: 'fp25-03-2',
+      frente: '¿Cuándo conviene usar un diagrama de clases?',
+      reverso: 'Cuando necesitas visualizar la estructura estática de entidades, sus atributos, métodos y relaciones (como los esquemas de datos).',
+    },
+    {
+      id: 'fp25-03-3',
+      frente: '¿Qué diferencia a un diagrama de actividades de uno de estados?',
+      reverso: 'El de actividades modela un flujo de pasos y decisiones (incluso en paralelo); el de estados modela las fases por las que pasa un mismo objeto.',
+    },
+    {
+      id: 'fp25-03-4',
+      frente: '¿Qué ventaja tiene entregar diagramas como SVG en esta plataforma?',
+      reverso: 'Se ven nítidos en cualquier pantalla, son ligeros, accesibles con title/desc y no requieren JavaScript en el navegador.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="IEEE Computer Society"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+>
+  SWEBOK v4 — sección de Software Design y notaciones de modelado estructural y conductual.
+</Recurso>
+
+<Recurso
+  tipo="Curso abierto"
+  proveedor="MIT CSAIL"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://missing.csail.mit.edu/"
+>
+  The Missing Semester — herramientas prácticas para documentar, automatizar y entender sistemas reales.
+</Recurso>

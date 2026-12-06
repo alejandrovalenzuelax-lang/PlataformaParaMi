@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-labelledby="titulo-ci desc-ci">
+  <title id="titulo-ci">Pipeline de CI en .github/workflows/ci.yml</title>
+  <desc id="desc-ci">Flujo automatizado por cada Pull Request: instalación, tipos, pruebas unitarias, compilación, pruebas Playwright, presupuesto JS, Lighthouse, lychee y Gitleaks en paralelo.</desc>
+  <rect width="880" height="280" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">Pipeline de Integración Continua · .github/workflows/ci.yml</text>
+
+  <!-- Fila 1: job verificar -->
+  <g font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <rect x="24" y="64" width="104" height="58" rx="8" fill="#e6eefc" stroke="#1652c9" stroke-width="1.6"/>
+    <text x="76" y="90" font-weight="700" fill="#141923">Push / PR</text>
+    <text x="76" y="108" font-size="11" fill="#434d5e">rama nueva</text>
+
+    <rect x="150" y="64" width="114" height="58" rx="8" fill="#ffffff" stroke="#434d5e"/>
+    <text x="207" y="90" font-weight="700" fill="#141923">1. Tipos y Test</text>
+    <text x="207" y="108" font-size="11" fill="#434d5e">astro check + Vitest</text>
+
+    <rect x="286" y="64" width="114" height="58" rx="8" fill="#ffffff" stroke="#434d5e"/>
+    <text x="343" y="90" font-weight="700" fill="#141923">2. Build</text>
+    <text x="343" y="108" font-size="11" fill="#434d5e">dist/ + Pagefind</text>
+
+    <rect x="422" y="64" width="126" height="58" rx="8" fill="#ffffff" stroke="#434d5e"/>
+    <text x="485" y="90" font-weight="700" fill="#141923">3. Playwright</text>
+    <text x="485" y="108" font-size="11" fill="#434d5e">E2E + CSP + axe</text>
+
+    <rect x="570" y="64" width="132" height="58" rx="8" fill="#ffffff" stroke="#434d5e"/>
+    <text x="636" y="90" font-weight="700" fill="#141923">4. Calidad</text>
+    <text x="636" y="108" font-size="11" fill="#434d5e">JS &lt; 150 KB + LHCI</text>
+
+    <rect x="724" y="64" width="132" height="58" rx="8" fill="#e5f5ec" stroke="#156e3e" stroke-width="1.6"/>
+    <text x="790" y="90" font-weight="700" fill="#156e3e">5. Enlaces</text>
+    <text x="790" y="108" font-size="11" fill="#434d5e">lychee (fail: true)</text>
+  </g>
+
+  <!-- Flechas fila 1 -->
+  <g stroke="#1652c9" stroke-width="2">
+    <line x1="128" y1="93" x2="148" y2="93"/>
+    <line x1="264" y1="93" x2="284" y2="93"/>
+    <line x1="400" y1="93" x2="420" y2="93"/>
+    <line x1="548" y1="93" x2="568" y2="93"/>
+    <line x1="702" y1="93" x2="722" y2="93"/>
+  </g>
+
+  <!-- Fila 2: job secretos en paralelo -->
+  <path d="M 76 122 V 196 H 148" fill="none" stroke="#9a4a06" stroke-width="1.8"/>
+  <rect x="150" y="166" width="250" height="58" rx="8" fill="#fef3e2" stroke="#9a4a06" stroke-width="1.6"/>
+  <text x="275" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#9a4a06">Job paralelo: Gitleaks</text>
+  <text x="275" y="209" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Escanea todo el historial buscando secretos</text>
+
+  <rect x="440" y="166" width="416" height="58" rx="8" fill="#ffffff" stroke="#cbd3df"/>
+  <text x="456" y="191" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#141923">Regla de integración:</text>
+  <text x="456" y="209" font-family="system-ui, sans-serif" font-size="12" fill="#434d5e">Si cualquier compuerta sale roja, el PR no se integra a main.</text>
+</svg>

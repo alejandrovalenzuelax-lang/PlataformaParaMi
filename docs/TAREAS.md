@@ -100,7 +100,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `npm run recursos` revisa `src/content/recursos.json`: los que ya vencieron (`fecha_limite` pasada), los que no se comprueban hace más de 90 días (`comprobado_el`) y los enlaces que no responden (con tiempo límite y User-Agent genérico). Un workflow semanal (`.github/workflows/recursos.yml`, solo `issues: write`) abre o actualiza un Issue con la lista. No modifica el archivo: los cambios entran por PR. Lógica en `src/lib/` con prueba.
 
 ### P-18 · Contenido FP25 · Ingeniería de software
-- **Estado:** pendiente · viene de A-02
+- **Estado:** en curso (gemini) · en revisión · viene de A-02
 - **Hecho cuando:** una lección por unidad de `docs/temarios/FP25.md` (9 unidades) en `src/content/materias/fp25/`, más su `indice.mdx`, según `GUIA-LECCIONES.md` y en `borrador`. Cada unidad usa como ejemplo real este repo: `docs/VISION.md` y los "Hecho cuando" (requisitos), el recolector de noticias (UML de secuencia), `ARQUITECTURA.md` §9 (decisiones), `EQUIPO.md` (Git, PRs y revisión), Vitest y Playwright (pruebas), `ci.yml` (CI/CD) y `TAREAS.md` (Kanban). Diagramas como SVG propios, sin JS en el cliente.
 
 ### P-19 · Lecciones de fundamentos, etapa 1

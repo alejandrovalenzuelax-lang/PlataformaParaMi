@@ -1,0 +1,167 @@
+---
+titulo: "Pruebas de software: Vitest, Playwright y TDD"
+materia: FP25
+orden: 6
+duracion_min: 22
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Distinguir pruebas unitarias, de integración y extremo a extremo (E2E) usando la pirámide de pruebas.
+  - Explicar la diferencia entre pruebas de caja blanca, caja negra y cobertura útil.
+  - Aplicar el ciclo rojo-verde-refactor de TDD sobre lógica pura con Vitest y validar flujos reales con Playwright.
+fuentes:
+  - titulo: "Vitest Documentation"
+    autor: "Vitest Team"
+    url: "https://vitest.dev/"
+  - titulo: "Playwright Documentation"
+    autor: "Microsoft Playwright"
+    url: "https://playwright.dev/"
+  - titulo: "Guide to the Software Engineering Body of Knowledge (SWEBOK v4)"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+---
+
+Probar a mano haciendo clic en tres pantallas funciona cuando tu proyecto tiene cinco páginas. Cuando tiene sesenta páginas, veinte interactivos, modo claro y oscuro, CSP estricta y vista móvil a 320 px, probar solo a mano garantiza que se te escapen regresiones. Las pruebas automáticas son el cinturón de seguridad que permite refactorizar sin miedo.
+
+## La pirámide de pruebas en `PlataformaParaMi`
+
+No todas las pruebas cuestan lo mismo en tiempo ni detectan los mismos errores. Este repositorio combina tres niveles:
+
+<Imagen
+  src="/imagenes/fp25/06-piramide-pruebas.svg"
+  alt="Pirámide de pruebas de PlataformaParaMi: base de pruebas unitarias con Vitest, capa intermedia de verificación de tipos y esquemas Zod en Astro, y cima de pruebas extremo a extremo con Playwright, CSP y axe-core"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+1. **Pruebas unitarias (`Vitest`, milisegundos):** verifican funciones puras aisladas (`src/lib/*.test.ts`, `src/componentes/interactivos/*/logica.test.ts`, `scripts/noticias/recolectar.test.ts`). Como no necesitan navegador ni red, corren decenas de pruebas en ~1 segundo.
+2. **Contratos e integración (`astro check`, Zod, `astro build`):** comprueban que el frontmatter de cada lección cumpla `src/lib/esquemas.ts`, que no haya tipos incompatibles y que cada ruta estática compile limpia.
+3. **Pruebas extremo a extremo (`Playwright`, navegador Chromium real):** abren el sitio compilado en `dist/` y comprueban flujos completos, además de dos guardianes críticos:
+   - `pruebas/e2e/csp.spec.ts`: recorre **todas** las páginas y falla si la Política de Seguridad de Contenidos bloquea algún estilo o script.
+   - `pruebas/e2e/accesibilidad.spec.ts`: ejecuta `@axe-core/playwright` en modo claro, oscuro y a 320 px de ancho, y falla ante cualquier violación `serious` o `critical`.
+
+## Caja negra, caja blanca y cobertura
+
+- **Caja negra:** pruebas entradas y salidas según la especificación sin mirar el código interno (por ejemplo, comprobar que un archivo JSON corrupto al importar en Ajustes devuelve un error controlado).
+- **Caja blanca:** diseñas casos mirando las ramas internas (`if`, `switch`, bucles, casos límite como listas vacías o división entre cero).
+- **Cobertura:** mide qué porcentaje de líneas o ramas ejecutaron las pruebas. Es una señal útil para detectar zonas sin probar, pero **100 % de cobertura no garantiza cero errores** si tus aserciones son débiles.
+
+## Desarrollo guiado por pruebas (TDD)
+
+El ciclo **TDD (*Test-Driven Development*)** sigue tres pasos cortos:
+
+1. **Rojo:** escribe primero una prueba que describa el comportamiento esperado y confirma que falla.
+2. **Verde:** escribe el código mínimo necesario para que la prueba pase.
+3. **Refactorizar:** limpia nombres y duplicación manteniendo todas las pruebas en verde.
+
+Por ejemplo, antes de implementar el cálculo de progreso de opciones exploradas en `decision-etica/logica.ts`, escribir la prueba con casos límite (`0` opciones, `2/3`, y más opciones que el total) obliga a diseñar una función pura, clara y sin efectos secundarios.
+
+<Clave>
+  Separa siempre la lógica pura del DOM. Cada vez que una regla de negocio vive en una función TypeScript pura, puedes cubrir todos sus casos límite en milisegundos con Vitest en lugar de escribir pruebas lentas y frágiles de interfaz.
+</Clave>
+
+<Cuidado>
+  Una prueba E2E que solo comprueba «la página devolvió HTTP 200» apenas valida la superficie. Las pruebas valiosas verifican comportamientos reales: que el editor web ejecute código dentro del `iframe` aislado y que `parent.document` lance error de seguridad.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Playwright en Chromium real.',
+    'Vitest sobre una función pura de lógica separada.',
+    'Lighthouse CI sobre producción.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Playwright sirve para flujos de navegador y CSP, pero es mucho más lento para probar 20 casos matemáticos de una función.',
+    'Correcto: Vitest ejecuta pruebas unitarias sobre lógica pura en milisegundos y facilita cubrir todos los casos límite.',
+    'Lighthouse mide rendimiento y accesibilidad de páginas renderizadas, no lógica matemática puntual.',
+  ]}
+>
+  Si quieres verificar 15 casos límite de una función que calcula intervalos de repaso FSRS, ¿qué herramienta del proyecto es la adecuada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el software tiene garantizados cero errores en producción.',
+    'Que todas las líneas se ejecutaron durante las pruebas, aunque todavía pueden faltar casos límite o aserciones fuertes.',
+    'Que ya no hace falta ejecutar pruebas E2E ni revisión de código.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La cobertura mide ejecución de líneas, no calidad ni completitud de las verificaciones.',
+    'Correcto: la cobertura ayuda a encontrar código nunca probado, pero debe acompañarse de buenos casos límite y pruebas E2E.',
+    'Las pruebas unitarias no detectan problemas de integración, CSP o contraste visual en el navegador.',
+  ]}
+>
+  ¿Qué significa realmente tener un porcentaje alto de cobertura en pruebas unitarias?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Escribir todo el código primero, subirlo a main y escribir pruebas semanas después.',
+    'Rojo (escribir prueba que falla) → Verde (implementación mínima que pasa) → Refactorizar manteniendo verde.',
+    'Ejecutar solo pruebas manuales antes de cada entrega.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Dejar las pruebas para después suele hacer que nunca se escriban o que el código ya nazca acoplado.',
+    'Correcto: el ciclo rojo-verde-refactor guía un diseño modular y verificable desde el inicio.',
+    'TDD se basa en pruebas automatizadas repetibles.',
+  ]}
+>
+  ¿Cuál es la secuencia correcta del ciclo TDD (*Test-Driven Development*)?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-06-1',
+      frente: '¿Qué valida pruebas/e2e/csp.spec.ts en este proyecto?',
+      reverso: 'Recorre todas las páginas compiladas en dist/ con Playwright y falla si el navegador reporta cualquier bloqueo de la Content Security Policy.',
+    },
+    {
+      id: 'fp25-06-2',
+      frente: '¿Qué valida pruebas/e2e/accesibilidad.spec.ts?',
+      reverso: 'Audita todas las páginas con @axe-core/playwright en modo claro, modo oscuro y a 320 px, fallando ante violaciones serious o critical.',
+    },
+    {
+      id: 'fp25-06-3',
+      frente: '¿Cuál es la diferencia entre prueba de caja negra y caja blanca?',
+      reverso: 'Caja negra evalúa entradas y salidas según la especificación sin mirar el código interno; caja blanca diseña casos conociendo ramas y rutas internas del código.',
+    },
+    {
+      id: 'fp25-06-4',
+      frente: '¿Por qué la base de la pirámide tiene más pruebas unitarias que E2E?',
+      reverso: 'Porque las unitarias son mucho más rápidas, baratas de mantener y precisas para aislar fallos; las E2E son más lentas y se reservan para flujos críticos e integración real.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Vitest"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://vitest.dev/"
+>
+  Guía de inicio y buenas prácticas para pruebas unitarias rápidas en TypeScript con Vitest.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Playwright"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="35 min"
+  idioma="inglés"
+  url="https://playwright.dev/"
+>
+  Documentación oficial de Playwright para pruebas extremo a extremo en navegadores reales.
+</Recurso>

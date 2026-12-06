@@ -1,0 +1,173 @@
+---
+titulo: "Arquitectura, diseño y registros de decisiones (ADR)"
+materia: FP25
+orden: 4
+duracion_min: 22
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar estilos arquitectónicos comunes (capas, cliente-servidor, islas estáticas) y sus compromisos.
+  - Aplicar alta cohesión, bajo acoplamiento y principios SOLID al organizar módulos de código.
+  - Documentar una decisión de arquitectura (ADR) analizando las decisiones D-01 a D-05 de docs/ARQUITECTURA.md.
+fuentes:
+  - titulo: "Architectural Decision Records (ADR)"
+    autor: "ADR GitHub Organization"
+    url: "https://adr.github.io/"
+  - titulo: "Refactoring Guru — Design Principles & Patterns"
+    autor: "Refactoring Guru"
+    url: "https://refactoring.guru/"
+  - titulo: "Guide to the Software Engineering Body of Knowledge (SWEBOK v4)"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+---
+
+La arquitectura de software es el conjunto de decisiones difíciles de cambiar después: dónde viven los datos, cómo se comunican las piezas, qué se ejecuta en el navegador y qué se ejecuta en compilación. No existe una arquitectura «perfecta» universal; toda arquitectura es un conjunto de **compromisos (*trade-offs*)**.
+
+## Estilos arquitectónicos y el caso de PlataformaParaMi
+
+- **Arquitectura en capas:** separa presentación, lógica de negocio y almacenamiento para que cambiar una capa no rompa las demás. En este repo, la lógica pura vive en `src/lib/` y `*/logica.ts`, separada de la interfaz React/Astro.
+- **Cliente-servidor tradicional:** un backend con base de datos atiende cada petición. Permite sincronización multi-dispositivo, pero introduce costo de servidor, cuentas, autenticación y superficie de ataque.
+- **Sitio estático + islas (*Islands Architecture*):** Astro genera HTML estático rápido en compilación y solo hidrata con JavaScript las islas interactivas cuando entran en pantalla (`client:visible`). Los datos personales viven localmente en IndexedDB.
+
+<Imagen
+  src="/imagenes/fp25/04-arquitectura-islas.svg"
+  alt="Arquitectura en tres bloques de PlataformaParaMi: repositorio y build estático con Astro, navegador con HTML estático, islas React e IndexedDB, y automatización con GitHub Actions"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+## Cohesión, acoplamiento y principios SOLID
+
+Dos métricas mentales guían el buen diseño modular:
+
+- **Alta cohesión:** cada archivo o módulo tiene una responsabilidad clara y bien enfocada (por ejemplo, `src/lib/anclas.ts` solo resuelve anclas de subrayado).
+- **Bajo acoplamiento:** cambiar cómo funciona un módulo por dentro no obliga a reescribir otros diez archivos.
+
+Los principios **SOLID** refuerzan esa idea, en especial los dos que más usarás desde hoy:
+
+- **S (Responsabilidad única):** separar `logica.ts` (cálculos puros, fáciles de probar con Vitest) de `Componente.tsx` (renderizado y accesibilidad).
+- **D (Inversión de dependencias):** pasar interfaces o funciones puras en lugar de atar la lógica directamente al DOM o a una red real, lo que permite probar el recolector de noticias con fixtures locales.
+
+## Registros de Decisiones de Arquitectura (ADR)
+
+Seis meses después de construir un proyecto, nadie recuerda *por qué* se eligió IndexedDB en vez de PostgreSQL. Un **ADR (*Architecture Decision Record*)** anota brevemente: contexto, decisión, alternativas descartadas y consecuencias.
+
+En `docs/ARQUITECTURA.md` §9 el proyecto registra cinco decisiones reales:
+
+| # | Decisión | Estado | Compromiso clave |
+|---|---|---|---|
+| **D-01** | Astro + MDX + islas React en Cloudflare Pages | tomada | Carga ultrarrápida y costo \$0 a cambio de no tener backend dinámico. |
+| **D-02** | Datos personales en IndexedDB local, sin servidor | tomada | Privacidad total y cero costo de base de datos, a cambio de respaldar a mano hasta resolver D-04. |
+| **D-03** | Resúmenes con Gemini (nivel gratis) + recorte local | tomada | Sin costo fijo y tolerante a fallos si falta la llave o se agota cuota. |
+| **D-04** | Sincronizar notas entre dispositivos | abierta | Evaluar complejidad y privacidad antes de agregar cuentas o repos privados. |
+| **D-05** | Proteger el sitio con Cloudflare Access | abierta | Decisión del dueño del proyecto sobre privacidad de acceso. |
+
+<Clave>
+  Una decisión de arquitectura buena siempre explica **qué ganaste y qué sacrificaste**. Si solo ves ventajas, probablemente aún no analizaste bien los riesgos.
+</Clave>
+
+<Cuidado>
+  Mezclar lógica matemática o de negocio directamente dentro de componentes visuales genera alto acoplamiento: obliga a levantar un navegador completo para probar una simple fórmula.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Para poder correr el código solo en computadoras de escritorio.',
+    'Para lograr alta cohesión y probar la lógica en milisegundos con Vitest sin depender del navegador.',
+    'Porque TypeScript prohíbe poner lógica dentro de archivos .tsx.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La separación no tiene relación con escritorio frente a móvil.',
+    'Correcto: separar lógica pura de la capa de presentación mejora la cohesión, reduce el acoplamiento y hace las pruebas unitarias rápidas y estables.',
+    'TypeScript permite lógica en .tsx; se separa por buen diseño de ingeniería.',
+  ]}
+>
+  ¿Por qué cada interactivo en `src/componentes/interactivos/<nombre>/` separa `logica.ts` del componente React `.tsx`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Eliminar cualquier necesidad de exportar respaldos entre dispositivos.',
+    'Operar con costo $0 y máxima privacidad sin mantener un servidor de base de datos.',
+    'Permitir que miles de personas compartan notas públicas entre sí.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Precisamente el compromiso de D-02 es que, al vivir en el navegador, hace falta exportar/importar hasta que se decida D-04.',
+    'Correcto: D-02 prioriza simplicidad, privacidad local y costo $0 para una plataforma personal.',
+    'Las cuentas multiusuario están explícitamente fuera de alcance en VISION.md.',
+  ]}
+>
+  En la decisión D-02 de `docs/ARQUITECTURA.md` (guardar notas y progreso en IndexedDB), ¿qué ventaja principal se priorizó?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Solo el nombre de la librería elegida.',
+    'El contexto del problema, la decisión tomada, las alternativas consideradas y sus consecuencias.',
+    'El historial completo de todos los commits del repositorio.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Saber qué se eligió sin saber por qué impide reevaluar la decisión cuando cambie el contexto.',
+    'Correcto: un ADR documenta el razonamiento y los compromisos para que el equipo futuro pueda entender o revertir la decisión con criterio.',
+    'Para el historial de cambios ya existe Git; el ADR captura el porqué arquitectónico.',
+  ]}
+>
+  ¿Qué información esencial debe capturar un Registro de Decisiones de Arquitectura (ADR)?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-04-1',
+      frente: '¿Qué significa tener alta cohesión y bajo acoplamiento?',
+      reverso: 'Cada módulo cumple una sola responsabilidad bien definida (alta cohesión) y depende lo mínimo posible de detalles internos de otros módulos (bajo acoplamiento).',
+    },
+    {
+      id: 'fp25-04-2',
+      frente: '¿Cómo funciona la arquitectura de islas en Astro?',
+      reverso: 'Envía HTML estático sin JavaScript por defecto y solo descarga e hidrata los componentes interactivos marcados (por ejemplo, con client:visible).',
+    },
+    {
+      id: 'fp25-04-3',
+      frente: '¿Para qué sirve un ADR (Architecture Decision Record)?',
+      reverso: 'Para documentar de forma breve por qué se tomó una decisión técnica importante, qué alternativas se descartaron y qué compromisos se aceptaron.',
+    },
+    {
+      id: 'fp25-04-4',
+      frente: '¿Cuál es el compromiso central de la decisión D-02 (IndexedDB local)?',
+      reverso: 'Gana costo $0 y privacidad sin servidor, a cambio de no tener sincronización automática entre dispositivos hasta decidir D-04.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía de referencia"
+  proveedor="ADR GitHub"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://adr.github.io/"
+>
+  Architectural Decision Records — plantillas y buenas prácticas para documentar decisiones de arquitectura.
+</Recurso>
+
+<Recurso
+  tipo="Guía ilustrada"
+  proveedor="Refactoring Guru"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="35 min"
+  idioma="inglés"
+  url="https://refactoring.guru/"
+>
+  Principios de diseño, acoplamiento, cohesión y patrones clásicos explicados con ejemplos claros.
+</Recurso>

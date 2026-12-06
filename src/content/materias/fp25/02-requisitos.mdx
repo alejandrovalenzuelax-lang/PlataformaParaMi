@@ -1,0 +1,169 @@
+---
+titulo: "Requisitos: funcionales, no funcionales y criterios de aceptación"
+materia: FP25
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - Diferenciar requisitos funcionales, no funcionales y restricciones de alcance en un sistema real.
+  - Redactar historias de usuario con criterios de aceptación medibles y verificables.
+  - Analizar docs/VISION.md y los bloques Hecho cuando de docs/TAREAS.md como especificación real.
+fuentes:
+  - titulo: "Guide to the Software Engineering Body of Knowledge (SWEBOK v4)"
+    autor: "IEEE Computer Society"
+    url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+  - titulo: "The Scrum Guide"
+    autor: "Ken Schwaber y Jeff Sutherland"
+    url: "https://scrumguides.org/"
+---
+
+La causa más frecuente de proyectos fallidos no es que el código tenga errores de sintaxis, sino construir exactamente lo que nadie necesitaba. Un requisito mal escrito («que el sitio sea rápido y bonito») es imposible de probar; uno bien escrito («Lighthouse ≥ 90 en móvil y contraste AA en claro/oscuro») se verifica en minutos.
+
+## Requisitos funcionales frente a no funcionales
+
+- **Requisitos funcionales (qué hace el sistema):** describen comportamientos visibles para el usuario. Ejemplos reales en `docs/VISION.md`:
+  - Subrayar texto en una lección y guardar una nota vinculada al párrafo.
+  - Practicar preguntas al final de la lección y repasar tarjetas con FSRS.
+  - Filtrar noticias por categoría sin duplicados.
+- **Requisitos no funcionales (cómo se comporta el sistema):** definen atributos de calidad y restricciones. Ejemplos reales en `docs/VISION.md`:
+  - **Costo:** \$0 de operación (solo planes gratuitos).
+  - **Rendimiento:** Lighthouse ≥ 90 en móvil y presupuesto menor a 150 KB de JS comprimido por lección sin 3D.
+  - **Accesibilidad:** operable con teclado, modo claro/oscuro y respeto a «Reducir movimiento».
+  - **Disponibilidad local:** lecciones abiertas disponibles sin conexión (PWA).
+- **Fuera de alcance:** declarar explícitamente qué **no** se construye todavía (por ejemplo, cuentas de otros usuarios o generación con IA en tiempo real dentro de la página) evita que el proyecto crezca sin control (*scope creep*).
+
+<Clave>
+  Un requisito no funcional que no tiene número ni prueba (como «seguro» o «rápido») es solo un buen deseo. En `PlataformaParaMi`, los requisitos no funcionales están convertidos en pruebas automáticas dentro de la CI.
+</Clave>
+
+## Historias de usuario y criterios de aceptación ("Hecho cuando")
+
+Una historia de usuario conecta necesidad y valor en una oración simple:
+
+```text
+Como [rol], quiero [capacidad], para [beneficio].
+```
+
+Por ejemplo, para la tarea `P-03`:
+
+> Como estudiante, quiero subrayar párrafos y escribir notas en las lecciones, para consultarlas después en `/apuntes` y exportarlas a Markdown.
+
+Pero la historia sola no basta: necesita **criterios de aceptación** comprobables. En `docs/TAREAS.md`, cada tarea usa el bloque **`Hecho cuando:`** exactamente como lista de criterios de aceptación. Por ejemplo, en `P-05 · Búsqueda`:
+
+- Pagefind indexa lecciones y recursos.
+- El buscador abre con el atajo `/`.
+- Los resultados muestran la materia a la que pertenecen.
+
+Si esos tres puntos pasan la verificación, la tarea está completa; si falta uno, todavía no.
+
+## Casos de uso
+
+Cuando un flujo involucra varios pasos y excepciones (como exportar/importar un respaldo en Ajustes o recolectar noticias), un **caso de uso** documenta: actor principal, precondiciones, flujo normal, flujos alternos (qué pasa si el archivo JSON está corrupto o si no hay llave `GEMINI_API_KEY`) y poscondición.
+
+<Cuidado>
+  Olvidar los flujos alternos (red caída, lista vacía, entrada inválida) es el error clásico en requisitos. Especificar qué ocurre cuando algo falla evita pantallas en blanco en producción.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    '«El usuario puede exportar sus notas a un archivo Markdown.»',
+    '«Cada lección sin 3D carga menos de 150 KB de JavaScript comprimido y alcanza Lighthouse ≥ 90 en móvil.»',
+    '«El buscador muestra resultados filtrados por materia.»',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Exportar notas es una función visible del sistema: es un requisito funcional.',
+    'Correcto: define un atributo de calidad medible (rendimiento), por lo que es un requisito no funcional.',
+    'Mostrar resultados de búsqueda es comportamiento del sistema: requisito funcional.',
+  ]}
+>
+  ¿Cuál de los siguientes ejemplos de PlataformaParaMi es un requisito no funcional?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '«Que la página de cursos se vea moderna y cargue bien.»',
+    '«La página /cursos permite filtrar por materia e idioma y muestra un aviso en los cursos que vencen en 14 días o menos.»',
+    '«Usar React con algún componente bonito.»',
+  ]}
+  correcta={1}
+  explicacion={[
+    '«Moderna» y «bien» son términos subjetivos imposibles de verificar objetivamente.',
+    'Correcto: es concreto, observable y permite escribir una prueba automática para confirmar si se cumple.',
+    'Indicar una librería sin describir el comportamiento esperado no es un criterio de aceptación.',
+  ]}
+>
+  ¿Cuál de estos criterios de aceptación ("Hecho cuando") está redactado de forma comprobable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Para hacer el documento más largo.',
+    'Para evitar que se agreguen funciones no planeadas (scope creep) que rompan el presupuesto de tiempo o costo.',
+    'Para impedir que el software evolucione en el futuro.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Los buenos documentos de visión son breves y directos.',
+    'Correcto: declarar qué queda fuera de alcance «por ahora» protege el foco y el requisito de $0 de operación.',
+    'El alcance se puede revisar después de forma consciente; lo que se evita es la expansión accidental.',
+  ]}
+>
+  ¿Por qué `docs/VISION.md` incluye una sección explícita de «Fuera de alcance (por ahora)»?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp25-02-1',
+      frente: '¿Qué describe un requisito funcional?',
+      reverso: 'Una capacidad o comportamiento concreto que el sistema debe ofrecer al usuario (qué hace).',
+    },
+    {
+      id: 'fp25-02-2',
+      frente: '¿Qué describe un requisito no funcional?',
+      reverso: 'Una cualidad o restricción sobre cómo opera el sistema: rendimiento, accesibilidad, seguridad, costo o disponibilidad sin conexión.',
+    },
+    {
+      id: 'fp25-02-3',
+      frente: '¿Qué función cumplen los bloques "Hecho cuando" en docs/TAREAS.md?',
+      reverso: 'Actúan como criterios de aceptación objetivos para decidir si una tarea está lista para revisión e integración.',
+    },
+    {
+      id: 'fp25-02-4',
+      frente: '¿Qué es el scope creep?',
+      reverso: 'El crecimiento descontrolado del alcance de un proyecto por añadir funciones sin evaluar su impacto en tiempo, costo o calidad.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="IEEE Computer Society"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="35 min"
+  idioma="inglés"
+  url="https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+>
+  SWEBOK v4 — capítulo de Software Requirements (obtención, análisis, especificación y validación).
+</Recurso>
+
+<Recurso
+  tipo="Guía oficial"
+  proveedor="Scrum Guides"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://scrumguides.org/"
+>
+  Definición de Product Backlog y Definition of Done (criterios equivalentes a «Hecho cuando»).
+</Recurso>
