@@ -1,0 +1,74 @@
+{
+  "noticias": [
+    {
+      "titulo": "Piden acabar con la sobrerrepresentación en el Congreso",
+      "fuente": "El Economista",
+      "fecha": "2026-12-07T06:18:18.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La marcha convocada en 52 sedes en el país y seis extranjeros tuvo una afluencia total de más de 100,000 personas, según expusieron los organizadores a través de la cuenta de X, Marea Mexicana. La Secretaría de Seguridad de la Ciudad de México no dio un cálculo oficial hasta el…",
+      "url": "https://www.eleconomista.com.mx/politica/piden-acabar-sobrerrepresentacion-congreso-20261207-847621.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Reforma a la Ley de Aviación Civil permitiría a la AFAC utilizar ingresos por multas",
+      "fuente": "El Economista",
+      "fecha": "2026-12-07T02:37:01.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "A la par, contribuye a la atención de observaciones que hizo la Administración Federal de Aviación de los Estados Unidos (FAA) en su Programa Internacional de Evaluación de la Seguridad Aérea (IASA), de lo que depende que la autoridad aérea de México conserve la categoría 1 y…",
+      "url": "https://www.eleconomista.com.mx/empresas/reforma-ley-aviacion-civil-permitiria-afac-utilizar-ingresos-multas-20261206-847578.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-06T21:27:55.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to \"hack back\" and compromise the attacker's environment. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "La OCDE eleva a 3.2% su pronóstico del PIB mundial para el 2026",
+      "fuente": "El Economista",
+      "fecha": "2026-12-07T04:51:52.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Medidas presupuestarias y evolución de la IA, favorecen. La OCDE advirtió en su informe semestral que la economía mundial tiene cada vez menos margen para afrontar nuevas perturbaciones.",
+      "url": "https://www.eleconomista.com.mx/economia/ocde-eleva-3-2-pronostico-pib-mundial-20261206-847605.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "OpenAI dice que gobierno de Estados Unidos quiere supervisar la criptografía de empresas de IA",
+      "fuente": "El Economista",
+      "fecha": "2026-12-07T02:46:29.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En los últimos meses, empresas líderes en la IA como OpenAI y Anthropic han mostrado que sus tecnologías pueden resolver complejos problemas matemáticos por lo que la comunidad científica alertó del peligro para la seguridad del cifrado de datos y las comunicaciones en línea.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/openai-dice-gobierno-estados-unidos-quiere-supervisar-criptografia-empresas-ia-20261206-847582.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Avances de la IA amenazan la encriptación, clave de la seguridad digital",
+      "fuente": "El Economista",
+      "fecha": "2026-12-07T01:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Anthropic publicó el lunes los resultados de una investigación cuya conclusión \"reduce la confianza a largo plazo\" en ciertas formas de criptografía.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/avances-ia-amenazan-encriptacion-clave-seguridad-digital-20261206-847519.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Liberty Mutual investigates data breach after hackers email customers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-06T21:01:30.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers",
+      "tambien_en": [],
+      "relevancia": 5
+    }
+  ]
+}
