@@ -1,0 +1,224 @@
+{
+  "noticias": [
+    {
+      "titulo": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-09T09:00:37.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access…",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks",
+      "tambien_en": [],
+      "relevancia": 25
+    },
+    {
+      "titulo": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "fuente": "Krebs on Security",
+      "fecha": "2026-12-09T00:42:14.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to…",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "¿Cómo elevar la productividad en México? Los retos para impulsar la economía",
+      "fuente": "El Economista",
+      "fecha": "2026-12-09T00:21:37.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El Comité Nacional de Productividad Laboral buscará impulsar la inversión, infraestructura, tecnología y capacitación para elevar la productividad y sostener los aumentos al salario mínimo sin afectar el empleo formal.",
+      "url": "https://www.eleconomista.com.mx/capital-humano/elevar-productividad-mexico-retos-impulsar-economia-20261208-847982.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Sheinbaum garantiza presencia federal en Sinaloa hasta alcanzar \"la paz y la seguridad\"",
+      "fuente": "El Economista",
+      "fecha": "2026-12-08T22:28:39.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "\"El gobierno de México tiene la responsabilidad de acompañar a las familias, garantizar su seguridad\", indicó Sheinbaum en su visita a la ciudad de Mazatlán.",
+      "url": "https://www.eleconomista.com.mx/politica/sheinbaum-garantiza-presencia-federal-sinaloa-alcanzar-paz-seguridad-20261208-847957.html",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "AI-assisted hackers stole auth secrets in Apereo CAS attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-08T22:26:09.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Microsoft releases Windows 10 KB5134642 extended security update",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-08T19:55:16.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes. [...]",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Emperador ransomware uses new SystemKiller tool to disable security",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-09T11:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Ivanti warns of max-severity ITSM remote code execution flaw",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-09T10:50:25.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Ivanti has patched a maximum-severity flaw in its IT Service Management (ITSM) platforms that can be exploited to gain remote code execution on unpatched systems. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Suprema Corte avala difusión periodística sobre seguridad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-09T07:06:17.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La SCJN avaló que periodistas puedan difundir información sobre seguridad nacional, aunque confirmó que los funcionarios que tengan datos en el ramo deben guardar silencio por cualquier motivo y abstenerse de difundirlos.",
+      "url": "https://www.eleconomista.com.mx/politica/suprema-corte-avala-difusion-periodistica-sobre-seguridad-20261209-848076.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T21:31:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Anthropic will now prevent Claude from developing new or improved ways to break cryptography - the backbone of internet security. In its announcement, Anthropic says it's updating its usage policy in light of recent advancements that led its AI models to find weaknesses in…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Apple’s robot HomeView may launch next year",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T21:25:51.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Apple launched its HomeView smart display earlier this year, and it's looking to release a robotic version in 2027, Bloomberg reports. The rumored robot version will share \"design elements\" with the currently-available HomeView, but it has a rectangular 9-inch screen attached…",
+      "url": "https://www.theverge.com/tech/1052352/apple-robot-homeview",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-08T20:06:21.000Z",
+      "categoria": "ia",
+      "resumen": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Microsoft president says AI models converse using \"language\" humans don't understand",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-08T19:44:47.000Z",
+      "categoria": "ia",
+      "resumen": "Executive floats pre-release testing or halting of models \"deemed too dangerous.\"",
+      "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T19:40:46.000Z",
+      "categoria": "ia",
+      "resumen": "The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia's powerful AI chips to China, as reported earlier by The Associated Press and The New York Times. The updated indictment, unsealed today, builds on a federal case against…",
+      "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Vampire Survivors is joining Netflix’s TV games lineup",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T19:23:46.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Netflix is adding Vampire Survivors to its growing lineup of games that you can stream from the cloud and play on your TV (and other devices) by using your phone as a controller. Vampire Survivors: Netflix Edition includes the Legacy of the Moonspell, Tides of Foscari, and…",
+      "url": "https://www.theverge.com/games/1052220/netflix-vampire-survivors-tv-cloud-streaming-game",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "How to Build an Agentic Home Network Security System with A2A, A2UI, Flutter, Serverpod 4 and Antigravity",
+      "fuente": "freeCodeCamp News",
+      "fecha": "2026-12-08T19:01:44.000Z",
+      "categoria": "cursos",
+      "resumen": "If you find it hard to imagine that you can build and deploy a full-stack app in 10 minutes with a working back-end, then this tutorial is for you. Here, we'll work through a practical example and bui",
+      "url": "https://www.freecodecamp.org/news/how-to-build-an-agentic-home-network-security-system",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T18:21:20.000Z",
+      "categoria": "ia",
+      "resumen": "Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: \"Humanity has lost control, collectively, over the AI we have created.\" The response, he said, should be swift legislative action as Congress' balance of power shifts.…",
+      "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Scaling a coordinated response to critical vulnerabilities",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-08T18:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Nano Banana 3",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-08T17:03:55.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ Comments URL: https://news.ycombinator.com/item?id=50810966 Points: 1092 # Comments: 513",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "State of AI, 2026",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-08T17:00:16.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://openrouter.ai/state-of-ai/2026 Comments URL: https://news.ycombinator.com/item?id=50810899 Points: 481 # Comments: 164",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Ask HN: I'm burned out",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-08T14:25:02.000Z",
+      "categoria": "ia",
+      "resumen": "I don't think I'm alone, or at least I don't want to think that I am, when I say that I'm equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do. Yet at the same time, I don't think I've been this burnt out in my entire career.…",
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-08T08:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "tambien_en": [],
+      "relevancia": 3
+    }
+  ]
+}
