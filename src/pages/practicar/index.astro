@@ -32,34 +32,48 @@ const tarjetasCaminos = caminos.map(({ clave, titulo }) => {
 ---
 
 <Base titulo="Exámenes de práctica">
-  <p class="max-w-lectura text-secundario">
-    Elige una materia o un camino para resolver un examen aleatorio con las preguntas de sus lecciones. Las preguntas que falles se agregan automáticamente a tu repaso espaciado.
-  </p>
+  <div class="max-w-contenido">
+    <p class="max-w-lectura text-base leading-relaxed text-secundario">
+      Elige una materia o un camino para resolver un examen aleatorio con las preguntas de sus lecciones. Las preguntas que falles se agregan automáticamente a tu repaso espaciado.
+    </p>
 
-  <section class="mt-8 max-w-lectura" aria-labelledby="examenes-materias">
-    <h2 id="examenes-materias" class="text-xl font-semibold">Materias del bloque actual</h2>
-    <ul class="mt-3 divide-y divide-borde border-y border-borde">
-      {tarjetasMaterias.map(({ clave, nombre, total }) => (
-        <li class="flex flex-wrap items-center justify-between gap-2 py-3">
-          <div>
-            <a href={`/practicar/${clave}/`} class="font-medium text-acento underline underline-offset-4">{nombre}</a>
-            <p class="text-sm text-secundario">{clave.toUpperCase()}</p>
-          </div>
-          <span class="text-sm text-secundario">{total} preguntas</span>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <section class="mt-8" aria-labelledby="examenes-materias">
+      <h2 id="examenes-materias" class="border-b border-borde pb-2.5 text-xl font-semibold text-texto">Materias del bloque actual</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {tarjetasMaterias.map(({ clave, nombre, total }) => (
+          <li>
+            <a
+              href={`/practicar/${clave}/`}
+              class="tarjeta-interactiva flex h-full flex-col justify-between gap-3"
+            >
+              <div>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wide text-secundario">
+                  {clave.toUpperCase()}
+                </span>
+                <p class="mt-1 font-semibold leading-snug text-texto">{nombre}</p>
+              </div>
+              <span class="insignia w-fit font-mono tabular-nums">{total} preguntas</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <section class="mt-8 max-w-lectura" aria-labelledby="examenes-ruta">
-    <h2 id="examenes-ruta" class="text-xl font-semibold">Caminos de la ruta</h2>
-    <ul class="mt-3 divide-y divide-borde border-y border-borde">
-      {tarjetasCaminos.map(({ clave, titulo, total }) => (
-        <li class="flex flex-wrap items-center justify-between gap-2 py-3">
-          <a href={`/practicar/${clave}/`} class="font-medium text-acento underline underline-offset-4">{titulo}</a>
-          <span class="text-sm text-secundario">{total} preguntas</span>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <section class="mt-10" aria-labelledby="examenes-ruta">
+      <h2 id="examenes-ruta" class="border-b border-borde pb-2.5 text-xl font-semibold text-texto">Caminos de la ruta</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tarjetasCaminos.map(({ clave, titulo, total }) => (
+          <li>
+            <a
+              href={`/practicar/${clave}/`}
+              class="tarjeta-interactiva flex h-full flex-col justify-between gap-3"
+            >
+              <p class="font-semibold text-texto">{titulo}</p>
+              <span class="insignia w-fit font-mono tabular-nums">{total} preguntas</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </Base>
