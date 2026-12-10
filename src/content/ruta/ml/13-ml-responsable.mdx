@@ -1,0 +1,111 @@
+---
+titulo: ML responsable
+ruta: ml
+orden: 13
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Identificar fuentes comunes de sesgo en datos y modelos (muestreo, etiquetado histórico y variables sustitutas).
+  - Aplicar auditorías desagregadas por subgrupos y herramientas básicas de explicabilidad antes de desplegar.
+  - Reconocer amenazas de seguridad específicas contra modelos de ML como envenenamiento de datos y evasión.
+fuentes:
+  - titulo: Machine Learning Crash Course · Fairness
+    autor: Google Developers
+    url: https://developers.google.com/machine-learning/crash-course/fairness
+  - titulo: OWASP Cheat Sheet Series
+    autor: OWASP
+    url: https://owasp.org/www-project-cheat-sheets/
+---
+
+Un modelo con 95 % de exactitud global puede parecer excelente en un reporte y, al mismo tiempo, fallar el 40 % de las veces sobre un grupo minoritario subrepresentado en los datos. Hacer **ML responsable** significa medir ese impacto antes de lanzar, explicar cómo decide el sistema y anticipar cómo puede fallar o ser atacado.
+
+## De dónde viene el sesgo
+
+Los modelos no inventan prejuicios de la nada: amplifican los patrones presentes en los datos y en el diseño del problema:
+
+- **Sesgo de muestreo:** si entrenas un detector de voz casi solo con hablantes de una región, su tasa de error se disparará con otros acentos.
+- **Sesgo histórico:** si un sistema de crédito o selección de personal aprende de decisiones humanas pasadas que discriminaban, automatizará esa discriminación a gran escala.
+- **Variables sustitutas (*proxies*):** quitar el campo «género» o «código postal» no elimina el sesgo si otras columnas correlacionadas reconstruyen exactamente la misma información.
+
+## Evaluación desagregada y explicabilidad
+
+Nunca reportes únicamente una métrica global. Evalúa precisión, falsos positivos y falsos negativos **por subgrupo relevante** y revisa qué características pesan más en cada decisión (importancia de características, coeficientes o valores SHAP). En decisiones de alto impacto (salud, crédito, empleo, justicia), siempre debe existir supervisión humana y una vía clara de apelación.
+
+## Seguridad de modelos de ML
+
+Los modelos también son superficie de ataque:
+
+- **Evasión (*adversarial examples*):** pequeñas modificaciones diseñadas para que un clasificador (como un filtro de spam o phishing) clasifique mal una entrada maliciosa.
+- **Envenenamiento de datos (*data poisoning*):** introducir ejemplos manipulados en el conjunto de entrenamiento para abrir puertas traseras en el modelo.
+- **Fuga de privacidad:** modelos sobreajustados pueden memorizar y revelar datos personales presentes en el entrenamiento.
+
+<Video youtube="gV0_raKR2UQ" inicio="0:00" fin="13:00" titulo="Algorithmic Bias and Fairness: Crash Course AI #18" canal="CrashCourse (inglés)" />
+
+<Video youtube="59bMh59JQDo" inicio="0:00" fin="4:30" titulo="3 types of bias in AI | Machine learning" canal="Google (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Sí, borrar la columna sensible garantiza matemáticamente que el modelo sea justo",
+    "No, porque otras variables correlacionadas (proxies) pueden reconstruir la información sensible",
+    "Solo si el modelo usa más de 100 capas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Quitar una columna no elimina correlaciones indirectas presentes en el resto del dataset.",
+    "Correcto: hay que auditar el desempeño desagregado por subgrupos y analizar variables sustitutas.",
+    "Más capas incluso facilitan que el modelo aprenda correlaciones indirectas complejas.",
+  ]}
+>
+  ¿Basta con eliminar la columna de género o edad del dataset para asegurar que un modelo no discrimine?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Reportar únicamente la exactitud promedio sobre todo el conjunto de prueba",
+    "Medir precisión, falsos positivos y falsos negativos por separado en cada subgrupo relevante",
+    "Entrenar sin conjunto de prueba para usar el 100 % de los registros",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Una métrica global alta puede ocultar tasas de error muy graves en grupos minoritarios.",
+    "Correcto: la evaluación desagregada saca a la luz brechas de desempeño antes del despliegue.",
+    "Sin conjunto de prueba no hay evaluación válida de ningún tipo.",
+  ]}
+>
+  ¿Qué práctica ayuda a detectar si un modelo falla de manera desproporcionada sobre un grupo de personas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Inyectar ejemplos manipulados en los datos de entrenamiento para degradar o controlar el modelo",
+    "Comprimir los pesos del modelo para ahorrar memoria RAM",
+    "Guardar el modelo en un repositorio Git privado",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el data poisoning compromete el comportamiento del modelo desde la fase de entrenamiento.",
+    "La cuantización o compresión es una técnica legítima de optimización.",
+    "Versionar el modelo en privado es una buena práctica operativa.",
+  ]}
+>
+  ¿Qué es un ataque de envenenamiento de datos (data poisoning) en machine learning?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es una variable sustituta (proxy) en equidad de ML?", reverso: "Una característica aparentemente neutra (como código postal) fuertemente correlacionada con un atributo protegido." },
+  { frente: "¿Por qué no basta una métrica global alta para validar un modelo?", reverso: "Porque puede ocultar errores graves concentrados en subgrupos pequeños o vulnerables." },
+  { frente: "¿Qué es un ataque de evasión en ML?", reverso: "Modificar deliberadamente una entrada en inferencia para engañar al clasificador (por ejemplo, evadir un filtro de phishing)." },
+  { frente: "¿Qué es data poisoning?", reverso: "Contaminar el conjunto de entrenamiento con datos maliciosos para sesgar o abrir puertas traseras en el modelo." },
+  { frente: "¿Qué debe incluir una ficha de modelo (Model Card)?", reverso: "Uso previsto, datos de entrenamiento, métricas por subgrupo, límites conocidos y casos donde NO debe usarse." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="Google Developers" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course/fairness">
+  Machine Learning Crash Course · Fairness — Módulo gratuito con ejemplos concretos de tipos de sesgo, métricas de equidad y evaluación por subgrupos.
+</Recurso>

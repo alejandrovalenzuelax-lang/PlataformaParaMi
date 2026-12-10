@@ -21,6 +21,13 @@ import { PeticionHttp } from '../../../componentes/interactivos/peticion-http/Pe
 
 Cada vez que abres un sitio en tu celular, tu navegador y un servidor lejano intercambian mensajes estructurados en milisegundos. Entender ese viaje te permite depurar APIs, formularios y errores de red sin adivinar.
 
+
+<Imagen
+  src="/imagenes/fp26/01-switches-cables-red.webp"
+  alt="Conmutadores Ethernet y paneles de parcheo en un bastidor de 19 pulgadas con cables de red conectados ordenadamente"
+  credito="Dsimic · Wikimedia Commons (CC BY-SA 4.0)"
+/>
+
 ## El viaje completo de una petición
 
 Antes de recibir HTML o JSON, ocurren cuatro pasos clave: el navegador consulta **DNS** para obtener la dirección IP, negocia una conexión segura **TCP + TLS (HTTPS)**, envía una **petición HTTP** (método, ruta, encabezados y cuerpo opcional) y recibe una **respuesta HTTP** con código de estado.

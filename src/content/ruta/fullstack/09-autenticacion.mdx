@@ -1,0 +1,106 @@
+---
+titulo: Autenticación
+ruta: fullstack
+orden: 9
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar por qué las contraseñas se guardan con funciones hash lentas con sal (Argon2id o bcrypt) y nunca en texto plano.
+  - Comparar sesiones con cookies HttpOnly frente a tokens firmados (JWT) y sus riesgos habituales.
+  - Distinguir autenticación (quién eres) de autorización (qué puedes hacer) con control de acceso en el servidor.
+fuentes:
+  - titulo: Authentication Cheat Sheet
+    autor: OWASP
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+  - titulo: Full Stack Open
+    autor: Universidad de Helsinki
+    url: https://fullstackopen.com/es/
+---
+
+Si un atacante roba la base de datos de usuarios de una aplicación y encuentra las contraseñas en texto plano, el daño se multiplica porque muchas personas repiten claves en otros servicios. Diseñar bien la autenticación no es «poner un login»: es proteger identidades, sesiones y permisos desde el primer día.
+
+## Contraseñas: hash lento con sal
+
+Nunca guardes contraseñas en texto plano ni cifradas de forma reversible, y tampoco uses hashes rápidos como SHA-256 sin ajuste de costo. Usa algoritmos lentos y resistentes a GPU como **Argon2id** o **bcrypt**, que incorporan una **sal única aleatoria** por usuario para derrotar tablas arcoíris y frenar ataques de fuerza bruta.
+
+Al iniciar sesión, el servidor aplica el mismo algoritmo a la contraseña recibida y compara los hashes en tiempo constante.
+
+## Sesiones en cookies frente a JWT
+
+Una vez verificada la identidad, el servidor necesita recordar quién hace las siguientes peticiones HTTP:
+
+- **Sesiones con cookie `HttpOnly`, `Secure` y `SameSite=Lax`:** el navegador envía un identificador opaco y aleatorio; el servidor guarda la sesión en memoria o base de datos. Revocar una sesión (al cerrar sesión o cambiar contraseña) es inmediato.
+- **JWT (JSON Web Token):** token firmado por el servidor que viaja en cada petición. Evita consultar la base en cada solicitud, pero **no puede revocarse fácilmente antes de expirar** sin una lista de bloqueo, y nunca debe guardarse en `localStorage` si hay riesgo de XSS porque cualquier script en la página podría leerlo.
+
+## Autenticación no es autorización
+
+Confirmar que alguien inició sesión (**autenticación**) no significa que pueda ver o editar cualquier recurso. En cada endpoint del servidor debes comprobar la **autorización** (roles y propiedad del recurso): por ejemplo, verificar que `pedido.usuarioId === sesion.usuarioId` antes de devolver o borrar el pedido.
+
+<Video youtube="mbsmsi7l3r4" inicio="0:00" fin="16:00" titulo="JWT Authentication Tutorial - Node.js" canal="Web Dev Simplified (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "MD5 porque es muy rápido de calcular",
+    "Argon2id o bcrypt con una sal única aleatoria por contraseña",
+    "Codificar la contraseña en Base64",
+  ]}
+  correcta={1}
+  explicacion={[
+    "MD5 es extremadamente rápido y vulnerable a colisiones y fuerza bruta masiva.",
+    "Correcto: son algoritmos lentos con costo configurable y sal única que frenan ataques por diccionario y GPU.",
+    "Base64 es una codificación trivialmente reversible, no un mecanismo de seguridad.",
+  ]}
+>
+  ¿Cómo debes almacenar las contraseñas de tus usuarios en la base de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Evita que el servidor pueda leer la cookie",
+    "Impide que el JavaScript de la página lea la cookie mediante document.cookie",
+    "Comprime la cookie para ahorrar ancho de banda",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El navegador sigue enviando la cookie automáticamente al servidor en las peticiones del mismo origen.",
+    "Correcto: si ocurre un fallo XSS, un script inyectado no podrá robar directamente una cookie HttpOnly.",
+    "HttpOnly es una bandera de seguridad, no de compresión.",
+  ]}
+>
+  ¿Qué protección aporta la bandera HttpOnly en una cookie de sesión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ocultar el botón de borrar en el frontend es suficiente",
+    "Comprobar en el servidor que la sesión autenticada tiene permiso sobre ese recurso específico",
+    "Pedir el correo del usuario en el cuerpo JSON de la petición",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Cualquiera puede enviar una petición HTTP directa con curl sin pasar por la interfaz visual.",
+    "Correcto: toda regla de autorización y propiedad de datos debe hacerse cumplir en el servidor.",
+    "El cliente puede enviar cualquier correo falso; la identidad siempre debe venir de la sesión verificada.",
+  ]}
+>
+  ¿Qué evita que un usuario autenticado borre registros que pertenecen a otra persona?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Para qué sirve la sal (salt) al guardar contraseñas?", reverso: "Es un valor aleatorio único por contraseña que impide que dos claves iguales tengan el mismo hash y neutraliza tablas precalculadas." },
+  { frente: "¿Qué diferencia a la autenticación de la autorización?", reverso: "Autenticación verifica quién eres; autorización verifica qué acciones y recursos tienes permiso de usar." },
+  { frente: "¿Qué tres banderas clave lleva una cookie de sesión moderna?", reverso: "HttpOnly (inaccesible desde JS), Secure (solo HTTPS) y SameSite (mitiga CSRF)." },
+  { frente: "¿Cuál es la principal desventaja operativa de un JWT de larga duración?", reverso: "No puede revocarse de inmediato antes de su expiración sin mantener estado adicional en el servidor." },
+  { frente: "¿Por qué evitar guardar tokens de sesión en localStorage?", reverso: "Porque cualquier script ejecutado por un XSS puede leer localStorage y exfiltrar el token." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="OWASP" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">
+  OWASP Authentication Cheat Sheet — Lista técnica actualizada de buenas prácticas para contraseñas, sesiones y MFA.
+</Recurso>
