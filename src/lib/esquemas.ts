@@ -52,3 +52,14 @@ export const noticia = z.strictObject({
   tambien_en: z.array(z.object({ fuente: texto, url })),
   relevancia: z.number().nonnegative(),
 });
+
+export const terminoGlosario = z.strictObject({
+  id: texto,
+  termino: texto,
+  definicion: texto,
+  materia: materia.optional(),
+  camino: camino.optional(),
+  leccion: texto.startsWith('/'),
+}).refine((valor) => Boolean(valor.materia || valor.camino), {
+  message: 'Cada término del glosario debe pertenecer a una materia o a un camino.',
+});
