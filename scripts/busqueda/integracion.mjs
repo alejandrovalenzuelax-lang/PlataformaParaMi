@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import * as pagefind from 'pagefind';
+import glosario from '../../src/content/glosario.json' with { type: 'json' };
 import recursos from '../../src/content/recursos.json' with { type: 'json' };
 
 const rutas = {
@@ -37,8 +38,18 @@ export default function busqueda() {
             }));
           }
 
+          for (const entrada of glosario) {
+            const materia = entrada.materia ?? rutas[entrada.camino] ?? 'General';
+            comprobar(await index.addCustomRecord({
+              url: `/glosario/#termino-${encodeURIComponent(entrada.id)}`,
+              content: `${entrada.termino} ${entrada.definicion} ${materia}`,
+              language: 'es',
+              meta: { title: entrada.termino, materia, tipo: 'Glosario' },
+            }));
+          }
+
           comprobar(await index.writeFiles({ outputPath: fileURLToPath(new URL('pagefind/', dir)) }));
-          logger.info(`Índice generado con ${recursos.length} recursos y las lecciones del sitio.`);
+          logger.info(`Índice generado con ${recursos.length} recursos, ${glosario.length} términos del glosario y las lecciones del sitio.`);
         } finally {
           await pagefind.close();
         }

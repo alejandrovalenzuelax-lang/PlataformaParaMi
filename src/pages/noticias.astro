@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../disenos/Base.astro';
 import Tarjeta from '../componentes/noticias/Tarjeta.astro';
+import { loteReciente } from '../lib/lote-noticias';
 import type { Noticia } from '../lib/noticias';
 
 const pestanas = {
@@ -18,15 +19,7 @@ let lote: Noticia[] = [];
 let error = false;
 try {
   const entradas = await getCollection('noticias');
-  const ordenadas = entradas.flatMap(({ data }) => data.noticias).sort((a, b) =>
-    b.fecha.localeCompare(a.fecha) || b.relevancia - a.relevancia,
-  );
-  const urls = new Set<string>();
-  for (const nota of ordenadas) {
-    if (urls.has(nota.url)) continue;
-    urls.add(nota.url);
-    lote.push(nota);
-  }
+  lote = loteReciente(entradas.flatMap(({ data }) => data.noticias));
 } catch {
   error = true;
 }
