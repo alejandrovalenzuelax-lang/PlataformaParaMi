@@ -228,15 +228,13 @@
 
   /* --- Barra de navegación móvil (pulgar en la parte inferior) --- */
   .barra-nav-movil {
-    background: var(--color-superficie-vidrio);
-    backdrop-filter: blur(12px);
+    background: var(--color-superficie);
     padding-block-end: env(safe-area-inset-bottom, 0px);
   }
 
   @media (min-width: 48rem) {
     .barra-nav-movil {
       background: transparent;
-      backdrop-filter: none;
       padding-block-end: 0;
     }
   }
