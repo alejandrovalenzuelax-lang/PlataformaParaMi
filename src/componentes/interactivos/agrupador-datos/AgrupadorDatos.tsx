@@ -200,7 +200,12 @@ export default function AgrupadorDatos() {
         </div>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-md border border-borde">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Tabla de resultados agrupados"
+        className="mt-4 overflow-x-auto rounded-md border border-borde"
+      >
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-superficie-alt text-xs text-secundario">
             <tr>
@@ -246,7 +251,7 @@ export default function AgrupadorDatos() {
 
       <div className="mt-4 rounded-md border border-borde bg-superficie-alt p-3">
         <p className="text-xs font-semibold text-secundario">Equivalente en Python con pandas</p>
-        <pre className="mt-2 overflow-x-auto font-mono text-xs text-texto">
+        <pre tabIndex={0} className="mt-2 overflow-x-auto font-mono text-xs text-texto">
           <code>{codigoPandas}</code>
         </pre>
       </div>
