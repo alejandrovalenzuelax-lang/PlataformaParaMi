@@ -68,6 +68,16 @@ export async function leerRegistrosProgreso() {
   return base.getAll('progreso');
 }
 
+export async function leerRespuestas() {
+  const base = await abrirBase();
+  return base.getAll('respuestas');
+}
+
+export async function leerTodasLasTarjetas() {
+  const base = await abrirBase();
+  return base.getAll('tarjetas');
+}
+
 export async function leerAvance() {
   const base = await abrirBase();
   const registros = await base.getAll('progreso');
