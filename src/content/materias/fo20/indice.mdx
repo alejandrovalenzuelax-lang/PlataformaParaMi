@@ -11,3 +11,29 @@ temario:
 ---
 
 Temario propuesto del Bloque 3. Bases recomendadas antes: FO19 completa y Python con pandas (ruta ML). Trabaja sobre datos abiertos reales del INEGI guardados en el repositorio.
+
+## Proyecto final · Análisis reproducible con datos abiertos
+
+### Paso a paso
+
+Objetivo: analizar un conjunto de datos abiertos reales con Python (`pandas`) y entregar un resumen claro para toma de decisiones con controles de calidad.
+
+1. **Selección y linaje de la fuente:** elige un dataset abierto oficial (por ejemplo, INEGI o datos.gob.mx), documenta URL oficial, fecha de descarga y diccionario de columnas.
+2. **Almacenamiento y limpieza:** conserva la copia cruda (capa bronce), convierte a formato limpio/tipado (Parquet o CSV validado) y automatiza pruebas de conteos y valores faltantes.
+3. **Exploración y agregaciones en Python:** construye un cuaderno o script reproducible con filtros, columnas derivadas y `groupby().agg()` respondiendo al menos 3 preguntas de negocio.
+4. **Segmentación o caso aplicado:** aplica una segmentación clara (territorial o de comportamiento) documentando supuestos y métricas de soporte (`count` junto con promedios).
+5. **Tablero y revisión ética:** presenta hallazgos con gráficas sin ejes manipulados, revisa posibles sesgos históricos y confirma que no se expone ningún dato personal.
+
+### Criterios de evaluación
+
+| Criterio | Peso | Qué se verifica |
+|---|---|---|
+| Linaje y calidad de datos | 20 % | Fuente oficial fechada, diccionario de columnas y pruebas de conciliación |
+| Pipeline reproducible en Python | 25 % | Script limpio en `pandas` que produce los mismos resultados al reejecutarse |
+| Profundidad del análisis | 25 % | Agregaciones correctas (`sum`, `mean`, `count`), filtros y segmentación útil |
+| Visualización honesta | 15 % | Gráficas legibles con escalas reales, títulos y unidades claras |
+| Gobierno y ética | 15 % | Minimización de datos, análisis de sesgos y cero exposición de datos personales |
+
+## Banco de repaso
+
+Esta materia cuenta con **24 preguntas de práctica** repartidas en sus 6 lecciones (4 por unidad), listas para generar exámenes aleatorios en [Practicar FO20](/practicar/fo20/).

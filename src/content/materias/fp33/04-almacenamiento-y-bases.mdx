@@ -1,0 +1,80 @@
+---
+titulo: "Almacenamiento y bases de datos en la nube"
+materia: FP33
+orden: 4
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Distinguir almacenamiento de objetos, de bloques y bases de datos administradas."
+  - "Elegir el tipo de almacenamiento adecuado para archivos multimedia, discos de VM y datos transaccionales."
+  - "Reconocer los costos ocultos típicos como transferencia de salida (egress) y respaldos."
+fuentes:
+  - titulo: "AWS Lambda Pricing"
+    autor: "Amazon Web Services"
+    url: "https://aws.amazon.com/lambda/pricing/"
+  - titulo: "Google Cloud Run Pricing"
+    autor: "Google Cloud"
+    url: "https://cloud.google.com/run/pricing"
+---
+
+No todos los datos se guardan igual en la nube. Meter imágenes pesadas de 5 MB dentro de una tabla SQL vuelve lentos los respaldos y dispara el costo; guardar pedidos financieros en archivos JSON sueltos rompe la integridad cuando dos personas compran al mismo tiempo. Elegir el almacenamiento correcto evita migraciones dolorosas después.
+
+<Imagen src="/imagenes/fp33/despliegue-nube.svg"
+        alt="Relación entre activos estáticos y servicios de almacenamiento en la nube"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Tres familias de almacenamiento
+
+- **Almacenamiento de objetos (ej. S3, Cloudflare R2, Cloud Storage):** guarda archivos identificados por clave (`imagenes/producto-1.webp`) dentro de *buckets*. Ideal para imágenes, PDFs, respaldos y datasets Parquet. Escala casi sin límite y es barato por gigabyte.
+- **Almacenamiento de bloques:** discos virtuales que se montan a una máquina virtual como si fueran un SSD local. Rápido para sistemas de archivos y bases autoadministradas.
+- **Bases de datos administradas (SQL o NoSQL):** el proveedor gestiona instalación, parches, replicación y respaldos automáticos. Tú diseñas las tablas, índices y consultas.
+
+<Clave>En plataformas personales de costo $0 como PlataformaParaMi, guardar notas y progreso en IndexedDB del navegador con respaldo exportable evita necesitar una base en servidor.</Clave>
+
+<Cuidado>Revisa siempre el precio de transferencia de salida (egress): almacenar 10 GB puede costar centavos, pero descargar esos mismos archivos miles de veces desde internet puede generar la mayor parte de la factura.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="M988_fsOSWo" inicio="2:00" fin="6:00"
+       titulo="Cloud Computing In 6 Minutes (servicios y almacenamiento en nube)" canal="Simplilearn (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Almacenamiento de objetos (buckets)","Almacenamiento de bloques","Memoria RAM del contenedor"]} correcta={0}
+          explicacion={["Los buckets de objetos están hechos para archivos estáticos, fotos y respaldos a bajo costo.","Los bloques sirven como discos montados a una VM.","La RAM del contenedor se pierde al reiniciar." ]}>
+  ¿Dónde conviene guardar fotos de productos y PDFs subidos por usuarios?
+</Pregunta>
+
+<Pregunta opciones={["No requiere diseñar tablas ni índices","Automatiza parches, respaldos y alta disponibilidad del motor","Elimina el costo de almacenamiento para siempre"]} correcta={1}
+          explicacion={["El diseño del esquema e índices sigue siendo tu responsabilidad.","Reduce la carga operativa de administrar el servidor de base de datos.","Los planes gratuitos tienen límites estrictos de tamaño y actividad." ]}>
+  ¿Qué ventaja ofrece una base de datos administrada frente a instalarla manualmente en una VM?
+</Pregunta>
+
+<Pregunta opciones={["El costo por guardar los datos entrantes","El costo por tráfico saliente de datos hacia internet (egress)","El costo de crear una tabla vacía"]} correcta={1}
+          explicacion={["La entrada de datos (ingress) suele ser gratuita en la mayoría de las nubes.","El tráfico saliente hacia internet suele cobrarse por gigabyte tras superar cuotas chicas.","Crear una tabla vacía no genera cobro por transferencia." ]}>
+  ¿Qué concepto suele sorprender en la primera factura de almacenamiento en la nube?
+</Pregunta>
+
+<Pregunta opciones={["Guardar las imágenes como texto Base64 en la tabla de usuarios","Guardar las imágenes en almacenamiento de objetos y solo la URL en la base de datos","Subir imágenes directo al sistema de archivos efímero del contenedor"]} correcta={1}
+          explicacion={["Base64 infla el tamaño un 33 % y vuelve lentas las consultas y respaldos.","Separa archivos binarios pesados de datos relacionales estructurados.","El contenedor es efímero: al redesplegar se pierden los archivos." ]}>
+  ¿Cuál es el patrón estándar para manejar imágenes de un catálogo en una app web?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp33-u4-objetos", frente: "¿Para qué sirve el almacenamiento de objetos?", reverso: "Guardar archivos (imágenes, PDFs, respaldos, Parquet) por clave en buckets escalables." },
+  { id: "fp33-u4-bloques", frente: "¿Qué es el almacenamiento de bloques?", reverso: "Discos virtuales de baja latencia montados a una máquina virtual." },
+  { id: "fp33-u4-bdadmin", frente: "¿Qué delegas en una base de datos administrada?", reverso: "Instalación, parches del motor, respaldos programados y replicación." },
+  { id: "fp33-u4-egress", frente: "¿Qué es el egress en facturación de nube?", reverso: "El volumen de datos transferidos desde la nube hacia internet, frecuentemente cobrado por GB." },
+  { id: "fp33-u4-efimero", frente: "¿Por qué no guardar archivos subidos dentro de un contenedor?", reverso: "Porque el disco del contenedor se destruye al reiniciar o reemplazar la réplica." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Amazon Web Services" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://aws.amazon.com/lambda/pricing/">AWS Pricing — Ejemplos de facturación por uso</Recurso>
+
+<Recurso tipo="lectura" proveedor="Google Cloud" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://cloud.google.com/run/pricing">Google Cloud Run — Cuotas de red y transferencia</Recurso>

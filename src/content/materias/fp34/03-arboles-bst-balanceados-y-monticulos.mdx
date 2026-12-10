@@ -1,0 +1,89 @@
+---
+titulo: "Árboles: binarios de búsqueda, balanceados y montículos"
+materia: FP34
+orden: 3
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar la invariante de un árbol binario de búsqueda (BST) y sus recorridos (inorden, preorden, postorden)."
+  - "Identificar por qué un BST sin balancear puede degenerar en O(n) y cómo lo evitan los árboles balanceados."
+  - "Distinguir un árbol binario de búsqueda de un montículo (heap) usado en colas de prioridad."
+fuentes:
+  - titulo: "VisuAlgo — Binary Search Tree & Heap"
+    autor: "National University of Singapore"
+    url: "https://visualgo.net/en"
+  - titulo: "Crafting Interpreters"
+    autor: "Robert Nystrom"
+    url: "https://craftinginterpreters.com/"
+---
+
+Los arreglos y listas son planos, pero gran parte de la computación es jerárquica: carpetas del sistema de archivos, el DOM de una página web, los índices de una base de datos y el **árbol de sintaxis abstracta (AST)** de un compilador. Dominar árboles te abre la puerta tanto a búsquedas rápidas como al análisis sintáctico.
+
+<Imagen src="/imagenes/fp34/fases-compilador.svg"
+        alt="Árboles de sintaxis y jerarquías dentro del flujo de compilación"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Árbol binario de búsqueda (BST) y recorridos
+
+En un **BST**, para cada nodo se cumple que todo valor en su subárbol izquierdo es menor y todo valor en su subárbol derecho es mayor. Eso permite buscar, insertar o eliminar en `O(h)` donde `h` es la altura del árbol.
+
+Los tres recorridos clásicos en profundidad son:
+- **Inorden (izq → raíz → der):** en un BST devuelve las claves en orden ascendente.
+- **Preorden (raíz → izq → der):** útil para clonar o serializar la estructura.
+- **Postorden (izq → der → raíz):** evalúa primero los hijos antes del padre — exactamente como se evalúa un árbol de expresiones aritméticas (`3 4 2 * +`).
+
+## Árboles balanceados y montículos (heaps)
+
+Si insertas datos ya ordenados (`1, 2, 3, 4, 5`) en un BST simple, el árbol se vuelve una lista enlazada inclinada y cae a `O(n)`. Los **árboles balanceados** (AVL, Rojo-Negro, árboles B en bases de datos) aplican rotaciones para mantener `h = O(log n)` siempre.
+
+Un **montículo (*min-heap* o *max-heap*)** mantiene una regla distinta: el padre siempre es menor (o mayor) que sus hijos, pero no ordena izquierda contra derecha. Permite leer el mínimo en `O(1)` y extraerlo en `O(log n)`, ideal para colas de prioridad y algoritmos de rutas cortas.
+
+<Clave>El recorrido postorden evalúa los operandos hijos antes de aplicar el operador en el nodo padre: es la base de los evaluadores de árboles de sintaxis.</Clave>
+
+<Cuidado>Un BST sin mecanismo de balanceo no garantiza `O(log n)` en el peor caso; basta insertar claves en orden creciente para degradarlo a `O(n)`.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="fAAZixBzIAI" inicio="0:00" fin="15:00"
+       titulo="Binary Tree Algorithms for Technical Interviews - Full Course" canal="freeCodeCamp.org (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Inorden","Preorden","Postorden"]} correcta={0}
+          explicacion={["Visitar izquierdo, luego raíz y luego derecho produce las claves de menor a mayor.","Preorden visita la raíz primero.","Postorden visita la raíz al final." ]}>
+  ¿Qué recorrido sobre un árbol binario de búsqueda devuelve los elementos en orden ascendente?
+</Pregunta>
+
+<Pregunta opciones={["Queda perfectamente balanceado en O(log n)","Se degenera en una cadena de altura n y las búsquedas caen a O(n)","Se convierte en una tabla hash"]} correcta={1}
+          explicacion={["Sin rotaciones, cada clave nueva cuelga siempre a la derecha.","Al perder balance, la altura iguala al número de nodos.","Un BST no se transforma en tabla hash." ]}>
+  ¿Qué ocurre si insertas `[10, 20, 30, 40, 50]` en orden dentro de un BST sin balancear?
+</Pregunta>
+
+<Pregunta opciones={["Evaluar un árbol de expresiones donde los operandos deben calcularse antes que el operador","Buscar el elemento mínimo en O(1)","Ordenar una tabla hash"]} correcta={0}
+          explicacion={["El recorrido postorden procesa hijos izquierdo y derecho antes del operador padre.","El mínimo en O(1) es propio de un min-heap.","Las tablas hash no tienen orden por recorrido." ]}>
+  ¿Para qué resulta especialmente natural el recorrido postorden?
+</Pregunta>
+
+<Pregunta opciones={["Montículo (min-heap)","Lista enlazada sin orden","Pila simple"]} correcta={0}
+          explicacion={["Un min-heap extrae el elemento más prioritario en O(log n) e inserta en O(log n).","Buscar el mínimo en lista sin orden cuesta O(n).","Una pila solo expone el último elemento insertado." ]}>
+  ¿Qué estructura respalda eficientemente una cola de prioridad donde siempre extraes la tarea más urgente?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp34-u3-bst", frente: "¿Cuál es la invariante de un BST?", reverso: "Subárbol izquierdo con valores menores que el nodo y subárbol derecho con valores mayores." },
+  { id: "fp34-u3-inorden", frente: "¿Qué orden produce el recorrido inorden en un BST?", reverso: "Devuelve todas las claves ordenadas de menor a mayor." },
+  { id: "fp34-u3-postorden", frente: "¿En qué orden visita los nodos el recorrido postorden?", reverso: "Izquierdo, derecho y finalmente la raíz (ideal para evaluar AST)." },
+  { id: "fp34-u3-balance", frente: "¿Qué garantizan árboles balanceados como AVL o Rojo-Negro?", reverso: "Mantener altura O(log n) mediante rotaciones incluso con entradas ordenadas." },
+  { id: "fp34-u3-heap", frente: "¿Para qué sirve un montículo (heap)?", reverso: "Implementar colas de prioridad con lectura del mínimo/máximo en O(1) y extracción en O(log n)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="National University of Singapore" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://visualgo.net/en">VisuAlgo — BST, AVL y Binary Heap paso a paso</Recurso>
+
+<Recurso tipo="lectura" proveedor="Robert Nystrom" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://craftinginterpreters.com/">Crafting Interpreters — Representación de árboles de expresiones</Recurso>

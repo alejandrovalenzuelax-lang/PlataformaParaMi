@@ -1,0 +1,89 @@
+---
+titulo: "Estructuras lineales: arreglos, listas enlazadas, pilas y colas"
+materia: FP34
+orden: 2
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Comparar arreglos contiguos frente a listas enlazadas en acceso por índice e inserción."
+  - "Aplicar pilas (LIFO) para llamadas a funciones, deshacer y evaluación de expresiones."
+  - "Aplicar colas (FIFO) para turnos, búferes y recorridos por niveles."
+fuentes:
+  - titulo: "VisuAlgo — Linked List, Stack, Queue"
+    autor: "National University of Singapore"
+    url: "https://visualgo.net/en"
+  - titulo: "Crafting Interpreters"
+    autor: "Robert Nystrom"
+    url: "https://craftinginterpreters.com/"
+---
+
+import EstructurasDatos from '../../../componentes/interactivos/estructuras-datos/EstructurasDatos';
+
+Cada vez que llamas una función dentro de otra, tu programa apila un marco de ejecución; cada vez que envías trabajos a imprimir o peticiones a un servidor, se forman en una cola. Elegir la estructura lineal correcta vuelve triviales problemas que con la estructura equivocada son lentos y confusos.
+
+<Imagen src="/imagenes/fp34/fases-compilador.svg"
+        alt="Estructuras de datos lineales que sostienen la ejecución y el análisis sintáctico"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Cuatro estructuras fundamentales
+
+- **Arreglo (array):** bloques contiguos en memoria. Acceso por índice en `O(1)` y excelente uso de caché, pero insertar al principio obliga a recorrer elementos (`O(n)`).
+- **Lista enlazada:** nodos dispersos unidos por punteros. Insertar o quitar al frente es `O(1)` si tienes el puntero, pero llegar al elemento `k` cuesta `O(k)`.
+- **Pila (*Stack*, LIFO):** último en entrar, primero en salir (`push` y `pop` en `O(1)`). Esencial en compiladores para validar paréntesis, evaluar notación postfija y manejar recursión.
+- **Cola (*Queue*, FIFO):** primero en entrar, primero en salir (`enqueue` y `dequeue` en `O(1)`). Esencial en planificación de tareas y búsqueda en anchura (BFS).
+
+<Clave>Una pila resuelve de forma natural estructuras anidadas como paréntesis balanceados `((3 + 4) * 2)` y la pila de llamadas de un programa.</Clave>
+
+## Practica con el visualizador paso a paso
+
+Prueba las pestañas **Pila (LIFO)** y **Cola (FIFO)** para observar en qué extremo entra y sale cada elemento.
+
+<EstructurasDatos client:visible />
+
+<Cuidado>En JavaScript, usar `array.shift()` como cola en arreglos muy grandes cuesta `O(n)` por operación porque recorre todos los índices; para colas grandes conviene un búfer circular o dos índices.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="DuDz6B4cqVc" inicio="0:00" fin="10:00"
+       titulo="Data Structures: Crash Course Computer Science #14" canal="CrashCourse (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Pila (LIFO)","Cola (FIFO)","Arreglo sin ordenar"]} correcta={0}
+          explicacion={["El último paréntesis abierto debe ser el primero en cerrarse: comportamiento LIFO exacto.","Una cola cerraría primero el paréntesis más antiguo, lo cual rompe el anidamiento.","Un arreglo sin política LIFO no define el orden de cierre." ]}>
+  ¿Qué estructura se ajusta de forma natural para comprobar si los paréntesis de una expresión están balanceados?
+</Pregunta>
+
+<Pregunta opciones={["O(1)","O(n)","O(n²)"]} correcta={0}
+          explicacion={["Por ser memoria contigua, la dirección del índice i se calcula directo: base + i × tamaño.","O(n) sería recorrer una lista enlazada.","No requiere bucles anidados." ]}>
+  ¿Cuál es la complejidad de acceder a `arreglo[i]` por índice en un arreglo contiguo?
+</Pregunta>
+
+<Pregunta opciones={["Pila (LIFO)","Cola (FIFO)","Árbol binario"]} correcta={1}
+          explicacion={["Una pila atendería al último en llegar primero.","Una cola garantiza atención en orden de llegada (FIFO).","Un árbol binario no modela turnos simples de llegada." ]}>
+  ¿Qué estructura modela una fila de peticiones HTTP que deben atenderse en el orden en que llegaron?
+</Pregunta>
+
+<Pregunta opciones={["Insertar al inicio teniendo la referencia a la cabeza","Acceder directo al elemento 500 por índice","Aprovechar localidad espacial en caché"]} correcta={0}
+          explicacion={["Solo actualiza el puntero de cabeza en O(1).","Llegar al elemento 500 exige seguir 500 punteros: O(n).","Los nodos dispersos en memoria tienen peor localidad espacial que un arreglo." ]}>
+  ¿En qué operación una lista enlazada simple supera a un arreglo contiguo?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp34-u2-lifo", frente: "¿Qué significa LIFO?", reverso: "Last In, First Out: el último elemento en entrar es el primero en salir (pila)." },
+  { id: "fp34-u2-fifo", frente: "¿Qué significa FIFO?", reverso: "First In, First Out: el primer elemento en entrar es el primero en salir (cola)." },
+  { id: "fp34-u2-array", frente: "¿Por qué un arreglo es rápido para leer por índice?", reverso: "Sus elementos son contiguos en memoria y la dirección se calcula en O(1)." },
+  { id: "fp34-u2-lista", frente: "¿Cuándo cuesta O(1) insertar en una lista enlazada?", reverso: "Al insertar al frente (o tras un nodo ya referenciado) sin desplazar otros elementos." },
+  { id: "fp34-u2-compilador", frente: "¿Dónde usa pilas un compilador?", reverso: "En la pila de llamadas, verificación de paréntesis y evaluación de expresiones postfijas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="National University of Singapore" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://visualgo.net/en">VisuAlgo — Animaciones de listas, pilas y colas</Recurso>
+
+<Recurso tipo="lectura" proveedor="Nand2Tetris" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.nand2tetris.org/">Nand2Tetris — Máquina de pila y traductor de VM</Recurso>

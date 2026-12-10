@@ -61,6 +61,38 @@ Prueba modificar las etiquetas HTML, los estilos CSS o el evento en JavaScript. 
   ¿Qué elemento HTML es el correcto para un control que guarda una nota dentro de la misma página?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    "Poner únicamente un placeholder dentro del campo sin etiqueta <label>",
+    "Asociar un elemento <label for='...'> con el id del campo <input>",
+    "Usar un <span> encima del campo con negritas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El placeholder desaparece al escribir y muchos lectores de pantalla no lo anuncian como nombre accesible confiable.",
+    "Vincula el texto visible al control, amplía el área táctil y asegura que lectores de pantalla anuncien qué dato se solicita.",
+    "Un <span> sin relación semántica no conecta el texto con el campo para tecnologías de asistencia ni activa el foco al tocarlo.",
+  ]}
+>
+  ¿Cuál es la forma semántica y accesible de nombrar un campo de texto en un formulario HTML?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Saltar de <h1> a <h4> porque el tamaño de letra de <h4> se ve mejor",
+    "Mantener un orden jerárquico secuencial (<h1>, luego <h2> y <h3> dentro de cada sección)",
+    "Usar varios <h1> grandes en lugar de párrafos para destacar texto",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El tamaño visual se controla con CSS; romper la jerarquía de encabezados confunde a quienes navegan por secciones con lector de pantalla.",
+    "Preserva el esquema lógico del documento para accesibilidad, buscadores y navegación rápida.",
+    "Los encabezados marcan la estructura del documento, no sirven como estilo decorativo.",
+  ]}
+>
+  ¿Cómo debe estructurarse la jerarquía de encabezados en una página web semántica?
+</Pregunta>
+
 <Tarjetas items={[
   { frente: "¿Cuándo usar <a> frente a <button>?", reverso: "<a> para navegar a otra dirección o ancla; <button> para ejecutar una acción en la interfaz." },
   { frente: "¿Qué logra asociar <label for='id'> con un <input>?", reverso: "Aumenta el área clicable y permite que lectores de pantalla anuncien qué pide el campo." },
