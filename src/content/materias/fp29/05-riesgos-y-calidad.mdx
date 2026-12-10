@@ -1,0 +1,103 @@
+---
+titulo: "Gestión de riesgos y plan de calidad"
+materia: FP29
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Construir una matriz de riesgos (probabilidad × impacto) con dueño, señal temprana y plan de mitigación."
+  - "Diferenciar prevención de defectos (aseguramiento) de detección (control de calidad)."
+  - "Definir compuertas automáticas de calidad en un plan realista de proyecto."
+fuentes:
+  - titulo: "Manifiesto por el Desarrollo Ágil de Software"
+    autor: "Agile Alliance"
+    url: https://agilemanifesto.org/iso/es/manifesto.html
+---
+
+Un riesgo no es un problema que ya ocurrió: es algo que **todavía puede pasar** y te da margen para actuar hoy. Ignorar los riesgos no los hace desaparecer; solo garantiza que estallen un día antes de la entrega.
+
+## Matriz de riesgos práctica
+
+Para cada riesgo relevante de un proyecto de software (una API de terceros que cambia, un integrante que se enferma, un requisito ambiguo, un presupuesto de rendimiento que se rebasa), registra cinco columnas:
+
+1. **Riesgo:** qué podría salir mal y por qué.
+2. **Probabilidad e impacto:** bajo, medio o alto (prioriza primero los de impacto alto).
+3. **Mitigación (antes):** qué haces hoy para reducir su probabilidad o impacto.
+4. **Contingencia (si ocurre):** plan B listo para ejecutarse.
+5. **Responsable:** quién vigila esa señal temprana.
+
+## Plan de calidad: prevenir y verificar
+
+- **Aseguramiento de calidad (QA):** hábitos y convenciones que **previenen** defectos antes de que nazcan (`docs/CONVENCIONES.md`, TypeScript estricto, revisión de PRs, plantillas de lecciones).
+- **Control de calidad (QC):** comprobaciones que **detectan** defectos en el producto construido (Vitest, Playwright, axe-core, Lighthouse, Lychee).
+
+En PlataformaParaMi, el plan de calidad vive automatizado en CI: nadie depende de la memoria para recordar correr accesibilidad o comprobar enlaces.
+
+<Video youtube="9TycLR0TqFA" inicio="3:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Un plan de mitigación reduce la probabilidad o impacto antes de que pase; una contingencia es el plan B si llega a ocurrir",
+    "Son exactamente lo mismo",
+    "La contingencia se redacta solo después de cancelar el proyecto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: por ejemplo, mitigar es hacer respaldos semanales; contingencia es el procedimiento para restaurar si falla el disco.",
+    "Tienen momentos y propósitos distintos.",
+    "Debe estar pensada antes para reaccionar rápido cuando haga falta.",
+  ]}
+>
+  ¿Qué diferencia a un plan de mitigación de un plan de contingencia?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Revisar convenciones, usar TypeScript estricto y diseñar pruebas desde el inicio (prevención)",
+    "Esperar a que los clientes reporten fallos por correo",
+    "Aumentar el precio del proyecto sin cambiar el proceso",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el aseguramiento de calidad mejora el proceso para evitar introducir defectos.",
+    "Eso es reacción tardía, no aseguramiento de calidad.",
+    "El precio no previene defectos técnicos.",
+  ]}
+>
+  ¿Cuál es un ejemplo de aseguramiento de calidad (prevención)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Probabilidad baja e impacto bajo",
+    "Probabilidad alta e impacto alto",
+    "Los que tengan el nombre más corto",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los riesgos bajos suelen monitorearse o aceptarse sin invertir demasiado esfuerzo.",
+    "Correcto: la matriz probabilidad × impacto dirige la atención primero hacia lo que más puede dañar el proyecto.",
+    "La prioridad se basa en exposición real, no en redacción.",
+  ]}
+>
+  ¿Qué cuadrante de una matriz de riesgos requiere acción inmediata de mitigación?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué cinco datos mínimos lleva un registro de riesgo?", reverso: "Descripción, probabilidad/impacto, acción de mitigación, plan de contingencia y responsable." },
+  { frente: "¿Qué diferencia al aseguramiento (QA) del control de calidad (QC)?", reverso: "QA se enfoca en prevenir defectos mediante buenos procesos; QC se enfoca en detectarlos probando el producto." },
+  { frente: "¿Qué es un disparador (trigger) de un riesgo?", reverso: "Una señal temprana medible que avisa que el riesgo está por materializarse y activa el plan de contingencia." },
+  { frente: "¿Por qué la matriz de riesgos se revisa periódicamente?", reverso: "Porque durante el proyecto aparecen riesgos nuevos y otros dejan de aplicar." },
+  { frente: "¿Qué ejemplo real de plan de calidad automatizado existe en este repo?", reverso: "El flujo de CI que ejecuta astro check, Vitest, Playwright, axe-core, presupuesto de JS, Lighthouse y Lychee." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="GitHub" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects">
+  GitHub Projects — Registra riesgos y bloqueos con etiquetas y campos personalizados junto a tu backlog.
+</Recurso>

@@ -1,0 +1,98 @@
+---
+titulo: "El proyecto, acta de constitución e interesados"
+materia: FP29
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar un proyecto temporal de una operación continua y describir sus fases de ciclo de vida."
+  - "Redactar un acta de constitución concisa con objetivo, alcance, restricciones y criterios de éxito."
+  - "Identificar interesados (stakeholders) y sus expectativas usando PlataformaParaMi como caso real."
+fuentes:
+  - titulo: "Manifiesto por el Desarrollo Ágil de Software"
+    autor: "Agile Alliance"
+    url: https://agilemanifesto.org/iso/es/manifesto.html
+---
+
+Muchos proyectos de software fracasan antes de escribir la primera línea de código: nadie puso por escrito qué está dentro, qué queda fuera, quién aprueba la entrega y qué pasa si cambia una prioridad. Administrar un proyecto no es llenar formatos burocráticos, sino alinear expectativas con realidad.
+
+## Proyecto frente a operación
+
+Un **proyecto** tiene un principio, un fin y un entregable único (por ejemplo, construir y lanzar el sitio de una cafetería local o completar el bloque 2 de PlataformaParaMi). Una **operación** es repetitiva y continua (atender soporte diario o recolectar noticias cada madrugada).
+
+## Acta de constitución ligera
+
+En PlataformaParaMi, `docs/VISION.md` cumple el papel de **acta de constitución**: en dos páginas define para quién se construye, qué restricciones no son negociables (costo cero, datos solo en el navegador, accesibilidad, rendimiento móvil >= 90) y qué queda explícitamente fuera de alcance. Un acta clara evita discusiones infinitas semanas después.
+
+## Interesados (*stakeholders*)
+
+Todo proyecto tiene personas afectadas o con poder de decisión: el cliente que paga o usa el producto, el usuario final, quienes mantienen el código y revisores técnicos. Mapearlos por **interés** e **influencia** permite saber a quién consultar en cada decisión y con qué frecuencia comunicar avances.
+
+<Video youtube="9TycLR0TqFA" inicio="0:00" fin="4:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Un proyecto nunca tiene fecha de fin y repite siempre la misma tarea",
+    "Un proyecto es temporal y produce un entregable único; una operación es continua y repetitiva",
+    "Un proyecto solo existe si dura más de un año",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Esa descripción corresponde a una operación continua.",
+    "Correcto: incluso un proyecto de dos semanas para un cliente local es un proyecto completo.",
+    "La duración no define a un proyecto; lo define su carácter temporal y objetivo único.",
+  ]}
+>
+  ¿Qué distingue a un proyecto de una operación rutinaria?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Listar cada función JavaScript del código fuente",
+    "Acordar propósito, alcance, restricciones clave y criterios de éxito antes de empezar a construir",
+    "Reemplazar el contrato legal con el cliente",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El detalle de implementación viene después en diseño y construcción.",
+    "Correcto: da una referencia compartida (como VISION.md en este repo) para tomar decisiones y frenar cambios descontrolados.",
+    "Un acta técnica alinea expectativas, pero no sustituye un contrato formal.",
+  ]}
+>
+  ¿Cuál es el propósito principal del acta de constitución de un proyecto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Únicamente quien firma el cheque",
+    "Cualquier persona o grupo que usa, patrocina, mantiene o se ve afectado por el resultado del proyecto",
+    "Solo los programadores del repositorio",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ignorar a usuarios finales u operadores suele producir software que nadie adopta.",
+    "Correcto: incluir tanto a tomadores de decisión como a usuarios reales evita sorpresas al entregar.",
+    "El equipo técnico es solo una parte de los interesados.",
+  ]}
+>
+  ¿Quiénes son los interesados (stakeholders) de un proyecto de software?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué define a un proyecto?", reverso: "Un esfuerzo temporal con inicio, fin y un producto, servicio o resultado único." },
+  { frente: "¿Qué contiene un acta de constitución?", reverso: "Objetivo, alcance incluido y excluido, restricciones (tiempo, presupuesto, calidad), interesados y criterios de éxito." },
+  { frente: "¿Qué archivo de PlataformaParaMi actúa como acta de constitución?", reverso: "docs/VISION.md, donde se fijan propósito, restricciones técnicas y lo que queda fuera de alcance." },
+  { frente: "¿Por qué conviene documentar qué queda FUERA de alcance?", reverso: "Para prevenir malentendidos y frenar el crecimiento descontrolado de requisitos (scope creep)." },
+  { frente: "¿Cómo se prioriza la comunicación con interesados?", reverso: "Clasificándolos según su nivel de influencia y su nivel de interés en el resultado." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Lectura" proveedor="Agile Alliance" gratis={true} certificado="sin certificado" duracion="10 min" idioma="español" url="https://agilemanifesto.org/iso/es/manifesto.html">
+  Manifiesto por el Desarrollo Ágil de Software — Valores y principios base para entregar software iterativamente.
+</Recurso>
