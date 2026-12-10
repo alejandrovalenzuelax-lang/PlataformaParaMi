@@ -1,0 +1,86 @@
+---
+titulo: "Entrega: despliegue, analítica respetuosa y medición del impacto"
+materia: FI39
+orden: 5
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Preparar una lista de verificación de despliegue seguro y accesible para una tienda social."
+  - "Medir embudo de conversión e impacto social respetando la privacidad de los visitantes."
+  - "Documentar el traspaso operativo para que la organización continúe con autonomía."
+fuentes:
+  - titulo: "Cloudflare Pages Limits"
+    autor: "Cloudflare"
+    url: "https://developers.cloudflare.com/pages/platform/limits/"
+  - titulo: "Learn PWA"
+    autor: "web.dev"
+    url: "https://web.dev/learn/pwa"
+---
+
+Publicar la tienda en un dominio real no es el final del taller: es el comienzo de la prueba con personas reales. Necesitas confirmar que el sitio carga rápido en datos móviles, que la organización sabe actualizar existencias sin pedirte ayuda y que puedes medir con honestidad si el proyecto cumplió su objetivo social.
+
+<Imagen src="/imagenes/fi39/flujo-ecommerce-social.svg"
+        alt="Cierre del ciclo de e-commerce social: despliegue, analítica y medición de impacto"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Lista de verificación antes de entregar
+
+- **Técnica y seguridad:** HTTPS obligatorio, cabeceras de seguridad (CSP, `X-Content-Type-Options`), llaves secretas fuera del repositorio y pruebas automatizadas en verde.
+- **Accesibilidad y móvil:** usable en 320 px, botones táctiles ≥ 44 px, contraste AA y navegación por teclado.
+- **Operación:** prueba de punta a punta de un pedido en **modo de prueba** junto con un integrante de la cooperativa.
+
+## Analítica respetuosa y medición de impacto
+
+No necesitas rastreadores invasivos de terceros para entender tu tienda. Con métricas agregadas y anónimas (o el propio registro de pedidos en tu base) puedes seguir:
+- **Embudo comercial:** visitas al catálogo → artículos agregados al carrito → pedidos confirmados.
+- **Métricas de impacto social:** ingreso neto adicional generado para la cooperativa, número de familias o productores beneficiados, porcentaje de pedidos entregados sin incidencias y satisfacción de compradores.
+
+<Clave>Mide el impacto con indicadores acordados desde la unidad 1 y compártelos en un reporte sencillo con la organización al cierre del primer mes.</Clave>
+
+<Cuidado>Antes de activar cualquier cambio de modo de prueba a producción con dinero real, la organización responsable debe ser la titular directa de la cuenta bancaria y de la pasarela, nunca una cuenta personal del estudiante.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="scEDHsr3APg" inicio="0:00" fin="2:30"
+       titulo="DevOps CI/CD Explained in 100 Seconds (despliegue confiable)" canal="Fireship (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Agregar 12 scripts de rastreo publicitario","Medir el embudo agregado (visitas, carrito, pedidos) y los indicadores de impacto acordados","No medir nada para no saber si falló"]} correcta={1}
+          explicacion={["Los rastreadores pesados violan la privacidad y alientan el abandono por lentitud.","Combinar métricas agregadas limpias con indicadores sociales responde si el proyecto ayuda.","Sin medición es imposible aprender o mejorar." ]}>
+  ¿Qué enfoque de analítica se ajusta mejor a una tienda de impacto social?
+</Pregunta>
+
+<Pregunta opciones={["La organización o cooperativa titular del proyecto","La cuenta bancaria personal del estudiante","Una cuenta compartida sin control de acceso"]} correcta={0}
+          explicacion={["La titularidad fiscal y financiera debe pertenecer siempre a la organización responsable.","Usar cuentas personales mezcla finanzas y genera problemas legales y fiscales.","Las cuentas sin control comprometen los fondos." ]}>
+  Si la tienda pasa a cobros reales, ¿a nombre de quién debe estar registrada la pasarela y la cuenta receptora?
+</Pregunta>
+
+<Pregunta opciones={["Realizar un pedido completo en modo de prueba junto con quien operará la tienda","Entregar solo el enlace al repositorio sin explicar nada","Omitir pruebas en celular"]} correcta={0}
+          explicacion={["Recorrer el flujo real juntos detecta dudas operativas antes de salir al público.","Sin capacitación, la organización no puede operar la tienda.","Gran parte de los compradores locales acceden desde celular." ]}>
+  ¿Qué paso valida mejor el traspaso operativo antes del lanzamiento?
+</Pregunta>
+
+<Pregunta opciones={["HTTPS, cabeceras seguras, accesibilidad en 320 px y secretos fuera de Git","Solo revisar que se vea bien en la laptop del programador","Subir el archivo .env para que sea fácil de encontrar"]} correcta={0}
+          explicacion={["Cubre seguridad, rendimiento y accesibilidad reales para cualquier visitante.","La laptop del programador oculta fallos de móvil y red lenta.","Subir .env expone secretos críticos." ]}>
+  ¿Qué combinación forma una buena lista de verificación técnica de entrega?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fi39-u5-embudo", frente: "¿Qué pasos mide el embudo básico de e-commerce?", reverso: "Visitas al catálogo → agregado al carrito → pedido confirmado." },
+  { id: "fi39-u5-impacto", frente: "Ejemplo de métrica de impacto social", reverso: "Ingreso adicional mensual para la cooperativa o productores beneficiados." },
+  { id: "fi39-u5-titular", frente: "¿A nombre de quién va la cuenta de pasarela en producción?", reverso: "Siempre a nombre de la organización o negocio titular, nunca del estudiante." },
+  { id: "fi39-u5-traspaso", frente: "¿Qué incluye un buen traspaso operativo?", reverso: "Manual breve, prueba guiada de pedidos/inventario y accesos administrativos propios." },
+  { id: "fi39-u5-priv", frente: "¿Cómo medir conversión sin rastreadores invasivos?", reverso: "Con conteos agregados propios de pedidos y analítica sin cookies de terceros." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Cloudflare" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Pages — Despliegue estático gratuito con HTTPS</Recurso>
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://web.dev/learn/pwa">Learn PWA — Rendimiento móvil y accesibilidad</Recurso>

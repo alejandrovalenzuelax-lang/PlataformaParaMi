@@ -11,4 +11,25 @@ temario:
   - "Gestión de pruebas: plan de pruebas, reporte de defectos y automatización en CI"
 ---
 
-Temario propuesto del Bloque 2. Bases recomendadas antes: FP25 unidad 6 (pruebas), JavaScript de FP26 y Git. Proyecto final: suite de pruebas completa para un proyecto propio corriendo en GitHub Actions.
+Temario propuesto del Bloque 2. Bases recomendadas antes: FP25 unidad 6 (pruebas), JavaScript de FP26 y Git.
+
+## Proyecto final
+
+**Objetivo:** diseñar, implementar y automatizar en GitHub Actions una suite de pruebas completa (unitarias, de integración, extremo a extremo y no funcionales) para un proyecto propio o un módulo de `PlataformaParaMi`.
+
+### Paso a paso
+
+1. **Plan de pruebas y matriz de riesgo:** redacta un documento breve con alcance, riesgos críticos, criterios de entrada y salida, y priorización de módulos a probar.
+2. **Diseño de casos de caja negra:** aplica particiones de equivalencia, valores límite y tablas de decisión sobre al menos dos reglas de negocio del proyecto antes de escribir código de prueba.
+3. **Pruebas unitarias y cobertura:** implementa pruebas con Vitest (o Jest) cubriendo caminos normales, bordes y errores; usa dobles de prueba solo en dependencias externas y mide cobertura de ramas.
+4. **Pruebas de integración y extremo a extremo:** agrega pruebas con Playwright que validen al menos 3 flujos críticos del usuario real con datos de prueba controlados y deterministas.
+5. **Pruebas no funcionales:** incorpora una auditoría automatizada de accesibilidad (`axe-core`) y una verificación básica de rendimiento o presupuesto de JavaScript.
+6. **Automatización en CI y reporte de defectos:** configura un flujo en `.github/workflows/` que ejecute toda la suite en cada *pull request* y documenta al menos 2 reportes de defectos reales encontrados durante las pruebas.
+
+### Criterios de evaluación
+
+- **Diseño de casos (20 %):** evidencia explícita de particiones de equivalencia, valores límite y casos negativos.
+- **Calidad de pruebas unitarias (25 %):** pruebas rápidas, independientes, sin falsos positivos y con cobertura significativa de ramas críticas.
+- **Flujos E2E y accesibilidad (25 %):** pruebas estables (sin `sleep` fijos) que verifican el comportamiento visible para el usuario y cero fallos graves de accesibilidad.
+- **Integración continua (20 %):** el flujo en GitHub Actions se ejecuta en verde y falla de forma controlada cuando se introduce un defecto.
+- **Documentación y gestión (10 %):** plan de pruebas claro y reportes de defectos reproducibles (pasos, resultado esperado y resultado observado).

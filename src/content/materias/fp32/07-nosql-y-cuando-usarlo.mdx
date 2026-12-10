@@ -1,0 +1,96 @@
+---
+titulo: "Más allá de lo relacional: NoSQL y cuándo elegirlo"
+materia: FP32
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Distinguir las principales familias NoSQL: documentos, clave-valor, columnas anchas y grafos."
+  - "Evaluar con criterio cuándo conviene una base relacional frente a una NoSQL según relaciones y patrones de consulta."
+  - "Conocer el enfoque híbrido moderno (como JSONB en PostgreSQL) antes de agregar otro motor."
+fuentes:
+  - titulo: "PostgreSQL Documentation · Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/tutorial.html
+---
+
+«SQL está viejo, todo debe ir en NoSQL» es uno de los mitos más caros de la industria. En realidad, las bases relacionales y las NoSQL resuelven problemas distintos, y elegir bien depende de **cómo se relacionan tus datos y cómo los consultas**.
+
+## Familias NoSQL principales
+
+- **Clave-valor (Redis):** lectura/escritura en memoria en submilisegundos; ideal para cachés, sesiones y contadores de límite de tasa (*rate limiting*).
+- **Documentos (MongoDB, IndexedDB en el navegador):** guarda objetos JSON con esquema flexible; útil para catálogos con atributos muy variables o datos locales del usuario como los almacenes de PlataformaParaMi.
+- **Grafos (Neo4j):** optimizada para saltar múltiples niveles de conexiones (redes sociales, detección de fraude, rutas complejas).
+
+## Regla práctica de elección
+
+Empieza con **PostgreSQL** por defecto cuando tengas entidades relacionadas, reportes con `JOIN` o transacciones estrictas (y si necesitas un campo flexible, PostgreSQL incluso tiene columnas `JSONB` indexables). Agrega un motor NoSQL especializado (como Redis para caché) solo cuando tengas una necesidad clara y medida.
+
+<Video youtube="ztHopE5Wnpc" inicio="32:00" fin="45:00" titulo="Database Design Course - Learn how to design and plan a database for beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Guardar sesiones temporales y contadores de caché ultrarrápidos en memoria",
+    "Llevar la contabilidad con múltiples relaciones y reportes complejos",
+    "Reemplazar el navegador web",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: los almacenes clave-valor como Redis destacan en latencia mínima para caché y sesiones.",
+    "La contabilidad y datos altamente relacionales encajan mejor en un SGBD relacional ACID.",
+    "Redis es un almacén de datos en servidor.",
+  ]}
+>
+  ¿Cuál es un caso de uso ideal para una base NoSQL clave-valor como Redis?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que si tus datos tienen muchas relaciones cruzadas y necesitas actualizar entidades compartidas, terminas duplicando datos y manejando consistencia en tu código",
+    "Que no puede guardar objetos JSON",
+    "Que no funciona con Node.js",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la flexibilidad de esquema traslada parte de la responsabilidad de integridad y consistencia a la aplicación.",
+    "Los documentos JSON son precisamente su formato natural.",
+    "Todos los motores populares tienen drivers oficiales para Node.js y Python.",
+  ]}
+>
+  ¿Cuál es la principal desventaja de usar una base de documentos cuando tus datos son fuertemente relacionales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar una columna JSONB dentro de PostgreSQL junto con tus tablas relacionales",
+    "Abandonar por completo las llaves primarias",
+    "Guardar toda la base en archivos .txt sin formato",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: evita operar y respaldar dos motores distintos cuando solo una parte de los datos es semiestructurada.",
+    "Las llaves primarias siguen siendo fundamentales.",
+    "Archivos de texto pierden transacciones, índices e integridad.",
+  ]}
+>
+  Tu sistema es relacional pero los productos tienen algunos atributos variables según categoría. ¿Qué opción híbrida evita mantener dos motores separados?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Para qué destaca una base clave-valor como Redis?", reverso: "Caché en memoria, sesiones, colas ligeras y rate limiting con latencia submilisegundo." },
+  { frente: "¿Para qué destaca una base orientada a documentos?", reverso: "Datos jerárquicos o con atributos variables que se leen y escriben casi siempre como un documento completo." },
+  { frente: "¿Qué base documental integrada en el navegador usa PlataformaParaMi?", reverso: "IndexedDB, donde viven progreso, tarjetas FSRS, apuntes, exámenes y proyectos puente." },
+  { frente: "¿Qué permite el tipo JSONB en PostgreSQL?", reverso: "Almacenar y consultar documentos JSON binarios indexables dentro de una base relacional ACID." },
+  { frente: "¿Qué criterio guía elegir SQL frente a NoSQL?", reverso: "La estructura de relaciones, la necesidad de JOINs/transacciones estrictas y los patrones reales de lectura y escritura." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="PostgreSQL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.postgresql.org/docs/current/tutorial.html">
+  PostgreSQL Documentation — Consulta también los tipos JSON/JSONB para arquitecturas híbridas.
+</Recurso>

@@ -1,0 +1,87 @@
+---
+titulo: "El problema social: diagnóstico comunitario y objetivos de impacto"
+materia: FI39
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Realizar un diagnóstico participativo con una organización o cooperativa antes de diseñar tecnología."
+  - "Separar metas de actividad técnica de objetivos reales de impacto social."
+  - "Definir alcances sostenibles que la organización pueda operar después de la entrega."
+fuentes:
+  - titulo: "Procuraduría Federal del Consumidor (PROFECO)"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/profeco"
+  - titulo: "Startup School Curriculum"
+    autor: "Y Combinator"
+    url: "https://www.startupschool.org/"
+---
+
+Una cooperativa ficticia de artesanos (*Cooperativa Artesanal de ejemplo A*) produce bolsas tejidas y café tostado de excelente calidad, pero solo vende en ferias de fin de semana. Un error habitual en proyectos escolares de impacto social es llegar con una tienda web ya terminada sin preguntar primero cómo llevan el inventario, cómo entregan pedidos o quién actualizará los precios cuando termine el semestre.
+
+<Imagen src="/imagenes/fi39/flujo-ecommerce-social.svg"
+        alt="Flujo de e-commerce social empezando por diagnóstico comunitario y metas de impacto"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Diagnóstico con la comunidad (no sobre la comunidad)
+
+Un buen diagnóstico social responde cuatro preguntas junto con las personas que operarán la tienda:
+1. **Contexto real:** ¿qué venden hoy, cuántas piezas producen por semana y qué canales ya usan?
+2. **Cuello de botella:** ¿el problema es falta de visibilidad, desorden de pedidos o dificultad para coordinar entregas?
+3. **Capacidad operativa:** ¿quién tiene acceso a internet y cuánto tiempo a la semana puede dedicar a actualizar catálogo y surtir pedidos?
+4. **Sostenibilidad:** si el sitio requiere mantenimiento caro o servidores complejos, morirá el mes siguiente a la entrega.
+
+<Clave>En un proyecto social, el éxito no es entregar la app más sofisticada: es dejar una herramienta que la organización realmente entienda, pueda mantener y le genere impacto medible.</Clave>
+
+## Objetivos de impacto vs. entregables técnicos
+
+- **Entregable técnico:** "Publicar tienda con catálogo de 12 productos y carrito".
+- **Objetivo de impacto:** "Aumentar en 20 % las ventas mensuales fuera de ferias presenciales durante el primer trimestre, reduciendo errores de inventario".
+
+<Cuidado>Nunca inventes cifras de impacto ni prometas ventas garantizadas a una comunidad; acuerda metas realistas y formas transparentes de medirlas juntos.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="guvsH5OFizE" inicio="0:00" fin="8:30"
+       titulo="The World Wide Web: Crash Course Computer Science #30" canal="CrashCourse (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Construir la tienda primero y enseñarla al final del semestre","Diagnosticar junto con la organización su operación real, capacidad y cuellos de botella","Elegir la arquitectura más compleja del mercado"]} correcta={1}
+          explicacion={["Diseñar sin escuchar a la comunidad suele producir software que nadie usa.","El diagnóstico participativo alinea la solución con la realidad operativa.","La complejidad innecesaria dificulta que la organización mantenga el sitio." ]}>
+  ¿Cuál debe ser el primer paso en un taller de proyecto social integrador?
+</Pregunta>
+
+<Pregunta opciones={["Usar 15 microservicios en la nube","Aumentar ventas directas de la cooperativa en 20 % en tres meses reduciendo faltantes","Escribir 10,000 líneas de código"]} correcta={1}
+          explicacion={["La arquitectura técnica es un medio, no un impacto social.","Mide un beneficio concreto y verificable para las personas participantes.","La cantidad de código no mide utilidad ni impacto." ]}>
+  ¿Cuál es un objetivo de impacto social bien formulado?
+</Pregunta>
+
+<Pregunta opciones={["¿Quién actualizará catálogo y pedidos cuando termine el curso?","¿Qué color neón llama más la atención?","¿Cuántas animaciones 3D caben en la portada?"]} correcta={0}
+          explicacion={["Define la sostenibilidad real de la tienda tras la entrega escolar.","La estética decorativa no resuelve la operación diaria.","Las animaciones pesadas perjudican teléfonos modestos." ]}>
+  ¿Qué pregunta crítica evita que un proyecto social quede abandonado al cerrar el semestre?
+</Pregunta>
+
+<Pregunta opciones={["Dejar una solución de bajo costo operativo y con capacitación práctica","Depender de licencias mensuales caras sin plan de pago","No documentar cómo cambiar precios ni existencias"]} correcta={0}
+          explicacion={["Costos controlados y capacitación aseguran autonomía de la organización.","Costos altos sin fuente de financiamiento cierran el proyecto rápido.","Sin documentación la cooperativa queda bloqueada." ]}>
+  ¿Qué favorece la continuidad de una tienda en línea para una causa social?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fi39-u1-diag", frente: "¿Qué busca el diagnóstico participativo?", reverso: "Entender el problema, la operación diaria y la capacidad real junto con la organización." },
+  { id: "fi39-u1-impacto", frente: "¿En qué se diferencia un entregable técnico de un objetivo de impacto?", reverso: "El entregable es el software construido; el impacto es el cambio medible en la comunidad." },
+  { id: "fi39-u1-sost", frente: "¿Qué significa sostenibilidad operativa en un proyecto social?", reverso: "Que la organización pueda mantener, actualizar y costear la herramienta por sí misma." },
+  { id: "fi39-u1-cuello", frente: "¿Por qué investigar el cuello de botella antes de programar?", reverso: "Para resolver la traba real (visibilidad, pedidos o inventario) y no construir funciones inútiles." },
+  { id: "fi39-u1-capacitacion", frente: "¿Qué debe acompañar siempre la entrega del código?", reverso: "Manual breve en lenguaje claro y capacitación práctica con quienes operarán la tienda." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Gobierno de México" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.gob.mx/profeco">PROFECO — Derechos de las personas consumidoras en México</Recurso>
+
+<Recurso tipo="curso" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.startupschool.org/">Startup School — Entrevistas y diseño centrado en usuarios</Recurso>
