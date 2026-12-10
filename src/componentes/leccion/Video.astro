@@ -13,8 +13,8 @@ const { youtube, inicio, fin, titulo, canal } = Astro.props;
 const url = urlVideo(youtube, inicio, fin);
 ---
 
-<video-leccion class="my-6 block rounded-control border border-borde bg-superficie p-4">
-  <p class="font-semibold">{titulo}</p>
+<video-leccion class="tarjeta my-6 block">
+  <p class="font-semibold text-texto">{titulo}</p>
   <p class="mt-1 text-sm text-secundario">{canal} · {inicio} a {fin}</p>
   <a
     data-video={url}
@@ -22,8 +22,8 @@ const url = urlVideo(youtube, inicio, fin);
     href={`https://www.youtube.com/watch?v=${youtube}&t=${new URL(url).searchParams.get('start')}s`}
     target="_blank"
     rel="noopener noreferrer"
-    class="mt-2 inline-flex min-h-toque items-center text-acento underline underline-offset-4"
-  >Reproducir video <span class="sr-only"> {titulo}</span></a>
+    class="btn btn-secundario mt-3"
+  >Reproducir video<span class="sr-only"> {titulo}</span></a>
 </video-leccion>
 
 <script>
