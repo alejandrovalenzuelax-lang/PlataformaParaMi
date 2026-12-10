@@ -11,3 +11,27 @@ temario:
 ---
 
 Temario propuesto del Bloque 3. Bases recomendadas antes: FP26, FP31 (React) y FA05. Usa la versión PWA de esta plataforma como caso real.
+
+## Proyecto final paso a paso · App móvil o PWA instalable sin conexión
+
+Objetivo: construir una aplicación móvil (o una mejora completa para la PWA de PlataformaParaMi) usable desde 320 px, resiliente sin conexión y segura.
+
+1. **Elige plataforma y diseña la navegación móvil:** justifica PWA, React Native o Flutter; diseña pantallas cómodas para el pulgar con áreas táctiles ≥ 44 px y cero desbordamiento en 320 px.
+2. **Conecta datos locales y modo sin conexión:** implementa persistencia en IndexedDB o SQLite/Room, Service Worker para caché de activos y un aviso claro cuando no hay red.
+3. **Maneja ciclo de vida y permisos en contexto:** guarda borradores al pasar a segundo plano (`visibilitychange` / `onStop`) y degrada con gracia si el usuario deniega un permiso.
+4. **Aplica lista de seguridad móvil (OWASP):** HTTPS estricto, cero llaves secretas en el paquete cliente y validación de entradas/permisos en el servidor.
+5. **Pruebas y publicación:** ejecuta pruebas automatizadas, revisa Lighthouse móvil (≥ 90 en rendimiento y accesibilidad) y documenta el despliegue o proceso de firma de paquete.
+
+## Criterios de evaluación
+
+| Criterio | Peso | Qué se verifica |
+|---|---|---|
+| Ergonomía y accesibilidad móvil | 20 % | Fluidez desde 320 px, objetivos ≥ 44 px, contraste AA y navegación por teclado |
+| Datos locales y modo sin conexión | 25 % | Persistencia real y uso fluido en modo avión con indicador visible |
+| Ciclo de vida y permisos | 20 % | Conservación de estado en segundo plano y degradación ante permisos denegados |
+| Seguridad móvil | 20 % | Sin secretos en el cliente, HTTPS y controles alineados a OWASP Mobile Top 10 |
+| Calidad y publicación | 15 % | Pruebas en verde, Lighthouse móvil ≥ 90 y guía clara de instalación/despliegue |
+
+## Banco de repaso
+
+Esta materia cuenta con **24 preguntas de práctica** repartidas en sus 6 lecciones (4 por unidad), listas para generar exámenes aleatorios en [Practicar FP35](/practicar/fp35/).
