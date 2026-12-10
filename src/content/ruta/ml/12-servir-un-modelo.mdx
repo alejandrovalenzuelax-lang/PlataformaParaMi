@@ -1,0 +1,121 @@
+---
+titulo: Servir un modelo
+ruta: ml
+orden: 12
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Empaquetar preprocesamiento y modelo juntos en un Pipeline serializable para evitar discrepancias en producción.
+  - Exponer predicciones detrás de una API HTTP con validación estricta de entrada y versionado del modelo.
+  - "Reconocer riesgos operativos al servir modelos: deriva de datos (data drift), latencia y seguridad al deserializar."
+fuentes:
+  - titulo: Model persistence
+    autor: scikit-learn
+    url: https://scikit-learn.org/stable/model_persistence.html
+  - titulo: FastAPI Documentation
+    autor: Sebastián Ramírez
+    url: https://fastapi.tiangolo.com/
+---
+
+Un cuaderno de Jupyter con 94 % de exactitud no le sirve todavía a ningún usuario final. El salto de experimento a producto ocurre cuando empaquetas tu modelo de forma reproducible, lo versionas y lo expones detrás de una API confiable.
+
+## Empaqueta el Pipeline completo
+
+Uno de los errores más comunes en producción es guardar solo el clasificador y olvidar cómo se escalaron las columnas o cómo se codificaron las categorías durante el entrenamiento. En scikit-learn, mete **todo** en un solo `Pipeline`:
+
+```python
+import joblib
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+modelo = Pipeline([
+    ("escalador", StandardScaler()),
+    ("clasificador", LogisticRegression()),
+])
+modelo.fit(X_train, y_train)
+joblib.dump(modelo, "modelo_gastos_v1.joblib")
+```
+
+**Nota de seguridad importante:** los archivos `pickle` y `joblib` pueden ejecutar código arbitrario al cargarse. **Nunca** cargues artefactos `pickle`/`joblib` provenientes de fuentes que no controles; para intercambio seguro considera formatos como ONNX o `skops`.
+
+## Una API con contrato claro y versionado
+
+Una API de inferencia (por ejemplo con FastAPI) recibe JSON validado, ejecuta el modelo en memoria (cargado **una sola vez** al arrancar el servidor, no en cada petición) y devuelve predicción, probabilidad y versión del modelo:
+
+- `POST /v1/predecir` valida tipos, rangos y campos obligatorios antes de tocar el modelo.
+- `GET /salud` confirma que el proceso y el artefacto están listos.
+- Cada versión del modelo registra qué commit, qué dataset y qué métricas produjo.
+
+## Vigila la deriva de datos (Data Drift)
+
+El mundo cambia aunque tu código no cambie: precios suben por inflación, aparecen categorías nuevas y los patrones de los usuarios evolucionan. Monitorear la distribución de entradas y métricas en el tiempo permite detectar cuándo el modelo se degradó y necesita reentrenarse.
+
+<Video youtube="0sOvCWFmrtA" inicio="0:00" fin="18:00" titulo="Python API Development - Comprehensive Course for Beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Guardar solo los pesos del modelo y reescribir el escalado a mano en la API",
+    "Guardar preprocesamiento y estimador juntos dentro de un mismo Pipeline",
+    "Reentrenar el modelo completo dentro de cada petición POST",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Duplicar el preprocesamiento suele introducir diferencias sutiles (training-serving skew) que degradan predicciones.",
+    "Correcto: garantiza que las entradas de producción reciban exactamente las mismas transformaciones que en entrenamiento.",
+    "Reentrenar por petición destruiría la latencia y el costo del servidor.",
+  ]}
+>
+  ¿Cómo evitas inconsistencias entre el preprocesamiento de entrenamiento y el de producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Son archivos demasiado grandes para abrirse en Linux",
+    "Deserializar pickle o joblib puede ejecutar código arbitrario si el archivo fue manipulado",
+    "No soportan modelos de regresión logística",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El tamaño no es el problema de seguridad principal.",
+    "Correcto: solo carga archivos joblib/pickle confiables y generados por tu propio pipeline controlado.",
+    "Soportan prácticamente cualquier estimador de scikit-learn.",
+  ]}
+>
+  ¿Por qué debes evitar cargar archivos .pkl o .joblib descargados de desconocidos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando el servidor se queda sin disco duro",
+    "Cuando la distribución de los datos reales que llegan en producción cambia respecto a los datos con que se entrenó",
+    "Cuando la API responde en formato JSON",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso es un problema de almacenamiento, no de deriva estadística.",
+    "Correcto: el data drift degrada silenciosamente la precisión del modelo aunque no haya errores de código.",
+    "JSON es simplemente el formato de intercambio.",
+  ]}
+>
+  ¿Qué es la deriva de datos (data drift) en un modelo en producción?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Por qué se debe cargar el modelo al iniciar el servidor y no en cada petición?", reverso: "Para evitar leer y deserializar desde disco cientos de veces por segundo, manteniendo baja latencia." },
+  { frente: "¿Qué es el training-serving skew?", reverso: "Discrepancia entre cómo se prepararon los datos al entrenar y cómo llegan al modelo en producción." },
+  { frente: "¿Qué riesgo de seguridad tienen pickle y joblib?", reverso: "Pueden ejecutar código arbitrario al deserializarse; nunca deben cargarse desde fuentes no confiables." },
+  { frente: "¿Qué conviene registrar al versionar un modelo?", reverso: "Versión del código (commit), versión del dataset, hiperparámetros y métricas en prueba." },
+  { frente: "¿Qué es data drift?", reverso: "Cambio gradual o brusco en la distribución de las entradas reales que reduce el desempeño del modelo." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="scikit-learn" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://scikit-learn.org/stable/model_persistence.html">
+  scikit-learn · Model persistence — Guía oficial sobre serialización, seguridad de pickle/joblib y alternativas como ONNX y skops.
+</Recurso>
