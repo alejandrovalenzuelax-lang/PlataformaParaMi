@@ -1,0 +1,100 @@
+---
+titulo: "Simulación, datos de prueba, respaldo y recuperación"
+materia: FP32
+orden: 8
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Generar datos de prueba realistas y sintéticos sin copiar datos personales reales de producción a desarrollo."
+  - "Planear respaldos lógicos (pg_dump) y físicos con pruebas periódicas de restauración."
+  - "Definir RPO (cuánto dato puedes perder) y RTO (cuánto tiempo puedes estar fuera) para un negocio real."
+fuentes:
+  - titulo: "PostgreSQL Documentation · Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/tutorial.html
+---
+
+Una base de datos que funciona perfecto con veinte filas de prueba puede colapsar al primer día de ventas cuando llegan cincuenta mil registros y diez cajas cobran a la vez. **Simular carga con datos sintéticos** y **probar respaldos** antes de lanzar evita sorpresas costosas.
+
+## Datos de prueba sintéticos y carga simulada
+
+- **Nunca copies datos personales reales de producción a tu laptop:** genera datos ficticios reproducibles (con semilla fija) respetando las distribuciones reales (por ejemplo, 80 % de las ventas concentradas en el 20 % de los productos).
+- **Simula el volumen de un año:** inserta decenas de miles de filas ficticias y corre `EXPLAIN ANALYZE` sobre tus diez consultas más frecuentes para detectar índices faltantes antes del lanzamiento.
+
+## Respaldo, recuperación, RPO y RTO
+
+Todo plan serio de respaldo define dos métricas:
+
+- **RPO (*Recovery Point Objective*):** pérdida máxima tolerable de datos en tiempo (por ejemplo, respaldo diario = RPO de 24 h; archivado continuo de WAL = RPO de minutos).
+- **RTO (*Recovery Time Objective*):** tiempo máximo aceptable para volver a operar tras una falla.
+
+Un respaldo lógico (`pg_dump`) produce un archivo SQL o binario portable ideal para proyectos chicos y medianos; pero recuerda la regla de oro: **si nunca probaste restaurarlo en una base vacía, todavía no tienes respaldo**.
+
+<Video youtube="HXV3zeQKqGY" inicio="30:00" fin="45:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Copiar la base real con correos y teléfonos de clientes a todas las laptops del equipo",
+    "Generar datos sintéticos reproducibles que imiten el volumen y distribución reales sin exponer información personal",
+    "Probar solo con 3 filas insertadas a mano",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Copiar datos personales reales a entornos locales viola privacidad y multiplica el riesgo de filtración.",
+    "Correcto: protege la privacidad y permite medir rendimiento realista con EXPLAIN ANALYZE.",
+    "Tres filas no revelan problemas de índices ni de paginación.",
+  ]}
+>
+  ¿Cómo debes preparar datos para simular carga y probar el rendimiento de una base de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "RPO es la pérdida máxima aceptable de datos en tiempo; RTO es el tiempo máximo aceptable para restaurar el servicio",
+    "Ambos miden el tamaño del archivo en megabytes",
+    "Solo aplican a bases NoSQL",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: RPO guía la frecuencia de respaldos y RTO guía la automatización del proceso de restauración.",
+    "Se miden en tiempo (minutos u horas), no en megabytes.",
+    "Son métricas universales de continuidad para cualquier base de datos.",
+  ]}
+>
+  ¿Qué miden RPO y RTO en un plan de respaldo y recuperación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Restaurar periódicamente una copia en un entorno aislado y verificar que las tablas y consultas funcionen",
+    "Comprobar únicamente que el archivo de respaldo exista en la carpeta",
+    "Confiar en que el script cron nunca falla",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un archivo puede existir pero estar vacío o corrupto; solo un simulacro de restauración confirma que sirve.",
+    "Un archivo de 0 bytes o truncado existe pero no recupera nada.",
+    "Los scripts automatizados pueden fallar silenciosamente tras cambios de permisos o disco lleno.",
+  ]}
+>
+  ¿Cómo confirmas de verdad que tu estrategia de respaldos funciona?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es el RPO (Recovery Point Objective)?", reverso: "La cantidad máxima de datos (medida en tiempo desde el último respaldo) que una organización tolera perder." },
+  { frente: "¿Qué es el RTO (Recovery Time Objective)?", reverso: "El tiempo máximo tolerable para recuperar y poner en línea el servicio después de un fallo." },
+  { frente: "¿Para qué sirve `pg_dump` en PostgreSQL?", reverso: "Genera un respaldo lógico consistente de una base de datos incluso mientras está en uso." },
+  { frente: "¿Por qué usar datos sintéticos en pruebas de carga en lugar de datos reales de clientes?", reverso: "Para proteger la privacidad y evitar fugas de datos personales en equipos de desarrollo." },
+  { frente: "¿Cuál es la regla de oro de cualquier respaldo?", reverso: "Un respaldo que no se ha probado restaurar en un entorno limpio no puede darse por válido." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="PostgreSQL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.postgresql.org/docs/current/tutorial.html">
+  PostgreSQL Documentation — Revisa también el capítulo «Backup and Restore» (`pg_dump` y recuperación en el tiempo).
+</Recurso>
