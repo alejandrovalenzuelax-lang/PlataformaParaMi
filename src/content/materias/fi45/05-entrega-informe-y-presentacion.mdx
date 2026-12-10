@@ -1,0 +1,109 @@
+---
+titulo: "Entrega final: informe de seguridad y presentación al cliente"
+materia: FI45
+orden: 5
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Integrar el informe final del proyecto puente mostrando riesgo antes y después del endurecimiento."
+  - "Presentar resultados de seguridad a clientes no técnicos con claridad, honestidad y hoja de ruta priorizada."
+  - "Documentar evidencia verificable (pruebas en CI, encabezados, respaldos) lista para portafolio profesional."
+fuentes:
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+  - titulo: "OWASP Web Security Testing Guide"
+    autor: "OWASP"
+    url: "https://owasp.org/projects/web-security-testing-guide"
+---
+
+## Comunicar valor y cerrar con profesionalismo
+
+El cierre del proyecto puente fullstack + seguridad es una **presentación e informe ejecutivo-técnico** que demuestra al cliente (y a cualquier entrevistador técnico) no solo que la aplicación funciona, sino que está preparada para operar con seguridad:
+
+1. **Resumen ejecutivo (1–2 páginas):** qué activos se protegieron, reducción concreta del riesgo (matriz antes/después) y estado de cumplimiento general.
+2. **Evidencia verificable:**
+   - Diagrama de arquitectura con límites de confianza y modelado STRIDE.
+   - Captura o enlace de la CI en verde (pruebas unitarias, autorización `401`/`403`, CSP, Gitleaks y presupuesto de rendimiento).
+   - Evidencia del simulacro de respaldo y restauración.
+3. **Riesgos residuales y hoja de ruta:** ser 100 % honesto sobre qué riesgos permanecen (por ejemplo, dependencia de contraseñas del usuario o necesidad de monitoreo 24/7) y qué mejoras corresponden a la siguiente fase.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Afirmar que el sistema quedó '100 % invulnerable para siempre'",
+    "Mostrar los riesgos mitigados con evidencia verificable, declarar honestamente los riesgos residuales y proponer una hoja de ruta de mantenimiento continuo",
+    "Omitir cualquier mención a actualizaciones futuras",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ningún sistema conectado es 100 % invulnerable; prometerlo resta credibilidad profesional.",
+    "Correcto: la transparencia sobre riesgos residuales y mantenimiento continuo es señal de madurez en ingeniería.",
+    "Todo software requiere parches de dependencias y monitoreo periódico.",
+  ]}
+>
+  ¿Qué enfoque refleja mayor rigor y honestidad profesional al presentar un informe final de seguridad a un cliente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Resultados de la CI (pruebas de autorización, CSP, Gitleaks), matriz de riesgos antes/después, encabezados verificados y registro del simulacro de respaldo",
+    "Solo promesas verbales sin evidencia técnica",
+    "Volcados con contraseñas reales de usuarios",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: evidencia reproducible y sin datos sensibles respalda objetivamente el trabajo realizado.",
+    "Sin evidencia verificable el informe pierde valor ante auditorías o dirección.",
+    "Nunca se incluyen credenciales reales en un informe.",
+  ]}
+>
+  ¿Qué evidencias concretas fortalecen el informe técnico del proyecto puente de FI45?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El riesgo que permanece después de aplicar controles razonables, el cual la organización decide aceptar, monitorear o mitigar en una fase posterior",
+    "Un fallo de sintaxis en HTML",
+    "Un archivo temporal borrado",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: reconocer y gestionar el riesgo residual permite a dirección tomar decisiones informadas.",
+    "No se refiere a errores de sintaxis.",
+    "No tiene relación con archivos temporales.",
+  ]}
+>
+  ¿Qué es el "riesgo residual" en un informe de seguridad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Traducir los controles técnicos a impacto de negocio (continuidad de ventas, protección de datos de clientes, cumplimiento) en lenguaje claro y sin jerga innecesaria",
+    "Leer en voz alta el archivo package-lock.json durante 20 minutos",
+    "Usar únicamente siglas técnicas sin explicarlas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: conectar ingeniería con continuidad y confianza del negocio permite aprobar presupuestos y prioridades de mantenimiento.",
+    "Leer archivos de dependencias no aporta claridad ejecutiva.",
+    "El exceso de siglas sin contexto aleja a quienes toman decisiones.",
+  ]}
+>
+  ¿Cómo debe presentarse el resultado del proyecto ante directivos o dueños de negocio no técnicos?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el riesgo residual?", reverso: "El nivel de riesgo que permanece tras aplicar los controles previstos y que debe monitorearse o asumirse conscientemente." },
+  { frente: "¿Qué demuestra la matriz antes/después?", reverso: "El impacto medible de las medidas de endurecimiento aplicadas durante el proyecto." },
+  { frente: "¿Por qué nunca prometer seguridad absoluta (100 %)?", reverso: "Porque surgen nuevas vulnerabilidades y cambios en el tiempo; la seguridad es gestión continua del riesgo." },
+  { frente: "¿Qué convierte a FI45 en una gran pieza de portafolio?", reverso: "Integra código fullstack real, pruebas automatizadas en CI, endurecimiento y un informe profesional verificable." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco oficial" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  Comunicación de riesgos y perfiles en NIST Cybersecurity Framework
+</Recurso>

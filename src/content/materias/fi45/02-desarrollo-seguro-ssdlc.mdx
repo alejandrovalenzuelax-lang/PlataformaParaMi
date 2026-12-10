@@ -1,0 +1,110 @@
+---
+titulo: "Desarrollo seguro (SSDLC): revisión de código, análisis estático y CI"
+materia: FI45
+orden: 2
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Integrar controles automáticos de seguridad en cada pull request (escaneo de secretos, análisis estático y auditoría de dependencias)."
+  - "Ejecutar una revisión de código enfocada en seguridad (validación, autorización, consultas y CSP)."
+  - "Explicar cómo el principio de permisos mínimos aplica también a los flujos de GitHub Actions."
+fuentes:
+  - titulo: "OWASP Cheat Sheet Series"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+  - titulo: "OWASP API Security Top 10"
+    autor: "OWASP"
+    url: "https://api-security.owasp.org/"
+---
+
+## Mover la seguridad hacia la izquierda (*Shift Left*)
+
+Corregir una vulnerabilidad en un *pull request* toma minutos; corregirla tras un incidente en producción cuesta días, dinero y confianza. Un **ciclo de desarrollo seguro (SSDLC)** combina automatización en CI con revisión humana enfocada:
+
+1. **Controles automáticos en cada PR** (como en este mismo repositorio):
+   - Escaneo de secretos (**Gitleaks**) para frenar llaves antes de que entren a `main`.
+   - Análisis estático (**CodeQL** / linter / TypeScript estricto) para detectar flujos inseguros.
+   - Pruebas de seguridad en Playwright/Vitest (por ejemplo, `csp.spec.ts` y pruebas de autorización `401`/`403`).
+   - Revisión periódica de dependencias (`npm audit` / Dependabot).
+2. **Permisos mínimos en CI/CD:** declarar `permissions: contents: read`, fijar acciones por SHA de commit y separar trabajos con acceso a secretos de los trabajos que escriben al repositorio.
+3. **Lista corta de revisión humana en PRs:** ¿valida entradas con Zod?, ¿comprueba pertenencia del recurso en servidor?, ¿evita `innerHTML`/`set:html` con datos?, ¿filtra secretos en logs?
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Integrar verificaciones de seguridad desde el diseño, el código y cada pull request en lugar de esperar hasta después del despliegue",
+    "Mover todos los botones de la interfaz hacia la izquierda",
+    "Eliminar las pruebas unitarias",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: detectar fallas temprano reduce drásticamente el costo y evita que lleguen a producción.",
+    "No tiene relación con la posición visual de botones.",
+    "Shift Left refuerza, no elimina, las pruebas automatizadas.",
+  ]}
+>
+  ¿Qué significa aplicar "Shift Left" en seguridad de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Declarar permisos mínimos (contents: read), fijar las acciones de terceros por SHA completo y separar jobs que leen secretos de los que escriben cambios",
+    "Otorgar write-all a todos los workflows para evitar errores",
+    "Imprimir las llaves secretas con echo en la consola de CI para verificar que existen",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: protege la cadena de suministro de software y reduce el impacto si una dependencia o acción se ve comprometida.",
+    "Permisos globales innecesarios amplifican cualquier fallo en el pipeline.",
+    "Imprimir secretos en logs los expone públicamente.",
+  ]}
+>
+  ¿Qué buenas prácticas endurecen los flujos de GitHub Actions (CI/CD)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "La automatización atrapa patrones conocidos (secretos, dependencias, CSP), pero la revisión humana detecta fallas de lógica de negocio y control de acceso específicas de la app",
+    "Porque los escáneres automáticos no funcionan en GitHub",
+    "Para hacer más lento el desarrollo sin beneficio",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: combinar análisis automático rápido con revisión humana enfocada ofrece cobertura mucho más completa.",
+    "Los escáneres corren perfectamente en GitHub Actions.",
+    "Una lista de revisión corta previene incidentes costosos.",
+  ]}
+>
+  ¿Por qué la revisión humana de código sigue siendo necesaria aunque tengas Gitleaks y CodeQL en la CI?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Bloquear la integración automática si alguien introduce un estilo o script en línea que violaría la Content Security Policy en producción",
+    "Acelerar el tiempo de compilación de TypeScript",
+    "Cambiar el tema visual de oscuro a claro",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: convertir reglas de seguridad en pruebas E2E evita regresiones silenciosas.",
+    "No acelera la compilación; verifica seguridad en navegador real.",
+    "Los temas visuales se prueban por accesibilidad, no por CSP.",
+  ]}
+>
+  ¿Qué valor aporta tener una prueba automatizada de CSP (como `csp.spec.ts` en esta plataforma) dentro del pipeline de CI?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es SSDLC?", reverso: "Ciclo de vida de desarrollo de software seguro: integra modelado, revisión, análisis estático y pruebas de seguridad en cada fase." },
+  { frente: "¿Por qué fijar acciones de GitHub Actions por SHA?", reverso: "Evita que una etiqueta mutable (@v4) sea reemplazada maliciosamente en la cadena de suministro." },
+  { frente: "¿Qué revisa Gitleaks en CI?", reverso: "Que ningún commit introduzca llaves API, tokens o credenciales en el repositorio." },
+  { frente: "¿Qué detecta mejor un revisor humano que un escáner?", reverso: "Fallas de lógica de negocio, permisos por propietario (BOLA) y supuestos arquitectónicos." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Guía práctica" idioma="inglés" url="https://cheatsheetseries.owasp.org/">
+  OWASP Code Review y CI/CD Security Cheat Sheets
+</Recurso>

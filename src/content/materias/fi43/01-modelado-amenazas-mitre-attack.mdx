@@ -1,0 +1,107 @@
+---
+titulo: "Metodología defensiva: modelado de amenazas y MITRE ATT&CK"
+materia: FI43
+orden: 1
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Aplicar modelado de amenazas con STRIDE sobre un diagrama de flujo de datos antes de escribir código."
+  - "Leer la matriz MITRE ATT&CK para conectar tácticas, técnicas y controles de detección defensiva."
+  - "Entender la cadena de ataque (Kill Chain) para romper incidentes en las etapas tempranas."
+fuentes:
+  - titulo: "MITRE ATT&CK Framework"
+    autor: "MITRE"
+    url: "https://attack.mitre.org/"
+  - titulo: "OWASP Threat Modeling Cheat Sheet"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## Pensar en defensa con un mapa compartido
+
+En lugar de reaccionar a ciegas, los equipos modernos de seguridad usan dos mapas complementarios:
+
+1. **Modelado de amenazas (STRIDE) antes de desplegar:** revisas cada frontera de confianza de tu arquitectura preguntando por **Suplantación (*Spoofing*)**, **Manipulación (*Tampering*)**, **Repudio**, **Divulgación de información**, **Denegación de servicio** y **Elevación de privilegios**.
+2. **MITRE ATT&CK como lenguaje común de defensa:** cataloga tácticas (el *por qué*: acceso inicial, persistencia, movimiento lateral, exfiltración) y técnicas observadas en incidentes reales, enlazando cada técnica con **fuentes de registros (*data sources*) y mitigaciones concretas**.
+
+<Video youtube="inWWhr5tnEA" inicio="0:00" fin="4:00" titulo="Modelado de amenazas y marco defensivo" canal="Simplilearn (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Una herramienta para lanzar ataques automatizados",
+    "Una base de conocimiento abierta de tácticas, técnicas, fuentes de detección y mitigaciones usada por equipos defensivos para evaluar su cobertura",
+    "Un algoritmo de compresión de imágenes",
+  ]}
+  correcta={1}
+  explicacion={[
+    "MITRE ATT&CK es un marco de conocimiento defensivo y de inteligencia de amenazas, no un arma de ataque.",
+    "Correcto: permite mapear qué técnicas puedes detectar hoy en tus logs y dónde tienes puntos ciegos.",
+    "No guarda relación con compresión.",
+  ]}
+>
+  ¿Para qué sirve principalmente el marco MITRE ATT&CK en un equipo defensivo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Durante el diseño y cada cambio importante de arquitectura, porque corregir una falla en diseño cuesta una fracción de corregirla en producción",
+    "Únicamente después de sufrir una intrusión grave",
+    "Nunca, basta con poner un firewall",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: modelar amenazas temprano evita defectos estructurales de confianza y autorización.",
+    "Esperar a un incidente ya implica daño real.",
+    "Un firewall de red no corrige fallas de diseño ni control de acceso en la aplicación.",
+  ]}
+>
+  ¿En qué momento del ciclo de vida aporta mayor valor el modelado de amenazas (STRIDE)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Suplantación, Manipulación, Repudio, Divulgación de información, Denegación de servicio y Elevación de privilegios",
+    "Subredes, Tablas, Routers, Interfaces, DNS y Ethernet",
+    "Servidores, Tokens, Repositorios, Imágenes, Docker y Entornos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: STRIDE ofrece seis categorías claras para revisar sistemáticamente cada componente de una aplicación.",
+    "Esos son conceptos de redes.",
+    "No corresponde a STRIDE.",
+  ]}
+>
+  ¿Qué seis categorías de amenaza resume el acrónimo STRIDE?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que basta interrumpir una sola fase temprana o intermedia (por ejemplo, validar entrada o bloquear escalamiento) para frustrar el impacto final",
+    "Que si falla una sola defensa ya no sirve ninguna otra",
+    "Que no es necesario registrar eventos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la defensa en profundidad coloca controles independientes en varias etapas de la cadena.",
+    "Precisamente la cadena demuestra el valor de múltiples capas defensivas.",
+    "Los registros permiten detectar y cortar un incidente en etapas tempranas.",
+  ]}
+>
+  ¿Qué enseñanza defensiva clave aporta analizar una cadena de ataque (Kill Chain)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es MITRE ATT&CK?", reverso: "Matriz abierta que documenta tácticas, técnicas, mitigaciones y señales de detección basadas en incidentes reales." },
+  { frente: "¿Qué evalúa STRIDE?", reverso: "Suplantación, Manipulación, Repudio, Divulgación, Denegación de servicio y Elevación de privilegios." },
+  { frente: "¿Qué es un límite de confianza (trust boundary)?", reverso: "Frontera donde cambia el nivel de privilegio o confianza de los datos (por ejemplo, navegador → API)." },
+  { frente: "¿Para qué sirve mapear tus alertas a ATT&CK?", reverso: "Para descubrir qué tácticas sí detectas hoy y qué brechas de visibilidad debes cubrir." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="MITRE" gratis certificado="sin certificado" duracion="Base de conocimiento" idioma="inglés" url="https://attack.mitre.org/">
+  Matriz y documentación oficial de MITRE ATT&CK
+</Recurso>

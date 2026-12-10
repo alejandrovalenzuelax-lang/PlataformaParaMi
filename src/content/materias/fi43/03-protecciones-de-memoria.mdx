@@ -1,0 +1,94 @@
+---
+titulo: "Protecciones de memoria: ASLR, DEP/NX y canarios de pila"
+materia: FI43
+orden: 3
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar qué es un desbordamiento de búfer en memoria a nivel conceptual (sin exploits)."
+  - "Describir cómo funcionan las protecciones modernas del compilador y del sistema operativo: ASLR, DEP/NX y canarios de pila."
+  - "Reconocer cómo lenguajes con seguridad de memoria (Rust, TypeScript, Go, Python) eliminan toda esta clase de errores."
+fuentes:
+  - titulo: "picoCTF — Retos educativos de seguridad binaria"
+    autor: "Carnegie Mellon University"
+    url: "https://picoctf.org/"
+  - titulo: "OWASP Cheat Sheet Series"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## Cómo el sistema operativo y el compilador protegen la memoria
+
+En lenguajes de bajo nivel sin comprobación automática de límites (como C), escribir 80 bytes dentro de un arreglo reservado para 32 bytes (**desbordamiento de búfer**) puede sobrescribir variables vecinas o la dirección de retorno en la pila (*stack*).
+
+Para frenar esta clase entera de fallos, los sistemas operativos y compiladores modernos activan tres defensas en conjunto:
+
+1. **Canarios de pila (*Stack Canaries*):** el compilador coloca un valor secreto aleatorio justo antes de la dirección de retorno. Antes de salir de la función comprueba que el canario siga intacto; si se alteró, termina el proceso de inmediato de forma segura.
+2. **DEP / NX (*No-Execute*):** marca las regiones de memoria de datos (pila y *heap*) como **no ejecutables** a nivel de hardware (MMU). Así, aunque alguien lograra escribir datos inesperados en la pila, el CPU se niega a ejecutarlos como instrucciones.
+3. **ASLR (*Address Space Layout Randomization*):** aleatoriza en cada ejecución las direcciones base de la pila, el *heap* y las librerías en memoria para que no existan direcciones fijas predecibles.
+
+La defensa definitiva de raíz es usar **funciones con límites verificados**, sanitizadores en pruebas (`AddressSanitizer`) y, en proyectos nuevos, **lenguajes con seguridad de memoria** (como Rust, Go, Java, Python o TypeScript).
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Aleatorizar en cada ejecución las direcciones de memoria de la pila, el heap y las librerías para evitar direcciones fijas predecibles",
+    "Cifrar el disco duro con AES",
+    "Bloquear puertos TCP en el firewall",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: ASLR dificulta enormemente depender de ubicaciones fijas en memoria.",
+    "El cifrado de disco es independiente de la distribución de memoria virtual.",
+    "Los puertos de red los controla el firewall, no ASLR.",
+  ]}
+>
+  ¿Qué hace la protección ASLR (Address Space Layout Randomization)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Marca las páginas de datos (pila y heap) como no ejecutables para que el procesador rechace ejecutar código escrito en zonas de datos",
+    "Aumenta la memoria RAM física instalada",
+    "Comprime los archivos binarios",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: DEP/NX separa estrictamente memoria escribible de memoria ejecutable (política W^X).",
+    "No cambia la cantidad de RAM física.",
+    "No es un compresor.",
+  ]}
+>
+  ¿Cómo protege el mecanismo DEP / NX (No-Execute) a un proceso en memoria?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Colocar un valor centinela antes de la dirección de retorno en la pila y abortar el proceso si ese valor fue sobrescrito antes de retornar",
+    "Ejecutar el programa sin pila de llamadas",
+    "Desactivar todas las advertencias del compilador",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el canario detecta la corrupción lineal de la pila y detiene el proceso antes de usar una dirección de retorno alterada.",
+    "Todo programa en C usa pila de llamadas.",
+    "Las advertencias del compilador (-Wall -Wextra) ayudan justamente a detectar riesgos.",
+  ]}
+>
+  ¿Cómo funciona un canario de pila (stack canary)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué hace ASLR?", reverso: "Aleatoriza las direcciones de pila, heap y librerías en cada ejecución del proceso." },
+  { frente: "¿Qué impide DEP / NX?", reverso: "Impide que el CPU ejecute instrucciones desde regiones de memoria marcadas solo para datos." },
+  { frente: "¿Qué detecta un canario de pila?", reverso: "Detecta si un desbordamiento sobrescribió la pila antes de la dirección de retorno y aborta el programa." },
+  { frente: "¿Cuál es la mejor prevención de raíz contra errores de memoria?", reverso: "Lenguajes con seguridad de memoria (Rust, Go, TypeScript, Python) y sanitizadores como AddressSanitizer en C/C++." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Carnegie Mellon University" gratis certificado="sin certificado" duracion="Retos legales" idioma="inglés" url="https://picoctf.org/">
+  Retos legales de comprensión binaria y memoria en picoCTF
+</Recurso>

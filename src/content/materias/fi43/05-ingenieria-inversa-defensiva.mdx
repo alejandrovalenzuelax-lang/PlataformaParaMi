@@ -1,0 +1,94 @@
+---
+titulo: "Ingeniería inversa defensiva: análisis estático y dinámico"
+materia: FI43
+orden: 5
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar análisis estático (sin ejecutar el binario) de análisis dinámico (en un entorno aislado/sandbox)."
+  - "Explicar el uso defensivo de la ingeniería inversa para analizar binarios sospechosos y verificar dependencias."
+  - "Reconocer qué información útil aportan cadenas de texto, hashes, símbolos e importaciones de librerías."
+fuentes:
+  - titulo: "picoCTF — Reverse Engineering Challenges"
+    autor: "Carnegie Mellon University"
+    url: "https://picoctf.org/"
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+## Entender qué hace realmente un binario desconocido
+
+La **ingeniería inversa defensiva** permite a los analistas responder preguntas críticas ante un archivo sospechoso o un reto CTF legal: ¿qué archivos intenta tocar?, ¿a qué dominios intenta conectarse?, ¿es legítimo o malicioso?
+
+## Dos enfoques complementarios
+
+1. **Análisis estático (sin ejecutar el programa):**
+   - Calcular su hash SHA-256 para buscar reputación.
+   - Inspeccionar formato del binario (ELF/PE), librerías importadas (por ejemplo, si una supuesta calculadora importa funciones de red o cifrado masivo), cadenas legibles y desensamblado/descompilación con herramientas educativas como Ghidra.
+2. **Análisis dinámico (ejecutando solo en un *sandbox* aislado):**
+   - Correr la muestra dentro de una máquina virtual desechable **sin acceso a la red real ni carpetas compartidas** para observar llamadas al sistema, archivos creados y tráfico DNS simulado.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Inspeccionar el archivo sin ejecutarlo (hash, encabezados, librerías importadas, cadenas y desensamblado)",
+    "Ejecutar el binario desconocido directamente en tu laptop personal con privilegios de administrador",
+    "Subirlo al servidor de producción para ver qué hace",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el análisis estático extrae gran cantidad de información con cero riesgo de ejecución.",
+    "Ejecutar muestras desconocidas en tu equipo personal es extremadamente peligroso.",
+    "Jamás se prueban binarios desconocidos en producción.",
+  ]}
+>
+  ¿En qué consiste el análisis estático en ingeniería inversa defensiva?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "En una máquina virtual desechable aislada (sandbox) sin carpetas compartidas ni acceso directo a la red real",
+    "En tu sesión diaria con sesiones de banco y correo abiertas",
+    "En el servidor compartido de la escuela",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el aislamiento estricto garantiza que el binario no pueda dañar datos ni propagarse por la red.",
+    "Correrlo en tu sesión personal expone tus credenciales y archivos.",
+    "Nunca se analizan muestras sospechosas en infraestructura compartida.",
+  ]}
+>
+  ¿Dónde debe realizarse el análisis dinámico de un binario desconocido?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ver si las capacidades que importa el binario (como conexiones de red, manipulación de procesos o cifrado) coinciden con su función declarada",
+    "Cambiar el color de la ventana",
+    "Aumentar la velocidad del CPU",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: discrepancias claras (por ejemplo, un visor de texto que importa APIs de red y persistencia) alertan de inmediato al analista.",
+    "Las importaciones reflejan llamadas al sistema operativo, no colores.",
+    "No altera la frecuencia del procesador.",
+  ]}
+>
+  ¿Qué pista defensiva ofrece revisar las funciones/librerías importadas de un ejecutable?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué diferencia análisis estático de dinámico?", reverso: "El estático examina el archivo sin ejecutarlo; el dinámico observa su comportamiento al correrlo en un sandbox aislado." },
+  { frente: "¿Qué es un sandbox de análisis?", reverso: "Máquina virtual desechable y aislada de la red real usada para observar software sospechoso sin riesgo." },
+  { frente: "¿Para qué sirve el hash SHA-256 de un binario sospechoso?", reverso: "Identifica de forma única la muestra para consultarla en bases de inteligencia y crear indicadores de compromiso (IoC)." },
+  { frente: "¿Dónde practicar ingeniería inversa de forma 100 % legal?", reverso: "En retos educativos de plataformas como picoCTF usando programas propios o binarios de entrenamiento." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Carnegie Mellon University" gratis certificado="sin certificado" duracion="Retos legales" idioma="inglés" url="https://picoctf.org/">
+  Retos legales de ingeniería inversa en picoCTF
+</Recurso>
