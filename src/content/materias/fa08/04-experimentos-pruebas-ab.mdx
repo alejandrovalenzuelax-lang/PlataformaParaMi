@@ -1,0 +1,106 @@
+---
+titulo: "Experimentos y pruebas A/B: muestra y significancia"
+materia: FA08
+orden: 4
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Formular una hipótesis comprobable antes de correr una prueba A/B."
+  - "Explicar por qué el tamaño de muestra y la asignación aleatoria evitan conclusiones falsas."
+  - "Reconocer errores comunes como detener el experimento en cuanto se ve un pico favorable (peeking)."
+fuentes:
+  - titulo: "Startup Library — Experiments"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+## Opinar es barato; comprobar con datos es disciplinado
+
+Una **prueba A/B** divide de forma aleatoria a los usuarios en un grupo de **control (A)** y una **variante (B)** cambiando una sola variable relevante (por ejemplo, simplificar el formulario de cotización de 8 campos a 3) para medir si mejora una métrica concreta.
+
+## Cuatro reglas que evitan engañarte con números
+
+1. **Hipótesis previa escrita:** "Si reducimos el formulario de 8 a 3 campos, la tasa de envío subirá de 12 % a 16 % sin reducir la calidad de los prospectos".
+2. **Tamaño de muestra antes de empezar:** con 20 visitantes por grupo, ganar 3 contra 2 es puro azar. Si tu tráfico aún es bajo, las entrevistas cualitativas con 5 usuarios (FA05) aportan mucho más que una prueba A/B sin potencia estadística.
+3. **No mirar y cortar antes de tiempo (*peeking*):** detener el experimento el día 2 porque "ya va ganando B" dispara los falsos positivos.
+4. **Ciclo semanal completo:** correr al menos 1 o 2 semanas completas para no sesgar resultados entre lunes y domingo.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Correr una prueba A/B con 15 visitas para decidir el color de un botón",
+    "Realizar entrevistas y pruebas de usabilidad con 5 usuarios para detectar problemas grandes antes de tener tráfico suficiente para A/B",
+    "Cambiar 10 cosas a la vez sin medir nada",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Con 15 visitas la prueba A/B no tiene potencia estadística y cualquier diferencia será ruido.",
+    "Correcto: en etapas tempranas con poco tráfico, la investigación cualitativa encuentra mejoras de alto impacto mucho más rápido.",
+    "Cambiar todo sin medir impide saber qué ayudó y qué perjudicó.",
+  ]}
+>
+  Tienes un producto nuevo con apenas 80 visitas al mes. ¿Qué método conviene más que una prueba A/B clásica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Detener la prueba antes de alcanzar la muestra planeada justo el día en que la variante va arriba, inflando la probabilidad de falsos positivos",
+    "Asignar usuarios de forma aleatoria",
+    "Usar una contramétrica de errores",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el peeking rompe la validez estadística del valor p y hace adoptar cambios que en realidad no mejoran nada.",
+    "La asignación aleatoria es un requisito sano del experimento.",
+    "Las contramétricas protegen la calidad del experimento.",
+  ]}
+>
+  ¿Qué es el error conocido como "peeking" en pruebas A/B?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque así puedes atribuir con claridad el cambio en la métrica a la modificación evaluada y no a diferencias entre horarios o perfiles",
+    "Porque acelera la carga de CSS",
+    "Porque elimina la necesidad de registrar eventos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: aleatorizar al mismo tiempo balancea días de la semana, dispositivos y fuentes de tráfico entre A y B.",
+    "No tiene relación con velocidad de CSS.",
+    "Siempre se deben registrar eventos de conversión de forma consistente.",
+  ]}
+>
+  ¿Por qué se asignan usuarios aleatoriamente y en paralelo entre control (A) y variante (B) en vez de probar A una semana y B la siguiente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Significa que la diferencia observada es muy poco probable por puro azar bajo el modelo supuesto, aunque todavía debes evaluar si el tamaño del efecto vale la pena para el negocio",
+    "Significa que el cambio garantiza ventas eternas",
+    "Significa que el 95 % de los usuarios compró el producto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: significancia estadística ≠ impacto práctico; una mejora de 0.05 % puede ser estadísticamente significativa pero irrelevante en ingresos.",
+    "Los mercados y usuarios cambian con el tiempo.",
+    "El nivel de confianza (95 %) no es la tasa de conversión.",
+  ]}
+>
+  ¿Qué significa realmente que una prueba A/B alcance significancia estadística?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cuándo NO conviene hacer pruebas A/B?", reverso: "Cuando tienes muy poco tráfico; ahí conviene hacer pruebas de usabilidad cualitativas primero." },
+  { frente: "¿Qué es el peeking?", reverso: "Revisar diariamente y cortar una prueba A/B en cuanto se ve un resultado favorable, disparando falsos positivos." },
+  { frente: "¿Por qué correr pruebas A/B por semanas completas?", reverso: "Porque el comportamiento de los usuarios varía entre días laborales y fines de semana." },
+  { frente: "¿Significancia estadística equivale a impacto de negocio?", reverso: "No: también debes confirmar que el tamaño del efecto justifica el costo de mantener el cambio." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="Biblioteca abierta" idioma="inglés" url="https://www.ycombinator.com/library">
+  Recursos sobre experimentación y validación de hipótesis en Y Combinator
+</Recurso>

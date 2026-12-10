@@ -1,0 +1,105 @@
+---
+titulo: "Medir lo que importa: métrica norte y métricas de vanidad"
+materia: FA08
+orden: 1
+duracion_min: 18
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar una métrica de vanidad de una métrica accionable que guía decisiones de producto."
+  - "Definir una métrica norte (North Star Metric) ligada al valor real entregado al usuario."
+  - "Elegir contramétricas que eviten optimizar un número a costa de calidad o retención."
+fuentes:
+  - titulo: "Startup Library — Metrics & Growth"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+## Un número que sube no siempre significa que el negocio va bien
+
+Sumar 50 000 visitas o 10 000 descargas se ve muy bien en una diapositiva, pero si solo 12 personas regresan a la semana siguiente, esos números son **métricas de vanidad**: te hacen sentir bien sin decirte qué cambiar.
+
+## Qué hace útil a una métrica accionable
+
+1. **Métrica norte (*North Star Metric*):** captura el momento exacto en que el usuario recibe valor real (por ejemplo, "pedidos completados sin incidencia por semana" o "lecciones terminadas con repaso activo").
+2. **Accionable y comparable:** expresada en tasas, cohortes o promedios por usuario para detectar si un cambio en el producto mejoró o empeoró el resultado.
+3. **Contramétricas (*guardrails*):** protegen la calidad (por ejemplo, tasa de cancelación, tiempo de carga o tickets de soporte) para que crecer rápido no destruya la experiencia.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Total acumulado de registros históricos desde que se lanzó la app",
+    "Porcentaje de negocios nuevos que publican su catálogo y reciben al menos una consulta real en sus primeros 14 días",
+    "Número de seguidores en redes sociales sin medir conversiones",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los acumulados históricos siempre suben aunque el producto deje de retener usuarios hoy.",
+    "Correcto: mide activación real conectada al valor que el cliente paga por obtener.",
+    "Los seguidores aislados son una métrica de vanidad si no se vinculan a uso o ingresos.",
+  ]}
+>
+  ¿Cuál de estas métricas es realmente accionable para evaluar la salud de una plataforma de sitios para negocios locales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque resume en un solo indicador el valor recurrente que el producto entrega a sus clientes",
+    "Porque reemplaza la necesidad de llevar contabilidad o finanzas",
+    "Porque siempre debe ser la cantidad de clics en anuncios",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: alinea a producto, diseño e ingeniería en torno al valor entregado al usuario.",
+    "Las finanzas (flujo de efectivo, margen) siguen siendo indispensables.",
+    "Los clics en anuncios son adquisición inicial, no valor entregado.",
+  ]}
+>
+  ¿Para qué sirve definir una métrica norte (North Star Metric)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para evitar que optimizar la métrica principal degrade silenciosamente la calidad, el margen o la satisfacción del usuario",
+    "Para ocultar resultados negativos en los reportes",
+    "Para eliminar las pruebas con usuarios",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: si subes ventas con descuentos agresivos pero se dispara el churn, la contramétrica te avisa a tiempo.",
+    "Su propósito es transparencia y equilibrio, no ocultar datos.",
+    "Las métricas cuantitativas complementan, nunca sustituyen, hablar con usuarios.",
+  ]}
+>
+  ¿Qué papel cumplen las contramétricas (guardrail metrics)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque nunca disminuye incluso cuando el negocio está perdiendo clientes activos cada mes",
+    "Porque requiere demasiado espacio en la base de datos",
+    "Porque solo funciona en aplicaciones móviles",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una curva acumulada siempre crece o se queda plana y maquilla caídas graves de actividad reciente.",
+    "Un conteo acumulado ocupa un solo número.",
+    "Aplica a cualquier producto digital o físico.",
+  ]}
+>
+  ¿Por qué el "total acumulado de usuarios registrados" suele considerarse una métrica de vanidad?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es una métrica de vanidad?", reverso: "Un indicador que se ve impresionante (visitas totales, registros acumulados) pero no ayuda a tomar decisiones." },
+  { frente: "¿Qué es la métrica norte?", reverso: "El indicador principal que mejor refleja el valor real y recurrente que recibe el usuario." },
+  { frente: "¿Qué es una contramétrica?", reverso: "Indicador de control (calidad, churn, latencia, margen) que impide dañar el producto al perseguir crecimiento." },
+  { frente: "¿Por qué preferir tasas y cohortes frente a totales?", reverso: "Permiten comparar semanas o versiones del producto de forma justa independientemente del volumen." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="Biblioteca abierta" idioma="inglés" url="https://www.ycombinator.com/library">
+  Artículos y guías sobre métricas de producto y crecimiento en Y Combinator Library
+</Recurso>

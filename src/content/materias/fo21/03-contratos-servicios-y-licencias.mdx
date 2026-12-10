@@ -1,0 +1,113 @@
+---
+titulo: "Contratos de software: servicios, confidencialidad y licencias"
+materia: FO21
+orden: 3
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Identificar las cláusulas esenciales de un contrato de prestación de servicios de desarrollo de software."
+  - "Explicar qué cubre un acuerdo de confidencialidad (NDA) y sus excepciones estándar."
+  - "Prevenir conflictos de alcance, pagos y propiedad intelectual mediante acuerdos escritos claros."
+fuentes:
+  - titulo: "Instituto Nacional del Derecho de Autor (INDAUTOR)"
+    autor: "Gobierno de México"
+    url: "https://www.indautor.gob.mx/"
+  - titulo: "PROFECO — Procuraduría Federal del Consumidor"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/profeco"
+---
+
+> **Aviso importante:** Contenido educativo general; **no constituye asesoría legal**. Haz revisar tus contratos definitivos por un abogado.
+
+## Trabajar "de palabra" siempre sale caro
+
+Un buen contrato no existe porque desconfíes de tu cliente: existe para que **ambas partes entiendan exactamente lo mismo** antes de escribir la primera línea de código.
+
+## Seis cláusulas indispensables en prestación de servicios de software
+
+1. **Alcance y entregables concretos:** anexo técnico con lo incluido y lo explícitamente **excluido**, más proceso para cotizar cambios adicionales.
+2. **Calendario de pagos ligado a hitos:** por ejemplo, 40 % anticipo, 30 % entrega de versión funcional en pruebas y 30 % entrega final.
+3. **Propiedad intelectual:** aclarar qué pasa con el código a la medida al liquidar el pago total, y conservar el derecho a reutilizar tus utilidades genéricas previas (*background IP*).
+4. **Confidencialidad (NDA):** obligación de resguardar información sensible del cliente (con excepciones estándar para información que ya era pública).
+5. **Aceptación y garantía acotada:** plazo razonable (por ejemplo, 15 o 30 días) para corregir defectos del alcance acordado sin convertirlo en soporte infinito gratis.
+6. **Limitación de responsabilidad y terminación:** qué ocurre si alguna parte cancela anticipadamente.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Pactar que el cliente recibe el código final contra liquidación total y que las librerías genéricas previas del desarrollador permanecen reutilizables",
+    "No mencionar la propiedad intelectual para no incomodar al cliente",
+    "Entregar sin contrato y cobrar todo al final del año",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: protege el cobro del desarrollador, da certeza al cliente sobre su proyecto y preserva utilidades genéricas reutilizables.",
+    "Omitir la cláusula de PI es la fuente más común de disputas posteriores.",
+    "Trabajar sin contrato ni anticipo concentra todo el riesgo financiero en el proveedor.",
+  ]}
+>
+  ¿Cómo conviene estructurar la cláusula de propiedad intelectual y pagos en un proyecto de desarrollo a la medida?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Incluir un anexo de alcance con criterios de aceptación y una regla clara de que cambios nuevos se cotizan por separado",
+    "Aceptar verbalmente cada petición adicional esperando cobrarla al final",
+    "Prometer 'todos los cambios que el cliente quiera sin límite'",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: documentar alcance y control de cambios evita el desgaste y protege rentabilidad y plazos.",
+    "Aceptar cambios verbales sin cotizar genera desacuerdos al facturar.",
+    "Prometer cambios ilimitados vuelve inviable el proyecto.",
+  ]}
+>
+  ¿Qué elemento contractual previene de forma más efectiva la expansión descontrolada del alcance (scope creep)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Resguardar información privada o estratégica compartida entre las partes y definir excepciones como información ya pública",
+    "Transferir automáticamente la propiedad de una marca",
+    "Sustituir el contrato de prestación de servicios y el precio",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el NDA protege secretos de negocio, datos o arquitectura compartidos durante la evaluación o ejecución.",
+    "Las marcas se transfieren o licencian por contrato específico, no con un NDA.",
+    "El NDA no fija alcance ni honorarios de desarrollo.",
+  ]}
+>
+  ¿Cuál es la función principal de un acuerdo de confidencialidad (NDA)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Definir un periodo concreto de garantía para defectos del alcance pactado y ofrecer aparte un plan mensual de mantenimiento y mejoras",
+    "Dar mantenimiento gratuito de por vida incluido en un solo pago inicial",
+    "Desaparecer en cuanto se sube el sitio al servidor",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: separa con transparencia la corrección de bugs iniciales del mantenimiento continuo y evolutivo.",
+    "Soporte vitalicio gratis no es sostenible.",
+    "Dejar al cliente sin canal de cierre ni garantía básica daña la reputación profesional.",
+  ]}
+>
+  ¿Cómo se manejan de manera profesional la garantía y el mantenimiento posterior a la entrega?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el background IP en un contrato?", reverso: "Herramientas, componentes o librerías genéricas creadas previamente por el desarrollador que no son exclusivas de un solo cliente." },
+  { frente: "¿Por qué ligar pagos a hitos?", reverso: "Reduce el riesgo de impago y mantiene alineadas entregas verificables con flujo de efectivo." },
+  { frente: "¿Qué es un NDA?", reverso: "Acuerdo de confidencialidad que limita el uso y divulgación de información reservada compartida entre las partes." },
+  { frente: "¿Qué diferencia garantía de mantenimiento?", reverso: "Garantía corrige defectos del alcance original por un plazo acotado; mantenimiento cubre actualizaciones, monitoreo y mejoras futuras." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Gobierno de México" gratis certificado="sin certificado" duracion="Portal oficial" idioma="español" url="https://www.gob.mx/profeco">
+  Portal oficial de PROFECO sobre contratos y protección al consumidor
+</Recurso>
