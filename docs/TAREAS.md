@@ -4,7 +4,7 @@ Cola de trabajo. Cómo se toma y se entrega cada una: [`EQUIPO.md`](EQUIPO.md). 
 
 Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `bloqueada: motivo`.
 
-**Reparto (2026-12-06):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Gemini toma G-17 a G-23; Claude hace A-03 (revisión de seguridad), termina A-04 y revisa.
+**Reparto (2026-12-09):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Gemini toma G-24 a G-28 (bloque 2 de la carrera); Claude revisa e integra.
 
 **Trabajo en paralelo:** al inicio, Codex hace P-01 (el esqueleto) mientras Gemini hace G-01 (diseño) y Claude hace A-01 (la ruta). Al integrar P-01, todos los demás pueden avanzar a la vez sin tocar los mismos archivos.
 
@@ -203,6 +203,26 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente
 - **Hecho cuando:** las lecciones que faltan de `docs/RUTA.md`: fundamentos 13 y 14, fullstack 09 a 13 y ML 10 a 13, según `GUIA-LECCIONES.md`. Las de ciberseguridad las escribe Claude (A-04).
 
+### G-24 · Materias del bloque 2 en la plataforma
+- **Estado:** pendiente
+- **Hecho cuando:** el esquema y el catálogo aceptan las materias del bloque 2 de `docs/temarios/BLOQUE-2.md` (FA06, FP28, FP29, FP30, FP31, FP32) sin romper las actuales: `materia` en `src/lib/esquemas.ts`, `src/lib/materias.ts` (con un campo de bloque), `/materias` agrupado por bloque (el actual primero) y el inicio, búsqueda, exámenes y progreso funcionando con las nuevas. Cada materia nueva con su `indice.mdx` y su temario. Pruebas actualizadas.
+
+### G-25 · Contenido FA06 · Testing y FP28 · Seguridad informática e ingeniería social
+- **Estado:** pendiente · depende de G-24
+- **Hecho cuando:** una lección por unidad de cada una según `BLOQUE-2.md`. Interactivos: diseñador de casos de prueba (particiones de equivalencia y valores límite sobre una función de ejemplo) y detector de phishing con correos ficticios (nombres y dominios inventados de forma evidente, nunca marcas reales) donde se marcan las señales. En FP28, línea defensiva: concientización y defensa, sin plantillas de phishing reutilizables ni pasos de ataque.
+
+### G-26 · Contenido FP29 · Administración de proyectos de software y FP30 · Sistemas operativos
+- **Estado:** pendiente · depende de G-24
+- **Hecho cuando:** una lección por unidad de cada una según `BLOQUE-2.md`. Interactivos: estimador con ruta crítica y diagrama de Gantt sobre un proyecto de ejemplo, y simulador de planificación de procesos (FCFS, SJF y Round Robin con quantum ajustable, diagrama de tiempos, espera y retorno promedio). FP29 usa este repo y `TAREAS.md` como caso real.
+
+### G-27 · Contenido FP31 · Frameworks de programación web y FP32 · Modelado y simulación de bases de datos
+- **Estado:** pendiente · depende de G-24
+- **Hecho cuando:** una lección por unidad de cada una según `BLOQUE-2.md`. FP31 usa esta misma plataforma (Astro con islas de React) como caso real. Interactivos: constructor de diagrama entidad-relación que propone las tablas, y asistente de normalización (de una tabla con dependencias a 1FN, 2FN y 3FN, mostrando cada paso). Reutiliza el interactivo de consultas SQL donde ayude.
+
+### G-28 · Bancos de ejercicios y proyecto final por materia
+- **Estado:** pendiente · depende de G-25, G-26 y G-27
+- **Hecho cuando:** cada materia (bloque actual y bloque 2) tiene en su índice el proyecto final del temario explicado paso a paso con criterios de evaluación, y un banco de al menos 20 `<Pregunta>` repartidas en sus lecciones para que `/practicar/<materia>` arme exámenes útiles.
+
 Gemini: sin tareas pendientes
 
 ## Claude — arquitectura, ruta y seguridad
@@ -211,10 +231,11 @@ Gemini: sin tareas pendientes
 |---|---|---|
 | A-01 | `docs/RUTA.md`: los cuatro caminos (fundamentos, fullstack, ML, seguridad), en orden, con lecciones, proyectos puente y recursos gratuitos comprobados | hecha |
 | A-02 | Contenido FP25 · Ingeniería de software, con ejemplos de los proyectos de Howard (requisitos, arquitectura, pruebas) | pasa a Codex como P-18 |
-| A-03 | Revisión de seguridad: CSP, `sandbox` del editor de G-04, el recolector (solo fuentes de la lista, tope de tamaño, texto de feed como dato) | en curso (claude) |
+| A-03 | Revisión de seguridad: CSP, `sandbox` del editor de G-04, el recolector (solo fuentes de la lista, tope de tamaño, texto de feed como dato) | en revisión · hallazgos en [`SEGURIDAD.md`](SEGURIDAD.md) |
 | A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | en revisión · 01 a 06 escritas en `borrador`; 03, 05 y 06 en este PR |
 | R-01 | Revisar cada PR de Codex, Gemini y Copilot | continua |
 | A-05 | Lecciones de fundamentos 01 a 07 de `docs/RUTA.md` (etapa 1: terminal, Git, matemáticas discretas, Python) | pasa a Codex como P-19 |
+| A-06 | Separar `noticias.yml` en dos jobs: `recolectar` (`contents: read`, `persist-credentials: false`, llave de Gemini, sube el lote como artefacto) y `publicar` (`contents: write`, sin `npm`, comprueba que solo trae `src/content/noticias/AAAA-MM-DD.json` válidos, hace commit y push). Probar con `workflow_dispatch` después de integrar. Ver S-01 en [`SEGURIDAD.md`](SEGURIDAD.md) | pendiente |
 
 ## Copilot — tareas chicas (se asignan desde un Issue)
 

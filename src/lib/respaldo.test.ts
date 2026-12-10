@@ -37,6 +37,17 @@ describe('respaldo', () => {
     expect(() => leerRespaldo(JSON.stringify({ ...base, datos: { 'plataforma-para-mi': { dias: ['2026-11-28'] } } }))).toThrow('formato válido');
   });
 
+  test('valida y conserva listas de verificación de proyectos puente', () => {
+    const estado = {
+      proyecto: 'sitios-para-negocios',
+      pasos: ['entrevista', 'boceto'],
+      actualizado: ahora.toISOString(),
+    };
+    const respaldo = armarRespaldo({ 'plataforma-para-mi-proyectos': { proyectos: [estado] } }, {}, ahora);
+    const leido = leerRespaldo(JSON.stringify(respaldo));
+    expect(leido.datos['plataforma-para-mi-proyectos']!.proyectos).toEqual([estado]);
+  });
+
   test('valida y conserva resultados de exámenes de práctica', () => {
     const examen = {
       id: 'ex-1',
