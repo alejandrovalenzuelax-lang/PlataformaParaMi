@@ -213,7 +213,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 | A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | en revisión · 01 a 06 escritas en `borrador`; 03, 05 y 06 en este PR |
 | R-01 | Revisar cada PR de Codex, Gemini y Copilot | continua |
 | A-05 | Lecciones de fundamentos 01 a 07 de `docs/RUTA.md` (etapa 1: terminal, Git, matemáticas discretas, Python) | pasa a Codex como P-19 |
-| A-06 | Separar `noticias.yml` en dos jobs: `recolectar` (`contents: read`, `persist-credentials: false`, llave de Gemini, sube el lote como artefacto) y `publicar` (`contents: write`, sin `npm`, comprueba que solo trae `src/content/noticias/AAAA-MM-DD.json` válidos, hace commit y push). Probar con `workflow_dispatch` después de integrar. Ver S-01 en [`SEGURIDAD.md`](SEGURIDAD.md) | pendiente |
+| A-06 | Separar `noticias.yml` en dos jobs: `recolectar` (`contents: read`, `persist-credentials: false`, llave de Gemini, sube el lote como artefacto) y `publicar` (`contents: write`, sin `npm`, comprueba que solo trae `src/content/noticias/AAAA-MM-DD.json` válidos, hace commit y push). Probar con `workflow_dispatch` después de integrar. Ver S-01 en [`SEGURIDAD.md`](SEGURIDAD.md) | en revisión |
 
 ## Copilot — tareas chicas (se asignan desde un Issue)
 

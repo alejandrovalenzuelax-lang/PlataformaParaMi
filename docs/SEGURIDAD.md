@@ -10,7 +10,7 @@ No hubo hallazgos de severidad alta.
 
 | # | Severidad | Dónde | Estado |
 |---|---|---|---|
-| S-01 | media | `.github/workflows/noticias.yml` | mitigado en parte; lo demás es la tarea A-06 |
+| S-01 | media | `.github/workflows/noticias.yml` | arreglado (A-03 y A-06) |
 | S-02 | baja | todos los workflows | arreglado |
 | S-03 | baja | `.github/workflows/codeql.yml` | arreglado |
 | S-04 | baja | `public/_headers` (vista previa) | arreglado |
@@ -28,7 +28,9 @@ No hubo hallazgos de severidad alta.
 - **Qué pasa:** el único job tenía `contents: write` en todo el workflow, hace checkout con las credenciales guardadas en `.git/config` (hacen falta para el push) y en ese mismo job corre `npm ci` con los scripts de instalación y después el recolector, que procesa texto de feeds con librerías de terceros. Una dependencia comprometida podría leer el token (escritura directa en `main`) y la llave de Gemini.
 - **Cómo se comprobó:** lectura del workflow; el permiso estaba en la raíz del archivo y `actions/checkout` guarda las credenciales por omisión.
 - **Arreglo hecho:** permisos en `{}` a nivel workflow y `contents: write` solo en el job; `npm ci --ignore-scripts` (el recolector no necesita scripts de instalación: corre TypeScript nativo de Node con `@rowanmanning/feed-parser`, `html-to-text` y Zod, igual que `recursos.yml`); acciones fijadas por SHA (S-02).
-- **Falta (A-06):** separar en dos jobs. `recolectar` con `contents: read`, `persist-credentials: false` y la llave de Gemini, que sube `src/content/noticias/` como artefacto. `publicar` con `contents: write`, sin `npm`, que baja el artefacto, comprueba que solo trae `src/content/noticias/AAAA-MM-DD.json` con JSON válido y hace el commit y el push. Así ningún código de terceros corre junto al token. Se prueba una vez con `workflow_dispatch` después de integrarlo.
+- **Arreglo hecho en A-06:** dos jobs. `recolectar` tiene `contents: read`, `persist-credentials: false` y la llave de Gemini; corre `npm ci --ignore-scripts`, el recolector y la retención, y sube los `*.json` de `src/content/noticias/` como artefacto de un día. `publicar` tiene `contents: write` y no instala nada: baja el artefacto y corre `scripts/noticias/publicar.ts` (solo módulos de Node), que rechaza cualquier archivo que no sea un `AAAA-MM-DD.json` normal, de hasta 512 KiB, con JSON válido de forma `{ noticias: [...] }`, y deja la carpeta igual al artefacto sin tocar `.gitkeep`. Después sigue el commit con la misma revisión de rutas de antes. Ningún código de terceros corre junto al token.
+- **Prueba:** `scripts/noticias/publicar.test.ts` (nombres, carpetas, enlaces simbólicos, tamaño, JSON y sincronización) y `scripts/seguridad/workflows.test.ts`, que falla si otro job de noticias pide escritura o si `publicar` usa `npm`, `npx` o secretos.
+- **Falta:** lanzarlo una vez a mano con `workflow_dispatch` después de integrarlo, porque solo corre en `main`.
 
 ### S-02 · Acciones fijadas por etiqueta
 - **Severidad:** baja.
@@ -36,7 +38,7 @@ No hubo hallazgos de severidad alta.
 - **Qué pasa:** `uses: actions/checkout@v6` y similares siguen una etiqueta que su dueño puede mover. La imagen de gitleaks también iba solo por etiqueta.
 - **Cómo se comprobó:** `gh api repos/<dueño>/<acción>/tags` para la última versión de la misma versión mayor y `gh api repos/<dueño>/<acción>/commits/<etiqueta>` para su SHA; el digest de gitleaks salió del registro de Docker Hub.
 - **Arreglo hecho:** cada `uses:` apunta al SHA con la versión en un comentario (`# v6.1.0`), que Dependabot sabe actualizar. Gitleaks queda como `v8.30.0@sha256:…`. No se cambió de versión mayor.
-- **Prueba:** `scripts/seguridad/workflows.test.ts` falla si una acción no va por SHA, si un workflow no empieza con `permissions: {}` o si un checkout (salvo noticias, ver S-01) deja el token en `.git/config`.
+- **Prueba:** `scripts/seguridad/workflows.test.ts` falla si una acción no va por SHA, si un workflow no empieza con `permissions: {}` o si un checkout deja el token en `.git/config` (salvo el job `publicar` de noticias, que lo necesita para el push).
 
 ### S-03 · CodeQL sin `permissions: {}` en la raíz
 - **Severidad:** baja (el job ya pedía solo lo que necesita).
