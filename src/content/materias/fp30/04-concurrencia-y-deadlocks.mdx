@@ -1,0 +1,104 @@
+---
+titulo: "Concurrencia, sincronización e interbloqueos"
+materia: FP30
+orden: 4
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar por qué una operación tan simple como contador++ produce condiciones de carrera sin sincronización."
+  - "Diferenciar mutex, semáforos y variables de condición para proteger secciones críticas."
+  - "Identificar las cuatro condiciones de Coffman que producen un interbloqueo (deadlock) y cómo romperlas."
+fuentes:
+  - titulo: "Operating Systems: Three Easy Pieces (OSTEP)"
+    autor: "Remzi y Andrea Arpaci-Dusseau"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+---
+
+Imagina dos hilos que ejecutan `saldo = saldo + 1` al mismo tiempo sobre un saldo inicial de `100`. Ambos leen `100`, ambos calculan `101` y ambos escriben `101`: se perdió un depósito entero sin ningún mensaje de error. Esa es una **condición de carrera**.
+
+## Sección crítica, mutex y semáforos
+
+Una **sección crítica** es el fragmento de código que lee o modifica un recurso compartido. Para garantizar resultados deterministas usamos primitivas de sincronización:
+
+- **Mutex (candado de exclusión mutua):** solo un hilo puede poseer el candado a la vez; los demás duermen hasta que se libere (`lock()` / `unlock()`).
+- **Semáforo:** contador protegido con operaciones atómicas `wait` y `signal`; permite controlar acceso a `N` recursos (por ejemplo, un pool de conexiones) o señalizar entre productor y consumidor.
+
+## Interbloqueo (*deadlock*)
+
+Si el hilo 1 toma el candado A y espera el candado B, mientras el hilo 2 toma B y espera A, ninguno avanzará jamás. Para que ocurra un **interbloqueo** deben cumplirse simultáneamente las **4 condiciones de Coffman**:
+
+1. **Exclusión mutua** sobre los recursos.
+2. **Retención y espera** (*hold and wait*): conservar un recurso mientras se pide otro.
+3. **Sin expropiación:** nadie puede quitarle el candado a la fuerza a un hilo.
+4. **Espera circular:** ciclo de dependencias entre hilos.
+
+La prevención más práctica en ingeniería de software es romper la **espera circular** imponiendo un **orden global fijo** para adquirir candados (todos los hilos toman siempre A antes que B).
+
+<Video youtube="26QPDBe-NB8" inicio="0:00" fin="8:00" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Porque en código máquina implica tres pasos separados: leer de memoria, sumar en registro y escribir de vuelta",
+    "Porque los procesadores no saben sumar 1",
+    "Porque la RAM solo acepta números pares",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: si el planificador interrumpe entre leer y escribir, dos hilos pisan el resultado del otro.",
+    "El problema no es la suma sino la falta de atomicidad frente a cambios de contexto o múltiples núcleos.",
+    "La RAM almacena cualquier entero.",
+  ]}
+>
+  ¿Por qué `contador++` no es seguro entre dos hilos sin un mutex ni operación atómica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Adquirir siempre los candados en un orden global consistente en todo el programa",
+    "Quitar todos los candados y permitir condiciones de carrera",
+    "Aumentar la frecuencia del reloj del CPU",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un orden total de adquisición hace matemáticamente imposible formar un ciclo de espera circular.",
+    "Quitar candados corrompe los datos compartidos.",
+    "Un CPU más rápido no elimina ciclos lógicos de interbloqueo.",
+  ]}
+>
+  ¿Qué práctica de diseño previene directamente los interbloqueos (deadlocks) al usar varios mutex?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un mutex solo permite exclusión mutua con dueño (1 hilo a la vez); un semáforo contador puede coordinar hasta N permisos o señalizar entre hilos",
+    "Los semáforos solo existen en JavaScript",
+    "Un mutex nunca bloquea a ningún hilo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cada primitiva resuelve un patrón de sincronización distinto.",
+    "Semáforos y mutex son conceptos clásicos de sistemas operativos y C/POSIX.",
+    "El mutex precisamente bloquea a otros hilos hasta que el dueño lo libera.",
+  ]}
+>
+  ¿Cuál es la diferencia práctica entre un mutex y un semáforo contador?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es una sección crítica?", reverso: "Bloque de código que accede a recursos compartidos y que no debe ejecutarse por más de un hilo simultáneamente." },
+  { frente: "¿Qué garantiza una operación atómica?", reverso: "Que se ejecuta de principio a fin como una unidad indivisible sin que otro hilo vea un estado intermedio." },
+  { frente: "¿Cuáles son las 4 condiciones necesarias para un deadlock?", reverso: "Exclusión mutua, retención y espera, sin expropiación y espera circular." },
+  { frente: "¿Cómo se rompe la espera circular en la práctica?", reverso: "Estableciendo un orden global fijo para adquirir múltiples candados." },
+  { frente: "¿Para qué sirve un semáforo con valor inicial N?", reverso: "Para limitar a N el número de hilos que acceden a la vez a un conjunto de recursos compartidos." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Libro" proveedor="Universidad de Wisconsin-Madison" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://pages.cs.wisc.edu/~remzi/OSTEP/">
+  OSTEP — Sección completa de Concurrency (Locks, Semaphores y Common Concurrency Problems).
+</Recurso>
