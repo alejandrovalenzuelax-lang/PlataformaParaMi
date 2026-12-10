@@ -1,0 +1,92 @@
+---
+titulo: "Infraestructura como código (Terraform) y CI/CD"
+materia: FP33
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar por qué describir infraestructura en archivos versionados supera configurarla a mano en consolas web."
+  - "Leer el flujo real de CI/CD de PlataformaParaMi en `.github/workflows/ci.yml`."
+  - "Diferenciar planificar (plan) de aplicar (apply) en herramientas como Terraform."
+fuentes:
+  - titulo: "What is Terraform?"
+    autor: "HashiCorp"
+    url: "https://developer.hashicorp.com/terraform/intro"
+  - titulo: "GitHub Actions Documentation"
+    autor: "GitHub"
+    url: "https://docs.github.com/en/actions"
+---
+
+Si creas un servidor, diez reglas de firewall y tres variables de entorno haciendo clic en una consola web, dentro de seis meses nadie recuerda qué casilla marcó ni cómo recrear un ambiente de pruebas idéntico. La **Infraestructura como Código (IaC)** y los pipelines de **CI/CD** convierten esa configuración en archivos revisables en Pull Requests.
+
+<Imagen src="/imagenes/fp33/despliegue-nube.svg"
+        alt="Pipeline real de CI/CD en GitHub Actions que valida y publica PlataformaParaMi"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Infraestructura como código (Terraform)
+
+Con herramientas declarativas como **Terraform**, escribes el **estado deseado** (por ejemplo: un bucket privado, un registro DNS y un proyecto de despliegue) en archivos `.tf` versionados en Git:
+1. **`terraform plan`:** compara el estado actual de la nube contra tus archivos y te muestra exactamente qué se va a crear, modificar o destruir antes de tocar nada.
+2. **`terraform apply`:** aplica únicamente las diferencias aprobadas.
+
+<Clave>Tratar la infraestructura como código permite revisar cambios de red o permisos en un Pull Request antes de que lleguen a producción.</Clave>
+
+## Caso real: CI/CD en este repositorio
+
+En **PlataformaParaMi**, el archivo `.github/workflows/ci.yml` corre automáticamente en cada Pull Request:
+- Instala dependencias exactas (`npm ci`).
+- Verifica tipos (`astro check`), pruebas unitarias (`vitest`), compilación (`astro build`) y pruebas e2e de CSP y accesibilidad (`playwright`).
+- Comprueba el presupuesto de JS (`<= 150 KB`), Lighthouse móvil, enlaces rotos (`lychee`) y fugas de secretos (`gitleaks`).
+
+Solo cuando todo queda en verde se integra el cambio a `main`, lo que dispara el despliegue automático en Cloudflare Pages.
+
+<Cuidado>Nunca guardes contraseñas ni llaves de API dentro de archivos `.tf`, `.yml` o código del repo: usa los secretos del proveedor de CI (como `GEMINI_API_KEY` en GitHub Secrets).</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="tomUWcQ0P3k" inicio="0:00" fin="2:30"
+       titulo="Terraform in 100 Seconds" canal="Fireship (inglés)" />
+
+<Video youtube="scEDHsr3APg" inicio="0:00" fin="2:30"
+       titulo="DevOps CI/CD Explained in 100 Seconds" canal="Fireship (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Hacer cambios manuales en la consola sin documentar","Versionar la definición de recursos en archivos revisables y reproducibles","Evitar el uso de Git para infraestructura"]} correcta={1}
+          explicacion={["Lo manual no es reproducible ni auditable.","Versionar infraestructura permite auditar, repetir ambientes y revertir errores.","IaC vive precisamente dentro de Git." ]}>
+  ¿Cuál es el beneficio principal de la Infraestructura como Código (IaC)?
+</Pregunta>
+
+<Pregunta opciones={["Destruye toda la nube de inmediato","Muestra el resumen de cambios antes de aplicarlos","Instala paquetes de npm"]} correcta={1}
+          explicacion={["plan es solo de lectura y vista previa.","Permite verificar que no se borrará un recurso crítico por accidente.","Terraform gestiona infraestructura, no paquetes de Node." ]}>
+  ¿Para qué sirve ejecutar `terraform plan` antes de `terraform apply`?
+</Pregunta>
+
+<Pregunta opciones={["Aprobar cambios únicamente si pasan tipos, pruebas, enlaces y revisión de secretos","Hacer push directo a main sin pruebas","Subir el archivo .env al repositorio"]} correcta={0}
+          explicacion={["La integración continua automatiza las barreras de calidad antes de fusionar.","Saltarse pruebas y revisión introduce regresiones a producción.","Los secretos nunca deben entrar al repositorio." ]}>
+  ¿Qué garantiza el workflow `.github/workflows/ci.yml` de PlataformaParaMi?
+</Pregunta>
+
+<Pregunta opciones={["En un comentario dentro de ci.yml","En GitHub Settings → Secrets → Actions","En un archivo JSON dentro de public/"]} correcta={1}
+          explicacion={["Cualquiera con acceso al repo vería la llave y Gitleaks bloquearía el PR.","Los secretos de Actions se inyectan de forma segura solo al ejecutarse el job.","Todo en public/ queda expuesto al navegador del usuario." ]}>
+  ¿Dónde debe vivir una llave de API usada por un workflow de GitHub Actions?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp33-u5-iac", frente: "¿Qué es Infraestructura como Código (IaC)?", reverso: "Definir recursos de nube en archivos declarativos versionados en Git." },
+  { id: "fp33-u5-plan", frente: "¿Qué diferencia `terraform plan` de `terraform apply`?", reverso: "plan previsualiza qué cambiará sin modificar nada; apply ejecuta los cambios." },
+  { id: "fp33-u5-ci", frente: "¿Qué es Integración Continua (CI)?", reverso: "Ejecutar pruebas, compilación y controles automáticos en cada cambio antes de integrar." },
+  { id: "fp33-u5-cd", frente: "¿Qué es Entrega/Despliegue Continuo (CD)?", reverso: "Publicar automáticamente una versión verificada en producción tras pasar la CI." },
+  { id: "fp33-u5-secretos", frente: "¿Cómo se protegen llaves en CI/CD?", reverso: "Guardándolas en el almacén de secretos del CI y revisando el historial con herramientas como Gitleaks." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="HashiCorp" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://developer.hashicorp.com/terraform/intro">Introducción oficial a Terraform</Recurso>
+
+<Recurso tipo="lectura" proveedor="GitHub" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.github.com/en/actions">Documentación oficial de GitHub Actions</Recurso>

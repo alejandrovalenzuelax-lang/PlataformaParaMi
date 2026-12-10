@@ -12,3 +12,29 @@ temario:
 ---
 
 Temario propuesto del Bloque 3 (requiere FP32). Bases recomendadas antes: algoritmos y complejidad (ruta fundamentos), matemáticas discretas y recursión.
+
+## Proyecto final · Intérprete de un lenguaje pequeño (o Nand2Tetris 6–11)
+
+### Paso a paso
+
+Objetivo: construir desde cero un intérprete modular de expresiones con variables (o completar la cadena compilador/VM de Nand2Tetris) respaldado por pruebas unitarias.
+
+1. **Especifica la gramática:** escribe las reglas BNF de tu lenguaje (números, identificadores, asignaciones `let x = ...`, operadores `+ - * /`, paréntesis y precedencia).
+2. **Implementa el analizador léxico (lexer):** recorre la entrada en `O(n)` generando tokens con tipo, lexema y posición, y reporta errores léxicos claros.
+3. **Implementa el analizador sintáctico (parser):** programa un parser de descenso recursivo que construya el AST respetando precedencia y detecte paréntesis sin cerrar o tokens inesperados.
+4. **Agrega tabla de símbolos y evaluador:** guarda variables en una tabla hash (`Map`), valida variables no declaradas en fase semántica y evalúa el AST en postorden (o genera instrucciones para una VM de pila).
+5. **Prueba exhaustiva y análisis de complejidad:** escribe al menos 15 pruebas automatizadas (precedencia, anidamiento, errores léxicos/sintácticos/semánticos y división entre cero) y documenta la complejidad temporal de cada fase.
+
+### Criterios de evaluación
+
+| Criterio | Peso | Qué se verifica |
+|---|---|---|
+| Especificación de gramática y tokens | 15 % | Reglas BNF sin ambigüedad y catálogo completo de tokens |
+| Analizador léxico en `O(n)` | 20 % | Tokenización correcta con posiciones y detección de caracteres inválidos |
+| Parser y construcción de AST | 25 % | Precedencia exacta, paréntesis anidados y mensajes de error claros |
+| Tabla de símbolos y evaluación / VM | 25 % | Manejo de variables, validación semántica y cálculo exacto |
+| Pruebas y análisis O grande | 15 % | Suite unitaria en verde cubriendo casos límite y complejidad documentada |
+
+## Banco de repaso
+
+Esta materia cuenta con **28 preguntas de práctica** repartidas en sus 7 lecciones (4 por unidad), listas para generar exámenes aleatorios en [Practicar FP34](/practicar/fp34/).

@@ -1,0 +1,84 @@
+---
+titulo: "Complejidad algorítmica y notación O grande"
+materia: FP34
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar qué mide la notación O grande en tiempo y memoria al crecer la entrada."
+  - "Comparar órdenes comunes: O(1), O(log n), O(n), O(n log n) y O(n²)."
+  - "Identificar cuellos de botella cuadráticos en bucles anidados antes de pasar a producción."
+fuentes:
+  - titulo: "VisuAlgo — Visualising data structures and algorithms"
+    autor: "National University of Singapore"
+    url: "https://visualgo.net/en"
+  - titulo: "Crafting Interpreters"
+    autor: "Robert Nystrom"
+    url: "https://craftinginterpreters.com/"
+---
+
+Tu función para buscar duplicados tarda 2 milisegundos con 50 usuarios de prueba. Cuando el sistema crece a 50,000 usuarios, esa misma función tarda 20 segundos y congela el servidor. La **notación O grande** te permite predecir ese salto desde el pizarrón, antes de escribir una sola línea en producción.
+
+<Imagen src="/imagenes/fp34/fases-compilador.svg"
+        alt="Fases de análisis y estructuras de datos eficientes en FP34"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Qué mide (y qué ignora) O grande
+
+La notación `O(...)` describe cómo crece el número de pasos en el **peor caso** cuando el tamaño de entrada `n` crece mucho. Por eso ignora constantes multiplicativas (`2n` y `5n` son ambos `O(n)`) y conserva el término dominante (`n² + 10n` es `O(n²)`).
+
+- **`O(1)` (constante):** leer `arreglo[5]` o consultar una clave en una tabla hash bien distribuida.
+- **`O(log n)` (logarítmica):** búsqueda binaria en un arreglo ordenado (cada paso parte el problema a la mitad).
+- **`O(n)` (lineal):** recorrer un arreglo completo una vez.
+- **`O(n log n)`:** ordenamientos eficientes como Merge Sort o Timsort.
+- **`O(n²)` (cuadrática):** comparar cada elemento contra todos los demás con dos bucles anidados.
+
+<Clave>Cambiar un algoritmo de `O(n²)` a `O(n)` (por ejemplo, usando un `Set` en vez de un bucle dentro de otro) suele acelerar más que comprar un procesador diez veces más caro.</Clave>
+
+<Cuidado>No olvides la **complejidad espacial** (memoria extra): a veces mejoras tiempo de `O(n²)` a `O(n)` a cambio de usar `O(n)` de memoria auxiliar.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="RBSGKlAvoiM" inicio="0:00" fin="14:00"
+       titulo="Data Structures Easy to Advanced Course (complejidad y Big O)" canal="freeCodeCamp.org (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["O(1)","O(log n)","O(n²)"]} correcta={1}
+          explicacion={["O(1) no depende del tamaño de entrada.","La búsqueda binaria descarta la mitad del arreglo en cada comparación: O(log n).","O(n²) corresponde a pares anidados." ]}>
+  ¿Cuál es la complejidad temporal de la búsqueda binaria en un arreglo ordenado de `n` elementos?
+</Pregunta>
+
+<Pregunta opciones={["O(n)","O(n²)","O(1)"]} correcta={1}
+          explicacion={["Un solo bucle sería O(n).","Dos bucles anidados que recorren toda la entrada ejecutan aproximadamente n × n pasos: O(n²).","O(1) requiere pasos fijos sin recorrer n." ]}>
+  Un algoritmo compara cada elemento de una lista de tamaño `n` contra todos los demás con dos `for` anidados. ¿Cuál es su orden?
+</Pregunta>
+
+<Pregunta opciones={["Porque el término dominante n² crece mucho más rápido que 50n cuando n es grande","Porque las constantes no existen en computadoras reales","Porque O grande solo acepta potencias de 2"]} correcta={0}
+          explicacion={["Para n grande, n² domina por completo el tiempo total.","Las constantes sí importan en entradas chicas, pero no definen la tasa asintótica.","O grande acepta cualquier función de crecimiento (log n, n, n log n, etc.)." ]}>
+  ¿Por qué `n² + 50n + 20` se simplifica a `O(n²)`?
+</Pregunta>
+
+<Pregunta opciones={["Guardar los valores vistos en un Set para buscar en O(1) promedio","Agregar un tercer bucle anidado","Copiar el arreglo completo en cada iteración"]} correcta={0}
+          explicacion={["Usar un Set reduce la detección de duplicados de O(n²) a O(n) en tiempo.","Un tercer bucle empeora a O(n³).","Copiar el arreglo en cada paso mantiene o empeora el costo cuadrático." ]}>
+  ¿Cómo bajarías de `O(n²)` a `O(n)` una función que busca si hay elementos repetidos en un arreglo?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp34-u1-bigo", frente: "¿Qué describe la notación O grande?", reverso: "La cota superior de crecimiento en tiempo o memoria al aumentar el tamaño de entrada n." },
+  { id: "fp34-u1-o1", frente: "Ejemplo de operación O(1)", reverso: "Acceder a un índice de un arreglo o apilar en el tope de una pila." },
+  { id: "fp34-u1-ologn", frente: "Ejemplo de algoritmo O(log n)", reverso: "Búsqueda binaria sobre un arreglo ordenado." },
+  { id: "fp34-u1-on2", frente: "¿Cuándo aparece típicamente O(n²)?", reverso: "En dos bucles anidados que recorren n elementos cada uno." },
+  { id: "fp34-u1-espacio", frente: "¿Qué es la complejidad espacial?", reverso: "La cantidad de memoria auxiliar adicional que necesita un algoritmo al crecer n." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="National University of Singapore" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://visualgo.net/en">VisuAlgo — Visualizador interactivo de estructuras y algoritmos</Recurso>
+
+<Recurso tipo="lectura" proveedor="Robert Nystrom" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://craftinginterpreters.com/">Crafting Interpreters — Libro completo gratuito en línea</Recurso>

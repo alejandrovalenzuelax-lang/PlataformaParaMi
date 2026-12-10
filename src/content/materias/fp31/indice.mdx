@@ -11,4 +11,25 @@ temario:
   - "Despliegue: variables de entorno, CI/CD y hosting gratuito"
 ---
 
-Temario propuesto del Bloque 2 (requiere FP26). Toma esta misma plataforma (Astro con islas de React) como caso real. Proyecto final: una aplicación completa con React o una sección nueva de PlataformaParaMi.
+Temario propuesto del Bloque 2 (requiere FP26). Toma esta misma plataforma (Astro con islas de React) como caso real.
+
+## Proyecto final
+
+**Objetivo:** construir y desplegar una aplicación web completa con React (o una nueva sección interactiva en `PlataformaParaMi` usando Astro + islas de React), tipada con TypeScript, probada y publicada con integración continua.
+
+### Paso a paso
+
+1. **Diseño de componentes y estado:** divide la interfaz en componentes reutilizables con responsabilidades claras, separando la lógica de dominio en funciones puras dentro de `src/lib/` o `logica.ts`.
+2. **Rutas y manejo de datos:** implementa al menos 3 vistas o rutas (listado, detalle y formulario/panel interactivo), cubriendo explícitamente estados de carga, vacío y error.
+3. **Estilos con tokens y accesibilidad:** maqueta usando un sistema de diseño coherente (Tailwind + variables CSS), garantizando navegación por teclado, etiquetas semánticas, foco visible y soporte para `prefers-reduced-motion`.
+4. **Tipado estricto y validación:** usa TypeScript sin `any` innecesarios y valida datos externos o entradas de formulario con Zod.
+5. **Pruebas y rendimiento:** escribe pruebas unitarias para la lógica, al menos una prueba E2E con Playwright para el flujo principal y revisa el tamaño del paquete de JavaScript y Lighthouse (≥ 90 en móvil).
+6. **CI/CD y despliegue:** configura GitHub Actions para compilar y probar en cada cambio, y publica la aplicación en hosting gratuito (Cloudflare Pages, Vercel o Netlify) sin exponer secretos en el repositorio.
+
+### Criterios de evaluación
+
+- **Arquitectura de componentes y estado (25 %):** flujo de datos claro, sin efectos innecesarios ni duplicación de estado derivado.
+- **Experiencia de usuario y accesibilidad (20 %):** diseño adaptable, accesible por teclado y con manejo amable de errores.
+- **TypeScript y calidad de código (20 %):** compilación estricta sin errores y validación de datos externos.
+- **Pruebas y rendimiento (20 %):** pruebas unitarias y E2E en verde, hidratación mínima y Lighthouse ≥ 90.
+- **Despliegue y documentación (15 %):** aplicación en vivo, flujo de CI verde y `README.md` con arquitectura y decisiones.
