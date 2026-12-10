@@ -1,0 +1,183 @@
+---
+titulo: "C y la memoria: punteros, pila, montículo y malloc"
+ruta: fundamentos
+orden: 10
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar qué es un puntero en C (dirección de memoria, operadores & y *) y cómo se relaciona con los arreglos.
+  - Distinguir el ciclo de vida de la pila (stack) frente al montículo (heap) al reservar memoria dinámica con malloc y free.
+  - Identificar y prevenir fugas de memoria, punteros colgantes y desbordamientos de búfer.
+fuentes:
+  - titulo: "CS50x: Introduction to Computer Science (Weeks 1–5: C & Memory)"
+    autor: "Harvard University"
+    url: "https://cs50.harvard.edu/x/"
+  - titulo: "The Missing Semester — Debugging & Profiling"
+    autor: "MIT CSAIL"
+    url: "https://missing.csail.mit.edu/"
+---
+
+En Python o JavaScript el recolector de basura gestiona la memoria por ti. Aprender **C** quita esa capa de magia: ves exactamente dónde vive cada byte en RAM, por qué pasar un arreglo grande por dirección es instantáneo y por qué un solo byte fuera de rango puede colgar un programa o abrir una vulnerabilidad crítica.
+
+## Punteros: variables que guardan direcciones
+
+Un **puntero** no guarda un dato común, sino la **dirección de memoria** donde vive ese dato:
+
+- `&x` obtiene la **dirección** de la variable `x`.
+- `int *p = &x;` declara un puntero a entero que apunta a `x`.
+- `*p` (*desreferenciar*) accede al **valor** guardado en esa dirección.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int puntos = 10;
+    int *p = &puntos;
+    *p = 25; // modifica `puntos` directamente a través de su dirección
+    printf("puntos = %d\n", puntos); // imprime 25
+    return 0;
+}
+```
+
+## Pila (*stack*) frente a montículo (*heap*)
+
+Tu programa organiza la RAM principal en dos regiones clave:
+
+- **Pila (*stack*):** guarda variables locales y marcos de llamada de funciones. Es ultrarrápida y se libera **automáticamente** al salir de cada función, pero tiene tamaño limitado.
+- **Montículo (*heap*):** sirve para reservar memoria dinámica cuyo tamaño solo conoces en tiempo de ejecución (como leer un archivo grande) usando `malloc` y liberándola explícitamente con `free`:
+
+```c
+#include <stdlib.h>
+
+int *datos = malloc(1000 * sizeof(int));
+if (datos == NULL) {
+    return 1; // siempre comprueba si falló la reserva
+}
+/* usar datos[0..999] */
+free(datos);
+datos = NULL; // evita puntero colgante (dangling pointer)
+```
+
+## Tres errores clásicos de memoria y cómo prevenirlos
+
+1. **Fuga de memoria (*memory leak*):** llamar a `malloc` sin su correspondiente `free`. En programas de larga duración agota la RAM.
+2. **Desbordamiento de búfer (*buffer overflow*):** escribir en `arr[10]` cuando el arreglo solo tiene 10 elementos (`0..9`). Sobrescribe memoria vecina y es fuente histórica de vulnerabilidades graves.
+3. **Uso después de liberar (*use-after-free*):** seguir usando un puntero tras llamar a `free(p)`. Asignar `p = NULL` justo después de `free` ayuda a detectarlo de inmediato.
+
+<Clave>
+  Compilar en desarrollo con `-Wall -Wextra -fsanitize=address` (AddressSanitizer) detecta automáticamente accesos fuera de rango, uso tras liberar y fugas de memoria mientras pruebas tu programa.
+</Clave>
+
+<Cuidado>
+  Nunca devuelvas desde una función un puntero a una variable local declarada en el *stack*: esa memoria deja de ser válida en el instante en que la función retorna.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="KJgsSFOSQv0" inicio="0:00" fin="15:00" titulo="C Programming Tutorial for Beginners: compilación, tipos y variables" canal="freeCodeCamp.org (inglés)" />
+
+<Video youtube="zuegQmMdy8M" inicio="0:00" fin="15:00" titulo="Pointers in C / C++: direcciones, stack, heap y aritmética de punteros" canal="freeCodeCamp.org (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'El operador & devuelve el valor; * devuelve la dirección.',
+    '& obtiene la dirección de memoria de una variable; * accede al valor almacenado en la dirección que guarda un puntero.',
+    'Ambos operadores sirven únicamente para multiplicar números.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Es justo al revés.',
+    'Correcto: & es «dirección de» y * al usarse sobre un puntero es desreferenciación («valor apuntado por»).',
+    'En expresiones de punteros, & y * tienen un significado distinto al de aritmética.',
+  ]}
+>
+  En C, ¿qué diferencia existe entre los operadores `&` y `*` al trabajar con punteros?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Fuga de memoria (memory leak): esa memoria queda ocupada hasta que termina el proceso.',
+    'El compilador la libera automáticamente al cerrar la llave de la función.',
+    'La computadora borra el disco duro.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: a diferencia del stack, la memoria del heap reservada con malloc vive hasta que llamas a free (o termina el proceso).',
+    'C no tiene recolector de basura automático para el heap.',
+    'Una fuga afecta únicamente a la RAM del proceso.',
+  ]}
+>
+  ¿Qué ocurre si reservas memoria con `malloc` dentro de un bucle y olvidas llamar a `free`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Eliminar todas las advertencias del compilador.',
+    'Detectar en tiempo de ejecución desbordamientos de búfer, uso tras liberar y fugas de memoria.',
+    'Convertir código C a Python automáticamente.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Al contrario: suele acompañarse de -Wall -Wextra para mostrar todas las advertencias.',
+    'Correcto: AddressSanitizer instrumenta los accesos a memoria y detiene el programa mostrando la línea exacta del fallo.',
+    'Es un sanitizador de memoria en C/C++, no un traductor de lenguajes.',
+  ]}
+>
+  ¿Para qué sirve compilar tus prácticas de C con la bandera `-fsanitize=address`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-10-1',
+      frente: '¿Qué diferencia al stack (pila) del heap (montículo) en C?',
+      reverso: 'El stack se gestiona automáticamente al entrar/salir de funciones y es limitado; el heap se reserva y libera manualmente con malloc/free para datos grandes o dinámicos.',
+    },
+    {
+      id: 'fund-10-2',
+      frente: '¿Por qué debes comprobar if (p == NULL) justo después de malloc?',
+      reverso: 'Porque si el sistema no puede asignar la memoria solicitada, malloc devuelve NULL y desreferenciarlo provoca un fallo (segmentation fault).',
+    },
+    {
+      id: 'fund-10-3',
+      frente: '¿Qué es un puntero colgante (dangling pointer)?',
+      reverso: 'Un puntero que todavía conserva una dirección de memoria que ya fue liberada con free o que pertenecía a una variable local ya destruida.',
+    },
+    {
+      id: 'fund-10-4',
+      frente: '¿Por qué en C un arreglo de tamaño N solo tiene índices válidos de 0 a N-1?',
+      reverso: 'Porque el nombre del arreglo apunta al primer elemento (desplazamiento 0) y C no verifica límites en tiempo de ejecución: arr[N] accede fuera de rango.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="Harvard University"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="10 h"
+  idioma="inglés"
+  url="https://cs50.harvard.edu/x/"
+>
+  CS50x (Semanas 1 a 5) — C, punteros, memoria dinámica y Valgrind explicados con ejemplos visuales.
+</Recurso>
+
+<Recurso
+  tipo="Curso abierto"
+  proveedor="MIT CSAIL"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="inglés"
+  url="https://missing.csail.mit.edu/"
+>
+  The Missing Semester — depuración, perfiles de rendimiento y herramientas de diagnóstico en C.
+</Recurso>

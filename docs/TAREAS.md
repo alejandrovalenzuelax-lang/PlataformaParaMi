@@ -168,7 +168,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** lecciones 05 a 08 del camino fullstack de `docs/RUTA.md` (React, SQL, modelado de datos, backend con Node.js) en `src/content/ruta/fullstack/`. Un interactivo de consultas SQL en `src/componentes/interactivos/consultas-sql/` sobre una base de ejemplo con datos ficticios (nombres como "Café de ejemplo A"): si `sql.js` cabe en el presupuesto de JS (o carga diferida) y la CSP lo permite, úsalo; si no, un evaluador propio de `SELECT` con `WHERE`, `JOIN` y `GROUP BY` sobre arreglos. Lógica con prueba.
 
 ### G-15 · Ruta de fundamentos, etapa 2
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** lecciones 08 a 12 del camino de fundamentos de `docs/RUTA.md` (redes del cable a HTTP, redes en la práctica, C y la memoria, complejidad, estructuras de datos) en `src/content/ruta/fundamentos/`. Dos interactivos con lógica y prueba: calculadora de subredes (IP, máscara, red, difusión, rango de hosts) y visualizador de pila, cola y tabla hash con pasos.
 
 ### G-16 · Ruta de ML, etapa 3
