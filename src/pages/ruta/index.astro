@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../disenos/Base.astro';
+import { proyectosPuente } from '../../lib/proyectos';
 import { caminos, leccionesDeCamino, leerEtapas, leerPlan } from '../../lib/ruta';
 import rutaMd from '../../../docs/RUTA.md?raw';
 
@@ -71,6 +72,23 @@ const lecciones = await getCollection('ruta');
       </section>
     );
   })}
+
+  <section id="proyectos-puente" class="mt-10 max-w-lectura" aria-labelledby="titulo-proyectos-puente">
+    <h2 id="titulo-proyectos-puente" class="text-xl font-semibold">Proyectos puente</h2>
+    <p class="mt-1 text-sm text-secundario">
+      Cinco proyectos integradores que conectan los caminos de la ruta con entregables reales para tu portafolio.
+    </p>
+    <ul class="mt-3 divide-y divide-borde border-y border-borde">
+      {proyectosPuente.map((p) => (
+        <li class="py-3">
+          <a href={`/ruta/proyectos/${p.slug}/`} class="font-medium text-acento underline underline-offset-4">
+            {p.titulo}
+          </a>
+          <p class="text-sm text-secundario">Etapa {p.etapa} · {p.une} — {p.resumen}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
 
 <script>

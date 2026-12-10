@@ -1,0 +1,106 @@
+---
+titulo: Aprendizaje profundo práctico
+ruta: ml
+orden: 11
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar qué es el aprendizaje por transferencia (transfer learning) y por qué supera a entrenar desde cero con pocos datos.
+  - Identificar las familias principales de arquitecturas modernas para visión (CNN) y texto (Transformers).
+  - "Aplicar un flujo práctico responsable: línea base simple, modelo preentrenado, ajuste fino y evaluación honesta."
+fuentes:
+  - titulo: Practical Deep Learning for Coders
+    autor: fast.ai
+    url: https://course.fast.ai/
+  - titulo: PyTorch Tutorials · Learn the Basics
+    autor: Equipo de PyTorch
+    url: https://pytorch.org/tutorials/beginner/basics/intro.html
+---
+
+Entrenar una red neuronal profunda desde cero para reconocer imágenes médicas o clasificar reseñas en español puede requerir millones de ejemplos y miles de horas de GPU. En la práctica, casi nadie empieza desde pesos aleatorios: se parte de un **modelo preentrenado** y se adapta a tu tarea concreta.
+
+## Aprendizaje por transferencia (Transfer Learning)
+
+Un modelo entrenado previamente sobre millones de imágenes o textos ya aprendió representaciones útiles: bordes, texturas y formas en visión; sintaxis y relaciones semánticas en lenguaje. Con **aprendizaje por transferencia**:
+
+1. Cargas los pesos preentrenados del modelo base (*backbone*).
+2. Reemplazas únicamente la última capa de clasificación por el número de clases de tu problema.
+3. Entrenas primero esa cabeza nueva con tus pocos cientos o miles de ejemplos y, si hace falta, haces un **ajuste fino** (*fine-tuning*) con una tasa de aprendizaje pequeña.
+
+## Visión y texto en la práctica
+
+- **Visión por computadora:** las redes convolucionales (CNN como ResNet o ConvNeXt) y los *Vision Transformers* extraen patrones locales y globales de píxeles. El aumento de datos (*data augmentation*: giros suaves, recortes, cambios de iluminación) reduce el sobreajuste.
+- **Procesamiento de lenguaje natural:** los modelos basados en **Transformers** usan mecanismos de atención para ponderar qué palabras de una oración se relacionan entre sí, logrando clasificaciones, resúmenes y búsquedas semánticas muy superiores a las bolsas de palabras clásicas.
+
+## Regla de oro práctica
+
+Antes de usar un modelo profundo pesado, entrena siempre una **línea base simple** (por ejemplo, regresión logística o bosque aleatorio en scikit-learn). Si un modelo clásico logra 91 % y una red enorme logra 92 % costando 50 veces más cómputo, la comparación honesta te ahorra tiempo, dinero y complejidad.
+
+<Video youtube="tPYj3fFJGjk" inicio="0:00" fin="18:00" titulo="TensorFlow 2.0 Complete Course - Python Neural Networks for Beginners Tutorial" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Entrenar siempre desde pesos aleatorios con 50 imágenes",
+    "Reutilizar un modelo preentrenado y adaptar sus últimas capas a tu conjunto de datos",
+    "Eliminar el conjunto de validación para tener más datos de entrenamiento",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Con 50 imágenes desde cero la red memorizará el ruido y no generalizará.",
+    "Correcto: el transfer learning aprovecha representaciones ya aprendidas y converge rápido con pocos datos.",
+    "Sin conjunto de validación no puedes saber si el ajuste fino está sobreajustando.",
+  ]}
+>
+  Tienes solo 400 fotos etiquetadas para clasificar tipos de plantas. ¿Qué enfoque suele funcionar mejor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aplicar transformaciones realistas (recortes, rotación leve, brillo) a las imágenes de entrenamiento",
+    "Copiar exactamente las mismas imágenes en entrenamiento y prueba",
+    "Reducir la resolución de todas las fotos a 1 × 1 píxel",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: data augmentation amplía la diversidad vista durante el entrenamiento sin filtrar datos de prueba.",
+    "Copiar imágenes al conjunto de prueba provoca fuga de datos e invalida las métricas.",
+    "A 1 × 1 píxel se pierde toda la información espacial de la imagen.",
+  ]}
+>
+  ¿Qué es el aumento de datos (data augmentation) en visión por computadora?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para demostrar que el aprendizaje profundo nunca sirve",
+    "Para tener una referencia rápida y comprobar si la complejidad extra del modelo profundo realmente vale la pena",
+    "Porque PyTorch exige entrenar primero una regresión lineal",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El aprendizaje profundo brilla en imágenes, audio y texto; la línea base solo da contexto honesto.",
+    "Correcto: medir la mejora real frente a un modelo simple evita sobreingeniería.",
+    "No existe tal requisito técnico en PyTorch.",
+  ]}
+>
+  ¿Por qué conviene entrenar una línea base simple antes de pasar a una red neuronal profunda?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es el transfer learning (aprendizaje por transferencia)?", reverso: "Partir de un modelo preentrenado en un dataset masivo y adaptarlo a una tarea específica con muchos menos datos." },
+  { frente: "¿Qué es el fine-tuning (ajuste fino)?", reverso: "Continuar entrenando parte o todo un modelo preentrenado con una tasa de aprendizaje baja para especializarlo en tus datos." },
+  { frente: "¿Para qué sirve data augmentation?", reverso: "Para generar variaciones realistas de los ejemplos de entrenamiento y reducir el sobreajuste." },
+  { frente: "¿Qué aportó la arquitectura Transformer al procesamiento de texto?", reverso: "El mecanismo de atención, que relaciona palabras a cualquier distancia en paralelo sin depender de recurrencia secuencial." },
+  { frente: "¿Por qué nunca se aplica data augmentation antes de separar train y test?", reverso: "Porque variaciones de una misma imagen acabarían en ambos conjuntos, causando fuga de datos." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="fast.ai" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://course.fast.ai/">
+  Practical Deep Learning for Coders — Curso gratuito enfocado en resolver problemas reales de visión, texto y datos tabulares con PyTorch.
+</Recurso>

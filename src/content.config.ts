@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { indiceMateria, leccionMateria, leccionRuta, noticia, recurso } from './lib/esquemas';
+import { indiceMateria, leccionMateria, leccionRuta, noticia, recurso, terminoGlosario } from './lib/esquemas';
 
 const materias = defineCollection({
   loader: glob({ base: './src/content/materias', pattern: '*/*.mdx' }),
@@ -23,4 +23,9 @@ const noticias = defineCollection({
   schema: z.object({ noticias: z.array(noticia) }),
 });
 
-export const collections = { materias, ruta, recursos, noticias };
+const glosario = defineCollection({
+  loader: file('./src/content/glosario.json'),
+  schema: terminoGlosario,
+});
+
+export const collections = { materias, ruta, recursos, noticias, glosario };

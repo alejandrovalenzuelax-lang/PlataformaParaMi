@@ -1,0 +1,105 @@
+---
+titulo: Sistemas operativos por dentro
+ruta: fundamentos
+orden: 14
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Distinguir entre procesos, hilos y memoria virtual administrados por el núcleo del sistema operativo.
+  - Explicar cómo el planificador reparte el tiempo de CPU y por qué ocurren condiciones de carrera.
+  - Relacionar permisos, descriptores de archivo e inodos con el trabajo diario en la terminal.
+fuentes:
+  - titulo: The Missing Semester of Your CS Education
+    autor: MIT CSAIL
+    url: https://missing.csail.mit.edu/
+---
+
+Cuando abres tu navegador, un editor de código y un servidor local al mismo tiempo en una computadora con pocos núcleos, parece que todo corre en paralelo sin chocarse ni leer la memoria del vecino. Esa ilusión controlada es el trabajo del **sistema operativo** (SO).
+
+## El núcleo, los procesos y los hilos
+
+El **núcleo** (*kernel*) es el único programa con privilegios completos sobre el hardware. El resto de las aplicaciones corre en **modo usuario** y pide servicios al núcleo (leer un archivo, abrir un socket, reservar memoria) mediante **llamadas al sistema** (*syscalls*).
+
+- **Proceso:** instancia de un programa en ejecución con su propio espacio de memoria aislado, tabla de archivos abiertos e identificador (`PID`). Si un proceso falla, el aislamiento evita que tumbe a los demás.
+- **Hilo (*thread*):** unidad de ejecución dentro de un proceso. Los hilos de un mismo proceso **comparten memoria**, lo que hace la comunicación rápida pero introduce **condiciones de carrera** si dos hilos modifican el mismo dato sin sincronización (*mutex* o semáforos).
+
+## Memoria virtual y aislamiento
+
+Ningún programa moderno escribe directamente en direcciones físicas de RAM. El SO y la unidad de manejo de memoria (MMU) le asignan a cada proceso un espacio de **memoria virtual** dividido en páginas. Eso permite:
+
+1. Que dos procesos usen la misma dirección virtual sin sobrescribirse entre sí.
+2. Proteger páginas de código como solo lectura y evitar ejecución accidental de datos.
+3. Mover páginas poco usadas al disco (*swap*) cuando la RAM se llena.
+
+## Sistema de archivos y descriptores
+
+En sistemas tipo Unix/Linux, «todo es un archivo»: archivos regulares, directorios, tuberías y sockets se manipulan mediante **descriptores de archivo** (`0` entrada estándar, `1` salida estándar, `2` error estándar). Cada archivo en disco tiene un **inodo** que guarda metadatos (dueño, permisos, tamaño, bloques en disco), mientras que el directorio solo asocia nombres con números de inodo.
+
+<Video youtube="26QPDBe-NB8" inicio="0:00" fin="13:35" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Los hilos tienen espacios de memoria completamente separados por defecto",
+    "Los hilos de un mismo proceso comparten espacio de memoria, mientras que los procesos están aislados",
+    "Un proceso nunca puede crear más de un hilo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Al contrario: el aislamiento de memoria es característico de los procesos.",
+    "Correcto: compartir memoria agiliza el trabajo entre hilos, pero exige sincronización para evitar errores.",
+    "Un solo proceso puede lanzar decenas o cientos de hilos concurrentes.",
+  ]}
+>
+  ¿Cuál es la diferencia fundamental entre un proceso y un hilo dentro del mismo proceso?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Duplicar físicamente la RAM instalada",
+    "Dar a cada proceso un espacio de direcciones aislado y traducirlo a RAM física",
+    "Eliminar la necesidad de memoria caché en el CPU",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La memoria virtual no crea hardware físico; administra y virtualiza el existente.",
+    "Correcto: aísla procesos, aplica permisos por página y permite administrar mejor la memoria disponible.",
+    "La caché sigue siendo indispensable; de hecho, la TLB acelera la traducción de memoria virtual.",
+  ]}
+>
+  ¿Qué problema principal resuelve la memoria virtual?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando un hilo corre más rápido que el reloj del CPU",
+    "Cuando el resultado depende del orden no determinista en que dos hilos leen y escriben un recurso compartido",
+    "Cuando un archivo excede el tamaño del disco",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ningún hilo puede superar la frecuencia del procesador.",
+    "Correcto: sin exclusión mutua (como un mutex), lecturas y escrituras entrelazadas corrompen el estado.",
+    "Eso es un error de espacio insuficiente, no una condición de carrera.",
+  ]}
+>
+  ¿Qué es una condición de carrera en programación concurrente?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es una llamada al sistema (syscall)?", reverso: "El mecanismo controlado con el que un programa en modo usuario pide al núcleo una operación privilegiada (E/S, red, memoria)." },
+  { frente: "¿Por qué fallar en un proceso no suele tumbar a otros procesos?", reverso: "Porque la memoria virtual aísla el espacio de direcciones de cada proceso." },
+  { frente: "¿Qué comparten los hilos de un mismo proceso?", reverso: "El espacio de direcciones de memoria y los descriptores de archivos abiertos, pero cada uno tiene su propia pila y registros." },
+  { frente: "¿Para qué sirve un mutex?", reverso: "Para garantizar exclusión mutua y que solo un hilo a la vez modifique un recurso compartido." },
+  { frente: "¿Qué guarda un inodo en Unix/Linux?", reverso: "Metadatos del archivo (permisos, dueño, fechas, tamaño y apuntadores a los bloques de datos)." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="MIT CSAIL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://missing.csail.mit.edu/">
+  The Missing Semester of Your CS Education — Clases prácticas sobre shell, procesos, señales, permisos y herramientas de sistemas.
+</Recurso>
