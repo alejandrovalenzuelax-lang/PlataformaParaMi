@@ -276,7 +276,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** `fuentes.json` y `docs/FUENTES-NOTICIAS.md` suman una categoría `mexico-mundo` (política, economía y sociedad de México y del mundo) con al menos 10 fuentes en español de líneas editoriales distintas (medios nacionales de México de varias tendencias, públicos internacionales en español y al menos un verificador de datos). Cada feed se comprueba con `npm run noticias -- --sin-guardar` antes de agregarlo; nada de medios de pago con muro total ni sitios de clickbait. La tabla documenta la línea editorial de cada fuente citando una referencia pública, sin calificarla. Se descartan columnas y piezas de opinión (filtro por sección, URL o palabras como "opinión", "columna", "editorial").
 
 ### G-44 · Contraste de fuentes por noticia
-- **Estado:** pendiente · Claude · depende de G-43
+- **Estado:** en revisión · Claude · depende de G-43
 - **Hecho cuando:** el recolector agrupa las notas que hablan del mismo hecho (misma ventana de 48 h, similitud de título y entidades) y cada grupo guarda, en un JSON validado con Zod:
   - **Qué se sabe:** hechos en los que coinciden al menos dos fuentes, cada uno atribuido ("según A y B").
   - **En qué difieren:** cifras, causas, versiones o contexto que cambian de una fuente a otra, con quién dice qué.

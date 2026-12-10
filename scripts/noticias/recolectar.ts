@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'astro/zod';
 import { noticia } from '../../src/lib/esquemas.ts';
-import { agrupar, coinciden, extraerNoticias, ordenar } from '../../src/lib/noticias.ts';
+import { agrupar, coinciden, entidadesFrecuentes, extraerNoticias, mismoHecho, ordenar } from '../../src/lib/noticias.ts';
 import type { Entrada, Fuente, Noticia } from '../../src/lib/noticias.ts';
+import { armarContrastes, conocidosDe } from './contraste.ts';
 import { completarImagenes } from './imagen.ts';
 import { descargarTexto } from './red.ts';
 import { resumir } from './resumen.ts';
@@ -80,18 +81,25 @@ async function ejecutar() {
   if (!correctos.length) throw new Error('No se pudo leer ninguna fuente.');
 
   const { hoy, actuales, publicadas } = await leerPublicadas(ahora);
-  const entradas = agrupar(correctos.flat().sort(ordenar), publicadas);
+  const crudas = correctos.flat().sort(ordenar);
+  // Mismo hecho en varias fuentes (G-44): sin contar las entidades que aparecen en muchas notas.
+  const frecuentes = entidadesFrecuentes([...crudas, ...actuales]);
+  const entradas = agrupar(crudas, publicadas, (a, b) => mismoHecho(a, b, frecuentes));
   const nuevas = entradas.filter((entrada) => !actuales.some((nota) =>
     coinciden(nota, entrada) || nota.tambien_en.some(({ url }) => url === entrada.url)
       || entrada.tambien_en.some(({ url }) => url === nota.url),
   ));
   // Las entradas son los mismos objetos en `nuevas` y `entradas`: la imagen llega también a las alternativas.
   await completarImagenes(nuevas, fuentes);
-  const nuevasResumidas = await resumir(nuevas, sinGuardar ? undefined : process.env.GEMINI_API_KEY);
+  const llave = sinGuardar ? undefined : process.env.GEMINI_API_KEY;
+  const nuevasResumidas = await resumir(nuevas, llave);
   const alternativas = entradas.map(({ descripcion, ...entrada }) => ({ ...entrada, resumen: descripcion }));
-  const noticias = agrupar([...actuales, ...nuevasResumidas, ...alternativas])
+  const agrupadas = agrupar([...actuales, ...nuevasResumidas, ...alternativas], [], (a, b) => mismoHecho(a, b, frecuentes))
     .filter((entrada) => Date.parse(entrada.fecha) >= ahora.getTime() - 3 * milisegundosDia)
     .sort(ordenar);
+  const noticias = await armarContrastes(agrupadas, conocidosDe([...crudas, ...entradas], actuales), llave);
+  const conVariasFuentes = noticias.filter(({ contraste }) => (contraste?.como_lo_cuenta.length ?? 0) > 1);
+  console.log(`${conVariasFuentes.length} grupos con varias fuentes, ${conVariasFuentes.filter(({ contraste }) => contraste?.estado).length} con contraste.`);
 
   console.log(`${correctos.length}/${fuentes.length} fuentes leídas. ${nuevas.length} notas nuevas, ${noticias.length} en el lote de hoy.`);
   if (sinGuardar) return;

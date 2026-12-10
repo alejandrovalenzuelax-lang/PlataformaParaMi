@@ -13,9 +13,15 @@ export type Fuente = {
 };
 export type Entrada = Omit<Noticia, 'resumen'> & { descripcion: string };
 export type Imagen = NonNullable<Noticia['imagen']>;
+export type Contraste = NonNullable<Noticia['contraste']>;
 
 const hora = 60 * 60 * 1000;
 const palabrasVacias = new Set(['de', 'el', 'la', 'los', 'las', 'un', 'una', 'the', 'a', 'an', 'and', 'y', 'for', 'para']);
+// Para comparar hechos: además de las anteriores, artículos, preposiciones y verbos de relleno.
+const relleno = new Set([...palabrasVacias, 'del', 'al', 'en', 'con', 'por', 'que', 'se', 'su', 'sus', 'es', 'son', 'lo', 'le',
+  'les', 'como', 'mas', 'pero', 'sin', 'sobre', 'tras', 'ante', 'entre', 'hasta', 'desde', 'este', 'esta', 'estos', 'estas',
+  'ese', 'esa', 'of', 'to', 'in', 'on', 'at', 'by', 'with', 'from', 'is', 'are', 'was', 'its', 'it', 'as', 'new', 'nuevo',
+  'nueva', 'asi', 'cuando', 'donde', 'quien', 'que', 'cual', 'muy', 'ya', 'no', 'si', 'ha', 'han', 'fue', 'ser', 'hay']);
 const rastreador = /^(utm_.+|at_(campaign|medium|link_id|ptr_name|custom\d*)|maca|fbclid|gclid|dclid|mc_cid|mc_eid|igshid)$/i;
 
 export function textoPlano(html: string) {
@@ -164,16 +170,67 @@ export function coinciden(a: Identidad, b: Identidad) {
   return comunes >= 4 && comunes / (izquierda.size + derecha.size - comunes) >= 0.75;
 }
 
+function textoDe(nota: { titulo: string; descripcion?: string; resumen?: string }) {
+  return `${nota.titulo} ${nota.descripcion ?? nota.resumen ?? ''}`;
+}
+
+/** Nombres propios, siglas y cifras del título y la descripción, normalizados. */
+export function entidades(texto: string) {
+  const encontradas = new Set<string>();
+  for (const [palabra] of texto.matchAll(/\p{Lu}[\p{L}\p{M}]+|\d[\d.,]*\d%?|\d+%/gu)) {
+    const limpia = normalizar(palabra);
+    if (limpia.length > 1 && !relleno.has(limpia)) encontradas.add(limpia);
+  }
+  return encontradas;
+}
+
+/** Entidades que aparecen en muchas notas del lote (México, Gobierno, 2026…): no sirven para distinguir hechos. */
+export function entidadesFrecuentes(notas: { titulo: string; descripcion?: string; resumen?: string }[], proporcion = 0.2) {
+  const cuenta = new Map<string, number>();
+  for (const nota of notas) for (const entidad of entidades(textoDe(nota))) cuenta.set(entidad, (cuenta.get(entidad) ?? 0) + 1);
+  const tope = Math.max(5, Math.ceil(notas.length * proporcion));
+  return new Set([...cuenta].filter(([, veces]) => veces >= tope).map(([entidad]) => entidad));
+}
+
+function terminos(titulo: string) {
+  return new Set(normalizar(titulo).split(' ').filter((palabra) => palabra.length > 2 && !relleno.has(palabra)));
+}
+
+type Comparable = Identidad & { descripcion?: string; resumen?: string };
+
+/**
+ * Mismo hecho contado por fuentes distintas (G-44): en 48 h, con al menos dos entidades en común
+ * que no sean de las frecuentes y parecido en el título (menos parecido si comparten cuatro o más).
+ */
+export function mismoHecho(a: Comparable, b: Comparable, frecuentes: Set<string> = new Set()) {
+  if (coinciden(a, b)) return true;
+  if (Math.abs(Date.parse(a.fecha) - Date.parse(b.fecha)) > 48 * hora) return false;
+
+  const derecha = entidades(textoDe(b));
+  const comunes = [...entidades(textoDe(a))].filter((entidad) => derecha.has(entidad) && !frecuentes.has(entidad)).length;
+  if (comunes < 2) return false;
+
+  const izquierda = terminos(a.titulo);
+  const otros = terminos(b.titulo);
+  const enComun = [...izquierda].filter((termino) => otros.has(termino)).length;
+  const parecido = enComun / (izquierda.size + otros.size - enComun || 1);
+  return parecido >= 0.12 || (comunes >= 4 && parecido > 0);
+}
+
 export function ordenar(a: Noticia | Entrada, b: Noticia | Entrada) {
   return b.relevancia - a.relevancia || b.fecha.localeCompare(a.fecha) || a.url.localeCompare(b.url);
 }
 
 type Agrupable = Pick<Noticia, 'url' | 'titulo' | 'fecha' | 'fuente' | 'tambien_en'>;
-export function agrupar<T extends Agrupable>(entradas: T[], publicadas: Noticia[] = []) {
+export function agrupar<T extends Agrupable>(
+  entradas: T[],
+  publicadas: Noticia[] = [],
+  mismo: (a: T, b: T) => boolean = coinciden,
+) {
   const agrupadas: T[] = [];
   for (const entrada of entradas) {
     if (publicadas.some((nota) => coinciden(nota, entrada) || nota.tambien_en.some(({ url }) => url === entrada.url))) continue;
-    const repetida = agrupadas.find((nota) => coinciden(nota, entrada) || nota.tambien_en.some(({ url }) => url === entrada.url)
+    const repetida = agrupadas.find((nota) => mismo(nota, entrada) || nota.tambien_en.some(({ url }) => url === entrada.url)
       || entrada.tambien_en.some(({ url }) => url === nota.url));
     if (!repetida) {
       agrupadas.push({ ...entrada, tambien_en: [...entrada.tambien_en] });

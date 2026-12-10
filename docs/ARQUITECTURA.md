@@ -74,16 +74,26 @@ cron cada 6 h ─▶ scripts/noticias/recolectar.ts
       y toma la imagen que publica la fuente (media:content, media:thumbnail,
       enclosure o, como último recurso, og:image de la nota con 6 s y 256 KB de tope)
    4. filtra: últimas 72 h, palabras de clickbait, temas fuera de interés
-   5. agrupa duplicados (URL canónica + títulos parecidos)
+   5. agrupa el mismo hecho contado por varias fuentes (URL canónica, títulos
+      parecidos o nombres propios y cifras en común, en 48 h)
    6. resume en español:
         - si existe el secreto GEMINI_API_KEY: resumen de 2-3 líneas a partir
           del título y la descripción del feed (nunca del artículo completo)
         - si no, o si falla: recorte limpio de la descripción del feed
    7. clasifica en categoría y calcula relevancia
+   7b. contraste de fuentes por grupo (G-44, ver abajo)
    8. escribe src/content/noticias/<fecha>.json (se conservan 30 días)
    9. commit del bot ─▶ Cloudflare Pages vuelve a compilar
 ```
 Reglas: nunca se guarda el artículo completo; el resumen es propio y corto; cada tarjeta lleva fuente, fecha y enlace. El texto del feed es **dato no confiable**: se muestra como texto plano y nunca se usa como instrucción para el modelo (el prompt lo envuelve como contenido a resumir).
+
+### Contraste de fuentes (G-44)
+Cada grupo guarda en `contraste` (esquema `contraste` de `src/lib/esquemas.ts`):
+- **Cómo lo cuenta cada fuente:** su propio título, con enlace. Lo arma el recolector sin modelo (`src/lib/contraste.ts`).
+- **Qué se sabe** (lo que dicen al menos dos fuentes, con sus nombres), **en qué difieren** (con qué dice cada una), **qué no está confirmado** (con su fuente), **estado** (`coinciden`, `difieren`, `se contradicen`) y **para pensar** (una o dos preguntas abiertas). Lo escribe Gemini (`contrastar` en `scripts/noticias/resumen.ts`) en una sola llamada por corrida, hasta 8 grupos, con salida JSON estricta.
+- Con una sola fuente el estado es `una sola fuente` y no se llama al modelo. Sin `GEMINI_API_KEY`, o si la respuesta falla, el grupo queda solo con "cómo lo cuenta cada fuente". Que no haya conclusión es un resultado válido.
+- **Neutralidad.** Las reglas van en el prompt y en `src/lib/neutralidad.ts`, que revisa cada respuesta antes de guardarla: atribución a fuentes del grupo, estado coherente con las diferencias, espacio proporcional entre versiones, preguntas que no sugieren respuesta, y sin adjetivos valorativos, verbos cargados ("admitió", "reconoció"), conclusiones propias ni enlaces. Si un análisis rompe una regla, se descarta entero y queda en el registro del job.
+- Un análisis se reutiliza mientras el grupo tenga las mismas fuentes; si llega otra, se rehace. La imagen del grupo es la de la fuente con el extracto más largo.
 
 ## 6. Datos personales en el navegador
 | Almacén (IndexedDB) | Guarda |
