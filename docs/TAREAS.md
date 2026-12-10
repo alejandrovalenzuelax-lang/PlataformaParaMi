@@ -271,6 +271,10 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de G-35 a G-39
 - **Hecho cuando:** cada materia de los bloques 4 y 5 con su proyecto final paso a paso, criterios de evaluación y al menos 20 `<Pregunta>` para `/practicar/<materia>`.
 
+### G-42 · Limpieza de contenido, enlaces y videos comprobados
+- **Estado:** en revisión
+- **Hecho cuando:** sin marcas `{/* VERIFICAR: … */}` pendientes en `src/content/`, enlaces externos comprobados (C-02) y todos los `<Video>` verificados vía oEmbed con tabla en el PR.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
