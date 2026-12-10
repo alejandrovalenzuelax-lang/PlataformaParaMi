@@ -1,0 +1,110 @@
+---
+titulo: "Gestión de pruebas y automatización en CI"
+materia: FA06
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Redactar un plan de pruebas conciso con alcance, riesgos, entornos y criterios de salida."
+  - "Escribir reportes de defectos reproducibles que permitan corregir el problema sin idas y vueltas."
+  - "Automatizar la ejecución completa de pruebas en GitHub Actions como compuerta obligatoria de cada Pull Request."
+fuentes:
+  - titulo: "Documentación de GitHub Actions"
+    autor: "GitHub"
+    url: https://docs.github.com/es/actions
+---
+
+De poco sirve tener una suite brillante si solo corre cuando alguien se acuerda antes de entregar. La **gestión de pruebas** convierte la calidad en un hábito repetible: qué se prueba, cómo se reporta lo que falla y cómo la CI protege la rama principal.
+
+## Plan de pruebas ligero pero claro
+
+Incluso en proyectos pequeños o escolares, un buen plan de pruebas cabe en una página y responde cinco preguntas:
+
+1. **Alcance:** qué módulos y flujos críticos sí entran y qué queda fuera.
+2. **Riesgos:** dónde dolería más un fallo (pagos, autenticación, pérdida de datos del usuario).
+3. **Estrategia:** qué se valida con pruebas unitarias, qué con integración y qué con E2E.
+4. **Entorno y datos:** navegadores, versión de Node/Python y datos ficticios usados.
+5. **Criterios de salida:** por ejemplo, `npm run check` en verde, presupuesto de JS cumplido y cero defectos críticos abiertos.
+
+## Cómo reportar un defecto que sí se puede arreglar
+
+Un reporte vago como «la página de examen no sirve» hace perder horas. Un buen reporte de defecto incluye:
+
+- **Título específico:** «Al pulsar 5 preguntas en `/practicar/fp27/`, el contador no actualiza si el examen tiene 15 preguntas».
+- **Pasos mínimos para reproducir:** lista numerada exacta.
+- **Resultado esperado frente a resultado actual.**
+- **Entorno y evidencia:** navegador, tamaño de pantalla, captura o registro de consola.
+- **Severidad y prioridad:** cuánto daña al usuario (severidad) y qué tan pronto debe arreglarse (prioridad).
+
+## Automatización en GitHub Actions
+
+Conectar `npm run check` en `.github/workflows/ci.yml` hace que cada PR ejecute tipos, pruebas unitarias, compilación, Playwright, accesibilidad, presupuesto de JS y comprobación de enlaces automáticamente antes de permitir el merge.
+
+<Video youtube="R8_veQiYBjI" inicio="0:00" fin="14:00" titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker" canal="TechWorld with Nana (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "«El formulario falló ayer en mi compu»",
+    "Pasos exactos para reproducir, resultado esperado, resultado actual, entorno y evidencia",
+    "Solo el nombre del desarrollador que escribió el archivo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Sin pasos ni resultado esperado, nadie puede reproducir ni confirmar si la corrección funcionó.",
+    "Correcto: un reporte reproducible acelera el diagnóstico y permite crear una prueba de regresión.",
+    "Los reportes se enfocan en el defecto técnico, nunca en culpar personas.",
+  ]}
+>
+  ¿Qué información hace accionable a un reporte de defecto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Son sinónimos exactos",
+    "Severidad mide el impacto técnico o en el usuario; prioridad indica el orden de urgencia para corregirlo",
+    "Prioridad la define siempre el navegador",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Por ejemplo, una falta de ortografía en la portada tiene severidad baja pero prioridad alta antes de un lanzamiento.",
+    "Correcto: separar impacto de urgencia ayuda al equipo a ordenar el backlog con criterio.",
+    "La prioridad es una decisión del equipo o responsable del producto.",
+  ]}
+>
+  ¿Cómo se diferencian severidad y prioridad en un reporte de defecto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ejecutar pruebas solo una vez al mes de forma manual",
+    "Ejecutar automáticamente tipos, unitarias, E2E y auditorías en cada Pull Request mediante CI",
+    "Desactivar las pruebas que fallen para poder integrar el código",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Esperar un mes acumula decenas de cambios y hace muy difícil aislar qué rompió qué.",
+    "Correcto: cada cambio se valida en un entorno limpio antes de entrar a main.",
+    "Ocultar pruebas rojas destruye la confianza en la suite.",
+  ]}
+>
+  ¿Qué práctica mantiene sana la rama principal de un repositorio?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué cinco elementos esenciales lleva un reporte de defecto?", reverso: "Título claro, pasos mínimos para reproducir, resultado esperado, resultado actual y entorno/evidencia." },
+  { frente: "¿Qué diferencia a severidad de prioridad?", reverso: "Severidad es el impacto del defecto; prioridad es qué tan pronto el equipo decide corregirlo." },
+  { frente: "¿Qué es una prueba de regresión?", reverso: "Una prueba que se agrega tras corregir un defecto para asegurar que ese mismo fallo nunca regrese." },
+  { frente: "¿Qué define un criterio de salida en un plan de pruebas?", reverso: "Las condiciones objetivas (pruebas en verde, cobertura, sin fallos críticos) necesarias para liberar." },
+  { frente: "¿Qué ventaja da correr las pruebas en GitHub Actions en cada PR?", reverso: "Garantiza verificación automática, objetiva y en un entorno limpio antes de integrar cambios." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="GitHub" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://docs.github.com/es/actions">
+  Documentación de GitHub Actions — Automatiza suites de pruebas y controles de calidad en cada PR.
+</Recurso>

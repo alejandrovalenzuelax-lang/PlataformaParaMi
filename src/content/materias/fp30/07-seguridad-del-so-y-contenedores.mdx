@@ -1,0 +1,103 @@
+---
+titulo: "Seguridad del sistema operativo, permisos y contenedores"
+materia: FP30
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Interpretar y aplicar permisos de archivos en Unix/Linux (usuario, grupo, otros; rwx y octal)."
+  - "Aplicar el principio de mínimo privilegio evitando ejecutar servicios cotidianos como root."
+  - "Explicar cómo los contenedores Linux aíslan procesos usando namespaces y cgroups del mismo núcleo."
+fuentes:
+  - titulo: "The Missing Semester of Your CS Education"
+    autor: "MIT CSAIL"
+    url: https://missing.csail.mit.edu/
+---
+
+Cuando ejecutas una aplicación web como `root`, cualquier vulnerabilidad dentro de esa app entrega automáticamente control total de la máquina. El sistema operativo ofrece mecanismos nativos de aislamiento —usuarios, permisos y contenedores— que contienen el daño si algo sale mal.
+
+## Usuarios y permisos en Linux (`rwx`)
+
+Cada archivo y directorio tiene un **dueño**, un **grupo** y tres tríos de permisos (`lectura r=4`, `escritura w=2`, `ejecución x=1`) para dueño, grupo y otros:
+
+- `600` (`rw-------`): solo el dueño lee y escribe (ideal para llaves privadas SSH o `.env`).
+- `644` (`rw-r--r--`): el dueño edita y los demás solo leen (archivos estáticos).
+- `755` (`rwxr-xr-x`): ejecutable o directorio accesible por todos, modificable solo por el dueño.
+
+Un servicio de producción debe correr con su propio usuario sin privilegios y **nunca** con `chmod 777`.
+
+## Contenedores: `namespaces` y `cgroups`
+
+A diferencia de una máquina virtual completa (que emula hardware y ejecuta su propio sistema operativo entero), un **contenedor** en Linux comparte el **núcleo del anfitrión** y aísla un proceso combinando dos funciones del kernel:
+
+- **Namespaces:** dan al proceso su propia vista aislada de `PID`s, sistema de archivos, red y usuarios.
+- **cgroups (grupos de control):** limitan cuánta CPU, RAM y E/S puede consumir el contenedor para que no ahogue al resto del servidor.
+
+<Video youtube="pVzRTmdd9j0" inicio="0:00" fin="5:30" titulo="What is an Operating System as Fast As Possible" canal="Techquickie (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Todos los usuarios pueden leer, escribir y ejecutar el archivo",
+    "Solo el dueño puede leer y escribir; grupo y otros no tienen ningún permiso",
+    "Nadie puede leer el archivo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso sería 777, una práctica insegura.",
+    "Correcto: 6 = 4(r) + 2(w) para el dueño, 0 para grupo y 0 para otros; ideal para llaves privadas.",
+    "El dueño sí tiene permisos de lectura y escritura.",
+  ]}
+>
+  ¿Qué significa el permiso octal `600` sobre un archivo en Linux?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Los contenedores comparten el núcleo del sistema operativo anfitrión y usan namespaces y cgroups; las VMs ejecutan un SO completo propio",
+    "Los contenedores no pueden correr en Linux",
+    "Las máquinas virtuales no pueden ejecutar servidores web",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: por eso los contenedores arrancan en milisegundos y consumen menos memoria, aunque dependen de mantener seguro el núcleo compartido.",
+    "Linux es precisamente el hogar nativo de namespaces y cgroups.",
+    "Las VMs ejecutan cualquier servidor web sin problema.",
+  ]}
+>
+  ¿Cuál es la diferencia arquitectónica principal entre un contenedor y una máquina virtual?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aislar las tablas de procesos (PID)",
+    "Limitar el consumo máximo de CPU, memoria RAM y E/S que puede usar un contenedor",
+    "Traducir nombres de dominio DNS",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El aislamiento de vista de PIDs corresponde a los namespaces.",
+    "Correcto: cgroups evita que un proceso con fuga de memoria tumbe a toda la máquina anfitriona.",
+    "La resolución DNS no es función de cgroups.",
+  ]}
+>
+  ¿Para qué sirven los cgroups en contenedores Linux?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué valen r, w y x en notación octal de permisos Linux?", reverso: "Lectura (r) = 4, escritura (w) = 2, ejecución (x) = 1." },
+  { frente: "¿Por qué nunca se debe usar chmod 777 para arreglar un error de permisos?", reverso: "Porque otorga escritura y ejecución a cualquier usuario del sistema, rompiendo el mínimo privilegio." },
+  { frente: "¿Qué función cumplen los namespaces en contenedores Linux?", reverso: "Aíslan la vista de procesos, red, sistema de archivos y usuarios que percibe un contenedor." },
+  { frente: "¿Qué función cumplen los cgroups en contenedores Linux?", reverso: "Limitan y miden el uso de recursos físicos (CPU, RAM, E/S) de un grupo de procesos." },
+  { frente: "¿Por qué un servicio web en contenedor debe correr como usuario no-root?", reverso: "Para reducir el impacto y dificultar un escape de contenedor si la aplicación sufre una vulnerabilidad." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="MIT CSAIL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://missing.csail.mit.edu/">
+  The Missing Semester — Aprende permisos, usuarios, procesos y herramientas de línea de comandos en Linux.
+</Recurso>

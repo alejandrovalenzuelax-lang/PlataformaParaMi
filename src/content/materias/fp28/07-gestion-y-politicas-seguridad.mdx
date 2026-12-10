@@ -1,0 +1,102 @@
+---
+titulo: "Gestión de seguridad, políticas e ISO/IEC 27001"
+materia: FP28
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Comprender por qué la seguridad requiere políticas claras, responsables y mejora continua, no solo herramientas."
+  - "Aplicar un análisis de riesgos sencillo (activo, amenaza, probabilidad, impacto y tratamiento)."
+  - "Explicar el propósito de un Sistema de Gestión de Seguridad de la Información (SGSI) según ISO/IEC 27001."
+fuentes:
+  - titulo: "NIST CSRC Glossary"
+    autor: "NIST"
+    url: https://csrc.nist.gov/glossary
+---
+
+Comprar herramientas caras sin políticas ni responsables suele terminar en alertas que nadie lee y excepciones que nadie revoca. La **gestión de seguridad** alinea personas, procesos y tecnología en un ciclo continuo.
+
+## Políticas y análisis de riesgos
+
+Una política de seguridad útil es breve, concreta y verificable (por ejemplo: «todo repositorio corporativo usa MFA obligatoria, revisión de PR y escaneo de secretos en CI»). Para decidir dónde invertir tiempo y dinero, se realiza un **análisis de riesgos**:
+
+1. **Identificar activos** críticos (datos de clientes, código fuente, credenciales).
+2. **Evaluar amenazas y vulnerabilidades** asignando probabilidad e impacto.
+3. **Elegir tratamiento del riesgo:**
+   - **Mitigar:** aplicar controles técnicos o de proceso (MFA, cifrado, respaldos).
+   - **Evitar:** dejar de recolectar datos innecesarios que generan riesgo sin aportar valor.
+   - **Transferir:** compartir parte del impacto financiero (por ejemplo, pólizas o contratos con proveedores).
+   - **Aceptar:** documentar explícitamente un riesgo residual bajo cuando mitigarlo cuesta más que el daño posible.
+
+## ISO/IEC 27001 en términos generales
+
+**ISO/IEC 27001** es el estándar internacional de referencia para un **Sistema de Gestión de Seguridad de la Información (SGSI)**. No impone una marca de software: pide un ciclo continuo de **Planificar, Hacer, Verificar y Actuar (PHVA)** —evaluar riesgos, aplicar controles proporcionales, auditar su eficacia y corregir desviaciones.
+
+<Video youtube="bPVaOlJ6ln0" inicio="8:00" fin="12:30" titulo="Cybersecurity: Crash Course Computer Science #31" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Mitigar el riesgo",
+    "Evitar el riesgo",
+    "Ignorar el riesgo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Mitigar sería conservar el dato y añadir controles para protegerlo.",
+    "Correcto: si no recolectas ni almacenas un dato sensible innecesario, eliminas por completo el riesgo de filtrarlo.",
+    "Ignorar no es una estrategia válida de gestión.",
+  ]}
+>
+  Una app educativa decide no pedir ni guardar números de teléfono porque no los necesita para funcionar. ¿Qué tratamiento del riesgo está aplicando?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un antivirus comercial obligatorio para empresas",
+    "Un estándar internacional para establecer, operar, auditar y mejorar un Sistema de Gestión de Seguridad de la Información (SGSI)",
+    "Un lenguaje de programación para firewalls",
+  ]}
+  correcta={1}
+  explicacion={[
+    "ISO/IEC 27001 es agnóstico de herramientas y proveedores.",
+    "Correcto: se centra en gestión basada en riesgos y mejora continua.",
+    "No es un lenguaje de programación.",
+  ]}
+>
+  ¿Qué es ISO/IEC 27001?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque una política de 100 páginas que nadie entiende ni se verifica no cambia el comportamiento diario",
+    "Porque las leyes prohíben escribir políticas de más de una página",
+    "Porque la seguridad solo depende del hardware",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: políticas claras, realistas y respaldadas por controles técnicos (como MFA y CI) sí se cumplen.",
+    "No existe tal prohibición legal; el motivo es operativo y humano.",
+    "La seguridad combina personas, procesos y tecnología.",
+  ]}
+>
+  ¿Por qué conviene que las políticas de seguridad sean concretas y verificables?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Cuáles son las cuatro opciones clásicas para tratar un riesgo?", reverso: "Mitigar, evitar, transferir o aceptar (documentando el riesgo residual)." },
+  { frente: "¿Qué es un SGSI?", reverso: "Un Sistema de Gestión de Seguridad de la Información que coordina políticas, riesgos, controles y auditorías de forma continua." },
+  { frente: "¿Qué ciclo de mejora continua utiliza ISO/IEC 27001?", reverso: "PHVA: Planificar, Hacer, Verificar y Actuar." },
+  { frente: "¿Qué es el riesgo residual?", reverso: "El nivel de riesgo que permanece después de haber aplicado los controles seleccionados." },
+  { frente: "¿Por qué la minimización de datos es también una medida de seguridad?", reverso: "Porque evita el riesgo: los datos que no recolectas no pueden filtrarse ni comprometerse." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Referencia" proveedor="NIST" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://csrc.nist.gov/glossary">
+  NIST CSRC Glossary — Referencia de términos de gestión de riesgos, políticas y controles de seguridad.
+</Recurso>

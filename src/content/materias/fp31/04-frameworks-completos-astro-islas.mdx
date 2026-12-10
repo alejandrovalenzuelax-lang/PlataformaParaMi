@@ -1,0 +1,98 @@
+---
+titulo: "Frameworks completos: Astro, islas y caso PlataformaParaMi"
+materia: FP31
+orden: 4
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Analizar la arquitectura real de PlataformaParaMi: colecciones de contenido MDX, compilación estática e islas de React."
+  - "Elegir la directiva de hidratación adecuada (client:load, client:visible, client:idle) según visibilidad y costo."
+  - "Comparar cuándo conviene Astro (contenido + islas) frente a Next.js (apps muy dinámicas con SSR)."
+fuentes:
+  - titulo: "Astro · Getting Started"
+    autor: "Equipo de Astro"
+    url: https://docs.astro.build/en/getting-started/
+---
+
+Estás leyendo una aplicación real construida con **Astro** y **React**. Cada decisión de `astro.config.mjs` y `src/content.config.ts` en este repositorio existe para lograr páginas rápidas en celular, seguras bajo CSP estricta y fáciles de mantener.
+
+## Cómo funciona PlataformaParaMi por dentro
+
+1. **Colecciones tipadas (`src/content.config.ts`):** las lecciones en MDX, los recursos y el glosario se validan en el *build* con Zod (`src/lib/esquemas.ts`). Si falta un objetivo o una URL está mal formada, el sitio ni siquiera compila.
+2. **Cero JS por defecto en el contenido:** el texto de la lección, el código resaltado con Prism y las tablas se compilan a HTML estático puro.
+3. **Islas de React selectivas:** cuando una lección necesita un simulador (como `DisenadorCasosPrueba` o `PlanificadorProcesos`), se monta con `client:visible`: el navegador **no descarga ni ejecuta** ese JavaScript hasta que el lector se desplaza cerca del simulador.
+
+## Directivas de hidratación en Astro
+
+- **`client:load`:** hidrata al instante al abrir la página (útil en páginas cuya función principal es el control interactivo, como `/practicar/` o `/glosario/`).
+- **`client:visible`:** hidrata solo cuando el componente entra en pantalla (estándar obligatorio en los interactivos dentro de lecciones).
+- **Sin directiva `client:*`:** solo genera HTML estático en compilación (0 KB de JS en el cliente).
+
+<Video youtube="dsTXcSeAZq8" inicio="0:00" fin="2:30" titulo="Astro in 100 Seconds" canal="Fireship (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Carga el JavaScript del componente al abrir la página aunque esté al final del documento",
+    "Difiere la descarga e hidratación del componente hasta que el usuario se acerca a él al desplazarse",
+    "Convierte el componente en una imagen PNG",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso es lo que hace client:load.",
+    "Correcto: client:visible mantiene liviana la carga inicial de cada lección.",
+    "Renderiza HTML real y luego hidrata React cuando se vuelve visible.",
+  ]}
+>
+  ¿Qué hace la directiva `client:visible` de Astro en una isla de React?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que Astro valida el frontmatter de cada archivo MDX contra un esquema Zod en tiempo de compilación",
+    "Que cada lección se guarda en una base de datos SQL externa",
+    "Que no se pueden usar componentes dentro de Markdown",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: atrapar errores de esquema en compilación impide publicar lecciones rotas.",
+    "Las colecciones leen archivos locales del repositorio durante el build estático.",
+    "MDX permite incrustar componentes Astro y React directamente en las lecciones.",
+  ]}
+>
+  ¿Qué ventaja aportan las Content Collections de Astro usadas en PlataformaParaMi?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un sitio educativo, documentación o catálogo público donde predomina el contenido y hay bloques interactivos puntuales",
+    "Una aplicación de edición colaborativa en tiempo real con estado compartido en cada píxel de la pantalla",
+    "Un juego 3D completo que corre al 100 % en WebGL",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: ahí la arquitectura de islas brilla al eliminar JavaScript innecesario.",
+    "Para interfaces totalmente interactivas en tiempo real suele convenir una SPA o Next.js.",
+    "Un juego 3D en lienzo completo vive en el motor cliente.",
+  ]}
+>
+  ¿En qué tipo de proyecto destaca especialmente la arquitectura de islas de Astro?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es una «isla» en Astro?", reverso: "Un componente interactivo (React, Vue, Svelte) hidratado de forma independiente dentro de una página de HTML estático." },
+  { frente: "¿Cuándo elegir client:load frente a client:visible?", reverso: "client:load si el interactivo es lo primero en pantalla; client:visible si está más abajo dentro de una lección." },
+  { frente: "¿Qué pasa si incrustas un componente React en Astro SIN directiva client:*?", reverso: "Se renderiza únicamente a HTML estático en compilación y no envía JavaScript al navegador." },
+  { frente: "¿Por qué PlataformaParaMi usa Prism en lugar de Shiki en astro.config.mjs?", reverso: "Porque Prism aplica clases CSS en lugar de atributos style en línea, manteniendo compatibilidad con la CSP estricta." },
+  { frente: "¿Qué ventaja da validar colecciones con Zod en build?", reverso: "Falla rápido en compilación si falta algún campo obligatorio o hay un enlace inválido." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de Astro" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://docs.astro.build/en/getting-started/">
+  Astro · Islands Architecture — Explica cómo funciona la hidratación parcial y las directivas `client:*`.
+</Recurso>

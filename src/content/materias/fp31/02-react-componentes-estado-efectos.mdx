@@ -1,0 +1,111 @@
+---
+titulo: "React en la práctica: JSX, props, estado y efectos"
+materia: FP31
+orden: 2
+duracion_min: 35
+nivel: basico
+estado: borrador
+objetivos:
+  - "Construir componentes funcionales tipados con TypeScript usando JSX, props y renderizado de listas con key."
+  - "Gestionar estado local inmutable con useState y formularios controlados accesibles."
+  - "Usar useEffect únicamente para sincronizar con sistemas externos (IndexedDB, temporizadores, suscripciones) y limpiarlo al desmontar."
+fuentes:
+  - titulo: "React · Learn"
+    autor: "Equipo de React"
+    url: https://react.dev/learn
+---
+
+Todos los simuladores de PlataformaParaMi —desde el `SumadorAlu` hasta el `PlanificadorProcesos`— son componentes funcionales de React escritos en TypeScript. Dominar cinco bloques (`JSX`, `props`, `useState`, listas con `key` y `useEffect`) cubre el 90 % del trabajo diario.
+
+## Props, estado inmutable y listas
+
+- **`props`:** fluyen de padre a hijo y son de solo lectura.
+- **`useState`:** nunca mutes arreglos u objetos en su lugar (`lista.push(x)` no dispara renderizado); crea siempre una copia nueva (`setLista((prev) => [...prev, x])`).
+- **Listas y `key`:** al renderizar con `.map()`, asigna una `key` estable y única (como `item.id`), nunca el índice del arreglo si la lista puede reordenarse o filtrarse.
+
+```tsx
+interface Props {
+  etiqueta: string;
+}
+
+export function ContadorSimple({ etiqueta }: Props) {
+  const [valor, setValor] = useState(0);
+  return (
+    <button type="button" onClick={() => setValor((v) => v + 1)}>
+      {etiqueta}: {valor}
+    </button>
+  );
+}
+```
+
+## Cuándo sí (y cuándo no) usar `useEffect`
+
+`useEffect` sirve para **sincronizar con algo fuera de React**: leer IndexedDB, escuchar `matchMedia('(prefers-reduced-motion: reduce)')` como hace `usarReducirMovimiento()`, o iniciar un intervalo que se limpia en la función de retorno (`return () => clearInterval(id)`). Si solo quieres calcular un total o filtrar una lista a partir del estado, usa `useMemo` o calcúlalo directo durante el renderizado: no necesitas `useEffect`.
+
+<Video youtube="Tn6-PIqc4UM" inicio="0:00" fin="2:20" titulo="React in 100 Seconds" canal="Fireship (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "lista.push(nuevo); setLista(lista);",
+    "setLista((prev) => [...prev, nuevo]);",
+    "lista[0] = nuevo;",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Mutar el mismo arreglo conserva la misma referencia en memoria y React puede ignorar la actualización.",
+    "Correcto: crear un arreglo nuevo con actualización funcional evita mutaciones y cierres obsoletos.",
+    "Asignar directo sobre el estado sin setter nunca notifica a React.",
+  ]}
+>
+  ¿Cuál es la forma correcta de agregar un elemento a un arreglo guardado en `useState` en React?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ayudar a React a identificar qué elementos cambiaron, se movieron o se eliminaron entre renderizados",
+    "Estilizar el color de fondo del elemento",
+    "Enviar datos automáticamente al servidor",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una key única y estable evita mezclar el estado interno de elementos distintos al filtrar o reordenar.",
+    "key no es un atributo de estilo CSS.",
+    "key solo se usa internamente en la reconciliación de React.",
+  ]}
+>
+  ¿Para qué sirve la prop `key` al renderizar una lista con `.map()`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Calcular la suma de un arreglo de precios que ya está en props",
+    "Suscribirse a un evento del navegador o cargar datos de IndexedDB, devolviendo su función de limpieza",
+    "Definir estilos CSS de un botón",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un cálculo puro sobre props o estado se hace directo durante el renderizado, no en un efecto.",
+    "Correcto: useEffect sincroniza el componente con sistemas externos y limpia recursos al desmontar.",
+    "Los estilos van en clases CSS, no en efectos.",
+  ]}
+>
+  ¿Cuál es un caso de uso legítimo para `useEffect`?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Por qué no debes mutar directamente objetos o arreglos en useState?", reverso: "Porque React compara referencias para detectar cambios; mutar en el sitio oculta el cambio y causa errores sutiles." },
+  { frente: "¿Cuándo usar la forma funcional setX((prev) => ...)?", reverso: "Siempre que el nuevo estado dependa del estado anterior, para evitar valores obsoletos ante actualizaciones rápidas." },
+  { frente: "¿Qué es un formulario controlado en React?", reverso: "Un campo cuyo valor (`value`) vive en el estado de React y se actualiza mediante `onChange`." },
+  { frente: "¿Por qué `useEffect` devuelve una función de limpieza?", reverso: "Para cancelar temporizadores, suscripciones o peticiones al desmontar el componente y evitar fugas de memoria." },
+  { frente: "¿Qué alternativa usar en vez de `useEffect` para filtrar una lista?", reverso: "Calcular la lista filtrada directo en el renderizado (o envolverla en `useMemo` si es costosa)." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de React" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://react.dev/learn">
+  React · Learn — Revisa especialmente «You Might Not Need an Effect» para evitar los errores más comunes.
+</Recurso>

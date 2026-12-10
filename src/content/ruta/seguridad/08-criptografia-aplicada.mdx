@@ -1,0 +1,195 @@
+---
+titulo: "Criptografía aplicada: hash, cifrado, firmas y TLS"
+ruta: seguridad
+orden: 8
+duracion_min: 40
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Elegir entre hash, HMAC, cifrado simétrico, cifrado asimétrico y firma según el problema.
+  - Usar AES-GCM y HMAC con librerías probadas, sin repetir nonces ni comparar firmas con ==.
+  - Explicar cómo TLS 1.3 combina todo para proteger una conexión.
+fuentes:
+  - titulo: "Cryptographic Storage Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+  - titulo: "FIPS 180-4: Secure Hash Standard"
+    autor: "NIST"
+    url: "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+  - titulo: "SP 800-38D: Galois/Counter Mode (GCM) and GMAC"
+    autor: "NIST"
+    url: "https://csrc.nist.gov/pubs/sp/800/38/d/final"
+  - titulo: "RFC 2104: HMAC"
+    autor: "IETF"
+    url: "https://www.rfc-editor.org/rfc/rfc2104"
+  - titulo: "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3"
+    autor: "IETF"
+    url: "https://www.rfc-editor.org/rfc/rfc8446"
+  - titulo: "Announcing the first SHA1 collision"
+    autor: "Google Security Blog"
+    url: "https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html"
+  - titulo: "Validating webhook deliveries"
+    autor: "GitHub Docs"
+    url: "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries"
+  - titulo: "Crypto 101"
+    autor: "Laurens Van Houtven"
+    url: "https://www.crypto101.io/"
+---
+
+import HashAvalancha from '../../../componentes/interactivos/hash-avalancha/HashAvalancha.tsx';
+
+{/* VERIFICAR: falta una imagen real para el gancho. */}
+
+Cada vez que abres esta plataforma, tu navegador y el servidor hacen en milisegundos algo que Diffie y Hellman publicaron apenas en 1976: acuerdan una llave secreta sin haberse visto nunca, comprueban que el servidor es quien dice ser y cifran todo lo que viaja. Esta lección no es para que inventes criptografía (la regla número uno es **no hacerlo**), sino para que sepas **qué herramienta usar para qué** y cómo no echarla a perder al usarla.
+
+## Tres preguntas, distintas herramientas
+
+| Quieres saber… | Propiedad | Herramienta |
+|---|---|---|
+| ¿Cambió este archivo? | Integridad | **Hash** (SHA-256) |
+| ¿Lo mandó quien comparte la llave conmigo y no cambió? | Integridad y autenticidad | **HMAC** o cifrado autenticado |
+| ¿Puede leerlo alguien más? | Confidencialidad | **Cifrado** (AES-GCM) |
+| ¿Lo firmó de verdad el dueño de esta llave pública? | Autenticidad sin secreto compartido | **Firma digital** (Ed25519) |
+
+<Clave>Un hash no es cifrado: no tiene llave y no se "descifra". Cifrar es reversible con la llave; un hash, no.</Clave>
+
+## Hash: la huella de un dato
+
+Una función hash como SHA-256 (definida por NIST en FIPS 180-4) convierte cualquier entrada en un resumen de 256 bits. Es rápida, siempre da lo mismo para lo mismo y un cambio mínimo da un resumen que no se parece al anterior. Pruébalo:
+
+<HashAvalancha client:visible />
+
+Sirve para comprobar que un archivo no cambió. Node, por ejemplo, publica el `SHA256` de cada descarga; en PowerShell lo comparas así:
+
+```powershell
+Get-FileHash .\node-instalador.msi -Algorithm SHA256   # compáralo con el publicado
+```
+
+Lo que **no** debes usar:
+
+- **MD5 y SHA-1** para seguridad. En 2017, Google y el CWI de Ámsterdam anunciaron la primera colisión práctica de SHA-1: dos archivos distintos con el mismo resumen.
+- **Un hash rápido para contraseñas.** Para eso está lo de la lección 06: Argon2id, lento a propósito.
+
+## HMAC: un hash con llave
+
+Un hash solo no prueba quién lo calculó: cualquiera puede recalcularlo. **HMAC** (RFC 2104) mezcla una llave secreta compartida, así que solo quien tiene la llave puede producir el mismo resultado. GitHub lo usa en sus webhooks: firma cada envío con HMAC-SHA256 y lo manda en el encabezado `X-Hub-Signature-256`. Tu servidor recalcula y compara:
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+function firmaValida(cuerpo, encabezado, secreto) {
+  const esperada = Buffer.from('sha256=' + createHmac('sha256', secreto).update(cuerpo).digest('hex'));
+  const recibida = Buffer.from(encabezado ?? '');
+  return recibida.length === esperada.length && timingSafeEqual(recibida, esperada);
+}
+```
+
+GitHub pide no comparar con `==`: una comparación normal se detiene en el primer carácter distinto, y medir ese tiempo puede filtrar la firma. `timingSafeEqual` tarda lo mismo siempre.
+
+## Cifrado simétrico: una llave para cerrar y abrir
+
+Con una sola llave secreta se cifra y se descifra. El estándar es **AES**. OWASP recomienda llaves de al menos 128 bits y, como primera opción, un modo **autenticado** como GCM: además de ocultar el contenido, detecta si alguien lo modificó.
+
+```js
+// Web Crypto, igual en el navegador y en Node.
+const llave = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+const iv = crypto.getRandomValues(new Uint8Array(12));          // nuevo en cada mensaje
+const cifrado = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, llave, new TextEncoder().encode('Hola'));
+// Guarda o manda el iv junto con el cifrado: no es secreto, pero sí es único.
+```
+
+<Cuidado>En GCM, el *nonce* (aquí `iv`) no se repite nunca con la misma llave: la norma de NIST (SP 800-38D) exige que sea único. Repetirlo puede revelar información de los mensajes y deja falsificar otros. Genera uno aleatorio en cada cifrado.</Cuidado>
+
+El problema del cifrado simétrico es **repartir la llave**: si tienes que mandarla, ¿cómo la proteges en el camino?
+
+## Cifrado asimétrico y firmas: dos llaves
+
+Cada quien tiene un **par**: una llave **pública**, que reparte a todo el mundo, y una **privada**, que nunca sale de su máquina.
+
+- **Intercambio de llaves (Diffie-Hellman):** dos partes combinan su privada con la pública del otro y llegan al mismo secreto sin haberlo mandado nunca. Después usan ese secreto con AES.
+- **Firma digital (por ejemplo, Ed25519):** firmas con tu privada y cualquiera comprueba con tu pública. Así funcionan los commits firmados, las actualizaciones de software y los certificados.
+
+En la práctica casi nunca se cifra un documento entero con la llave pública: se usa la criptografía asimétrica para acordar o proteger una llave simétrica, y la simétrica para los datos.
+
+## TLS 1.3: todo junto
+
+Cuando tu navegador abre `https://`, TLS 1.3 (RFC 8446) junta las piezas:
+
+1. **Acuerdo de llave efímera** (Diffie-Hellman de curva elíptica): navegador y servidor acuerdan un secreto nuevo para esta conexión.
+2. **Certificado y firma:** el servidor firma el saludo con la llave privada de su certificado, y el certificado está firmado por una autoridad en la que tu navegador confía. Así sabes que hablas con el sitio verdadero.
+3. **Cifrado autenticado** (AES-GCM o ChaCha20-Poly1305) para todo lo que sigue.
+
+Según el RFC 8446, TLS 1.3 quitó el intercambio estático con RSA y ahora todo intercambio de llaves da **secreto hacia adelante**: si mañana roban la llave privada del servidor, no sirve para descifrar lo que se grabó hoy. Let's Encrypt da certificados gratuitos y automáticos, así que no hay excusa para servir algo sin HTTPS.
+
+## No inventes criptografía
+
+La hoja de OWASP, sobre algoritmos propios, dice simplemente "Don't do this". Los errores de criptografía casi nunca están en el algoritmo: están en usarlo mal (un nonce repetido, una comparación con `==`, una llave en el código). Usa APIs de alto nivel y probadas:
+
+- **Web Crypto** (`crypto.subtle`) en el navegador y en Node.
+- **`node:crypto`** para HMAC y comparaciones seguras.
+- **libsodium**, cuando necesites más, con opciones seguras por omisión.
+
+## Videos de apoyo
+
+<Video youtube="GSIDS_lvRv4" inicio="0:00" fin="6:20" titulo="Public Key Cryptography" canal="Computerphile (inglés)" />
+
+<Video youtube="86cQJ0MMses" inicio="0:00" fin="16:59" titulo="TLS Handshake Explained" canal="Computerphile (inglés)" />
+
+## Practica
+
+1. Descarga un instalador que publique su SHA-256 (por ejemplo, Node.js) y compáralo con `Get-FileHash`. Cambia un byte de una copia y vuelve a calcularlo.
+2. Escribe `firmaValida` en un proyecto tuyo y prueba tres casos: la firma correcta, una firma de otro secreto y un encabezado vacío.
+3. Cifra y descifra un texto con AES-GCM en la consola del navegador. Después cambia un byte del cifrado y mira cómo falla el descifrado: eso es la autenticación de GCM.
+4. Abre las herramientas de tu navegador en un sitio con HTTPS y busca la versión de TLS y el cifrado que se negoció.
+
+## Pruébalo
+
+<Pregunta opciones={["Cifrarlo con AES", "Comparar su SHA-256 con el que publica el autor", "Firmarlo tú con tu llave privada"]} correcta={1}
+          explicacion={["Cifrar oculta el contenido; no dice si cambió antes de que lo bajaras.", "Correcto: si el resumen coincide con el publicado, el archivo no cambió.", "Tu firma prueba que tú lo firmaste, no que sea el original."]}>
+  Quieres saber si el instalador que bajaste es idéntico al que publicó su autor. ¿Qué haces?
+</Pregunta>
+
+<Pregunta opciones={["Con ===", "Con una comparación de tiempo constante como timingSafeEqual", "Convirtiéndolas a minúsculas y comparando"]} correcta={1}
+          explicacion={["Se detiene en el primer carácter distinto y el tiempo puede filtrar la firma.", "Correcto: tarda lo mismo sin importar dónde está la diferencia.", "El problema no son las mayúsculas, sino el tiempo de la comparación."]}>
+  ¿Cómo comparas la firma HMAC de un webhook con la que calculaste?
+</Pregunta>
+
+<Pregunta opciones={["No pasa nada si la llave es larga", "Se rompen la confidencialidad y la autenticación de esos mensajes", "Solo hace el cifrado más lento"]} correcta={1}
+          explicacion={["El largo de la llave no protege contra un nonce repetido.", "Correcto: por eso NIST exige que el nonce sea único con cada llave.", "No cambia la velocidad; cambia la seguridad."]}>
+  ¿Qué pasa si cifras dos mensajes con AES-GCM usando la misma llave y el mismo nonce?
+</Pregunta>
+
+<Pregunta opciones={["Que el servidor usa una llave muy larga", "Que robar mañana la llave del servidor no descifra lo grabado hoy", "Que el certificado nunca vence"]} correcta={1}
+          explicacion={["El largo de la llave es otra cosa.", "Correcto: cada conexión usa un secreto efímero que no se puede reconstruir después.", "Los certificados sí vencen y se renuevan."]}>
+  ¿Qué significa el secreto hacia adelante en TLS 1.3?
+</Pregunta>
+
+<Pregunta opciones={["SHA-256", "AES-GCM", "Una firma digital"]} correcta={2}
+          explicacion={["Un hash no prueba quién lo calculó.", "Un cifrado simétrico necesita compartir la llave con quien verifica.", "Correcto: firmas con tu privada y cualquiera lo comprueba con tu pública."]}>
+  Quieres que cualquiera pueda comprobar que una actualización la publicaste tú, sin compartir ningún secreto. ¿Qué usas?
+</Pregunta>
+
+<Tarjetas items={[
+  { id: "cripto-hash-cifrado", frente: "Hash frente a cifrado", reverso: "El hash no tiene llave ni se revierte; el cifrado se revierte con la llave." },
+  { id: "cripto-sha1", frente: "SHA-1 y MD5", reverso: "Rotos para seguridad. La primera colisión práctica de SHA-1 se anunció en 2017." },
+  { id: "cripto-hmac", frente: "HMAC", reverso: "Hash con llave compartida: prueba integridad y que lo calculó alguien con la llave." },
+  { id: "cripto-tiempo-constante", frente: "Comparar firmas", reverso: "Con una función de tiempo constante (timingSafeEqual), nunca con ==." },
+  { id: "cripto-aes-gcm", frente: "AES-GCM", reverso: "Cifrado simétrico autenticado: oculta el contenido y detecta cambios." },
+  { id: "cripto-nonce", frente: "Nonce en GCM", reverso: "Único con cada llave; generarlo aleatorio en cada cifrado." },
+  { id: "cripto-firma", frente: "Firma digital", reverso: "Se firma con la llave privada y cualquiera verifica con la pública." },
+  { id: "cripto-tls13", frente: "Piezas de TLS 1.3", reverso: "Acuerdo de llave efímero, certificado firmado y cifrado autenticado." },
+  { id: "cripto-forward-secrecy", frente: "Secreto hacia adelante", reverso: "Robar después la llave del servidor no descifra conexiones grabadas antes." },
+  { id: "cripto-no-inventar", frente: "Criptografía propia", reverso: "No se hace: se usan APIs probadas como Web Crypto, node:crypto o libsodium." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="libro" proveedor="Laurens Van Houtven" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.crypto101.io/">Crypto 101</Recurso>
+
+<Recurso tipo="retos" proveedor="Cryptopals" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://cryptopals.com/">The Cryptopals Crypto Challenges</Recurso>
+
+<Recurso tipo="documentación" proveedor="MDN" gratis={true} certificado="sin certificado" duracion="30 minutos" idioma="inglés" url="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto">SubtleCrypto (Web Crypto API)</Recurso>
+
+<Recurso tipo="clase" proveedor="MIT, The Missing Semester" gratis={true} certificado="sin certificado" duracion="1 hora" idioma="inglés" url="https://missing.csail.mit.edu/2020/security/">Security and Cryptography</Recurso>
+
+<Recurso tipo="documentación" proveedor="OWASP Cheat Sheet Series" gratis={true} certificado="sin certificado" duracion="30 minutos" idioma="inglés" url="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html">Transport Layer Security Cheat Sheet</Recurso>
