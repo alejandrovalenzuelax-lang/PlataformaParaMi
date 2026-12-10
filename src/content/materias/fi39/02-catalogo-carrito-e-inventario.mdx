@@ -1,0 +1,88 @@
+---
+titulo: "Comercio electrónico: catálogo, carrito, pedidos e inventario"
+materia: FI39
+orden: 2
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Modelar la relación entre catálogo (SKU, precio, inventario), carrito y pedido confirmado."
+  - "Explicar por qué los totales definitivos y el descuento de inventario deben validarse en el servidor."
+  - "Probar reglas de inventario, cupones, IVA y envío en la tienda ficticia interactiva."
+fuentes:
+  - titulo: "Stripe Checkout Overview"
+    autor: "Stripe"
+    url: "https://docs.stripe.com/payments/checkout"
+  - titulo: "Procuraduría Federal del Consumidor (PROFECO)"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/profeco"
+---
+
+import CarritoTienda from '../../../componentes/interactivos/carrito-tienda/CarritoTienda';
+
+Imagina que solo quedan 3 tazas de cerámica en la cooperativa y dos personas intentan comprar 2 al mismo tiempo. Si tu tienda no valida el inventario al confirmar el pedido —o peor aún, si confía en el precio total que envió el navegador del cliente—, terminarás vendiendo piezas que no existen o cobrando un monto alterado.
+
+<Imagen src="/imagenes/fi39/flujo-ecommerce-social.svg"
+        alt="Etapa de catálogo, carrito, pedidos e inventario en e-commerce social"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Anatomía de un flujo de pedido limpio
+
+1. **Catálogo:** cada producto lleva un identificador único (**SKU**), nombre claro, precio en moneda definida y existencias disponibles (`inventario`).
+2. **Carrito:** estado temporal de la selección del comprador. Comprueba límites de inventario para dar retroalimentación inmediata, pero **no reserva indefinidamente** ni sustituye la validación final.
+3. **Pedido confirmado:** registro inmutable con folio, copia de los precios al momento de la compra (por si mañana cambia el catálogo), impuestos, envío y descuento atómico de inventario en transacción de base de datos.
+
+<Clave>Nunca confíes en el total enviado desde el navegador: el servidor debe recibir solo los SKU y cantidades, consultar los precios oficiales en la base de datos y recalcular subtotal, cupón, IVA y envío.</Clave>
+
+## Prueba la tienda ficticia sin pagos reales
+
+Explora el catálogo de la *Cooperativa Artesanal de ejemplo A*, prueba el límite de inventario, aplica el cupón ficticio `SOCIAL10` y confirma un pedido simulado.
+
+<CarritoTienda client:visible />
+
+<Cuidado>Guardar el precio unitario solo como referencia al catálogo actual provoca que, si subes el precio de un producto el próximo mes, los pedidos históricos cambien de monto. Congela siempre el precio unitario dentro de las líneas del pedido.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="iYM2zFP3Zn0" inicio="0:00" fin="12:00"
+       titulo="HTTP Crash Course & Exploration (peticiones cliente-servidor para tiendas)" canal="Traversy Media (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["El navegador del comprador","El servidor consultando los precios oficiales en la base de datos","Un parámetro editable en la URL"]} correcta={1}
+          explicacion={["El cliente puede modificarse con DevTools fácilmente.","El servidor es la fuente de verdad para precios, cupones, impuestos y totales.","Los parámetros de URL son manipulables por cualquiera." ]}>
+  ¿Dónde debe calcularse el total definitivo a cobrar de un pedido?
+</Pregunta>
+
+<Pregunta opciones={["Para que cambios futuros de precio en el catálogo no alteren los recibos históricos","Para ocupar más espacio en disco","Para evitar usar claves primarias"]} correcta={0}
+          explicacion={["Congelar el precio de venta en el detalle del pedido garantiza auditoría contable exacta.","El costo en bytes es mínimo frente a la integridad financiera.","Las líneas de pedido siguen usando claves primarias y foráneas." ]}>
+  ¿Por qué se guarda el precio unitario del producto dentro de cada línea de pedido confirmado?
+</Pregunta>
+
+<Pregunta opciones={["Usar una transacción atómica que verifique inventario >= cantidad antes de descontar","Descontar el inventario solo en JavaScript del navegador","Permitir inventario negativo siempre sin avisar"]} correcta={0}
+          explicacion={["Una transacción atómica en la base de datos evita sobrevender cuando llegan dos compras a la vez.","El navegador no coordina compras simultáneas de otros usuarios.","Vender sin existencia genera cancelaciones y pérdida de confianza." ]}>
+  ¿Cómo se evita la sobreventa cuando dos clientes confirman el último artículo casi al mismo tiempo?
+</Pregunta>
+
+<Pregunta opciones={["Un código único para identificar cada producto y variante en inventario","El número de tarjeta del cliente","La contraseña del administrador"]} correcta={0}
+          explicacion={["SKU (Stock Keeping Unit) identifica sin ambigüedad cada artículo del catálogo.","Jamás se almacena ni relaciona con números de tarjeta.","No es una credencial de acceso." ]}>
+  ¿Qué es un SKU en comercio electrónico?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fi39-u2-sku", frente: "¿Qué significa SKU?", reverso: "Stock Keeping Unit: código único que identifica cada producto o variante en el inventario." },
+  { id: "fi39-u2-servidor", frente: "¿Qué envía el cliente al servidor al crear un pedido?", reverso: "Solo los SKU, cantidades y opciones de entrega; el servidor calcula precios y totales." },
+  { id: "fi39-u2-atomico", frente: "¿Por qué descontar inventario dentro de una transacción?", reverso: "Para evitar condiciones de carrera y sobreventa cuando dos compradores coinciden." },
+  { id: "fi39-u2-historico", frente: "¿Por qué copiar el precio unitario en el registro del pedido?", reverso: "Para que los comprobantes antiguos conserven el precio exacto pagado aunque cambie el catálogo." },
+  { id: "fi39-u2-carrito", frente: "¿Qué diferencia al carrito del pedido?", reverso: "El carrito es una selección temporal editable; el pedido es un registro confirmado e inmutable." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Stripe" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.stripe.com/payments/checkout">Stripe Checkout — Flujo hospedado de carrito y pago</Recurso>
+
+<Recurso tipo="lectura" proveedor="Gobierno de México" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.gob.mx/profeco">PROFECO — Transparencia de precios y envíos en compras en línea</Recurso>
