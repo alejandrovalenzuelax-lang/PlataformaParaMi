@@ -1,0 +1,113 @@
+---
+titulo: "Embudos AARRR: de la visita a la recomendación"
+materia: FA08
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar las cinco etapas del embudo AARRR (Adquisición, Activación, Retención, Ingreso y Recomendación)."
+  - "Detectar en qué paso del embudo se pierde mayor porcentaje de usuarios para priorizar mejoras."
+  - "Experimentar cómo variar activación, retención y churn cambia la salud económica del producto."
+fuentes:
+  - titulo: "Startup Library — Growth & Retention"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+import EmbudoAarrr from '../../../componentes/interactivos/embudo-aarrr/EmbudoAarrr';
+
+## Por qué arreglar la cubeta rota antes de abrir más la llave
+
+El marco **AARRR** (popularizado por Dave McClure) divide el viaje del cliente en cinco etapas medibles:
+
+1. **Adquisición:** cómo llegan las personas (búsqueda orgánica, recomendación, prospección directa).
+2. **Activación:** cuándo viven por primera vez el valor prometido (primer prototipo, primer pedido, primera lección).
+3. **Retención:** cuántos regresan de forma recurrente después de 7, 30 o 90 días.
+4. **Ingreso (*Revenue*):** cuántos pagan y cuánto generan.
+5. **Recomendación (*Referral*):** cuántos invitan a otros clientes satisfechos.
+
+<EmbudoAarrr client:visible />
+
+## El orden de prioridad suele ser inverso al intuido
+
+Invertir fuerte en anuncios (Adquisición) cuando la Activación o la Retención están rotas solo quema presupuesto más rápido. Primero asegura que quienes llegan entiendan el valor y se queden.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Duplicar el gasto en anuncios de pago inmediatamente",
+    "Diagnosticar y mejorar la Activación y la Retención antes de escalar el gasto en adquisición",
+    "Cambiar el logotipo del sitio",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Llevar más tráfico a un producto que no retiene desperdicia dinero y eleva el CAC.",
+    "Correcto: primero se cierra la fuga en activación y retención; después se escala la adquisición.",
+    "El logotipo no resuelve una caída de retención.",
+  ]}
+>
+  Si 1 000 personas visitan tu producto al mes, pero el 95 % se va sin completar la primera acción clave, ¿qué conviene hacer primero?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Adquisición, Activación, Retención, Ingreso (Revenue) y Recomendación (Referral)",
+    "Arquitectura, Algoritmos, Redes, Rendimiento y Respaldos",
+    "Anuncios, Ahorro, Rentabilidad, Riesgo y Reportes",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las cinco etapas cubren el ciclo completo de vida del usuario en un producto digital.",
+    "Esos son conceptos técnicos de sistemas, no del embudo AARRR.",
+    "No corresponde al modelo AARRR.",
+  ]}
+>
+  ¿Qué representan las siglas del embudo AARRR?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando el usuario experimenta por primera vez el beneficio real del producto (el momento 'ajá')",
+    "Cuando el servidor responde HTTP 200 al cargar la portada",
+    "Cuando el equipo crea la cuenta de correo corporativa",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: activación significa que el usuario probó el valor central, no solo abrió la portada.",
+    "Cargar la portada es adquisición, no activación.",
+    "Eso es una tarea interna del equipo.",
+  ]}
+>
+  ¿Qué mide exactamente la etapa de Activación en un embudo AARRR?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Analizando cohortes por fecha de alta (por ejemplo, % de usuarios de enero que siguen activos en febrero y marzo)",
+    "Sumando todas las visitas de la semana en una sola cifra",
+    "Contando únicamente cuántos correos se enviaron",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el análisis de cohortes muestra si la retención se estabiliza o cae a cero con el tiempo.",
+    "Las visitas semanales mezclan usuarios nuevos con recurrentes y esconden el abandono.",
+    "Enviar correos no demuestra uso activo del producto.",
+  ]}
+>
+  ¿Cuál es la forma correcta de medir la Retención en un producto digital?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué importa la Retención más que la Adquisición temprana?", reverso: "Sin retención el producto es una cubeta perforada: todo el dinero de adquisición se fuga." },
+  { frente: "¿Qué es una cohorte?", reverso: "Grupo de usuarios que entraron en el mismo periodo (semana o mes) y cuyo comportamiento se sigue a lo largo del tiempo." },
+  { frente: "¿Qué diferencia Activación de Registro?", reverso: "Registrarse solo crea una cuenta; activarse implica completar la primera acción de valor real." },
+  { frente: "¿Cómo reduce el CAC la etapa de Recomendación?", reverso: "Los clientes referidos por otros usuarios llegan con mayor confianza y menor costo de adquisición." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="Guía abierta" idioma="inglés" url="https://www.ycombinator.com/library">
+  Guías de Y Combinator sobre retención, activación y crecimiento
+</Recurso>
