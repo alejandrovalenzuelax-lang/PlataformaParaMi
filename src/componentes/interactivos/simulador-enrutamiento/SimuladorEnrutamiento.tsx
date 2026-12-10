@@ -72,7 +72,7 @@ export default function SimuladorEnrutamiento() {
         ) : null}
       </div>
 
-      <div className="mt-4 overflow-x-auto">
+      <div tabIndex={0} role="region" aria-label="Tabla de rutas IPv4" className="mt-4 overflow-x-auto">
         <table className="w-full border-collapse text-left text-xs sm:text-sm">
           <thead>
             <tr className="border-b border-borde text-secundario">
