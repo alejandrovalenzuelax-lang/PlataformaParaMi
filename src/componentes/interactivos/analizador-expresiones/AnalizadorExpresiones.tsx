@@ -121,7 +121,12 @@ export default function AnalizadorExpresiones() {
               </div>
             </div>
 
-            <div className="mt-3 overflow-x-auto rounded-sm border border-borde bg-superficie p-2">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Diagrama del árbol de sintaxis abstracta"
+              className="mt-3 overflow-x-auto rounded-sm border border-borde bg-superficie p-2"
+            >
               <svg
                 viewBox={`0 0 ${disposicion.ancho} ${disposicion.alto}`}
                 role="img"
