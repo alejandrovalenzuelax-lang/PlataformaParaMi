@@ -70,14 +70,14 @@ export function EditorWeb() {
               setVistaActiva(true);
               setVersion((v) => v + 1);
             }}
-            className="min-h-toque rounded-control border border-acento bg-seleccion px-3 text-xs font-semibold text-acento sm:text-sm"
+            className="btn btn-primario"
           >
             {vistaActiva ? 'Recargar vista' : 'Ejecutar vista previa'}
           </button>
           <button
             type="button"
             onClick={() => cargarEjemplo(ejemploId)}
-            className="min-h-toque rounded-control border border-borde bg-fondo px-3 text-xs font-medium text-texto sm:text-sm"
+            className="btn btn-secundario"
           >
             Reiniciar ejemplo
           </button>
@@ -92,21 +92,17 @@ export function EditorWeb() {
             type="button"
             aria-pressed={ejemploId === ej.id}
             onClick={() => cargarEjemplo(ej.id)}
-            className={`min-h-toque rounded-control border px-3 text-xs font-medium ${
-              ejemploId === ej.id
-                ? 'border-acento bg-seleccion text-acento font-semibold'
-                : 'border-borde bg-fondo text-secundario'
-            }`}
+            className="chip"
           >
             {ej.nombre}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-2">
         {/* Panel de código */}
-        <div className="flex flex-col rounded-lg border border-borde bg-fondo">
-          <div className="flex border-b border-borde" role="tablist" aria-label="Lenguaje a editar">
+        <div className="flex min-w-0 flex-col rounded-lg border border-borde bg-fondo">
+          <div className="flex flex-wrap border-b border-borde" role="tablist" aria-label="Lenguaje a editar">
             {(
               [
                 ['html', 'HTML'],
@@ -144,10 +140,10 @@ export function EditorWeb() {
         </div>
 
         {/* Vista previa aislada en iframe sandbox sin allow-same-origin */}
-        <div className="flex flex-col overflow-hidden rounded-lg border border-borde bg-superficie">
-          <div className="flex items-center justify-between border-b border-borde bg-fondo px-3 py-2 text-xs text-secundario">
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-borde bg-superficie">
+          <div className="flex flex-wrap items-center justify-between gap-1 border-b border-borde bg-fondo px-3 py-2 text-xs text-secundario">
             <span className="font-semibold text-texto">Vista previa</span>
-            <span className="font-mono">sandbox=&quot;{ATRIBUTO_SANDBOX_SEGURO}&quot;</span>
+            <span className="break-all font-mono">sandbox=&quot;{ATRIBUTO_SANDBOX_SEGURO}&quot;</span>
           </div>
           {vistaActiva ? (
             <iframe
@@ -170,7 +166,7 @@ export function EditorWeb() {
                   setVistaActiva(true);
                   setVersion((v) => v + 1);
                 }}
-                className="min-h-toque rounded-control border border-acento bg-seleccion px-4 text-sm font-semibold text-acento"
+                className="btn btn-primario"
               >
                 Ejecutar vista previa
               </button>
