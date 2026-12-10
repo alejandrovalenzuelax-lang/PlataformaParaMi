@@ -1,0 +1,92 @@
+---
+titulo: "IA responsable: sesgo, explicabilidad y seguridad de modelos"
+materia: FI44
+orden: 7
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Detectar sesgos algorítmicos evaluando métricas desagregadas por subgrupos."
+  - "Documentar un modelo con una ficha transparente (Model Card) que incluya límites y uso previsto."
+  - "Reconocer riesgos de seguridad en aplicaciones con IA (prompt injection, fuga de datos de entrenamiento y deriva de datos)."
+fuentes:
+  - titulo: "Machine Learning Crash Course — Fairness"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+  - titulo: "OWASP Cheat Sheet Series"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## Un modelo preciso en promedio puede ser injusto o inseguro en producción
+
+Publicar un modelo sin auditarlo traslada problemas históricos directamente a escala automática:
+
+1. **Sesgo en datos:** si los datos históricos reflejan discriminación o falta de representación de un grupo, el modelo aprende y amplifica ese sesgo. **Defensa:** evaluar precisión y falsos negativos **por subgrupo**, no solo en el promedio global.
+2. **Explicabilidad y *Model Cards*:** documentar para qué sirve el modelo, con qué datos se entrenó, qué métricas obtuvo y en qué contextos **no** debe emplearse.
+3. **Seguridad y mantenimiento en producción:**
+   - **Deriva de datos (*data drift*):** el mundo cambia y el modelo degrada silenciosamente si nadie monitorea sus predicciones reales.
+   - **Inyección de instrucciones (*prompt injection*):** en apps con LLMs, nunca trates texto externo (correos, páginas web) como instrucciones privilegiadas ni des herramientas destructivas sin confirmación y mínimo privilegio.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Evaluar el desempeño (falsos positivos y falsos negativos) desagregado por subgrupos relevantes y auditar la representatividad de los datos de entrenamiento",
+    "Mirar únicamente la exactitud promedio global",
+    "Eliminar las pruebas de validación",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un promedio global alto puede esconder tasas de error muy graves sobre grupos minoritarios.",
+    "El promedio global oculta disparidades entre subgrupos.",
+    "La validación rigurosa es indispensable para detectar sesgos.",
+  ]}
+>
+  ¿Qué práctica permite detectar sesgos en un modelo antes de ponerlo en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Separar estrictamente datos no confiables de instrucciones del sistema, aplicar mínimo privilegio a herramientas y exigir confirmación en acciones sensibles",
+    "Dar al modelo acceso directo de administrador a toda la base de datos",
+    "Confiar en que ningún usuario escribirá instrucciones maliciosas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: aplicar defensa en profundidad y mínimo privilegio limita cualquier intento de prompt injection.",
+    "Acceso irrestricto convierte una inyección en un incidente grave.",
+    "Las entradas externas siempre deben tratarse como no confiables.",
+  ]}
+>
+  ¿Qué defensa arquitectónica reduce el impacto de una inyección de instrucciones (prompt injection) en una app que usa un LLM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que la distribución de datos reales cambia con el tiempo respecto a los datos con los que se entrenó el modelo, degradando sus predicciones",
+    "Que el servidor cambió de dirección IP",
+    "Que se actualizó el color del botón en el frontend",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: monitorear métricas reales y reentrenar periódicamente mantiene vigente el modelo.",
+    "La IP no altera la distribución estadística del dominio.",
+    "Los estilos CSS no afectan los pesos del modelo.",
+  ]}
+>
+  ¿Qué es la deriva de datos (data drift) en un modelo de ML en producción?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es una Model Card?", reverso: "Ficha transparente que documenta propósito, datos, métricas por grupo y limitaciones conocidas de un modelo." },
+  { frente: "¿Qué es data drift?", reverso: "Cambio gradual en los datos reales de entrada que degrada el rendimiento de un modelo entrenado con datos viejos." },
+  { frente: "¿Por qué no basta la métrica promedio global?", reverso: "Porque puede ocultar sesgos y tasas de error inaceptables sobre subgrupos específicos." },
+  { frente: "¿Qué defensa principal aplica frente a prompt injection?", reverso: "Mínimo privilegio en herramientas, validación determinista de salidas y confirmación humana para acciones críticas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Google Developers" gratis certificado="sin certificado" duracion="Módulo oficial" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course">
+  Módulo de equidad (Fairness) en Google ML Crash Course
+</Recurso>

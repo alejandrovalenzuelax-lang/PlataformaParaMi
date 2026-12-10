@@ -1,0 +1,95 @@
+---
+titulo: "Ética de la información: vigilancia, transparencia y responsabilidad"
+materia: FP38
+orden: 6
+duracion_min: 15
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Evaluar los dilemas éticos de la vigilancia masiva, los patrones oscuros y la opacidad algorítmica."
+  - "Aplicar criterios de transparencia y proporcionalidad más allá del mínimo exigido por la ley."
+  - "Asumir la responsabilidad profesional del ingeniero al diseñar sistemas que procesan información humana."
+fuentes:
+  - titulo: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20/03/2025)"
+    autor: "Cámara de Diputados"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+  - titulo: "Secretaría Anticorrupción y Buen Gobierno"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/buengobierno"
+  - titulo: "General Data Protection Regulation (GDPR)"
+    autor: "GDPR-Info"
+    url: "https://gdpr-info.eu/"
+---
+
+> **Aviso importante:** Reflexión ética y normativa con fines académicos; **no constituye asesoría legal**.
+
+## Que algo no esté expresamente prohibido no significa que sea ético
+
+La ley siempre llega unos años detrás de la tecnología. Cuando diseñas software que recolecta hábitos, ubicación o decisiones de personas, enfrentas preguntas donde la ética profesional marca la diferencia:
+
+1. **Patrones oscuros (*dark patterns*):** hacer facilísimo suscribirse con un clic pero esconder el botón de cancelar en cinco menús telefónicos puede ser legal en algunos lugares, pero engaña al usuario y destruye la confianza.
+2. **Vigilancia desproporcionada:** registrar cada pulsación de tecla de empleados o rastrear ubicación en segundo plano cuando la app no lo necesita erosiona derechos fundamentales.
+3. **Transparencia significativa:** explicar en español sencillo qué hace el sistema, qué datos guarda, si una decisión fue asistida por IA y cómo puede una persona pedir revisión humana.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Interfaces diseñadas deliberadamente para confundir o presionar al usuario hacia decisiones que benefician al negocio en contra de su intención (como ocultar el botón de cancelar)",
+    "El modo oscuro (dark mode) de una interfaz accesible",
+    "Un esquema de base de datos normalizado",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: los patrones oscuros manipulan el consentimiento y cada vez están más sancionados por autoridades de consumo y privacidad.",
+    "El tema oscuro es una preferencia visual legítima y accesible, no un patrón oscuro.",
+    "La normalización de bases de datos es una práctica técnica de integridad.",
+  ]}
+>
+  ¿Qué son los "patrones oscuros" (dark patterns) en el diseño de productos digitales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Explicar con lenguaje claro qué datos se usan, facilitar la revocación o cancelación con la misma sencillez que el alta y ofrecer revisión humana en decisiones que afectan derechos",
+    "Esconder la configuración de privacidad en submenús sin etiquetas",
+    "Recopilar permisos de cámara y micrófono en una calculadora simple",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la simetría en el consentimiento y la transparencia genuina construyen confianza duradera.",
+    "Ocultar controles es un patrón oscuro.",
+    "Pedir permisos innecesarios viola el principio de minimización.",
+  ]}
+>
+  ¿Qué práctica refleja una ética profesional sólida en el manejo de información de usuarios?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Documentar técnicamente el riesgo (legal, de seguridad y de confianza), proponer una alternativa que cumpla la necesidad sin excesos y escalar la preocupación con argumentos objetivos",
+    "Implementar cualquier recolección invasiva en silencio sin preguntar nunca",
+    "Publicar los datos internos del cliente en internet",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el ingeniero responsable advierte riesgos con claridad y ofrece alternativas técnicas éticas y viables.",
+    "Obedecer sin señalar riesgos evidentes contradice los códigos profesionales (ACM).",
+    "Filtrar datos internos viola confidencialidad y daña a los propios usuarios.",
+  ]}
+>
+  Si un cliente o equipo solicita recolectar datos invasivos innecesarios para la función del producto, ¿cómo actúa un profesional ético?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un patrón oscuro (dark pattern)?", reverso: "Diseño manipulador que dificulta cancelar, confunde consentimientos o induce compras/permisos no deseados." },
+  { frente: "¿Por qué la ética va más allá de la ley?", reverso: "Porque la tecnología avanza más rápido que las leyes; la ética guía decisiones responsables antes de que exista sanción." },
+  { frente: "¿Qué significa simetría de consentimiento?", reverso: "Que revocar permiso o cancelar una suscripción sea tan claro y sencillo como otorgarlos." },
+  { frente: "¿Qué garantiza la revisión humana en decisiones automatizadas?", reverso: "Que una persona afectada pueda apelar y entender una decisión crítica asistida por software o IA." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="GDPR-Info" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://gdpr-info.eu/">
+  Principios de transparencia y derechos de los titulares en GDPR
+</Recurso>

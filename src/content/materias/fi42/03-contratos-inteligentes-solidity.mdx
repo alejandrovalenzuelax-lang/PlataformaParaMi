@@ -1,0 +1,92 @@
+---
+titulo: "Contratos inteligentes y Solidity en redes locales de prueba"
+materia: FI42
+orden: 3
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar qué es un contrato inteligente como programa determinista ejecutado por todos los nodos."
+  - "Comprender el concepto de gas como límite contra ciclos infinitos y abuso de cómputo."
+  - "Practicar con Solidity exclusivamente en redes locales o de prueba sin dinero real."
+fuentes:
+  - titulo: "Solidity Programming Language"
+    autor: "Solidity Team"
+    url: "https://www.soliditylang.org/"
+  - titulo: "Smart Contracts Documentation"
+    autor: "Ethereum.org"
+    url: "https://ethereum.org/en/developers/docs/"
+---
+
+## Código que corre de forma determinista en cada nodo
+
+Un **contrato inteligente** no es un contrato legal ni tiene inteligencia artificial: es un **programa determinista** guardado en una blockchain que manipula estado y emite eventos según reglas fijas.
+
+- **Determinismo:** si ejecutas la misma función con la misma entrada en 1 000 nodos distintos, todos deben llegar exactamente al mismo resultado (por eso no pueden llamar APIs externas aleatorias directamente).
+- **Gas:** unidad que mide el costo computacional de cada instrucción; impide que un ciclo infinito congele la red completa.
+- **Práctica segura:** todo desarrollo y aprendizaje se hace en **redes locales** (Hardhat, Foundry, Remix VM) o **redes de prueba** con saldos ficticios, jamás con dinero real ni llaves personales.
+
+<Video youtube="SSo_EIwHSd4" inicio="4:30" fin="6:00" titulo="Contratos inteligentes y ejecución determinista" canal="Simply Explained (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Un programa determinista desplegado en cadena cuyas reglas se ejecutan de forma verificable en los nodos",
+    "Un documento Word firmado por un notario",
+    "Un modelo de inteligencia artificial generativa",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: es software determinista que gestiona estado y eventos sin intermediario único.",
+    "No sustituye por sí mismo contratos legales formales.",
+    "No utiliza modelos de IA.",
+  ]}
+>
+  ¿Qué es técnicamente un contrato inteligente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Acelerar la conexión Wi-Fi del usuario",
+    "Limitar el cómputo de cada transacción y evitar que ciclos infinitos detengan la red (protección contra DoS)",
+    "Cifrar el código fuente de Solidity",
+  ]}
+  correcta={1}
+  explicacion={[
+    "No influye en la red Wi-Fi.",
+    "Correcto: cada instrucción consume gas hasta un tope máximo por transacción y bloque.",
+    "El código compilado en cadena es público.",
+  ]}
+>
+  ¿Para qué existe el concepto de "gas" en la máquina virtual de Ethereum (EVM)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "En una red local de desarrollo (Hardhat/Foundry) o red de pruebas con cuentas ficticias y sin fondos reales",
+    "Directamente en red principal usando dinero real sin haber escrito pruebas",
+    "Subiendo tu llave privada real al repositorio de GitHub",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: probar en local permite iterar rápido, gratis y sin riesgo económico.",
+    "Desplegar código sin pruebas en red principal arriesga pérdidas irreversibles.",
+    "Nunca se suben llaves privadas a GitHub.",
+  ]}
+>
+  ¿Dónde debes compilar, probar y depurar un contrato inteligente mientras aprendes o desarrollas?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué los contratos inteligentes deben ser deterministas?", reverso: "Porque todos los nodos deben obtener exactamente el mismo estado final al re-ejecutar cada transacción." },
+  { frente: "¿Qué función técnica cumple el gas?", reverso: "Mide cómputo y almacenamiento para frenar ciclos infinitos y abuso de recursos." },
+  { frente: "¿Qué es un evento en Solidity?", reverso: "Registro ligero y verificable emitido por el contrato que aplicaciones externas pueden escuchar." },
+  { frente: "¿Qué regla rige al practicar contratos?", reverso: "Usar únicamente redes locales o testnets con cuentas de prueba, sin dinero real." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Solidity" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://www.soliditylang.org/">
+  Sitio y documentación oficial del lenguaje Solidity
+</Recurso>

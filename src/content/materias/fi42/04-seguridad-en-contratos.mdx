@@ -1,0 +1,94 @@
+---
+titulo: "Seguridad y auditoría de contratos inteligentes"
+materia: FI42
+orden: 4
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Reconocer por qué la inmutabilidad hace críticos los errores de código en contratos inteligentes."
+  - "Identificar clases comunes de vulnerabilidades defensivamente (reentrada, control de acceso y visibilidad pública del estado)."
+  - "Aplicar el patrón Checks-Effects-Interactions y pruebas exhaustivas."
+fuentes:
+  - titulo: "Smart Contract Security"
+    autor: "Ethereum.org"
+    url: "https://ethereum.org/en/developers/docs/"
+  - titulo: "Solidity Security Considerations"
+    autor: "Solidity Team"
+    url: "https://www.soliditylang.org/"
+---
+
+## Cuando no puedes simplemente desplegar un parche silencioso
+
+En una API tradicional, si encuentras un error de permisos lo corriges y redespliegas en minutos. En una blockchain pública, el código desplegado suele ser **inmutable** y el estado es **totalmente legible** por cualquier persona.
+
+## Tres riesgos clásicos y sus defensas
+
+1. **Control de acceso ausente:** olvidar restringir funciones administrativas permite que cualquier dirección las ejecute. **Defensa:** modificadores explícitos de rol/propietario y pruebas negativas que verifiquen que un usuario ajeno recibe rechazo.
+2. **Reentrada (*reentrancy*):** si un contrato llama a otro contrato externo *antes* de actualizar su propio estado interno, el contrato externo podría volver a invocar la función con el saldo viejo. **Defensa:** aplicar siempre el patrón **Checks → Effects → Interactions** (validar primero, actualizar estado interno segundo, interactuar con terceros al final) y guardas de reentrada.
+3. **Confundir `private` con confidencial:** en Solidity, una variable `private` solo impide que otros contratos la lean directamente, pero **todo el almacenamiento de la cadena es público** y cualquiera puede leerlo desde un nodo. **Defensa:** jamás guardar secretos ni datos personales en cadena.
+
+<Video youtube="bBC-nXj3Ng4" inicio="6:30" fin="11:00" titulo="Integridad y seguridad en sistemas descentralizados" canal="3Blue1Brown (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Validar condiciones (Checks), actualizar el estado interno (Effects) y solo al final realizar llamadas externas (Interactions)",
+    "Llamar primero a contratos externos y validar permisos al final",
+    "Omitir todas las validaciones para ahorrar gas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: actualizar el estado antes de cualquier llamada externa cierra la puerta a la reentrada.",
+    "Llamar a terceros antes de actualizar estado es exactamente lo que permite ataques de reentrada.",
+    "Ahorrar gas eliminando validaciones compromete la seguridad.",
+  ]}
+>
+  ¿En qué orden opera el patrón defensivo Checks-Effects-Interactions en contratos inteligentes?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que nadie en internet puede leer su valor",
+    "Solo restringe la lectura directa desde otros contratos; su contenido sigue siendo visible públicamente en el almacenamiento de la blockchain",
+    "Que la variable se cifra automáticamente con AES-256",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Cualquier nodo puede inspeccionar los slots de almacenamiento de un contrato público.",
+    "Correcto: nunca deben guardarse contraseñas, llaves ni datos personales en una blockchain pública.",
+    "Solidity no cifra automáticamente variables private.",
+  ]}
+>
+  ¿Qué garantiza realmente declarar una variable de estado como `private` en Solidity?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Mantener el contrato pequeño y simple, probar casos negativos de permisos, usar análisis estático y revisión independiente antes de cualquier despliegue",
+    "Escribir la mayor cantidad posible de código complejo sin pruebas",
+    "Confiar en que la compilación sin errores de sintaxis garantiza seguridad",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: simplicidad, pruebas automatizadas (unitarias y de fuzzing) y auditoría reducen fallas irreversibles.",
+    "La complejidad innecesaria multiplica la superficie de errores.",
+    "El compilador no detecta errores de lógica de negocio ni permisos faltantes.",
+  ]}
+>
+  ¿Qué prácticas reducen el riesgo de fallas graves en un contrato inteligente?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué previene el patrón Checks-Effects-Interactions?", reverso: "Vulnerabilidades de reentrada al asegurar que el estado interno se actualiza antes de llamar a contratos externos." },
+  { frente: "¿Una variable private en Solidity es secreta?", reverso: "No: cualquier observador puede leer todo el estado almacenado en una cadena pública." },
+  { frente: "¿Por qué nunca subir datos personales a una blockchain pública?", reverso: "Porque son visibles para todos y la inmutabilidad choca con el derecho de cancelación (ARCO / GDPR)." },
+  { frente: "¿Qué deben cubrir las pruebas de un contrato?", reverso: "Casos felices, intentos de acceso no autorizado, límites numéricos y reentrada." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Ethereum.org" gratis certificado="sin certificado" duracion="Guía de seguridad" idioma="inglés" url="https://ethereum.org/en/developers/docs/">
+  Guía oficial de seguridad para contratos inteligentes
+</Recurso>

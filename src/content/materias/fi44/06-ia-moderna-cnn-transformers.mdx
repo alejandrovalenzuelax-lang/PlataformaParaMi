@@ -1,0 +1,87 @@
+---
+titulo: "IA moderna: redes convolucionales, transformers y modelos de lenguaje"
+materia: FI44
+orden: 6
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar por qué las redes convolucionales (CNN) son efectivas en imágenes mediante filtros espaciales compartidos."
+  - "Describir el mecanismo de atención (self-attention) que impulsa a los Transformers y modelos de lenguaje (LLMs)."
+  - "Reconocer límites prácticos de los LLMs (alucinaciones, ventana de contexto y necesidad de verificación)."
+fuentes:
+  - titulo: "Machine Learning Crash Course — LLMs"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+---
+
+## De píxeles a lenguaje: arquitecturas especializadas
+
+- **Redes Convolucionales (CNN):** deslizan pequeños filtros (*kernels*) sobre imágenes para detectar bordes, texturas y formas independientemente de dónde aparezcan en la foto, con muchos menos parámetros que una red densa tradicional.
+- **Transformers y autoatención (*self-attention*):** en lugar de leer una frase palabra por palabra de forma secuencial lenta, permiten que cada *token* atienda en paralelo a todos los demás *tokens* relevantes de la ventana de contexto.
+- **Modelos de lenguaje grandes (LLMs):** entrenados para predecir el siguiente *token* a gran escala y luego alineados para seguir instrucciones. Son poderosos para resumir, traducir y asistir en código, pero **no son bases de datos infalibles**: pueden generar afirmaciones plausibles pero falsas (**alucinaciones**), por lo que en ingeniería siempre se combinan con recuperación verificada (RAG), pruebas y validación determinista.
+
+<Video youtube="wjZofJX0v4M" inicio="0:00" fin="6:30" titulo="Transformers, the tech behind LLMs | Deep Learning Chapter 5" canal="3Blue1Brown (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Relacionar en paralelo cada token con el resto de los tokens relevantes de la secuencia para capturar contexto a larga distancia",
+    "Eliminar la necesidad de tokens",
+    "Garantizar que el modelo nunca cometa errores factuales",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: self-attention permite paralelización en GPU y comprensión rica del contexto.",
+    "Los Transformers operan sobre secuencias de tokens.",
+    "Los LLMs siguen siendo probabilísticos y pueden alucinar hechos.",
+  ]}
+>
+  ¿Qué logro arquitectónico introdujo el mecanismo de autoatención (self-attention) en los Transformers?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Reutilizan pequeños filtros espaciales compartidos a lo largo de toda la imagen, detectando patrones visuales con muchos menos parámetros",
+    "Convierten la imagen en texto SQL",
+    "No requieren entrenamiento",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la compartición de pesos y localidad espacial hacen a las CNN muy eficientes en visión.",
+    "No generan SQL.",
+    "Los filtros se aprenden durante el entrenamiento.",
+  ]}
+>
+  ¿Por qué las redes convolucionales (CNN) superan a redes densas simples en procesamiento de imágenes?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Conectar fuentes verificadas (RAG), validar salidas estructuradas con esquemas (como Zod) y mantener pruebas y revisión humana en decisiones críticas",
+    "Confiar ciegamente en cualquier cifra o cita generada por el modelo",
+    "Desactivar todas las pruebas unitarias",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: tratar al LLM como un componente probabilístico rodeado de verificaciones deterministas produce sistemas confiables.",
+    "Un LLM puede inventar citas, URLs o datos plausibles pero inexistentes.",
+    "Las pruebas automatizadas son aún más importantes cuando se usa IA.",
+  ]}
+>
+  ¿Cómo mitiga un equipo de ingeniería el riesgo de alucinaciones al integrar un LLM en un producto real?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un token en un LLM?", reverso: "Unidad sub-palabra o palabra en la que el texto se divide antes de convertirse en vectores numéricos." },
+  { frente: "¿Qué es una alucinación en un LLM?", reverso: "Respuesta redactada con alta fluidez y confianza pero factualmente falsa o inventada." },
+  { frente: "¿Qué es RAG?", reverso: "Retrieval-Augmented Generation: recuperar documentos reales y confiables para fundamentar la respuesta del modelo." },
+  { frente: "¿Qué caracteriza a una CNN?", reverso: "Filtros convolucionales compartidos que extraen rasgos visuales jerárquicos (bordes → formas → objetos)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Google Developers" gratis certificado="sin certificado" duracion="Módulo oficial" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course">
+  Introducción a Transformers y LLMs en Google ML Crash Course
+</Recurso>

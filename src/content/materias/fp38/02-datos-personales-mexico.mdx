@@ -1,0 +1,116 @@
+---
+titulo: "Protección de datos personales en México: principios y derechos ARCO"
+materia: FP38
+orden: 2
+duracion_min: 18
+nivel: basico
+estado: borrador
+objetivos:
+  - "Traducir los principios rectores de protección de datos (licitud, consentimiento, información, finalidad, proporcionalidad, responsabilidad) a decisiones de arquitectura."
+  - "Diferenciar datos personales generales de datos personales sensibles."
+  - "Diseñar flujos técnicos reales para atender solicitudes ARCO y notificar vulneraciones de seguridad."
+fuentes:
+  - titulo: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20/03/2025)"
+    autor: "Cámara de Diputados"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+  - titulo: "Secretaría Anticorrupción y Buen Gobierno"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/buengobierno"
+---
+
+> **Aviso importante:** Contenido informativo con fines educativos; **no constituye asesoría legal**.
+
+## Transición institucional y ley vigente (2025)
+
+En 2025 se extinguió el INAI (Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales) como parte de la reforma constitucional de simplificación orgánica. La norma vigente en el sector privado es la **Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)** publicada en el Diario Oficial de la Federación el **20 de marzo de 2025** (que abrogó la ley de 2010), y sus atribuciones de regulación y vigilancia pasaron a la **Secretaría Anticorrupción y Buen Gobierno**.
+
+## Privacidad desde el diseño en código real
+
+Cumplir con la legislación mexicana de protección de datos personales en posesión de particulares no se resuelve pegando un texto legal al pie de página: se construye en la base de datos y en la API:
+
+- **Minimización y proporcionalidad:** si tu app funciona guardando datos solo en el navegador del usuario (como `PlataformaParaMi` con IndexedDB), el riesgo de filtración centralizada baja drásticamente.
+- **Datos personales sensibles:** salud, origen étnico, datos biométricos, creencias o situación financiera crítica requieren **consentimiento expreso y por escrito** y medidas de seguridad reforzadas.
+- **Flujo técnico para derechos ARCO:** tu sistema debe poder exportar los datos de un usuario (**Acceso**), actualizarlos (**Rectificación**), eliminarlos o bloquearlos de forma segura (**Cancelación**) y respetar preferencias de no contacto (**Oposición**).
+- **Vulneraciones de seguridad:** ante un incidente que afecte de forma significativa derechos patrimoniales o morales de los titulares, debe notificarse sin dilación para que puedan tomar medidas.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Datos de salud, biométricos, origen étnico o convicciones que afectan la esfera más íntima y exigen consentimiento expreso y medidas reforzadas",
+    "El nombre comercial público de una tienda",
+    "El código de estado HTTP 200",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: los datos sensibles conllevan mayor riesgo de discriminación o daño y exigen el nivel más alto de protección.",
+    "Los datos mercantiles públicos no son datos personales sensibles.",
+    "Los códigos HTTP son metadatos técnicos sin datos personales.",
+  ]}
+>
+  ¿Qué caracteriza a los datos personales sensibles?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Mantener un inventario de dónde vive cada dato (tablas, respaldos, logs) y contar con mecanismos probados para exportar, corregir o eliminar registros del titular",
+    "Guardar copias sin control en hojas de cálculo personales de todo el equipo",
+    "Prometer borrado en el aviso sin haber programado la función en la base de datos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la privacidad desde el diseño hace verificable y ágil atender solicitudes ARCO en plazo legal.",
+    "Dispersar copias sin control impide cumplir cancelación y multiplica riesgos de fuga.",
+    "Un aviso que contradice la realidad técnica incumple los principios de lealtad y responsabilidad.",
+  ]}
+>
+  ¿Qué requiere la ingeniería de una aplicación para cumplir realmente con el derecho de Cancelación (ARCO)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El principio de finalidad: no puedes reutilizar los datos para un propósito distinto al informado sin nuevo consentimiento",
+    "El principio de compresión gzip",
+    "El principio de concurrencia",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el tratamiento debe limitarse estrictamente a las finalidades previstas en el aviso de privacidad.",
+    "gzip es compresión HTTP, no un principio jurídico.",
+    "La concurrencia es un concepto de sistemas operativos.",
+  ]}
+>
+  Recabaste correos únicamente para enviar facturas, y después quieres vender esa lista a un tercero para anuncios. ¿Qué principio de protección de datos estarías violando?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ocultar el incidente para evitar mala prensa",
+    "Contener la falla, evaluar el impacto y notificar de forma transparente a los titulares afectados cuando se vulneren significativamente sus derechos",
+    "Borrar los registros de auditoría para que no quede rastro",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ocultar una brecha agrava el daño a los usuarios y las consecuencias legales.",
+    "Correcto: avisar oportunamente permite a las personas cambiar contraseñas o proteger sus cuentas.",
+    "Destruir evidencia impide investigar la causa raíz y agrava responsabilidades.",
+  ]}
+>
+  ¿Cómo debe actuar una organización responsable si sufre una vulneración de seguridad que expone datos personales de clientes?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es la privacidad desde el diseño?", reverso: "Incorporar minimización, cifrado, control de acceso y borrado verificable desde la arquitectura inicial." },
+  { frente: "¿Qué exige el tratamiento de datos sensibles?", reverso: "Consentimiento expreso y medidas de seguridad técnicas y administrativas reforzadas." },
+  { frente: "¿Qué significa el principio de finalidad?", reverso: "Los datos personales solo pueden usarse para los propósitos concretos informados en el aviso de privacidad." },
+  { frente: "¿Por qué guardar datos solo localmente (IndexedDB) reduce riesgo?", reverso: "Elimina una base centralizada con datos personales de terceros que pudiera filtrarse." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Cámara de Diputados" gratis certificado="sin certificado" duracion="Ley vigente" idioma="español" url="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf">
+  LFPDPPP vigente publicada en el DOF el 20 de marzo de 2025 (Cámara de Diputados)
+</Recurso>
+<Recurso tipo="modulo" proveedor="Gobierno de México" gratis certificado="sin certificado" duracion="Portal oficial" idioma="español" url="https://www.gob.mx/buengobierno">
+  Secretaría Anticorrupción y Buen Gobierno (autoridad reguladora tras la extinción del INAI)
+</Recurso>
