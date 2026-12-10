@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" role="img" aria-labelledby="t-flujo d-flujo">
+  <title id="t-flujo">Flujo de usuario con ruta feliz y ruta de error</title>
+  <desc id="d-flujo">Diagrama de flujo desde Inicio a Formulario de pedido, con decisión de validación que bifurca a Ruta feliz (Confirmación) o Ruta de error (Mensaje claro y retorno al campo).</desc>
+  <rect width="860" height="310" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">Flujo de usuario · Siempre diseña la ruta feliz y la ruta de error</text>
+
+  <g font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <rect x="28" y="112" width="128" height="54" rx="27" fill="#e6eefc" stroke="#1652c9" stroke-width="1.8"/>
+    <text x="92" y="143" font-weight="700" fill="#141923">Catálogo</text>
+
+    <rect x="196" y="112" width="144" height="54" rx="8" fill="#ffffff" stroke="#434d5e" stroke-width="1.6"/>
+    <text x="268" y="136" font-weight="700" fill="#141923">Formulario</text>
+    <text x="268" y="154" font-size="11" fill="#434d5e">datos + envío</text>
+
+    <!-- Rombo decisión -->
+    <polygon points="462,88 538,139 462,190 386,139" fill="#fef3e2" stroke="#9a4a06" stroke-width="1.8"/>
+    <text x="462" y="136" font-weight="700" fill="#9a4a06">¿Datos</text>
+    <text x="462" y="152" font-weight="700" fill="#9a4a06">válidos?</text>
+
+    <!-- Ruta feliz -->
+    <rect x="614" y="64" width="214" height="58" rx="8" fill="#e5f5ec" stroke="#156e3e" stroke-width="1.8"/>
+    <text x="721" y="89" font-weight="700" fill="#156e3e">Sí → Confirmación</text>
+    <text x="721" y="107" font-size="11" fill="#434d5e">Folio visible + resumen claro</text>
+
+    <!-- Ruta error -->
+    <rect x="614" y="178" width="214" height="68" rx="8" fill="#fdecec" stroke="#b91c1c" stroke-width="1.8"/>
+    <text x="721" y="203" font-weight="700" fill="#b91c1c">No → Error accionable</text>
+    <text x="721" y="221" font-size="11" fill="#434d5e">Foco al campo inválido sin</text>
+    <text x="721" y="236" font-size="11" fill="#434d5e">borrar lo que ya escribió</text>
+  </g>
+
+  <!-- Conexiones -->
+  <g stroke="#1652c9" stroke-width="2" fill="none">
+    <line x1="156" y1="139" x2="194" y2="139"/>
+    <line x1="340" y1="139" x2="384" y2="139"/>
+    <path d="M 538 124 L 612 93" stroke="#156e3e"/>
+    <path d="M 538 154 L 612 212" stroke="#b91c1c"/>
+    <path d="M 721 246 V 278 H 268 V 168" stroke="#b91c1c" stroke-dasharray="5 4"/>
+  </g>
+  <text x="494" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b91c1c">Regresa al formulario conservando entradas previas</text>
+</svg>

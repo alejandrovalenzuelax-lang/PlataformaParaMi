@@ -1,0 +1,172 @@
+---
+titulo: "Backend con Node.js: API REST, validación y manejo de errores"
+ruta: fullstack
+orden: 8
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Diseñar endpoints REST coherentes en Node.js con códigos de estado HTTP apropiados.
+  - Validar todo cuerpo y parámetro de entrada con esquemas estrictos antes de tocar la lógica o la base de datos.
+  - Implementar manejo centralizado de errores que devuelva mensajes seguros sin filtrar trazas internas.
+fuentes:
+  - titulo: "Introduction to Node.js"
+    autor: "Node.js Foundation"
+    url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+  - titulo: "Full Stack Open (Partes 3 y 4)"
+    autor: "University of Helsinki"
+    url: "https://fullstackopen.com/es/"
+---
+
+En el navegador no puedes guardar secretos, validar reglas críticas de cobro ni conectarte directo a PostgreSQL. Ese trabajo pertenece al **backend**: un servidor que expone una API REST, valida cada dato que llega del exterior, aplica reglas de negocio y responde JSON consistente.
+
+## Anatomía limpia de un servidor en Node.js
+
+Separar un backend en tres capas pequeñas evita archivos gigantes imposibles de probar:
+
+1. **Rutas / Controladores:** reciben la petición HTTP, validan entrada y devuelven el código de estado correcto (`200`, `201`, `400`, `404`, `500`).
+2. **Servicios (lógica de negocio):** funciones TypeScript puras o desacopladas que aplican las reglas del dominio (fáciles de probar con Vitest).
+3. **Acceso a datos (repositorio):** ejecuta consultas SQL parametrizadas contra la base de datos.
+
+## Validar toda entrada con esquemas estrictos
+
+Nunca confíes en `req.body` tal como llega de internet: alguien puede omitir campos, enviar texto donde esperas un número o inyectar propiedades extra (`rol: "admin"`). Usar un validador de esquemas como **Zod** (el mismo que valida el contenido de esta plataforma en `src/lib/esquemas.ts`) rechaza datos inválidos antes de que entren al sistema:
+
+```ts
+import { z } from 'zod';
+
+export const esquemaNuevoPedido = z
+  .object({
+    clienteId: z.number().int().positive(),
+    producto: z.string().trim().min(2).max(120),
+    total: z.number().positive(),
+  })
+  .strict();
+```
+
+Si `esquemaNuevoPedido.safeParse(cuerpo)` falla, respondes inmediatamente `400 Bad Request` con un JSON claro indicando qué campo no cumple.
+
+## Manejo centralizado de errores y seguridad básica
+
+Cuando algo falla de forma inesperada en el servidor:
+
+- **Registra el detalle técnico en los logs del servidor** (con un identificador de correlación, nunca con contraseñas ni tokens).
+- **Devuelve al cliente una respuesta segura y consistente** (`500 Internal Server Error` con `{ "error": "Error interno del servidor" }`), **sin exponer** *stack traces*, rutas de disco ni consultas SQL crudas.
+- **Límites defensivos:** fija un tamaño máximo de cuerpo JSON (por ejemplo `100 KB`), aplica tiempos límite a consultas externas y guarda credenciales únicamente en variables de entorno (`process.env`), nunca en Git.
+
+<Clave>
+  Un buen backend trata toda petición HTTP como dato no confiable: valida tipos y rangos con `.strict()`, usa consultas parametrizadas y devuelve códigos HTTP semánticos (`201`, `400`, `401`, `403`, `404`, `409`, `500`).
+</Clave>
+
+<Cuidado>
+  Devolver `error.stack` o el mensaje crudo de PostgreSQL en la respuesta HTTP le regala a un atacante el nombre exacto de tus tablas, versiones de librerías y estructura interna de archivos.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="ENrzD9HAZK4" inicio="0:00" fin="10:00" titulo="Node.js Ultimate Beginner's Guide: bucle de eventos, módulos y servidor" canal="Fireship (inglés)" />
+
+<Video youtube="Oe421EPjeBE" inicio="0:00" fin="15:00" titulo="Node.js and Express.js - Full Course: fundamentos de backend y APIs" canal="freeCodeCamp.org (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    '200 OK con el texto "hubo un error".',
+    '400 Bad Request (o 422) con un JSON claro indicando los campos inválidos.',
+    '500 Internal Server Error con el stack trace completo del servidor.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Devolver 200 cuando la petición falló confunde a clientes, monitores y librerías HTTP.',
+    'Correcto: 4xx indica error en los datos enviados por el cliente y ayuda a corregir el formulario.',
+    '500 se reserva para fallos inesperados del servidor, y nunca debe incluir stack traces en producción.',
+  ]}
+>
+  Si un cliente envía `POST /api/pedidos` con `total: -50` y falla la validación de esquema, ¿qué respuesta debe devolver tu API?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Permitir que el cliente agregue cualquier propiedad extra y guardarla directo en la base de datos.',
+    'Rechazar propiedades no declaradas en el esquema (como rol o esAdmin) para prevenir asignación masiva.',
+    'Acelerar el tiempo de red a la mitad.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Aceptar propiedades arbitrarias abre vulnerabilidades de asignación masiva (mass assignment).',
+    'Correcto: .strict() garantiza que solo entren exactamente los campos permitidos por el contrato.',
+    'La validación protege integridad y seguridad, no velocidad de red.',
+  ]}
+>
+  ¿Qué protege usar `.strict()` en un esquema de validación de entrada como Zod en un endpoint `POST`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Escribirla dentro de src/config.ts y subirla al repositorio privado.',
+    'Leerla desde variables de entorno (process.env) configuradas en el proveedor de despliegue y excluir .env en .gitignore.',
+    'Enviarla en un encabezado público desde el navegador.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Cualquier secreto en Git queda en el historial y es detectado por escáneres como Gitleaks.',
+    'Correcto: las variables de entorno mantienen las credenciales fuera del código fuente.',
+    'Todo lo que sale del navegador es visible para cualquier usuario.',
+  ]}
+>
+  ¿Dónde debes guardar la cadena de conexión a PostgreSQL o una llave de API en un backend con Node.js?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fs-08-1',
+      frente: '¿Qué diferencia a un código 400 de un código 500 en una API REST?',
+      reverso: '400 indica un error en la petición del cliente (datos inválidos); 500 indica un fallo interno inesperado del servidor.',
+    },
+    {
+      id: 'fs-08-2',
+      frente: '¿Por qué no deben enviarse stack traces en las respuestas HTTP de producción?',
+      reverso: 'Porque revelan rutas internas, librerías, versiones y detalles de base de datos útiles para un atacante.',
+    },
+    {
+      id: 'fs-08-3',
+      frente: '¿Qué ventaja ofrece separar rutas, servicios y acceso a datos en Node.js?',
+      reverso: 'Permite probar la lógica de negocio con pruebas unitarias rápidas sin levantar servidor HTTP ni base de datos real.',
+    },
+    {
+      id: 'fs-08-4',
+      frente: '¿Por qué es importante limitar el tamaño máximo del cuerpo JSON en una API?',
+      reverso: 'Para evitar consumo excesivo de memoria y ataques de denegación de servicio por cargas gigantes.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Node.js"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="inglés"
+  url="https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+>
+  Introduction to Node.js — fundamentos del runtime, asincronía y servidores HTTP.
+</Recurso>
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="University of Helsinki"
+  gratis={true}
+  certificado="gratis"
+  duracion="12 h"
+  idioma="español"
+  url="https://fullstackopen.com/es/"
+>
+  Full Stack Open (Partes 3 y 4) — construcción de backends en Node.js, validación, pruebas y manejo de errores en español.
+</Recurso>

@@ -1,0 +1,162 @@
+---
+titulo: "Árboles de decisión, bosques aleatorios y sobreajuste"
+ruta: ml
+orden: 7
+duracion_min: 28
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar cómo un árbol de decisión divide los datos eligiendo preguntas que reducen la impureza (Gini o entropía).
+  - Observar en vivo cómo aumentar demasiado la profundidad máxima provoca sobreajuste (overfitting).
+  - Justificar por qué un bosque aleatorio (Random Forest) reduce la varianza respecto a un solo árbol.
+fuentes:
+  - titulo: "scikit-learn Getting Started"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/getting_started.html"
+  - titulo: "Machine Learning Crash Course"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+---
+
+import { ArbolDecision } from '../../../componentes/interactivos/arbol-decision/ArbolDecision';
+
+No todos los problemas se separan con una línea recta. Un **árbol de decisión** aprende una secuencia de preguntas tipo `si x <= 4.5 entonces ...` que divide el espacio en regiones rectangulares fáciles de interpretar por humanos —muy parecido a un diagrama de flujo.
+
+## Cómo elige cada corte un árbol
+
+En cada nodo, el algoritmo prueba posibles umbrales sobre las variables y elige la pregunta que deja los grupos resultantes más «puros» (es decir, con mayoría de una sola clase), midiendo la reducción de **impureza de Gini** o **entropía**.
+
+- **Ventajas:** fácil de explicar, captura relaciones no lineales y no requiere escalar variables como *k-NN*.
+- **Debilidad crítica:** si no limitas su crecimiento (`max_depth`, `min_samples_leaf`), el árbol puede crear una hoja por cada punto de entrenamiento, memorizando el ruido (**sobreajuste / *overfitting***) y fallando con datos nuevos.
+
+## Experimenta con la profundidad del árbol
+
+Aumenta y reduce la profundidad máxima en el siguiente simulador y observa cómo las regiones se vuelven más precisas en los datos visibles pero más fragmentadas:
+
+<ArbolDecision client:visible />
+
+## Bosques aleatorios (*Random Forest*): sabiduría de muchos árboles
+
+Un solo árbol profundo tiene **alta varianza**: cambiar unos pocos datos de entrenamiento puede generar un árbol completamente distinto. Un **bosque aleatorio (*Random Forest*)** corrige eso combinando dos ideas simples:
+
+1. ***Bagging* (muestreo con reemplazo):** entrena cientos de árboles distintos, cada uno sobre una muestra aleatoria diferente de los datos.
+2. **Subconjunto aleatorio de características:** en cada corte, cada árbol solo puede considerar un subconjunto aleatorio de columnas, evitando que una sola variable dominante haga que todos los árboles sean idénticos.
+
+Al predecir, todos los árboles votan (clasificación) o promedian (regresión). El resultado suele generalizar muchísimo mejor que un árbol individual en datos tabulares.
+
+<Clave>
+  En datos tabulares (CSV de negocios, censos del INEGI, finanzas), los ensambles de árboles (*Random Forest* y *Gradient Boosting*) suelen ser la referencia base más fuerte antes de pensar en redes neuronales.
+</Clave>
+
+<Cuidado>
+  Un árbol con 100 % de exactitud en entrenamiento y 72 % en validación es la señal clásica de **sobreajuste**. Controla `max_depth`, `min_samples_leaf` o usa un *Random Forest* validado con datos separados.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="_L39rN6gz7Y" inicio="0:00" fin="12:00" titulo="Decision and Classification Trees, Clearly Explained!!!" canal="StatQuest with Josh Starmer (inglés)" />
+
+<Video youtube="J4Wdy0Wc_xQ" inicio="0:00" fin="10:00" titulo="StatQuest: Random Forests Part 1 — Building, Using and Evaluating" canal="StatQuest with Josh Starmer (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'El árbol se vuelve cada vez más simple y deja de aprender patrones.',
+    'El árbol memoriza ruido de entrenamiento (sobreajuste) y empeora su desempeño en datos de prueba nuevos.',
+    'El árbol se convierte automáticamente en una regresión lineal.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Al contrario: a mayor profundidad, más hojas y más complejidad.',
+    'Correcto: sin podar ni limitar profundidad, el árbol crea reglas hiperespecíficas que no generalizan.',
+    'Un árbol siempre produce particiones escalonadas, nunca una recta lineal continua.',
+  ]}
+>
+  ¿Qué riesgo principal aparece cuando dejas crecer un árbol de decisión sin límite de profundidad (`max_depth=None`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Entrenar exactamente el mismo árbol 100 veces con los mismos datos.',
+    'Combinar muchos árboles entrenados sobre muestras aleatorias distintas y subconjuntos aleatorios de variables para reducir varianza.',
+    'Eliminar todas las variables numéricas del conjunto de datos.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Cien árboles idénticos darían exactamente el mismo error.',
+    'Correcto: la diversidad entre árboles (bagging + selección aleatoria de columnas) hace que sus errores individuales se compensen al votar.',
+    'Random Forest trabaja directamente con variables numéricas y categóricas codificadas.',
+  ]}
+>
+  ¿Por qué un bosque aleatorio (*Random Forest*) suele generalizar mejor que un solo árbol de decisión profundo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Escalar todas las columnas con StandardScaler antes de entrenar.',
+    'Controlar hiperparámetros de regularización como max_depth y min_samples_leaf.',
+    'Duplicar las filas de prueba dentro del conjunto de entrenamiento.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Los árboles toman decisiones por umbrales ordenados, por lo que son invariantes al escalado lineal.',
+    'Correcto: limitar profundidad o muestras mínimas por hoja impide que el árbol memorice puntos aislados.',
+    'Mezclar prueba en entrenamiento es fuga de datos (data leakage) y arruina la evaluación.',
+  ]}
+>
+  ¿Qué medida ayuda directamente a reducir el sobreajuste en un árbol de decisión?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'ml-07-1',
+      frente: '¿Qué mide la impureza de Gini en un nodo de un árbol de decisión?',
+      reverso: 'Qué tan mezcladas están las clases dentro del nodo (0 significa nodo completamente puro con una sola clase).',
+    },
+    {
+      id: 'ml-07-2',
+      frente: '¿Qué es el bagging en Random Forest?',
+      reverso: 'Bootstrap Aggregating: entrenar múltiples modelos sobre muestras aleatorias con reemplazo y combinar sus predicciones por voto o promedio.',
+    },
+    {
+      id: 'ml-07-3',
+      frente: '¿Por qué los árboles de decisión no necesitan escalado de características?',
+      reverso: 'Porque evalúan cortes por orden (x <= umbral), no distancias euclidianas ni productos punto.',
+    },
+    {
+      id: 'ml-07-4',
+      frente: '¿Qué compromiso existe entre un árbol individual y un Random Forest?',
+      reverso: 'Un solo árbol es muy fácil de interpretar visualmente; un Random Forest es más preciso y estable pero menos transparente.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="scikit-learn"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="35 min"
+  idioma="inglés"
+  url="https://scikit-learn.org/stable/getting_started.html"
+>
+  Documentación oficial de `DecisionTreeClassifier` y `RandomForestClassifier` en scikit-learn.
+</Recurso>
+
+<Recurso
+  tipo="Curso interactivo"
+  proveedor="Google Developers"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="inglés"
+  url="https://developers.google.com/machine-learning/crash-course"
+>
+  Módulo de sobreajuste, generalización y modelos de árboles en Google ML Crash Course.
+</Recurso>

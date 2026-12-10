@@ -1,0 +1,165 @@
+---
+titulo: "Ideación estructurada: Crazy 8s y priorización impacto-esfuerzo"
+materia: FA05
+orden: 5
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - Aplicar la técnica Crazy 8s para generar múltiples alternativas visuales sin enamorarte de la primera idea.
+  - Evaluar y priorizar propuestas usando una matriz de impacto para el usuario frente a esfuerzo de construcción.
+  - Redactar un reto de diseño concreto («¿Cómo podríamos…?») a partir de hallazgos de investigación.
+fuentes:
+  - titulo: "10 Usability Heuristics for User Interface Design"
+    autor: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+  - titulo: "Aprende desarrollo web — Accesibilidad y diseño"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+---
+
+Cuando el equipo se queda con la primera idea que salió en la junta, casi nunca elige la mejor: elige la más obvia. La ideación estructurada separa dos momentos distintos: primero **divergir** (generar muchas opciones sin juzgar) y después **converger** (elegir con criterios explícitos).
+
+## Paso 1: Enmarcar el reto con «¿Cómo podríamos…?»
+
+Antes de bocetar, traduce el dolor detectado en el *Journey Map* a una pregunta abierta pero acotada:
+
+- **Mal enmarcado (ya impone solución):** «¿Cómo agregamos un botón flotante azul para tomar notas?»
+- **Bien enmarcado:** «¿Cómo podríamos permitir que un estudiante guarde una nota en el celular en menos de tres segundos sin perder el párrafo que está leyendo?»
+
+## Paso 2: *Crazy 8s* en 8 minutos
+
+Popularizada por el método *Design Sprint* (Jake Knapp), esta técnica rompe el bloqueo creativo:
+
+1. Dobla una hoja de papel por la mitad tres veces hasta obtener **8 rectángulos**.
+2. Pon un temporizador de **1 minuto por recuadro** (8 minutos totales).
+3. Dibuja **8 variaciones distintas** para resolver la misma pantalla o flujo (no tienen que quedar bonitas; solo comprensibles).
+4. Al terminar, marca con un punto las 2 o 3 ideas más claras para combinarlas en un boceto solución.
+
+## Paso 3: Priorizar con la matriz Impacto vs. Esfuerzo
+
+No puedes construir todas las ideas a la vez. Ubica cada propuesta según cuánto mejora la vida del usuario (**impacto**) y cuánto tiempo o complejidad técnica exige (**esfuerzo**):
+
+<Imagen
+  src="/imagenes/fa05/05-matriz-impacto-esfuerzo.svg"
+  alt="Matriz de priorización de cuatro cuadrantes: Hacer primero (alto impacto y bajo esfuerzo), Planear por fases (alto impacto y alto esfuerzo), Relleno (bajo impacto y bajo esfuerzo) y Descartar por ahora (bajo impacto y alto esfuerzo)"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+<Clave>
+  Las «victorias rápidas» (alto impacto y bajo esfuerzo) van primero en el prototipo y en el código; las ideas de bajo impacto y alto esfuerzo se descartan sin culpa.
+</Clave>
+
+<Cuidado>
+  Juzgar o criticar ideas durante los primeros minutos de lluvia de ideas mata las propuestas más originales antes de madurar. Separa siempre el reloj de generación del reloj de selección.
+</Cuidado>
+
+## Ejercicio guiado (15 minutos con papel y lápiz)
+
+1. Elige una pantalla real que quieras mejorar (por ejemplo, el formulario de pedidos de un negocio local).
+2. Escribe una pregunta «¿Cómo podríamos…?».
+3. Corre un *Crazy 8s* de 8 minutos en una hoja doblada.
+4. Clasifica tus 8 ideas en los cuatro cuadrantes de Impacto vs. Esfuerzo y elige solo **una** para llevar a wireframe en la siguiente lección.
+
+## Practica
+
+<Pregunta
+  opciones={[
+    '«¿Cómo hacemos que el usuario use nuestro menú desplegable de 5 niveles?»',
+    '«¿Cómo podríamos ayudar a un estudiante a encontrar la lección de hoy en menos de 10 segundos desde su celular?»',
+    '«¿Cómo diseñamos la mejor plataforma del universo?»',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Ya impone una solución específica (menú de 5 niveles) en vez de abrir espacio a mejores alternativas.',
+    'Correcto: es específica, medible, centrada en el usuario y deja libertad para explorar varias soluciones.',
+    'Es demasiado vaga e imposible de evaluar en un boceto.',
+  ]}
+>
+  ¿Cuál de estas preguntas «¿Cómo podríamos…?» enmarca mejor una sesión de ideación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Dedicar 8 horas a pulir un solo diseño en Figma.',
+    'Dibujar 8 ideas rápidas en 8 minutos (1 minuto por recuadro) para superar la primera idea obvia.',
+    'Entrevistar a 80 personas en un día.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Pulir una sola idea demasiado pronto impide explorar alternativas más simples.',
+    'Correcto: el límite estricto de tiempo evita el perfeccionismo y fuerza a explorar múltiples enfoques.',
+    'Crazy 8s es una técnica de ideación individual o en equipo, no de entrevistas masivas.',
+  ]}
+>
+  ¿En qué consiste exactamente la técnica *Crazy 8s*?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Alto impacto para el usuario y bajo esfuerzo de implementación (Victorias rápidas).',
+    'Bajo impacto y alto esfuerzo.',
+    'Bajo impacto y bajo esfuerzo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: las victorias rápidas entregan el mayor valor inmediato con el menor costo de tiempo y riesgo.',
+    'Ese cuadrante se descarta por ahora.',
+    'Solo se atiende si sobra tiempo después de cubrir las prioridades de alto impacto.',
+  ]}
+>
+  En la matriz Impacto vs. Esfuerzo, ¿qué cuadrante conviene prototipar e implementar primero?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fa05-05-1',
+      frente: '¿Por qué se separan las fases de divergencia y convergencia al idear?',
+      reverso: 'Para generar primero cantidad y variedad sin autocensura (divergir) y luego seleccionar con criterios objetivos como impacto y esfuerzo (converger).',
+    },
+    {
+      id: 'fa05-05-2',
+      frente: '¿Cuánto tiempo dura cada boceto en Crazy 8s?',
+      reverso: 'Un minuto por recuadro, ocho recuadros en ocho minutos totales.',
+    },
+    {
+      id: 'fa05-05-3',
+      frente: '¿Qué caracteriza a una buena pregunta «¿Cómo podríamos…?»?',
+      reverso: 'Parte de un problema real observado, no impone una solución concreta y es lo bastante acotada para generar ideas accionables.',
+    },
+    {
+      id: 'fa05-05-4',
+      frente: '¿Qué se hace con las ideas de bajo impacto y alto esfuerzo?',
+      reverso: 'Se descartan por ahora para proteger el tiempo y el alcance del proyecto.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía práctica"
+  proveedor="Nielsen Norman Group"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://www.nngroup.com/articles/ten-usability-heuristics/"
+>
+  Criterios de usabilidad que sirven como filtro al seleccionar las mejores ideas tras un Crazy 8s.
+</Recurso>
+
+<Recurso
+  tipo="Guía abierta"
+  proveedor="MDN Web Docs"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="español"
+  url="https://developer.mozilla.org/es/docs/Learn_web_development"
+>
+  Contexto técnico para estimar con realismo el esfuerzo de implementación de cada idea en la web.
+</Recurso>

@@ -35,6 +35,23 @@ const registros = {
     pasos: z.array(clave),
     actualizado: fechaIso,
   }),
+  examenes: z.looseObject({
+    id: clave,
+    materia: clave,
+    fecha: fechaIso,
+    aciertos: contador,
+    total: contador,
+    duracionSegundos: contador,
+    conTiempo: z.boolean(),
+    porUnidad: z.array(z.looseObject({
+      leccion: clave,
+      unidad: texto,
+      ordenUnidad: z.number().int(),
+      aciertos: contador,
+      total: contador,
+      porcentaje: z.number().min(0).max(100),
+    })),
+  }),
 };
 
 export const bases = {
@@ -42,6 +59,7 @@ export const bases = {
   'plataforma-para-mi-notas': ['notas'],
   'plataforma-para-mi-noticias': ['guardadas'],
   'plataforma-para-mi-proyectos': ['proyectos'],
+  'plataforma-para-mi-examenes': ['examenes'],
 } as const satisfies Record<string, readonly (keyof typeof registros)[]>;
 
 export type NombreBase = keyof typeof bases;

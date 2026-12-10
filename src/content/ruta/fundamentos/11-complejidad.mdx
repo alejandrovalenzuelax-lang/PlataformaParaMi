@@ -1,0 +1,162 @@
+---
+titulo: "Complejidad algorítmica: notación O grande y medir antes de optimizar"
+ruta: fundamentos
+orden: 11
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Clasificar el crecimiento temporal y espacial de un algoritmo con notación O grande (O(1), O(log n), O(n), O(n log n), O(n²)).
+  - Estimar rápidamente si una solución escalará con un millón de datos antes de escribir código complejo.
+  - Aplicar la regla de medir (profiling) antes de optimizar para evitar optimizaciones prematuras.
+fuentes:
+  - titulo: "Open Data Structures — Introduction & Mathematical Background"
+    autor: "Pat Morin"
+    url: "https://opendatastructures.org/"
+  - titulo: "CS50x: Algorithms & Complexity"
+    autor: "Harvard University"
+    url: "https://cs50.harvard.edu/x/"
+---
+
+Un algoritmo `O(n²)` y uno `O(n log n)` tardan casi lo mismo con 50 elementos: menos de un milisegundo. Pero cuando tu base de datos crece a 100 000 registros, el primero hace **10 000 millones** de operaciones (minutos) mientras el segundo hace ~1.6 millones (milisegundos). La **notación O grande (*Big-O*)** describe cómo crece el costo conforme crece el tamaño de entrada `n`.
+
+## Las cinco clases de crecimiento que debes reconocer al instante
+
+| Complejidad | Nombre | Ejemplo típico | Operaciones para `n = 1 000 000` |
+|---|---|---|---|
+| `O(1)` | Constante | Acceder a `arr[i]` o buscar en una tabla hash | `~1` |
+| `O(log n)` | Logarítmica | Búsqueda binaria en un arreglo ordenado | `~20` |
+| `O(n)` | Lineal | Recorrer una lista una sola vez | `1 000 000` |
+| `O(n log n)` | Lineal-logarítmica | Ordenamiento eficiente (*merge sort*, *Timsort*) | `~20 000 000` |
+| `O(n²)` | Cuadrática | Dos bucles anidados comparando cada par | `1 000 000 000 000` |
+
+## Reglas prácticas para calcular Big-O
+
+1. **Ignora constantes multiplicativas:** `3n + 10` es simplemente `O(n)`.
+2. **Conserva solo el término dominante:** `n² + 50n + 100` es `O(n²)`.
+3. **Analiza también el espacio (memoria):** guardar una tabla hash auxiliar para pasar de `O(n²)` a `O(n)` en tiempo cuesta `O(n)` de espacio (un intercambio clásico tiempo-espacio).
+
+## Medir antes de optimizar
+
+Conocer Big-O evita elegir algoritmos inviables, pero dentro de la misma clase de complejidad **nunca optimices a ciegas**:
+
+- Escribe primero código claro y correcto.
+- Mide con datos reales dónde se va el tiempo (`timeit` en Python, Performance tab en DevTools o Lighthouse en web).
+- Optimiza únicamente el cuello de botella real y vuelve a medir para confirmar la mejora.
+
+<Clave>
+  Pasar de `O(n²)` a `O(n)` cambiando una búsqueda lineal dentro de un bucle por un conjunto (`set`) o diccionario (`dict`) suele acelerar un programa real cientos de veces con apenas dos líneas de código.
+</Clave>
+
+<Cuidado>
+  Ten cuidado con operaciones «ocultas» dentro de bucles: en Python o JavaScript, hacer `x in lista` o `lista.includes(x)` dentro de un `for` de tamaño `n` es en realidad `O(n²)`, aunque solo veas un bucle escrito.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="v4cd1O4zkGw" inicio="0:00" fin="10:00" titulo="Big O Notation: cómo analizar tiempo y espacio paso a paso" canal="HackerRank (inglés)" />
+
+<Video youtube="BgLTDT03QtU" inicio="0:00" fin="12:00" titulo="Big-O Notation: comparación visual de clases de complejidad" canal="NeetCode (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'O(1)',
+    'O(n)',
+    'O(n²)',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Recorrer n elementos nunca es constante.',
+    'Sería O(n) si la búsqueda interna usara un set (O(1) promedio), pero en una lista `in` recorre hasta n elementos.',
+    'Correcto: un bucle de n pasos que en cada paso hace una búsqueda lineal en una lista de tamaño n resulta en O(n²).',
+  ]}
+>
+  ¿Cuál es la complejidad temporal de recorrer una lista `A` de tamaño `n` y, en cada iteración, verificar si el elemento existe dentro de otra lista `B` de tamaño `n` usando `if x in B`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'O(1)',
+    'O(log n)',
+    'O(n)',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Búsqueda binaria necesita varias comparaciones proporcionales al logaritmo de n.',
+    'Correcto: en cada comparación descarta la mitad del arreglo, por lo que con 1 millón de elementos necesita a lo sumo ~20 pasos.',
+    'O(n) corresponde a la búsqueda lineal sin aprovechar que el arreglo está ordenado.',
+  ]}
+>
+  Si buscas un número en un arreglo **ordenado** de 1 000 000 elementos usando búsqueda binaria, ¿cuál es su complejidad en el peor caso?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Reescribir todo el código en ensamblador antes de saber dónde está la lentitud.',
+    'Escribir código claro, medir con datos reales (profiling) y optimizar solo el cuello de botella comprobado.',
+    'Duplicar el código para evitar llamadas a funciones.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Optimizar a ciegas complica el código y suele atacar partes que representan menos del 1% del tiempo.',
+    'Correcto: medir antes y después garantiza mejoras reales sin sacrificar mantenibilidad.',
+    'Evitar funciones pequeñas rara vez mejora rendimiento y daña la claridad.',
+  ]}
+>
+  ¿Cuál es la regla profesional al enfrentar un problema de rendimiento en un programa?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-11-1',
+      frente: '¿Qué expresa la notación O grande (Big-O)?',
+      reverso: 'La cota superior de cómo crece el tiempo o la memoria de un algoritmo a medida que crece el tamaño de entrada n.',
+    },
+    {
+      id: 'fund-11-2',
+      frente: '¿Por qué se descartan constantes al escribir Big-O (ej. 5n + 20 → O(n))?',
+      reverso: 'Porque para entradas grandes, la tasa de crecimiento asintótica domina por completo sobre los factores constantes.',
+    },
+    {
+      id: 'fund-11-3',
+      frente: '¿Cuántos pasos aproximados toma O(log₂ n) para n = 1 000 000?',
+      reverso: 'Alrededor de 20 pasos (porque 2²⁰ = 1 048 576).',
+    },
+    {
+      id: 'fund-11-4',
+      frente: '¿Qué es un compromiso tiempo-espacio (time-space tradeoff)?',
+      reverso: 'Usar memoria adicional (por ejemplo, una tabla hash o caché) para reducir drásticamente el tiempo de ejecución.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Libro abierto"
+  proveedor="Open Data Structures"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://opendatastructures.org/"
+>
+  Open Data Structures — libro gratuito de algoritmos y complejidad con implementaciones en C++, Java y Python.
+</Recurso>
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="Harvard University"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://cs50.harvard.edu/x/"
+>
+  CS50x Semana 3 — algoritmos de búsqueda, ordenamiento y notación asintótica.
+</Recurso>

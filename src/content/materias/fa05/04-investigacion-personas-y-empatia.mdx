@@ -1,0 +1,151 @@
+---
+titulo: "Investigación de usuarios: personas, mapa de empatía y journey map"
+materia: FA05
+orden: 4
+duracion_min: 22
+nivel: basico
+estado: borrador
+objetivos:
+  - Preparar entrevistas contextuales y sesiones de observación que recojan evidencia real y no suposiciones.
+  - Sintetizar hallazgos en una ficha de persona, un mapa de empatía y un User Journey Map.
+  - Detectar puntos concretos de fricción en el recorrido actual antes de bocetar pantallas.
+fuentes:
+  - titulo: "Usability Testing 101"
+    autor: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/usability-testing-101/"
+  - titulo: "10 Usability Heuristics for User Interface Design"
+    autor: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+---
+
+En la lección 1 viste por qué evitar preguntas sesgadas en entrevistas. Pero después de hablar con cinco personas y llenar tres páginas de apuntes, surge el problema real: **¿cómo conviertes notas desordenadas en decisiones claras de diseño?** Para eso existen la ficha de *persona*, el mapa de empatía y el *User Journey Map*.
+
+## Tres herramientas de síntesis con evidencia
+
+1. **Persona basada en evidencia:** resume patrones repetidos en varias entrevistas (objetivos, restricciones de dispositivo/red, frustraciones y citas textuales). No es un personaje de novela ni incluye datos irrelevantes como «tiene un perro llamado Max».
+2. **Mapa de empatía:** divide lo observado en cuatro cuadrantes —**Dice**, **Hace**, **Piensa** y **Siente**—. La magia aparece en las contradicciones: alguien **dice** «no tengo problema para organizar mis apuntes», pero **hace** capturas de pantalla y se las manda por chat a sí mismo.
+3. ***User Journey Map* (mapa de recorrido):** ordena los pasos de una tarea en el tiempo y marca en qué momento baja la confianza o aparece fricción.
+
+<Imagen
+  src="/imagenes/fa05/04-mapa-empatia-journey.svg"
+  alt="Diagrama del mapa de empatía en cuatro cuadrantes (Dice, Hace, Piensa, Siente) conectado con un Journey Map que destaca un punto de fricción en el paso de anotar"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+## Plantillas descargables para tu proyecto
+
+Descarga estas plantillas en Markdown y llénalas con tus entrevistas reales antes de abrir Figma:
+
+- [Descargar plantilla de Persona (Markdown)](/descargas/fa05/plantilla-persona.md)
+- [Descargar plantilla de Mapa de Empatía (Markdown)](/descargas/fa05/plantilla-mapa-empatia.md)
+
+<Clave>
+  Una buena investigación no busca confirmar que tu idea es genial; busca descubrir los rodeos y frustraciones reales que la gente ya sufre hoy.
+</Clave>
+
+<Cuidado>
+  Observar cómo alguien ejecuta una tarea real vale más que preguntarle cómo *cree* que la hace. Si puedes pedirle que te comparta pantalla o te muestre su celular haciendo su flujo actual, hazlo.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Inventar edad, signo zodiacal y pasatiempos para hacerla más entretenida.',
+    'Documentar objetivos, frustraciones, restricciones de dispositivo/red y citas textuales recogidas en entrevistas reales.',
+    'Copiar una persona genérica de internet sin entrevistar a nadie.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Los detalles demográficos irrelevantes distraen y no guían decisiones de interfaz.',
+    'Correcto: una persona útil condensa evidencia real que orienta qué funciones construir y en qué condiciones se usarán.',
+    'Una persona sin entrevistas reales solo disfraza tus propias suposiciones.',
+  ]}
+>
+  ¿Qué información hace verdaderamente útil a una ficha de *persona* en un proyecto de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cuando los cuadrantes Dice y Hace muestran una contradicción (la persona dice que es fácil, pero usa rodeos manuales).',
+    'Cuando el cuadrante Dice está vacío.',
+    'Cuando todos los participantes responden exactamente con las mismas palabras.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la brecha entre lo que alguien declara y lo que realmente hace revela dolores normalizados que son oro para diseñar soluciones.',
+    'Un cuadrante vacío suele indicar falta de entrevista o preguntas cerradas.',
+    'Las personas reales expresan sus problemas de formas distintas; lo que se repite es el patrón subyacente.',
+  ]}
+>
+  ¿Dónde suele aparecer el hallazgo más valioso al llenar un mapa de empatía?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Elegir la tipografía y paleta de colores final.',
+    'Identificar exactamente en qué paso del proceso se dispara la fricción para enfocar ahí el prototipo.',
+    'Reemplazar por completo las pruebas de usabilidad posteriores.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La estética llega mucho después, en alta fidelidad.',
+    'Correcto: el Journey Map ubica el cuello de botella real para no desperdiciar tiempo rediseñando pasos que ya funcionan.',
+    'El Journey Map diagnostica el presente; todavía necesitas probar tu prototipo nuevo con usuarios.',
+  ]}
+>
+  ¿Para qué sirve trazar un *User Journey Map* antes de empezar a bocetar?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fa05-04-1',
+      frente: '¿Cuáles son los cuatro cuadrantes clásicos de un mapa de empatía?',
+      reverso: 'Dice (citas textuales), Hace (acciones observables), Piensa (dudas y criterios) y Siente (emociones).',
+    },
+    {
+      id: 'fa05-04-2',
+      frente: '¿Por qué es tan valiosa la observación contextual frente a una encuesta?',
+      reverso: 'Porque muestra comportamientos reales, rodeos y limitaciones del entorno que las personas olvidan mencionar en una encuesta.',
+    },
+    {
+      id: 'fa05-04-3',
+      frente: '¿Qué muestra la curva emocional en un User Journey Map?',
+      reverso: 'En qué pasos del recorrido el usuario experimenta alivio y en cuáles sufre fricción, ansiedad o abandono.',
+    },
+    {
+      id: 'fa05-04-4',
+      frente: '¿Cuál es el error más común al construir una persona?',
+      reverso: 'Llenarla con datos demográficos inventados en el escritorio sin haber entrevistado ni observado a usuarios reales.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía práctica"
+  proveedor="Nielsen Norman Group"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://www.nngroup.com/articles/usability-testing-101/"
+>
+  Usability Testing 101 — cómo planear observación directa de usuarios y convertir hallazgos en mejoras.
+</Recurso>
+
+<Recurso
+  tipo="Referencia de diseño"
+  proveedor="Nielsen Norman Group"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.nngroup.com/articles/ten-usability-heuristics/"
+>
+  10 Usability Heuristics — marco para diagnosticar fricciones detectadas durante la investigación.
+</Recurso>

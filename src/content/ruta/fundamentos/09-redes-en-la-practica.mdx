@@ -1,0 +1,168 @@
+---
+titulo: "Redes en la práctica: ping, traceroute, dig, curl y capturas"
+ruta: fundamentos
+orden: 9
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Diagnosticar conectividad, latencia y rutas de red desde la terminal usando ping y traceroute.
+  - Consultar registros DNS (A, AAAA, CNAME, TXT) con dig o nslookup e inspeccionar encabezados HTTP con curl.
+  - Interpretar qué muestra una captura de tráfico en Wireshark y por qué HTTPS cifra la carga útil.
+fuentes:
+  - titulo: "Beej's Guide to Network Programming"
+    autor: "Brian Hall"
+    url: "https://beej.us/guide/bgnet/"
+  - titulo: "The Missing Semester of Your CS Education"
+    autor: "MIT CSAIL"
+    url: "https://missing.csail.mit.edu/"
+---
+
+La teoría de redes cobra sentido cuando un servicio deja de responder y tienes cinco minutos para saber si falló tu Wi-Fi, el servidor DNS, un firewall intermedio o el servidor web. Cinco herramientas de terminal resuelven casi cualquier diagnóstico.
+
+## Cuatro comandos esenciales de diagnóstico
+
+```bash
+# 1. Comprobar conectividad básica y latencia (ICMP)
+ping -c 4 1.1.1.1
+
+# 2. Ver los saltos (routers) hasta el destino (en Windows: tracert)
+traceroute example.com
+
+# 3. Consultar registros DNS directamente (en Windows también nslookup)
+dig example.com A +short
+dig example.com TXT +short
+
+# 4. Inspeccionar encabezados HTTP sin abrir el navegador
+curl -I https://example.com
+```
+
+Observa el orden lógico de diagnóstico (de abajo hacia arriba):
+
+1. Si `ping 1.1.1.1` responde pero `ping example.com` falla → el problema es **DNS**, no tu conexión a internet.
+2. Si `dig` devuelve la IP pero `curl -I` devuelve timeout → el servidor está caído o un firewall bloquea el puerto `443`.
+3. Si `curl -I` responde `HTTP/2 403` o `500` → la red funciona perfecto; el fallo está en la **aplicación**.
+
+## Análisis defensivo con Wireshark
+
+**Wireshark** captura paquetes en una interfaz de red propia para depurar protocolos o estudiar tráfico en laboratorio local. Cuando inspecciones una captura de tráfico **HTTPS (TLS)** verás:
+
+- **Visible en metadatos:** IP origen/destino, puerto (`443`), tamaño de paquetes y nombre del servidor en el saludo TLS (*SNI*).
+- **Cifrado e ilegible:** ruta exacta (`/apuntes`), encabezados HTTP (`Authorization`, `Cookie`) y cuerpo de la respuesta.
+
+Por eso usar HTTPS en todo sitio (como Cloudflare Pages hace por defecto) protege tus datos en redes Wi-Fi públicas.
+
+<Clave>
+  Usa `curl -I` (solo encabezados) o `curl -v` (detalle completo de TLS y encabezados) para comprobar en segundos si tu despliegue en producción realmente está sirviendo la `Content-Security-Policy` y los códigos de estado correctos.
+</Clave>
+
+<Cuidado>
+  Captura y analiza tráfico **únicamente en tus propios equipos o laboratorios autorizados**. Escuchar tráfico ajeno en una red sin permiso explícito viola la ética profesional (FO18) y las leyes de privacidad.
+</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="AEaKrq3SpW8" inicio="0:00" fin="11:00" titulo="The Internet: paquetes, DNS, enrutamiento y protocolos en acción (Crash Course CS #29)" canal="CrashCourse (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'El cable Ethernet está desconectado.',
+    'La conectividad IP funciona, pero falla la resolución de nombres (DNS).',
+    'El navegador tiene deshabilitado JavaScript.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Si el cable estuviera desconectado, ping a 1.1.1.1 también fallaría.',
+    'Correcto: alcanzar una IP numérica mientras fallan los dominios apunta directamente a un problema de DNS.',
+    'JavaScript no interviene en ping desde la terminal.',
+  ]}
+>
+  Si `ping 1.1.1.1` responde en 20 ms, pero `ping example.com` dice que no puede resolver el host, ¿qué capa está fallando?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Descargar una película completa.',
+    'Enviar una petición HEAD y mostrar únicamente los encabezados de respuesta HTTP (código, CSP, caché).',
+    'Abrir una sesión SSH interactiva.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'curl -I no descarga el cuerpo del recurso.',
+    'Correcto: es ideal para verificar códigos HTTP y encabezados de seguridad en segundos.',
+    'SSH usa el comando ssh, no curl.',
+  ]}
+>
+  ¿Qué hace el comando `curl -I https://example.com`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La contraseña enviada en el formulario y el cuerpo HTML completo.',
+    'Direcciones IP, puerto y tamaño de los paquetes, pero el contenido HTTP interno viaja cifrado por TLS.',
+    'Absolutamente nada; HTTPS vuelve invisible incluso la dirección IP destino.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'TLS cifra encabezados y cuerpo HTTP precisamente para proteger credenciales y contenido.',
+    'Correcto: los routers necesitan ver IP y puerto para entregar el paquete, pero la carga útil HTTP queda cifrada.',
+    'La IP destino debe ir en claro en la cabecera IP para que internet pueda enrutar el paquete.',
+  ]}
+>
+  Al analizar tráfico HTTPS propio en Wireshark, ¿qué parte es visible y qué parte queda protegida?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-09-1',
+      frente: '¿Qué protocolo usa ping por debajo?',
+      reverso: 'ICMP (Echo Request y Echo Reply) para medir conectividad básica y latencia ida y vuelta (RTT).',
+    },
+    {
+      id: 'fund-09-2',
+      frente: '¿Para qué sirve traceroute (o tracert en Windows)?',
+      reverso: 'Muestra la lista de routers intermedios (saltos) que atraviesan tus paquetes hasta llegar a un destino, incrementando el TTL.',
+    },
+    {
+      id: 'fund-09-3',
+      frente: '¿Qué diferencia a un registro DNS A de un AAAA?',
+      reverso: 'A apunta un dominio a una dirección IPv4; AAAA lo apunta a una dirección IPv6.',
+    },
+    {
+      id: 'fund-09-4',
+      frente: '¿Qué muestra curl -v que no muestra curl -I?',
+      reverso: 'El intercambio detallado completo: resolución IP, negociación TLS, encabezados enviados y encabezados recibidos.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Libro gratuito"
+  proveedor="Beej's Guide"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://beej.us/guide/bgnet/"
+>
+  Beej's Guide to Network Programming — ejemplos prácticos de sockets y herramientas de red.
+</Recurso>
+
+<Recurso
+  tipo="Curso abierto"
+  proveedor="MIT CSAIL"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="inglés"
+  url="https://missing.csail.mit.edu/"
+>
+  The Missing Semester — diagnóstico en línea de comandos, SSH y herramientas de red.
+</Recurso>

@@ -1,0 +1,170 @@
+---
+titulo: "Plan de pruebas, segunda iteración y entrega a desarrollo (handoff)"
+materia: FA05
+orden: 8
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Preparar y ejecutar un plan completo de pruebas de usabilidad con cinco personas registrando métricas claras.
+  - Priorizar hallazgos por severidad para diseñar una segunda versión (v2) basada en evidencia.
+  - Entregar un paquete de handoff listo para programar en FP26 y completar el proyecto integrador de FA05.
+fuentes:
+  - titulo: "Usability Testing 101"
+    autor: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/usability-testing-101/"
+  - titulo: "10 Usability Heuristics for User Interface Design"
+    autor: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+---
+
+En la lección 3 aprendiste por qué 5 usuarios descubren la mayoría de los problemas graves y por qué debes guardar silencio mientras prueban. Ahora cerrarás el círculo completo: documentar tu prueba con métricas, construir la segunda versión (`v2`) y preparar una entrega profesional a desarrollo (*handoff*) que conecte directo con tu proyecto de `FP26`.
+
+## Plantilla descargable del plan de prueba
+
+Usa esta plantilla para ejecutar tus 5 sesiones con orden y registrar resultados comparables entre participantes:
+
+- [Descargar plantilla de Plan de Prueba con Usuarios (Markdown)](/descargas/fa05/plantilla-plan-prueba-usuarios.md)
+
+## Cómo convertir observaciones en una v2 medible
+
+Después de tus 5 sesiones, resume los resultados en una tabla simple de tres métricas:
+
+- **Tasa de éxito:** ¿cuántos de 5 completaron cada tarea sin ayuda?
+- **Tiempo aproximado:** ¿tardaron 15 segundos o 3 minutos?
+- **Errores o retrocesos:** ¿dónde hicieron clic equivocado o dudaron?
+
+Prioriza cada hallazgo con tres niveles:
+
+1. **Crítico (bloquea la tarea):** corregir obligatoriamente en `v2` antes de escribir código.
+2. **Importante (genera duda o lentitud):** mejorar texto, orden o jerarquía visual.
+3. **Menor (detalle cosmético):** anotar para después si queda tiempo.
+
+## Lista de verificación de *handoff* hacia desarrollo (FP26)
+
+Un diseño listo para programarse (ya sea por otro desarrollador o por ti mismo en `/materias/fp26/09-calidad-seguridad-y-proyecto-final/`) incluye cinco piezas:
+
+1. **Tokens claros:** tabla de colores (modo claro y oscuro), tipografías, escala de espacios y radios.
+2. **Pantallas en dos anchos:** versión móvil (`320 px`–`375 px`) y versión escritorio.
+3. **Todos los estados reales:** reposo, hover, foco de teclado, cargando, lista vacía y mensaje de error.
+4. **Textos reales:** encabezados, etiquetas de botones, `alt` de imágenes y mensajes de validación.
+5. **Notas de comportamiento:** qué pasa al enviar el formulario, qué orden sigue la tecla `Tab` y cómo se comporta con `prefers-reduced-motion`.
+
+## Proyecto integrador de FA05 paso a paso
+
+1. **Investiga:** entrevista a 3–5 personas reales y llena las plantillas de Persona y Mapa de Empatía.
+2. **Idea y estructura:** corre un *Crazy 8s*, prioriza con Impacto vs. Esfuerzo y traza el flujo con ruta feliz y ruta de error.
+3. **Prototipa v1:** crea wireframes y luego un prototipo navegable en Figma con *Auto Layout* y contraste AA.
+4. **Prueba v1:** aplica el plan de pruebas descargable con 5 personas y registra éxito, tiempo y errores.
+5. **Itera a v2 y entrega:** corrige los hallazgos críticos e importantes, valida el cambio y prepara el paquete de *handoff* para programarlo en `FP26`.
+
+<Clave>
+  Un prototipo solo demuestra su valor cuando comparas **v1 contra v2 con evidencia**: mostrar «en v1 solo 2 de 5 completaron el pedido; tras cambiar la etiqueta y el orden en v2 lo lograron 5 de 5» es el argumento más fuerte en cualquier portafolio o reunión con cliente.
+</Clave>
+
+<Cuidado>
+  Entregar a desarrollo un enlace a Figma lleno de pantallas viejas, capas sin nombre («Frame 47 copia 2») y sin estados de error obliga al programador a adivinar el comportamiento. Limpia y etiqueta una página exclusiva llamada `Entrega / Handoff`.
+</Cuidado>
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Preguntar únicamente al final «¿del 1 al 10 qué te pareció?» sin observar tareas.',
+    'Medir tasa de éxito por tarea, tiempo aproximado y puntos donde hubo errores o dudas.',
+    'Contar cuántos colores distintos usó el prototipo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Una calificación subjetiva no te dice dónde falló la interfaz ni cómo arreglarla.',
+    'Correcto: éxito, tiempo y errores permiten comparar objetivamente v1 contra v2.',
+    'La cantidad de colores no mide usabilidad.',
+  ]}
+>
+  ¿Qué métricas concretas te permiten demostrar que la segunda versión (`v2`) de tu prototipo mejoró respecto a `v1`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Solo una captura PNG de la pantalla principal en escritorio.',
+    'Tokens de color/espacio, vistas móvil y escritorio, estados reales (vacío, error, foco), textos reales y notas de interacción.',
+    'El archivo de entrevistas sin procesar.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Una captura única de escritorio deja sin definir 320 px, estados de error, foco y tokens.',
+    'Correcto: ese paquete de handoff elimina ambigüedad y acelera la implementación en HTML/CSS/JS.',
+    'Las entrevistas respaldan decisiones, pero desarrollo necesita especificaciones claras de interfaz.',
+  ]}
+>
+  ¿Qué debe contener un paquete profesional de entrega a desarrollo (*handoff*)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Empezar por detalles estéticos menores porque son rápidos.',
+    'Resolver primero los hallazgos críticos que impidieron completar la tarea principal.',
+    'Ignorar los hallazgos si solo fallaron 3 de 5 personas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Pulir estética mientras el flujo principal sigue roto desperdicia tiempo.',
+    'Correcto: priorizar severidad crítica asegura que la v2 resuelva bloqueos reales.',
+    'Que 3 de 5 personas fallen una tarea principal es una señal clarísima de fallo crítico.',
+  ]}
+>
+  Al revisar los resultados de tus 5 pruebas de usabilidad, ¿qué orden de corrección sigues para diseñar `v2`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fa05-08-1',
+      frente: '¿Qué tres métricas simples se registran en una prueba de usabilidad?',
+      reverso: 'Tasa de éxito en la tarea, tiempo aproximado y número/lugar de errores o retrocesos.',
+    },
+    {
+      id: 'fa05-08-2',
+      frente: '¿Qué significa handoff en diseño de productos digitales?',
+      reverso: 'La entrega estructurada del prototipo validado, tokens, estados reales y especificaciones de interacción hacia el equipo de desarrollo.',
+    },
+    {
+      id: 'fa05-08-3',
+      frente: '¿Cómo se clasifican los hallazgos de una prueba de usabilidad?',
+      reverso: 'En críticos (impiden completar la tarea), importantes (causan confusión o retraso) y menores (ajustes secundarios).',
+    },
+    {
+      id: 'fa05-08-4',
+      frente: '¿Por qué es valioso documentar el antes y después (v1 vs v2) en un portafolio?',
+      reverso: 'Porque demuestra pensamiento centrado en el usuario y decisiones respaldadas por evidencia medible, no solo gustos visuales.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Guía práctica"
+  proveedor="Nielsen Norman Group"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://www.nngroup.com/articles/usability-testing-101/"
+>
+  Usability Testing 101 — guía de referencia para planear, moderar y reportar pruebas con usuarios.
+</Recurso>
+
+<Recurso
+  tipo="Referencia de diseño"
+  proveedor="Nielsen Norman Group"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.nngroup.com/articles/ten-usability-heuristics/"
+>
+  10 Usability Heuristics — útil para clasificar la severidad de los hallazgos antes del handoff.
+</Recurso>

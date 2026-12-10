@@ -47,4 +47,30 @@ describe('respaldo', () => {
     const leido = leerRespaldo(JSON.stringify(respaldo));
     expect(leido.datos['plataforma-para-mi-proyectos']!.proyectos).toEqual([estado]);
   });
+
+  test('valida y conserva resultados de exámenes de práctica', () => {
+    const examen = {
+      id: 'ex-1',
+      materia: 'fp27',
+      fecha: ahora.toISOString(),
+      aciertos: 4,
+      total: 5,
+      duracionSegundos: 120,
+      conTiempo: true,
+      porUnidad: [
+        { leccion: 'materias/fp27/01', unidad: '1. Intro', ordenUnidad: 1, aciertos: 4, total: 5, porcentaje: 80 },
+      ],
+    };
+    const respaldo = armarRespaldo({ 'plataforma-para-mi-examenes': { examenes: [examen] } }, {}, ahora);
+    const leido = leerRespaldo(JSON.stringify(respaldo));
+    expect(leido.datos['plataforma-para-mi-examenes']!.examenes).toEqual([examen]);
+
+    const invalido = {
+      formato: 'plataforma-para-mi',
+      version: 1,
+      exportado: ahora.toISOString(),
+      datos: { 'plataforma-para-mi-examenes': { examenes: [{ id: '', materia: 'fp27' }] } },
+    };
+    expect(() => leerRespaldo(JSON.stringify(invalido))).toThrow('formato válido');
+  });
 });

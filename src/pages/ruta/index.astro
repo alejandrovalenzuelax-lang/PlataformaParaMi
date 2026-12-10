@@ -24,6 +24,11 @@ const lecciones = await getCollection('ruta');
       <section id={clave} class="mt-8 max-w-lectura" aria-labelledby={`camino-${clave}`}>
         <h2 id={`camino-${clave}`} class="text-xl font-semibold">{titulo}</h2>
         <p class="mt-1 text-sm text-secundario">{descripcion}</p>
+        <p class="mt-2">
+          <a href={`/practicar/${clave}/`} class="inline-flex min-h-toque items-center text-sm text-acento underline underline-offset-4">
+            Practicar examen de {titulo}
+          </a>
+        </p>
 
         {etapas.map((etapa) => {
           const delaEtapa = plan.filter(({ etapa: numero }) => numero === etapa.numero);

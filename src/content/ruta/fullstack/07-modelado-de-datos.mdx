@@ -1,0 +1,169 @@
+---
+titulo: "Modelado de datos: del problema al modelo ER y tablas SQL"
+ruta: fullstack
+orden: 7
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Identificar entidades, atributos y cardinalidades (1:1, 1:N y N:M) a partir de un problema real.
+  - Traducir un modelo entidad-relación (ER) a tablas SQL con llaves primarias, llaves foráneas y tablas puente.
+  - Aplicar normalización básica (1FN, 2FN y 3FN) para eliminar redundancia y anomalías de actualización.
+fuentes:
+  - titulo: "PostgreSQL Tutorial — Relational Modeling & Foreign Keys"
+    autor: "PostgreSQL Global Development Group"
+    url: "https://www.postgresql.org/docs/current/tutorial.html"
+  - titulo: "SQLBolt — Database Schema & Constraints"
+    autor: "SQLBolt"
+    url: "https://sqlbolt.com/"
+---
+
+Antes de escribir un solo `CREATE TABLE`, conviene modelar bien los datos. Un esquema mal diseñado te obliga a duplicar direcciones en veinte filas distintas y provoca inconsistencias («el cliente cambió de teléfono en un pedido, pero en los otros cinco sigue el viejo»).
+
+## Entidades, relaciones y cardinalidad
+
+Lee el problema y subraya los sustantivos principales (entidades) y cómo se conectan:
+
+- **Uno a muchos (`1:N`):** un `cliente` hace muchos `pedidos`, pero cada `pedido` pertenece a un solo `cliente`. Se implementa colocando la llave foránea (`cliente_id`) en la tabla del lado «muchos» (`pedidos`).
+- **Muchos a muchos (`N:M`):** un `pedido` contiene varios `productos` y un `producto` aparece en muchos `pedidos`. En SQL **siempre se resuelve con una tabla puente** (`pedido_items` con `pedido_id`, `producto_id`, `cantidad`, `precio_unitario`).
+- **Uno a uno (`1:1`):** útil cuando separas datos opcionales o muy sensibles en una tabla aparte compartiendo llave única.
+
+## Traducción directa a SQL con restricciones
+
+```sql
+CREATE TABLE clientes (
+  id SERIAL PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  ciudad TEXT NOT NULL
+);
+
+CREATE TABLE pedidos (
+  id SERIAL PRIMARY KEY,
+  cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  estado TEXT NOT NULL CHECK (estado IN ('pendiente', 'pagado', 'cancelado')),
+  creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+```
+
+Fíjate cómo `NOT NULL`, `REFERENCES` (llave foránea) y `CHECK` hacen que la **propia base de datos** impida guardar pedidos huérfanos o estados inventados, incluso si falla el código de la aplicación.
+
+## Normalización práctica (1FN a 3FN)
+
+1. **Primera Forma Normal (1FN):** cada celda guarda un solo valor atómico (nunca guardes `"producto1, producto2, producto3"` en una sola columna de texto).
+2. **Segunda Forma Normal (2FN):** en tablas con llave compuesta, todo atributo depende de la llave completa, no solo de una parte.
+3. **Tercera Forma Normal (3FN):** ningún atributo no-llave depende de otro atributo no-llave (por ejemplo, el nombre de la ciudad vive en `clientes`, no repetido dentro de cada fila de `pedidos`).
+
+<Clave>
+  Una excepción importante y realista: el **precio histórico** (`precio_unitario`) sí se guarda en `pedido_items` al momento de la compra, porque si mañana sube el precio del catálogo, los pedidos pasados no deben cambiar de total.
+</Clave>
+
+<Cuidado>
+  Guardar listas separadas por comas dentro de una columna de texto rompe la 1FN, impide usar llaves foráneas e imposibilita hacer `JOIN` o índices eficientes después.
+</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="ztHopE5Wnpc" inicio="0:00" fin="15:00" titulo="Database Design Course: entidades, llaves, relaciones y normalización" canal="freeCodeCamp.org (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Guardar una lista de IDs de productos separados por comas dentro de la tabla pedidos.',
+    'Crear una tabla puente (pedido_items) con llaves foráneas a pedidos y a productos.',
+    'Crear 10 columnas fijas: producto_1, producto_2, ..., producto_10.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Viola la Primera Forma Normal (1FN) e impide mantener integridad referencial.',
+    'Correcto: toda relación muchos-a-muchos (N:M) se modela con una tabla puente que además permite guardar cantidad y precio unitario.',
+    'Limita artificialmente la cantidad de productos y llena la tabla de valores nulos.',
+  ]}
+>
+  En una tienda en línea, un pedido puede incluir muchos productos y un producto puede aparecer en muchos pedidos. ¿Cómo modelas esta relación `N:M` en SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En la tabla clientes (lado 1).',
+    'En la tabla pedidos (lado N), como cliente_id REFERENCES clientes(id).',
+    'En ninguna; se busca comparando el nombre completo del cliente como texto.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un cliente tiene muchos pedidos, así que una sola columna en clientes no podría apuntar a todos.',
+    'Correcto: en una relación 1:N la llave foránea siempre vive en la tabla del lado muchos.',
+    'Comparar nombres en texto se rompe si dos clientes se llaman igual o cambian de nombre.',
+  ]}
+>
+  Si un cliente puede tener muchos pedidos y cada pedido pertenece a un solo cliente (`1:N`), ¿dónde colocas la llave foránea?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'No, siempre debe leerse en vivo del catálogo para evitar duplicación.',
+    'Sí, porque es un hecho histórico inmutable: si el precio del catálogo sube después, la factura pasada debe conservar el precio cobrado.',
+    'Solo si no existen llaves foráneas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Leer el precio actual del catálogo alteraría retroactivamente los totales de ventas de meses pasados.',
+    'Correcto: distinguir entre dato maestro actual (catálogo) y dato histórico (factura) es clave en modelado real.',
+    'El precio histórico es independiente de usar llaves foráneas.',
+  ]}
+>
+  ¿Debe guardarse `precio_unitario` dentro de `pedido_items` aunque el producto ya tenga su precio en la tabla `productos`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fs-07-1',
+      frente: '¿Qué garantiza una restricción REFERENCES (llave foránea)?',
+      reverso: 'Integridad referencial: impide insertar un pedido apuntando a un cliente_id que no existe en la tabla clientes.',
+    },
+    {
+      id: 'fs-07-2',
+      frente: '¿Cómo se resuelve una relación muchos-a-muchos (N:M) en SQL?',
+      reverso: 'Creando una tabla intermedia (tabla puente) con llaves foráneas hacia ambas tablas principales.',
+    },
+    {
+      id: 'fs-07-3',
+      frente: '¿Qué exige la Primera Forma Normal (1FN)?',
+      reverso: 'Que cada columna contenga valores atómicos (un solo dato por celda, sin listas separadas por comas ni grupos repetidos).',
+    },
+    {
+      id: 'fs-07-4',
+      frente: '¿Por qué conviene usar CHECK y NOT NULL en el esquema SQL?',
+      reverso: 'Porque convierten las reglas de negocio en garantías estrictas dentro de la base de datos, evitando datos corruptos.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="PostgreSQL"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://www.postgresql.org/docs/current/tutorial.html"
+>
+  Tutorial oficial de PostgreSQL — creación de esquemas, restricciones, llaves foráneas y transacciones.
+</Recurso>
+
+<Recurso
+  tipo="Práctica interactiva"
+  proveedor="SQLBolt"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h 30 min"
+  idioma="inglés"
+  url="https://sqlbolt.com/"
+>
+  Lecciones 13 a 18 de SQLBolt sobre creación y alteración de tablas relacionales.
+</Recurso>
