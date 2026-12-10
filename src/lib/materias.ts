@@ -1,4 +1,4 @@
-export type BloqueMateria = 'actual' | 'bloque-2' | 'bloque-3';
+export type BloqueMateria = 'actual' | 'bloque-2' | 'bloque-3' | 'bloque-4' | 'bloque-5';
 
 export const materias = {
   // Bloque actual
@@ -22,6 +22,20 @@ export const materias = {
   fp33: 'Cloud computing',
   fp34: 'Estructura de datos y compiladores',
   fp35: 'Desarrollo de aplicaciones móviles',
+  // Bloque 4
+  fa08: 'Métricas aplicadas para la innovación y el emprendimiento',
+  fi40: 'Ética hacking',
+  fi41: 'Taller de proyecto orientado a centros de datos y redes',
+  fo21: 'Marco legal de la innovación',
+  fp36: 'Criptografía',
+  fp37: 'Lenguajes de programación orientados al backend',
+  // Bloque 5
+  fa09: 'Comercialización',
+  fi42: 'Blockchain y bases de datos descentralizadas',
+  fi43: 'Técnicas sistemáticas de hackeo',
+  fi44: 'Inteligencia artificial y machine learning',
+  fi45: 'Taller de proyecto orientado a la industria y seguridad informática',
+  fp38: 'Derecho informático y regulación ética en el manejo de la información',
 } as const;
 
 export type ClaveMateria = keyof typeof materias;
@@ -51,6 +65,18 @@ export const bloquesMaterias: readonly BloqueCatalogo[] = [
     titulo: 'Bloque 3 (adelanto)',
     descripcion: 'Materias del tercer bloque con temarios propuestos.',
     claves: ['fa07', 'fi39', 'fo20', 'fp33', 'fp34', 'fp35'],
+  },
+  {
+    id: 'bloque-4',
+    titulo: 'Bloque 4 (adelanto)',
+    descripcion: 'Materias del cuarto bloque con temarios propuestos.',
+    claves: ['fa08', 'fi40', 'fi41', 'fo21', 'fp36', 'fp37'],
+  },
+  {
+    id: 'bloque-5',
+    titulo: 'Bloque 5 (adelanto)',
+    descripcion: 'Materias del quinto bloque con temarios propuestos.',
+    claves: ['fa09', 'fi42', 'fi43', 'fi44', 'fi45', 'fp38'],
   },
 ];
 

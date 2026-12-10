@@ -1,0 +1,34 @@
+---
+titulo: "Lenguajes de programación orientados al backend"
+materia: FP37
+temario:
+  - "El servidor: Node.js o Python y ciclo petición-respuesta"
+  - "APIs: REST, validación, códigos de estado y documentación (OpenAPI)"
+  - "Datos: ORM o consultas parametrizadas, migraciones y transacciones"
+  - "Autenticación y autorización: sesiones, tokens, OAuth en términos generales y roles"
+  - "Seguridad: OWASP API Security Top 10, limitación de peticiones y secretos"
+  - "Calidad y despliegue: pruebas de API, registros y contenedores"
+---
+
+Temario propuesto del Bloque 4 (requiere FP26). Bases recomendadas antes: HTTP de FP26, FP31 y SQL de FP32.
+
+## Proyecto final
+
+**Objetivo:** construir, probar y documentar una API REST completa (en Node.js/TypeScript o Python/FastAPI) con base de datos relacional, validación estricta con Zod (o Pydantic), autenticación segura y protección frente al OWASP API Security Top 10, lista para conectarse con el frontend de FP31.
+
+### Paso a paso
+
+1. **Diseño de contrato OpenAPI:** define recursos en plural, métodos HTTP, códigos de estado (`200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, `429`) y esquemas de entrada/salida.
+2. **Capa de datos y migraciones:** modela las tablas en PostgreSQL o SQLite con migraciones versionadas, consultas parametrizadas y al menos una operación transaccional atómica.
+3. **Validación y manejo centralizado de errores:** valida cuerpo, parámetros y encabezados en los límites de la API sin filtrar trazas internas ni detalles de la base de datos al cliente.
+4. **Autenticación y autorización por propietario/rol:** implementa registro e inicio de sesión con hash lento (`Argon2id` o `bcrypt`), sesiones o tokens firmados con expiración corta y verificación explícita de propiedad en cada recurso (prevención de BOLA).
+5. **Controles de seguridad y observabilidad:** añade limitación de peticiones (*rate limiting*), configuración por variables de entorno sin secretos en el repositorio y registros estructurados con `requestId`.
+6. **Pruebas y empaquetado:** escribe pruebas automatizadas de integración para casos exitosos y de error, incluye un `Dockerfile` minimalista con usuario sin privilegios y configura CI en GitHub Actions.
+
+### Criterios de evaluación
+
+- **Diseño REST y contrato (20 %):** rutas coherentes, códigos HTTP correctos y especificación OpenAPI actualizada.
+- **Persistencia e integridad (20 %):** migraciones reproducibles, consultas parametrizadas y transacciones bien manejadas.
+- **Autenticación y control de acceso (25 %):** impide acceder o modificar recursos ajenos y protege contraseñas correctamente.
+- **Seguridad OWASP API (20 %):** validación de entradas, límites de tasa, CORS restringido y manejo seguro de secretos.
+- **Pruebas, registros y despliegue (15 %):** suite en verde en CI y ejecución reproducible en contenedor.

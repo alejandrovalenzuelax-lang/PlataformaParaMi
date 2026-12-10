@@ -1,0 +1,33 @@
+---
+titulo: "Técnicas sistemáticas de hackeo"
+materia: FI43
+temario:
+  - "Metodología avanzada: modelado de amenazas, cadena de ataque y MITRE ATT&CK"
+  - "Seguridad web avanzada: SSRF, deserialización insegura y encadenamiento de fallas"
+  - "Protecciones de memoria: desbordamiento de búfer, ASLR, DEP y canarios"
+  - "Redes y directorios internos: segmentación y defensa en laboratorio"
+  - "Ingeniería inversa defensiva: desensamblado, análisis estático y dinámico"
+  - "Defensa: detección, endurecimiento y reporte responsable"
+---
+
+Temario propuesto del Bloque 5 con enfoque estrictamente defensivo. Bases recomendadas antes: FI40, FP27 (pila y registros), FP30, C y ensamblador básicos y Python. Toda práctica se realiza únicamente en retos CTF legales y entornos propios aislados.
+
+## Proyecto final
+
+**Objetivo:** resolver y documentar de forma defensiva un portafolio de al menos 4 retos CTF legales de distintas categorías (web, binarios/memoria, ingeniería inversa y análisis de registros) en plataformas educativas autorizadas (como picoCTF), traduciendo cada hallazgo a controles de detección y endurecimiento.
+
+### Paso a paso
+
+1. **Selección de retos legales:** elige al menos 4 retos de categorías distintas en plataformas públicas educativas (por ejemplo, picoCTF) registrando el enunciado y el objetivo de aprendizaje.
+2. **Modelado y mapeo MITRE ATT&CK:** identifica la técnica o debilidad subyacente (CWE) y mapea la táctica correspondiente en MITRE ATT&CK para entender cómo se observa desde el lado defensivo.
+3. **Análisis paso a paso (sin armas reutilizables):** explica el razonamiento técnico que permitió comprender la falla (por ejemplo, ausencia de validación de URL en SSRF o falta de límites en un búfer) enfocándote en la causa raíz.
+4. **Protecciones y mitigación:** explica qué controles modernos (ASLR, DEP/NX, canarios de pila, listas blancas de red, parseo seguro) bloquean o dificultan la falla y cómo se corrige el código vulnerable.
+5. **Regla de detección y reporte:** propone qué señal en registros (*logs*) o monitoreo permitiría detectar un intento similar y redacta un breve reporte de corrección listo para un equipo de desarrollo.
+
+### Criterios de evaluación
+
+- **Legalidad y enfoque defensivo (20 %):** 100 % retos educativos legales y cero cargas útiles de ataque reutilizables contra terceros.
+- **Profundidad de análisis de causa raíz (25 %):** explica con precisión por qué ocurrió la vulnerabilidad a nivel de memoria, red o lógica.
+- **Uso de marcos defensivos (20 %):** conecta adecuadamente CWE, MITRE ATT&CK y protecciones del sistema operativo.
+- **Calidad de mitigación y detección (25 %):** propone correcciones concretas en código y señales verificables en monitoreo.
+- **Claridad documental (10 %):** bitácoras ordenadas, reproducibles en el entorno CTF y fáciles de seguir.

@@ -1,0 +1,32 @@
+---
+titulo: "Taller de proyecto orientado a centros de datos y redes"
+materia: FI41
+temario:
+  - "Redes: modelo OSI y TCP/IP, direccionamiento y subredes, VLAN y enrutamiento"
+  - "Centro de datos: racks, energía, enfriamiento y niveles de disponibilidad (Tier)"
+  - "Virtualización: hipervisores y almacenamiento en red"
+  - "Monitoreo: métricas, registros y alertas"
+  - "Continuidad: respaldos, recuperación ante desastres y alta disponibilidad"
+---
+
+Temario propuesto del Bloque 4. Bases recomendadas antes: FP27, FP30, FP33 y redes (modelo OSI y subredes).
+
+## Proyecto final
+
+**Objetivo:** diseñar y simular (en Packet Tracer, GNS3 o documentación de topología verificable) la infraestructura de red y continuidad operativa de una organización pequeña de 3 áreas, con plan de subredes, VLANs, enrutamiento, monitoreo y recuperación ante desastres.
+
+### Paso a paso
+
+1. **Plan de direccionamiento y VLANs:** divide un bloque privado RFC 1918 en subredes separadas para administración, servidores, usuarios, invitados y DMZ, justificando el tamaño de cada prefijo CIDR.
+2. **Topología y tablas de enrutamiento:** diseña el diagrama lógico (núcleo, distribución, acceso y cortafuegos perimetral) y documenta las rutas estáticas o dinámicas y la ruta por defecto.
+3. **Especificación física y virtualización:** propone distribución básica de rack (UPS, redundancia eléctrica, ventilación fría/caliente) y arquitectura de virtualización con almacenamiento compartido.
+4. **Plan de monitoreo y alertas:** define métricas clave (disponibilidad, latencia, pérdida de paquetes, uso de enlace y disco), umbrales de alerta y retención de registros (*logs*).
+5. **Continuidad y recuperación:** establece RPO, RTO, estrategia de respaldos 3-2-1 y un simulacro documentado de conmutación ante fallo de enlace o servidor.
+
+### Criterios de evaluación
+
+- **Exactitud del direccionamiento (25 %):** subredes sin traslapes, máscaras correctas y segmentación por VLAN coherente.
+- **Enrutamiento y seguridad perimetral (20 %):** aislamiento entre segmentos y ruta por defecto bien definida.
+- **Criterios de centro de datos y virtualización (20 %):** contempla energía, enfriamiento y eliminación de puntos únicos de fallo.
+- **Observabilidad (15 %):** alertas accionables sin ruido innecesario.
+- **Continuidad operativa (20 %):** RPO/RTO realistas y procedimiento de restauración verificable.

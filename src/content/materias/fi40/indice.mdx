@@ -1,0 +1,33 @@
+---
+titulo: "Ética hacking"
+materia: FI40
+temario:
+  - "Marco ético y legal: permiso por escrito, alcance, reglas de enfrentamiento y divulgación responsable"
+  - "Metodología: fases de una prueba de penetración, PTES y OWASP WSTG en términos generales"
+  - "Reconocimiento: información pública (OSINT) y descubrimiento en laboratorio"
+  - "Análisis de vulnerabilidades: escáneres, CVE y CVSS"
+  - "Evaluación web defensiva: inyección, XSS y autenticación rota en laboratorios locales"
+  - "Post-evaluación y reporte: evidencia, informe ejecutivo y técnico"
+---
+
+Temario propuesto del Bloque 4 con enfoque estrictamente defensivo y legal. Bases recomendadas antes: FO18 unidad 6, FP28, redes (TCP/IP), Linux y scripts en Python o Bash. Toda práctica se realiza únicamente en laboratorios locales o plataformas educativas con permiso explícito (OWASP Juice Shop, picoCTF).
+
+## Proyecto final
+
+**Objetivo:** ejecutar una evaluación de seguridad metodológica y documentada sobre un laboratorio local intencionalmente vulnerable (por ejemplo, OWASP Juice Shop en `localhost`) y entregar un informe ejecutivo y técnico profesional con recomendaciones de corrección.
+
+### Paso a paso
+
+1. **Alcance y reglas de enfrentamiento:** redacta un documento breve de autorización simulada que delimite el entorno local (`localhost`), horarios, exclusiones y manejo seguro de evidencias.
+2. **Plan metodológico (OWASP WSTG):** selecciona al menos 5 categorías de verificación relevantes para una aplicación web moderna (autenticación, sesiones, control de acceso, validación de entradas y configuración).
+3. **Evaluación controlada en local:** documenta cada hallazgo confirmado en el laboratorio local sin usar herramientas automatizadas contra terceros ni guardar credenciales reales.
+4. **Clasificación CVE/CVSS:** asigna a cada hallazgo un vector CVSS razonado, severidad, impacto en la tríada CIA y referencia CWE/OWASP correspondiente.
+5. **Informe ejecutivo y técnico:** redacta un resumen para dirección (riesgo de negocio y prioridades) y una sección técnica con pasos de reproducción claros en el laboratorio, mitigación concreta en código y criterio de re-verificación.
+
+### Criterios de evaluación
+
+- **Rigor legal y ético (20 %):** alcance estrictamente local y manejo responsable de evidencias.
+- **Apego a metodología (20 %):** estructura ordenada siguiendo fases claras de PTES / OWASP WSTG.
+- **Precisión técnica y CVSS (25 %):** severidades bien justificadas y diagnóstico correcto de causa raíz.
+- **Calidad de mitigaciones (25 %):** soluciones concretas, defendibles y verificables en código.
+- **Claridad del informe (10 %):** diferencia claramente el lenguaje ejecutivo del técnico.

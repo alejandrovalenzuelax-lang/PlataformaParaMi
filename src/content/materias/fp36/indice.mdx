@@ -1,0 +1,33 @@
+---
+titulo: "Criptografía"
+materia: FP36
+temario:
+  - "Historia y conceptos: cifrados clásicos y principio de Kerckhoffs"
+  - "Criptografía simétrica: cifrado de bloque y de flujo, AES y modos de operación"
+  - "Hash y MAC: SHA-2, SHA-3, HMAC y hash de contraseñas (Argon2, bcrypt)"
+  - "Criptografía asimétrica: RSA, Diffie-Hellman y curvas elípticas"
+  - "Firmas y certificados: firmas digitales, PKI y TLS"
+  - "Errores comunes: no inventar criptografía, manejo de llaves y aleatoriedad"
+---
+
+Temario propuesto del Bloque 4. Bases recomendadas antes: matemáticas discretas (aritmética modular y números primos), FP28 unidad 3 y Python.
+
+## Proyecto final
+
+**Objetivo:** entregar una herramienta educativa en línea de comandos con dos módulos claramente separados: (1) un cifrado clásico implementado desde cero con fines didácticos y análisis de vulnerabilidad, y (2) un cifrador y firmador de archivos que use exclusivamente primitivas modernas autenticadas de una librería estándar auditada.
+
+### Paso a paso
+
+1. **Módulo didáctico clásico:** implementa César y Vigenère con pruebas unitarias y un pequeño analizador de frecuencias que demuestre por qué no deben usarse para proteger datos reales.
+2. **Cifrado autenticado moderno:** usa una librería consolidada (como `cryptography` en Python o `node:crypto` en Node.js) con `AES-256-GCM` o `ChaCha20-Poly1305`, derivando la llave desde contraseña mediante `Argon2id` o `scrypt` con sal aleatoria única por archivo.
+3. **Integridad y firma digital:** agrega firma y verificación de archivos con `Ed25519` (o `ECDSA P-256`) guardando la llave privada protegida y verificando que alterar un solo byte invalida la firma.
+4. **Manejo seguro de aleatoriedad y nonces:** genera cada sal y cada *nonce* con CSPRNG del sistema operativo, prohibiendo reutilizar un *nonce* con la misma llave.
+5. **Pruebas y documento de decisiones:** incluye pruebas automatizadas de cifrado/descifrado, detección de manipulación (etiqueta de autenticación rota) y un `README.md` explicando cada primitiva elegida y el principio de Kerckhoffs.
+
+### Criterios de evaluación
+
+- **Correctitud del módulo moderno (30 %):** usa AEAD (confidencialidad + integridad) y KDF moderno con sal aleatoria.
+- **No inventar criptografía (20 %):** cero algoritmos propios para seguridad real; usa librerías estándar actualizadas.
+- **Firma y verificación (20 %):** detecta cualquier alteración del archivo o la firma.
+- **Pruebas automatizadas (20 %):** valida casos exitosos, contraseña incorrecta y archivo alterado.
+- **Documentación y claridad (10 %):** explica el modelo de amenazas y el manejo seguro de llaves.

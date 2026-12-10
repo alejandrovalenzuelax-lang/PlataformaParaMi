@@ -1,0 +1,32 @@
+---
+titulo: "Taller de proyecto orientado a la industria y seguridad informática"
+materia: FI45
+temario:
+  - "El cliente: requisitos de seguridad de una organización real"
+  - "Desarrollo seguro: modelado de amenazas, revisión de código y análisis estático"
+  - "Infraestructura: endurecimiento, monitoreo y respuesta a incidentes"
+  - "Cumplimiento: marcos y normas (ISO/IEC 27001 y NIST CSF) en términos generales"
+  - "Entrega: informe y presentación al cliente"
+---
+
+Temario propuesto del Bloque 5. Bases recomendadas antes: FP28, FI40, FP36, FP37 y FA06.
+
+## Proyecto final
+
+**Objetivo:** ejecutar el proyecto puente **fullstack + seguridad** sobre una aplicación propia completa (frontend + API + base de datos), endureciéndola de extremo a extremo y entregando un informe profesional de seguridad alineado a NIST CSF / ISO 27001.
+
+### Paso a paso
+
+1. **Requisitos y modelado de amenazas (STRIDE):** define activos críticos, roles de usuario, límites de confianza y un diagrama de flujo de datos anotado con las principales amenazas priorizadas.
+2. **Endurecimiento en código y CI:** integra análisis estático, escaneo de secretos (Gitleaks), validación estricta de entradas, encabezados CSP/seguridad, autorización por propietario y pruebas automatizadas de regresión de seguridad.
+3. **Endurecimiento de infraestructura y registros:** aplica principio de mínimo privilegio en contenedores y base de datos, configura registros estructurados sin exponer contraseñas ni tokens y define alertas clave.
+4. **Mapeo de cumplimiento y plan de incidentes:** relaciona los controles implementados con las funciones de NIST CSF (Gobernar, Identificar, Proteger, Detectar, Responder, Recuperar) y redacta un procedimiento breve de respuesta ante incidentes.
+5. **Informe final y presentación ejecutiva:** entrega un reporte con resumen ejecutivo, matriz de riesgos antes y después del endurecimiento, evidencia de pruebas pasadas y hoja de ruta de mejoras futuras.
+
+### Criterios de evaluación
+
+- **Modelado de amenazas realista (20 %):** identifica riesgos propios de la aplicación y prioriza los de mayor impacto.
+- **Controles técnicos implementados y probados (30 %):** las defensas viven en el código y la CI, no solo en el documento.
+- **Infraestructura y observabilidad (20 %):** mínimo privilegio, secretos fuera del repo y registros auditables.
+- **Alineación a marcos (15 %):** conecta controles con NIST CSF o ISO/IEC 27001 con criterio práctico.
+- **Informe para cliente (15 %):** claro, verificable y orientado a decisiones de negocio.
