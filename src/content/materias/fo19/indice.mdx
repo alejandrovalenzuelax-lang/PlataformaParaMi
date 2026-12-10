@@ -13,3 +13,24 @@ temario:
 ---
 
 Temario propuesto. A lo largo de ocho lecciones vas a preparar un tablero con datos censales del INEGI, documentar su flujo de transformación y modelar cómo se agregarían otros cortes.
+
+## Proyecto final
+
+**Objetivo:** construir un tablero interactivo con datos abiertos reales (por ejemplo, empleo, población o comercio por estado del INEGI o `datos.gob.mx`) que responda una pregunta de negocio concreta, respaldado por su flujo ETL y su modelo dimensional en estrella.
+
+### Paso a paso
+
+1. **Pregunta de negocio y KPIs:** define una pregunta específica que el tablero debe responder y diseña de 3 a 5 KPIs con fórmula explícita, unidad de medida y meta o punto de referencia.
+2. **Extracción y auditoría de calidad:** descarga el conjunto de datos abiertos oficial, registra su fuente y fecha de corte, y documenta valores faltantes, duplicados o inconsistencias de formato.
+3. **Flujo ETL reproducible:** limpia, normaliza y transforma los datos mediante un script (Python, SQL o Power Query) que pueda ejecutarse de nuevo sin pasos manuales ocultos.
+4. **Modelo dimensional:** diseña el esquema estrella separando la tabla de hechos (con su granularidad explícita) de las tablas de dimensiones (tiempo, geografía, categoría).
+5. **Construcción del tablero:** crea visualizaciones adecuadas al tipo de dato (sin ejes truncados ni gráficos engañosos), con filtros útiles y una narrativa breve que destaque los hallazgos principales.
+6. **Revisión de ética y gobierno:** verifica que no se expongan datos personales identificables, documenta limitaciones de los datos y añade notas metodológicas visibles.
+
+### Criterios de evaluación
+
+- **Pertinencia de la pregunta y KPIs (20 %):** los indicadores responden directamente a la pregunta planteada y distinguen entre métricas informativas y KPIs accionables.
+- **Calidad y reproducibilidad del ETL (25 %):** la limpieza está documentada, es reproducible y preserva la trazabilidad con los datos crudos.
+- **Modelo estrella (20 %):** la granularidad de los hechos es consistente y las dimensiones permiten filtrar sin duplicar sumas.
+- **Claridad visual y veracidad (25 %):** las gráficas elegidas facilitan la comparación, usan escalas honestas y cuentan una historia clara en menos de un minuto.
+- **Gobierno y documentación (10 %):** incluye fuente oficial, fecha de actualización, diccionario de columnas y limitaciones del análisis.

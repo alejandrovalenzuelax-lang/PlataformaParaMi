@@ -1,0 +1,80 @@
+---
+titulo: "Confianza y marco legal: privacidad, términos y consumidor"
+materia: FI39
+orden: 4
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Identificar los elementos esenciales de un aviso de privacidad claro en México."
+  - "Redactar términos de compra transparentes (precios, envíos, cambios y devoluciones)."
+  - "Reconocer señales de confianza reales que protegen a las personas consumidoras."
+fuentes:
+  - titulo: "Procuraduría Federal del Consumidor (PROFECO)"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/profeco"
+  - titulo: "PCI Security Standards"
+    autor: "PCI Security Standards Council"
+    url: "https://www.pcisecuritystandards.org/standards/"
+---
+
+Nadie compra en una tienda que oculta quién está detrás, cuánto cuesta el envío hasta el último segundo o qué pasa si el paquete llega dañado. En un proyecto de e-commerce social, la transparencia legal no es burocracia: es el puente que convierte a un visitante escéptico en un comprador recurrente.
+
+<Imagen src="/imagenes/fi39/flujo-ecommerce-social.svg"
+        alt="Pilar de confianza, aviso de privacidad y transparencia hacia el consumidor"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Tres documentos visibles antes de pagar
+
+1. **Aviso de privacidad:** explica con claridad quién recaba los datos, exactamente qué datos pide (por ejemplo, nombre y dirección de entrega), para qué los usa y cómo puede la persona ejercer sus derechos de acceso, rectificación, cancelación u oposición (derechos ARCO en México).
+2. **Términos y condiciones de compra:** precios en pesos mexicanos (MXN) con impuestos claros, zonas y tiempos de entrega, política de cancelaciones, cambios y devoluciones.
+3. **Identidad y contacto real:** nombre de la organización o cooperativa, ubicación general y un canal directo de soporte para dudas o reclamos.
+
+<Clave>Un aviso de privacidad copiado y pegado de otro sitio que no coincide con los datos que realmente pides genera problemas legales y desconfianza.</Clave>
+
+<Cuidado>Esta lección es una guía técnica y educativa, no asesoría jurídica formal: antes de abrir una tienda real con cobros reales, revisa los documentos con la organización y asesoría legal correspondiente.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="WlmKwIe9z1Q" inicio="12:00" fin="22:00"
+       titulo="9. Securing Web Applications (confianza, HTTPS y protección de datos)" canal="MIT OpenCourseWare (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Explicar quién recaba datos, cuáles se piden, con qué fin y cómo ejercer derechos ARCO","Copiar el texto legal de una empresa extranjera sin leerlo","Ocultar cómo se usan los datos personales"]} correcta={0}
+          explicacion={["La transparencia y correspondencia con la práctica real es la base de la protección de datos.","Copiar textos ajenos suele declarar cosas falsas o inaplicables.","Ocultar el tratamiento incumple la normativa de privacidad." ]}>
+  ¿Qué debe informar un aviso de privacidad claro en una tienda en línea en México?
+</Pregunta>
+
+<Pregunta opciones={["Precio total en MXN con impuestos, costo de envío y política de devoluciones","Solo una foto sin precio ni condiciones","Cobros sorpresa agregados después de confirmar"]} correcta={0}
+          explicacion={["Informar costos totales y políticas desde el inicio protege al consumidor y evita abandonos.","Omitir precios y condiciones genera desconfianza e incumple buenas prácticas de consumo.","Los cargos ocultos dañan la reputación y violan derechos del consumidor." ]}>
+  ¿Qué información comercial debe estar clara antes de que el usuario confirme su pedido?
+</Pregunta>
+
+<Pregunta opciones={["Acceso, Rectificación, Cancelación y Oposición","Almacenamiento, Red, Cómputo y Operación","Autenticación, Redirección, Caché y Origen"]} correcta={0}
+          explicacion={["Son los cuatro derechos sobre datos personales reconocidos en la legislación mexicana.","No son términos de infraestructura nube.","No son términos HTTP." ]}>
+  ¿Qué significan las siglas ARCO en protección de datos personales en México?
+</Pregunta>
+
+<Pregunta opciones={["Pedir solo los datos necesarios para entregar el pedido y atender soporte","Pedir CURP, fecha de nacimiento y ocupación para vender una taza","Guardar copias de identificaciones sin cifrar"]} correcta={0}
+          explicacion={["La minimización de datos reduce riesgos legales y protege al comprador.","Pedir datos desproporcionados ahuyenta compradores y aumenta el riesgo ante brechas.","Guardar identificaciones sin necesidad ni cifrado es una mala práctica grave." ]}>
+  ¿Cómo se aplica la minimización de datos en el formulario de envío de una tienda?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fi39-u4-arco", frente: "¿Qué son los derechos ARCO?", reverso: "Acceso, Rectificación, Cancelación y Oposición sobre los datos personales propios." },
+  { id: "fi39-u4-aviso", frente: "¿Qué contiene un aviso de privacidad honesto?", reverso: "Responsable, datos recabados, finalidades exactas y medio para ejercer derechos ARCO." },
+  { id: "fi39-u4-terminos", frente: "¿Qué deben aclarar los términos de compra?", reverso: "Precios con impuestos, costos y tiempos de envío, garantías y política de devoluciones." },
+  { id: "fi39-u4-confianza", frente: "Tres señales básicas de confianza en e-commerce", reverso: "HTTPS activo, identidad/contacto real visible y costos totales sin sorpresas." },
+  { id: "fi39-u4-minimizar", frente: "¿Qué datos pedir en un pedido de entrega local?", reverso: "Únicamente nombre, contacto y dirección/punto de entrega necesarios para surtir el pedido." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Gobierno de México" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.gob.mx/profeco">PROFECO — Lineamientos de protección al consumidor en comercio electrónico</Recurso>
+
+<Recurso tipo="lectura" proveedor="Stripe" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.stripe.com/payments/checkout">Stripe — Buenas prácticas de transparencia en checkout</Recurso>

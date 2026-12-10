@@ -1,0 +1,99 @@
+---
+titulo: "Modelo Entidad-Relación y paso a tablas"
+materia: FP32
+orden: 2
+duracion_min: 35
+nivel: basico
+estado: borrador
+objetivos:
+  - "Identificar entidades, atributos y relaciones a partir de los requisitos de un negocio."
+  - "Determinar la cardinalidad (1:1, 1:N, N:M) de cada relación."
+  - "Traducir sistemáticamente un diagrama ER en tablas relacionales con sus llaves primarias y foráneas."
+fuentes:
+  - titulo: "PostgreSQL Documentation · Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/tutorial.html
+---
+import { ConstructorEr } from '../../../componentes/interactivos/constructor-er/ConstructorEr';
+
+Antes de escribir un solo `CREATE TABLE`, conviene dibujar el **Modelo Entidad-Relación (ER)**. Te permite validar con el cliente si un pedido puede tener varios productos o si un estudiante puede inscribirse a varios cursos antes de gastar horas migrando tablas.
+
+## Cardinalidad y traducción a tablas
+
+Las reglas de paso de ER a tablas son mecánicas y exactas:
+
+- **1:1 (uno a uno):** llave foránea con restricción `UNIQUE` en una de las tablas.
+- **1:N (uno a muchos):** la llave foránea **siempre va en la tabla del lado muchos (`N`)**. Por ejemplo, cada `pedido` guarda `cliente_id`.
+- **N:M (muchos a muchos):** se crea una **tabla intermedia** (puente) cuya llave primaria suele ser la pareja de ambas llaves foráneas (por ejemplo `estudiante_curso(estudiante_id, curso_id)`).
+
+Experimenta cambiando escenarios y cardinalidades en el constructor interactivo:
+
+<ConstructorEr client:visible />
+
+<Video youtube="ztHopE5Wnpc" inicio="14:00" fin="32:00" titulo="Database Design Course - Learn how to design and plan a database for beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "En la tabla del lado «uno» (1)",
+    "En la tabla del lado «muchos» (N)",
+    "Se crea obligatoriamente una tercera tabla",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ponerla en el lado 1 obligaría a meter varios IDs en una sola celda, violando 1FN.",
+    "Correcto: cada fila del lado N apunta a una sola fila del lado 1.",
+    "Una tabla intermedia solo hace falta en relaciones N:M.",
+  ]}
+>
+  En una relación 1:N (por ejemplo, un Cliente realiza muchos Pedidos), ¿dónde se coloca la llave foránea?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Crear una tabla intermedia con llaves foráneas hacia ambas entidades",
+    "Guardar una lista de IDs separados por comas en una columna de texto",
+    "Duplicar toda la tabla principal cinco veces",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: permite consultas con JOIN, integridad referencial y atributos propios de la relación (como fecha o calificación).",
+    "Listas separadas por comas rompen la 1FN, impiden llaves foráneas y hacen lentísimas las búsquedas.",
+    "Duplicar tablas genera caos de mantenimiento.",
+  ]}
+>
+  ¿Cómo se representa correctamente una relación N:M (Estudiantes ↔ Cursos) en una base relacional?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Agregar una restricción UNIQUE sobre la llave foránea",
+    "Quitar la llave primaria de ambas tablas",
+    "Usar texto libre sin tipos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: UNIQUE impide que dos filas distintas apunten al mismo registro padre, garantizando 1:1.",
+    "Toda tabla debe conservar su llave primaria.",
+    "Los tipos estrictos protegen la calidad de los datos.",
+  ]}
+>
+  ¿Qué restricción asegura en SQL que una relación con llave foránea sea realmente 1:1 y no 1:N?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué elementos básicos componen un diagrama ER?", reverso: "Entidades (objetos del dominio), atributos (propiedades) y relaciones con su cardinalidad." },
+  { frente: "¿Dónde va la llave foránea en una relación 1:N?", reverso: "Siempre en la tabla del lado muchos (N)." },
+  { frente: "¿Cómo se traduce una relación N:M a tablas?", reverso: "Creando una tabla intermedia con ambas llaves foráneas como llave primaria compuesta." },
+  { frente: "¿Dónde se guardan atributos propios de una relación N:M (como cantidad en un pedido)?", reverso: "Como columnas adicionales dentro de la tabla intermedia (por ejemplo, pedido_detalle)." },
+  { frente: "¿Por qué conviene modelar en ER antes de programar?", reverso: "Permite detectar ambigüedades de negocio y relaciones faltantes antes de escribir migraciones y código." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="PostgreSQL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.postgresql.org/docs/current/tutorial.html">
+  PostgreSQL Tutorial — Practica traduciendo diagramas ER directamente a `CREATE TABLE` con llaves foráneas.
+</Recurso>

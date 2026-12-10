@@ -1,0 +1,93 @@
+---
+titulo: "Modelo de negocio y Lean Canvas"
+materia: FA07
+orden: 2
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar el papel de cada uno de los 9 bloques del Lean Canvas."
+  - "Distinguir canales de adquisición de fuentes de ingreso y estructura de costos."
+  - "Llenar un Lean Canvas concreto para el servicio de sitios web locales."
+fuentes:
+  - titulo: "Startup School Curriculum"
+    autor: "Y Combinator"
+    url: "https://www.startupschool.org/"
+  - titulo: "YC Startup Library"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+import LeanCanvas from '../../../componentes/interactivos/lean-canvas/LeanCanvas';
+
+Escribir un plan de negocios de 40 páginas antes de hablar con un solo cliente casi siempre termina en ficción bien formateada. El **Lean Canvas** comprime tus hipótesis críticas en una sola hoja de nueve bloques para que puedas contrastarlas en la calle y corregirlas en minutos.
+
+<Imagen src="/imagenes/fa07/ciclo-lanzamiento.svg"
+        alt="Ciclo de lanzamiento destacando la etapa de modelo de negocio con Lean Canvas"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Los nueve bloques en orden práctico
+
+En lugar de leer el lienzo de izquierda a derecha sin criterio, llénalo empezando por **Problema** y **Segmentos de clientes** (quién sufre el problema). Después define la **Propuesta de valor única** y las tres capacidades mínimas de la **Solución**.
+
+Con esa base aterrizas el lado comercial y operativo:
+- **Canales:** cómo llegas a los primeros diez clientes (por ejemplo, visitas presenciales con demo en celular en lugar de anuncios pagados sin validar).
+- **Fuentes de ingreso:** pago por proyecto, mensualidad por mantenimiento o combinación.
+- **Estructura de costos:** qué pagas cada mes aunque no vendas (fijos) y qué pagas por cada cliente nuevo (variables).
+- **Métricas clave:** números de acción reales (visitas, demos, entregas), no métricas de vanidad.
+- **Ventaja difícil de copiar:** cercanía local, velocidad de entrega o trato directo.
+
+<Clave>Un Lean Canvas no es un examen que se llena una vez: es un tablero de hipótesis que cambia cada vez que un cliente te corrige.</Clave>
+
+## Construye y ajusta tu Lean Canvas
+
+Usa el caso precargado del servicio de sitios web locales (ejemplo A) o cambia los bloques para adaptarlo a tu propia idea.
+
+<LeanCanvas client:visible />
+
+<Cuidado>Llenar "Canales" con "redes sociales y boca en boca" sin decir cómo conseguirás a los primeros cinco clientes es una señal de que falta bajar a tierra el plan.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="C27RVio2rOs" inicio="0:00" fin="10:00"
+       titulo="Michael Seibel - Building Product" canal="Y Combinator (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Problema y segmentos de clientes","Logotipo y paleta de colores","Proyecciones a cinco años"]} correcta={0}
+          explicacion={["Sin definir qué duele y a quién, los demás bloques quedan al aire.","La identidad visual viene después de validar el problema.","Las proyecciones largas sin datos reales son especulación."]}>
+  ¿Por qué bloques conviene empezar al llenar un Lean Canvas?
+</Pregunta>
+
+<Pregunta opciones={["Número de likes en una publicación","Número de negocios visitados que agendan demo y pagan","Horas pasadas diseñando la presentación"]} correcta={1}
+          explicacion={["Los likes son métrica de vanidad si no se convierten en clientes.","Mide avance real hacia ventas y retención.","Las horas invertidas no prueban que el mercado quiera el producto."]}>
+  ¿Cuál es una métrica clave accionable para un servicio de sitios locales?
+</Pregunta>
+
+<Pregunta opciones={["Un canal de adquisición","Una fuente de ingreso","Un costo fijo mensual"]} correcta={0}
+          explicacion={["Define el camino concreto para llegar al cliente y presentar la oferta.","La fuente de ingreso describe cómo entra el dinero, no cómo encuentras al cliente.","Un costo fijo es un gasto recurrente como internet o herramientas."]}>
+  En el Lean Canvas, "visitar negocios de la colonia con una demo en el celular" corresponde a:
+</Pregunta>
+
+<Pregunta opciones={["Reemplazar las conversaciones con clientes","Resumir hipótesis críticas en una página para probarlas y ajustarlas","Asegurar financiamiento bancario automático"]} correcta={1}
+          explicacion={["El lienzo guía las entrevistas, nunca las sustituye.","Su valor está en hacer visibles los supuestos más riesgosos para validarlos.","Ningún lienzo garantiza crédito sin tracción o garantías."]}>
+  ¿Cuál es el propósito principal del Lean Canvas frente a un plan extenso?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fa07-u2-canvas", frente: "¿Cuántos bloques tiene un Lean Canvas?", reverso: "Nueve: problema, segmentos, propuesta, solución, canales, ingresos, costos, métricas y ventaja." },
+  { id: "fa07-u2-canales", frente: "¿Qué responde el bloque de Canales?", reverso: "Cómo vas a encontrar y contactar a tus primeros clientes de forma repetible." },
+  { id: "fa07-u2-metricas", frente: "¿Qué distingue una métrica clave de una de vanidad?", reverso: "La métrica clave refleja avance hacia entregas, ingresos o retención reales." },
+  { id: "fa07-u2-hipotesis", frente: "¿Cómo se trata cada texto del Lean Canvas al inicio?", reverso: "Como una hipótesis por validar en campo, no como una verdad probada." },
+  { id: "fa07-u2-ventaja", frente: "Ejemplo de ventaja difícil de copiar en un servicio local", reverso: "Atención en persona el mismo día y referencias directas entre vecinos." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.startupschool.org/">Startup School — módulos de modelo de negocio y tracción</Recurso>
+
+<Recurso tipo="lectura" proveedor="MDN Web Docs" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://developer.mozilla.org/es/docs/Learn_web_development">MDN Learn Web Development — base técnica para construir tu MVP web</Recurso>

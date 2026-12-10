@@ -1,0 +1,94 @@
+---
+titulo: "Conceptos de bases de datos y modelo relacional"
+materia: FP32
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar qué resuelve un SGBD frente a guardar información en archivos planos o hojas de cálculo."
+  - "Definir tablas, tuplas, atributos, llave primaria, llave candidata y llave foránea."
+  - "Garantizar integridad de entidad e integridad referencial desde el esquema."
+fuentes:
+  - titulo: "PostgreSQL Documentation · Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/tutorial.html
+---
+
+Guardar las ventas de un negocio en un archivo CSV funciona mientras solo una persona edita a la vez y nadie borra un cliente por error. Cuando llegan cien pedidos diarios, concurrencia y reportes, necesitas un **Sistema Gestor de Bases de Datos (SGBD)** como PostgreSQL o SQLite.
+
+## El modelo relacional y las llaves
+
+En el modelo relacional, la información se organiza en **tablas** (relaciones) con **filas** (tuplas) y **columnas** (atributos) tipados:
+
+- **Llave primaria (PK):** columna o combinación mínima de columnas que identifica de forma única a cada fila y **nunca puede ser `NULL`** (integridad de entidad).
+- **Llave candidata:** cualquier columna que podría ser llave primaria (por ejemplo, `curp` o `correo` único).
+- **Llave foránea (FK):** columna que apunta a la llave primaria de otra tabla, asegurando que no existan pedidos huérfanos apuntando a un cliente inexistente (**integridad referencial**).
+
+<Video youtube="ztHopE5Wnpc" inicio="0:00" fin="14:00" titulo="Database Design Course - Learn how to design and plan a database for beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Puede repetirse y aceptar valores NULL libremente",
+    "Identifica de manera única cada fila y nunca puede ser NULL",
+    "Solo sirve para ordenar alfabéticamente los nombres",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Duplicados o nulos romperían la identidad de cada registro.",
+    "Correcto: esa es la regla de integridad de entidad en el modelo relacional.",
+    "Su papel es la identificación única, no el orden alfabético.",
+  ]}
+>
+  ¿Qué dos condiciones debe cumplir toda llave primaria (PK)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que toda llave foránea apunte a una fila existente en la tabla referenciada (o sea NULL si es opcional)",
+    "Que todas las tablas tengan exactamente el mismo número de columnas",
+    "Que el texto esté siempre en mayúsculas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: impide registros huérfanos y mantiene consistentes las relaciones entre tablas.",
+    "Cada tabla tiene las columnas que su entidad necesita.",
+    "No tiene relación con mayúsculas.",
+  ]}
+>
+  ¿Qué garantiza la integridad referencial?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Concurrencia segura, integridad de datos, consultas eficientes y recuperación ante fallos",
+    "Eliminar la necesidad de modelar entidades",
+    "Reemplazar HTML y CSS en el navegador",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un SGBD automatiza transacciones, restricciones, índices y respaldos.",
+    "Un SGBD exige buen modelado para brillar.",
+    "Los SGBD gestionan datos en servidor o local, no interfaces visuales.",
+  ]}
+>
+  ¿Qué ventajas clave ofrece un SGBD relacional frente a archivos CSV planos?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es un SGBD (DBMS)?", reverso: "Software (como PostgreSQL o SQLite) que almacena, consulta, protege y coordina acceso concurrente a bases de datos." },
+  { frente: "¿Qué es una llave primaria (PK)?", reverso: "Identificador único y no nulo de cada fila en una tabla." },
+  { frente: "¿Qué es una llave foránea (FK)?", reverso: "Columna que referencia la llave primaria de otra tabla para mantener integridad referencial." },
+  { frente: "¿Qué significa NULL en bases de datos relacionales?", reverso: "Ausencia o desconocimiento de valor; no es igual a cero ni a cadena vacía." },
+  { frente: "¿Qué evita la integridad referencial?", reverso: "Que existan referencias rotas (por ejemplo, un pedido asignado a un cliente inexistente)." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="PostgreSQL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.postgresql.org/docs/current/tutorial.html">
+  PostgreSQL Official Tutorial — Introducción rigurosa al modelo relacional y SQL estándar.
+</Recurso>

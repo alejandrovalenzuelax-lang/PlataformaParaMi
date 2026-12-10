@@ -1,0 +1,93 @@
+---
+titulo: "Grafos y tablas hash: recorridos, rutas cortas y colisiones"
+materia: FP34
+orden: 4
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar recorrido en anchura (BFS) y en profundidad (DFS) sobre grafos."
+  - "Explicar cuándo usar Dijkstra para rutas más cortas con pesos positivos."
+  - "Describir cómo una tabla hash logra O(1) promedio y cómo resuelve colisiones."
+fuentes:
+  - titulo: "VisuAlgo — Graph Traversal & Hash Table"
+    autor: "National University of Singapore"
+    url: "https://visualgo.net/en"
+  - titulo: "Crafting Interpreters"
+    autor: "Robert Nystrom"
+    url: "https://craftinginterpreters.com/"
+---
+
+import EstructurasDatos from '../../../componentes/interactivos/estructuras-datos/EstructurasDatos';
+
+El mapa de seriación de tu carrera (qué materia abre a cuál), las rutas entre dos colonias y las dependencias entre archivos de un proyecto son **grafos**. Y cuando un compilador necesita buscar el tipo de una variable por su nombre en milisegundos, usa una **tabla hash** (tabla de símbolos).
+
+<Imagen src="/imagenes/fp34/fases-compilador.svg"
+        alt="Uso de tablas de símbolos (hash) y grafos en análisis semántico y dependencias"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Grafos: BFS, DFS y Dijkstra
+
+Un grafo consta de **vértices** (nodos) y **aristas** (conexiones, dirigidas o no, con o sin peso):
+- **BFS (búsqueda en anchura):** usa una **cola** y explora por niveles. Encuentra el camino con menos aristas en grafos sin peso.
+- **DFS (búsqueda en profundidad):** usa una **pila** (o recursión) y baja todo lo posible antes de retroceder. Útil para detectar ciclos y hacer ordenamiento topológico (como resolver el orden de materias seriadas).
+- **Dijkstra:** usa un **min-heap** para hallar la ruta más corta en grafos con pesos **no negativos**.
+
+## Tablas hash y manejo de colisiones
+
+Una **tabla hash** transforma una clave (como `"FP34"`) mediante una función hash en el índice de una cubeta (`hash(clave) % tamaño`). Cuando dos claves distintas caen en la misma cubeta ocurre una **colisión**, que suele resolverse con **encadenamiento** (una lista por cubeta) o **direccionamiento abierto**. Si el factor de carga crece demasiado, se redimensiona la tabla para conservar `O(1)` promedio.
+
+<Clave>En un compilador, la tabla de símbolos suele ser una tabla hash que asocia cada identificador con su tipo y ámbito en `O(1)` promedio.</Clave>
+
+## Explora las colisiones en la tabla hash
+
+Abre la pestaña **Tabla hash** e inserta varias claves para ver a qué cubeta caen y cómo se encadenan cuando colisionan.
+
+<EstructurasDatos client:visible />
+
+<Cuidado>El algoritmo de Dijkstra falla si existen aristas con pesos negativos; en esos casos se requiere otro algoritmo como Bellman-Ford.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="tWVWeAqZ0WU" inicio="0:00" fin="15:00"
+       titulo="Graph Algorithms for Technical Interviews - Full Course" canal="freeCodeCamp.org (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["BFS (con cola)","DFS (con pila)","Ordenamiento burbuja"]} correcta={0}
+          explicacion={["BFS explora capa por capa y garantiza el camino con menor número de aristas en grafos sin peso.","DFS puede encontrar primero un camino mucho más largo.","Burbuja ordena arreglos, no recorre grafos." ]}>
+  ¿Qué recorrido encuentra el camino más corto (en número de saltos) en un grafo sin pesos?
+</Pregunta>
+
+<Pregunta opciones={["Que todas las aristas tengan peso no negativo","Que el grafo sea un árbol binario","Que los pesos sean negativos"]} correcta={0}
+          explicacion={["Dijkstra asume que sumar una arista nunca acorta un camino ya cerrado.","Funciona en cualquier grafo general, no solo árboles.","Pesos negativos rompen la suposición voraz de Dijkstra." ]}>
+  ¿Qué condición exige el algoritmo de Dijkstra para garantizar la ruta más corta?
+</Pregunta>
+
+<Pregunta opciones={["Dos claves distintas producen el mismo índice de cubeta","La tabla está completamente vacía","Se borra una clave existente"]} correcta={0}
+          explicacion={["Las colisiones son inevitables al mapear muchas claves posibles a un número finito de cubetas.","Una tabla vacía no tiene colisiones.","Borrar no produce colisión." ]}>
+  ¿Qué es una colisión en una tabla hash?
+</Pregunta>
+
+<Pregunta opciones={["O(1) promedio","O(n²)","O(2^n)"]} correcta={0}
+          explicacion={["Con buena función hash y factor de carga controlado, buscar toma tiempo constante promedio.","O(n²) sería extremadamente lento para búsquedas por clave.","O(2^n) es exponencial." ]}>
+  ¿Cuál es el tiempo promedio de búsqueda en una tabla hash bien dimensionada?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp34-u4-bfs", frente: "¿Qué estructura usa BFS y qué garantiza sin pesos?", reverso: "Usa una cola y encuentra la ruta con menos aristas." },
+  { id: "fp34-u4-dfs", frente: "¿Qué estructura usa DFS y para qué sirve?", reverso: "Usa pila o recursión; sirve para detectar ciclos y ordenamiento topológico." },
+  { id: "fp34-u4-dijkstra", frente: "¿Para qué sirve el algoritmo de Dijkstra?", reverso: "Encontrar rutas más cortas desde un origen en grafos con pesos no negativos." },
+  { id: "fp34-u4-colision", frente: "¿Qué es el encadenamiento en una tabla hash?", reverso: "Guardar en cada cubeta una lista con los pares clave-valor que compartieron el mismo índice." },
+  { id: "fp34-u4-simbolos", frente: "¿Por qué los compiladores usan tablas hash como tabla de símbolos?", reverso: "Para consultar y verificar nombres de variables y tipos en O(1) promedio." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="National University of Singapore" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://visualgo.net/en">VisuAlgo — Recorridos de grafos, Dijkstra y tablas hash</Recurso>
+
+<Recurso tipo="lectura" proveedor="Robert Nystrom" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://craftinginterpreters.com/">Crafting Interpreters — Tablas hash y tabla de símbolos</Recurso>

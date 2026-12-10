@@ -12,4 +12,25 @@ temario:
   - "Simulación: datos de prueba, carga simulada, respaldo y recuperación"
 ---
 
-Temario propuesto del Bloque 2 (requiere FP26). Bases recomendadas antes: matemáticas discretas y SQL básico. Proyecto final: base de datos de un negocio real (inventario o ventas) con su modelo, consultas y respaldo.
+Temario propuesto del Bloque 2 (requiere FP26). Bases recomendadas antes: matemáticas discretas y SQL básico.
+
+## Proyecto final
+
+**Objetivo:** diseñar, implementar, probar y respaldar la base de datos relacional completa de un negocio real (por ejemplo, inventario y ventas de una tienda, cafetería o taller), en PostgreSQL o SQLite, desde el diagrama entidad-relación hasta la verificación de recuperación ante fallos.
+
+### Paso a paso
+
+1. **Modelo conceptual (ER):** identifica al menos 6 entidades del negocio, sus atributos, cardinalidades (1:1, 1:N, N:M) y reglas de negocio, y dibuja el diagrama entidad-relación.
+2. **Normalización y esquema DDL:** transforma el diagrama a tablas en Tercera Forma Normal (3FN), escribiendo scripts SQL reproducibles con claves primarias, claves foráneas, `NOT NULL`, `UNIQUE`, `CHECK` y tipos de datos adecuados (sin usar `FLOAT` para dinero).
+3. **Semilla de datos ficticios y consultas:** genera datos sintéticos realistas (al menos 100 registros de transacciones) y escribe 10 consultas útiles para el negocio usando `JOIN`, `GROUP BY`, `HAVING`, subconsultas y al menos 2 vistas (`CREATE VIEW`).
+4. **Transacciones e integridad:** implementa al menos una operación crítica en transacción (`BEGIN` / `COMMIT` / `ROLLBACK`), por ejemplo registrar una venta y descontar inventario de forma atómica con validación de existencias.
+5. **Índices y planes de ejecución:** analiza dos consultas frecuentes con `EXPLAIN` (o `EXPLAIN ANALYZE`), crea índices compuestos justificados y documenta el antes y el después del plan de ejecución.
+6. **Respaldo y prueba de recuperación:** define objetivos RPO y RTO, genera un respaldo lógico (`pg_dump` o `.backup`), simula una pérdida de datos en una base limpia y demuestra la restauración íntegra con un script de verificación.
+
+### Criterios de evaluación
+
+- **Diseño ER y normalización (25 %):** elimina redundancias y anomalías de actualización, justificando cualquier desnormalización si la hubiera.
+- **Integridad y restricciones en DDL (20 %):** el motor impide datos inválidos (precios negativos, referencias huérfanas, duplicados).
+- **Consultas SQL y transacciones (20 %):** resultados exactos, consultas legibles y atomicidad verificada ante fallos.
+- **Optimización con índices (15 %):** mejora demostrada con planes de ejecución reales, sin índices redundantes innecesarios.
+- **Respaldo y recuperación probada (20 %):** evidencia reproducible de respaldo y restauración exitosa, más guía breve en `README.md`.
