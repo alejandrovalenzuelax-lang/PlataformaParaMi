@@ -30,6 +30,11 @@ const registros = {
     ancla: z.looseObject({ parrafo: texto, inicio: contador, cita: texto, anterior: texto, posterior: texto }),
   }),
   guardadas: noticia,
+  proyectos: z.looseObject({
+    proyecto: clave,
+    pasos: z.array(clave),
+    actualizado: fechaIso,
+  }),
   examenes: z.looseObject({
     id: clave,
     materia: clave,
@@ -53,6 +58,7 @@ export const bases = {
   'plataforma-para-mi': ['progreso', 'respuestas', 'tarjetas', 'dias'],
   'plataforma-para-mi-notas': ['notas'],
   'plataforma-para-mi-noticias': ['guardadas'],
+  'plataforma-para-mi-proyectos': ['proyectos'],
   'plataforma-para-mi-examenes': ['examenes'],
 } as const satisfies Record<string, readonly (keyof typeof registros)[]>;
 
