@@ -1,0 +1,158 @@
+---
+titulo: "Alta fidelidad en Figma: componentes, variantes y jerarquía visual"
+materia: FA05
+orden: 7
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Construir componentes reutilizables en Figma con Auto Layout, variantes y estados interactivos reales.
+  - Aplicar jerarquía visual, escala tipográfica y contraste WCAG AA desde el diseño.
+  - Conectar pantallas en un prototipo navegable coherente con los tokens CSS de desarrollo.
+fuentes:
+  - titulo: "Web Content Accessibility Guidelines (WCAG)"
+    autor: "W3C WAI"
+    url: "https://www.w3.org/WAI/standards-guidelines/wcag/"
+  - titulo: "10 Usability Heuristics for User Interface Design"
+    autor: "Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+---
+
+Cuando diseñas diez pantallas copiando y pegando rectángulos sueltos, cambiar el radio de borde o el color de un botón te obliga a editar 40 elementos a mano. En alta fidelidad profesional trabajas con **sistemas de componentes y tokens**, exactamente igual que en código (`src/estilos/tokens.css`).
+
+## Componentes, variantes y *Auto Layout*
+
+Tres funciones de Figma ahorran horas y hacen que tu diseño se traduzca directo a CSS:
+
+- ***Auto Layout*:** equivale a Flexbox en CSS (`padding`, `gap`, alineación). Cuando cambia el texto de un botón o tarjeta, el contenedor crece automáticamente sin encimar texto.
+- **Componentes y variantes:** defines un único componente maestro (por ejemplo, `Boton`) y creas variantes por jerarquía (`primario`, `secundario`) y estado (`reposo`, `hover`, `foco`, `deshabilitado`).
+- **Estilos / Variables de color y texto:** asignas nombres semánticos (`fondo`, `superficie`, `texto`, `acento`, `error`) en lugar de códigos hexadecimales sueltos.
+
+<Imagen
+  src="/imagenes/fa05/07-anatomia-componente-figma.svg"
+  alt="Anatomía de un componente Botón en Figma con cuatro estados (reposo, hover, foco visible de teclado y secundario) y especificación de handoff con altura mínima de 44 px y contraste AA"
+  credito="Diagrama vectorial propio para PlataformaParaMi (CC0 1.0)"
+/>
+
+## Jerarquía visual y accesibilidad desde el diseño
+
+El ojo humano escanea antes de leer. Usa tres palancas con moderación:
+
+1. **Tamaño y peso tipográfico:** un título principal claro (`H1`), subtítulos distinguibles (`H2`) y cuerpo cómodo (`16 px` mínimo con interlineado generoso).
+2. **Espacio en blanco y proximidad:** los elementos relacionados viven cerca; las secciones distintas respiran con márgenes claros.
+3. **Contraste y redundancia semántica:** texto normal con contraste `≥ 4.5:1` (WCAG AA) y **nunca comuniques un estado solo con color** (un error lleva color + texto o ícono claro, pensando en personas con daltonismo).
+
+<Clave>
+  Diseñar con *Auto Layout* y variables semánticas convierte tu archivo de Figma en un espejo directo de Flexbox/Grid y `tokens.css`, reduciendo casi a cero los malentendidos al pasar a FP26.
+</Clave>
+
+<Cuidado>
+  Un prototipo navegable que solo conecta el botón «Siguiente» pero olvida estados de error, carga o pantalla móvil a `320 px` se ve bonito en presentación y se rompe en cuanto empiezas a programarlo.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="FTFaQWZBqQ8" inicio="12:00" fin="24:00" titulo="Figma UI Design Tutorial: componentes, prototipado interactivo y vista previa" canal="AJ&Smart (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Para agregar efectos 3D a las imágenes.',
+    'Para que botones y tarjetas ajusten su tamaño automáticamente cuando cambia el texto o el ancho, igual que Flexbox en CSS.',
+    'Para exportar directamente bases de datos SQL.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Auto Layout gestiona distribución y espaciado bidireccional/lineal, no 3D.',
+    'Correcto: Auto Layout refleja el modelo real de Flexbox/padding/gap y evita diseños rígidos que se rompen con textos reales.',
+    'Figma diseña interfaces, no bases de datos.',
+  ]}
+>
+  ¿Por qué es clave usar *Auto Layout* al construir componentes en Figma?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Pintar únicamente el borde del campo en rojo sin texto explicativo.',
+    'Combinar color con contraste suficiente, un mensaje textual claro junto al campo y foco visible.',
+    'Usar texto gris muy claro sobre fondo blanco para que no llame demasiado la atención.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Comunicar error solo con color excluye a personas con daltonismo y no explica qué corregir.',
+    'Correcto: cumple WCAG AA en contraste y no depende únicamente del color para transmitir significado.',
+    'Texto gris muy claro falla el contraste mínimo 4.5:1.',
+  ]}
+>
+  ¿Cómo diseñas un estado de error accesible en un componente de formulario?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Definir estilos y variables semánticas (superficie, texto, acento, borde) y componentes con variantes.',
+    'Copiar y pegar 30 botones desvinculados en cada pantalla.',
+    'Usar 6 fuentes tipográficas distintas para que cada sección se vea diferente.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: los tokens semánticos y variantes mantienen consistencia en todo el prototipo y facilitan el handoff a CSS.',
+    'Copiar elementos sueltos multiplica inconsistencias y trabajo manual.',
+    'Demasiadas fuentes rompen la jerarquía visual y penalizan el rendimiento web.',
+  ]}
+>
+  ¿Qué práctica en Figma mantiene la consistencia visual y facilita traducir el diseño a código?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fa05-07-1',
+      frente: '¿A qué concepto de CSS equivale Auto Layout en Figma?',
+      reverso: 'A Flexbox con padding, gap y alineación, permitiendo que los contenedores crezcan o se encojan con su contenido.',
+    },
+    {
+      id: 'fa05-07-2',
+      frente: '¿Qué es el contraste mínimo WCAG AA para texto normal?',
+      reverso: 'Al menos 4.5:1 entre el color del texto y el fondo (y 3:1 para texto grande o bordes de controles).',
+    },
+    {
+      id: 'fa05-07-3',
+      frente: '¿Por qué no debe comunicarse un error únicamente mediante color?',
+      reverso: 'Porque excluye a personas con daltonismo o pantallas con brillo bajo; siempre debe acompañarse de texto claro o ícono.',
+    },
+    {
+      id: 'fa05-07-4',
+      frente: '¿Qué cuatro estados mínimos debe incluir un botón en un sistema de componentes?',
+      reverso: 'Reposo (default), hover, foco visible de teclado (:focus-visible) y deshabilitado o secundario según el contexto.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Estándar oficial"
+  proveedor="W3C WAI"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://www.w3.org/WAI/standards-guidelines/wcag/"
+>
+  WCAG — criterios de contraste, tamaño de objetivos táctiles y foco visible aplicados al diseño visual.
+</Recurso>
+
+<Recurso
+  tipo="Referencia de diseño"
+  proveedor="Nielsen Norman Group"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://www.nngroup.com/articles/ten-usability-heuristics/"
+>
+  Consistencia, estándares y diseño estético minimalista en las 10 heurísticas de Nielsen.
+</Recurso>

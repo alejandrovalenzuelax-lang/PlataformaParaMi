@@ -1,0 +1,165 @@
+---
+titulo: "Cálculo para Machine Learning: derivadas, regla de la cadena y gradiente"
+ruta: ml
+orden: 9
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Interpretar la derivada como tasa de cambio instantánea y sensibilidad del error respecto a cada peso del modelo.
+  - Aplicar la regla de la cadena para entender cómo se propaga el error hacia atrás (retropropagación) en funciones compuestas.
+  - Observar en vivo cómo la actualización de pesos mueve la frontera de decisión en un perceptrón.
+fuentes:
+  - titulo: "Essence of Calculus"
+    autor: "3Blue1Brown (Grant Sanderson)"
+    url: "https://www.3blue1brown.com/topics/calculus"
+  - titulo: "Machine Learning Crash Course — Descending into ML"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+---
+
+import { PerceptronVivo } from '../../../componentes/interactivos/perceptron/PerceptronVivo';
+
+Cuando entrenas una regresión lineal, una regresión logística o una red neuronal, el algoritmo no adivina millones de pesos al azar: **mide cuánto se equivocó y ajusta cada peso en la dirección exacta que reduce el error**. La herramienta matemática que dice «hacia dónde mover cada peso y cuánto» es el **cálculo diferencial**.
+
+## Derivada y gradiente: la brújula del entrenamiento
+
+- **Derivada (`dL/dw`):** mide cuánto cambia la pérdida `L` si empujas el peso `w` una cantidad diminuta. Si `dL/dw > 0`, aumentar `w` empeora el error, así que debes **restar** un paso pequeño.
+- **Gradiente (`∇L`):** cuando el modelo tiene muchos pesos `(w₁, w₂, …, wₙ)`, el gradiente es el vector formado por todas las derivadas parciales. Apunta en la dirección de **máximo aumento** del error; por eso el **descenso de gradiente** avanza en sentido opuesto:
+
+```text
+w_nuevo = w_actual - tasa_aprendizaje * (∂L / ∂w)
+```
+
+## Regla de la cadena: el corazón de las redes neuronales
+
+Una red neuronal es simplemente una composición de funciones anidadas: `entrada → capa 1 → capa 2 → pérdida`. La **regla de la cadena** permite calcular cómo influye un peso temprano multiplicando derivadas locales paso a paso desde la salida hacia atrás:
+
+```text
+∂L / ∂w₁ = (∂L / ∂y) · (∂y / ∂h) · (∂h / ∂w₁)
+```
+
+Eso es exactamente la **retropropagación (*backpropagation*)**: aplicar la regla de la cadena de forma organizada para actualizar todos los pesos en una sola pasada hacia atrás.
+
+## Observa la actualización de pesos en vivo
+
+En el siguiente perceptrón puedes entrenar paso a paso (y arrastrar puntos para cambiar los datos) observando cómo los pesos `w₁`, `w₂` y el sesgo ajustan la frontera de decisión:
+
+<PerceptronVivo client:visible />
+
+<Clave>
+  La **tasa de aprendizaje (*learning rate*)** controla el tamaño del paso: demasiado pequeña hace que el entrenamiento tarde eternamente; demasiado grande hace que los pesos salten de un lado a otro del mínimo y el error diverja.
+</Clave>
+
+<Cuidado>
+  En funciones con múltiples valles (no convexas, como redes profundas), el descenso de gradiente puede quedarse en un mínimo local o meseta. Técnicas como descenso de gradiente estocástico por lotes (*mini-batch SGD*) y optimizadores adaptativos (*Adam*) ayudan a navegar esas superficies.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="WUvTyaaNkzM" inicio="0:00" fin="12:00" titulo="The essence of calculus: intuición geométrica de las derivadas" canal="3Blue1Brown (inglés)" />
+
+<Video youtube="YG15m2VwSjA" inicio="0:00" fin="11:00" titulo="Visualizing the chain rule and product rule (Chapter 4, Essence of calculus)" canal="3Blue1Brown (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Restar un múltiplo positivo de la tasa de aprendizaje a w (mover w en dirección contraria al gradiente).',
+    'Sumar un valor grande a w para que el error siga creciendo.',
+    'Mantener w fijo para siempre.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: si la derivada es positiva, aumentar w aumenta el error; para bajar el error debes disminuir w.',
+    'Sumar cuando la derivada es positiva sube la montaña de error en lugar de bajarla.',
+    'Sin actualizar pesos, el modelo no aprende.',
+  ]}
+>
+  Si la derivada de la pérdida respecto a un peso `w` es positiva (`∂L/∂w > 0`), ¿hacia dónde actualiza `w` el descenso de gradiente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La regla de la cadena aplicada sobre funciones compuestas de salida hacia entrada.',
+    'Ordenar un arreglo alfabéticamente.',
+    'Calcular el promedio simple de todas las columnas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: backpropagation aplica la regla de la cadena de manera eficiente reutilizando gradientes intermedios.',
+    'No tiene relación con ordenamiento.',
+    'No es un promedio simple.',
+  ]}
+>
+  ¿Qué regla del cálculo diferencial sostiene el algoritmo de retropropagación (*backpropagation*) en redes neuronales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El modelo converge siempre en un solo paso exacto.',
+    'Los pasos sobrepasan el mínimo una y otra vez, provocando oscilaciones o que la pérdida explote (divergencia).',
+    'El modelo deja de usar la regla de la cadena.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un paso gigante casi nunca cae exactamente en el mínimo.',
+    'Correcto: una tasa de aprendizaje excesiva hace que el algoritmo rebote cada vez más alto en la curva de pérdida.',
+    'La regla de la cadena sigue calculando el gradiente, pero el paso aplicado es demasiado grande.',
+  ]}
+>
+  ¿Qué sucede si eliges una tasa de aprendizaje (*learning rate*) demasiado grande al entrenar con descenso de gradiente?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'ml-09-1',
+      frente: '¿En qué dirección apunta el vector gradiente ∇L?',
+      reverso: 'En la dirección de máximo crecimiento de la función de pérdida L; por eso el descenso de gradiente avanza en dirección -∇L.',
+    },
+    {
+      id: 'ml-09-2',
+      frente: '¿Qué papel cumple la regla de la cadena en Machine Learning?',
+      reverso: 'Permite calcular cómo afecta cada peso interno a la pérdida final en funciones compuestas (base de backpropagation).',
+    },
+    {
+      id: 'ml-09-3',
+      frente: '¿Qué ocurre si la tasa de aprendizaje es demasiado pequeña vs. demasiado grande?',
+      reverso: 'Muy pequeña: converge lentísimo; muy grande: oscila o diverge sin alcanzar el mínimo.',
+    },
+    {
+      id: 'ml-09-4',
+      frente: '¿Qué aprende un perceptrón binario simple?',
+      reverso: 'Una combinación lineal (w₁x₁ + w₂x₂ + b) que define una frontera recta para separar clases linealmente separables.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Serie visual interactiva"
+  proveedor="3Blue1Brown"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://www.3blue1brown.com/topics/calculus"
+>
+  Essence of Calculus — intuición geométrica de derivadas, regla de la cadena y optimización.
+</Recurso>
+
+<Recurso
+  tipo="Curso interactivo"
+  proveedor="Google Developers"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="inglés"
+  url="https://developers.google.com/machine-learning/crash-course"
+>
+  Google ML Crash Course — módulos de pérdida, gradiente y tasa de aprendizaje.
+</Recurso>

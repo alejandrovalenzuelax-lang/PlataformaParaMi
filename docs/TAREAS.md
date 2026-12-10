@@ -4,7 +4,7 @@ Cola de trabajo. Cómo se toma y se entrega cada una: [`EQUIPO.md`](EQUIPO.md). 
 
 Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `bloqueada: motivo`.
 
-**Reparto (2026-12-06):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Gemini toma G-12 a G-16; Claude hace A-03 (revisión de seguridad), termina A-04 y revisa.
+**Reparto (2026-12-06):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Gemini toma G-17 a G-23; Claude hace A-03 (revisión de seguridad), termina A-04 y revisa.
 
 **Trabajo en paralelo:** al inicio, Codex hace P-01 (el esqueleto) mientras Gemini hace G-01 (diseño) y Claude hace A-01 (la ruta). Al integrar P-01, todos los demás pueden avanzar a la vez sin tocar los mismos archivos.
 
@@ -156,24 +156,52 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** cada lección sin `<Video>` (FP26, FP27, FA05 y las rutas de seguridad, fullstack y ML) tiene 1 o 2 videos de canales reconocidos, con el minuto de inicio y fin que importa. Cada ID se comprueba con el oEmbed de YouTube (que exista y que título y canal coincidan) y se anota en el PR. Si no hay un video bueno, la lección se queda sin él.
 
 ### G-12 · Completar FP26 · Lenguajes de programación web
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** las 8 unidades de `docs/temarios/FP26.md` quedan cubiertas. Hoy hay 4 lecciones (01 a 04): léelas primero y escribe las que faltan (desde la 05) sin repetir lo que ya explican, más `indice.mdx` con el temario. Usa el editor web, la petición HTTP y el modelo de cajas donde ayuden. Proyecto final de la materia descrito paso a paso.
 
 ### G-13 · Completar FA05 · Prototipado
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** las 8 unidades de `docs/temarios/FA05.md` quedan cubiertas. Hoy hay 3 lecciones (01 a 03): léelas primero y escribe las que faltan (desde la 04) sin repetir, más `indice.mdx`. Plantillas descargables (persona, mapa de empatía, plan de prueba con usuarios) como Markdown o PDF propios en `public/descargas/fa05/`. Ejemplos visuales como SVG propios; nada de capturas de productos ajenos sin licencia.
 
 ### G-14 · Ruta fullstack, etapa 2
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** lecciones 05 a 08 del camino fullstack de `docs/RUTA.md` (React, SQL, modelado de datos, backend con Node.js) en `src/content/ruta/fullstack/`. Un interactivo de consultas SQL en `src/componentes/interactivos/consultas-sql/` sobre una base de ejemplo con datos ficticios (nombres como "Café de ejemplo A"): si `sql.js` cabe en el presupuesto de JS (o carga diferida) y la CSP lo permite, úsalo; si no, un evaluador propio de `SELECT` con `WHERE`, `JOIN` y `GROUP BY` sobre arreglos. Lógica con prueba.
 
 ### G-15 · Ruta de fundamentos, etapa 2
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** lecciones 08 a 12 del camino de fundamentos de `docs/RUTA.md` (redes del cable a HTTP, redes en la práctica, C y la memoria, complejidad, estructuras de datos) en `src/content/ruta/fundamentos/`. Dos interactivos con lógica y prueba: calculadora de subredes (IP, máscara, red, difusión, rango de hosts) y visualizador de pila, cola y tabla hash con pasos.
 
 ### G-16 · Ruta de ML, etapa 3
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** lecciones 06 a 09 del camino de ML de `docs/RUTA.md` (clasificación, árboles y ensambles, scikit-learn, cálculo para ML) en `src/content/ruta/ml/`, con los datos de `public/datos/ml/` u otros datos abiertos reales y chicos guardados en el repo con su fuente. Usa el árbol de decisión y el perceptrón existentes. Una matriz de confusión interactiva (precisión, exhaustividad) con lógica y prueba.
+
+### G-17 · Imágenes reales en las lecciones
+- **Estado:** pendiente
+- **Hecho cuando:** cada materia y camino tiene fotos reales donde ayudan (chips, obleas, placas y servidores en FP27 y fundamentos; centros de datos y cables en redes; bocetos y pruebas con usuarios en FA05), sacadas de Wikimedia Commons, Unsplash o Pexels con licencia que lo permita. Cada una en `public/imagenes/<materia>/`, optimizada (AVIF o WebP, ancho máximo 1600 px), con texto alternativo útil y su registro en `creditos.json` (autor, licencia, URL de origen). Nada de imágenes generadas por IA.
+
+### G-18 · Exámenes de práctica por materia
+- **Estado:** pendiente
+- **Hecho cuando:** página `/practicar/<materia>` que arma un examen con las `<Pregunta>` de las lecciones de esa materia (o camino), en orden aleatorio, con tiempo opcional y resultado por unidad al final. Las preguntas falladas pasan como tarjetas al repaso espaciado. Resultados guardados en IndexedDB e incluidos en el respaldo de Ajustes. Lógica en `src/lib/` con prueba; e2e del flujo completo.
+
+### G-19 · Página de progreso y dominio
+- **Estado:** pendiente
+- **Hecho cuando:** página `/progreso` con: dominio por lección (combina avance, aciertos de preguntas y estabilidad FSRS de sus tarjetas, con la regla documentada), avance por materia y camino, calendario de días de estudio de las últimas 12 semanas (la racha) y la lista de "lo que más te cuesta". Todo con texto accesible además de lo visual, sin `style` en línea. Lógica en `src/lib/` con prueba.
+
+### G-20 · Mapa de la carrera interactivo
+- **Estado:** pendiente
+- **Hecho cuando:** página `/carrera` construida a partir de `docs/temarios/MAPA.md`: los bloques de la carrera, la seriación como diagrama SVG navegable con teclado, cada materia con su temario propuesto (de `docs/temarios/`) y las bases que conviene adelantar con enlace a la lección de la ruta. Se lee del Markdown en build; no se copia a mano.
+
+### G-21 · Proyectos puente guiados
+- **Estado:** pendiente
+- **Hecho cuando:** los 5 proyectos puente de `docs/RUTA.md` tienen su página en `/ruta/proyectos/<nombre>`, con objetivo, requisitos, pasos con casillas que se guardan en IndexedDB, criterios de "terminado", recursos comprobados y qué lecciones conviene haber visto antes.
+
+### G-22 · Glosario
+- **Estado:** pendiente
+- **Hecho cuando:** colección `glosario` (un JSON o MDX por término, con definición propia corta, materia o camino y enlace a la lección donde se explica), página `/glosario` con búsqueda y filtro, y los términos indexados en Pagefind. Mínimo 120 términos sacados de las lecciones existentes.
+
+### G-23 · Resto de la ruta
+- **Estado:** pendiente
+- **Hecho cuando:** las lecciones que faltan de `docs/RUTA.md`: fundamentos 13 y 14, fullstack 09 a 13 y ML 10 a 13, según `GUIA-LECCIONES.md`. Las de ciberseguridad las escribe Claude (A-04).
 
 ## Claude — arquitectura, ruta y seguridad
 

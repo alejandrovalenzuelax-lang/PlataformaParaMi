@@ -1,0 +1,183 @@
+---
+titulo: "React: componentes, estado, efectos y formularios"
+ruta: fullstack
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Construir componentes reutilizables en React pasando datos mediante props con TypeScript.
+  - Gestionar estado local con useState sin mutar arreglos u objetos directamente.
+  - Sincronizar efectos secundarios con useEffect limpiando suscripciones y manejando formularios controlados.
+fuentes:
+  - titulo: "Learn React"
+    autor: "React Team"
+    url: "https://react.dev/learn"
+  - titulo: "Full Stack Open (Partes 1 y 2)"
+    autor: "University of Helsinki"
+    url: "https://fullstackopen.com/es/"
+---
+
+Cuando una interfaz tiene filtros, contadores, listas dinámicas y formularios que cambian a la vez, actualizar el DOM manualmente con `querySelector` se vuelve frágil. **React** invierte el modelo: describes la interfaz como una función pura del estado (`UI = f(estado)`) y React actualiza el DOM mínimo necesario cuando el estado cambia.
+
+## Componentes y `props`
+
+Un componente de React es una función que recibe `props` de solo lectura y devuelve JSX. Separar la lógica de negocio en un módulo TypeScript puro (`logica.ts`) y dejar el componente enfocado en la vista mantiene el código fácil de probar.
+
+```tsx
+interface PropsTarjeta {
+  titulo: string;
+  completada: boolean;
+  alAlternar: () => void;
+}
+
+export function TarjetaTarea({ titulo, completada, alAlternar }: PropsTarjeta) {
+  return (
+    <button type="button" aria-pressed={completada} onClick={alAlternar}>
+      {titulo} ({completada ? 'Hecha' : 'Pendiente'})
+    </button>
+  );
+}
+```
+
+## Estado inmutable (`useState`) y formularios controlados
+
+En React nunca mutes directamente un arreglo u objeto guardado en estado (`tareas.push(...)`), porque React compara referencias para saber si debe volver a renderizar. Crea siempre una copia nueva:
+
+```tsx
+const [texto, setTexto] = useState('');
+const [tareas, setTareas] = useState<string[]>([]);
+
+function agregar(evento: React.FormEvent) {
+  evento.preventDefault();
+  const limpio = texto.trim();
+  if (!limpio) return;
+  setTareas((prev) => [...prev, limpio]);
+  setTexto('');
+}
+```
+
+En un **formulario controlado**, el `value` del `<input>` proviene de `useState` y cada cambio pasa por `onChange`. Al renderizar listas con `.map()`, cada elemento lleva una `key` estable (su `id`, nunca el índice del arreglo si la lista puede reordenarse o borrarse).
+
+## Efectos secundarios (`useEffect`) y limpieza
+
+Usa `useEffect` únicamente para sincronizar tu componente con algo **externo** a React (peticiones `fetch`, `localStorage`, escuchadores de `window`, observadores). Si calculas un valor derivado a partir de `props` o estado (como filtrar una lista), calcúlalo directamente durante el renderizado: **no necesitas `useEffect` para eso**.
+
+Siempre devuelve una función de limpieza cuando registres un escuchador o temporizador para evitar fugas de memoria al desmontar el componente.
+
+<Clave>
+  Si un dato se puede calcular directamente a partir del estado existente (por ejemplo, el total de tareas completadas), calcúlalo en el render en lugar de duplicarlo en otro `useState` + `useEffect`.
+</Clave>
+
+<Cuidado>
+  Evita `style={{ ... }}` en React cuando trabajes bajo una política CSP estricta como la de esta plataforma; usa clases CSS ligadas a tokens (`tokens.css`).
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="Tn6-PIqc4UM" inicio="0:00" fin="2:30" titulo="React in 100 Seconds: componentes, JSX y estado declarativo" canal="Fireship (inglés)" />
+
+<Video youtube="SqcY0GlETPk" inicio="0:00" fin="15:00" titulo="React Tutorial for Beginners: componentes, props y useState paso a paso" canal="Programming with Mosh (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'tareas.push(nueva); setTareas(tareas);',
+    'setTareas((prev) => [...prev, nueva]);',
+    'tareas[tareas.length] = nueva;',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Muta el arreglo existente y pasa la misma referencia, por lo que React puede omitir el re-renderizado.',
+    'Correcto: crea un arreglo nuevo de forma inmutable y usa la función actualizadora sobre el estado previo.',
+    'Muta el arreglo directamente sin avisar a React.',
+  ]}
+>
+  ¿Cuál es la forma correcta de agregar un elemento a un arreglo guardado en `useState` en React?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Guardar un nuevo estado con useState y sincronizarlo en un useEffect.',
+    'Calcularlo directamente en el cuerpo del componente con tareas.filter(...).length.',
+    'Consultar el DOM con document.querySelectorAll(".hecha").length.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Duplicar estado derivado en useState + useEffect añade renderizados extra y riesgo de desincronización.',
+    'Correcto: un valor derivado se calcula directamente en el render a partir de la fuente única de verdad.',
+    'Leer el DOM para calcular estado rompe el modelo declarativo de React.',
+  ]}
+>
+  Tienes `tareas` en `useState` y necesitas mostrar cuántas están completadas. ¿Cuál es el patrón recomendado por la documentación oficial de React?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Para evitar fugas de memoria y escuchadores duplicados cuando el componente se desmonta o cambia de dependencias.',
+    'Porque React prohíbe compilar si no hay una función return en useEffect.',
+    'Para borrar los datos de localStorage automáticamente.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: limpiar timers, AbortController o addEventListener garantiza que no queden procesos activos en segundo plano.',
+    'La función de limpieza es opcional cuando no hay recursos que liberar.',
+    'La limpieza de efectos no borra localStorage por sí sola.',
+  ]}
+>
+  ¿Por qué debes devolver una función de limpieza en `useEffect` cuando suscribes un escuchador de `window` o un `AbortController`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fs-05-1',
+      frente: '¿Por qué no se debe usar el índice del arreglo como key en listas dinámicas de React?',
+      reverso: 'Porque al insertar, borrar o reordenar filas los índices cambian y React puede reutilizar estado de un elemento equivocado; usa siempre un id estable.',
+    },
+    {
+      id: 'fs-05-2',
+      frente: '¿Cuándo sí corresponde usar useEffect en React?',
+      reverso: 'Al sincronizar con sistemas externos (red/fetch, suscripciones del navegador, timers, IndexedDB), no para derivar datos de props o estado.',
+    },
+    {
+      id: 'fs-05-3',
+      frente: '¿Qué es un input controlado en React?',
+      reverso: 'Un campo de formulario cuyo valor (value) está gobernado por useState y se actualiza mediante onChange.',
+    },
+    {
+      id: 'fs-05-4',
+      frente: '¿Cuál es el flujo de datos principal entre componentes padre e hijo en React?',
+      reverso: 'Unidireccional: los datos bajan por props y los eventos suben invocando callbacks que pasó el padre.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="React"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="3 h"
+  idioma="inglés"
+  url="https://react.dev/learn"
+>
+  Learn React — guía oficial interactiva sobre estado, renderizado y «You Might Not Need an Effect».
+</Recurso>
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="University of Helsinki"
+  gratis={true}
+  certificado="gratis"
+  duracion="12 h"
+  idioma="español"
+  url="https://fullstackopen.com/es/"
+>
+  Full Stack Open (Partes 1 y 2) — React moderno en español con ejercicios reales y certificado gratuito.
+</Recurso>

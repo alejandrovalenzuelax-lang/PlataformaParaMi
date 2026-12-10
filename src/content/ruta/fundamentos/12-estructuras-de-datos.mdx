@@ -1,0 +1,157 @@
+---
+titulo: "Estructuras de datos: listas, pilas, colas, tablas hash, árboles y montículos"
+ruta: fundamentos
+orden: 12
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Elegir la estructura de datos adecuada (arreglo, pila, cola, tabla hash, árbol o montículo) según las operaciones dominantes.
+  - Simular paso a paso operaciones en pila (LIFO), cola (FIFO) y tabla hash con resolución de colisiones.
+  - Comparar las complejidades promedio de inserción, búsqueda y borrado entre estructuras clásicas.
+fuentes:
+  - titulo: "Open Data Structures"
+    autor: "Pat Morin"
+    url: "https://opendatastructures.org/"
+  - titulo: "CS50x: Data Structures (Week 5)"
+    autor: "Harvard University"
+    url: "https://cs50.harvard.edu/x/"
+---
+
+import EstructurasDatos from '../../../componentes/interactivos/estructuras-datos/EstructurasDatos.tsx';
+
+Elegir la estructura de datos correcta suele ser más importante que inventar un algoritmo complicado. Cada estructura organiza la memoria para volver rapidísimas ciertas operaciones a cambio de hacer más lentas otras.
+
+## Mapa rápido de estructuras esenciales
+
+| Estructura | Fortaleza principal | Uso real cotidiano |
+|---|---|---|
+| **Arreglo / Lista dinámica** | Acceso directo por índice `O(1)` y buena localidad de caché | Listas de elementos, tablas, resultados de consultas |
+| **Pila (*Stack*, LIFO)** | `push` y `pop` en el tope en `O(1)` | Pila de llamadas de funciones, botón «Deshacer» (Ctrl+Z) |
+| **Cola (*Queue*, FIFO)** | `enqueue` y `dequeue` en orden de llegada en `O(1)` | Cola de trabajos en segundo plano, recorrido BFS |
+| **Tabla hash (*Hash Map*)** | Buscar, insertar y borrar por clave en `O(1)` promedio | Cachés, diccionarios de Python, objetos/Map en JS |
+| **Árbol binario de búsqueda / B-Tree** | Mantiene datos **ordenados** con búsqueda en `O(log n)` | Índices de bases de datos SQL (PostgreSQL) |
+| **Montículo (*Heap / Priority Queue*)** | Extraer siempre el mínimo o máximo en `O(log n)` | Planificador de tareas, algoritmo de Dijkstra |
+
+## Explora paso a paso: pila, cola y tabla hash
+
+Alterna entre las tres pestañas, inserta y extrae elementos, y observa cómo una tabla hash convierte una clave en un índice de cubeta y resuelve colisiones por encadenamiento:
+
+<EstructurasDatos client:visible />
+
+<Clave>
+  En una tabla hash bien dimensionada, dos claves distintas pueden caer en la misma cubeta (**colisión**). Con encadenamiento (*separate chaining*), cada cubeta guarda una pequeña lista de pares clave-valor; mientras el factor de carga se mantenga bajo, el acceso sigue siendo `O(1)` promedio.
+</Clave>
+
+<Cuidado>
+  Implementar una cola quitando siempre el primer elemento de un arreglo con `pop(0)` o `shift()` cuesta `O(n)` en cada paso porque desplaza todos los elementos restantes. Usa `collections.deque` en Python o un búfer circular.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="RBSGKlAvoiM" inicio="0:00" fin="15:00" titulo="Data Structures Easy to Advanced Course: arreglos, pilas y colas" canal="freeCodeCamp.org (inglés)" />
+
+<Video youtube="shs0KM3wKv8" inicio="0:00" fin="7:30" titulo="Data Structures: Hash Tables — función hash y manejo de colisiones" canal="HackerRank (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Una cola (FIFO), porque sale primero el movimiento más antiguo.',
+    'Una pila (LIFO), porque el último cambio realizado es el primero que se deshace.',
+    'Un montículo mínimo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Una cola desharía primero el cambio más viejo, no el más reciente.',
+    'Correcto: la pila (Last In, First Out) modela exactamente el historial de «Deshacer» y la pila de llamadas.',
+    'El montículo ordena por prioridad numérica, no por orden cronológico inverso.',
+  ]}
+>
+  ¿Qué estructura de datos modela naturalmente el comando «Deshacer» (`Ctrl+Z`) de un editor de texto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Se borra automáticamente el elemento anterior y se pierde el dato.',
+    'Se resuelve la colisión (por ejemplo, encadenando ambos pares clave-valor en la misma cubeta).',
+    'El programa se detiene con error fatal siempre.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Una tabla hash correcta nunca pierde claves distintas que colisionan.',
+    'Correcto: el encadenamiento (o direccionamiento abierto) permite almacenar y distinguir ambas claves en la misma cubeta.',
+    'Las colisiones son normales en tablas hash y están previstas en su diseño.',
+  ]}
+>
+  En una tabla hash, ¿qué sucede cuando dos claves diferentes producen el mismo índice de cubeta?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Tabla hash, porque mantiene todos los elementos ordenados por rango.',
+    'Árbol balanceado / B-Tree, porque conserva el orden y permite búsquedas por rango en O(log n).',
+    'Pila LIFO.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Las tablas hash son excelentes para igualdad exacta (=), pero no mantienen orden para rangos (>=, <=).',
+    'Correcto: por eso los índices de bases de datos SQL usan B-Trees.',
+    'Una pila solo da acceso eficiente a su tope.',
+  ]}
+>
+  Si necesitas buscar rápidamente todos los pedidos con fecha entre el 1 y el 15 de marzo (consulta por rango ordenado), ¿qué estructura es más adecuada?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-12-1',
+      frente: '¿Qué significan las siglas LIFO y FIFO?',
+      reverso: 'LIFO (Last In, First Out) corresponde a la pila; FIFO (First In, First Out) corresponde a la cola.',
+    },
+    {
+      id: 'fund-12-2',
+      frente: '¿Cuál es la complejidad promedio de búsqueda en una tabla hash?',
+      reverso: 'O(1) promedio (constante), siempre que la función hash distribuya bien las claves y se controle el factor de carga.',
+    },
+    {
+      id: 'fund-12-3',
+      frente: '¿Para qué sirve un montículo (heap / cola de prioridad)?',
+      reverso: 'Para insertar elementos y extraer siempre el mínimo (o máximo) en O(log n), sin necesidad de ordenar todo el arreglo cada vez.',
+    },
+    {
+      id: 'fund-12-4',
+      frente: '¿Por qué es lento usar arr.shift() o lista.pop(0) como cola en arreglos grandes?',
+      reverso: 'Porque quitar el índice 0 obliga a recorrer y desplazar los n-1 elementos restantes (O(n) por operación).',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Libro abierto"
+  proveedor="Open Data Structures"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="4 h"
+  idioma="inglés"
+  url="https://opendatastructures.org/"
+>
+  Open Data Structures — capítulos completos de arreglos, listas enlazadas, pilas, colas, tablas hash, árboles y heaps.
+</Recurso>
+
+<Recurso
+  tipo="Curso universitario abierto"
+  proveedor="Harvard University"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="3 h"
+  idioma="inglés"
+  url="https://cs50.harvard.edu/x/"
+>
+  CS50x Semana 5 — implementación visual y en C de listas enlazadas, árboles y tablas hash.
+</Recurso>

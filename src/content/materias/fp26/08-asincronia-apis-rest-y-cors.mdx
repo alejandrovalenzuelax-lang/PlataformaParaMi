@@ -1,0 +1,184 @@
+---
+titulo: "Asincronía, APIs REST, JSON y CORS"
+materia: FP26
+orden: 8
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Coordinar múltiples peticiones asíncronas con Promise.all y cancelar esperas largas con AbortController.
+  - Consumir una API REST en formato JSON manejando estados de carga, vacío y error en la interfaz.
+  - Explicar qué es CORS, por qué el navegador lo aplica y qué encabezado del servidor permite el acceso.
+fuentes:
+  - titulo: "RFC 9110: HTTP Semantics"
+    autor: "IETF HTTP Working Group"
+    url: "https://httpwg.org/specs/rfc9110.html"
+  - titulo: "Aprende desarrollo web — JavaScript asíncrono"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+---
+
+import { PeticionHttp } from '../../../componentes/interactivos/peticion-http/PeticionHttp';
+
+En la lección 4 viste la estructura básica de `fetch` con `async/await`. En aplicaciones reales rara vez haces una sola petición perfecta: necesitas consultar dos endpoints en paralelo, cancelar una búsqueda vieja si el usuario siguió escribiendo, mostrar un mensaje claro cuando falla la red y entender por qué el navegador a veces imprime un error rojo de **CORS**.
+
+## Promesas en paralelo y tiempos límite (`AbortController`)
+
+Si dos peticiones no dependen entre sí, ejecutarlas una tras otra con dos `await` duplica la espera. `Promise.all` las lanza en paralelo:
+
+```js
+const controlador = new AbortController();
+const temporizador = setTimeout(() => controlador.abort(), 5000);
+
+try {
+  const [climaRes, tipoCambioRes] = await Promise.all([
+    fetch('/api/clima', { signal: controlador.signal }),
+    fetch('/api/cambio', { signal: controlador.signal }),
+  ]);
+  if (!climaRes.ok || !tipoCambioRes.ok) {
+    throw new Error('Respuesta HTTP no exitosa');
+  }
+  const [clima, cambio] = await Promise.all([climaRes.json(), tipoCambioRes.json()]);
+  return { clima, cambio };
+} finally {
+  clearTimeout(temporizador);
+}
+```
+
+## Convenciones de una API REST con JSON
+
+Una API **REST** modela recursos mediante URLs claras (sustantivos en plural) y usa los métodos HTTP para la acción:
+
+| Método | Ruta ejemplo | Acción | Código típico |
+|---|---|---|---|
+| `GET` | `/api/productos` | Listar o consultar un recurso | `200 OK` |
+| `POST` | `/api/productos` | Crear un recurso nuevo | `201 Created` |
+| `PATCH` / `PUT` | `/api/productos/42` | Actualizar un recurso existente | `200 OK` |
+| `DELETE` | `/api/productos/42` | Eliminar un recurso | `204 No Content` |
+
+Recorre el viaje de una petición y observa qué encabezados viajan en cada sentido:
+
+<PeticionHttp client:visible />
+
+## Qué es CORS y por qué no es un bug del navegador
+
+Por seguridad, el navegador aplica la **Política del Mismo Origen (*Same-Origin Policy*)**: impide que un script en `https://sitio-malicioso.example` lea libremente respuestas privadas de `https://tu-banco.example` usando tus cookies.
+
+**CORS (*Cross-Origin Resource Sharing*)** es el mecanismo mediante el cual un servidor autoriza explícitamente a otros orígenes enviando el encabezado `Access-Control-Allow-Origin` en su respuesta. Cuando una petición modifica datos o lleva encabezados personalizados, el navegador envía primero una petición `OPTIONS` (*preflight*) para preguntar si está permitida.
+
+<Clave>
+  CORS se configura en el **servidor** (con `Access-Control-Allow-Origin`), nunca en el navegador del cliente. Si una API pública no envía encabezados CORS, la forma correcta es consultarla desde tu propio backend o en tiempo de compilación (como hace el recolector de noticias en GitHub Actions).
+</Clave>
+
+<Cuidado>
+  Toda pantalla que consume una API debe diseñar cuatro estados: **cargando**, **éxito con datos**, **éxito vacío** (0 resultados) y **error con opción de reintentar**.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="PoRJizFvM7s" inicio="0:00" fin="15:00" titulo="Async JS Crash Course: callbacks, promesas y async/await" canal="Traversy Media (inglés)" />
+
+<Video youtube="4KHiSt0oLJ0" inicio="0:00" fin="2:30" titulo="CORS in 100 Seconds: política del mismo origen y encabezados" canal="Fireship (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Hacer await uno por uno en serie aunque no dependan entre sí.',
+    'Lanzarlas en paralelo con Promise.all([...]).',
+    'Usar un bucle while bloqueante hasta que lleguen los datos.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En serie sumas la latencia de ambas peticiones innecesariamente.',
+    'Correcto: Promise.all ejecuta ambas peticiones simultáneamente y espera el tiempo de la más lenta.',
+    'Un bucle bloqueante congela por completo el hilo principal del navegador.',
+  ]}
+>
+  Necesitas cargar dos endpoints independientes (`/api/cursos` y `/api/noticias`) al abrir una página. ¿Cómo reduces el tiempo total de espera?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Agregar un encabezado secreto en el JavaScript del navegador para apagar CORS.',
+    'Configurar Access-Control-Allow-Origin en el servidor de la API o consultar la API desde un backend propio.',
+    'Cambiar fetch por XMLHttpRequest.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El navegador controla CORS; el frontend no puede desactivarlo por seguridad.',
+    'Correcto: el permiso CORS lo otorga el servidor destino, o bien el consumo se realiza desde servidor/build donde no aplica la política del navegador.',
+    'XMLHttpRequest está sujeto exactamente a las mismas reglas CORS que fetch.',
+  ]}
+>
+  Tu sitio en `https://mi-negocio.pages.dev` recibe un error de CORS al consultar una API en otro dominio. ¿Cuál es la solución real?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'AbortController con signal pasado a fetch.',
+    'JSON.stringify con segundo parámetro.',
+    'localStorage.clear().',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: AbortController permite cancelar peticiones lentas o búsquedas obsoletas pasando su signal a fetch.',
+    'JSON.stringify solo formatea texto JSON.',
+    'localStorage no tiene relación con peticiones de red.',
+  ]}
+>
+  ¿Qué API estándar del navegador permite establecer un tiempo límite (*timeout*) y cancelar una petición `fetch` en curso?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp26-08-1',
+      frente: '¿Qué hace Promise.all con varias promesas?',
+      reverso: 'Las ejecuta concurrentemente y resuelve con un arreglo de resultados cuando todas terminan (o rechaza si alguna falla).',
+    },
+    {
+      id: 'fp26-08-2',
+      frente: '¿Qué es una petición preflight en CORS?',
+      reverso: 'Una consulta automática con método OPTIONS que hace el navegador antes de enviar ciertos POST/PUT/DELETE para verificar si el servidor autoriza ese origen y encabezados.',
+    },
+    {
+      id: 'fp26-08-3',
+      frente: '¿Para qué sirve AbortController en fetch?',
+      reverso: 'Para cancelar peticiones en vuelo (por timeout o porque el usuario navegó o cambió su búsqueda) evitando fugas y condiciones de carrera.',
+    },
+    {
+      id: 'fp26-08-4',
+      frente: '¿Qué cuatro estados de interfaz debe contemplar cualquier llamada a una API?',
+      reverso: 'Cargando, éxito con datos, éxito vacío (sin resultados) y error recuperable.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Especificación oficial"
+  proveedor="IETF"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="35 min"
+  idioma="inglés"
+  url="https://httpwg.org/specs/rfc9110.html"
+>
+  RFC 9110: HTTP Semantics — referencia oficial de métodos, encabezados y códigos de estado HTTP.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="MDN Web Docs"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h 30 min"
+  idioma="español"
+  url="https://developer.mozilla.org/es/docs/Learn_web_development"
+>
+  Módulo de JavaScript asíncrono, promesas y Fetch API en español.
+</Recurso>

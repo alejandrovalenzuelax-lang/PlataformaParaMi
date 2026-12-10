@@ -1,0 +1,294 @@
+{
+  "noticias": [
+    {
+      "titulo": "Siemens Desigo CC, Siveillance Control",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-08T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked as CVE-2026-114938). The vulnerability…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
+      "tambien_en": [],
+      "relevancia": 25
+    },
+    {
+      "titulo": "EY prevé que el gasto en IA lleve a empresas en México a combinar modelos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-08T17:03:55.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "EY anticipa que en 2027 las empresas en México prestarán mayor atención al gasto en tokens, buscando reducir su factura de inteligencia artificial al asignar cada tarea al modelo adecuado según su costo y capacidad.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/ey-preve-gasto-ia-lleve-empresas-mexico-combinar-modelos-20261208-847884.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-08T15:01:11.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected…",
+      "url": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Security Update Regarding HashiCorp CI Systems",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-08T12:57:15.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 Comments URL: https://news.ycombinator.com/item?id=50807594 Points: 657 # Comments: 257",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "México suspende las envíos de ganado en Agua Prieta tras detectar lesiones bucales en un ternero",
+      "fuente": "El Economista",
+      "fecha": "2026-12-08T12:29:40.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La Sader indicó que se habían enviado muestras a un laboratorio de alta seguridad en la Ciudad de México para descartar enfermedades animales exóticas, y que se esperaban los resultados ya este martes por la mañana.",
+      "url": "https://www.eleconomista.com.mx/empresas/mexico-suspende-envios-ganado-agua-prieta-detectar-lesiones-bucales-ternero-20261208-847853.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "CEFALY Connected",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-08T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of this vulnerability could allow an attacker to either take control of the active connection or impersonate a legitimate device. The following versions of CEFALY Connected are affected: * Connected vers:all/* (CVE-2026-3414) CVSS…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "CISA Malcolm",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-08T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts. The following versions of CISA Malcolm are affected: * Malcolm…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Hitachi Energy RTU500 series CMU",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-08T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Hitachi Energy is aware of vulnerabilities that affect RTU500 product versions listed in this document. These vulnerabilities if exploited can have impact on confidentiality, integrity and availability of the product. Please refer to the Recommended Immediate…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-03",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Siemens Industrial Edge",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-08T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Siemens is currently assessing the impact of NGINX2Root (CVE-2026-123007, CVE-2026-123633, CVE-2026-123634, CVE-2026-121810, CVE-2026-113425) on Industrial Edge. Siemens is preparing fixes and recommends specific mitigations for products where fixes are not or…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-06",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Canva’s new AI agent can design across its entire platform",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T18:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Canva says it is upgrading its platform with a new AI agent that has a deeper understanding of its formats and tools, allowing it to create better designs more efficiently. The AI agent, called Cora, uses Canva's creative suite to generate presentations, docs, sheets, websites,…",
+      "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-08T17:53:05.000Z",
+      "categoria": "ia",
+      "resumen": "Car buyers prepare to pay the toll as memory chip shortage comes for automakers.",
+      "url": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Seguritech: tres décadas de innovación en infraestructura tecnológica, ciberseguridad y estándares globales",
+      "fuente": "El Economista",
+      "fecha": "2026-12-08T17:21:14.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La empresa mexicana ha integrado inteligencia artificial, ciberseguridad y sistemas de monitoreo en su oferta tecnológica para responder a los nuevos desafíos de seguridad e infraestructura crítica.",
+      "url": "https://www.eleconomista.com.mx/empresas/seguritech-tres-decadas-innovacion-infraestructura-tecnologica-ciberseguridad-estandares-globales-20261208-847739.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-08T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-08T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
+      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-08T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will…",
+      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google’s Nano Banana 3 AI image generator can match your custom style",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app. As part of the changes, you can now build a \"custom style\" to use with images and make simple tweaks that sometimes would be done in more powerful…",
+      "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "¿Cómo usan las startups mexicanas la IA?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-08T16:42:28.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "¿Qué trabajo vale la pena automatizar cuando estás construyendo una empresa? En este episodio de Futuro 2050, Rodrigo Riquelme conversa con emprendedores mexicanos sobre cómo incorporan la inteligencia artificial a sus negocios y qué necesitan comprobar antes de invertir más.…",
+      "url": "https://www.eleconomista.com.mx/podcasts/startups-mexicanas-ia-20261208-847881.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Nestlé investigates cyberattack claimed by two hacking groups",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-08T16:41:24.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Nothing’s Ear Note is a meeting recorder in a nice pair of headphones",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T16:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "The AI gadget era might still be a ways off, but there is one type of product that's already a hit. It goes by many names: Plaud, Pocket, Notta, HiDock. Its job is to record your life, or at least your meetings, and help you remember all the most important stuff. It's not the…",
+      "url": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "El presidente de Microsoft pide pruebas de seguridad obligatorias para la IA avanzada",
+      "fuente": "El Economista",
+      "fecha": "2026-12-08T15:22:19.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El presidente de Microsoft, Brad Smith, pidió este martes que Estados Unidos apruebe una ley que obligue a los modelos de IA más avanzados a someterse a pruebas de seguridad obligatorias.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/presidente-microsoft-pide-pruebas-seguridad-obligatorias-ia-avanzada-20261208-847872.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Ars Live: How to make sure AI benefits society, Tuesday at 1:30pm US Eastern",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-08T14:30:39.000Z",
+      "categoria": "ia",
+      "resumen": "Join us for a talk with Alondra Nelson, who helped develop an AI Bill of Rights.",
+      "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Amazon’s testing delivery robots that will carry packages to your door",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T14:30:34.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Amazon already uses drones to deliver packages to customers' yards, but the company is now field testing a four-legged robot that brings packages from a vehicle parked on the curb to a home's front steps. The robots are designed to work alongside Amazon delivery drivers with…",
+      "url": "https://www.theverge.com/tech/1051891/amazon-test-austin-delivery-robots-rivr",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Roblox’s AI game-making tool is rolling out in the US",
+      "fuente": "The Verge",
+      "fecha": "2026-12-08T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Roblox's Build feature, which lets users create games on their mobile phones with AI prompts, is rolling out in the US starting today. Players age 9 or older who have had their age verified will be eligible to use the tool, according to spokesperson Sophie Jennings. Roblox…",
+      "url": "https://www.theverge.com/games/1051753/roblox-build-ai-game-making-tool-us",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "CISA orders feds to mitigate exploited Exchange flaw by Thursday",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-08T11:35:20.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Australia Post discloses data breach affecting 5 million customers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-08T09:57:06.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Australia Post has disclosed a data breach after attackers stole the data of 5 million customers and 335,000 current and former employees. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Woolworths shuts down website, online shopping after new breach",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-08T08:38:40.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Retail giant Woolworths, which operates Australia's largest supermarket chain, has shut down its website and online shopping after a new security breach. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Ten years ago I asked HN for help",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-08T08:17:34.000Z",
+      "categoria": "tecnologia",
+      "resumen": "2016: https://news.ycombinator.com/item?id=13134183 2018: https://news.ycombinator.com/item?id=17745688 10 years ago today, I posted on here because I didn't know what else to do. I graduated with a software engineering degree 3 months earlier and was back living with my…",
+      "url": "https://news.ycombinator.com/item?id=50805617",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Millennium expands access to OpenAI models and expertise",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-08T05:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Post-quantum SSH on the Hub",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-08T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Post-quantum SSH on the Hub",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "tambien_en": [],
+      "relevancia": 4
+    }
+  ]
+}

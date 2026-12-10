@@ -1,0 +1,164 @@
+---
+titulo: "Redes: del cable a HTTP, IPv4, subredes, DNS, TCP y UDP"
+ruta: fundamentos
+orden: 8
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Describir las cuatro capas del modelo TCP/IP y qué responsabilidad cumple cada una.
+  - Calcular máscara, dirección de red, difusión y rango de hosts de una subred IPv4 en notación CIDR.
+  - Distinguir cuándo usar TCP (confiable y ordenado) frente a UDP (baja latencia) y cómo resuelve DNS un dominio.
+fuentes:
+  - titulo: "RFC 9110: HTTP Semantics"
+    autor: "IETF HTTP Working Group"
+    url: "https://httpwg.org/specs/rfc9110.html"
+  - titulo: "Beej's Guide to Network Programming"
+    autor: "Brian Hall"
+    url: "https://beej.us/guide/bgnet/"
+---
+
+import CalculadoraSubredes from '../../../componentes/interactivos/calculadora-subredes/CalculadoraSubredes.tsx';
+
+Cuando tu celular carga una página o entra a una videollamada, tus datos atraviesan varias capas independientes como sobres dentro de sobres (*encapsulación*). Entender esas capas te permite diagnosticar por qué «hay Wi-Fi pero no abre ninguna página» y te prepara para redes (`FP28`) y ciberseguridad (`FI41`).
+
+## Las cuatro capas del modelo TCP/IP
+
+1. **Acceso a red (enlace):** tramas Ethernet o Wi-Fi, direcciones físicas **MAC** dentro de tu red local.
+2. **Internet (IP):** enruta paquetes entre redes distintas usando direcciones **IPv4** (32 bits) o **IPv6** (128 bits).
+3. **Transporte (TCP / UDP):** dirige el tráfico al proceso correcto mediante **puertos** (por ejemplo, `443` para HTTPS, `53` para DNS).
+4. **Aplicación (HTTP, DNS, SSH, TLS):** los protocolos que usan directamente tus programas.
+
+## IPv4 y subredes en notación CIDR
+
+Una dirección IPv4 como `192.168.1.42/24` tiene 32 bits divididos por el prefijo `/24`:
+
+- Los primeros **24 bits** identifican la **red** (`192.168.1.0`).
+- Los últimos **8 bits** identifican el **host** dentro de esa red (`2⁸ - 2 = 254` hosts usables, porque la primera dirección identifica a la red y la última es la dirección de difusión o *broadcast* `192.168.1.255`).
+
+Prueba distintos prefijos (`/24`, `/26`, `/30`) y observa cómo cambia la máscara binaria y el rango de hosts:
+
+<CalculadoraSubredes client:visible />
+
+## DNS, TCP y UDP
+
+- **DNS:** traduce nombres legibles (`github.com`) a direcciones IP consultando servidores autoritativos y guardando respuestas en caché durante un tiempo (`TTL`).
+- **TCP:** establece conexión con saludo en tres vías (*SYN, SYN-ACK, ACK*), garantiza entrega ordenada y retransmite paquetes perdidos. Ideal para HTTP, SSH y bases de datos.
+- **UDP:** envía datagramas sin conexión ni retransmisión automática. Menor sobrecarga y latencia: ideal para DNS, videollamadas, videojuegos y QUIC (HTTP/3).
+
+<Clave>
+  En una subred `/N`, cuantos **más** bits dedicas a la red (`N` más grande), **menos** hosts caben dentro (`2^(32-N) - 2`). Dividir una `/24` en cuatro `/26` aísla segmentos (por ejemplo, invitados frente a servidores).
+</Clave>
+
+<Cuidado>
+  Las direcciones privadas (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) no se enrutan directamente en internet público: tu router aplica **NAT** para traducirlas a una IP pública.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="3QhU9jd03a0" inicio="0:00" fin="12:00" titulo="Computer Networks: capas, paquetes y enrutamiento (Crash Course CS #28)" canal="CrashCourse (inglés)" />
+
+<Video youtube="s_Ntt6eTn94" inicio="0:00" fin="8:00" titulo="Subnet Mask - Explained: por qué existen las máscaras y subredes IPv4" canal="PowerCert Animated Videos (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    '256 hosts usables.',
+    '254 hosts usables (se reservan la dirección de red .0 y la de difusión .255).',
+    '128 hosts usables.',
+  ]}
+  correcta={1}
+  explicacion={[
+    '256 es el total de direcciones, pero dos están reservadas para red y difusión.',
+    'Correcto: 2^(32-24) - 2 = 256 - 2 = 254 hosts usables.',
+    '128 sería el total de direcciones de una /25 (126 usables).',
+  ]}
+>
+  ¿Cuántos hosts usables admite una subred IPv4 `/24`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'TCP, porque garantiza orden y retransmite paquetes perdidos.',
+    'UDP, porque evita la sobrecarga de conexión y retransmisión cuando importa la baja latencia en tiempo real.',
+    'DNS, porque reemplaza al protocolo de transporte.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En voz o video en vivo, retransmitir un paquete viejo de audio solo provoca congelamientos y retraso.',
+    'Correcto: UDP sacrifica garantías de retransmisión a cambio de mínima latencia.',
+    'DNS es un protocolo de capa de aplicación, no de transporte.',
+  ]}
+>
+  ¿Qué protocolo de transporte se prefiere habitualmente para audio/video en tiempo real o videojuegos rápidos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '192.168.1.0',
+    '192.168.1.64',
+    '192.168.1.128',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El bloque 0..63 cubre hasta .63; .75 ya cae en el siguiente bloque.',
+    'Correcto: /26 divide el último octeto en bloques de 64 (0, 64, 128, 192); .75 pertenece a la red 192.168.1.64/26.',
+    'El bloque .128 comienza a partir de .128 hasta .191.',
+  ]}
+>
+  ¿Cuál es la dirección de red de la IP `192.168.1.75/26`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fund-08-1',
+      frente: '¿Qué tres pasos forman el saludo inicial de TCP (3-way handshake)?',
+      reverso: 'SYN (cliente), SYN-ACK (servidor) y ACK (cliente).',
+    },
+    {
+      id: 'fund-08-2',
+      frente: '¿Qué operación binaria aplica un router entre una IP y su máscara para hallar la red?',
+      reverso: 'Un AND bit a bit (IP & Máscara).',
+    },
+    {
+      id: 'fund-08-3',
+      frente: '¿Cuáles son los tres rangos de direcciones IPv4 privadas (RFC 1918)?',
+      reverso: '10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.',
+    },
+    {
+      id: 'fund-08-4',
+      frente: '¿Qué función cumple el puerto en TCP y UDP?',
+      reverso: 'Identificar qué aplicación o servicio específico dentro del equipo debe recibir ese tráfico (ej. 443 para HTTPS).',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Libro gratuito"
+  proveedor="Beej's Guide"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="3 h"
+  idioma="inglés"
+  url="https://beej.us/guide/bgnet/"
+>
+  Beej's Guide to Network Programming — guía clásica y clara sobre sockets, IP, puertos y protocolos.
+</Recurso>
+
+<Recurso
+  tipo="Especificación oficial"
+  proveedor="IETF"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://httpwg.org/specs/rfc9110.html"
+>
+  RFC 9110: HTTP Semantics — capa de aplicación sobre TCP/TLS.
+</Recurso>

@@ -113,5 +113,25 @@
     "autor": "Jan Dittrich (WMDE)",
     "licencia": "CC BY 4.0",
     "origen": "https://commons.wikimedia.org/wiki/File:TechnicalWishlist_Workshop_Search_16-18_Munich_StickyNotesWall1.jpg"
+  },
+  "/imagenes/fa05/04-mapa-empatia-journey.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FA05"
+  },
+  "/imagenes/fa05/05-matriz-impacto-esfuerzo.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FA05"
+  },
+  "/imagenes/fa05/06-arquitectura-informacion-flujo.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FA05"
+  },
+  "/imagenes/fa05/07-anatomia-componente-figma.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FA05"
   }
 }

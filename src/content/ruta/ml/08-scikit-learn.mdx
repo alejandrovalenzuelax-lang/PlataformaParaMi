@@ -1,0 +1,172 @@
+---
+titulo: "scikit-learn en la práctica: Pipeline, validación cruzada y datos reales"
+ruta: ml
+orden: 8
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Construir un flujo completo reproducible en scikit-learn usando train_test_split y Pipeline.
+  - Prevenir fuga de datos (data leakage) ajustando escaladores e imputadores únicamente sobre entrenamiento.
+  - Aplicar validación cruzada (k-fold) sobre datos abiertos reales del INEGI guardados en el repositorio.
+fuentes:
+  - titulo: "scikit-learn Getting Started"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/getting_started.html"
+  - titulo: "Censo de Población y Vivienda 2020 (Aguascalientes, archivo local)"
+    autor: "INEGI (en public/datos/ml/censo-aguascalientes-2020.csv)"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+---
+
+En `scikit-learn` casi todos los modelos comparten la misma interfaz limpia de tres métodos: **`fit(X, y)`** (aprende), **`predict(X)`** (predice) y **`score(X, y)`** (evalúa). Eso te permite probar una regresión logística, un árbol o un *Random Forest* cambiando una sola línea —siempre que mantengas una disciplina estricta contra la fuga de datos.
+
+## El error silencioso más común: fuga de datos (*data leakage*)
+
+Si calculas `StandardScaler().fit_transform(X)` sobre **todo** el dataset **antes** de dividir en entrenamiento y prueba, la media y desviación estándar de entrenamiento ya «vieron» los datos de prueba. En modelos reales eso produce métricas infladas en tu laptop que se desploman en producción.
+
+La solución estándar en `scikit-learn` es encapsular preprocesamiento y modelo dentro de un **`Pipeline`**:
+
+```python
+import pandas as pd
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+# Datos reales del Censo INEGI 2020 guardados en public/datos/ml/censo-aguascalientes-2020.csv
+df = pd.read_csv("public/datos/ml/censo-aguascalientes-2020.csv")
+df["hab_por_vivienda"] = df["poblacion"] / df["viviendas_habitadas"]
+df["urbano_grande"] = (df["poblacion"] >= 50000).astype(int)
+
+X = df[["viviendas_habitadas", "hab_por_vivienda"]]
+y = df["urbano_grande"]
+
+X_ent, X_pru, y_ent, y_pru = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y
+)
+
+flujo = make_pipeline(StandardScaler(), LogisticRegression())
+flujo.fit(X_ent, y_ent)
+print("Exactitud en prueba:", flujo.score(X_pru, y_pru))
+```
+
+Al usar `Pipeline`, `StandardScaler` aprende media y desviación **exclusivamente** de `X_ent` y transforma `X_pru` usando esos mismos parámetros.
+
+## Validación cruzada (*k-fold cross-validation*)
+
+Cuando tienes pocos registros (como los 11 municipios de Aguascalientes en nuestro CSV del INEGI), una sola partición `train_test_split` depende demasiado de qué filas cayeron en prueba. La **validación cruzada en `k` pliegues** divide los datos en `k` partes, entrena `k` veces usando cada parte una vez como validación y reporta el **promedio y la desviación estándar** de la métrica.
+
+<Clave>
+  Fija siempre `random_state` (por ejemplo, `42`) en `train_test_split` y modelos aleatorios para que tus experimentos sean **reproducibles** al compararlos después.
+</Clave>
+
+<Cuidado>
+  El conjunto de **prueba (*test*)** se guarda bajo llave hasta el final. Si ajustas hiperparámetros 30 veces mirando la calificación de prueba, acabas sobreajustando a la prueba; usa validación cruzada sobre entrenamiento para elegir el modelo y prueba solo una vez al final.
+</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="0B5eIE_1vpU" inicio="0:00" fin="15:00" titulo="Scikit-learn Crash Course: fit, predict, Pipeline y evaluación" canal="freeCodeCamp.org (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Que el archivo CSV se borre del disco duro.',
+    'Que información del conjunto de prueba se filtre durante el preprocesamiento o entrenamiento, inflando artificialmente las métricas.',
+    'Que Python consuma demasiada memoria RAM.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'No tiene relación con borrado de archivos.',
+    'Correcto: escalar o imputar usando todo el dataset antes de separar entrenamiento y prueba es la causa más común de fuga de datos.',
+    'El uso de memoria es un tema de rendimiento, no de data leakage.',
+  ]}
+>
+  ¿Qué es la fuga de datos (*data leakage*) en un flujo de Machine Learning?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Permite encadenar preprocesamiento y modelo para que fit() aprenda parámetros solo del entrenamiento en cada pliegue.',
+    'Descarga automáticamente conjuntos de datos del INEGI.',
+    'Reemplaza la necesidad de dividir en entrenamiento y prueba.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: Pipeline evita fugas de datos y simplifica guardar y desplegar todo el flujo como un solo objeto.',
+    'Pipeline no descarga archivos externos.',
+    'Siempre debes separar datos de prueba o usar validación cruzada.',
+  ]}
+>
+  ¿Cuál es la ventaja principal de usar `Pipeline` (o `make_pipeline`) en `scikit-learn`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Para asegurar que todos los datos queden ordenados alfabéticamente.',
+    'Para que la partición de entrenamiento y prueba conserve la misma proporción de clases que el dataset original.',
+    'Para acelerar la lectura del archivo CSV.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'stratify no ordena alfabéticamente.',
+    'Correcto: en problemas de clasificación (sobre todo con pocos datos o desbalanceados), stratify=y evita que una clase desaparezca del conjunto de prueba.',
+    'No afecta la velocidad de lectura en disco.',
+  ]}
+>
+  ¿Para qué sirve el parámetro `stratify=y` en `train_test_split`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'ml-08-1',
+      frente: '¿Qué tres métodos estándar comparten casi todos los estimadores de scikit-learn?',
+      reverso: 'fit(X, y) para entrenar, predict(X) para predecir y score(X, y) para evaluar.',
+    },
+    {
+      id: 'ml-08-2',
+      frente: '¿Por qué se debe llamar a fit_transform solo en entrenamiento y transform en prueba?',
+      reverso: 'Para evitar fuga de datos (data leakage), asegurando que la media, varianza o codificadores no usen información del conjunto de prueba.',
+    },
+    {
+      id: 'ml-08-3',
+      frente: '¿Qué aporta la validación cruzada k-fold frente a un solo split?',
+      reverso: 'Evalúa el modelo sobre k particiones distintas, reduciendo la dependencia de una sola división afortunada o desafortunada.',
+    },
+    {
+      id: 'ml-08-4',
+      frente: '¿Por qué se fija random_state en experimentos de ML?',
+      reverso: 'Para garantizar reproducibilidad: obtener exactamente la misma partición y resultados al volver a ejecutar el notebook o script.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="scikit-learn"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="inglés"
+  url="https://scikit-learn.org/stable/getting_started.html"
+>
+  scikit-learn Getting Started — guía oficial sobre estimadores, Pipeline y validación cruzada.
+</Recurso>
+
+<Recurso
+  tipo="Datos abiertos"
+  proveedor="INEGI"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="español"
+  url="https://www.inegi.org.mx/programas/ccpv/2020/"
+>
+  Censo de Población y Vivienda 2020 (INEGI) — fuente oficial de `public/datos/ml/censo-aguascalientes-2020.csv`.
+</Recurso>
