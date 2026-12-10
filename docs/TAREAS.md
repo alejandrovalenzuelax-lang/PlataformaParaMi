@@ -203,6 +203,8 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente
 - **Hecho cuando:** las lecciones que faltan de `docs/RUTA.md`: fundamentos 13 y 14, fullstack 09 a 13 y ML 10 a 13, según `GUIA-LECCIONES.md`. Las de ciberseguridad las escribe Claude (A-04).
 
+Gemini: sin tareas pendientes
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
