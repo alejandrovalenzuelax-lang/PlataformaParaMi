@@ -10,12 +10,14 @@ export async function getStaticPaths() {
   return caminos.flatMap(({ clave, titulo }) => {
     const ordenadas = leccionesDeCamino(lecciones, clave);
     return ordenadas.map((entrada, indice) => {
+      const previa = ordenadas[indice - 1];
       const proxima = ordenadas[indice + 1];
       return {
         params: { leccion: entrada.id },
         props: {
           entrada,
           indice: { url: `/ruta/#${clave}`, titulo },
+          anterior: previa && { url: `/ruta/${previa.id}/`, titulo: previa.data.titulo },
           siguiente: proxima && { url: `/ruta/${proxima.id}/`, titulo: proxima.data.titulo },
         },
       };
@@ -23,10 +25,10 @@ export async function getStaticPaths() {
   });
 }
 
-const { entrada, indice, siguiente } = Astro.props;
+const { entrada, indice, anterior, siguiente } = Astro.props;
 const { Content, headings } = await render(entrada);
 ---
 
-<Leccion id={`ruta/${entrada.id}`} data={entrada.data} encabezados={headings} {indice} {siguiente}>
+<Leccion id={`ruta/${entrada.id}`} data={entrada.data} encabezados={headings} {indice} {anterior} {siguiente}>
   <Content components={componentesLeccion} />
 </Leccion>
