@@ -1,0 +1,109 @@
+---
+titulo: Redes neuronales
+ruta: ml
+orden: 10
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar cómo un perceptrón combina entradas, pesos, sesgo y función de activación para trazar una frontera de decisión.
+  - Comprender por qué las funciones de activación no lineales (como ReLU) permiten aprender patrones que una sola recta no separa.
+  - Describir el papel de la retropropagación (backpropagation) y el descenso de gradiente al entrenar capas ocultas.
+fuentes:
+  - titulo: 3Blue1Brown · Neural Networks
+    autor: Grant Sanderson
+    url: https://www.3blue1brown.com/topics/neural-networks
+  - titulo: Practical Deep Learning for Coders
+    autor: fast.ai
+    url: https://course.fast.ai/
+---
+import { PerceptronVivo } from '../../../componentes/interactivos/perceptron/PerceptronVivo';
+
+Una sola neurona artificial hace una operación sorprendentemente simple: multiplica cada entrada por un peso, suma un sesgo y pasa el resultado por una función de activación. Lo poderoso ocurre cuando apilas muchas neuronas en capas y ajustas todos sus pesos a la vez para reducir el error.
+
+## Del perceptrón a las capas ocultas
+
+Un **perceptrón** calcula $z = w_1 x_1 + w_2 x_2 + b$ y decide la clase según el signo de $z$. Geométricamente, traza una **recta** que separa dos clases. Pruébalo moviendo puntos y entrenando épocas en el simulador:
+
+<PerceptronVivo client:visible />
+
+El límite clásico de un solo perceptrón es que únicamente separa datos **linealmente separables** (por ejemplo, falla en el problema XOR). Para resolver fronteras curvas o complejas agregamos **capas ocultas** con **funciones de activación no lineales** como **ReLU** ($\max(0, z)$) o **sigmoide**: sin esa no linealidad, apilar cien capas lineales equivaldría matemáticamente a una sola capa.
+
+## Retropropagación (Backpropagation)
+
+¿Cómo sabe una red con millones de pesos cuánto cambiar cada uno para equivocarse menos?
+
+1. **Paso hacia adelante (*forward pass*):** la entrada atraviesa todas las capas y produce una predicción.
+2. **Función de pérdida (*loss*):** mide qué tan lejos estuvo la predicción de la etiqueta real.
+3. **Retropropagación (*backpropagation*):** aplica la **regla de la cadena** del cálculo desde la salida hacia atrás para calcular el gradiente de la pérdida respecto a cada peso.
+4. **Actualización:** el optimizador (SGD o Adam) da un paso pequeño en la dirección que reduce la pérdida según la tasa de aprendizaje.
+
+<Video youtube="aircAruvnKk" inicio="0:00" fin="19:13" titulo="But what is a neural network? | Deep learning chapter 1" canal="3Blue1Brown (inglés)" />
+
+<Video youtube="Ilg3gGewQ5U" inicio="0:00" fin="13:54" titulo="Backpropagation, intuitively | Deep Learning Chapter 3" canal="3Blue1Brown (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Porque una sola recta no puede separar las cuatro combinaciones de XOR",
+    "Porque XOR usa números negativos que las redes no aceptan",
+    "Porque el perceptrón solo admite una entrada",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: XOR no es linealmente separable; se necesita al menos una capa oculta con activación no lineal.",
+    "Los pesos y entradas pueden ser negativos sin problema.",
+    "Un perceptrón puede recibir cualquier número de entradas.",
+  ]}
+>
+  ¿Por qué un solo perceptrón sin capas ocultas no puede aprender la función XOR?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Acelerar la lectura de archivos CSV en disco",
+    "Permitir que la red aprenda relaciones y fronteras no lineales; sin ellas, múltiples capas colapsan en una sola transformación lineal",
+    "Convertir todas las salidas en números enteros exactos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las funciones de activación actúan sobre las salidas de las neuronas, no sobre E/S de disco.",
+    "Correcto: la composición de funciones lineales sigue siendo lineal; ReLU o sigmoide rompen esa limitación.",
+    "ReLU y sigmoide producen valores reales continuos.",
+  ]}
+>
+  ¿Cuál es el papel indispensable de las funciones de activación no lineales como ReLU en una red profunda?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aplicar la regla de la cadena para calcular cómo influye cada peso en el error final",
+    "Elegir al azar nuevos pesos hasta que uno funcione",
+    "Borrar las capas ocultas que tienen pesos pequeños",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: backpropagation propaga los gradientes desde la pérdida hasta cada capa de forma eficiente.",
+    "La búsqueda aleatoria sería inviable con miles o millones de parámetros.",
+    "Eso sería poda (pruning), no retropropagación.",
+  ]}
+>
+  ¿Qué hace exactamente el algoritmo de retropropagación (backpropagation)?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué calcula una neurona artificial antes de la activación?", reverso: "Una suma ponderada de sus entradas más un sesgo: z = w · x + b." },
+  { frente: "¿Por qué son obligatorias las funciones de activación no lineales?", reverso: "Porque sin ellas, apilar muchas capas lineales equivale a una sola capa lineal y no puede modelar fronteras complejas." },
+  { frente: "¿Qué hace la función ReLU(z)?", reverso: "Devuelve z si z > 0 y 0 en caso contrario: max(0, z)." },
+  { frente: "¿Qué regla matemática fundamenta la retropropagación?", reverso: "La regla de la cadena del cálculo diferencial para propagar gradientes de la salida a cada peso." },
+  { frente: "¿Qué es una época (epoch) de entrenamiento?", reverso: "Una pasada completa sobre todos los ejemplos del conjunto de entrenamiento." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="Grant Sanderson" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.3blue1brown.com/topics/neural-networks">
+  3Blue1Brown · Neural Networks — Serie visual de referencia sobre neuronas, descenso de gradiente y retropropagación.
+</Recurso>

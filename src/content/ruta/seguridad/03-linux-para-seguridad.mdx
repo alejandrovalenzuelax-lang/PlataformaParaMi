@@ -1,0 +1,208 @@
+---
+titulo: "Linux para seguridad: usuarios, permisos, procesos y registros"
+ruta: seguridad
+orden: 3
+duracion_min: 40
+nivel: basico
+estado: borrador
+objetivos:
+  - Leer y cambiar permisos con chmod, en letras y en octal, y explicar qué protege cada bit.
+  - Usar sudo con el mínimo privilegio y revisar qué programas corren con SUID.
+  - Revisar procesos, puertos abiertos y registros de tu propia máquina.
+fuentes:
+  - titulo: "chmod(1)"
+    autor: "Linux man-pages (man7.org)"
+    url: "https://man7.org/linux/man-pages/man1/chmod.1.html"
+  - titulo: "umask(2)"
+    autor: "Linux man-pages (man7.org)"
+    url: "https://man7.org/linux/man-pages/man2/umask.2.html"
+  - titulo: "shadow(5)"
+    autor: "Linux man-pages (man7.org)"
+    url: "https://man7.org/linux/man-pages/man5/shadow.5.html"
+  - titulo: "signal(7)"
+    autor: "Linux man-pages (man7.org)"
+    url: "https://man7.org/linux/man-pages/man7/signal.7.html"
+  - titulo: "journalctl(1)"
+    autor: "Linux man-pages (man7.org)"
+    url: "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+  - titulo: "The Linux Command Line"
+    autor: "William Shotts"
+    url: "https://linuxcommand.org/tlcl.php"
+  - titulo: "Bandit"
+    autor: "OverTheWire"
+    url: "https://overthewire.org/wargames/bandit/"
+---
+
+import PermisosLinux from '../../../componentes/interactivos/permisos-linux/PermisosLinux.tsx';
+
+{/* VERIFICAR: falta una imagen real para el gancho. */}
+
+Los servidores con los que vas a trabajar casi siempre corren Linux. Sin ir lejos, la CI de esta plataforma corre en una máquina `ubuntu-latest` de GitHub Actions. Cuando algo sale mal en un servidor, las preguntas son siempre las mismas: **¿quién pudo hacer esto?, ¿qué estaba corriendo?, ¿qué quedó registrado?** Las respuestas están en tres lugares que aprenderás a leer hoy: los permisos, los procesos y los registros.
+
+## Dónde practicar
+
+Todo lo de esta lección se hace **en tu propia máquina**:
+
+- **En Windows:** instala WSL con `wsl --install` en una terminal de PowerShell como administrador. Te deja un Ubuntu real dentro de Windows (la guía de Microsoft está en "Para ir más lejos").
+- **En línea, con permiso:** el juego Bandit de OverTheWire está hecho para practicar la terminal por SSH. Antes de empezar, lee y acepta sus reglas en su página.
+
+## Usuarios y grupos
+
+En Linux, todo proceso corre a nombre de un **usuario** y pertenece a uno o más **grupos**. Los permisos de cada archivo se deciden con eso.
+
+```bash
+whoami          # tu usuario
+id              # tu usuario, tu grupo principal y tus grupos extra
+getent passwd   # las cuentas del sistema (también /etc/passwd)
+```
+
+`/etc/passwd` lo puede leer cualquiera, por eso ya no guarda contraseñas: en su lugar aparece una `x`. Los hashes viven en `/etc/shadow`, que según su manual **no debe poder leerlo un usuario común** si se quiere mantener la seguridad de las contraseñas. Si en algún servidor ves que cualquiera puede leer `/etc/shadow`, encontraste un problema serio.
+
+## Permisos: quién puede leer, escribir y ejecutar
+
+`ls -l` muestra los permisos de cada archivo:
+
+```text
+-rw-r----- 1 howard equipo 2048 dic  5 10:00 notas.txt
+```
+
+Después del primer carácter (`-` es archivo, `d` es directorio) vienen tres grupos de tres letras:
+
+| Posición | Para quién | En el ejemplo |
+|---|---|---|
+| 2 a 4 | El dueño (`u`) | `rw-`: leer y escribir |
+| 5 a 7 | El grupo (`g`) | `r--`: solo leer |
+| 8 a 10 | Todos los demás (`o`) | `---`: nada |
+
+Cada letra vale un número: **leer = 4, escribir = 2, ejecutar = 1**. Se suman por grupo, así que `rw-r-----` es `640`. Pruébalo:
+
+<PermisosLinux client:visible />
+
+```bash
+chmod 600 ~/.ssh/id_ed25519   # tu llave privada: solo tú
+chmod u+x respaldo.sh         # le das ejecución al dueño, en letras
+chmod o-rwx informe.txt       # le quitas todo a "otros"
+```
+
+En un **directorio** las letras cambian de sentido: `r` deja listar su contenido, `w` deja crear y borrar archivos dentro, y `x` deja entrar y usar lo que hay adentro.
+
+<Clave>Pregunta siempre "¿quién más puede leer esto?". Una llave, un `.env` o un respaldo de base de datos con permiso de lectura para "otros" es un secreto compartido con todo el sistema.</Clave>
+
+### `umask`: los permisos con que nace un archivo
+
+Al crear un archivo, el sistema parte de `666` (y `777` en directorios) y le quita los bits que diga la `umask`. Según su manual, el valor típico es `022`: los archivos nacen `644` (`rw-r--r--`) y los directorios `755`. En una máquina compartida, `umask 077` hace que lo nuevo nazca privado.
+
+```bash
+umask        # ver el valor actual
+```
+
+## Root, sudo y el mínimo privilegio
+
+`root` puede todo, así que un error o un programa comprometido corriendo como root también puede todo. Por eso se trabaja como usuario normal y se pide permiso solo para lo que lo necesita:
+
+```bash
+sudo -l                 # qué te deja hacer sudo en esta máquina
+sudo apt update         # una orden puntual como root
+```
+
+<Cuidado>Si algo falla con "Permission denied", la respuesta casi nunca es `chmod 777` ni correrlo todo con `sudo`. Busca qué usuario necesita el permiso y dáselo solo a él.</Cuidado>
+
+### SUID: programas que corren como su dueño
+
+Hay un permiso especial, **SUID** (la `s` en lugar de la `x` del dueño), que hace que un programa corra con los permisos de **su dueño** y no de quien lo ejecuta. Así `passwd` puede cambiar tu contraseña en `/etc/shadow` aunque tú no puedas escribir ahí. Es útil, pero un programa SUID de root con un error se vuelve una puerta a root. Revisar cuáles hay en **tu** máquina es una buena auditoría:
+
+```bash
+find / -perm -4000 -type f 2>/dev/null   # programas con SUID en tu sistema
+```
+
+Si aparece algo que no reconoces, investiga de qué paquete viene antes de tocarlo.
+
+## Procesos: qué está corriendo
+
+```bash
+ps aux              # todos los procesos, con su usuario
+top                 # en vivo; sal con q
+ss -tulpn           # puertos abiertos y qué proceso los escucha
+kill 1234           # pide al proceso 1234 que termine (SIGTERM)
+kill -9 1234        # lo termina a la fuerza (SIGKILL)
+```
+
+La diferencia importa: un proceso puede atender `SIGTERM` para cerrar bien (guardar, soltar archivos), pero según `signal(7)`, `SIGKILL` no se puede atrapar ni ignorar. Usa `-9` solo si lo amable no funcionó.
+
+En `ss -tulpn` busca dos cosas: servicios que no sabías que corrían y servicios escuchando en `0.0.0.0` (todas las interfaces) cuando bastaba `127.0.0.1` (solo tu máquina). Una base de datos de desarrollo abierta a toda la red es una configuración insegura (A02 del OWASP Top 10).
+
+## Registros: qué quedó escrito
+
+Los registros cuentan lo que pasó. En sistemas con systemd se leen con `journalctl`:
+
+```bash
+journalctl -p err --since today      # errores de hoy
+journalctl -u ssh --since "1 hour ago"   # el servicio SSH en la última hora
+journalctl -f                        # seguir en vivo; sal con Ctrl+C
+```
+
+En Ubuntu, los inicios de sesión y los usos de `sudo` también quedan en `/var/log/auth.log`; en otras distribuciones búscalos con `journalctl`. Cuando revises un servidor tuyo, busca intentos fallidos repetidos, usuarios que no conoces y comandos con `sudo` a horas raras. Sin registros no hay forma de saber qué pasó: es la categoría A09 del OWASP Top 10.
+
+## Videos de apoyo
+
+<Video youtube="cBeHlHlIf5c" inicio="0:00" fin="12:35" titulo="Linux file permissions and chmod explained" canal="Red Hat (inglés)" />
+
+<Video youtube="e8BO_dYxk5c" inicio="0:00" fin="56:06" titulo="Lecture 5: Command-line Environment (2020)" canal="Missing Semester, MIT (inglés)" />
+
+## Practica en tu máquina
+
+1. Crea `secreto.txt`, mira sus permisos con `ls -l` y déjalo en `600`. Comprueba con `ls -l` que "otros" ya no tiene nada.
+2. Corre `umask` y explica con números por qué tus archivos nuevos nacen con esos permisos.
+3. Corre `ss -tulpn` y anota cada puerto abierto con el programa que lo usa. ¿Alguno escucha en `0.0.0.0` sin necesitarlo?
+4. Corre `sudo journalctl -p err --since today` y busca de qué servicio viene el error más repetido.
+5. Juega los primeros niveles de Bandit (con sus reglas aceptadas) y anota qué comando nuevo aprendiste en cada uno.
+
+## Pruébalo
+
+<Pregunta opciones={["644", "600", "755"]} correcta={1}
+          explicacion={["644 deja leer al grupo y a todos los demás: tu llave quedaría expuesta.", "Correcto: solo el dueño lee y escribe.", "755 deja leer y ejecutar a todos; una llave nunca se ejecuta."]}>
+  ¿Qué permiso debe tener tu llave privada de SSH?
+</Pregunta>
+
+<Pregunta opciones={["rwxr-x---", "rwxr-xr-x", "rw-r-x---"]} correcta={0}
+          explicacion={["Correcto: 7 = rwx para el dueño, 5 = r-x para el grupo, 0 = nada para otros.", "Eso es 755: los otros también leerían y ejecutarían.", "Eso es 650: al dueño le faltaría ejecutar."]}>
+  ¿Cómo se ve `chmod 750` en `ls -l`?
+</Pregunta>
+
+<Pregunta opciones={["chmod 777 a la carpeta del servidor", "Darle permiso solo al usuario del servicio que lo necesita", "Correr el servidor como root"]} correcta={1}
+          explicacion={["777 deja a cualquier usuario del sistema modificar el sitio.", "Correcto: mínimo privilegio, solo a quien lo necesita.", "Si el servidor tiene un error, el atacante obtiene root."]}>
+  Tu servidor web marca "Permission denied" al leer una carpeta. ¿Qué haces?
+</Pregunta>
+
+<Pregunta opciones={["SIGKILL", "SIGTERM", "Las dos se pueden ignorar"]} correcta={1}
+          explicacion={["SIGKILL no se puede atrapar: el proceso muere sin cerrar nada.", "Correcto: SIGTERM es una petición que el proceso puede atender para cerrar en orden.", "Según signal(7), SIGKILL y SIGSTOP no se pueden atrapar, bloquear ni ignorar."]}>
+  ¿Qué señal le da al proceso la oportunidad de guardar y cerrar bien?
+</Pregunta>
+
+<Pregunta opciones={["Que corre con los permisos de su dueño", "Que solo su dueño lo puede ejecutar", "Que está cifrado"]} correcta={0}
+          explicacion={["Correcto: por eso un programa SUID de root con un error es tan peligroso.", "Cualquiera con permiso de ejecución lo corre; lo que cambia es con qué permisos.", "SUID no tiene que ver con cifrado."]}>
+  ¿Qué significa que un programa tenga SUID?
+</Pregunta>
+
+<Tarjetas items={[
+  { id: "linux-valores-rwx", frente: "Valores de r, w y x", reverso: "Leer 4, escribir 2, ejecutar 1. Se suman por dueño, grupo y otros." },
+  { id: "linux-640", frente: "chmod 640", reverso: "rw-r-----: el dueño lee y escribe, el grupo solo lee, los demás nada." },
+  { id: "linux-x-directorio", frente: "x en un directorio", reverso: "Deja entrar y usar lo que hay adentro; r deja listarlo." },
+  { id: "linux-umask", frente: "umask 022", reverso: "Valor típico: los archivos nacen 644 y los directorios 755." },
+  { id: "linux-shadow", frente: "/etc/shadow", reverso: "Guarda los hashes de contraseñas; un usuario común no debe poder leerlo." },
+  { id: "linux-suid", frente: "SUID", reverso: "El programa corre con los permisos de su dueño. Auditar con find / -perm -4000." },
+  { id: "linux-sigterm-sigkill", frente: "SIGTERM frente a SIGKILL", reverso: "SIGTERM pide cerrar y se puede atender; SIGKILL no se puede atrapar ni ignorar." },
+  { id: "linux-ss", frente: "ss -tulpn", reverso: "Muestra los puertos abiertos y qué proceso escucha en cada uno." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="juego" proveedor="OverTheWire" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://overthewire.org/wargames/bandit/">Bandit</Recurso>
+
+<Recurso tipo="libro" proveedor="William Shotts" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://linuxcommand.org/tlcl.php">The Linux Command Line</Recurso>
+
+<Recurso tipo="curso" proveedor="MIT, The Missing Semester" gratis={true} certificado="sin certificado" duracion="1 hora" idioma="inglés" url="https://missing.csail.mit.edu/2020/command-line/">Command-line Environment (notas de la clase)</Recurso>
+
+<Recurso tipo="documentación" proveedor="Microsoft" gratis={true} certificado="sin certificado" duracion="20 minutos" idioma="español" url="https://learn.microsoft.com/es-es/windows/wsl/install">Instalar Linux en Windows con WSL</Recurso>
+
+<Recurso tipo="documentación" proveedor="ArchWiki" gratis={true} certificado="sin certificado" duracion="30 minutos" idioma="inglés" url="https://wiki.archlinux.org/title/File_permissions_and_attributes">File permissions and attributes</Recurso>

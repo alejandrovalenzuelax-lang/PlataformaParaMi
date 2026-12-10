@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../disenos/Base.astro';
+import { ExamenPractica } from '../../componentes/interactivos/examen-practica/ExamenPractica';
+import { extraerPreguntasMdx } from '../../lib/examenes';
+import type { PreguntaExamen } from '../../lib/examenes';
+import { materias } from '../../lib/materias';
+import { caminos } from '../../lib/ruta';
+
+export async function getStaticPaths() {
+  const entradasMaterias = await getCollection('materias');
+  const entradasRuta = await getCollection('ruta');
+
+  const rutasMaterias = Object.entries(materias).map(([clave, nombre]) => {
+    const lecciones = entradasMaterias
+      .filter((e) => e.data.materia.toLowerCase() === clave && 'orden' in e.data)
+      .sort((a, b) => (('orden' in a.data ? a.data.orden : 0) - ('orden' in b.data ? b.data.orden : 0)));
+
+    const preguntas: PreguntaExamen[] = lecciones.flatMap((leccion) =>
+      extraerPreguntasMdx(leccion.body ?? '', {
+        leccion: `materias/${leccion.id}`,
+        unidad: leccion.data.titulo,
+        ordenUnidad: 'orden' in leccion.data ? leccion.data.orden : 0,
+      }),
+    );
+
+    return {
+      params: { materia: clave },
+      props: {
+        clave,
+        titulo: nombre,
+        subtitulo: `${clave.toUpperCase()} · Materia`,
+        volverHref: `/materias/${clave}/`,
+        volverTexto: `Volver a ${nombre}`,
+        preguntas,
+      },
+    };
+  });
+
+  const rutasCaminos = caminos.map(({ clave, titulo }) => {
+    const lecciones = entradasRuta
+      .filter((e) => e.data.ruta === clave)
+      .sort((a, b) => a.data.orden - b.data.orden);
+
+    const preguntas: PreguntaExamen[] = lecciones.flatMap((leccion) =>
+      extraerPreguntasMdx(leccion.body ?? '', {
+        leccion: `ruta/${leccion.id}`,
+        unidad: leccion.data.titulo,
+        ordenUnidad: leccion.data.orden,
+      }),
+    );
+
+    return {
+      params: { materia: clave },
+      props: {
+        clave,
+        titulo,
+        subtitulo: 'Camino de la ruta',
+        volverHref: `/ruta/#${clave}`,
+        volverTexto: `Volver a ${titulo}`,
+        preguntas,
+      },
+    };
+  });
+
+  return [...rutasMaterias, ...rutasCaminos];
+}
+
+const { clave, titulo, subtitulo, volverHref, volverTexto, preguntas } = Astro.props;
+---
+
+<Base titulo={`Practicar · ${titulo}`}>
+  <p class="text-sm text-secundario">{subtitulo}</p>
+  <p class="mt-2">
+    <a href={volverHref} class="text-sm text-acento underline underline-offset-4">{volverTexto}</a>
+    {' · '}
+    <a href="/practicar/" class="text-sm text-acento underline underline-offset-4">Todos los exámenes</a>
+  </p>
+
+  <div class="mt-6">
+    <ExamenPractica client:load materia={clave} titulo={titulo} preguntas={preguntas} />
+  </div>
+</Base>
