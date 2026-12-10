@@ -26,25 +26,25 @@ export function BuscadorGlosario({ entradas }: Props) {
 
   return (
     <div className={`grid max-w-lectura gap-6 ${transicion}`}>
-      <section className="rounded-control border border-borde bg-superficie p-4" aria-label="Filtros del glosario">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="grid gap-1 text-sm">
-            <span className="font-semibold">Buscar término o definición</span>
+      <section className="tarjeta" aria-label="Filtros del glosario">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5">
+            <span className="etiqueta-campo">Buscar término o definición</span>
             <input
               type="search"
               value={consulta}
               onChange={(e) => setConsulta(e.target.value)}
               placeholder="Ej. caché, ALU, OWASP, Bayes..."
-              className="min-h-toque rounded-control border border-borde bg-fondo px-3 py-2"
+              className="campo"
             />
           </label>
 
-          <label className="grid gap-1 text-sm">
-            <span className="font-semibold">Materia o camino</span>
+          <label className="grid gap-1.5">
+            <span className="etiqueta-campo">Materia o camino</span>
             <select
               value={grupo}
               onChange={(e) => setGrupo(e.target.value)}
-              className="min-h-toque rounded-control border border-borde bg-fondo px-3 py-2"
+              className="campo"
             >
               <option value="todos">Todos ({entradas.length})</option>
               {gruposDisponibles.map((g) => (
@@ -54,18 +54,18 @@ export function BuscadorGlosario({ entradas }: Props) {
           </label>
         </div>
 
-        <p role="status" className="mt-3 text-sm text-secundario">
+        <p role="status" className="mt-3 text-sm text-secundario tabular-nums">
           Mostrando {filtradas.length} de {entradas.length} términos.
         </p>
       </section>
 
       {agrupadas.length > 0 && (
-        <nav aria-label="Índice alfabético" className="flex flex-wrap gap-2">
+        <nav aria-label="Índice alfabético" className="flex flex-wrap gap-1.5">
           {agrupadas.map(({ letra }) => (
             <a
               key={letra}
               href={`#letra-${letra}`}
-              className="inline-flex min-h-toque min-w-[2.5rem] items-center justify-center rounded-control border border-borde bg-superficie px-2 text-sm font-semibold text-acento hover:underline"
+              className="chip min-w-[2.5rem] justify-center font-mono font-semibold"
             >
               {letra}
             </a>
@@ -76,8 +76,8 @@ export function BuscadorGlosario({ entradas }: Props) {
       {agrupadas.length > 0 ? (
         <div className="grid gap-8">
           {agrupadas.map(({ letra, items }) => (
-            <section key={letra} id={`letra-${letra}`} aria-labelledby={`titulo-letra-${letra}`}>
-              <h2 id={`titulo-letra-${letra}`} className="border-b border-borde pb-1 text-xl font-semibold">
+            <section key={letra} id={`letra-${letra}`} className="scroll-mt-20" aria-labelledby={`titulo-letra-${letra}`}>
+              <h2 id={`titulo-letra-${letra}`} className="border-b border-borde pb-1.5 font-mono text-xl font-semibold text-texto">
                 {letra}
               </h2>
               <dl className="mt-3 grid gap-3">
@@ -85,16 +85,16 @@ export function BuscadorGlosario({ entradas }: Props) {
                   <div
                     key={item.id}
                     id={`termino-${item.id}`}
-                    className="rounded-control border border-borde bg-superficie p-4"
+                    className="tarjeta"
                   >
                     <dt className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-semibold">{item.termino}</span>
-                      <span className="text-xs text-secundario">{etiquetaGrupo(item)}</span>
+                      <span className="font-semibold text-texto">{item.termino}</span>
+                      <span className="insignia">{etiquetaGrupo(item)}</span>
                     </dt>
-                    <dd className="mt-1 text-sm text-secundario">
+                    <dd className="mt-2 text-sm leading-relaxed text-secundario">
                       <p>{item.definicion}</p>
-                      <p className="mt-2">
-                        <a href={item.leccion} className="font-medium text-acento underline underline-offset-4">
+                      <p className="mt-2.5">
+                        <a href={item.leccion} className="enlace font-medium">
                           Ver en la lección
                         </a>
                       </p>
@@ -106,9 +106,12 @@ export function BuscadorGlosario({ entradas }: Props) {
           ))}
         </div>
       ) : (
-        <p className="rounded-control border border-borde bg-superficie p-5 text-secundario">
-          No hay términos que coincidan con esa búsqueda. Prueba con otra palabra o limpia los filtros.
-        </p>
+        <div className="estado-vacio">
+          <p className="font-semibold text-texto">Sin coincidencias</p>
+          <p className="mt-1 text-sm text-secundario">
+            No hay términos que coincidan con esa búsqueda. Prueba con otra palabra o limpia los filtros.
+          </p>
+        </div>
       )}
     </div>
   );

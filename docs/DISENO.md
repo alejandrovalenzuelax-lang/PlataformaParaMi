@@ -491,5 +491,16 @@ Extiende el cuidado de lectura larga al marco común y a los controles compartid
 - **Índice de materia (`/materias/<clave>/`):** barra superior con regreso a Materias, insignias de clave y conteo de lecciones, y accesos directos a `Repasar tarjetas` y `Practicar examen`; las lecciones aparecen como tarjetas numeradas con su `Avance: N %` en insignia monoespaciada y el temario en una tarjeta ordenada.
 - **Ruta (`/ruta/` y `/ruta/proyectos/<proyecto>/`):** barra superior de `.chip` para saltar a cada camino y a `Proyectos puente`; etapas claras con tarjetas de lección interactivas o en estado `Próximamente`, y proyectos puente en rejilla de 2 columnas.
 
+---
+
+## Repasar, Practicar, Progreso, Carrera y Glosario (G-41 · PR 4/6 · diciembre 2026)
+
+- **Progreso (`/progreso/`):** se corrige el desbordamiento horizontal móvil (antes `614 px` en `375 px` por hijos de rejilla sin `min-w-0`), conteniendo el calendario de 12 semanas y la tabla de dominio por lección dentro de sus contenedores desplazables con `tabular-nums`, `.tarjeta`, `.campo` y `.insignia`.
+- **Repasar (`/repasar/`):** tarjeta de repaso más amplia (`p-6 sm:p-8`) con separación limpia entre frente y reverso, `.btn-primario` para revelar y rejilla de 4 botones `.btn-secundario` para calificar FSRS.
+- **Practicar (`/practicar/` y `/practicar/<materia>/`):** catálogo de exámenes en rejilla de `.tarjeta-interactiva` con conteo monoespaciado de preguntas; en `ExamenPractica.tsx` se unifican selector de cantidad y tiempo con `.chip`, acciones con `.btn` y resultados con tablas desplazables seguras.
+- **Carrera (`/carrera/`):** atajos `.chip` por bloque, tarjetas unificadas para bases transversales, temarios propuestos, materias aprobadas y notas.
+- **Glosario (`/glosario/`):** filtros con `.campo` y `.etiqueta-campo`, índice alfabético en `.chip` monoespaciados, tarjetas con insignia de grupo y estado vacío `.estado-vacio`.
+
+
 
 

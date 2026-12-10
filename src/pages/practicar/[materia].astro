@@ -70,14 +70,21 @@ const { clave, titulo, subtitulo, volverHref, volverTexto, preguntas } = Astro.p
 ---
 
 <Base titulo={`Practicar · ${titulo}`}>
-  <p class="text-sm text-secundario">{subtitulo}</p>
-  <p class="mt-2">
-    <a href={volverHref} class="text-sm text-acento underline underline-offset-4">{volverTexto}</a>
-    {' · '}
-    <a href="/practicar/" class="text-sm text-acento underline underline-offset-4">Todos los exámenes</a>
-  </p>
+  <div class="max-w-lectura">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borde pb-4">
+      <div class="flex flex-wrap items-center gap-3 text-sm">
+        <a href={volverHref} class="enlace inline-flex min-h-toque items-center gap-1 font-medium">
+          <span aria-hidden="true">←</span>
+          <span>{volverTexto}</span>
+        </a>
+        <span aria-hidden="true" class="text-borde-fuerte">·</span>
+        <a href="/practicar/" class="enlace inline-flex min-h-toque items-center">Todos los exámenes</a>
+      </div>
+      <span class="insignia">{subtitulo}</span>
+    </div>
 
-  <div class="mt-6">
-    <ExamenPractica client:load materia={clave} titulo={titulo} preguntas={preguntas} />
+    <div class="mt-6">
+      <ExamenPractica client:load materia={clave} titulo={titulo} preguntas={preguntas} />
+    </div>
   </div>
 </Base>
