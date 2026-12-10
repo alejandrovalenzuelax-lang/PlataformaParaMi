@@ -1,0 +1,95 @@
+---
+titulo: "Regulación internacional: GDPR y marcos de regulación de IA"
+materia: FP38
+orden: 5
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Identificar los principios clave del GDPR (base legal, minimización, portabilidad, derecho al olvido y notificación de brechas)."
+  - "Explicar el enfoque basado en riesgo que adoptan regulaciones modernas de inteligencia artificial."
+  - "Reconocer cómo diseñar software que cumpla estándares globales altos sin rehacer la arquitectura."
+fuentes:
+  - titulo: "General Data Protection Regulation (GDPR)"
+    autor: "GDPR-Info"
+    url: "https://gdpr-info.eu/"
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+> **Aviso importante:** Resumen educativo de tendencias regulatorias internacionales; **no constituye asesoría legal**.
+
+## Por qué el GDPR influye en todo el mundo
+
+El **Reglamento General de Protección de Datos (GDPR)** de la Unión Europea se volvió el estándar de facto para el software global. Sus exigencias se traducen directamente en requisitos de producto:
+- **Base legal explícita** antes de procesar datos (consentimiento libre y revocable, ejecución de contrato, obligación legal).
+- **Derecho de supresión ("al olvido") y portabilidad:** el usuario puede descargar sus datos en formato estructurado (JSON/CSV) y pedir su borrado.
+- **Notificación de brechas** en plazos estrictos (72 horas a la autoridad supervisora cuando hay riesgo).
+
+## Regulación de IA basada en niveles de riesgo
+
+Los marcos regulatorios modernos de inteligencia artificial clasifican los sistemas según el **impacto sobre las personas** (desde riesgo mínimo como filtros de spam, pasando por obligaciones de transparencia, hasta **alto riesgo** en salud, crédito, contratación o justicia —donde se exigen documentación técnica, supervisión humana y evaluación de sesgos— y usos prohibidos como vigilancia biométrica indiscriminada).
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Consentimiento libre y granular, minimización de datos, portabilidad en formato abierto y capacidad real de borrado",
+    "Recopilar todos los datos posibles 'por si algún día sirven'",
+    "Preseleccionar casillas de mercadotecnia por defecto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cumplir esos principios desde la arquitectura alinea el producto tanto con GDPR como con leyes latinoamericanas.",
+    "Acumular datos sin finalidad viola directamente la minimización.",
+    "El consentimiento bajo GDPR debe ser libre, específico, informado e inequívoco (no premarcado).",
+  ]}
+>
+  ¿Qué principios de arquitectura alinean una aplicación con el GDPR?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Según el nivel de riesgo para los derechos y seguridad de las personas (exigiendo mayores controles y supervisión humana en sistemas de alto riesgo como salud o selección laboral)",
+    "Según el lenguaje de programación utilizado",
+    "Prohibiendo toda forma de estadística en software",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el enfoque basado en riesgo evita frenar usos inofensivos mientras regula estrictamente aplicaciones con alto impacto humano.",
+    "La regulación mira el caso de uso y su impacto, no si está escrito en Python o Rust.",
+    "La estadística y el ML en usos de bajo riesgo siguen permitidos.",
+  ]}
+>
+  ¿Cómo clasifican los marcos regulatorios modernos los sistemas de inteligencia artificial?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ofrecer exportación limpia en formato legible por máquina (como JSON) de los datos personales que el usuario aportó",
+    "Imprimir los datos en papel y enviarlos por correo postal",
+    "Guardar los datos en un formato binario secreto sin documentación",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la portabilidad permite al usuario llevarse sus propios datos sin quedar atrapado en un solo proveedor (como el respaldo JSON de Ajustes en esta plataforma).",
+    "El papel no es un formato estructurado legible por máquina.",
+    "Un formato cerrado sin documentación obstaculiza la portabilidad.",
+  ]}
+>
+  ¿Cómo se implementa técnicamente el derecho a la portabilidad de datos?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el derecho a la portabilidad en GDPR?", reverso: "Derecho del usuario a recibir sus datos en un formato estructurado y legible por máquina (por ejemplo, JSON o CSV)." },
+  { frente: "¿Qué plazo fija GDPR para notificar brechas graves a la autoridad?", reverso: "Sin dilación indebida y, de ser posible, dentro de las 72 horas siguientes a tener constancia." },
+  { frente: "¿Qué es el enfoque basado en riesgo para regular IA?", reverso: "Aplicar obligaciones proporcionales al impacto humano: más exigencias (supervisión, auditoría de sesgo) en usos de alto riesgo." },
+  { frente: "¿Qué ejemplo de portabilidad existe en esta plataforma?", reverso: "La función de exportar e importar respaldo en JSON validado en /ajustes." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="GDPR-Info" gratis certificado="sin certificado" duracion="Texto de referencia" idioma="inglés" url="https://gdpr-info.eu/">
+  Texto estructurado del Reglamento General de Protección de Datos (GDPR)
+</Recurso>

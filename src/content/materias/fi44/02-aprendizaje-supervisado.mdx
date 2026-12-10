@@ -1,0 +1,93 @@
+---
+titulo: "Aprendizaje supervisado: elegir el modelo adecuado"
+materia: FI44
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Conectar los fundamentos de la ruta de ML con la selección práctica de modelos supervisados."
+  - "Comparar regresión lineal/logística, árboles de decisión, ensambles y k-vecinos más cercanos (k-NN)."
+  - "Explicar el compromiso entre interpretabilidad, sesgo y varianza."
+fuentes:
+  - titulo: "scikit-learn — Supervised Learning"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/"
+---
+
+import { ArbolDecision } from '../../../componentes/interactivos/arbol-decision/ArbolDecision';
+
+## Construyendo sobre la ruta de ML sin repetir lo básico
+
+En la [ruta de Machine Learning](/ruta/ml/04-que-es-aprender/) ya viste cómo se ajustan la regresión lineal, la clasificación y los árboles con `scikit-learn`. En esta unidad universitaria damos un paso más: **criterio de selección de familia de modelos** para datos tabulares reales.
+
+- **Regresión lineal y logística:** líneas base rápidas, calibradas e interpretables; ideales para verificar si el problema realmente necesita algo más complejo.
+- **k-Vecinos más cercanos (k-NN):** clasifica según los `k` ejemplos más cercanos; sensible a la escala de variables (requiere normalización previa) y lento si hay millones de filas.
+- **Árboles y ensambles (*Random Forest*, *Gradient Boosting*):** capturan relaciones no lineales sin escalar variables y dominan los problemas tabulares del mundo real.
+
+<ArbolDecision client:visible />
+
+<Video youtube="i_LwzRVP7bg" inicio="0:00" fin="6:00" titulo="Machine Learning for Everybody - Aprendizaje supervisado" canal="freeCodeCamp.org (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Porque una línea base sencilla (como regresión logística o un árbol poco profundo) te da una referencia rápida y honesta para comprobar si un modelo complejo realmente aporta valor",
+    "Porque las redes neuronales no funcionan en Python",
+    "Porque scikit-learn prohíbe entrenar más de un modelo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: si una regresión logística logra 89 % y una red gigante logra 89.2 % con 100× más costo, la línea base gana en ingeniería.",
+    "Python es el ecosistema líder tanto para scikit-learn como para redes neuronales.",
+    "scikit-learn facilita comparar múltiples modelos con la misma interfaz.",
+  ]}
+>
+  ¿Por qué se entrena siempre una línea base sencilla antes de probar modelos complejos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque calcula distancias geométricas y una variable en miles (como salario) dominaría por completo a una variable entre 0 y 1",
+    "Porque k-NN solo acepta números negativos",
+    "Porque k-NN no necesita datos de entrenamiento",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: estandarizar o normalizar variables (ajustando el escalador solo en entrenamiento) es obligatorio para k-NN.",
+    "k-NN trabaja con cualquier número real.",
+    "k-NN guarda justamente el conjunto de entrenamiento para consultar vecinos.",
+  ]}
+>
+  ¿Por qué el algoritmo k-vecinos más cercanos (k-NN) exige escalar las variables numéricas antes de calcular distancias?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Árboles en ensamble (Random Forest o Gradient Boosting), por su alto desempeño en relaciones no lineales y datos heterogéneos",
+    "Un algoritmo de búsqueda BFS sin datos",
+    "Un cifrado simétrico AES",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: en datos tabulares de tamaño chico y mediano, los ensambles de árboles suelen superar o igualar a redes profundas con menos esfuerzo.",
+    "BFS es búsqueda en grafos, no aprendizaje supervisado.",
+    "AES es criptografía, no modelado predictivo.",
+  ]}
+>
+  ¿Qué familia de modelos supervisados suele ser la más fuerte para datos tabulares estructurados (ventas, riesgo, diagnóstico)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es una línea base (baseline)?", reverso: "Modelo simple y rápido que sirve de punto de comparación mínimo para justificar mayor complejidad." },
+  { frente: "¿Qué requiere k-NN antes de medir distancias?", reverso: "Escalar o normalizar todas las variables numéricas para que ninguna domine por sus unidades." },
+  { frente: "¿Qué domina los datos tabulares en producción?", reverso: "Modelos lineales bien regularizados y ensambles de árboles (Random Forest, Gradient Boosting)." },
+  { frente: "¿Qué es el compromiso sesgo-varianza?", reverso: "Modelos muy simples tienen alto sesgo (subajuste); modelos demasiado flexibles tienen alta varianza (sobreajuste)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="scikit-learn" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://scikit-learn.org/stable/">
+  Guía de aprendizaje supervisado en scikit-learn
+</Recurso>

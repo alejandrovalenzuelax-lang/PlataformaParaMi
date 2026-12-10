@@ -1,0 +1,91 @@
+---
+titulo: "Cuándo sí y cuándo no usar blockchain frente a una base de datos"
+materia: FI42
+orden: 6
+duracion_min: 15
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Aplicar un árbol de decisión de ingeniería para elegir entre PostgreSQL, bitácora firmada y blockchain."
+  - "Identificar casos donde una base de datos tradicional es superior en costo, velocidad y privacidad."
+  - "Evaluar honestamente el problema del oráculo cuando se registran hechos del mundo físico."
+fuentes:
+  - titulo: "Ethereum Developer Documentation"
+    autor: "Ethereum.org"
+    url: "https://ethereum.org/en/developers/docs/"
+  - titulo: "PostgreSQL Documentation — Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: "https://www.postgresql.org/docs/current/tutorial.html"
+---
+
+## El 95 % de las veces necesitas PostgreSQL, no una blockchain
+
+Un buen ingeniero no mete tecnología compleja por moda. Usa estas cuatro preguntas rápidas antes de proponer una blockchain:
+
+1. **¿Necesitas múltiples escritores independientes que NO confían entre sí ni en un tercero común?** Si controla todo una sola empresa o escuela → **usa una base de datos relacional normal (PostgreSQL)**.
+2. **¿Solo necesitas detectar manipulaciones en tus propios registros?** Una tabla de auditoría con **hashes encadenados o firmas digitales** logra integridad en milisegundos sin red distribuida.
+3. **¿Manejas datos personales que deben poder borrarse (derechos ARCO / GDPR)?** Una blockchain pública inmutable es incompatible con el borrado de datos personales.
+4. **El problema del oráculo:** una blockchain garantiza que nadie alteró un dato *después* de escribirlo, pero **no puede verificar por sí sola que quien lo capturó dijo la verdad** sobre el mundo físico ("basura entra, basura inmutable queda").
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "PostgreSQL con control de acceso, bitácora de auditoría y respaldos, porque existe un único administrador responsable (la clínica) y los datos de pacientes son privados",
+    "Una blockchain pública donde cualquier persona del mundo pueda ver las citas médicas",
+    "Un archivo de texto compartido sin contraseñas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: hay una sola organización dueña del sistema, privacidad estricta y necesidad de consultas rápidas y borrado/rectificación.",
+    "Subir datos médicos a una cadena pública viola gravemente la privacidad y la ley.",
+    "Un archivo plano sin control de acceso no ofrece integridad ni concurrencia.",
+  ]}
+>
+  Una clínica local quiere llevar su agenda de citas e historiales de pacientes. ¿Qué arquitectura es la adecuada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que una blockchain garantiza integridad del registro una vez escrito, pero no verifica automáticamente si el dato proveniente del mundo físico era veraz al ingresarlo",
+    "Que las bases de datos Oracle no soportan SQL",
+    "Que SHA-256 no funciona en sensores",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: si un sensor o persona introduce un dato falso, la blockchain solo lo volverá una mentira inmutable.",
+    "No se refiere a la empresa de bases de datos.",
+    "SHA-256 funciona en cualquier dispositivo digital.",
+  ]}
+>
+  ¿Qué es el "problema del oráculo" al aplicar blockchain a cadenas de suministro o activos físicos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando varios participantes independientes necesitan escribir y verificar un estado compartido sin depender de una sola entidad central que controle la base de datos",
+    "Cuando quieres que tu sitio web cargue más rápido",
+    "Cuando necesitas borrar registros confidenciales con frecuencia",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el valor genuino aparece en coordinación multipartita sin confianza mutua ni intermediario único.",
+    "Una base centralizada o CDN siempre será más rápida.",
+    "La inmutabilidad dificulta el borrado de registros.",
+  ]}
+>
+  ¿En qué escenario tiene sentido técnico evaluar seriamente una base de datos descentralizada o blockchain?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cuándo gana PostgreSQL sobre blockchain?", reverso: "Cuando hay una sola organización administradora, se requiere privacidad/borrado (ARCO) o alto rendimiento y bajo costo." },
+  { frente: "¿Qué es el problema del oráculo?", reverso: "La imposibilidad de que una blockchain verifique por sí sola la veracidad de hechos externos del mundo físico." },
+  { frente: "¿Cómo lograr trazabilidad anti-manipulación sin blockchain?", reverso: "Con una bitácora append-only firmada digitalmente o con hashes encadenados en tu base tradicional." },
+  { frente: "¿Qué criterio rige en esta materia?", reverso: "Análisis estrictamente técnico de ingeniería, sin criptomonedas reales ni consejos financieros." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="PostgreSQL" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://www.postgresql.org/docs/current/tutorial.html">
+  Referencia oficial de PostgreSQL para comparar arquitecturas
+</Recurso>

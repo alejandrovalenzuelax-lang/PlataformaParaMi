@@ -1,0 +1,95 @@
+---
+titulo: "Redes neuronales: perceptrón, retropropagación y profundidad"
+materia: FI44
+orden: 5
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Conectar el perceptrón individual con redes multicapa (MLP) capaces de resolver problemas no lineales."
+  - "Explicar el papel de las funciones de activación no lineales (como ReLU) y la retropropagación."
+  - "Reconocer técnicas de regularización en redes profundas (dropout, early stopping, weight decay)."
+fuentes:
+  - titulo: "Machine Learning Crash Course — Neural Networks"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+---
+
+import { PerceptronVivo } from '../../../componentes/interactivos/perceptron/PerceptronVivo';
+
+## De una neurona lineal a capas que aprenden representaciones
+
+En la [ruta de ML](/ruta/ml/10-redes-neuronales/) viste cómo una neurona calcula una suma ponderada `w · x + b`. Un solo perceptrón solo separa fronteras lineales (no puede resolver `XOR`). Al apilar capas ocultas con una **función de activación no lineal** (como **ReLU**) la red aprende fronteras complejas.
+
+<PerceptronVivo client:visible />
+
+## Cómo aprende la red: retropropagación (*backpropagation*)
+
+1. **Paso hacia adelante (*forward*):** calcula la predicción y la función de pérdida (*loss*).
+2. **Retropropagación (*backward*):** aplica la regla de la cadena del cálculo diferencial desde la salida hacia atrás para calcular el gradiente de cada peso.
+3. **Actualización:** un optimizador (SGD o Adam) ajusta los pesos en dirección contraria al gradiente, usando regularización (*dropout*, *early stopping*) para evitar memorizar el conjunto de entrenamiento.
+
+<Video youtube="aircAruvnKk" inicio="0:00" fin="6:30" titulo="But what is a neural network? | Deep learning chapter 1" canal="3Blue1Brown (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Porque sin una activación no lineal (como ReLU), apilar diez capas lineales colapsa matemáticamente en una sola transformación lineal",
+    "Porque ReLU hace que los pesos sean texto",
+    "Porque elimina la necesidad de datos de entrenamiento",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la no linealidad es lo que permite a las redes multicapa aprender fronteras y patrones complejos.",
+    "Los pesos siguen siendo números reales.",
+    "La red sigue necesitando datos y retropropagación.",
+  ]}
+>
+  ¿Por qué son indispensables las funciones de activación no lineales (como ReLU) entre capas ocultas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aplicar la regla de la cadena para calcular eficientemente cuánto contribuyó cada peso al error y así poder ajustarlo con descenso de gradiente",
+    "Borrar la mitad de las imágenes del dataset",
+    "Ejecutar la red sin función de pérdida",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: backpropagation propaga los gradientes desde la pérdida hacia todas las capas internas.",
+    "No modifica el dataset.",
+    "Sin función de pérdida no hay señal de error que propagar.",
+  ]}
+>
+  ¿Qué hace exactamente el algoritmo de retropropagación (backpropagation)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Detener el entrenamiento cuando el error en validación deja de mejorar (early stopping) y usar dropout o weight decay",
+    "Entrenar durante 10 000 épocas sin mirar validación",
+    "Duplicar las mismas filas del conjunto de prueba en entrenamiento",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: estas técnicas frenan el sobreajuste y mejoran la generalización en datos nuevos.",
+    "Entrenar sin vigilar validación memoriza el ruido de entrenamiento.",
+    "Meter datos de prueba en entrenamiento es fuga de datos.",
+  ]}
+>
+  ¿Qué técnica ayuda a evitar que una red neuronal memorice el conjunto de entrenamiento (sobreajuste)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Por qué un solo perceptrón no resuelve XOR?", reverso: "Porque solo traza una frontera lineal y XOR no es linealmente separable." },
+  { frente: "¿Qué hace ReLU(x) = max(0, x)?", reverso: "Introduce no linealidad simple y eficiente que mitiga el desvanecimiento del gradiente." },
+  { frente: "¿Qué es early stopping?", reverso: "Detener el entrenamiento cuando la pérdida en validación deja de mejorar para evitar sobreajuste." },
+  { frente: "¿Qué papel juega la regla de la cadena?", reverso: "Es el fundamento matemático de la retropropagación para calcular gradientes en redes profundas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Google Developers" gratis certificado="sin certificado" duracion="Módulo interactivo" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course">
+  Módulo de redes neuronales en Google ML Crash Course
+</Recurso>

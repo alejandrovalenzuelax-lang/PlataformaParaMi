@@ -1,0 +1,99 @@
+---
+titulo: "Delitos informáticos y el Convenio de Budapest"
+materia: FP38
+orden: 3
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Identificar conductas tipificadas como delitos informáticos en México (acceso ilícito, alteración o destrucción de sistemas y datos)."
+  - "Explicar el propósito del Convenio sobre la Ciberdelincuencia (Convenio de Budapest) para armonizar leyes y cooperación internacional."
+  - "Reconocer cómo la conservación íntegra de registros (logs) y cadena de custodia ayudan ante un incidente."
+fuentes:
+  - titulo: "Known Exploited Vulnerabilities & Cybersecurity Guidance"
+    autor: "CISA"
+    url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+> **Aviso importante:** Material informativo con fines académicos. **No es asesoría legal.**
+
+## Delitos contra los sistemas y mediante los sistemas
+
+En el marco penal mexicano (como los artículos sobre acceso ilícito a sistemas y equipos de informática del Código Penal Federal) y en estándares internacionales, se sancionan conductas como:
+
+- **Acceso ilícito** sin autorización a sistemas protegidos por algún mecanismo de seguridad.
+- **Modificación, destrucción o pérdida provocada** de información contenida en sistemas informáticos.
+- **Fraude informático, suplantación de identidad y extorsión digital** (como ransomware).
+
+## El Convenio de Budapest (Consejo de Europa, 2001)
+
+Es el tratado internacional de referencia en materia de ciberdelincuencia. Sus tres pilares buscan que un atacante no quede impune simplemente por operar desde otro país:
+1. **Armonización penal:** definiciones comunes de acceso ilícito, interceptación ilegal, interferencia en datos/sistemas y fraude informático.
+2. **Herramientas procesales:** preservación rápida de evidencia electrónica respetando garantías legales.
+3. **Cooperación internacional 24/7:** puntos de contacto entre países para investigar incidentes transfronterizos.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Armonizar tipos penales de ciberdelincuencia, facilitar la preservación de evidencia digital y habilitar cooperación internacional entre países",
+    "Regular precios de tarjetas gráficas",
+    "Sustituir el protocolo TCP/IP",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el Convenio de Budapest ataca el problema de que los ciberdelitos cruzan fronteras en milisegundos.",
+    "No regula precios de hardware.",
+    "Es un tratado jurídico internacional, no un protocolo de red.",
+  ]}
+>
+  ¿Cuál es el objetivo principal del Convenio de Budapest sobre Ciberdelincuencia?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Preservar copias íntegras de registros (logs) con marcas de tiempo sincronizadas (NTP) y hashes SHA-256 sin alterar el sistema original innecesariamente",
+    "Formatear el servidor de inmediato antes de guardar evidencia",
+    "Editar los logs a mano para resumirlos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: mantener integridad verificable y cadena de custodia es clave para investigación técnica y eventual proceso legal.",
+    "Formatear destruye la evidencia del incidente.",
+    "Alterar manualmente los registros rompe su valor probatorio.",
+  ]}
+>
+  Ante un incidente grave de intrusión, ¿qué práctica técnica preserva correctamente la evidencia digital?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Probar un servidor ajeno sin permiso escrito aunque no se robe dinero",
+    "Ejecutar pruebas sobre tu propio servidor local con OWASP Juice Shop",
+    "Resolver retos públicos en picoCTF",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: acceder sin autorización a sistemas ajenos protegidos puede configurar acceso ilícito aun sin robo económico.",
+    "Un laboratorio propio en localhost cuenta con tu autorización plena.",
+    "picoCTF es una plataforma educativa diseñada y autorizada para practicar.",
+  ]}
+>
+  ¿Cuál de estas acciones puede constituir acceso ilícito a sistemas informáticos?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el Convenio de Budapest?", reverso: "Tratado internacional de referencia que armoniza delitos informáticos y cooperación transfronteriza contra la ciberdelincuencia." },
+  { frente: "¿Por qué sincronizar relojes con NTP en servidores?", reverso: "Para que las marcas de tiempo de logs coincidan al reconstruir la cronología de un incidente." },
+  { frente: "¿Qué es la cadena de custodia digital?", reverso: "Registro verificable (con hashes y responsables) de quién recolectó, resguardó y analizó una evidencia digital." },
+  { frente: "¿Basta no robar dinero para que entrar a un sistema ajeno sea legal?", reverso: "No: el acceso no autorizado por sí mismo puede ser delito informático." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco de referencia" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  Guía de respuesta ante incidentes en el NIST Cybersecurity Framework
+</Recurso>

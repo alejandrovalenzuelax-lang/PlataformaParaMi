@@ -1,0 +1,109 @@
+---
+titulo: "Fundamentos de blockchain: cadenas de hash y árboles de Merkle"
+materia: FI42
+orden: 1
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar cómo enlazar cada bloque con el hash del bloque anterior vuelve evidente cualquier alteración histórica."
+  - "Describir el papel de los árboles de Merkle para verificar inclusión de un registro sin descargar todos los datos."
+  - "Comprobar en vivo cómo editar un bloque rompe el enlace de los bloques siguientes."
+fuentes:
+  - titulo: "Ethereum Developer Documentation"
+    autor: "Ethereum.org"
+    url: "https://ethereum.org/en/developers/docs/"
+---
+
+import CadenaBloques from '../../../componentes/interactivos/cadena-bloques/CadenaBloques';
+
+## Una estructura de datos resistente a manipulación
+
+Antes de hablar de redes distribuidas o contratos inteligentes, una **cadena de bloques** es una estructura de datos muy concreta: cada bloque contiene datos, un número auxiliar (*nonce*) y el **hash criptográfico del bloque anterior**. Si alguien altera un carácter en un bloque antiguo, su hash cambia y rompe de inmediato el enlace con todos los bloques posteriores.
+
+<CadenaBloques client:visible />
+
+## Árboles de Merkle
+
+Cuando un bloque agrupa miles de registros, calcular un **árbol de Merkle** (hashes pareados de abajo hacia arriba hasta una sola **raíz de Merkle**) permite demostrar matemáticamente que un registro pertenece al bloque enviando solo unos cuantos hashes intermedios (`O(log n)`), sin transmitir el bloque entero.
+
+<Video youtube="SSo_EIwHSd4" inicio="0:00" fin="4:30" titulo="How does a blockchain work - Simply Explained" canal="Simply Explained (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Porque cada bloque incluye el hash del bloque anterior; cambiar un dato antiguo cambia su hash y rompe el encadenamiento posterior",
+    "Porque los bloques se guardan en papel",
+    "Porque el texto dentro de la cadena se cifra con César",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el encadenamiento por hash hace evidente de inmediato cualquier manipulación histórica.",
+    "Los bloques son estructuras digitales replicadas entre nodos.",
+    "Las cadenas públicas normalmente no ocultan datos con cifrado César; su propiedad es integridad verificable.",
+  ]}
+>
+  ¿Por qué alterar un bloque antiguo en una cadena de bloques invalida los bloques posteriores?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Demostrar que un registro concreto forma parte de un bloque usando una prueba corta O(log n) en vez de descargar todos los registros",
+    "Cifrar la contraseña del usuario",
+    "Acelerar el renderizado de CSS",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las pruebas de Merkle permiten verificación ligera muy eficiente.",
+    "Un árbol de Merkle verifica integridad e inclusión, no cifra contraseñas.",
+    "No tiene relación con estilos web.",
+  ]}
+>
+  ¿Qué problema resuelve un árbol de Merkle dentro de un bloque?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que cualquiera puede verificar integridad y consistencia sin depender de un único administrador central, a cambio de mayor costo de coordinación",
+    "Que la escritura es siempre más rápida que en PostgreSQL",
+    "Que los datos nunca ocupan espacio en disco",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un registro distribuido intercambia velocidad y simplicidad por verificación compartida entre múltiples partes.",
+    "Una base relacional centralizada es órdenes de magnitud más rápida y barata para casi cualquier app.",
+    "Replicar el historial entre nodos consume más espacio, no menos.",
+  ]}
+>
+  ¿Cuál es la característica central de un registro distribuido (ledger) frente a una tabla local?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Bloque génesis (bloque #0, cuyo hash anterior es un valor fijo de ceros)",
+    "Bloque huérfano",
+    "Bloque espejo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el bloque génesis inicia la cadena sin predecesor real.",
+    "Un bloque huérfano es uno válido que quedó fuera de la rama principal.",
+    "No existe el término bloque espejo en este contexto.",
+  ]}
+>
+  ¿Cómo se llama el primer bloque de una cadena de bloques?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el bloque génesis?", reverso: "El primer bloque (#0) de una cadena de bloques, sin bloque anterior." },
+  { frente: "¿Qué hace el hashAnterior en cada bloque?", reverso: "Enlaza criptográficamente el bloque con el anterior para detectar cualquier alteración histórica." },
+  { frente: "¿Para qué sirve un árbol de Merkle?", reverso: "Resume muchos registros en una sola raíz de hash y permite probar inclusión con pocos hashes (O(log n))." },
+  { frente: "¿Una cadena pública cifra los datos por defecto?", reverso: "No: garantiza integridad y transparencia verificable, no confidencialidad." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Ethereum.org" gratis certificado="sin certificado" duracion="Documentación abierta" idioma="inglés" url="https://ethereum.org/en/developers/docs/">
+  Documentación técnica abierta de arquitectura blockchain en Ethereum.org
+</Recurso>
