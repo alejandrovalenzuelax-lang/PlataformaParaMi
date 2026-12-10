@@ -1,0 +1,33 @@
+---
+titulo: "Blockchain y bases de datos descentralizadas"
+materia: FI42
+temario:
+  - "Fundamentos: registro distribuido, bloques, cadenas de hash y árboles de Merkle"
+  - "Consenso: prueba de trabajo, prueba de participación y tolerancia bizantina"
+  - "Contratos inteligentes: Ethereum y Solidity en una red de prueba"
+  - "Seguridad: vulnerabilidades comunes en contratos y auditoría"
+  - "Bases descentralizadas: IPFS y almacenamiento distribuido"
+  - "Cuándo sí y cuándo no: casos de uso reales frente a una base de datos normal"
+---
+
+Temario propuesto del Bloque 5. Bases recomendadas antes: FP36 (hash y firmas), FP32 y redes. Todo el contenido es estrictamente técnico y educativo; no incluye criptomonedas reales ni asesoría financiera o de inversión.
+
+## Proyecto final
+
+**Objetivo:** desarrollar, probar y auditar un contrato inteligente sencillo en una red local o de pruebas (sin dinero real) —por ejemplo, registro verificable de constancias académicas— acompañado de un análisis crítico de seguridad y de pertinencia frente a una base de datos relacional tradicional.
+
+### Paso a paso
+
+1. **Justificación arquitectónica:** evalúa con un árbol de decisión honesto por qué el caso elegido requiere (o no) verificación distribuida y qué datos permanecen fuera de la cadena (*off-chain* o en IPFS por privacidad).
+2. **Implementación en Solidity (red local):** escribe un contrato mínimo, legible y sin dependencias opacas que emita eventos verificables y controle permisos con roles explícitos.
+3. **Suite de pruebas automatizadas:** prueba en entorno local (Hardhat o Foundry) todos los flujos exitosos, intentos de acceso no autorizado y casos límite de consumo de gas.
+4. **Revisión de seguridad:** audita el contrato frente a errores clásicos (control de acceso, reentrada, desbordamiento, visibilidad de datos públicos en cadena) usando análisis estático y lista de verificación.
+5. **Despliegue en red local/pruebas y documentación:** documenta en `README.md` la arquitectura, los límites de inmutabilidad, los riesgos detectados y una comparación honesta contra PostgreSQL.
+
+### Criterios de evaluación
+
+- **Correctitud del contrato y pruebas (30 %):** compila sin advertencias y supera pruebas unitarias de casos válidos y maliciosos.
+- **Seguridad y privacidad (25 %):** cero datos personales sensibles en cadena pública y controles de acceso verificados.
+- **Criterio de ingeniería (25 %):** argumenta con rigor técnico cuándo conviene una base tradicional frente a un registro distribuido.
+- **Uso correcto de entorno de prueba (10 %):** sin llaves privadas reales ni fondos reales.
+- **Documentación reproducible (10 %):** instrucciones claras para compilar y probar en local.

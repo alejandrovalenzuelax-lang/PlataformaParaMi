@@ -7,6 +7,8 @@ export const materia = z.enum([
   'FA05', 'FO18', 'FO19', 'FP25', 'FP26', 'FP27',
   'FA06', 'FP28', 'FP29', 'FP30', 'FP31', 'FP32',
   'FA07', 'FI39', 'FO20', 'FP33', 'FP34', 'FP35',
+  'FA08', 'FI40', 'FI41', 'FO21', 'FP36', 'FP37',
+  'FA09', 'FI42', 'FI43', 'FI44', 'FI45', 'FP38',
 ]);
 export const camino = z.enum(['fundamentos', 'fullstack', 'ml', 'seguridad']);
 

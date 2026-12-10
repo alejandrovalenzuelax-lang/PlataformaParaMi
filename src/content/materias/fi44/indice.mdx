@@ -1,0 +1,34 @@
+---
+titulo: "Inteligencia artificial y machine learning"
+materia: FI44
+temario:
+  - "IA clásica: búsqueda, agentes y representación del conocimiento"
+  - "Aprendizaje supervisado: regresión lineal y logística, árboles y k-vecinos"
+  - "Evaluación: entrenamiento, validación y prueba; sobreajuste y métricas"
+  - "Aprendizaje no supervisado: agrupamiento y reducción de dimensiones"
+  - "Redes neuronales: perceptrón, retropropagación y redes profundas"
+  - "IA moderna: redes convolucionales, transformers y modelos de lenguaje"
+  - "Responsabilidad: sesgo, explicabilidad y seguridad de modelos"
+---
+
+Temario propuesto del Bloque 5 que construye sobre los 13 módulos de la ruta de ML de esta plataforma. Bases recomendadas antes: álgebra lineal, cálculo (derivadas), probabilidad y estadística, Python con NumPy y pandas, FO19 y FO20.
+
+## Proyecto final
+
+**Objetivo:** completar el proyecto puente **fullstack + ML**: entrenar, evaluar y auditar un modelo con datos abiertos reales y pequeños, exponer sus predicciones mediante una API validada y construir una interfaz web clara que explique la predicción y sus límites.
+
+### Paso a paso
+
+1. **Definición del problema y datos reales:** selecciona un conjunto de datos abierto y documentado (registrando fuente, licencia y fecha), realiza exploración inicial y separa entrenamiento, validación y prueba sin fuga de datos (*data leakage*).
+2. **Línea base y comparación de modelos:** entrena primero una línea base sencilla (regresión o árbol) y compárala contra al menos dos modelos adicionales usando métricas acordes al problema (F1, precisión, exhaustividad o RMSE).
+3. **Auditoría de responsabilidad y explicabilidad:** revisa rendimiento por subgrupos para detectar sesgos, calcula importancia de variables o explicaciones locales y documenta cuándo el modelo no debe usarse.
+4. **Servicio de inferencia validado:** envuelve el modelo serializado en un endpoint HTTP con validación estricta de entradas, manejo de valores fuera de rango y pruebas automatizadas de contrato.
+5. **Interfaz web y ficha del modelo (*Model Card*):** conecta un cliente web accesible que muestre predicción, incertidumbre y una ficha técnica resumida con métricas, limitaciones y fecha de entrenamiento.
+
+### Criterios de evaluación
+
+- **Rigor experimental sin fuga de datos (25 %):** separación limpia de conjuntos, línea base justa y métricas adecuadas.
+- **Calidad de ingeniería del servicio (20 %):** API reproducible, validación de esquema y pruebas en verde.
+- **Responsabilidad y explicabilidad (25 %):** análisis honesto de errores, sesgos y límites de generalización.
+- **Usabilidad de la interfaz web (15 %):** accesible, clara y sin prometer precisión falsa.
+- **Reproducibilidad y Model Card (15 %):** cuaderno o scripts ejecutables de principio a fin y ficha completa.
