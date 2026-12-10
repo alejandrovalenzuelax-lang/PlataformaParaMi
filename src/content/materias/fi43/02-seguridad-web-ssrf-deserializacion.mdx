@@ -1,0 +1,107 @@
+---
+titulo: "Seguridad web avanzada: defensa frente a SSRF y deserialización insegura"
+materia: FI43
+orden: 2
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo ocurre un fallo SSRF (Server-Side Request Forgery) y cómo cerrarlo con listas blancas y bloqueo de redes privadas."
+  - "Comprender por qué deserializar objetos complejos de fuentes no confiables es peligroso y por qué JSON estricto con esquema es más seguro."
+  - "Reconocer cómo el encadenamiento de fallas pequeñas produce impactos graves si falta defensa en profundidad."
+fuentes:
+  - titulo: "OWASP SSRF Prevention Cheat Sheet"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+  - titulo: "OWASP API Security Top 10"
+    autor: "OWASP"
+    url: "https://api-security.owasp.org/"
+---
+
+## Fallas que viven en la lógica del servidor
+
+Más allá de la inyección SQL o XSS clásico, dos fallas de servidor aparecen con frecuencia en auditorías defensivas:
+
+1. **SSRF (*Server-Side Request Forgery*):** ocurre cuando un backend descarga una URL proporcionada por el usuario (por ejemplo, para previsualizar una imagen o leer un feed RSS) sin restringir el destino. Sin controles, el propio servidor podría consultar servicios internos (`127.0.0.1`, redes RFC 1918 o endpoints de metadatos de nube).
+   - **Defensa:** usar una **lista blanca estricta de dominios/fuentes** (como hace el recolector de noticias de esta plataforma), deshabilitar redirecciones abiertas hacia IPs privadas y resolver DNS verificando que la IP final sea pública.
+2. **Deserialización insegura:** reconstruir objetos ejecutables desde bytes externos (por ejemplo, `pickle` en Python con datos del usuario) puede ejecutar código arbitrario al leerlos.
+   - **Defensa:** intercambiar únicamente formatos de datos puros como **JSON** validados con esquemas estrictos (**Zod** / Pydantic), nunca deserializar formatos con código ejecutable provenientes de clientes.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Restringir las peticiones salientes del servidor a una lista blanca de dominios/protocolos permitidos y bloquear resoluciones hacia IPs privadas o loopback",
+    "Permitir cualquier URL siempre que contenga la palabra 'http'",
+    "Ocultar el campo de URL en el CSS del navegador",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: validar esquema (solo https), lista blanca de destinos y bloquear rangos internos cierra SSRF de raíz.",
+    "Comprobar solo 'http' no impide apuntar a 127.0.0.1 o redes internas.",
+    "El atacante puede invocar directamente la API saltándose el frontend.",
+  ]}
+>
+  ¿Cuál es la defensa principal contra SSRF en un servicio backend que descarga recursos externos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar JSON puro validado con esquemas estrictos (como Zod o Pydantic) en lugar de formatos que reconstruyen clases u objetos ejecutables (como pickle)",
+    "Confiar en pickle de Python para leer cookies enviadas por el navegador",
+    "Ejecutar eval() sobre el texto enviado por el usuario",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: JSON representa únicamente datos simples (texto, números, arreglos, objetos) sin invocar constructores arbitrarios.",
+    "pickle jamás debe usarse con entradas no confiables.",
+    "eval() ejecuta código arbitrario directamente.",
+  ]}
+>
+  ¿Qué decisión de diseño previene la deserialización insegura en una API?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Dos fallas de severidad media (por ejemplo, una fuga de metadatos + un endpoint interno sin autenticación) pueden combinarse para lograr un impacto crítico",
+    "Las fallas de severidad baja nunca importan",
+    "Solo existe una vulnerabilidad por aplicación",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: por eso la defensa en profundidad protege también los servicios internos y reduce filtraciones de información.",
+    "Varias debilidades chicas combinadas suelen ser la vía real de los incidentes complejos.",
+    "Las aplicaciones reales suelen tener múltiples capas que deben protegerse independientemente.",
+  ]}
+>
+  ¿Por qué los analistas defensivos vigilan el "encadenamiento de fallas"?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque una URL pública permitida podría responder con un 302 redirigiendo hacia una dirección interna (127.0.0.1 o 169.254.169.254)",
+    "Porque las redirecciones HTTP siempre están cifradas",
+    "Porque HTTP no soporta el código 302",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: validar solo la URL inicial y seguir redirecciones sin revalidar permite evadir filtros básicos contra SSRF.",
+    "Los códigos 302 no implican cifrado especial.",
+    "HTTP soporta redirecciones 301/302/307/308.",
+  ]}
+>
+  Al mitigar SSRF, ¿por qué conviene deshabilitar redirecciones automáticas o revalidar la IP resuelta en cada salto?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es SSRF?", reverso: "Server-Side Request Forgery: hacer que el servidor envíe peticiones HTTP hacia destinos no autorizados, como redes internas." },
+  { frente: "¿Por qué nunca usar pickle con datos del cliente?", reverso: "Al deserializar puede invocar código arbitrario; usa JSON con validación de esquema estricto." },
+  { frente: "¿Cómo aplica PlataformaParaMi defensa contra SSRF?", reverso: "El recolector solo consulta fuentes fijas de una lista permitida y limita el tamaño de respuesta." },
+  { frente: "¿Qué es el encadenamiento de fallas?", reverso: "Combinación de dos o más debilidades menores que juntas producen un impacto grave." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Hoja de referencia" idioma="inglés" url="https://cheatsheetseries.owasp.org/">
+  OWASP SSRF Prevention y Deserialization Cheat Sheets
+</Recurso>

@@ -1,0 +1,100 @@
+---
+titulo: "Reconocimiento pasivo e información pública (OSINT)"
+materia: FI40
+orden: 3
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar reconocimiento pasivo (fuentes públicas) de reconocimiento activo (interacción directa con el objetivo)."
+  - "Identificar qué información expone una organización en registros DNS, certificados públicos y cabeceras HTTP."
+  - "Usar el inventario de superficie expuesta para reducir riesgos defensivamente."
+fuentes:
+  - titulo: "OWASP Web Security Testing Guide"
+    autor: "OWASP"
+    url: "https://owasp.org/projects/web-security-testing-guide"
+  - titulo: "RFC 9110: HTTP Semantics"
+    autor: "IETF"
+    url: "https://datatracker.ietf.org/doc/html/rfc9110"
+---
+
+## No puedes defender lo que no sabes que tienes expuesto
+
+En la fase de reconocimiento defensivo se mapea la **superficie de ataque**: qué dominios, servicios, tecnologías y metadatos son visibles desde internet.
+
+## Reconocimiento pasivo frente a activo
+
+- **Pasivo (OSINT):** consulta fuentes públicas sin enviar tráfico especial al servidor objetivo: registros DNS públicos (`MX`, `TXT`, `SPF`, `DMARC`), registros de transparencia de certificados (CT logs), documentación pública o vacantes de empleo que revelan tecnologías.
+- **Activo (solo con permiso escrito y dentro del alcance):** consulta directa de servicios, rutas o puertos de un servidor autorizado para contrastar el inventario real contra el esperado.
+
+## Valor defensivo inmediato
+
+Revisar tu propia huella pública suele revelar problemas fáciles de corregir antes de que alguien abuse de ellos:
+- Subdominios olvidados (*shadow IT*) o servidores de pruebas expuestos a internet.
+- Metadatos innecesarios en documentos PDF publicados.
+- Cabeceras HTTP que anuncian versiones exactas obsoletas de servidor o framework.
+
+<Video youtube="3Kq1MIfTWCE" inicio="7:00" fin="13:00" titulo="Full Ethical Hacking Course - Reconocimiento conceptual" canal="freeCodeCamp.org (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Enviar miles de paquetes por segundo a todos los puertos de un servidor",
+    "Consultar información pública (DNS, registros de transparencia de certificados, sitios públicos) sin interactuar intrusivamente con el objetivo",
+    "Adivinar contraseñas en el formulario de inicio de sesión",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso es escaneo activo agresivo y sin permiso es indebido.",
+    "Correcto: el reconocimiento pasivo recopila contexto desde fuentes públicas para inventariar la superficie expuesta.",
+    "Probar contraseñas es un ataque de fuerza bruta, no reconocimiento pasivo.",
+  ]}
+>
+  ¿Qué caracteriza al reconocimiento pasivo (OSINT)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los certificados TLS públicos quedan registrados en bitácoras públicas de transparencia (CT logs), revelando subdominios olvidados",
+    "Porque los certificados contienen la contraseña de la base de datos",
+    "Porque el DNS cifra los nombres de subdominio",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: revisar los CT logs de tu propio dominio ayuda a detectar entornos de prueba expuestos sin querer.",
+    "Los certificados nunca incluyen contraseñas de base de datos.",
+    "Los nombres de dominio en DNS y CT logs son públicos.",
+  ]}
+>
+  ¿Por qué los equipos defensivos revisan los registros de transparencia de certificados (CT logs) de sus propios dominios?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Mantener un inventario actualizado de activos expuestos y retirar o restringir servicios de prueba que no deben ser públicos",
+    "Dejar todos los puertos abiertos para monitorear quién entra",
+    "Desactivar HTTPS para no aparecer en registros de certificados",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: reducir la superficie de ataque cierra puertas innecesarias antes de cualquier incidente.",
+    "Dejar puertos innecesarios abiertos aumenta el riesgo de intrusión.",
+    "Desactivar HTTPS expone todo el tráfico en texto claro.",
+  ]}
+>
+  ¿Cuál es la mejor acción defensiva a partir de los hallazgos de un inventario de superficie expuesta?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es OSINT?", reverso: "Inteligencia de fuentes abiertas: análisis de información pública disponible legalmente." },
+  { frente: "¿Qué diferencia el reconocimiento pasivo del activo?", reverso: "El pasivo consulta fuentes públicas de terceros; el activo interactúa directamente con el sistema objetivo y requiere autorización explícita." },
+  { frente: "¿Qué es la superficie de ataque?", reverso: "El conjunto de puntos expuestos (dominios, APIs, puertos, formularios) por donde un sistema puede recibir entradas." },
+  { frente: "¿Qué suele revelar un inventario de superficie propio?", reverso: "Subdominios olvidados, servicios de pruebas expuestos, registros SPF/DMARC faltantes o software sin actualizar." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Guía técnica" idioma="inglés" url="https://owasp.org/projects/web-security-testing-guide">
+  Sección de recolección de información en OWASP WSTG
+</Recurso>

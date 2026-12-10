@@ -1,0 +1,90 @@
+---
+titulo: "Detección, endurecimiento y reporte para corregir de raíz"
+materia: FI43
+orden: 6
+duracion_min: 15
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Traducir cualquier hallazgo técnico en tres piezas: corrección de código, prueba de regresión y regla de detección."
+  - "Aplicar principios de endurecimiento (hardening) reduciendo servicios, permisos y superficie expuesta."
+  - "Documentar lecciones aprendidas sin culpabilización (postmortem blameless) para fortalecer al equipo."
+fuentes:
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+  - titulo: "MITRE ATT&CK Framework"
+    autor: "MITRE"
+    url: "https://attack.mitre.org/"
+---
+
+## El verdadero éxito defensivo es que la misma falla nunca vuelva a ocurrir
+
+Encontrar una debilidad en un laboratorio o auditoría es solo el principio. El ciclo defensivo se cierra cuando conviertes ese hallazgo en tres mejoras permanentes:
+
+1. **Endurecimiento (*hardening*):** cerrar la causa raíz en código o configuración (activar CSP, mínimo privilegio, eliminar servicios innecesarios, actualizar librerías).
+2. **Prueba de regresión en CI:** escribir una prueba automatizada en Vitest o Playwright que falle si alguien reintroduce el error meses después (exactamente como `scripts/seguridad/workflows.test.ts` en este repositorio).
+3. **Detección y *postmortem* sin culpas:** agregar la señal de alerta correspondiente en logs/monitoreo y documentar qué falló en el *proceso* (no buscar culpables individuales) para que todo el equipo aprenda.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Corregir la causa raíz, agregar una prueba automatizada en CI que impida regresiones y añadir visibilidad/alertas en monitoreo",
+    "Arreglar el fallo a mano en producción sin avisar ni escribir pruebas",
+    "Culpar públicamente al desarrollador y no cambiar ningún proceso",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: convierte un hallazgo puntual en una mejora duradera del sistema y del flujo de ingeniería.",
+    "Parches manuales sin CI suelen reaparecer en despliegues futuros.",
+    "Buscar culpables oculta errores en vez de fortalecer controles preventivos.",
+  ]}
+>
+  ¿Qué combinación de acciones garantiza que una vulnerabilidad corregida no reaparezca meses después?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Reducir la superficie de ataque desactivando servicios innecesarios, aplicando mínimo privilegio y activando controles de seguridad por defecto",
+    "Instalar más software innecesario en el servidor",
+    "Dejar credenciales de prueba activas por conveniencia",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: endurecer (hardening) elimina todo lo que el sistema no necesita para operar de forma segura.",
+    "Más paquetes innecesarios significan más vulnerabilidades potenciales.",
+    "Las credenciales por defecto o de prueba jamás deben existir en producción.",
+  ]}
+>
+  ¿Qué significa endurecer (hardening) un servidor o aplicación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un análisis objetivo de causa raíz y mejoras de proceso/controles sin buscar culpables personales, fomentando reportes tempranos y aprendizaje",
+    "Un documento para ocultar fallas a dirección",
+    "Un informe que no propone acciones concretas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la cultura sin culpas acelera la detección temprana y mejora la resiliencia técnica del equipo.",
+    "Un postmortem honesto es transparente sobre hechos y plazos.",
+    "Todo postmortem útil cierra con acciones concretas con dueño y fecha.",
+  ]}
+>
+  ¿Qué caracteriza a un postmortem sin culpas (blameless postmortem) tras un incidente de seguridad?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el endurecimiento (hardening)?", reverso: "Reducir la superficie de ataque desactivando servicios innecesarios, aplicando mínimo privilegio y configuraciones seguras." },
+  { frente: "¿Por qué agregar pruebas de seguridad en CI?", reverso: "Para detectar regresiones automáticamente antes de que lleguen a producción." },
+  { frente: "¿Qué busca un postmortem sin culpas?", reverso: "Entender fallas de diseño y proceso para construir defensas estructurales, no castigar personas." },
+  { frente: "¿Qué tres salidas debe dejar cada hallazgo cerrado?", reverso: "Corrección de causa raíz, prueba automatizada de regresión y señal de detección en monitoreo." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco oficial" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  NIST Cybersecurity Framework (CSF)
+</Recurso>

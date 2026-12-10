@@ -1,0 +1,93 @@
+---
+titulo: "Errores comunes en criptografía aplicada"
+materia: FP36
+orden: 6
+duracion_min: 15
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Identificar los errores más frecuentes al usar criptografía en software (algoritmos propios, llaves en Git, aleatoriedad predecible)."
+  - "Seleccionar generadores criptográficamente seguros (CSPRNG) para tokens, sales y nonces."
+  - "Aplicar buenas prácticas de gestión y rotación de llaves."
+fuentes:
+  - titulo: "OWASP Cryptographic Storage Cheat Sheet"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+  - titulo: "Cryptographic Standards and Guidelines"
+    autor: "NIST CSRC"
+    url: "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+---
+
+## Casi todas las fallas criptográficas están en la implementación
+
+En el mundo real casi nadie "rompe AES-256" matemáticamente. Lo que se rompe una y otra vez es cómo el equipo usa la criptografía:
+
+1. **Inventar criptografía propia:** mezclar `base64`, XOR o permutaciones caseras da una falsa sensación de seguridad. Base64 es **codificación**, no cifrado.
+2. **Usar `Math.random()` para seguridad:** los generadores pseudoaleatorios comunes son predecibles. Para tokens, sales y nonces usa siempre el **CSPRNG** del sistema (`crypto.getRandomValues`, `node:crypto.randomBytes`, `secrets` en Python).
+3. **Subir llaves al repositorio Git:** una vez que una llave entra al historial de Git, aunque borres el archivo en el siguiente commit, sigue en el historial y debe **revocarse y rotarse**.
+4. **Olvidar la rotación y separación de llaves:** una misma llave no debería firmar sesiones, cifrar respaldos y autenticar webhooks a la vez.
+
+<Video youtube="8ZtInClXe1Q" inicio="7:00" fin="10:00" titulo="How NOT to Store Passwords! - Computerphile" canal="Computerphile (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Math.random().toString(36) porque produce letras y números",
+    "Un generador criptográficamente seguro del sistema (CSPRNG), como crypto.randomBytes o secrets.token_urlsafe",
+    "La fecha y hora actual en milisegundos (Date.now())",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Math.random() no es criptográficamente seguro y puede predecirse.",
+    "Correcto: el CSPRNG del sistema operativo proporciona entropía adecuada para tokens y llaves.",
+    "Una marca de tiempo es trivial de adivinar o enumerar.",
+  ]}
+>
+  ¿Cómo debes generar un token de recuperación de contraseña?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Hacer un nuevo commit borrando la línea y seguir usando la misma llave",
+    "Revocar la llave expuesta, generar una nueva y cargarla mediante variables de entorno o un gestor de secretos",
+    "Codificar la llave en Base64 dentro del mismo archivo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El secreto sigue visible en el historial anterior de Git.",
+    "Correcto: cualquier secreto filtrado en un repositorio debe considerarse comprometido y rotarse.",
+    "Base64 se decodifica instantáneamente y no oculta nada.",
+  ]}
+>
+  ¿Qué debes hacer si una llave privada o API key se subió por accidente a un repositorio de Git?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cifra los datos con una llave de 64 bits",
+    "Es solo una codificación reversible sin llave para representar bytes en texto ASCII",
+    "Sirve para autenticar webhooks de forma segura",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Base64 no utiliza llave ni realiza cifrado.",
+    "Correcto: cualquiera puede decodificar Base64 en un segundo; nunca lo confundas con cifrado.",
+    "Para autenticar webhooks se utiliza HMAC, no Base64.",
+  ]}
+>
+  ¿Cuál es la naturaleza real de Base64?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Base64 es cifrado?", reverso: "No. Es codificación reversible sin llave; no protege confidencialidad ni integridad." },
+  { frente: "¿Por qué no usar Math.random() para tokens?", reverso: "No es criptográficamente seguro (PRNG predecible); usa CSPRNG como crypto.randomBytes o secrets." },
+  { frente: "¿Basta borrar un secreto en un commit nuevo?", reverso: "No. Sigue en el historial de Git; hay que revocarlo y rotarlo de inmediato." },
+  { frente: "¿Qué significa separación de llaves?", reverso: "Usar llaves distintas para propósitos distintos (sesiones, cifrado de datos, webhooks) para acotar el impacto si una se filtra." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://cheatsheetseries.owasp.org/">
+  OWASP Key Management y Cryptographic Storage Cheat Sheets
+</Recurso>

@@ -271,6 +271,37 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de G-35 a G-39
 - **Hecho cuando:** cada materia de los bloques 4 y 5 con su proyecto final paso a paso, criterios de evaluación y al menos 20 `<Pregunta>` para `/practicar/<materia>`.
 
+### G-42 · Limpieza de contenido, enlaces y videos comprobados
+- **Estado:** en revisión
+- **Hecho cuando:** sin marcas `{/* VERIFICAR: … */}` pendientes en `src/content/`, enlaces externos comprobados (C-02) y todos los `<Video>` verificados vía oEmbed con tabla en el PR.
+
+### G-43 · Más fuentes: México y mundo, con líneas editoriales distintas
+- **Estado:** pendiente · Claude
+- **Hecho cuando:** `fuentes.json` y `docs/FUENTES-NOTICIAS.md` suman una categoría `mexico-mundo` (política, economía y sociedad de México y del mundo) con al menos 10 fuentes en español de líneas editoriales distintas (medios nacionales de México de varias tendencias, públicos internacionales en español y al menos un verificador de datos). Cada feed se comprueba con `npm run noticias -- --sin-guardar` antes de agregarlo; nada de medios de pago con muro total ni sitios de clickbait. La tabla documenta la línea editorial de cada fuente citando una referencia pública, sin calificarla. Se descartan columnas y piezas de opinión (filtro por sección, URL o palabras como "opinión", "columna", "editorial").
+
+### G-44 · Contraste de fuentes por noticia
+- **Estado:** pendiente · Claude · depende de G-43
+- **Hecho cuando:** el recolector agrupa las notas que hablan del mismo hecho (misma ventana de 48 h, similitud de título y entidades) y cada grupo guarda, en un JSON validado con Zod:
+  - **Qué se sabe:** hechos en los que coinciden al menos dos fuentes, cada uno atribuido ("según A y B").
+  - **En qué difieren:** cifras, causas, versiones o contexto que cambian de una fuente a otra, con quién dice qué.
+  - **Qué no está confirmado:** lo que solo afirma una fuente o lo que las propias fuentes marcan como sin confirmar.
+  - **Cómo lo cuenta cada fuente:** una línea por fuente con su enlace.
+  - **Estado del contraste:** `coinciden`, `difieren`, `se contradicen` o `una sola fuente`. Que no haya conclusión es un resultado válido.
+  - **Para pensar:** una o dos preguntas abiertas que ayuden a Howard a revisar sus propios supuestos (por ejemplo, qué dato faltaría para decidir), sin sugerir respuesta.
+- El resumen lo hace Gemini (nivel gratis) con salida JSON estricta, en español, con estas reglas en el prompt y en una prueba: no toma partido, no usa adjetivos valorativos, atribuye cada afirmación, usa verbos neutros ("dijo", no "admitió" ni "reconoció"), no rellena huecos y da a cada versión un espacio proporcional. Sin llave de Gemini, el grupo se publica solo con "cómo lo cuenta cada fuente". Pruebas con fixtures que cubran coincidencia, contradicción y fuente única.
+
+### G-45 · Imágenes en las noticias
+- **Estado:** pendiente · Claude
+- **Hecho cuando:** cada nota guarda, si existe, la imagen que publica la propia fuente (`media:content`, `media:thumbnail`, `enclosure` de imagen o, como último recurso, `og:image` de la página con tiempo límite), con `imagen.url` (solo `https`, sin parámetros de rastreo), `imagen.alt` y `imagen.credito` (la fuente). No se descargan ni se guardan en el repo: se muestran enlazadas a su origen, con `loading="lazy"`, tamaño fijo y crédito visible; si falla, la tarjeta queda sin imagen. La CSP (`astro.config.mjs`) permite `img-src https:` solo para esto, con la decisión anotada en `docs/ARQUITECTURA.md`. El grupo de G-44 usa la imagen de la fuente con más detalle.
+
+### G-46 · Página de noticias con contraste e imágenes
+- **Estado:** pendiente · Claude · depende de G-44 y G-45
+- **Hecho cuando:** `/noticias` muestra cada grupo con su imagen y crédito, el estado del contraste como etiqueta discreta (sin colores que juzguen), "Qué se sabe", "En qué difieren", "Qué no está confirmado", las fuentes enlazadas y "Para pensar" plegable. Filtros por categoría. Sigue el diseño de `docs/DISENO.md` y del chat de diseño (G-41); el chat de diseño deja `/noticias` fuera de su grupo 5 para no chocar. Lighthouse ≥ 0.9 en `/noticias` con las imágenes.
+
+### G-47 · Enlaces externos inestables en la CI
+- **Estado:** en revisión · Claude
+- **Hecho cuando:** lychee reintenta y acepta respuestas temporales (429 y 503) y excluye con comentario los sitios oficiales que cortan conexiones automáticas (por ejemplo `indautor.gob.mx`), para que una caída momentánea de NIST o de un sitio de gobierno no tumbe la CI. #97, #100 y #102 vuelven a verde.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
@@ -290,5 +321,5 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 |---|---|---|
 | C-01 | Contenido FO18 · Ética profesional: casos reales de tecnología con decisiones que se eligen (`<Pregunta>`) y fuentes | pasa a Gemini como G-10 |
 | C-02 | Arreglar los enlaces rotos que reporte lychee | continua |
-| C-03 | Pruebas que falten en `src/lib/` | pendiente · depende de P-03 |
+| C-03 | Pruebas que falten en `src/lib/` | en revisión (gemini) |
 | C-04 | Revisar `alt` de imágenes, etiquetas de botones y orden de foco en todas las páginas | pendiente · depende de P-02 |

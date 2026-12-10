@@ -1,0 +1,91 @@
+---
+titulo: "Almacenamiento distribuido e IPFS (direccionamiento por contenido)"
+materia: FI42
+orden: 5
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar el direccionamiento por ubicación (URL/HTTP) del direccionamiento por contenido (CID en IPFS)."
+  - "Explicar cómo IPFS complementa registros distribuidos guardando archivos grandes fuera de la cadena (off-chain)."
+  - "Reconocer el rol del pinning para garantizar disponibilidad de archivos en IPFS."
+fuentes:
+  - titulo: "IPFS Documentation"
+    autor: "Protocol Labs / IPFS"
+    url: "https://docs.ipfs.tech/"
+---
+
+## Pedir un archivo por lo que ES, no por dónde está
+
+En la web clásica (HTTP), pides un archivo por su **ubicación** (`https://servidor.example/manual.pdf`). Si el servidor cierra o alguien reemplaza el PDF, el enlace se rompe o devuelve otro contenido.
+
+En **IPFS (InterPlanetary File System)** cada archivo se identifica por un **CID (Content Identifier)** derivado de su **hash criptográfico**. Si cambia un solo byte del archivo, su CID cambia completamente.
+
+## Uso conjunto con registros distribuidos
+
+Guardar archivos grandes (PDFs, imágenes) dentro de una blockchain es prohibitivamente caro e ineficiente. La arquitectura estándar guarda el archivo en **IPFS** (o almacenamiento de objetos) y registra únicamente su **hash/CID** pequeño para verificar integridad.
+
+- **Importante sobre persistencia:** IPFS no mantiene archivos mágicamente gratis para siempre; al menos un nodo (propio o servicio de *pinning*) debe fijar (*pin*) el CID para garantizar disponibilidad continua.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "En HTTP pides por ubicación (servidor y ruta); en IPFS pides por contenido mediante un CID derivado del hash del archivo",
+    "IPFS no usa hashes criptográficos",
+    "HTTP no puede transferir imágenes",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el direccionamiento por contenido permite verificar integridad automáticamente al recibir los datos.",
+    "Al contrario, los CIDs de IPFS se construyen sobre hashes criptográficos.",
+    "HTTP transfiere cualquier tipo de archivo sin problema.",
+  ]}
+>
+  ¿Cuál es la diferencia fundamental entre HTTP tradicional e IPFS?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque almacenar archivos grandes en cada nodo de una blockchain es muy costoso y lento; guardar solo el hash/CID verifica integridad con pocos bytes",
+    "Porque IPFS cifra automáticamente los archivos con contraseña",
+    "Porque una blockchain no puede almacenar texto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el patrón off-chain guarda el archivo en IPFS y ancla únicamente su identificador criptográfico.",
+    "IPFS no cifra automáticamente; si el archivo es privado debes cifrarlo antes de subirlo.",
+    "Las blockchains sí almacenan texto y bytes, pero en volúmenes muy pequeños.",
+  ]}
+>
+  ¿Por qué se suele almacenar el archivo en IPFS y guardar únicamente su CID en un registro distribuido?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Si ningún nodo fija (pin) el archivo, puede desaparecer de la red cuando las cachés locales se limpien",
+    "Los archivos se duplican infinitamente gratis para siempre sin ningún servidor",
+    "El archivo cambia de CID cada 24 horas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el pinning asegura que al menos un nodo conserve el contenido disponible.",
+    "Sin nodos que fijen el contenido, la red no garantiza disponibilidad perpetua.",
+    "El CID es determinista y solo cambia si cambia el contenido del archivo.",
+  ]}
+>
+  ¿Qué ocurre en IPFS si ningún nodo mantiene fijado (pinned) un archivo?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un CID en IPFS?", reverso: "Content Identifier: identificador único derivado del hash criptográfico del contenido del archivo." },
+  { frente: "¿Qué significa almacenar off-chain?", reverso: "Guardar archivos grandes fuera de la blockchain (por ejemplo, en IPFS) y registrar solo su hash para comprobar integridad." },
+  { frente: "¿Qué es el pinning en IPFS?", reverso: "Instruir a uno o más nodos a conservar un CID de forma persistente para que no se borre en la limpieza de caché." },
+  { frente: "¿IPFS hace privados tus archivos?", reverso: "No: cualquier persona que conozca el CID en la red pública puede pedirlo; cifra antes si es confidencial." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="IPFS" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://docs.ipfs.tech/">
+  Documentación oficial de IPFS (direccionamiento por contenido y pinning)
+</Recurso>

@@ -1,0 +1,93 @@
+---
+titulo: "Contratos electrónicos, mensajes de datos y firma electrónica"
+materia: FP38
+orden: 4
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar el principio de equivalencia funcional que da validez jurídica a los mensajes de datos."
+  - "Diferenciar firma electrónica simple frente a firma electrónica avanzada basada en certificados digitales (como la e.firma en México)."
+  - "Identificar qué evidencia técnica respalda un contrato aceptado en línea (clickwrap, sellos de tiempo y trazabilidad)."
+fuentes:
+  - titulo: "Servicio de Administración Tributaria — e.firma"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/sat"
+  - titulo: "PROFECO — Comercio electrónico"
+    autor: "Gobierno de México"
+    url: "https://www.gob.mx/profeco"
+---
+
+> **Aviso importante:** Material informativo con fines educativos; **no constituye asesoría legal**.
+
+## Por qué un contrato digital puede ser tan válido como el papel
+
+El derecho mercantil moderno (incluido el Código de Comercio en México) adopta el **principio de equivalencia funcional**: no se niegan efectos jurídicos a un acuerdo únicamente por constar en un **mensaje de datos**, siempre que la información sea atribuible, íntegra y accesible para consulta ulterior.
+
+## Firma electrónica simple frente a avanzada
+
+- **Firma electrónica simple:** evidencia básica de consentimiento (casilla *clickwrap* "Acepto los términos y condiciones" con registro de fecha, hora, versión exacta del texto y cuenta autenticada).
+- **Firma electrónica avanzada (como la `e.firma` del SAT o certificados emitidos por prestadores acreditados):** usa **criptografía de llave pública (PKI)** para vincular de manera única al firmante con su llave privada y detectar cualquier modificación posterior al documento, aportando mayor fuerza probatoria (no repudio).
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Que un mensaje de datos o contrato electrónico no pierde validez jurídica por estar en formato digital si garantiza integridad y consulta posterior",
+    "Que todos los sitios web deben usar el mismo lenguaje de programación",
+    "Que una contraseña equivale a una escritura notarial",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la equivalencia funcional equipara documentos electrónicos verificables con el soporte en papel en numerosos actos.",
+    "El principio es jurídico y tecnológicamente neutro.",
+    "Ciertos actos solemnes (como compraventa de inmuebles) siguen exigiendo formalidades ante notario.",
+  ]}
+>
+  ¿Qué establece el principio de equivalencia funcional en el comercio electrónico?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Se apoya en criptografía de llave pública y un certificado emitido por autoridad acreditada, vinculando al firmante y detectando cualquier alteración posterior del archivo",
+    "Es simplemente escribir tu nombre en cursiva en un correo",
+    "No utiliza ningún algoritmo criptográfico",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la firma electrónica avanzada (como la e.firma) ofrece integridad criptográfica y alto valor probatorio.",
+    "Escribir tu nombre en un correo es a lo sumo un indicio simple, no firma avanzada.",
+    "Su base técnica es justamente PKI y funciones hash.",
+  ]}
+>
+  ¿Qué distingue a una firma electrónica avanzada frente a una firma electrónica simple?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Clickwrap: presentar los términos claros antes de continuar y exigir una acción afirmativa explícita (casilla sin premarcar) guardando versión, fecha y cuenta",
+    "Browsewrap oculto: suponer que alguien aceptó un contrato solo por abrir la portada sin verlo",
+    "Cambiar los términos sin guardar historial de versiones",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el consentimiento expreso versionado ofrece evidencia clara y transparente tanto para el usuario como para el negocio.",
+    "Los acuerdos ocultos suelen considerarse débiles o inválidos frente a consumidores.",
+    "Sin historial de versiones no puedes probar qué texto aceptó el usuario en una fecha concreta.",
+  ]}
+>
+  ¿Qué diseño de interfaz produce evidencia más sólida de consentimiento en términos y condiciones en línea?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es la equivalencia funcional?", reverso: "Principio legal por el cual un mensaje de datos íntegro y consultable puede surtir los mismos efectos que un documento escrito." },
+  { frente: "¿Qué es el patrón clickwrap?", reverso: "Consentimiento afirmativo explícito del usuario (botón o casilla sin premarcar) vinculado a una versión fechada de los términos." },
+  { frente: "¿En qué se basa la firma electrónica avanzada?", reverso: "En criptografía asimétrica (PKI), certificados digitales y hashes para probar autoría e integridad." },
+  { frente: "¿Qué debes guardar al registrar aceptación de términos?", reverso: "Identificador del usuario, marca de tiempo UTC y la versión exacta (o hash) del texto aceptado." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Gobierno de México" gratis certificado="sin certificado" duracion="Portal oficial" idioma="español" url="https://www.gob.mx/sat">
+  Información oficial sobre e.firma y certificados digitales en el SAT
+</Recurso>

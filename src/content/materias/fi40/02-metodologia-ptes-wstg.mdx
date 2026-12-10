@@ -1,0 +1,116 @@
+---
+titulo: "Metodología de pruebas: PTES y OWASP WSTG"
+materia: FI40
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Ordenar las fases principales de una evaluación de seguridad según PTES."
+  - "Explicar cómo OWASP WSTG estructura la verificación de aplicaciones web."
+  - "Diferenciar evaluaciones de caja negra, caja gris y caja blanca según la información disponible."
+fuentes:
+  - titulo: "OWASP Web Security Testing Guide"
+    autor: "OWASP"
+    url: "https://owasp.org/projects/web-security-testing-guide"
+---
+
+## Por qué una metodología evita resultados improvisados
+
+Una prueba de seguridad profesional no consiste en "correr una herramienta al azar y ver qué sale". Seguir una metodología reproducible garantiza cobertura sistemática, trazabilidad y valor real para el equipo de ingeniería.
+
+## Fases generales de PTES (Penetration Testing Execution Standard)
+
+1. **Interacción previa:** definición de objetivos, alcance, permisos y logística.
+2. **Recolección de inteligencia:** entender la superficie expuesta con información pública y documentación del cliente.
+3. **Modelado de amenazas:** priorizar qué activos importan más y qué escenarios tienen mayor impacto.
+4. **Análisis de vulnerabilidades:** identificar debilidades de configuración, diseño o implementación.
+5. **Verificación controlada:** confirmar el impacto real sin causar daño operativo.
+6. **Reporte y remediación:** entregar hallazgos claros, priorizados y verificables tras corregir.
+
+## Caja negra, gris y blanca
+
+- **Caja negra:** sin información interna previa (simula a un observador externo, pero consume mucho tiempo descubriendo rutas).
+- **Caja gris:** con cuentas de prueba y documentación parcial; suele ofrecer la mejor relación costo-beneficio.
+- **Caja blanca:** con acceso al código fuente y arquitectura; permite detectar fallas profundas de autorización y lógica desde el origen.
+
+<Video youtube="3Kq1MIfTWCE" inicio="0:00" fin="7:00" titulo="Full Ethical Hacking Course - Network Penetration Testing for Beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Probar únicamente las fallas que el evaluador recuerda de memoria",
+    "Asegurar cobertura repetible, trazabilidad de lo probado y priorización enfocada en el riesgo real",
+    "Garantizar que la aplicación quede 100 % libre de cualquier defecto futuro",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Improvisar deja huecos importantes sin revisar.",
+    "Correcto: marcos como PTES y OWASP WSTG ordenan la evaluación y hacen comparable el resultado.",
+    "Ninguna prueba puntual garantiza ausencia eterna de fallas; la seguridad es un proceso continuo.",
+  ]}
+>
+  ¿Cuál es el propósito principal de seguir una metodología como PTES u OWASP WSTG?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Caja negra, porque nunca requiere leer código",
+    "Caja gris o caja blanca, porque contar con documentación, cuentas de prueba o código permite cubrir controles de acceso y lógica en menos tiempo",
+    "Ninguna, es mejor no informar al equipo de desarrollo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "En caja negra gran parte del tiempo se gasta en descubrimiento superficial.",
+    "Correcto: dar contexto (caja gris/blanca) maximiza la profundidad defensiva dentro del tiempo disponible.",
+    "La colaboración con desarrollo mejora la calidad de las correcciones.",
+  ]}
+>
+  ¿Qué enfoque suele encontrar más fallas de autorización y lógica de negocio en un plazo limitado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ejecutar pruebas destructivas primero y redactar el alcance al final",
+    "Interacción previa y alcance → recolección de información → modelado → análisis → verificación controlada → reporte",
+    "Entregar únicamente la salida cruda de un escáner automático",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Nunca se realizan pruebas sin interacción previa y alcance firmado.",
+    "Correcto: ese flujo asegura autorización, contexto, verificación de falsos positivos y remediación.",
+    "La salida cruda de un escáner contiene falsos positivos y no explica el impacto de negocio.",
+  ]}
+>
+  ¿Qué secuencia representa un flujo metodológico profesional de evaluación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una lista de comandos ofensivos para atacar servidores",
+    "Una guía abierta de verificación web organizada por categorías (autenticación, sesiones, autorización, validación, configuración)",
+    "Un antivirus comercial para Windows",
+  ]}
+  correcta={1}
+  explicacion={[
+    "OWASP WSTG es una guía de verificación defensiva y pruebas de seguridad web.",
+    "Correcto: ayuda a equipos de desarrollo y seguridad a revisar sistemáticamente cada control web.",
+    "No es un antivirus, sino documentación metodológica abierta.",
+  ]}
+>
+  ¿Qué es la guía OWASP WSTG?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué diferencia caja negra, gris y blanca?", reverso: "La cantidad de información interna compartida con el evaluador: ninguna (negra), parcial/cuentas (gris) o completa/código (blanca)." },
+  { frente: "¿Por qué no basta entregar la salida de un escáner?", reverso: "Incluye falsos positivos, omite fallas de lógica de negocio y no prioriza el riesgo real del sistema." },
+  { frente: "¿Qué es OWASP WSTG?", reverso: "Guía abierta de referencia para planear y ejecutar pruebas de seguridad en aplicaciones web." },
+  { frente: "¿Cuándo termina realmente una evaluación de seguridad?", reverso: "Tras el reporte, la corrección por el equipo y la re-verificación de que los hallazgos quedaron resueltos." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Guía de referencia" idioma="inglés" url="https://owasp.org/projects/web-security-testing-guide">
+  Categorías de verificación de OWASP WSTG
+</Recurso>

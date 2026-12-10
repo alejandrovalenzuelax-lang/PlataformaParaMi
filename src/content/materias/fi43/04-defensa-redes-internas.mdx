@@ -1,0 +1,91 @@
+---
+titulo: "Defensa de redes internas y directorios: mínimo privilegio y segmentación"
+materia: FI43
+orden: 4
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar por qué las redes corporativas planas facilitan el movimiento lateral tras un primer compromiso."
+  - "Aplicar principios de mínimo privilegio, separación de cuentas administrativas y MFA en directorios internos."
+  - "Identificar señales defensivas tempranas de movimiento lateral en registros de autenticación."
+fuentes:
+  - titulo: "MITRE ATT&CK — Lateral Movement & Mitigations"
+    autor: "MITRE"
+    url: "https://attack.mitre.org/"
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+## Asumir la brecha: contener antes de que se propague
+
+Una red corporativa no puede confiar solo en el perímetro ("duro por fuera, blando por dentro"). Si una sola laptop cae en un engaño, las defensas internas determinan si el incidente queda contenido en un equipo o afecta a toda la organización:
+
+1. **Segmentación interna:** las estaciones de trabajo no deben poder conectarse directamente por SSH/RDP a servidores de base de datos ni entre sí innecesariamente.
+2. **Separación de cuentas administrativas (*tiering*):** nadie navega internet ni lee correos con una cuenta de administrador de dominio; las tareas administrativas usan cuentas dedicadas protegidas con **MFA resistente a phishing**.
+3. **Mínimo privilegio y contraseñas locales únicas:** evitar reutilizar la misma contraseña de administrador local en todas las computadoras de la oficina.
+4. **Detección en registros:** vigilar inicios de sesión administrativos fuera de horario, fallos repetidos de autenticación y creación inesperada de cuentas privilegiadas.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Separar tareas diarias (cuenta estándar) de tareas administrativas (cuenta dedicada con MFA) y segmentar la red para impedir acceso directo desde estaciones hacia servidores críticos",
+    "Dar permisos de administrador de dominio a todos los empleados para evitar tickets de soporte",
+    "Usar la misma contraseña de administrador local en todas las laptops",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el mínimo privilegio y la segmentación frenan el movimiento lateral y acotan cualquier incidente.",
+    "Permisos globales en todos los equipos convierten cualquier phishing en compromiso total.",
+    "Reutilizar contraseñas locales permite comprometer toda la flota si se obtiene una sola.",
+  ]}
+>
+  ¿Qué combinación de controles frena de forma más efectiva el movimiento lateral dentro de una red corporativa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Confiar en que nadie dentro de la red interna es malicioso ni puede verse comprometido, permitiendo tráfico libre entre todos los equipos",
+    "Usar HTTPS en los sitios externos",
+    "Mantener respaldos fuera de sitio",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el enfoque moderno (Zero Trust / segmentación) verifica identidad y privilegio también dentro de la red interna.",
+    "HTTPS es una buena práctica que siempre debe mantenerse.",
+    "Los respaldos fuera de sitio son esenciales para continuidad.",
+  ]}
+>
+  ¿Cuál es la debilidad principal del modelo tradicional de seguridad "solo perimetral"?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Creación inesperada de cuentas privilegiadas, inicios de sesión administrativos en horarios inusuales o múltiples fallos de autenticación hacia distintos equipos",
+    "Un usuario abriendo el calendario interno a las 10:00 a. m.",
+    "Actualizaciones programadas del sistema en ventana de mantenimiento",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: esas anomalías en logs de directorio y autenticación son indicadores tempranos muy valiosos para el equipo defensivo.",
+    "Uso normal en horario laboral no constituye anomalía.",
+    "Las ventanas planificadas son actividad legítima esperada.",
+  ]}
+>
+  ¿Qué señal en los registros de un directorio interno amerita investigación defensiva inmediata?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el movimiento lateral?", reverso: "Desplazamiento de un atacante desde un equipo inicial comprometido hacia otros sistemas internos." },
+  { frente: "¿Por qué separar cuenta diaria y cuenta administrativa?", reverso: "Para que leer correo o navegar nunca exponga credenciales con privilegios elevados." },
+  { frente: "¿Qué propone el enfoque Zero Trust?", reverso: "Nunca confiar implícitamente por estar dentro de la red local: verificar identidad, dispositivo y mínimo privilegio siempre." },
+  { frente: "¿Por qué evitar contraseñas locales repetidas entre computadoras?", reverso: "Porque comprometer un solo equipo daría acceso inmediato a todos los demás." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="MITRE" gratis certificado="sin certificado" duracion="Marco defensivo" idioma="inglés" url="https://attack.mitre.org/">
+  Mitigaciones de movimiento lateral y privilegios en MITRE ATT&CK
+</Recurso>

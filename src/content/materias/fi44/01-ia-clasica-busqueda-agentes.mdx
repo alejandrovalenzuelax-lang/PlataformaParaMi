@@ -1,0 +1,87 @@
+---
+titulo: "IA clásica: búsqueda en grafos, agentes y representación del conocimiento"
+materia: FI44
+orden: 1
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar la IA simbólica/clásica (búsqueda y reglas) del aprendizaje automático basado en datos."
+  - "Comparar búsqueda en anchura (BFS), profundidad (DFS) y A* usando una heurística admisible."
+  - "Modelar un problema como un agente racional con estados, acciones, función de transición y costo."
+fuentes:
+  - titulo: "Machine Learning Crash Course"
+    autor: "Google Developers"
+    url: "https://developers.google.com/machine-learning/crash-course"
+---
+
+## No toda inteligencia artificial es una red neuronal
+
+Antes del aprendizaje profundo, la **IA clásica** resolvió planificación de rutas, juegos de tablero y asignación de horarios modelando el mundo como un **espacio de estados** y un **agente racional** que busca secuencias de acciones óptimas.
+
+- **Búsqueda no informada:** **BFS** (encuentra el camino con menos pasos, pero consume mucha memoria) y **DFS** (usa poca memoria, pero puede perderse en ramas largas sin garantizar optimalidad).
+- **Búsqueda informada (`A*`):** evalúa cada nodo con `f(n) = g(n) + h(n)` (costo real recorrido + heurística estimada al objetivo). Si la heurística nunca sobrestima el costo real (**admisible**), `A*` garantiza encontrar la ruta óptima.
+- **Representación del conocimiento:** reglas lógicas, grafos de conocimiento y árboles de decisión explícitos que son 100 % auditables.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Que nunca sobrestima el costo real restante hasta la meta, garantizando que A* encuentre una solución óptima",
+    "Que siempre devuelve un número negativo",
+    "Que ignora el costo acumulado g(n)",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una heurística admisible (como distancia en línea recta en un mapa) mantiene la optimalidad de A*.",
+    "Los costos y heurísticas en búsqueda de rutas son no negativos.",
+    "Ignorar g(n) convierte A* en búsqueda voraz, que ya no garantiza optimalidad.",
+  ]}
+>
+  ¿Qué significa que una heurística `h(n)` sea admisible en el algoritmo A*?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un problema determinista con reglas exactas y grafo de estados conocido (como ruta más corta en un mapa o planificación con restricciones)",
+    "Clasificar miles de fotografías médicas ruidosas sin reglas explícitas",
+    "Transcribir voz espontánea con distintos acentos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cuando el dominio tiene reglas exactas y metas bien definidas, los algoritmos clásicos de búsqueda y optimización son exactos, rápidos y explicables.",
+    "Visión por computadora con ruido es terreno natural del aprendizaje automático.",
+    "Reconocimiento de voz requiere modelos estadísticos/neuronales entrenados con datos.",
+  ]}
+>
+  ¿En qué problema suele ser mejor la IA clásica (búsqueda/optimización) que entrenar una red neuronal grande?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "BFS explora por niveles garantizando el camino con menos pasos cuando los costos son iguales; DFS profundiza una rama primero usando menos memoria",
+    "DFS siempre encuentra el camino más corto en cualquier grafo",
+    "BFS no puede usarse en grafos con ciclos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: BFS usa cola (FIFO) y DFS usa pila (LIFO), con compromisos opuestos entre memoria y optimalidad.",
+    "DFS no garantiza el camino más corto.",
+    "BFS maneja ciclos fácilmente llevando un conjunto de nodos visitados.",
+  ]}
+>
+  ¿Cuál es la diferencia práctica entre BFS y DFS al explorar un espacio de estados?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué evalúa A* en cada nodo?", reverso: "f(n) = g(n) + h(n): costo real acumulado más estimación heurística hasta la meta." },
+  { frente: "¿Cuándo es admisible una heurística?", reverso: "Cuando nunca sobrestima el costo real mínimo restante hasta el objetivo." },
+  { frente: "¿Qué compone un agente en IA clásica?", reverso: "Percepciones del entorno, estados, acciones posibles, modelo de transición y medida de desempeño." },
+  { frente: "¿Por qué la IA simbólica sigue vigente?", reverso: "Es exacta, determinista y completamente explicable en problemas con reglas y restricciones claras." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Google Developers" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://developers.google.com/machine-learning/crash-course">
+  Machine Learning Crash Course de Google
+</Recurso>

@@ -1,0 +1,88 @@
+---
+titulo: "Aprendizaje no supervisado: agrupamiento y reducción de dimensiones"
+materia: FI44
+orden: 4
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar problemas supervisados (con etiquetas) de no supervisados (descubrimiento de estructura)."
+  - "Explicar cómo funciona k-means y cuándo conviene DBSCAN frente a k-means."
+  - "Describir para qué sirve PCA (Análisis de Componentes Principales) al visualizar y comprimir datos."
+fuentes:
+  - titulo: "scikit-learn — Unsupervised Learning"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/"
+---
+
+## Encontrar patrones cuando nadie etiquetó los datos
+
+En muchos proyectos reales no tienes una columna `etiqueta`. El **aprendizaje no supervisado** busca estructura oculta en los propios datos:
+
+- **Agrupamiento (*clustering*):**
+  - **k-Means:** reparte los puntos en `k` grupos esféricos minimizando la distancia a cada centroide. Rápido y escalable, pero exige elegir `k` de antemano (método del codo o coeficiente de silueta) y escalar variables.
+  - **DBSCAN:** agrupa regiones densas de forma arbitraria y etiqueta automáticamente puntos aislados como ruido/anomalías sin fijar `k`.
+- **Reducción de dimensiones (PCA):** proyecta decenas de columnas correlacionadas en unos pocos **componentes principales** ortogonales que conservan la mayor varianza posible, útil para visualizar en 2D/3D y reducir ruido.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "En supervisado existen etiquetas objetivo conocidas; en no supervisado se busca estructura, grupos o compresión sin etiquetas previas",
+    "En no supervisado no se usan datos",
+    "El aprendizaje no supervisado no funciona con números",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: segmentación de clientes, detección de anomalías y PCA operan sin columna objetivo etiquetada.",
+    "Todo ML depende de datos.",
+    "El aprendizaje no supervisado opera principalmente sobre vectores numéricos.",
+  ]}
+>
+  ¿Cuál es la diferencia esencial entre aprendizaje supervisado y no supervisado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "DBSCAN, porque detecta grupos de forma arbitraria y separa automáticamente puntos aislados como ruido",
+    "Regresión lineal simple",
+    "k-Means con k = 1",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: DBSCAN no asume grupos esféricos ni te obliga a adivinar el número exacto de clústeres de entrada.",
+    "La regresión lineal es supervisada y predice un número continuo.",
+    "k = 1 mete todos los puntos en un único grupo.",
+  ]}
+>
+  ¿Qué algoritmo de agrupamiento maneja mejor grupos con formas irregulares y valores atípicos (ruido)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Comprimir variables correlacionadas en menos dimensiones que retienen la mayor parte de la varianza, facilitando visualización y reduciendo ruido",
+    "Generar etiquetas falsas para entrenar clasificadores",
+    "Cifrar la base de datos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: PCA encuentra ejes ortogonales de máxima varianza tras estandarizar las variables.",
+    "PCA no crea etiquetas de clase.",
+    "PCA es una transformación lineal, no cifrado.",
+  ]}
+>
+  ¿Cuál es el propósito principal de PCA (Análisis de Componentes Principales)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué requiere k-Means antes de ejecutarse?", reverso: "Elegir el número de grupos k y escalar las variables numéricas." },
+  { frente: "¿Qué ventaja tiene DBSCAN sobre k-Means?", reverso: "Descubre formas no esféricas y marca automáticamente puntos atípicos como ruido." },
+  { frente: "¿Qué mide el coeficiente de silueta?", reverso: "Qué tan bien cohesionados están los puntos dentro de su grupo frente al grupo vecino más cercano." },
+  { frente: "¿Qué hace PCA?", reverso: "Reduce dimensionalidad proyectando los datos sobre los ejes ortogonales de mayor varianza." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="scikit-learn" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://scikit-learn.org/stable/">
+  Agrupamiento (Clustering) y PCA en scikit-learn
+</Recurso>

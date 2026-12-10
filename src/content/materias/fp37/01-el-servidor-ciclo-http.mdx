@@ -1,0 +1,118 @@
+---
+titulo: "El servidor: Node.js, Python y el ciclo petición-respuesta"
+materia: FP37
+orden: 1
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Seguir paso a paso el ciclo petición-respuesta desde que llega un paquete HTTP hasta que se devuelve JSON."
+  - "Explicar el papel del middleware para registros, autenticación, parseo y manejo centralizado de errores."
+  - "Comparar cuándo conviene Node.js/TypeScript frente a Python/FastAPI para un servicio backend."
+fuentes:
+  - titulo: "Express — Web Framework for Node.js"
+    autor: "OpenJS Foundation"
+    url: "https://expressjs.com/"
+  - titulo: "FastAPI Documentation"
+    autor: "Sebastián Ramírez"
+    url: "https://fastapi.tiangolo.com/"
+---
+
+## Qué ocurre en el servidor cuando tu frontend llama a `fetch`
+
+En el navegador todo corre en el dispositivo del usuario. En el **backend**, un proceso de servidor escucha un puerto TCP, recibe peticiones HTTP concurrentes, ejecuta lógica de negocio con reglas que el cliente no puede alterar, consulta la base de datos y devuelve una respuesta estructurada.
+
+## Anatomía de una petición en el servidor
+
+1. **Enrutamiento:** decide qué controlador atiende `GET /api/pedidos` o `POST /api/pedidos`.
+2. **Middlewares:** funciones encadenadas que corren antes o después del controlador (identificador de petición `requestId`, CORS, límite de tamaño de cuerpo, autenticación y manejo de errores).
+3. **Controlador y servicio:** valida la entrada, llama a la capa de lógica/base de datos y responde con código de estado y JSON limpio.
+
+## Node.js (TypeScript) frente a Python (FastAPI)
+
+- **Node.js + TypeScript:** comparte tipos y esquemas (como Zod) con el frontend en React/Astro y brilla en aplicaciones con mucha entrada/salida concurrente.
+- **Python + FastAPI:** ofrece validación automática con Pydantic, documentación OpenAPI generada al vuelo e integración natural con librerías de ciencia de datos y machine learning.
+
+<Video youtube="Oe421EPjeBE" inicio="0:00" fin="6:30" titulo="Node.js and Express.js - Full Course" canal="freeCodeCamp.org (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Validar contraseñas y permisos únicamente en el navegador para ahorrar CPU del servidor",
+    "Imponer reglas de negocio, autenticación, autorización y acceso a la base de datos en un entorno que el usuario no puede manipular",
+    "Renderizar animaciones CSS a 60 cuadros por segundo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Todo lo que corre en el navegador puede ser inspeccionado o modificado por el usuario.",
+    "Correcto: el backend es el límite de confianza que protege datos, permisos y reglas del negocio.",
+    "Las animaciones visuales pertenecen al frontend.",
+  ]}
+>
+  ¿Cuál es la responsabilidad insustituible del backend en una aplicación web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una función que se ejecuta en el flujo petición-respuesta para tareas transversales como logging, autenticación o manejo de errores",
+    "Un tipo de base de datos relacional",
+    "Una hoja de estilos exclusiva del servidor",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: los middlewares evitan duplicar código de seguridad, trazabilidad y parseo en cada ruta.",
+    "No es una base de datos, sino una capa intermedia en el pipeline HTTP.",
+    "El servidor no usa middlewares para estilos visuales.",
+  ]}
+>
+  ¿Qué es un middleware en frameworks como Express o FastAPI?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Devolver el stack trace completo y el texto exacto del error SQL al cliente",
+    "Registrar el detalle técnico internamente con un requestId y devolver al cliente un mensaje genérico con el código HTTP adecuado",
+    "Responder siempre 200 OK con un texto vacío",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Mostrar trazas internas o errores SQL filtra estructura interna del servidor y tablas.",
+    "Correcto: facilita depurar en los logs del servidor sin exponer detalles sensibles al exterior.",
+    "Devolver 200 OK ante un error oculta el fallo y rompe clientes e integraciones.",
+  ]}
+>
+  ¿Cómo debe manejar un middleware centralizado un error inesperado en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Solo por moda del lenguaje",
+    "Según ecosistema del equipo, necesidades del dominio (por ejemplo, compartir TypeScript con el frontend o integrar ML en Python) y madurez de librerías",
+    "Porque Node.js no puede conectarse a PostgreSQL",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Elegir por moda genera deuda técnica innecesaria.",
+    "Correcto: ambos stacks son sólidos; la decisión se basa en el dominio y capacidades del equipo.",
+    "Tanto Node.js como Python se conectan perfectamente a PostgreSQL y SQLite.",
+  ]}
+>
+  ¿Qué criterio técnico conviene usar al elegir entre Node.js/TypeScript y Python/FastAPI para una API?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el ciclo petición-respuesta?", reverso: "El flujo desde que el servidor recibe una petición HTTP, pasa por middlewares y controlador, consulta datos y envía la respuesta." },
+  { frente: "¿Para qué sirve un requestId?", reverso: "Identificador único por petición que permite correlacionar todos los registros (logs) de un mismo fallo." },
+  { frente: "¿Por qué nunca filtrar stack traces en producción?", reverso: "Revelan rutas de archivos, versiones de librerías y estructura interna útil para atacantes." },
+  { frente: "¿Qué ventaja tiene TypeScript + Zod en Node.js?", reverso: "Permite validar en tiempo de ejecución y compartir contratos tipados con el frontend." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="FastAPI" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://fastapi.tiangolo.com/">
+  Documentación y tutorial oficial de FastAPI
+</Recurso>
+<Recurso tipo="modulo" proveedor="OpenJS Foundation" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://expressjs.com/">
+  Guía oficial de Express.js
+</Recurso>

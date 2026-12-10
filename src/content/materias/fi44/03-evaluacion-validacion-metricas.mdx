@@ -1,0 +1,93 @@
+---
+titulo: "Evaluación rigurosa: validación cruzada, fuga de datos y métricas"
+materia: FI44
+orden: 3
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Prevenir la fuga de datos (data leakage) encapsulando preprocesamiento y modelo dentro de un Pipeline."
+  - "Elegir entre exactitud, precisión, exhaustividad y F1 cuando las clases están desbalanceadas."
+  - "Usar validación cruzada (k-fold) para estimar el desempeño real sin quemar el conjunto de prueba."
+fuentes:
+  - titulo: "scikit-learn — Model Evaluation"
+    autor: "scikit-learn developers"
+    url: "https://scikit-learn.org/stable/"
+---
+
+import MatrizConfusion from '../../../componentes/interactivos/matriz-confusion/MatrizConfusion';
+
+## Un 99 % de exactitud puede ser un modelo completamente inútil
+
+Si solo el 1 % de las transacciones son fraudulentas, un modelo tonto que siempre responde "no hay fraude" obtiene **99 % de exactitud** y **0 % de utilidad**. Por eso en problemas desbalanceados analizamos la **matriz de confusión**, la **precisión**, la **exhaustividad (*recall*)** y el **F1**.
+
+<MatrizConfusion client:visible />
+
+## El enemigo silencioso: fuga de datos (*data leakage*)
+
+Si calculas la media y desviación estándar sobre *todo* el dataset antes de separar entrenamiento y prueba, filtraste información del futuro al entrenamiento. La regla de oro en `scikit-learn`: **separa primero (`train`/`test`) y mete todo el preprocesamiento dentro de un `Pipeline`**.
+
+<Video youtube="7eh4d6sabA0" inicio="0:00" fin="6:00" titulo="Evaluación y pipelines en Python ML" canal="Programming with Mosh (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Porque predecir siempre la clase mayoritaria logra una exactitud altísima sin detectar un solo caso positivo real",
+    "Porque la exactitud no puede calcularse en Python",
+    "Porque requiere demasiada memoria RAM",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: con clases desbalanceadas debes mirar precisión, exhaustividad (recall), F1 y matriz de confusión.",
+    "La exactitud es trivial de calcular, pero engañosa bajo desbalance.",
+    "No tiene relación con memoria.",
+  ]}
+>
+  ¿Por qué la exactitud (accuracy) es engañosa en problemas con clases muy desbalanceadas como fraude o detección de fallas raras?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Normalizar todo el conjunto de datos antes de hacer el split de entrenamiento y prueba",
+    "Separar primero entrenamiento y prueba, y ajustar escaladores e imputadores exclusivamente sobre entrenamiento dentro de un Pipeline",
+    "Usar el conjunto de prueba para ajustar hiperparámetros 50 veces",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Normalizar antes del split filtra estadísticas de prueba hacia el entrenamiento (data leakage).",
+    "Correcto: el Pipeline de scikit-learn asegura que cada pliegue de validación ajuste sus transformaciones sin ver datos de validación ni prueba.",
+    "Ajustar hiperparámetros mirando el conjunto de prueba invalida la evaluación final.",
+  ]}
+>
+  ¿Cuál es la forma correcta de evitar fuga de datos (data leakage)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Exhaustividad (recall), para no dejar pasar enfermos reales sin atención, vigilando también la precisión para no saturar el hospital",
+    "Solo exactitud global",
+    "Número de líneas de código del modelo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cuando el falso negativo es muy costoso (tamizaje médico o alertas críticas), priorizas recall balanceado con precisión.",
+    "La exactitud global ignora la asimetría entre falsos positivos y falsos negativos.",
+    "El tamaño del código no mide calidad predictiva.",
+  ]}
+>
+  En un sistema de tamizaje médico preliminar donde un falso negativo es mucho más grave que un falso positivo, ¿qué métrica priorizas?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es la fuga de datos (data leakage)?", reverso: "Usar información del conjunto de prueba o del futuro durante entrenamiento/preprocesamiento, inflando falsamente las métricas." },
+  { frente: "¿Para qué sirve un Pipeline en scikit-learn?", reverso: "Encadena preprocesamiento y modelo para ajustar transformaciones solo con entrenamiento en cada pliegue." },
+  { frente: "¿Qué mide la validación cruzada k-fold?", reverso: "Divide entrenamiento en k particiones para estimar estabilidad y desempeño sin tocar el conjunto de prueba final." },
+  { frente: "¿Cuándo guardar intacto el conjunto de prueba?", reverso: "Siempre: se consulta una sola vez al final para reportar el desempeño honesto del modelo elegido." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="scikit-learn" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://scikit-learn.org/stable/">
+  Pipelines, validación cruzada y métricas en scikit-learn
+</Recurso>

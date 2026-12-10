@@ -73,4 +73,15 @@ describe('respaldo', () => {
     };
     expect(() => leerRespaldo(JSON.stringify(invalido))).toThrow('formato válido');
   });
+
+  test('tolera respaldo vacío válido y rechaza JSON truncado o fechas dañadas', () => {
+    const vacio = armarRespaldo({}, {}, ahora);
+    const leido = leerRespaldo(JSON.stringify(vacio));
+    expect(leido.datos).toEqual({});
+    expect(leido.preferencias).toEqual({});
+
+    expect(() => leerRespaldo('{"formato":"plataforma-para-mi","version":1')).toThrow('JSON válido');
+    expect(() => leerRespaldo('')).toThrow('JSON válido');
+    expect(() => leerRespaldo('null')).toThrow('no es un respaldo');
+  });
 });

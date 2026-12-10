@@ -1,0 +1,107 @@
+---
+titulo: "Requisitos de seguridad y activos críticos del cliente"
+materia: FI45
+orden: 1
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Traducir objetivos de negocio de un cliente en requisitos de seguridad verificables desde el inicio del proyecto."
+  - "Clasificar activos críticos según su sensibilidad e impacto en confidencialidad, integridad y disponibilidad (CIA)."
+  - "Definir el alcance del proyecto puente fullstack + seguridad sobre una aplicación propia."
+fuentes:
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+  - titulo: "OWASP Cheat Sheet Series"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## La seguridad empieza en el documento de requisitos
+
+Este taller integra todo lo aprendido en desarrollo web/backend (FP26, FP31, FP32, FP37) y ciberseguridad defensiva (FP28, FP36, FI40, FI43) sobre una **aplicación propia** (el proyecto puente [app endurecida](/ruta/proyectos/app-endurecida/)).
+
+Antes de tocar una sola línea de código, se documentan tres piezas para el cliente:
+1. **Inventario de activos críticos:** cuentas de usuario, datos personales, transacciones/pedidos, llaves de API y disponibilidad del servicio.
+2. **Requisitos de seguridad comprobables:** no basta decir "que sea seguro"; se escribe *"toda contraseña se almacena con Argon2id, toda ruta privada verifica pertenencia del recurso, la CSP bloquea scripts en línea y la CI falla si Gitleaks detecta un secreto"*.
+3. **Límites de confianza y supuestos:** qué está bajo tu control (frontend, API, base de datos) y qué depende de terceros (hosting, pasarela de pago, DNS).
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "'La aplicación debe ser 100 % inhackeable'",
+    "'Toda petición a /api/pedidos/:id verifica sesión válida y pertenencia del recurso, con prueba automatizada que confirma 403 ante otro usuario'",
+    "'Poner seguridad al final si sobra tiempo'",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Es una frase vaga e imposible de verificar o garantizar.",
+    "Correcto: es un requisito concreto, medible y comprobable automáticamente en la CI.",
+    "Agregar seguridad al final suele exigir rediseños costosos.",
+  ]}
+>
+  ¿Cuál es un requisito de seguridad bien redactado para un proyecto con un cliente real?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Identificar activos críticos (datos, credenciales, flujos de pago) y evaluar el impacto de negocio si se comprometiera su confidencialidad, integridad o disponibilidad",
+    "Elegir primero el color del logotipo",
+    "Desactivar los registros de servidor",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: priorizar activos por impacto de negocio asegura enfocar el esfuerzo donde más importa.",
+    "La identidad visual no define el perfil de riesgo.",
+    "Los logs son necesarios para detección y auditoría.",
+  ]}
+>
+  ¿Cuál es el primer paso al levantar requisitos de seguridad para una organización?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Separar qué responsabilidades de seguridad asume tu aplicación (código, permisos, validación) y cuáles asume el proveedor de infraestructura (hardware físico, red base)",
+    "Asumir que la nube protege automáticamente los bugs de tu código",
+    "Entregar las contraseñas de producción en un correo sin cifrar",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el modelo de responsabilidad compartida evita huecos donde nadie se hace cargo de un control.",
+    "El proveedor de nube nunca corrige SQL injection ni control de acceso roto en tu aplicación.",
+    "Nunca se envían secretos en claro por correo.",
+  ]}
+>
+  ¿Por qué se documentan los límites de responsabilidad compartida con el cliente y proveedores?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una aplicación propia controlada (frontend + API + base de datos) donde aplicas modelado de amenazas, controles en código, CI y reporte formal",
+    "El servidor de producción de un tercero sin autorización",
+    "Un documento teórico sin código ni pruebas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: construir y endurecer tu propia aplicación demuestra dominio real fullstack + seguridad para tu portafolio.",
+    "Nunca se auditan sistemas ajenos sin permiso escrito.",
+    "El taller exige controles verificables en código y pruebas, no solo teoría.",
+  ]}
+>
+  ¿Sobre qué sistema se construye el proyecto puente de este taller (FI45)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué hace verificable a un requisito de seguridad?", reverso: "Que puede comprobarse mediante una prueba automatizada, inspección de configuración o auditoría objetiva." },
+  { frente: "¿Qué es el modelo de responsabilidad compartida?", reverso: "División clara entre controles que opera el proveedor de nube y controles que debe asegurar tu aplicación." },
+  { frente: "¿Qué activos suelen ser prioritarios en una app web?", reverso: "Credenciales, sesiones, datos personales, integridad de transacciones y disponibilidad del servicio." },
+  { frente: "¿Por qué definir requisitos de seguridad antes de programar?", reverso: "Porque evita parches frágiles tardíos y guía arquitectura, esquema de BD y pruebas desde el día 1." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco oficial" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  Funciones Gobernar e Identificar en el NIST Cybersecurity Framework
+</Recurso>

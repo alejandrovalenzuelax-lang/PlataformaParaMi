@@ -1,0 +1,107 @@
+---
+titulo: "Mecanismos de consenso: prueba de trabajo, participación y BFT"
+materia: FI42
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar el problema del consenso distribuido cuando algunos nodos pueden fallar o actuar con malicia (tolerancia bizantina)."
+  - "Comparar prueba de trabajo (PoW), prueba de participación (PoS) y consenso BFT clásico."
+  - "Evaluar el consumo energético, la finalidad y el modelo de seguridad de cada mecanismo."
+fuentes:
+  - titulo: "Consensus Mechanisms"
+    autor: "Ethereum.org"
+    url: "https://ethereum.org/en/developers/docs/"
+---
+
+## Cómo se ponen de acuerdo miles de máquinas sin un jefe
+
+Si varias organizaciones o nodos independientes mantienen una copia del registro, ¿quién decide cuál es el siguiente bloque válido si llegan dos versiones casi al mismo tiempo? Ese es el **problema del consenso** y, cuando además existen participantes que pueden mentir o comportarse arbitrariamente, se conoce como **tolerancia a fallos bizantinos (BFT)**.
+
+## Tres familias principales de consenso
+
+1. **Prueba de trabajo (PoW):** los nodos prueban millones de *nonces* hasta hallar un hash por debajo de un objetivo (como buscar prefijo `"00"` en el simulador, pero con muchos más ceros). Es muy fácil de verificar y muy costoso de reescribir, pero consume gran cantidad de electricidad.
+2. **Prueba de participación (PoS):** los validadores bloquean un depósito en garantía y son elegidos para proponer y atestiguar bloques; si hacen trampa (firmar dos bloques contradictorios), pierden parte de su garantía (*slashing*). Reduce el consumo energético en más de 99 % frente a PoW.
+3. **BFT en redes permisionadas (PBFT, Raft/Tendermint):** útil cuando el conjunto de validadores es pequeño y conocido (por ejemplo, consorcios); logra finalidad inmediata en segundos.
+
+<Video youtube="bBC-nXj3Ng4" inicio="0:00" fin="6:30" titulo="But how does bitcoin actually work? (mecanismo de hash y consenso)" canal="3Blue1Brown (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Que la red pueda alcanzar acuerdos correctos incluso si una fracción de los nodos falla o envía mensajes maliciosos/contradictorios",
+    "Que la red no necesite internet",
+    "Que todos los nodos pertenezcan a una misma computadora",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: tolerar fallos bizantinos implica resistir tanto caídas como nodos deshonestos.",
+    "Toda red distribuida depende de comunicaciones.",
+    "Una sola computadora no es un sistema distribuido.",
+  ]}
+>
+  ¿Qué significa que un protocolo sea tolerante a fallos bizantinos (BFT)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que es muy costoso encontrar el nonce válido, pero cualquier nodo puede verificar en una sola operación hash si cumple la dificultad",
+    "Que nadie puede verificar si un bloque es válido",
+    "Que no consume energía eléctrica",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la asimetría entre dificultad de minado y rapidez de verificación es la base de PoW.",
+    "La verificación de un hash es instantánea para cualquier nodo.",
+    "Al contrario, PoW tiene un consumo eléctrico elevado.",
+  ]}
+>
+  ¿Cuál es la propiedad clave de la prueba de trabajo (PoW)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Sustituye la competencia de fuerza bruta por validadores con garantía económica y penalización (slashing), reduciendo drásticamente el consumo energético",
+    "Elimina por completo las firmas digitales",
+    "Permite modificar bloques antiguos libremente",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: PoS evita el gasto eléctrico masivo de minado manteniendo incentivos contra comportamiento deshonesto.",
+    "PoS depende intensivamente de firmas criptográficas de los validadores.",
+    "La integridad histórica de la cadena se mantiene.",
+  ]}
+>
+  ¿Cómo se diferencia la prueba de participación (PoS) frente a la prueba de trabajo (PoW)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que una vez confirmado un bloque, ya no puede revertirse sin romper las garantías del protocolo",
+    "Que el servidor se apaga al final del día",
+    "Que solo acepta 10 bloques en toda su historia",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la finalidad mide la certeza de que un bloque confirmado quedó asentado definitivamente.",
+    "No se refiere a apagar servidores.",
+    "Las cadenas crecen continuamente.",
+  ]}
+>
+  ¿Qué significa el concepto de "finalidad" en un mecanismo de consenso?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un fallo bizantino?", reverso: "Un nodo que no solo se cae, sino que puede mentir o enviar datos distintos a distintos pares." },
+  { frente: "¿Qué es el slashing en PoS?", reverso: "Penalización económica automática contra un validador que firma bloques contradictorios o incumple las reglas." },
+  { frente: "¿Qué asimetría define a PoW?", reverso: "Es caro encontrar un nonce que cumpla la dificultad, pero instantáneo verificarlo." },
+  { frente: "¿Cuándo se usan algoritmos BFT clásicos?", reverso: "En redes con un conjunto conocido y acotado de validadores que necesitan finalidad rápida." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Ethereum.org" gratis certificado="sin certificado" duracion="Documentación técnica" idioma="inglés" url="https://ethereum.org/en/developers/docs/">
+  Guía de mecanismos de consenso en Ethereum.org
+</Recurso>

@@ -1,0 +1,111 @@
+---
+titulo: "Virtualización, hipervisores y almacenamiento en red"
+materia: FI41
+orden: 3
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar hipervisores tipo 1 (bare-metal) de tipo 2 y compararlos frente a contenedores."
+  - "Distinguir almacenamiento de bloques (SAN/iSCSI), archivos (NAS/NFS/SMB) y objetos."
+  - "Explicar cómo el almacenamiento compartido habilita la migración en vivo entre nodos físicos."
+fuentes:
+  - titulo: "Docker — Get Started"
+    autor: "Docker"
+    url: "https://docs.docker.com/learn/"
+---
+
+## Multiplicar un servidor físico sin perder aislamiento
+
+Ejecutar un solo servicio por servidor físico desperdicia CPU y RAM. La **virtualización** divide un servidor potente en múltiples máquinas virtuales (VM) aisladas mediante un **hipervisor**:
+
+- **Hipervisor Tipo 1 (*bare-metal*, ej. KVM/Proxmox, ESXi):** corre directamente sobre el hardware; es el estándar en centros de datos y nubes públicas.
+- **Hipervisor Tipo 2 (ej. VirtualBox):** corre como programa sobre un sistema operativo anfitrión; útil para laboratorios locales.
+- **Contenedores:** comparten el núcleo del sistema operativo anfitrión aislando procesos, red y sistema de archivos con *namespaces* y *cgroups*; arrancan en milisegundos con mucho menor consumo de RAM.
+
+## Almacenamiento en red
+
+- **NAS (archivos, NFS/SMB):** carpetas compartidas por red.
+- **SAN / bloques (iSCSI, Fibre Channel):** discos virtuales de baja latencia montados como si fueran locales; ideales para bases de datos y discos de VMs que necesitan **migración en vivo** si un servidor físico requiere mantenimiento.
+- **Almacenamiento de objetos (tipo S3):** blobs inmutables accesibles por HTTP para respaldos, imágenes y archivos estáticos.
+
+<Video youtube="IPvYjXCsTg8" inicio="6:00" fin="11:00" titulo="Infraestructura, virtualización y redes" canal="Kunal Kushwaha (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Tipo 1 (bare-metal) porque corre directamente sobre el hardware con menor sobrecarga y mejor aislamiento",
+    "Tipo 2 porque depende de un escritorio gráfico Windows o macOS",
+    "Ninguno, es mejor no virtualizar",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: KVM, Proxmox o ESXi corren directo sobre el servidor físico para máximo rendimiento y control.",
+    "Los hipervisores tipo 2 son para desarrollo o estudio en laptops, no para centros de datos.",
+    "La virtualización optimiza hardware, aislamiento y recuperación ante fallos.",
+  ]}
+>
+  ¿Qué tipo de hipervisor se utiliza en servidores de producción dentro de un centro de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cada contenedor incluye un sistema operativo completo con su propio núcleo independiente",
+    "Los contenedores comparten el núcleo del sistema operativo anfitrión usando namespaces y cgroups, arrancando mucho más rápido",
+    "Los contenedores no pueden conectarse a una red TCP/IP",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso describe a una máquina virtual tradicional, no a un contenedor.",
+    "Correcto: compartir el núcleo reduce drásticamente memoria y tiempo de arranque.",
+    "Los contenedores tienen interfaces y redes virtuales completas.",
+  ]}
+>
+  ¿Cuál es la diferencia técnica clave entre un contenedor y una máquina virtual?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permite mover una máquina virtual a otro nodo físico (migración en vivo) sin perder sus discos si un servidor falla o entra a mantenimiento",
+    "Hace innecesario realizar respaldos",
+    "Elimina la latencia de red a cero",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: desacoplar el cómputo del almacenamiento habilita alta disponibilidad y mantenimiento sin caída.",
+    "El almacenamiento compartido protege contra falla de un nodo de cómputo, nunca sustituye los respaldos.",
+    "Siempre existe latencia física en la red de almacenamiento.",
+  ]}
+>
+  ¿Qué ventaja ofrece almacenar los discos de las máquinas virtuales en almacenamiento compartido (SAN/NAS) en lugar del disco local de un solo servidor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Almacenamiento de objetos (tipo S3) por su durabilidad, versionado y acceso HTTP económico",
+    "Memoria RAM volátil del switch",
+    "Un solo disco USB conectado al escritorio",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el almacenamiento de objetos está diseñado para grandes volúmenes de archivos estáticos y respaldos.",
+    "La RAM se borra al apagar y no es almacenamiento de archivos.",
+    "Un disco USB único es un punto único de fallo sin redundancia.",
+  ]}
+>
+  ¿Qué modelo de almacenamiento encaja mejor para guardar miles de imágenes optimizadas y respaldos cifrados?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un hipervisor tipo 1?", reverso: "Software que corre directo sobre el hardware (KVM, ESXi) para ejecutar máquinas virtuales en producción." },
+  { frente: "¿En qué se diferencian SAN, NAS y objetos?", reverso: "SAN expone bloques (discos), NAS expone archivos/carpetas (NFS/SMB) y objetos expone blobs por HTTP (tipo S3)." },
+  { frente: "¿Qué habilita la migración en vivo?", reverso: "Mover una VM encendida a otro servidor físico cuando ambos acceden al mismo almacenamiento compartido." },
+  { frente: "¿Por qué los contenedores consumen menos RAM que las VMs?", reverso: "Porque comparten el núcleo del host en vez de arrancar un sistema operativo completo por instancia." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Docker" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://docs.docker.com/learn/">
+  Conceptos de contenedores y aislamiento en Docker
+</Recurso>
