@@ -1,0 +1,39 @@
+---
+titulo: "Cloud computing"
+materia: FP33
+temario:
+  - "Modelos: IaaS, PaaS, SaaS, serverless; nube pública, privada e híbrida"
+  - "Cómputo: máquinas virtuales, contenedores (Docker) y escalado"
+  - "Redes en la nube: redes virtuales, balanceadores, DNS y CDN"
+  - "Almacenamiento y bases: objetos, bloques y bases administradas"
+  - "Infraestructura como código: Terraform y CI/CD"
+  - "Seguridad y costos: IAM, responsabilidad compartida y niveles gratuitos"
+---
+
+Temario propuesto del Bloque 3. Bases recomendadas antes: FP27 unidad 8, FP30 (procesos y contenedores), redes y Linux. Usa el despliegue real de esta plataforma (Cloudflare Pages y GitHub Actions) como caso práctico.
+
+## Proyecto final · Despliegue en nivel gratuito con IaC y CI/CD
+
+### Paso a paso
+
+Objetivo: empaquetar una aplicación con contenedor y almacenamiento/base de datos dentro de niveles gratuitos verificados, automatizada con infraestructura como código y pipeline de CI.
+
+1. **Empaquetado reproducible:** crea un `Dockerfile` ligero (usuario no root, capas optimizadas para caché) y valida que la app corre igual en local con variables de entorno.
+2. **Definición de infraestructura como código:** describe los recursos en archivos declarativos (Terraform o equivalente) y ejecuta `plan` antes de `apply` sin incluir secretos en Git.
+3. **Pipeline de CI/CD en GitHub Actions:** configura un workflow con mínimo privilegio (`permissions: {}`) que ejecute pruebas, compilación y escaneo de secretos en cada PR.
+4. **Red, HTTPS y almacenamiento:** despliega detrás de HTTPS/CDN y asegura que ninguna base de datos quede expuesta públicamente sin autenticación.
+5. **Control de costos y seguridad:** documenta en el README las cuotas gratuitas vigentes (con fecha y enlace oficial), alertas de presupuesto y roles IAM con mínimo privilegio.
+
+### Criterios de evaluación
+
+| Criterio | Peso | Qué se verifica |
+|---|---|---|
+| Contenedor limpio y seguro | 20 % | `Dockerfile` reproducible, imagen ligera y ejecución con usuario no root |
+| Infraestructura como código | 25 % | Archivos versionados con salida de `plan` documentada y sin secretos |
+| CI/CD con mínimo privilegio | 20 % | Workflow automático en verde con permisos acotados y chequeo de secretos |
+| Red y almacenamiento seguros | 20 % | HTTPS activo, secretos en bóveda/entorno y base aislada |
+| Control de costos y cuotas | 15 % | Tabla de límites gratuitos fechada con enlaces oficiales y alertas activas |
+
+## Banco de repaso
+
+Esta materia cuenta con **24 preguntas de práctica** repartidas en sus 6 lecciones (4 por unidad), listas para generar exámenes aleatorios en [Practicar FP33](/practicar/fp33/).

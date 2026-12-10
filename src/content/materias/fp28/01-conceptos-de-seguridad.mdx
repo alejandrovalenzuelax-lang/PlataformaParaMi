@@ -1,0 +1,102 @@
+---
+titulo: "Conceptos fundamentales de seguridad informática"
+materia: FP28
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar la tríada CIA (confidencialidad, integridad y disponibilidad) con ejemplos cotidianos."
+  - "Distinguir entre activo, amenaza, vulnerabilidad, riesgo y superficie de ataque."
+  - "Priorizar medidas defensivas evaluando probabilidad e impacto en lugar de buscar seguridad absoluta."
+fuentes:
+  - titulo: "NIST CSRC Glossary"
+    autor: "NIST"
+    url: https://csrc.nist.gov/glossary
+---
+
+La seguridad informática no consiste en instalar «el mejor antivirus» ni en memorizar jerga de películas: consiste en proteger lo que importa —tus datos, tus cuentas y la operación de un servicio— entendiendo qué puede salir mal y reduciendo esa probabilidad con controles proporcionales.
+
+## La tríada CIA
+
+Casi todo incidente de seguridad afecta al menos uno de estos tres pilares:
+
+- **Confidencialidad:** que la información solo la lean quienes tienen permiso (se protege con cifrado y control de acceso).
+- **Integridad:** que los datos y el código no se alteren sin autorización ni por accidente (se protege con hashes, firmas digitales, validación y registros de auditoría).
+- **Disponibilidad:** que el sistema esté accesible cuando se necesita (se protege con respaldos, redundancia y protección contra saturación).
+
+## Amenaza, vulnerabilidad, riesgo y superficie de ataque
+
+- **Activo:** aquello que tiene valor (una base de datos de clientes, tus apuntes, una llave privada).
+- **Vulnerabilidad:** debilidad en un sistema o proceso (una librería sin actualizar, una contraseña repetida, falta de MFA).
+- **Amenaza:** evento o actor capaz de aprovechar una vulnerabilidad (un fallo de disco, un correo engañoso, un error humano).
+- **Riesgo:** combinación de la probabilidad de que ocurra una amenaza y el impacto que causaría.
+- **Superficie de ataque:** suma de todos los puntos expuestos por donde un sistema recibe datos o conexiones. Reducir servicios y permisos innecesarios achica la superficie de ataque desde el diseño.
+
+<Video youtube="bPVaOlJ6ln0" inicio="0:00" fin="12:30" titulo="Cybersecurity: Crash Course Computer Science #31" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Confidencialidad",
+    "Integridad",
+    "Disponibilidad",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Confidencialidad trata sobre quién puede leer los datos.",
+    "Correcto: alterar calificaciones o saldos sin autorización rompe la integridad de la información.",
+    "Disponibilidad se refiere a que el servicio siga operando y respondiendo.",
+  ]}
+>
+  Si alguien modifica sin permiso las calificaciones en una base de datos escolar, ¿qué pilar de la tríada CIA se viola directamente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cerrar puertos y desactivar servicios que nadie utiliza en un servidor",
+    "Instalar diez plugins adicionales para probar cuál gusta más",
+    "Dar permisos de administrador a todas las cuentas para evitar errores",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: menos puntos expuestos significan menor superficie de ataque y menos mantenimiento.",
+    "Más código y dependencias amplían la superficie de ataque.",
+    "Viola el principio de mínimo privilegio y multiplica el impacto de cualquier fallo.",
+  ]}
+>
+  ¿Qué acción reduce directamente la superficie de ataque de un sistema?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una amenaza es un error en el código y una vulnerabilidad es un atacante",
+    "Una vulnerabilidad es una debilidad del sistema; una amenaza es el evento o agente que puede aprovecharla",
+    "Riesgo y vulnerabilidad son exactamente lo mismo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Es al revés: la debilidad técnica es la vulnerabilidad.",
+    "Correcto: y el riesgo combina la probabilidad con el impacto sobre el activo.",
+    "Una vulnerabilidad sin exposición o sin activo valioso tiene un riesgo distinto a una expuesta a internet.",
+  ]}
+>
+  ¿Cómo se relacionan amenaza y vulnerabilidad?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Cuáles son los tres pilares de la tríada CIA?", reverso: "Confidencialidad, Integridad y Disponibilidad." },
+  { frente: "¿Qué es una vulnerabilidad?", reverso: "Una debilidad técnica, de configuración o de proceso que puede ser aprovechada." },
+  { frente: "¿Cómo se estima el riesgo en seguridad?", reverso: "Combinando la probabilidad de que ocurra una amenaza con el impacto que tendría sobre el activo." },
+  { frente: "¿Qué es la superficie de ataque?", reverso: "El conjunto de todos los puntos de entrada expuestos (puertos, formularios, APIs, cuentas) de un sistema." },
+  { frente: "¿Qué es la defensa en profundidad?", reverso: "Colocar varias capas independientes de protección (MFA, CSP, mínimo privilegio, respaldos) para que un solo fallo no sea total." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Referencia" proveedor="NIST" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://csrc.nist.gov/glossary">
+  NIST CSRC Glossary — Glosario técnico oficial de conceptos de ciberseguridad y gestión de riesgos.
+</Recurso>

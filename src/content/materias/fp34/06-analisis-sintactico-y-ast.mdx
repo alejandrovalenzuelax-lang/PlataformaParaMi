@@ -1,0 +1,95 @@
+---
+titulo: "Análisis sintáctico: gramáticas libres de contexto y árboles (AST)"
+materia: FP34
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Leer una gramática libre de contexto (BNF) que codifica precedencia de operadores."
+  - "Explicar cómo un parser de descenso recursivo construye un árbol de sintaxis abstracta (AST)."
+  - "Comparar el AST de `3 + 4 * 2` frente a `(3 + 4) * 2` en el analizador interactivo."
+fuentes:
+  - titulo: "Crafting Interpreters — Parsing Expressions"
+    autor: "Robert Nystrom"
+    url: "https://craftinginterpreters.com/"
+  - titulo: "Nand2Tetris — Compiler I: Syntax Analysis"
+    autor: "Noam Nisan y Shimon Schocken"
+    url: "https://www.nand2tetris.org/"
+---
+
+import AnalizadorExpresiones from '../../../componentes/interactivos/analizador-expresiones/AnalizadorExpresiones';
+
+Los tokens de `3 + 4 * 2` y de `3 + * 2` son todos léxicamente válidos, pero solo la primera expresión tiene estructura válida. Además, en `3 + 4 * 2` la multiplicación debe ocurrir **antes** que la suma. El **analizador sintáctico** (*parser*) verifica las reglas gramaticales y organiza los tokens en un **Árbol de Sintaxis Abstracta (AST)**.
+
+<Imagen src="/imagenes/fp34/fases-compilador.svg"
+        alt="Fase 2 de análisis sintáctico generando el AST con reglas de precedencia"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Precedencia codificada en la gramática
+
+En una **gramática libre de contexto**, la precedencia se logra colocando los operadores de menor prioridad más arriba en las reglas (exactamente como está programado `ParserAritmetico` en `src/componentes/interactivos/analizador-expresiones/logica.ts`):
+
+```text
+expresion → termino ( ('+' | '-') termino )*
+termino   → unario  ( ('*' | '/') unario  )*
+unario    → '-' unario | primario
+primario  → NUMERO | '(' expresion ')'
+```
+
+Como `expresion` llama a `termino`, el nodo `*` queda más abajo en el árbol que `+`. Al evaluar el árbol en postorden, `4 * 2` se resuelve primero (`8`) y luego `3 + 8 = 11`. Los paréntesis vuelven a invocar `expresion`, permitiendo romper la precedencia normal cuando el autor lo pide.
+
+<Clave>Un parser de descenso recursivo escribe una función por cada regla de la gramática: es claro, fácil de depurar y produce mensajes de error precisos.</Clave>
+
+## Compara árboles de sintaxis en vivo
+
+Alterna entre `3 + 4 * 2`, `(3 + 4) * 2` y el caso con error `3 + * 2` para observar cómo cambia la raíz del AST y la notación postfija.
+
+<AnalizadorExpresiones client:visible />
+
+<Cuidado>Las expresiones regulares no pueden reconocer paréntesis arbitrariamente anidados; para estructuras anidadas siempre se necesita una gramática libre de contexto (y un parser con pila o recursión).</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="bxpc9Pp5pZM" inicio="0:00" fin="10:00"
+       titulo="Parsing Explained - Computerphile" canal="Computerphile (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["El nodo '+'","El nodo '*'","El número 3"]} correcta={0}
+          explicacion={["La suma tiene menor precedencia, por lo que queda en la raíz y se evalúa al final sobre 3 y (4 * 2).","La multiplicación queda como subárbol hijo derecho para evaluarse primero.","Los números siempre son hojas del árbol." ]}>
+  En el AST de `3 + 4 * 2`, ¿qué operador queda en la raíz del árbol?
+</Pregunta>
+
+<Pregunta opciones={["Las expresiones regulares no tienen memoria para contar paréntesis arbitrariamente anidados","Las expresiones regulares son demasiado lentas","Los paréntesis no son caracteres ASCII"]} correcta={0}
+          explicacion={["Un autómata finito tiene estados fijos; anidar paréntesis sin límite exige una pila (gramática libre de contexto).","Las regex son rápidas, pero menos expresivas.","Los paréntesis sí son caracteres estándar." ]}>
+  ¿Por qué se necesita una gramática libre de contexto en lugar de una expresión regular para analizar expresiones con paréntesis anidados?
+</Pregunta>
+
+<Pregunta opciones={["El nodo '*'","El nodo '+'","El número 2"]} correcta={0}
+          explicacion={["Los paréntesis obligan a agrupar (3 + 4) como subárbol hijo de '*', dejando '*' en la raíz.","'+' queda dentro del subárbol izquierdo.","Los números son siempre hojas." ]}>
+  En el AST de `(3 + 4) * 2`, ¿qué operador queda en la raíz del árbol?
+</Pregunta>
+
+<Pregunta opciones={["Una función por cada regla de la gramática que llama recursivamente a las demás","Una tabla hash sin recursión","Un solo bucle while sin estados"]} correcta={0}
+          explicacion={["Esa correspondencia directa regla ↔ función define al descenso recursivo.","Una tabla hash no construye árboles sintácticos.","Un solo bucle sin pila no puede manejar anidamiento arbitrario." ]}>
+  ¿Cómo se implementa un analizador de descenso recursivo?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp34-u6-ast", frente: "¿Qué es un AST?", reverso: "Árbol de Sintaxis Abstracta: representación jerárquica del programa ya sin paréntesis ni ruido léxico." },
+  { id: "fp34-u6-cfg", frente: "¿Para qué sirve una gramática libre de contexto (CFG)?", reverso: "Define formalmente las estructuras anidadas válidas de un lenguaje." },
+  { id: "fp34-u6-prec", frente: "¿Cómo refleja el AST la precedencia de operadores?", reverso: "Los operadores de mayor prioridad quedan más profundos para evaluarse primero." },
+  { id: "fp34-u6-descenso", frente: "¿Qué es un parser de descenso recursivo?", reverso: "Un analizador sintáctico donde cada regla de la gramática se escribe como una función recursiva." },
+  { id: "fp34-u6-errorsint", frente: "Ejemplo de error sintáctico", reverso: "Dos operadores seguidos sin operando (`3 + * 2`) o un paréntesis sin cerrar." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Robert Nystrom" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://craftinginterpreters.com/">Crafting Interpreters — Capítulo de Parsing Expressions</Recurso>
+
+<Recurso tipo="curso" proveedor="Nand2Tetris" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.nand2tetris.org/">Nand2Tetris — Proyectos 10 y 11: compilador de Jack</Recurso>

@@ -1,0 +1,99 @@
+---
+titulo: "Equipo, comunicación y herramientas"
+materia: FP29
+orden: 6
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Definir roles y responsabilidades claras (RACI) sin crear cuellos de botella innecesarios."
+  - "Preferir comunicación escrita y asíncrona (Issues, PRs, ADRs) sobre juntas interminables sin acuerdos."
+  - "Organizar un proyecto real en GitHub Projects vinculando tareas, ramas y Pull Requests."
+fuentes:
+  - titulo: "Acerca de GitHub Projects"
+    autor: "GitHub"
+    url: https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+---
+
+En `docs/EQUIPO.md` de este repositorio, cada rol sabe exactamente qué puede hacer, qué revisa y qué no toca. Cuando los roles son difusos, dos personas editan el mismo archivo a la vez o una tarea crítica se queda sin dueño porque «todos creyeron que alguien más la hacía».
+
+## Roles claros y comunicación asíncrona
+
+Una herramienta sencilla para evitar ambigüedades es **RACI** (quién es **R**esponsable de ejecutar, quién **A**prueba, a quién se **C**onsulta y a quién se **I**nforma). Cada entregable debe tener **un solo** aprobador final para no paralizar decisiones.
+
+Para proteger el tiempo de concentración técnica:
+
+- Usa **comunicación asíncrona** (Issues, descripciones de PR, ADRs en `docs/ARQUITECTURA.md`) para contexto, decisiones y revisiones: queda registrada y cualquiera puede leerla después.
+- Reserva las **reuniones breves** solo para desbloquear desacuerdos o alinear decisiones rápidas, siempre con agenda previa y acuerdos por escrito al terminar.
+
+## GitHub Projects y trazabilidad
+
+En equipos de software, mantener el tablero pegado al código (GitHub Issues + GitHub Projects + PRs) evita duplicar capturas en herramientas desconectadas: cada PR enlaza a su Issue o tarea, muestra su estado de CI y deja historial automático de qué se entregó y por qué.
+
+<Video youtube="9TycLR0TqFA" inicio="0:00" fin="5:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Que tres personas distintas aprueben por separado sin coordinarse",
+    "Que cada entregable tenga una sola persona que aprueba (Accountable) y responsabilidades explícitas",
+    "Que nadie documente decisiones por escrito",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Múltiples aprobadores sin claridad generan contradicciones y parálisis.",
+    "Correcto: evita vacíos de responsabilidad y agiliza la toma de decisiones.",
+    "Sin registro escrito, el equipo repite las mismas discusiones cada mes.",
+  ]}
+>
+  ¿Qué principio clave aplica la matriz RACI para evitar bloqueos en un equipo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Dejar decisiones técnicas importantes en PRs, Issues o ADRs escritos para que sean consultables después",
+    "Hacer una videollamada de dos horas para cada cambio de color",
+    "Comunicar requisitos únicamente por audios largos sin resumen",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la comunicación escrita y asíncrona preserva el foco del equipo y crea memoria institucional.",
+    "Las juntas excesivas fragmentan el tiempo de desarrollo profundo.",
+    "Los audios sin resumen no se pueden buscar ni referenciar fácilmente.",
+  ]}
+>
+  ¿Qué hábito mejora la productividad y la memoria técnica de un equipo de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Trazabilidad automática entre cada tarea, su rama, su PR, las pruebas de CI y el código integrado",
+    "Evitar por completo escribir mensajes de commit",
+    "Eliminar las pruebas unitarias",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: en cualquier momento puedes saber por qué se hizo un cambio y quién lo revisó.",
+    "Los commits claros siguen siendo esenciales para el historial.",
+    "El tablero complementa a las pruebas, no las reemplaza.",
+  ]}
+>
+  ¿Qué ventaja ofrece gestionar tareas en GitHub Projects junto al repositorio de código?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué significan las siglas RACI?", reverso: "Responsible (ejecuta), Accountable (aprueba), Consulted (se consulta) e Informed (se informa)." },
+  { frente: "¿Cuántas personas deben ser Accountable (A) por cada entregable?", reverso: "Exactamente una, para evitar ambigüedad en la decisión final." },
+  { frente: "¿Cuándo conviene una reunión síncrona frente a un comentario escrito?", reverso: "Cuando hay un bloqueo o desacuerdo que requiere diálogo rápido; el acuerdo final siempre se escribe." },
+  { frente: "¿Qué archivo de este repo define el reparto de roles y flujo de PRs?", reverso: "docs/EQUIPO.md." },
+  { frente: "¿Qué debe llevar toda reunión efectiva?", reverso: "Objetivo concreto, agenda previa, tiempo acotado y lista escrita de acuerdos con responsables y fechas." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="GitHub" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects">
+  Acerca de GitHub Projects — Crea tableros Kanban, vistas de tabla y automatizaciones ligadas a tus PRs.
+</Recurso>

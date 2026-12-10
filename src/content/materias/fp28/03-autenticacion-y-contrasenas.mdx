@@ -1,0 +1,105 @@
+---
+titulo: "Autenticación, contraseñas y MFA"
+materia: FP28
+orden: 3
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Aplicar buenas prácticas de contraseñas largas y únicas apoyadas en un gestor de contraseñas."
+  - "Explicar por qué el servidor almacena contraseñas con hash lento con sal (Argon2id o bcrypt)."
+  - "Comparar factores de autenticación (SMS, app TOTP y llaves FIDO2) según su resistencia."
+fuentes:
+  - titulo: "OWASP Authentication Cheat Sheet"
+    autor: "OWASP"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+---
+
+El mayor peligro para las cuentas personales no es que alguien adivine una contraseña al azar: es el **relleno de credenciales** (*credential stuffing*), donde listas filtradas de un sitio antiguo se prueban automáticamente en miles de servicios distintos.
+
+## Contraseñas únicas y gestores
+
+La defensa más efectiva para cualquier usuario tiene dos reglas simples:
+
+1. **Una contraseña distinta y larga (14+ caracteres o frase de paso) en cada servicio:** si un foro antiguo sufre una filtración, tus demás cuentas siguen intactas.
+2. **Un gestor de contraseñas confiable:** nadie puede memorizar cien claves aleatorias. El gestor recuerda todas por ti detrás de una sola contraseña maestra fuerte y además **no autocompleta** si el dominio es falso.
+
+## Cómo las protege un sistema bien construido
+
+Del lado del servidor, las contraseñas jamás se guardan en texto plano ni cifradas de forma reversible. Se procesan con una función de derivación lenta y resistente a memoria como **Argon2id** (o **bcrypt**) junto con una **sal única aleatoria** por usuario. Así, incluso ante un robo de base de datos, intentar adivinar cada clave resulta sumamente costoso.
+
+## Autenticación multifactor (MFA)
+
+MFA combina al menos dos factores distintos: algo que **sabes** (contraseña), algo que **tienes** (llave FIDO2 o app autenticadora) o algo que **eres** (biometría local del dispositivo). Ordenados de menor a mayor resistencia:
+
+- **SMS:** mejor que nada, pero vulnerable a suplantación de SIM y a phishing en tiempo real.
+- **App autenticadora (TOTP):** los códigos se generan en local sin depender de la red celular.
+- **Llave de seguridad / Passkey (FIDO2/WebAuthn):** vinculada al dominio real, resistente a phishing.
+
+<Video youtube="inWWhr5tnEA" inicio="0:00" fin="7:00" titulo="What Is Cyber Security | How It Works? | Cyber Security In 7 Minutes" canal="Simplilearn (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Usar la misma contraseña compleja en todas tus cuentas para no olvidarla",
+    "Usar una contraseña larga y única por servicio guardada en un gestor de contraseñas",
+    "Anotar contraseñas cortas cambiando solo el número final cada mes",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Si un solo servicio sufre una brecha, todas las demás cuentas quedan comprometidas por relleno de credenciales.",
+    "Correcto: aisla el impacto de cualquier filtración externa y evita depender de la memoria humana.",
+    "Patrones predecibles y claves cortas son fáciles de adivinar.",
+  ]}
+>
+  ¿Qué hábito protege mejor contra filtraciones de datos en sitios de terceros?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permite descifrar la contraseña cuando el usuario la olvida",
+    "Asegura que dos contraseñas iguales produzcan hashes distintos y frena ataques precalculados",
+    "Reduce el tamaño del hash a 4 caracteres",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un hash criptográfico es de un solo sentido; si se olvida la clave, se restablece con un token temporal.",
+    "Correcto: la sal aleatoria por registro impide usar tablas arcoíris o detectar usuarios con la misma clave.",
+    "La sal no acorta el hash.",
+  ]}
+>
+  ¿Por qué se añade una sal única aleatoria antes de calcular el hash de cada contraseña?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una pregunta secreta («nombre de tu mascota»)",
+    "Una app autenticadora TOTP o una Passkey/llave FIDO2",
+    "Escribir la contraseña dos veces seguidas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las preguntas secretas suelen ser públicas o fáciles de investigar en redes sociales.",
+    "Correcto: aportan un segundo factor real fuera de la red SMS.",
+    "Repetir la misma contraseña sigue siendo un solo factor.",
+  ]}
+>
+  ¿Qué segundo factor de autenticación ofrece mejor protección que el SMS?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es el relleno de credenciales (credential stuffing)?", reverso: "Probar automáticamente pares correo-contraseña filtrados de un sitio en muchos otros servicios." },
+  { frente: "¿Qué ventaja extra de seguridad da un gestor de contraseñas?", reverso: "Además de generar claves únicas, solo autocompleta en el dominio legítimo exacto." },
+  { frente: "¿Qué algoritmos se recomiendan hoy para almacenar contraseñas en servidor?", reverso: "Argon2id (preferido) o bcrypt, siempre con sal única aleatoria." },
+  { frente: "¿Cuáles son las tres categorías clásicas de factores de autenticación?", reverso: "Algo que sabes (clave), algo que tienes (llave/dispositivo) y algo que eres (biometría)." },
+  { frente: "¿Por qué conviene guardar códigos de recuperación al activar MFA?", reverso: "Para no perder acceso a tu cuenta si pierdes o se daña tu teléfono o llave principal." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="OWASP" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">
+  OWASP Authentication Cheat Sheet — Guía técnica de contraseñas, MFA y manejo seguro de sesiones.
+</Recurso>

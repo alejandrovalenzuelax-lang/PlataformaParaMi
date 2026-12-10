@@ -1,0 +1,105 @@
+---
+titulo: "Pruebas no funcionales: rendimiento, accesibilidad y seguridad"
+materia: FA06
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Automatizar auditorías de accesibilidad (axe-core) y presupuestos de rendimiento (Lighthouse y tamaño de JS)."
+  - "Comprender qué miden las pruebas de carga y estrés sobre un servidor o API."
+  - "Integrar verificaciones automáticas básicas de seguridad (CSP, secretos y dependencias) en el flujo diario."
+fuentes:
+  - titulo: "Learn Accessibility"
+    autor: "web.dev (Google)"
+    url: https://web.dev/learn/accessibility
+  - titulo: "OWASP Top 10"
+    autor: "OWASP"
+    url: https://owasp.org/Top10/
+---
+
+Una aplicación puede calcular todo correctamente y aun así fracasar: tarda ocho segundos en abrir en un celular, es inutilizable con teclado o filtra secretos por una mala configuración. Las **pruebas no funcionales** miden *cómo* se comporta el sistema bajo restricciones reales.
+
+## Accesibilidad automatizada y manual
+
+En esta plataforma, `pruebas/e2e/accesibilidad.spec.ts` ejecuta `@axe-core/playwright` en **cada página generada**, tanto en tema claro como oscuro y en móvil y escritorio, fallando ante cualquier violación `serious` o `critical` (contraste insuficiente, botones sin nombre accesible, regiones con desplazamiento sin foco de teclado). Las herramientas automáticas detectan alrededor de un tercio a la mitad de los problemas reales; siempre se complementan probando con `Tab`, `Shift+Tab` y un lector de pantalla.
+
+## Rendimiento y presupuestos objetivos
+
+Sin un presupuesto medible, las páginas engordan poco a poco con cada librería nueva. Dos controles prácticos que corren en CI:
+
+- **Presupuesto de JavaScript:** medir el peso gzip de scripts por página (aquí el límite es `150 KB` por lección).
+- **Lighthouse CI:** evaluar perfil móvil con mínimos claros (por ejemplo `>= 90` en rendimiento y accesibilidad) y vigilar LCP (carga del contenido principal) y CLS (saltos visuales).
+- **Pruebas de carga (backend):** simular decenas o cientos de peticiones concurrentes para detectar cuellos de botella en base de datos, memoria o tiempos de respuesta (`p95`, `p99`).
+
+## Verificaciones básicas de seguridad
+
+Automatizar controles defensivos ahorra descuidos humanos: comprobar que la **Content-Security-Policy (CSP)** no tenga violaciones ni estilos/scripts en línea inseguros, escanear commits en busca de secretos accidentales (como Gitleaks) y revisar vulnerabilidades conocidas en dependencias.
+
+<Video youtube="r9HdJ8P6GQI" inicio="24:00" fin="32:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Detectan el 100 % de los problemas de accesibilidad y reemplazan las pruebas con teclado",
+    "Detectan rápido errores objetivos (contraste, etiquetas faltantes, roles inválidos) pero deben complementarse con pruebas manuales de teclado y flujo",
+    "Solo sirven para medir la velocidad de descarga de imágenes",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ninguna herramienta automática puede juzgar si un texto alternativo realmente describe la foto o si el orden lógico tiene sentido.",
+    "Correcto: automatizar lo repetible libera tiempo para revisar la experiencia humana real.",
+    "La velocidad de descarga corresponde a rendimiento, no a axe-core.",
+  ]}
+>
+  ¿Cuál es el alcance realista de las auditorías automáticas de accesibilidad como axe-core?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El tiempo promedio de respuesta únicamente",
+    "Percentiles altos como p95 y p99 junto con tasa de errores bajo concurrencia",
+    "El número de líneas de CSS del proyecto",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El promedio oculta que el 5 % de los usuarios pueden estar esperando diez segundos.",
+    "Correcto: los percentiles altos muestran la experiencia real de los casos más lentos bajo carga.",
+    "Las líneas de CSS no miden comportamiento bajo carga de servidor.",
+  ]}
+>
+  ¿Qué métrica refleja mejor la experiencia de los usuarios más afectados durante una prueba de carga?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para hacer más difícil agregar librerías útiles",
+    "Para detectar de inmediato cuando una dependencia o cambio degrada el tiempo de carga en dispositivos móviles",
+    "Porque los navegadores rechazan páginas de más de 150 KB",
+  ]}
+  correcta={1}
+  explicacion={[
+    "No prohíbe librerías: obliga a elegir opciones ligeras o carga diferida cuando el costo es alto.",
+    "Correcto: un presupuesto automatizado en CI previene regresiones silenciosas de rendimiento.",
+    "Los navegadores cargan páginas mucho más pesadas, pero la experiencia en móvil se vuelve lenta.",
+  ]}
+>
+  ¿Por qué sirve fijar un presupuesto de JavaScript en integración continua?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué evalúan las pruebas no funcionales?", reverso: "Atributos de calidad como rendimiento, carga, accesibilidad, usabilidad y seguridad." },
+  { frente: "¿Por qué conviene medir p95 y p99 en pruebas de carga en lugar de solo el promedio?", reverso: "Porque los promedios esconden picos lentos que arruinan la experiencia de un grupo real de usuarios." },
+  { frente: "¿Qué mide LCP (Largest Contentful Paint)?", reverso: "El tiempo que tarda en pintarse el elemento visual principal de la pantalla." },
+  { frente: "¿Qué hace una prueba automática de CSP en Playwright?", reverso: "Recorre las páginas comprobando que la política de seguridad de contenido no registre violaciones ni bloquee recursos legítimos." },
+  { frente: "¿Qué tipo de herramienta detecta credenciales subidas por accidente a Git?", reverso: "Un escáner de secretos en CI como Gitleaks." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="web.dev (Google)" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://web.dev/learn/accessibility">
+  web.dev · Learn Accessibility — Curso gratuito sobre accesibilidad técnica, contraste, ARIA y pruebas.
+</Recurso>

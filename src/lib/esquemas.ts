@@ -3,7 +3,11 @@ import { z } from 'astro/zod';
 const texto = z.string().trim().min(1);
 const url = z.url({ protocol: /^https?$/ });
 
-export const materia = z.enum(['FA05', 'FO18', 'FO19', 'FP25', 'FP26', 'FP27']);
+export const materia = z.enum([
+  'FA05', 'FO18', 'FO19', 'FP25', 'FP26', 'FP27',
+  'FA06', 'FP28', 'FP29', 'FP30', 'FP31', 'FP32',
+  'FA07', 'FI39', 'FO20', 'FP33', 'FP34', 'FP35',
+]);
 export const camino = z.enum(['fundamentos', 'fullstack', 'ml', 'seguridad']);
 
 const leccion = z.object({

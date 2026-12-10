@@ -1,0 +1,107 @@
+---
+titulo: "Normalización: 1FN, 2FN, 3FN, BCNF y cuándo desnormalizar"
+materia: FP32
+orden: 3
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Detectar anomalías de inserción, actualización y borrado en tablas mal diseñadas."
+  - "Aplicar paso a paso 1FN, 2FN, 3FN y BCNF usando dependencias funcionales."
+  - "Decidir con criterio cuándo desnormalizar parcialmente (por ejemplo, guardar el precio histórico en un pedido o usar un modelo estrella en analítica)."
+fuentes:
+  - titulo: "PostgreSQL Documentation · Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/tutorial.html
+---
+import { AsistenteNormalizacion } from '../../../componentes/interactivos/asistente-normalizacion/AsistenteNormalizacion';
+
+Si guardas el teléfono de un cliente repetido en cada una de sus cien facturas, cambiar ese teléfono obliga a actualizar cien filas y arriesga dejar datos contradictorios. La **normalización** elimina redundancia innecesaria dividiendo tablas con reglas matemáticas claras.
+
+## De 0FN a 3FN paso a paso
+
+Recuerda el dicho clásico de la Tercera Forma Normal: cada atributo no clave debe depender de **la llave** (1FN), de **toda la llave** (2FN) y de **nada más que la llave** (3FN).
+
+- **1FN:** valores atómicos (sin listas ni grupos repetidos dentro de una celda).
+- **2FN:** en tablas con llave primaria compuesta, ningún atributo depende solo de una parte de la llave.
+- **3FN:** ningún atributo no clave depende transitivamente de otro atributo no clave (`A → B → C`).
+- **BCNF:** versión más estricta de 3FN donde todo determinante de una dependencia funcional no trivial debe ser una superllave.
+
+Recorre la transformación completa en el asistente interactivo:
+
+<AsistenteNormalizacion client:visible />
+
+## Cuándo SÍ conviene desnormalizar
+
+Normalizar hasta 3FN es el punto de partida sano para sistemas transaccionales (OLTP). Sin embargo, existen dos motivos legítimos para guardar datos redundantes de forma controlada:
+
+1. **Verdad histórica:** guardar `precio_cobrado` en `pedido_detalle` aunque el precio actual viva en `productos`, porque si mañana sube el café no debes alterar el total de facturas pasadas.
+2. **Rendimiento analítico (OLAP):** en reportes masivos (como el esquema estrella de FO19) o vistas materializadas donde hacer ocho `JOIN`s en cada lectura sería demasiado lento.
+
+<Video youtube="GFQaEYEc8_8" inicio="0:00" fin="14:00" titulo="Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF" canal="Decomplexify (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Primera Forma Normal (1FN)",
+    "Segunda Forma Normal (2FN)",
+    "Tercera Forma Normal (3FN)",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: 1FN exige valores atómicos y prohíbe listas o arreglos repetidos en una misma columna.",
+    "2FN trata dependencias parciales sobre llaves compuestas, una vez cumplida 1FN.",
+    "3FN elimina dependencias transitivas entre atributos no clave.",
+  ]}
+>
+  Una columna `telefonos` guarda `"449-111-2222, 449-333-4444"` en una sola celda. ¿Qué forma normal se viola primero?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando un atributo no clave depende de otro atributo no clave en lugar de depender directamente de la llave primaria",
+    "Cuando una tabla tiene más de 3 columnas",
+    "Cuando se usa una llave foránea",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: por ejemplo, pedido_id → cliente_id → cliente_ciudad; separando clientes se alcanza 3FN.",
+    "Una tabla normalizada puede tener las columnas necesarias siempre que dependan de la llave.",
+    "Las llaves foráneas son justamente cómo se conectan tablas normalizadas.",
+  ]}
+>
+  ¿Qué es una dependencia transitiva que elimina la Tercera Forma Normal (3FN)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para que si cambia el precio del catálogo en el futuro no se alteren los totales de compras pasadas",
+    "Porque SQL no permite hacer JOIN con la tabla productos",
+    "Para violar 1FN a propósito",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el precio en el momento de la compra es un hecho histórico del pedido, no una simple copia del catálogo vigente.",
+    "SQL hace JOIN sin problema; el motivo es semántico y contable.",
+    "Guardar un número atómico no viola 1FN.",
+  ]}
+>
+  ¿Por qué suele guardarse `precio_unitario_cobrado` en `pedido_detalle` aunque ya exista `precio` en `productos`?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué exige la Primera Forma Normal (1FN)?", reverso: "Cada celda contiene un único valor atómico, sin grupos repetidos ni listas separadas por comas." },
+  { frente: "¿Qué elimina la Segunda Forma Normal (2FN)?", reverso: "Las dependencias parciales: ningún atributo no clave puede depender solo de una parte de una llave primaria compuesta." },
+  { frente: "¿Qué elimina la Tercera Forma Normal (3FN)?", reverso: "Las dependencias transitivas entre atributos no clave (A → B → C)." },
+  { frente: "¿Cuáles son las tres anomalías de las tablas sin normalizar?", reverso: "Anomalías de inserción, actualización y borrado." },
+  { frente: "¿Cuándo se justifica desnormalizar de forma controlada?", reverso: "Para conservar hechos históricos (precio cobrado) o acelerar lecturas analíticas masivas tras medir el cuello de botella." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="PostgreSQL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.postgresql.org/docs/current/tutorial.html">
+  PostgreSQL Documentation — Referencia de restricciones, llaves y diseño de tablas relacionales.
+</Recurso>

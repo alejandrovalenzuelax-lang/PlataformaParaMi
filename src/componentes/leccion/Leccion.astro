@@ -48,7 +48,7 @@ const apartados = encabezados.filter(({ depth }) => depth >= 2 && depth <= 3);
         </nav>
       )}
 
-      <div class="leccion mt-6" data-lectura={id}>
+      <div class="leccion prosa mt-8" data-lectura={id}>
         <slot />
       </div>
 
@@ -76,33 +76,5 @@ const apartados = encabezados.filter(({ depth }) => depth >= 2 && depth <= 3);
 <style>
   @reference "../../estilos/tokens.css";
 
-  .leccion :global(h2),
-  .leccion :global(h3) {
-    @apply mt-6 mb-2 scroll-mt-16 font-semibold;
-  }
-
-  .leccion :global(h2) {
-    @apply text-xl;
-  }
-
-  .leccion :global(h3) {
-    @apply text-lg;
-  }
-
-  .leccion > :global(p + p) {
-    @apply mt-3;
-  }
-
-  .leccion :global(table) {
-    @apply my-4 w-full border-collapse;
-  }
-
-  .leccion :global(th),
-  .leccion :global(td) {
-    @apply border border-borde p-2 text-start;
-  }
-
-  .leccion :global(th) {
-    @apply bg-superficie text-sm;
-  }
+  /* La tipografía de lectura vive en src/estilos/prosa.css (.prosa). */
 </style>

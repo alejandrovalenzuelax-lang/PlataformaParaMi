@@ -1,0 +1,39 @@
+---
+titulo: "Sistemas operativos"
+materia: FP30
+temario:
+  - "Qué hace un SO: núcleo, modo usuario y núcleo, llamadas al sistema"
+  - "Procesos e hilos: estados, cambio de contexto y fork/exec"
+  - "Planificación: FCFS, SJF, Round Robin y prioridades"
+  - "Concurrencia: condiciones de carrera, mutex, semáforos e interbloqueos"
+  - "Memoria: paginación, segmentación, memoria virtual y reemplazo de páginas"
+  - "Archivos y almacenamiento: sistemas de archivos, permisos y discos"
+  - "Seguridad del SO: usuarios y permisos, privilegios, aislamiento y contenedores"
+---
+
+Temario propuesto del Bloque 2. Bases recomendadas antes: FP27 unidades 5, 7 y 8 (CPU, memoria virtual y E/S), terminal de Linux y C básico.
+
+## Proyecto final
+
+**Objetivo:** elegir e implementar una de dos opciones prácticas: **(A)** un intérprete de comandos (*shell*) mínimo en C para Linux/POSIX usando llamadas al sistema, o **(B)** un simulador de planificación de procesos y reemplazo de páginas con métricas comparativas.
+
+### Paso a paso
+
+1. **Definición de arquitectura:** elige opción A (*shell* POSIX) u opción B (simulador de planificación/memoria) y documenta las estructuras de datos principales (`PCB`, cola de listos, tabla de páginas o árbol de comandos).
+2. **Núcleo funcional:**
+   - *Opción A:* implementa lectura de línea, separación de argumentos, ejecución con `fork` + `execvp` + `waitpid`, comandos internos (`cd`, `exit`) y manejo de errores de `errno`.
+   - *Opción B:* implementa los algoritmos FCFS, SJF y Round Robin (con *quantum* configurable) más un comparador de reemplazo de páginas FIFO frente a LRU.
+3. **Extensión de concurrencia o redirección:**
+   - *Opción A:* añade redirección de salida (`>`) y al menos una tubería (`|`) usando `pipe` y `dup2`.
+   - *Opción B:* añade simulación de prioridad con envejecimiento (*aging*) para evitar inanición y una traza paso a paso exportable a CSV o JSON.
+4. **Pruebas automatizadas:** escribe un conjunto de casos de prueba reproducibles que verifiquen comportamiento correcto, casos límite (comandos inexistentes, procesos que llegan al mismo tiempo, *quantum* = 1) y ausencia de fugas de memoria.
+5. **Análisis de resultados:** mide tiempos promedio de espera, retorno y uso de CPU (opción B) o documenta las llamadas al sistema observadas con `strace` (opción A).
+6. **Documentación y compilación reproducible:** incluye `Makefile` o script de compilación con banderas de advertencia (`-Wall -Wextra`) y un `README.md` con ejemplos de uso.
+
+### Criterios de evaluación
+
+- **Correctitud técnica (35 %):** maneja procesos, llamadas al sistema o cálculos de planificación sin errores de cálculo ni cuelgues.
+- **Manejo de memoria y errores (20 %):** libera recursos asignados, verifica códigos de retorno y maneja entradas malformadas limpiamente.
+- **Pruebas y casos límite (20 %):** cubre escenarios normales y extremos de forma automatizada y reproducible.
+- **Análisis y comprensión del SO (15 %):** explica con precisión el papel del núcleo, los cambios de contexto y los compromisos entre algoritmos.
+- **Calidad de código y compilación (10 %):** compila sin advertencias y está documentado para ejecutarse en otro equipo.

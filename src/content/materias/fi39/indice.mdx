@@ -1,0 +1,38 @@
+---
+titulo: "Taller de proyecto social integrador (e-commerce e incidencia social)"
+materia: FI39
+temario:
+  - "El problema social: diagnóstico con una organización o comunidad y objetivos de impacto"
+  - "Comercio electrónico: catálogo, carrito, pedidos e inventario"
+  - "Pagos: pasarelas en modo de prueba y seguridad de pagos (PCI DSS)"
+  - "Confianza y legal: aviso de privacidad, términos y protección al consumidor"
+  - "Entrega: despliegue, analítica y medición del impacto"
+---
+
+Temario propuesto del Bloque 3. Bases recomendadas antes: FP26, FP31, FP32 y autenticación/pagos de la ruta fullstack.
+
+## Proyecto final · Tienda en línea para una causa o negocio social
+
+### Paso a paso
+
+Objetivo: construir y documentar una tienda en línea funcional para una cooperativa, taller o causa social (con pagos estrictamente en **modo de prueba** durante todo el curso).
+
+1. **Diagnóstico participativo:** entrevista a la organización, documenta su catálogo, capacidad operativa semanal y acuerda 2 o 3 objetivos medibles de impacto social.
+2. **Catálogo, carrito e inventario:** implementa productos con SKU, control de existencias, validación de totales en servidor y registro inmutable de pedidos.
+3. **Integración de pagos en modo de prueba:** conecta una pasarela hospedada (como Stripe Checkout en sandbox) verificando webhooks firmados y sin tocar ni almacenar datos de tarjetas reales.
+4. **Marco de confianza y privacidad:** redacta aviso de privacidad (derechos ARCO), términos de envío/devoluciones y datos de contacto claros acordes con la operación real.
+5. **Despliegue y traspaso:** publica sobre HTTPS con pruebas de accesibilidad en 320 px, define métricas respetuosas de impacto y realiza un pedido de prueba guiado con la organización.
+
+### Criterios de evaluación
+
+| Criterio | Peso | Qué se verifica |
+|---|---|---|
+| Diagnóstico y metas de impacto | 20 % | Alineación real con la operación y sostenibilidad de la organización |
+| Catálogo, carrito e inventario | 25 % | Totales recalculados en servidor y descuento atómico de existencias |
+| Seguridad de pagos (modo prueba) | 25 % | Checkout hospedado en sandbox, webhooks firmados, cero tarjetas reales |
+| Privacidad, términos y accesibilidad | 15 % | Aviso de privacidad coherente, precios claros y usabilidad desde 320 px |
+| Despliegue y capacitación | 15 % | Sitio en HTTPS, manual breve y prueba operativa con la organización |
+
+## Banco de repaso
+
+Esta materia cuenta con **20 preguntas de práctica** repartidas en sus 5 lecciones (4 por unidad), listas para generar exámenes aleatorios en [Practicar FI39](/practicar/fi39/).

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t-fp34 d-fp34">
+  <title id="t-fp34">Fases principales de un compilador o intérprete</title>
+  <desc id="d-fp34">Código fuente pasa por análisis léxico (tokens), análisis sintáctico (AST), análisis semántico y generación o evaluación.</desc>
+  <rect width="760" height="220" rx="12" fill="#F7F8FA" stroke="#CBD3DF" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="15" font-weight="700" fill="#141923">Tubería de un compilador: del texto al árbol y al código ejecutable</text>
+
+  <g font-family="IBM Plex Sans, system-ui, sans-serif">
+    <rect x="28" y="64" width="150" height="118" rx="8" fill="#FFFFFF" stroke="#CBD3DF" stroke-width="1.5"/>
+    <text x="40" y="88" font-size="11" font-weight="700" fill="#0E6278">1. LÉXICO</text>
+    <text x="40" y="112" font-size="12" font-weight="600" fill="#141923">Tokens</text>
+    <text x="40" y="132" font-size="11" fill="#434D5E">"3 + 4 * 2" →</text>
+    <text x="40" y="148" font-size="11" fill="#434D5E">NUM, OP, NUM…</text>
+
+    <path d="M182 123 L204 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="206" y="64" width="156" height="118" rx="8" fill="#E6EEFC" stroke="#1652C9" stroke-width="1.5"/>
+    <text x="218" y="88" font-size="11" font-weight="700" fill="#1652C9">2. SINTÁCTICO</text>
+    <text x="218" y="112" font-size="12" font-weight="600" fill="#141923">Árbol (AST)</text>
+    <text x="218" y="132" font-size="11" fill="#434D5E">Gramática y</text>
+    <text x="218" y="148" font-size="11" fill="#434D5E">precedencia</text>
+
+    <path d="M366 123 L388 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="390" y="64" width="160" height="118" rx="8" fill="#FFFFFF" stroke="#9A4A06" stroke-width="1.5"/>
+    <text x="402" y="88" font-size="11" font-weight="700" fill="#9A4A06">3. SEMÁNTICO</text>
+    <text x="402" y="112" font-size="12" font-weight="600" fill="#141923">Tipos y ámbitos</text>
+    <text x="402" y="132" font-size="11" fill="#434D5E">Tabla de símbolos</text>
+    <text x="402" y="148" font-size="11" fill="#434D5E">y reglas válidas</text>
+
+    <path d="M554 123 L576 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="578" y="64" width="154" height="118" rx="8" fill="#E5F5EC" stroke="#156E3E" stroke-width="1.5"/>
+    <text x="590" y="88" font-size="11" font-weight="700" fill="#156E3E">4. EJECUCIÓN</text>
+    <text x="590" y="112" font-size="12" font-weight="600" fill="#141923">Código o VM</text>
+    <text x="590" y="132" font-size="11" fill="#434D5E">Bytecode, máquina</text>
+    <text x="590" y="148" font-size="11" fill="#434D5E">o intérprete</text>
+  </g>
+</svg>

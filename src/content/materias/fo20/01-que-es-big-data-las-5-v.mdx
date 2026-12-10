@@ -1,0 +1,82 @@
+---
+titulo: "Qué es big data: las 5 V"
+materia: FO20
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar las cinco V de big data: volumen, velocidad, variedad, veracidad y valor."
+  - "Distinguir cuándo basta una herramienta local como pandas y cuándo hace falta cómputo distribuido."
+  - "Identificar riesgos de calidad (veracidad) antes de automatizar decisiones."
+fuentes:
+  - titulo: "Censo de Población y Vivienda 2020"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+  - titulo: "Apache Spark Documentation"
+    autor: "Apache Software Foundation"
+    url: "https://spark.apache.org/docs/latest/"
+---
+
+Un archivo CSV con los 11 municipios de Aguascalientes pesa menos de 1 kilobyte y se abre en milisegundos en tu laptop. En cambio, los registros de clics, sensores de tráfico y transacciones de un comercio nacional generan decenas de gigabytes cada hora en formatos distintos. **Big data** no significa simplemente "muchas filas": significa que el tamaño, el ritmo o la mezcla de formatos rebasan lo que una sola máquina procesa cómodamente.
+
+<Imagen src="/imagenes/fo20/arquitectura-big-data.svg"
+        alt="Diagrama de flujo de datos desde ingesta de fuentes diversas hasta data lake, procesamiento y decisiones de negocio"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Las 5 V explicadas con ejemplos concretos
+
+1. **Volumen:** cantidad total de datos almacenados (de gigabytes a petabytes).
+2. **Velocidad:** rapidez con la que llegan y deben procesarse (por ejemplo, detectar pagos anómalos en segundos, no al mes siguiente).
+3. **Variedad:** mezcla de tablas estructuradas (CSV, SQL), datos semiestructurados (JSON, registros web) y no estructurados (texto libre, imágenes, audio).
+4. **Veracidad:** qué tan confiables, completos y consistentes son los datos. Un millón de registros duplicados o mal etiquetados produce errores más rápido, no mejores decisiones.
+5. **Valor:** la utilidad real para el negocio. Almacenar datos sin una pregunta clara solo genera costos y riesgos de privacidad.
+
+<Clave>Si tus datos caben en la memoria de una computadora moderna (por ejemplo, cientos de megabytes o pocos gigabytes), herramientas locales como pandas o SQLite suelen ser más rápidas y baratas que montar un clúster distribuido.</Clave>
+
+<Cuidado>Muchos proyectos fallan por usar infraestructura compleja de big data cuando el verdadero cuello de botella era la veracidad: faltaban claves limpias y definiciones claras.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="r-uOLxNrNk8" inicio="0:00" fin="12:00"
+       titulo="Data Analysis with Python - Full Course for Beginners (panorama del análisis de datos)" canal="freeCodeCamp.org (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Volumen","Veracidad","Velocidad"]} correcta={1}
+          explicacion={["Volumen se refiere al tamaño total almacenado.","Veracidad mide qué tan confiables, limpios y consistentes son los datos.","Velocidad se refiere al ritmo de llegada y respuesta." ]}>
+  ¿Cuál de las 5 V describe el riesgo de tomar decisiones sobre registros duplicados o incompletos?
+</Pregunta>
+
+<Pregunta opciones={["Montar de inmediato un clúster de 20 servidores","Usar herramientas locales como pandas o SQL antes de escalar","Eliminar la mitad de las columnas al azar"]} correcta={1}
+          explicacion={["Sobreingeniería innecesaria: encarece y complica el mantenimiento.","Cuando el archivo cabe en una máquina, el procesamiento local es más ágil y económico.","Borrar columnas al azar destruye información valiosa." ]}>
+  Si tienes un archivo de 150 MB de ventas anuales, ¿qué enfoque conviene primero?
+</Pregunta>
+
+<Pregunta opciones={["Variedad","Volumen","Valor"]} correcta={0}
+          explicacion={["Variedad abarca combinar tablas, JSON, texto e imágenes en un mismo ecosistema.","Volumen es únicamente cantidad.","Valor es el impacto en decisiones del negocio." ]}>
+  Combinar tablas SQL de pedidos, archivos JSON de eventos y reseñas de texto ilustra principalmente la V de:
+</Pregunta>
+
+<Pregunta opciones={["Guardar todos los datos posibles aunque nadie los consulte","Responder una pregunta de negocio concreta con evidencia medible","Usar solo archivos de texto sin comprimir"]} correcta={1}
+          explicacion={["Acumular sin propósito eleva costos y riesgos legales.","El valor aparece cuando el análisis guía una decisión concreta.","El formato sin compresión no define el valor del negocio." ]}>
+  ¿Qué determina la V de Valor en un proyecto de datos?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fo20-u1-5v", frente: "¿Cuáles son las 5 V de big data?", reverso: "Volumen, velocidad, variedad, veracidad y valor." },
+  { id: "fo20-u1-veracidad", frente: "¿Qué significa veracidad en big data?", reverso: "Grado de confiabilidad, exactitud y limpieza de los datos antes de analizarlos." },
+  { id: "fo20-u1-variedad", frente: "¿Qué abarca la V de variedad?", reverso: "Datos estructurados (tablas), semiestructurados (JSON) y no estructurados (texto, imágenes)." },
+  { id: "fo20-u1-local", frente: "¿Cuándo conviene empezar con pandas o SQL local?", reverso: "Cuando los datos caben en una sola máquina y no requieren latencia distribuida." },
+  { id: "fo20-u1-valor", frente: "¿Por qué la V de valor es la más importante para el negocio?", reverso: "Sin una decisión o mejora concreta, almacenar grandes volúmenes solo genera costo." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/programas/ccpv/2020/">INEGI — Censo de Población y Vivienda 2020 (datos abiertos)</Recurso>
+
+<Recurso tipo="lectura" proveedor="Apache Software Foundation" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://spark.apache.org/docs/latest/">Documentación oficial de Apache Spark</Recurso>

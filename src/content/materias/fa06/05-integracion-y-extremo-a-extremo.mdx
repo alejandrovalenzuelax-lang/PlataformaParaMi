@@ -1,0 +1,102 @@
+---
+titulo: "Pruebas de integración y extremo a extremo"
+materia: FA06
+orden: 5
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Comprobar contratos de API (códigos HTTP, esquemas y errores) mediante pruebas de integración."
+  - "Escribir pruebas de extremo a extremo estables con Playwright usando selectores accesibles y esperas automáticas."
+  - "Diseñar datos de prueba aislados para que unas pruebas no contaminen a otras."
+fuentes:
+  - titulo: "Playwright Documentation"
+    autor: "Microsoft"
+    url: https://playwright.dev/docs/intro
+---
+
+Dos módulos pueden pasar sus pruebas unitarias por separado y fallar al conectarse: el frontend envía `fecha_limite` pero el backend esperaba `fechaLimite`, o una política CSP bloquea un script al abrir el navegador real. Ahí entran las **pruebas de integración** y las **pruebas de extremo a extremo (E2E)**.
+
+## Pruebas de integración y API
+
+En una prueba de integración verificas que varias piezas reales cooperen: por ejemplo, enrutador HTTP + validación con Zod + base de datos de prueba. Comprueba siempre:
+
+- Respuestas exitosas (`200`, `201`) con el esquema JSON esperado.
+- Validación de entradas inválidas (`400`, `422`) y rechazo sin sesión (`401`, `403`).
+- Recursos inexistentes (`404`) sin filtrar trazas internas del servidor.
+
+## Pruebas E2E estables con Playwright
+
+Playwright abre Chromium, Firefox o WebKit reales y actúa como una persona usuaria. Para evitar pruebas intermitentes (*flaky*):
+
+1. **Usa selectores semánticos:** `getByRole('button', { name: 'Guardar' })` o `getByLabel('Correo')`.
+2. **Confía en esperas automáticas (`await expect(...).toBeVisible()`):** nunca metas `waitForTimeout(3000)` fijos que fallan en máquinas lentas.
+3. **Aísla datos de prueba:** cada prueba parte de un contexto limpio (cookies e IndexedDB vacíos por defecto en Playwright) o de fixtures reproducibles.
+
+<Video youtube="r9HdJ8P6GQI" inicio="10:00" fin="24:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Usar pausas fijas como sleep(2000) después de cada clic",
+    "Usar aserciones con espera automática como await expect(locator).toBeVisible()",
+    "Ejecutar todas las pruebas compartiendo la misma cuenta y datos sin limpiar",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las pausas fijas hacen lenta la suite y fallan aleatoriamente cuando la CI tiene carga.",
+    "Correcto: Playwright reintenta automáticamente hasta que la condición se cumple o vence el límite.",
+    "Compartir estado mutable entre pruebas provoca fallos dependientes del orden de ejecución.",
+  ]}
+>
+  ¿Qué práctica evita pruebas intermitentes (flaky) en Playwright?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Probar únicamente que GET /usuarios devuelva 200",
+    "Probar respuestas exitosas, validación de entradas inválidas (400/422), permisos (401/403) y no encontrado (404)",
+    "Probar solo el color de los botones",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Si solo pruebas el camino feliz, un fallo de validación o permisos pasará directo a producción.",
+    "Correcto: una buena prueba de integración verifica el contrato completo de la API.",
+    "El estilo visual no valida la lógica ni los contratos del servidor.",
+  ]}
+>
+  ¿Qué debe cubrir una prueba de integración sobre un endpoint REST?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque una prueba unitaria de un componente aislado no detecta fallos de red, CSP, enrutamiento o integración real",
+    "Porque las pruebas E2E reemplazan por completo a las pruebas unitarias",
+    "Porque Vitest no funciona en GitHub Actions",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las pruebas E2E validan que todo el sistema ensamblado funcione en un navegador real.",
+    "Se complementan: unitarias para velocidad y detalle, E2E para flujos críticos completos.",
+    "Vitest funciona perfectamente en GitHub Actions.",
+  ]}
+>
+  ¿Qué valor aportan las pruebas E2E aunque ya tengas pruebas unitarias en verde?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué verifica una prueba de integración?", reverso: "Que varios módulos reales (por ejemplo, API, validación y base de datos) se comuniquen respetando su contrato." },
+  { frente: "¿Por qué conviene evitar waitForTimeout() en Playwright?", reverso: "Porque introduce esperas innecesarias o fallos aleatorios; las aserciones web-first esperan exactamente lo necesario." },
+  { frente: "¿Qué ventaja da aislar el contexto del navegador en cada prueba E2E?", reverso: "Evita que cookies, localStorage o IndexedDB de una prueba afecten los resultados de la siguiente." },
+  { frente: "¿Qué son los datos de prueba (fixtures)?", reverso: "Conjuntos controlados y repetibles de datos ficticios que preparan el estado inicial de una prueba." },
+  { frente: "¿Qué tipo de fallos atrapan las pruebas E2E que las unitarias no ven?", reverso: "Errores de enrutamiento, encabezados CSP, hidratación de islas, almacenamiento del navegador y accesibilidad real." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Microsoft" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://playwright.dev/docs/intro">
+  Playwright Documentation — Aprende a escribir pruebas E2E rápidas, trazas y pruebas de API.
+</Recurso>
