@@ -1,0 +1,93 @@
+---
+titulo: "Seguridad web y defensas OWASP"
+materia: FP28
+orden: 4
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar las causas raíz de inyección, XSS, control de acceso roto y configuración insegura."
+  - "Aplicar defensas concretas en código: consultas parametrizadas, escape contextual, CSP y verificación en servidor."
+  - "Relacionar los riesgos del OWASP Top 10 con decisiones reales de arquitectura de esta plataforma."
+fuentes:
+  - titulo: "OWASP Top 10"
+    autor: "OWASP"
+    url: https://owasp.org/Top10/
+---
+
+La mayoría de los fallos graves en aplicaciones web no vienen de errores exóticos del compilador, sino de confiar en datos que vienen del navegador. El **OWASP Top 10** resume las familias de riesgos más frecuentes y cómo prevenirlas desde el diseño.
+
+## Cuatro familias críticas y su defensa
+
+1. **Control de acceso roto:** ocurre cuando el servidor confía en que el frontend ocultó un botón o acepta un `id` sin comprobar si pertenece al usuario autenticado. **Defensa:** verificar sesión, rol y propiedad del recurso en cada ruta del servidor, denegando por defecto.
+2. **Inyección (SQL, comandos):** ocurre cuando se concatenan cadenas de entrada de usuario dentro de una consulta o comando. **Defensa:** usar siempre **consultas parametrizadas** (*prepared statements*) y validación estricta de esquemas (por ejemplo con Zod) para separar datos de instrucciones.
+3. **XSS (Cross-Site Scripting):** ocurre cuando texto controlado por un usuario se inserta como HTML ejecutable (`innerHTML`, `dangerouslySetInnerHTML`). **Defensa:** usar `textContent` o escape automático del framework y reforzar con una **Content-Security-Policy (CSP)** estricta sin scripts ni estilos en línea inseguros.
+4. **Configuración insegura:** dejar modos de depuración activos en producción, encabezados ausentes, contraseñas por defecto o buckets públicos. **Defensa:** listas de verificación automatizadas en CI, encabezados de seguridad (`CSP`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`) y principio de mínimo privilegio.
+
+<Video youtube="bPVaOlJ6ln0" inicio="5:00" fin="12:30" titulo="Cybersecurity: Crash Course Computer Science #31" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Filtrar únicamente la palabra SELECT en el frontend",
+    "Usar consultas parametrizadas (prepared statements) que separan la estructura SQL de los datos",
+    "Ocultar los nombres de las tablas en comentarios",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las listas negras de palabras son incompletas y el frontend puede saltarse enviando peticiones directas.",
+    "Correcto: el motor de base de datos trata los parámetros estrictamente como valores, nunca como código SQL.",
+    "La oscuridad no impide que datos sin parametrizar alteren la consulta.",
+  ]}
+>
+  ¿Cuál es la defensa principal contra la inyección SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar textContent o el escape automático del framework y mantener una CSP estricta",
+    "Insertar comentarios de usuarios con innerHTML para conservar formato",
+    "Desactivar HTTPS en el entorno local",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: evita que texto de usuario se interprete como HTML/JS y la CSP añade una segunda capa defensiva.",
+    "innerHTML con datos no confiables abre directamente la puerta a XSS.",
+    "HTTPS cifra el transporte, pero no previene XSS.",
+  ]}
+>
+  ¿Cómo se previene eficazmente Cross-Site Scripting (XSS) en una aplicación web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Confiar en que el menú de navegación solo muestra enlaces permitidos",
+    "Denegar por defecto y comprobar permisos y propiedad del recurso en el servidor en cada solicitud",
+    "Enviar el rol del usuario en un campo oculto del formulario HTML",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Cualquier persona puede construir una petición HTTP directa a la URL sin usar el menú.",
+    "Correcto: la autorización siempre debe hacerse cumplir en el servidor.",
+    "Un campo oculto del formulario puede modificarse fácilmente antes de enviarlo.",
+  ]}
+>
+  ¿Qué garantiza un control de acceso sólido en una API web?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es una consulta parametrizada?", reverso: "Una consulta SQL donde la estructura y los valores viajan separados, impidiendo que los datos se ejecuten como código." },
+  { frente: "¿Por qué se evita innerHTML con datos externos?", reverso: "Porque el navegador interpreta etiquetas y scripts dentro de la cadena, habilitando XSS." },
+  { frente: "¿Qué aporta una Content-Security-Policy (CSP)?", reverso: "Restringe qué orígenes pueden cargar scripts, estilos, imágenes o marcos, actuando como defensa en profundidad contra XSS." },
+  { frente: "¿Qué es el control de acceso roto?", reverso: "Cuando una aplicación permite leer o modificar recursos ajenos por no verificar permisos en el servidor." },
+  { frente: "¿Qué significa «denegar por defecto»?", reverso: "Que cualquier acción o recurso está bloqueado salvo que una regla explícita conceda permiso." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Referencia" proveedor="OWASP" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://owasp.org/Top10/">
+  OWASP Top 10 — Estándar abierto de los diez riesgos más críticos en aplicaciones web y sus medidas de mitigación.
+</Recurso>

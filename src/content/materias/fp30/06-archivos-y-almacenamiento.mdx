@@ -1,0 +1,103 @@
+---
+titulo: "Sistemas de archivos, inodos y almacenamiento"
+materia: FP30
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo un sistema de archivos organiza superbloque, inodos, directorios y bloques de datos."
+  - "Diferenciar enlaces duros (hard links) de enlaces simbólicos (symlinks)."
+  - "Comprender por qué el registro diario (journaling) protege la consistencia del disco ante cortes de energía."
+fuentes:
+  - titulo: "Operating Systems: Three Easy Pieces (OSTEP)"
+    autor: "Remzi y Andrea Arpaci-Dusseau"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+---
+
+Un disco duro o SSD por dentro es solo una secuencia gigante de bloques numerados. El **sistema de archivos** (como `ext4`, `APFS` o `NTFS`) es la capa del SO que transforma esos bloques en carpetas, nombres, permisos y archivos recuperables tras un apagón.
+
+## Superbloque, inodos y directorios
+
+En sistemas tipo Unix (`ext4`):
+
+- **Superbloque:** describe el tamaño del volumen, cantidad de inodos y mapas de bloques libres.
+- **Inodo:** estructura que guarda los metadatos del archivo (dueño, permisos, fechas, tamaño y apuntadores a los bloques de datos). El inodo **no guarda el nombre del archivo**.
+- **Directorio:** archivo especial que simplemente mapea `nombre → número de inodo`. Por eso renombrar un archivo dentro del mismo disco es instantáneo: solo cambia una entrada del directorio sin copiar los datos.
+
+## Enlaces duros frente a simbólicos
+
+- **Enlace duro (*hard link*):** dos nombres que apuntan al **mismo número de inodo**. Los datos solo se liberan cuando desaparecen todos los enlaces duros y ningún proceso tiene el archivo abierto.
+- **Enlace simbólico (*symlink*):** archivo pequeño que guarda una **ruta de texto** hacia otro archivo o carpeta; puede cruzar distintos discos, pero queda roto si el destino se borra.
+
+## Consistencia y *journaling*
+
+Crear un archivo requiere actualizar varios lugares en disco (mapa de bloques, inodo y directorio). Si se va la luz a la mitad, el disco quedaría inconsistente. Los sistemas modernos usan ***journaling*** (registro previo en diario): primero anotan la transacción completa en el diario y luego aplican los cambios, pudiendo recuperar el estado limpio al reiniciar.
+
+<Video youtube="TQCr9RV7twk" inicio="6:00" fin="12:00" titulo="Memory & Storage: Crash Course Computer Science #19" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "El contenido completo del archivo en texto plano",
+    "Metadatos del archivo (permisos, dueño, tamaño, fechas) y apuntadores a sus bloques de datos",
+    "Únicamente el nombre del archivo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El contenido vive en los bloques de datos apuntados por el inodo.",
+    "Correcto: el nombre vive en el directorio, no en el inodo.",
+    "Los nombres se almacenan en las entradas del directorio.",
+  ]}
+>
+  ¿Qué información guarda un inodo en un sistema de archivos tipo Unix?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Acelerar la velocidad de internet",
+    "Asegurar que el sistema de archivos pueda recuperarse de forma consistente si ocurre un corte de luz a mitad de una escritura",
+    "Cifrar automáticamente todos los correos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El journaling actúa sobre el almacenamiento local, no sobre la red.",
+    "Correcto: al registrar operaciones antes de confirmarlas evita corrupción estructural del disco.",
+    "No es un sistema de cifrado de correo.",
+  ]}
+>
+  ¿Qué problema resuelve el journaling en sistemas de archivos como ext4 o NTFS?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque solo modifica la entrada del directorio que asocia el nombre con el inodo sin mover los bloques de datos",
+    "Porque borra los datos y los vuelve a descargar",
+    "Porque el CPU comprime el archivo al renombrarlo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el número de inodo y sus bloques en disco permanecen intactos.",
+    "No se reescriben los datos en un renombrado dentro del mismo volumen.",
+    "Renombrar no realiza compresión.",
+  ]}
+>
+  ¿Por qué renombrar un archivo de 4 GB dentro del mismo disco ocurre casi al instante?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Dónde se guarda el nombre de un archivo en Unix?", reverso: "En la entrada del directorio, que asocia cada nombre con un número de inodo." },
+  { frente: "¿Qué diferencia a un enlace duro de un enlace simbólico?", reverso: "El enlace duro apunta directo al mismo inodo; el simbólico guarda una ruta de texto hacia el destino." },
+  { frente: "¿Qué hace el journaling en un sistema de archivos?", reverso: "Registra cambios pendientes en un diario antes de aplicarlos para recuperar consistencia tras un apagón." },
+  { frente: "¿Cuándo se liberan realmente los bloques de un archivo borrado con rm?", reverso: "Cuando su contador de enlaces duros llega a 0 y ningún proceso mantiene un descriptor abierto." },
+  { frente: "¿Por qué un SSD es mucho más rápido en lecturas aleatorias que un HDD?", reverso: "Porque no tiene partes mecánicas ni tiempos de búsqueda de cabezal giratorio." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Libro" proveedor="Universidad de Wisconsin-Madison" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://pages.cs.wisc.edu/~remzi/OSTEP/">
+  OSTEP — Sección de Persistence (Files and Directories, File System Implementation y Journaling).
+</Recurso>

@@ -1,0 +1,107 @@
+---
+titulo: "Ingeniería social y defensa contra phishing"
+materia: FP28
+orden: 2
+duracion_min: 35
+nivel: basico
+estado: borrador
+objetivos:
+  - "Reconocer las variantes más comunes de ingeniería social (phishing, vishing, smishing y pretexting)."
+  - "Identificar los sesgos psicológicos que explotan los engaños (urgencia, miedo, autoridad y escasez)."
+  - "Aplicar hábitos de verificación fuera de banda para frenar intentos de suplantación."
+fuentes:
+  - titulo: "Recognize and Report Phishing"
+    autor: "CISA"
+    url: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+---
+import { DetectorPhishing } from '../../../componentes/interactivos/detector-phishing/DetectorPhishing';
+
+Los sistemas modernos tienen cifrado fuerte y firewalls bien configurados, pero un engaño convincente puede lograr que una persona entregue su propia contraseña en treinta segundos. La **ingeniería social** ataca el proceso humano de toma de decisiones, no las matemáticas del cifrado.
+
+## Variantes y sesgos que se explotan
+
+- **Phishing:** mensajes de correo que imitan a una institución para llevar a una página falsa o descargar un archivo malicioso.
+- **Smishing y vishing:** el mismo engaño por SMS/mensajería o por llamada telefónica.
+- **Pretexting:** construir una historia creíble («hablo del área de soporte, necesito confirmar tu código para cerrar un ticket») para ganarse la confianza.
+
+Casi todos los engaños se apoyan en cuatro palancas: **urgencia artificial** («en 2 horas se bloquea»), **autoridad** («orden directa de dirección»), **miedo** («cargo no reconocido») o **recompensa inesperada**.
+
+## Practica detectando señales (correos ficticios)
+
+Inspecciona estos correos inventados y marca las señales de alerta reales sin caer en falsas alarmas:
+
+<DetectorPhishing client:visible />
+
+## Defensas prácticas que sí funcionan
+
+1. **Verificación fuera de banda:** si recibes un aviso urgente de tu banco, escuela o jefe, **no uses el enlace ni el teléfono del mensaje**; abre tú mismo el sitio desde tu marcador o llama al número oficial conocido.
+2. **MFA resistente a phishing (llaves FIDO2 / Passkeys):** a diferencia de los códigos SMS, una llave vinculada al dominio real no se envía a un sitio suplantado.
+3. **Cultura sin culpa:** reportar un clic accidental en minutos permite revocar sesiones antes de que ocurra daño real.
+
+<Video youtube="XBkzBrXlle0" inicio="0:00" fin="6:00" titulo="Phishing Explained In 6 Minutes | What Is A Phishing Attack?" canal="Simplilearn (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Responder al correo preguntando si de verdad son el banco",
+    "Ignorar el enlace del mensaje y entrar directamente a la app o sitio oficial desde un marcador propio",
+    "Ingresar tu contraseña para comprobar si la página carga",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Responder solo confirma al remitente que tu correo está activo y puede contestarte otro engaño.",
+    "Correcto: verificar por un canal independiente rompe el control que busca el atacante.",
+    "Nunca escribas credenciales en un enlace recibido por sorpresa.",
+  ]}
+>
+  Recibes un correo inesperado que amenaza con bloquear tu cuenta bancaria en una hora si no entras a un enlace. ¿Cuál es la reacción más segura?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un fallo de memoria en el navegador",
+    "La creación de un escenario o identidad falsa para convencer a alguien de compartir información o realizar una acción",
+    "Un protocolo de cifrado para llamadas telefónicas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "No es un fallo técnico de memoria, sino una técnica de manipulación psicológica.",
+    "Correcto: el pretexting apela a autoridad, rutina laboral o urgencia para saltar verificaciones.",
+    "No es un protocolo criptográfico.",
+  ]}
+>
+  ¿Qué es el pretexting en ingeniería social?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Enviar códigos de 6 dígitos por SMS",
+    "Usar llaves de seguridad FIDO2 / Passkeys vinculadas al dominio real",
+    "Cambiar la contraseña cada semana por una muy parecida",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un sitio falso puede pedirte el código SMS y reenviarlo en tiempo real.",
+    "Correcto: el navegador valida criptográficamente el dominio real antes de responder el reto.",
+    "Cambiar claves con frecuencia suele producir contraseñas predecibles y débiles.",
+  ]}
+>
+  ¿Qué mecanismo técnico ofrece la mejor protección contra páginas falsas de phishing?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es la verificación fuera de banda?", reverso: "Confirmar un aviso sospechoso usando un canal independiente y oficial, nunca el enlace ni el teléfono incluidos en el mensaje." },
+  { frente: "¿En qué se diferencian phishing, smishing y vishing?", reverso: "Phishing usa correo electrónico, smishing usa SMS/mensajería y vishing usa llamadas de voz." },
+  { frente: "¿Por qué la urgencia extrema es una señal clásica de ingeniería social?", reverso: "Busca provocar pánico para que actúes rápido sin verificar el remitente ni el dominio." },
+  { frente: "¿Por qué las Passkeys / FIDO2 resisten el phishing?", reverso: "Porque vinculan criptográficamente la autenticación al dominio exacto y no funcionan en un dominio suplantado." },
+  { frente: "¿Qué hacer si hiciste clic o entregaste datos por error?", reverso: "Cambiar la contraseña de inmediato desde un canal oficial, revocar sesiones activas y reportar el incidente sin demora." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="CISA" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing">
+  CISA · Recognize and Report Phishing — Recomendaciones oficiales de prevención y concientización.
+</Recurso>

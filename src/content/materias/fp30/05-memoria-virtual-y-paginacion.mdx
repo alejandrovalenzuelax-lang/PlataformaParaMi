@@ -1,0 +1,102 @@
+---
+titulo: "Memoria virtual, paginación y reemplazo de páginas"
+materia: FP30
+orden: 5
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo la paginación traduce direcciones virtuales a marcos físicos usando tablas de páginas y TLB."
+  - "Describir qué sucede durante un fallo de página (page fault) y qué es la hiperpaginación (thrashing)."
+  - "Comparar políticas de reemplazo de páginas (FIFO, LRU y Clock) según la localidad de referencia."
+fuentes:
+  - titulo: "Operating Systems: Three Easy Pieces (OSTEP)"
+    autor: "Remzi y Andrea Arpaci-Dusseau"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+---
+
+Puedes abrir un navegador con cuarenta pestañas, un editor y un entorno local aunque la suma de su memoria virtual supere la RAM física instalada. Eso funciona gracias a la **paginación** y a la **memoria virtual**.
+
+## Paginación y TLB
+
+La memoria virtual de cada proceso se divide en bloques de tamaño fijo llamados **páginas** (típicamente `4 KB`), y la RAM física en **marcos** del mismo tamaño. Una **tabla de páginas** por proceso traduce cada número de página virtual a su marco físico y almacena bits de permisos (lectura, escritura, ejecución).
+
+Como consultar la tabla de páginas en RAM en cada instrucción sería lento, el CPU guarda las traducciones más recientes en una caché ultrarrápida dedicada: la **TLB (*Translation Lookaside Buffer*)**.
+
+## Fallos de página y reemplazo
+
+Cuando un proceso accede a una página válida que hoy está en disco (*swap*), ocurre un **fallo de página (*page fault*)**: el núcleo pausa el proceso, trae la página del disco a un marco libre de RAM y reanuda la instrucción de forma transparente.
+
+Si la RAM está llena, el SO debe elegir qué página desalojar:
+
+- **FIFO:** saca la más antigua, pero puede expulsar páginas que todavía se usan mucho.
+- **LRU (Menos recientemente usada):** aprovecha la localidad temporal sacando la que lleva más tiempo sin tocarse; en hardware real se aproxima de forma barata con el algoritmo del **reloj (*Clock*)**.
+- **Thrashing (hiperpaginación):** ocurre cuando los procesos activos necesitan más marcos que la RAM física disponible y el sistema gasta casi todo el tiempo moviendo páginas al disco en vez de avanzar.
+
+<Video youtube="TQCr9RV7twk" inicio="0:00" fin="12:00" titulo="Memory & Storage: Crash Course Computer Science #19" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Almacenar archivos permanentes del usuario",
+    "Acelerar la traducción de direcciones virtuales a físicas guardando entradas recientes de la tabla de páginas",
+    "Reemplazar al disco duro",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La TLB es una caché volátil muy pequeña dentro del CPU.",
+    "Correcto: un acierto en la TLB evita accesos extra a la RAM para leer la tabla de páginas.",
+    "No almacena archivos; solo traducciones de direcciones.",
+  ]}
+>
+  ¿Qué función cumple la TLB (Translation Lookaside Buffer) en la memoria virtual?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "LRU (Menos recientemente usada) o su aproximación Clock",
+    "Elegir siempre la primera página del proceso",
+    "Vaciar toda la RAM cada segundo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: aprovecha la localidad temporal manteniendo en RAM las páginas usadas recientemente.",
+    "La primera página suele contener código o datos muy frecuentes.",
+    "Vaciar toda la RAM provocaría miles de fallos de página inmediatos.",
+  ]}
+>
+  ¿Qué política de reemplazo de páginas aprovecha mejor la localidad temporal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando el sistema pasa casi todo el tiempo intercambiando páginas entre RAM y disco (swap) y el rendimiento colapsa",
+    "Cuando la memoria caché tiene 99 % de aciertos",
+    "Cuando un archivo se comprime en formato ZIP",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el thrashing ocurre cuando el conjunto de trabajo activo excede la RAM disponible.",
+    "99 % de aciertos en caché es el escenario ideal de alto rendimiento.",
+    "La compresión ZIP no es thrashing.",
+  ]}
+>
+  ¿Qué es el thrashing (hiperpaginación)?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué ventaja tiene la paginación frente a bloques de tamaño variable?", reverso: "Elimina la fragmentación externa porque cualquier marco libre de RAM puede alojar cualquier página." },
+  { frente: "¿Qué es un fallo de página (page fault)?", reverso: "Excepción del hardware cuando una página virtual no está presente en RAM y el SO debe cargarla desde disco." },
+  { frente: "¿Qué guarda cada entrada de la tabla de páginas?", reverso: "El marco físico correspondiente y bits de control: presente, lectura/escritura, usuario/núcleo y sucio (dirty)." },
+  { frente: "¿Por qué se usa el algoritmo Clock en lugar de LRU exacto?", reverso: "Porque aproximar LRU con un bit de referencia es mucho más barato en hardware y tiempo." },
+  { frente: "¿Cómo se soluciona el thrashing en un servidor?", reverso: "Reduciendo la concurrencia/procesos activos, optimizando memoria o añadiendo más RAM física." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Libro" proveedor="Universidad de Wisconsin-Madison" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://pages.cs.wisc.edu/~remzi/OSTEP/">
+  OSTEP — Capítulos de Paging, TLBs y Swapping Policies.
+</Recurso>

@@ -1,0 +1,97 @@
+---
+titulo: "Metodologías ágiles: Scrum, Kanban y métricas de flujo"
+materia: FP29
+orden: 4
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Comparar Scrum (iteraciones fijas) y Kanban (flujo continuo con límites WIP) para elegir el adecuado."
+  - "Interpretar métricas útiles de flujo: tiempo de ciclo (cycle time), rendimiento (throughput) y gráfico burndown."
+  - "Aplicar límites de trabajo en curso (WIP) como en docs/TAREAS.md para terminar antes en lugar de abrir todo a medias."
+fuentes:
+  - titulo: "The Scrum Guide"
+    autor: "Ken Schwaber y Jeff Sutherland"
+    url: https://scrumguides.org/scrum-guide.html
+---
+
+Tener diez tareas «en progreso» a la vez hace sentir ocupado al equipo, pero entrega **cero** valor al usuario hasta que alguna se termina. Las metodologías ágiles buscan entregar incrementos pequeños y probados con retroalimentación rápida.
+
+## Scrum frente a Kanban
+
+- **Scrum:** trabaja en ciclos fijos llamados **Sprints** (1 a 4 semanas) con meta clara, revisión del incremento con interesados y retrospectiva para mejorar el proceso. Funciona muy bien para productos con entregas periódicas planificadas.
+- **Kanban:** flujo continuo sobre un tablero (`pendiente` → `en curso` → `en revisión` → `hecha`, justo como `docs/TAREAS.md`) con **límites WIP** (*Work In Progress*): no inicias una tarea nueva si ya llenaste tu cupo de tareas en curso o en revisión. Ideal para soporte, mantenimiento y equipos pequeños.
+
+## Métricas que sí ayudan
+
+- **Tiempo de ciclo (*cycle time*):** cuánto tarda una tarea desde que empieza hasta que se integra en `main`.
+- **Rendimiento (*throughput*):** cuántas tareas terminadas se completan por semana.
+- **Gráfico *burndown*:** muestra el trabajo pendiente día a día dentro de un Sprint frente a la línea ideal, revelando pronto si el alcance planeado fue demasiado grande.
+
+<Video youtube="9TycLR0TqFA" inicio="0:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Abrir diez tareas a la vez para avanzar un poco en todas",
+    "Limitar el trabajo en curso (WIP) para enfocar al equipo en terminar e integrar tareas antes de abrir nuevas",
+    "Eliminar la columna de revisión de código",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Cambiar de contexto constantemente multiplica el tiempo de entrega y los errores.",
+    "Correcto: limitar el WIP reduce el tiempo de ciclo y saca a la luz cuellos de botella (como PRs acumulados).",
+    "Saltarse la revisión baja la calidad y genera deuda técnica.",
+  ]}
+>
+  ¿Qué regla central de Kanban acelera la entrega real de tareas terminadas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuánto tiempo pasa desde que una tarea comienza a trabajarse hasta que se entrega terminada",
+    "Cuántas líneas de código tiene el repositorio",
+    "El número de reuniones a la semana",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un tiempo de ciclo corto significa retroalimentación rápida y menos riesgo de conflictos.",
+    "Las líneas de código no miden flujo ni valor entregado.",
+    "Las reuniones son un costo de coordinación, no una métrica de entrega.",
+  ]}
+>
+  ¿Qué mide el tiempo de ciclo (cycle time)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aumentar las horas extra obligatorias",
+    "Inspeccionar cómo trabajó el equipo durante el Sprint y acordar mejoras concretas para el siguiente",
+    "Cambiar el lenguaje de programación cada dos semanas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El ritmo sostenible es un principio clave del desarrollo ágil.",
+    "Correcto: la retrospectiva cierra el ciclo de mejora continua del proceso.",
+    "Cambiar de tecnología sin motivo destruye la productividad.",
+  ]}
+>
+  ¿Para qué sirve la retrospectiva al final de un Sprint en Scrum?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es un límite WIP en Kanban?", reverso: "El número máximo permitido de tareas simultáneas en una columna para evitar cuellos de botella y multitarea." },
+  { frente: "¿Qué muestra un gráfico burndown?", reverso: "El trabajo restante en un Sprint día por día frente a la trayectoria esperada." },
+  { frente: "¿Cuándo conviene más Kanban que Scrum?", reverso: "En flujos continuos con prioridades cambiantes (soporte, mantenimiento, equipos pequeños) donde no encajan Sprints rígidos." },
+  { frente: "¿Qué es la Definición de Terminado (Definition of Done)?", reverso: "Acuerdo explícito de calidad (pruebas en verde, revisión, documentación) que todo incremento debe cumplir." },
+  { frente: "¿Qué relación hay entre WIP alto y tiempo de ciclo (Ley de Little)?", reverso: "A mayor trabajo en curso simultáneo, mayor es el tiempo promedio que tarda cada tarea en terminarse." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Scrum.org" gratis={true} certificado="sin certificado" duracion="30 min" idioma="inglés" url="https://scrumguides.org/scrum-guide.html">
+  The Scrum Guide — Guía oficial y concisa de roles, eventos y artefactos de Scrum.
+</Recurso>
