@@ -272,7 +272,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** cada materia de los bloques 4 y 5 con su proyecto final paso a paso, criterios de evaluación y al menos 20 `<Pregunta>` para `/practicar/<materia>`.
 
 ### G-41 · Diseño cómodo para sesiones largas
-- **Estado:** en curso (gemini) · PR 5/6 cursos, apuntes, buscar y ajustes
+- **Estado:** en revisión (gemini) · 6/6 PRs abiertos
 - **Hecho cuando:** toda la plataforma mantiene el nivel de comodidad y claridad de la lectura larga (PR #106) sin salirse de la dirección "Cuaderno de Ingeniería", en 6 PRs pequeños: (1) marco general y controles reutilizables, (2) página de lección, (3) inicio, materias y ruta, (4) repasar, practicar, progreso, carrera y glosario, (5) cursos, apuntes, buscar y ajustes (`/noticias` se deja a G-46 para no chocar), y (6) interactivos revisados en Grande/Muy grande a 360 px. Todo con `npm run check`, axe, Lighthouse ≥ 0.9 y presupuesto JS en verde.
 
 ### G-42 · Limpieza de contenido, enlaces y videos comprobados
