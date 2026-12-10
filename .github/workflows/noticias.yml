@@ -11,18 +11,24 @@ concurrency:
 
 permissions: {}
 
+# Dos jobs para que el token con escritura nunca conviva con código de terceros
+# (ver S-01 en docs/SEGURIDAD.md):
+# - recolectar: solo lectura, instala dependencias, usa la llave de Gemini y deja
+#   los lotes como artefacto.
+# - publicar: escritura, sin npm; revisa el artefacto con scripts/noticias/publicar.ts
+#   (solo módulos de Node) y hace commit de src/content/noticias/.
 jobs:
   recolectar:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: main
-          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .node-version
@@ -34,10 +40,37 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Retirar lotes de más de 30 días
         run: node scripts/noticias/retencion.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lotes-noticias
+          path: src/content/noticias/*.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publicar:
+    needs: recolectar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .node-version
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lotes-noticias
+          path: ${{ runner.temp }}/lotes-noticias
+      - name: Revisar y copiar los lotes
+        run: node scripts/noticias/publicar.ts "$RUNNER_TEMP/lotes-noticias"
       - name: Publicar los lotes en main
         shell: bash
         run: |
-          git add -- src/content/noticias
+          git add -A -- src/content/noticias
           if ! git diff --cached --quiet -- . ':(exclude)src/content/noticias/**'; then
             echo 'El commit contiene cambios fuera de src/content/noticias/.' >&2
             exit 1

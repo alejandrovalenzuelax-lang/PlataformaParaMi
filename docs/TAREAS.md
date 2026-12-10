@@ -4,7 +4,7 @@ Cola de trabajo. Cómo se toma y se entrega cada una: [`EQUIPO.md`](EQUIPO.md). 
 
 Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `bloqueada: motivo`.
 
-**Reparto (2026-12-09):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Gemini toma G-24 a G-28 (bloque 2 de la carrera); Claude revisa e integra.
+**Reparto (2026-12-10):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Hay dos chats de Antigravity a la vez: el primero toma G-24 a G-28 (bloque 2) y el segundo G-29 a G-33 (bloque 3). El esquema de materias (G-24) lo cambia solo el primero; el segundo empieza por los interactivos (G-29). Claude revisa e integra.
 
 **Trabajo en paralelo:** al inicio, Codex hace P-01 (el esqueleto) mientras Gemini hace G-01 (diseño) y Claude hace A-01 (la ruta). Al integrar P-01, todos los demás pueden avanzar a la vez sin tocar los mismos archivos.
 
@@ -223,6 +223,26 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de G-25, G-26 y G-27
 - **Hecho cuando:** cada materia (bloque actual y bloque 2) tiene en su índice el proyecto final del temario explicado paso a paso con criterios de evaluación, y un banco de al menos 20 `<Pregunta>` repartidas en sus lecciones para que `/practicar/<materia>` arme exámenes útiles.
 
+### G-29 · Interactivos del bloque 3 (segundo chat de Antigravity)
+- **Estado:** pendiente · no depende de G-24: se puede empezar ya
+- **Hecho cuando:** en `src/componentes/interactivos/`, cada uno con lógica separada y prueba, teclado y `usarReducirMovimiento`: constructor de Lean Canvas con punto de equilibrio (FA07); carrito y pedido de una tienda ficticia con inventario y totales, sin pagos reales (FI39); agrupador de datos estilo pandas sobre un CSV real y chico del INEGI (FO20); calculadora de costos de nube que compara niveles gratuitos con datos fechados y citados (FP33); analizador léxico y sintáctico de expresiones aritméticas que muestra tokens y árbol (FP34); y simulador de ciclo de vida de una app móvil y sus permisos (FP35).
+
+### G-30 · Contenido FA07 · Lanzamiento y FO20 · Big data para negocios
+- **Estado:** pendiente · depende de G-24 (materias nuevas en el esquema) y G-29
+- **Hecho cuando:** una lección por unidad de cada una según `docs/temarios/BLOQUE-3.md`, con los interactivos de G-29. FA07 usa como caso el servicio de sitios para negocios locales de la ruta fullstack. FO20 con datos abiertos reales y chicos guardados en el repo con su fuente.
+
+### G-31 · Contenido FP33 · Cloud computing y FP35 · Aplicaciones móviles
+- **Estado:** pendiente · depende de G-24 y G-29
+- **Hecho cuando:** una lección por unidad de cada una según `BLOQUE-3.md`. FP33 usa el despliegue de esta plataforma (Cloudflare Pages, GitHub Actions) como caso real; las cifras de niveles gratuitos van fechadas y con enlace a la página oficial. FP35 usa la PWA de esta plataforma como caso real.
+
+### G-32 · Contenido FP34 · Estructura de datos y compiladores y FI39 · Taller de e-commerce
+- **Estado:** pendiente · depende de G-24 y G-29
+- **Hecho cuando:** una lección por unidad de cada una según `BLOQUE-3.md`. FP34 reutiliza el visualizador de estructuras y el analizador de G-29. FI39 explica pagos solo en modo de prueba y con documentación oficial; nada de datos de tarjetas reales.
+
+### G-33 · Repaso del bloque 3 y su proyecto final
+- **Estado:** pendiente · depende de G-30, G-31 y G-32
+- **Hecho cuando:** cada materia del bloque 3 tiene en su índice el proyecto final paso a paso con criterios de evaluación y al menos 20 `<Pregunta>` repartidas en sus lecciones para `/practicar/<materia>`.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
@@ -233,7 +253,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 | A-04 | Primeras lecciones de la ruta de seguridad (OWASP Top 10 con ejemplos que se pueden probar en local) | en revisión · 01 a 06 escritas en `borrador`; 03, 05 y 06 en este PR |
 | R-01 | Revisar cada PR de Codex, Gemini y Copilot | continua |
 | A-05 | Lecciones de fundamentos 01 a 07 de `docs/RUTA.md` (etapa 1: terminal, Git, matemáticas discretas, Python) | pasa a Codex como P-19 |
-| A-06 | Separar `noticias.yml` en dos jobs: `recolectar` (`contents: read`, `persist-credentials: false`, llave de Gemini, sube el lote como artefacto) y `publicar` (`contents: write`, sin `npm`, comprueba que solo trae `src/content/noticias/AAAA-MM-DD.json` válidos, hace commit y push). Probar con `workflow_dispatch` después de integrar. Ver S-01 en [`SEGURIDAD.md`](SEGURIDAD.md) | pendiente |
+| A-06 | Separar `noticias.yml` en dos jobs: `recolectar` (`contents: read`, `persist-credentials: false`, llave de Gemini, sube el lote como artefacto) y `publicar` (`contents: write`, sin `npm`, comprueba que solo trae `src/content/noticias/AAAA-MM-DD.json` válidos, hace commit y push). Probar con `workflow_dispatch` después de integrar. Ver S-01 en [`SEGURIDAD.md`](SEGURIDAD.md) | en revisión |
 | A-07 | Lecciones 07 (desarrollo seguro) y 08 (criptografía aplicada) de la ruta de seguridad, con el interactivo de efecto avalancha de SHA-256 | en revisión |
 
 ## Copilot — tareas chicas (se asignan desde un Issue)
