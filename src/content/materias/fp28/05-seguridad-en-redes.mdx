@@ -1,0 +1,97 @@
+---
+titulo: "Seguridad en redes: firewalls, segmentación y VPN"
+materia: FP28
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo los firewalls, la segmentación de red y el cifrado TLS/VPN reducen la exposición lateral."
+  - "Comprender cómo funcionan a nivel defensivo las amenazas de intermediario (MITM) y denegación de servicio (DoS)."
+  - "Aplicar medidas básicas de protección en redes públicas y domésticas."
+fuentes:
+  - titulo: "NIST CSRC Glossary"
+    autor: "NIST"
+    url: https://csrc.nist.gov/glossary
+---
+
+Una red plana donde la impresora, las laptops de invitados y la base de datos comparten el mismo segmento convierte un incidente menor en un problema para toda la organización. Diseñar redes seguras se basa en **filtrar, separar y cifrar**.
+
+## Firewalls, segmentación y VPN
+
+- **Firewall:** filtra tráfico entrante y saliente según puertos, protocolos y reglas. La buena práctica es bloquear todo el tráfico entrante por defecto y abrir solo los servicios necesarios (por ejemplo, `443/TCP` para HTTPS).
+- **Segmentación (VLANs / subredes):** separa áreas con distinto nivel de confianza (invitados, estaciones de trabajo, servidores de base de datos). Si un equipo de oficina se infecta, la segmentación impide que alcance directamente los respaldos o servidores internos.
+- **TLS y VPN:** **TLS** (HTTPS) cifra el tráfico de extremo a extremo entre tu navegador y el servidor web, protegiéndolo incluso en un Wi-Fi público. Una **VPN** crea un túnel cifrado hacia una red privada o salida confiable para administrar recursos internos sin exponerlos a internet abierto.
+
+## Amenazas comunes y su mitigación
+
+- **Intermediario (MITM — Man-in-the-Middle):** alguien en la misma red intenta interceptar o alterar comunicaciones sin cifrar. **Defensa:** usar siempre HTTPS/TLS, verificar alertas de certificado del navegador y nunca ignorar advertencias de certificado inválido en redes públicas.
+- **Denegación de servicio (DoS / DDoS):** saturar un servicio con más tráfico del que puede atender para romper su **disponibilidad**. **Defensa:** límites de tasa (*rate limiting*), caché en borde (CDN), filtrado de tráfico anómalo y arquitectura escalable.
+
+<Video youtube="F27PLin3TV0" inicio="0:00" fin="10:00" titulo="TCP connection walkthrough | Networking tutorial (13 of 13)" canal="Ben Eater (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Aumentar la velocidad de descarga del internet",
+    "Contener el movimiento lateral si un equipo o servicio resulta comprometido",
+    "Eliminar la necesidad de usar contraseñas en servidores",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La segmentación busca aislamiento y control, no mayor ancho de banda.",
+    "Correcto: aislar subredes evita que un incidente en una zona alcance activos críticos.",
+    "La autenticación fuerte sigue siendo obligatoria en cada servicio.",
+  ]}
+>
+  ¿Cuál es el beneficio principal de segmentar una red en zonas separadas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ignorar la advertencia y continuar con la compra",
+    "Detenerse y no enviar datos: la advertencia puede indicar un intento de interceptación (MITM) o un certificado fraudulento",
+    "Cambiar a HTTP sin cifrar para que desaparezca el aviso",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ignorar alertas de certificado expone tus credenciales y datos a un intermediario.",
+    "Correcto: TLS verifica la identidad del servidor; una alerta en Wi-Fi público es una señal crítica de peligro.",
+    "Pasar a HTTP deja todo el tráfico completamente legible en la red.",
+  ]}
+>
+  Estás en un Wi-Fi público y el navegador muestra una advertencia grave de certificado inválido al abrir tu banco. ¿Qué debes hacer?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Confidencialidad",
+    "Disponibilidad",
+    "Propiedad intelectual",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un ataque DoS busca saturar recursos, no necesariamente leer secretos.",
+    "Correcto: al agotar ancho de banda o CPU impide que los usuarios legítimos accedan al servicio.",
+    "No corresponde a la tríada CIA.",
+  ]}
+>
+  ¿Qué pilar de la tríada CIA ataca directamente una denegación de servicio (DoS)?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué política inicial debe usar un firewall bien configurado?", reverso: "Bloquear tráfico entrante por defecto y abrir únicamente los puertos y protocolos indispensables." },
+  { frente: "¿Qué evita la segmentación de red?", reverso: "El movimiento lateral: impide que un dispositivo comprometido acceda directamente a servidores críticos." },
+  { frente: "¿Cómo protege HTTPS/TLS en un Wi-Fi público?", reverso: "Cifra la comunicación y autentica al servidor mediante certificados, defendiendo contra escucha e interceptación (MITM)." },
+  { frente: "¿Para qué sirve una VPN en una empresa?", reverso: "Para crear un túnel cifrado autenticado hacia recursos internos sin exponerlos directamente a internet." },
+  { frente: "¿Qué controles ayudan a mitigar ataques DoS?", reverso: "Límites de tasa (rate limiting), distribución en CDN/caché y filtrado de tráfico en el borde." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Referencia" proveedor="NIST" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://csrc.nist.gov/glossary">
+  NIST CSRC Glossary — Definiciones oficiales de firewall, VPN, TLS y segmentación de red.
+</Recurso>
