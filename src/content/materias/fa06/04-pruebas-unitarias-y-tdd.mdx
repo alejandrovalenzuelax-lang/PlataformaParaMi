@@ -1,0 +1,109 @@
+---
+titulo: "Pruebas unitarias, dobles y TDD"
+materia: FA06
+orden: 4
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Escribir pruebas unitarias rápidas y aisladas en Vitest separando lógica pura de efectos secundarios."
+  - "Usar dobles de prueba (stubs, mocks y fakes) solo en fronteras reales como reloj, red o almacenamiento."
+  - "Aplicar el ciclo rojo-verde-refactorizar de TDD para diseñar funciones limpias y verificables."
+fuentes:
+  - titulo: "Vitest Guide"
+    autor: "Equipo de Vitest"
+    url: https://vitest.dev/guide/
+---
+
+Cuando una prueba unitaria tarda cinco segundos porque consulta internet o depende de la fecha del reloj de tu computadora, deja de ser confiable. Las buenas pruebas unitarias corren en milisegundos y producen el mismo resultado hoy y dentro de cinco años.
+
+## Aislar la lógica y usar dobles con criterio
+
+En esta misma plataforma, cada interactivo guarda su lógica pura en `logica.ts` y sus pruebas en `logica.test.ts`. Al inyectar dependencias como `ahora: Date` o un generador aleatorio opcional (`aleatorio = Math.random`), muchas veces **ni siquiera necesitas mocks complejos**.
+
+Cuando sí cruzas una frontera externa (red, base de datos, reloj del sistema), existen distintos **dobles de prueba**:
+
+- **Stub:** devuelve respuestas fijas predefinidas para controlar el escenario (por ejemplo, simular un error HTTP 500).
+- **Mock:** además de responder, verifica que cierta función fue llamada con argumentos específicos.
+- **Fake:** implementación ligera en memoria (por ejemplo, un `Map` en lugar de una base de datos real).
+
+## El ciclo de TDD (Desarrollo Guiado por Pruebas)
+
+1. **Rojo:** escribe primero una prueba pequeña que describe el comportamiento esperado y confirma que falla.
+2. **Verde:** escribe el código mínimo necesario para que la prueba pase.
+3. **Refactorizar:** mejora nombres, elimina duplicación y simplifica manteniendo las pruebas en verde.
+
+```ts
+// Ejemplo de inyección limpia del reloj en vez de depender de Date.now() global
+export function estaVencido(fechaLimiteIso: string, ahora: Date): boolean {
+  return ahora.getTime() > Date.parse(`${fechaLimiteIso}T23:59:59Z`);
+}
+```
+
+<Video youtube="zuKbR4Q428o" inicio="24:00" fin="40:00" titulo="JavaScript Unit Testing Tutorial for Beginners" canal="Programming with Mosh (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Verde → Rojo → Borrar pruebas",
+    "Rojo (prueba que falla) → Verde (implementación mínima) → Refactorizar",
+    "Escribir todo el sistema primero y agregar pruebas un mes después",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Primero se comprueba que la prueba detecta la ausencia de la función.",
+    "Correcto: el ciclo corto garantiza código probado y diseño desacoplado.",
+    "Eso es desarrollo tradicional con pruebas tardías, no TDD.",
+  ]}
+>
+  ¿Cuál es el orden correcto del ciclo de TDD?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Simular todo el código interno incluso las funciones puras del mismo archivo",
+    "Devolver una respuesta controlada en una frontera externa (red, reloj) para hacer determinista la prueba",
+    "Desactivar las aserciones cuando una prueba falla",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Abusar de mocks internos acopla las pruebas a la implementación y las vuelve frágiles.",
+    "Correcto: un stub controla entradas externas para probar tanto éxitos como fallos de forma repetible.",
+    "Desactivar aserciones oculta defectos reales.",
+  ]}
+>
+  ¿Cuál es el uso adecuado de un stub en una prueba unitaria?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Pasar la fecha actual como parámetro opcional (ahora = new Date()) para controlarla en pruebas",
+    "Cambiar la hora del sistema operativo antes de correr npm test",
+    "Evitar probar cualquier función que use fechas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la inyección de parámetros vuelve pura y determinista la función sin trucos frágiles.",
+    "Alterar el reloj del sistema rompe certificados, logs y otras tareas.",
+    "Las fechas son fuente frecuente de errores de zona horaria y vencimiento; siempre deben probarse.",
+  ]}
+>
+  ¿Cómo conviene diseñar una función que depende de la fecha actual para que sea fácil de probar?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es un stub en pruebas unitarias?", reverso: "Un doble de prueba que devuelve respuestas predefinidas para simular escenarios controlados sin depender de sistemas reales." },
+  { frente: "¿En qué se diferencia un mock de un stub?", reverso: "El mock además verifica interacciones: comprueba si fue llamado, cuántas veces y con qué argumentos." },
+  { frente: "¿Qué problema causa abusar de mocks internos?", reverso: "Acopla las pruebas a detalles internos de implementación, rompiéndose al refactorizar aunque el comportamiento siga bien." },
+  { frente: "¿Cuáles son los tres pasos de TDD?", reverso: "Rojo (escribir prueba que falla), Verde (hacerla pasar con lo mínimo) y Refactorizar (limpiar manteniendo todo en verde)." },
+  { frente: "¿Por qué conviene separar logica.ts de los componentes visuales?", reverso: "Porque permite probar reglas de negocio y casos borde en milisegundos sin montar un navegador." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de Vitest" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://vitest.dev/guide/">
+  Vitest Guide — Consulta Mocking y Timers para controlar dependencias externas cuando haga falta.
+</Recurso>

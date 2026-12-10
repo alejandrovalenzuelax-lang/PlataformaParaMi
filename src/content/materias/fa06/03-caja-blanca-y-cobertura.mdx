@@ -1,0 +1,110 @@
+---
+titulo: "Pruebas de caja blanca y cobertura"
+materia: FA06
+orden: 3
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar cobertura de sentencias y cobertura de ramas sobre código condicional."
+  - "Calcular la complejidad ciclomática de una función para estimar cuántos caminos independientes tiene."
+  - "Reconocer por qué 100 % de cobertura de líneas no garantiza ausencia de defectos."
+fuentes:
+  - titulo: "Vitest Guide"
+    autor: "Equipo de Vitest"
+    url: https://vitest.dev/guide/
+---
+
+Ver el código por dentro cambia la forma de probarlo. En las **pruebas de caja blanca** inspeccionas condicionales, ciclos y retornos anticipados para asegurarte de que ninguna rama crítica quede sin ejercitarse.
+
+## Cobertura de sentencias frente a cobertura de ramas
+
+Observa esta función:
+
+```ts
+export function clasificarAcceso(edad: number, tienePermiso: boolean): string {
+  let resultado = 'denegado';
+  if (edad >= 18 || tienePermiso) {
+    resultado = 'permitido';
+  }
+  return resultado;
+}
+```
+
+Un solo caso `clasificarAcceso(20, false)` ejecuta el **100 % de las sentencias** (todas las líneas corren), pero solo cubre el **50 % de las ramas** porque nunca se probó el caso donde el `if` es falso (`edad < 18 && !tienePermiso`). Por eso la **cobertura de ramas** es una señal mucho más útil que la simple cobertura de líneas.
+
+## Complejidad ciclomática
+
+La **complejidad ciclomática** ($M$) mide el número de caminos linealmente independientes en una función: empieza en `1` y suma `1` por cada punto de decisión (`if`, `else if`, `for`, `while`, `case`, `&&`, `||`, `?:`). Una función con complejidad `2` o `4` es fácil de entender y probar; una función con complejidad `18` suele gritar que necesita dividirse en funciones pequeñas.
+
+## El mito del 100 % de cobertura
+
+Puedes ejecutar todas las líneas de una función sin hacer ni una sola aserción (`expect`) útil, o olvidar un caso que ni siquiera está programado en el código (un requisito omitido). La cobertura sirve para encontrar **zonas ciegas sin probar**, nunca como único indicador de calidad.
+
+<Video youtube="zuKbR4Q428o" inicio="12:00" fin="24:00" titulo="JavaScript Unit Testing Tutorial for Beginners" canal="Programming with Mosh (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Cobertura de sentencias siempre implica 100 % de cobertura de ramas",
+    "Cobertura de ramas exige probar tanto el camino verdadero como el falso de cada decisión",
+    "Cobertura de ramas solo aplica a lenguajes compilados como C",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un if sin else puede tener 100 % de sentencias ejecutadas sin haber probado nunca la rama falsa.",
+    "Correcto: verificar ambos desenlaces de cada condicional descubre fallos ocultos.",
+    "Aplica a cualquier lenguaje con control de flujo, incluido JavaScript, TypeScript y Python.",
+  ]}
+>
+  ¿Qué hace más exigente a la cobertura de ramas frente a la cobertura de sentencias?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "1",
+    "3",
+    "6",
+  ]}
+  correcta={1}
+  explicacion={[
+    "1 correspondería a una función lineal sin ninguna decisión.",
+    "Correcto: 1 camino base + 2 decisiones independientes = complejidad ciclomática 3.",
+    "Dos condicionales simples no generan 6 caminos independientes.",
+  ]}
+>
+  Una función tiene dos sentencias `if` simples (sin `&&` ni `||`) y ningún ciclo. ¿Cuál es su complejidad ciclomática?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque una suite puede ejecutar el 100 % de las líneas con aserciones débiles o sin cubrir un requisito que el desarrollador olvidó programar",
+    "Porque Vitest no puede medir más del 80 %",
+    "Porque la cobertura solo mide pruebas manuales",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la cobertura indica qué código se ejecutó, no si las aserciones verificaron el comportamiento correcto ni si faltan reglas.",
+    "Las herramientas de cobertura pueden llegar a 100 % sin problema.",
+    "La cobertura se calcula ejecutando pruebas automatizadas.",
+  ]}
+>
+  ¿Por qué 100 % de cobertura de código no garantiza que el software esté libre de defectos?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es la cobertura de sentencias?", reverso: "Porcentaje de líneas o instrucciones ejecutables que corrieron durante la suite de pruebas." },
+  { frente: "¿Qué es la cobertura de ramas?", reverso: "Porcentaje de resultados verdaderos y falsos de cada decisión condicional que fueron probados." },
+  { frente: "¿Qué indica una complejidad ciclomática alta?", reverso: "Muchos caminos independientes; señala que la función es difícil de leer y probar y conviene dividirla." },
+  { frente: "¿Qué defecto NO puede detectar la cobertura por sí sola?", reverso: "Requisitos omitidos que nunca se escribieron en el código o aserciones incompletas." },
+  { frente: "¿Qué caracteriza a las pruebas de caja blanca?", reverso: "Se diseñan conociendo la estructura interna del código: ramas, ciclos y rutas de ejecución." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de Vitest" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://vitest.dev/guide/">
+  Vitest Guide — Consulta la sección de Coverage para generar reportes de sentencias y ramas.
+</Recurso>
