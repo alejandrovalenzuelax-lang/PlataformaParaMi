@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" role="img" aria-labelledby="t-emp d-emp">
+  <title id="t-emp">Mapa de empatía y mapa de recorrido del usuario</title>
+  <desc id="d-emp">Cuatro cuadrantes del mapa de empatía (Dice, Hace, Piensa, Siente) conectados con las fases de un User Journey Map (Descubrir, Evaluar, Actuar, Seguimiento).</desc>
+  <rect width="860" height="360" rx="12" fill="#f7f8fa" stroke="#cbd3df" stroke-width="2"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#141923">De la entrevista al diseño · Mapa de empatía y Journey Map</text>
+
+  <!-- Izquierda: Mapa de empatía 2x2 -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="24" y="56" width="185" height="126" rx="8" fill="#e6eefc" stroke="#1652c9" stroke-width="1.5"/>
+    <text x="38" y="80" font-size="13" font-weight="700" fill="#1652c9">DICE</text>
+    <text x="38" y="102" font-size="11" fill="#141923">Citas textuales</text>
+    <text x="38" y="120" font-size="11" fill="#434d5e">«Me pierdo buscando</text>
+    <text x="38" y="136" font-size="11" fill="#434d5e">mis notas en el cel»</text>
+
+    <rect x="219" y="56" width="185" height="126" rx="8" fill="#e5f5ec" stroke="#156e3e" stroke-width="1.5"/>
+    <text x="233" y="80" font-size="13" font-weight="700" fill="#156e3e">HACE</text>
+    <text x="233" y="102" font-size="11" fill="#141923">Acciones observables</text>
+    <text x="233" y="120" font-size="11" fill="#434d5e">Toma capturas y las</text>
+    <text x="233" y="136" font-size="11" fill="#434d5e">manda a su propio chat</text>
+
+    <rect x="24" y="192" width="185" height="126" rx="8" fill="#fef3e2" stroke="#9a4a06" stroke-width="1.5"/>
+    <text x="38" y="216" font-size="13" font-weight="700" fill="#9a4a06">PIENSA</text>
+    <text x="38" y="238" font-size="11" fill="#141923">Criterios y dudas</text>
+    <text x="38" y="256" font-size="11" fill="#434d5e">¿Se borrará mi avance</text>
+    <text x="38" y="272" font-size="11" fill="#434d5e">si me quedo sin red?</text>
+
+    <rect x="219" y="192" width="185" height="126" rx="8" fill="#fdecec" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="233" y="216" font-size="13" font-weight="700" fill="#b91c1c">SIENTE</text>
+    <text x="233" y="238" font-size="11" fill="#141923">Emociones reales</text>
+    <text x="233" y="256" font-size="11" fill="#434d5e">Prisa antes de clase,</text>
+    <text x="233" y="272" font-size="11" fill="#434d5e">alivio al encontrarlo</text>
+  </g>
+
+  <!-- Derecha: Journey Map -->
+  <rect x="434" y="56" width="402" height="262" rx="10" fill="#ffffff" stroke="#cbd3df" stroke-width="1.8"/>
+  <text x="452" y="82" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#141923">Journey Map (puntos de fricción)</text>
+
+  <g font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">
+    <rect x="452" y="102" width="84" height="36" rx="6" fill="#edf0f5" stroke="#cbd3df"/>
+    <text x="494" y="124" font-weight="600" fill="#141923">1. Buscar</text>
+    <rect x="546" y="102" width="84" height="36" rx="6" fill="#edf0f5" stroke="#cbd3df"/>
+    <text x="588" y="124" font-weight="600" fill="#141923">2. Leer</text>
+    <rect x="640" y="102" width="84" height="36" rx="6" fill="#fdecec" stroke="#b91c1c"/>
+    <text x="682" y="124" font-weight="600" fill="#b91c1c">3. Anotar</text>
+    <rect x="734" y="102" width="84" height="36" rx="6" fill="#e5f5ec" stroke="#156e3e"/>
+    <text x="776" y="124" font-weight="600" fill="#156e3e">4. Repasar</text>
+  </g>
+
+  <!-- Curva emocional -->
+  <path d="M 494 184 Q 540 160 588 176 T 682 238 T 776 168" fill="none" stroke="#1652c9" stroke-width="3"/>
+  <circle cx="494" cy="184" r="5" fill="#1652c9"/>
+  <circle cx="588" cy="176" r="5" fill="#1652c9"/>
+  <circle cx="682" cy="238" r="6" fill="#b91c1c"/>
+  <circle cx="776" cy="168" r="5" fill="#156e3e"/>
+
+  <text x="452" y="280" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#b91c1c">Oportunidad de diseño detectada en paso 3:</text>
+  <text x="452" y="298" font-family="system-ui, sans-serif" font-size="11" fill="#434d5e">Subrayar y guardar nota en 1 toque sin salir de la lección.</text>
+</svg>
