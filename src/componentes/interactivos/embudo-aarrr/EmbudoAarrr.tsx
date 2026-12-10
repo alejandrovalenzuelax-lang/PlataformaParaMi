@@ -86,7 +86,7 @@ export default function EmbudoAarrr() {
         </div>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
+      <div tabIndex={0} role="region" aria-label="Gráfica de barras del embudo AARRR" className="mt-4 overflow-x-auto">
         <svg viewBox="0 0 560 175" role="img" aria-label="Barras del embudo AARRR" className="h-auto w-full max-w-xl">
           {etapas.map((etapa, idx) => {
             const y = 10 + idx * 32;

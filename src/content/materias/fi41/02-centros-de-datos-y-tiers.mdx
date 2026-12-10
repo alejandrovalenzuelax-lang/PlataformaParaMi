@@ -1,0 +1,114 @@
+---
+titulo: "Centros de datos: racks, energía, enfriamiento y niveles Tier"
+materia: FI41
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Describir los componentes físicos críticos de un centro de datos (racks, PDU, UPS, generadores y enfriamiento)."
+  - "Explicar el diseño de pasillo frío y pasillo caliente para eficiencia térmica."
+  - "Diferenciar los niveles Tier I a IV del Uptime Institute según redundancia y tolerancia a fallos."
+fuentes:
+  - titulo: "Uptime Institute Tier Classification System"
+    autor: "Uptime Institute"
+    url: "https://uptimeinstitute.com/tiers"
+---
+
+## La nube también vive en edificios físicos
+
+Aunque hoy despleguemos en la nube, todo servidor corre en un **rack** de 19 pulgadas (medido en unidades `U`) que exige tres recursos sin interrupción: **energía eléctrica limpia**, **enfriamiento** y **conectividad redundante**.
+
+## Energía y enfriamiento
+
+- **UPS (Sistema de Alimentación Ininterrumpida):** baterías que sostienen la carga en milisegundos durante un corte mientras arranca el generador diésel.
+- **Doble fuente + doble PDU:** cada servidor crítico se conecta a dos circuitos independientes (A y B) para sobrevivir al mantenimiento o falla de una línea eléctrica.
+- **Pasillo frío / pasillo caliente:** los racks se alinean frente con frente (aire frío al frente) y espalda con espalda (aire caliente atrás) evitando que el aire caliente recircule hacia las tomas frontales.
+
+## Niveles Tier (Uptime Institute)
+
+- **Tier I:** infraestructura básica, sin redundancia; cualquier mantenimiento requiere apagar.
+- **Tier II:** componentes redundantes (N+1), pero una sola ruta de distribución.
+- **Tier III:** **mantenimiento concurrente**; cualquier equipo o ruta puede mantenerse sin detener la operación.
+- **Tier IV:** **tolerante a fallos**; sobrevive automáticamente a una falla física imprevista sin caída de servicio.
+
+<Video youtube="IPvYjXCsTg8" inicio="0:00" fin="6:00" titulo="Computer Networking y arquitectura de infraestructura" canal="Kunal Kushwaha (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Sostener el suministro eléctrico instantáneamente y estabilizar el voltaje mientras entra en operación el generador o se apaga ordenadamente",
+    "Enfriar los discos duros con agua",
+    "Asignar direcciones IP privadas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el UPS elimina el hueco de segundos entre el corte de red eléctrica y el arranque del generador.",
+    "El enfriamiento corresponde al sistema HVAC/CRAC, no al UPS.",
+    "La asignación de IP corresponde a DHCP.",
+  ]}
+>
+  ¿Cuál es la función del UPS en un cuarto de servidores o centro de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Alinear frentes con frentes (entrada de aire frío) y respaldos con respaldos (salida de aire caliente) para evitar recirculación térmica",
+    "Apagar el aire acondicionado por las noches",
+    "Colocar todos los cables encima de los ventiladores",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: separar pasillo frío y pasillo caliente mejora drásticamente la eficiencia (PUE) y evita sobrecalentamiento.",
+    "Apagar la climatización elevaría la temperatura en minutos hasta provocar apagados térmicos.",
+    "Bloquear ventiladores daña el equipo.",
+  ]}
+>
+  ¿En qué consiste la disposición de pasillo frío y pasillo caliente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Tier I",
+    "Tier III (mantenimiento concurrente)",
+    "Ningún nivel permite mantenimiento sin caída",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Tier I no tiene rutas redundantes y exige paradas para mantenimiento.",
+    "Correcto: a partir de Tier III existen rutas redundantes que permiten dar mantenimiento planificado sin interrupción.",
+    "Tier III y Tier IV están diseñados precisamente para continuidad durante mantenimiento.",
+  ]}
+>
+  ¿A partir de qué nivel Tier del Uptime Institute se puede dar mantenimiento a energía o enfriamiento sin apagar los servidores?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Relación entre la energía total que consume el centro de datos y la energía que realmente llega a los equipos de TI (más cerca de 1.0 es más eficiente)",
+    "Cantidad de puertos Ethernet por rack",
+    "Velocidad máxima de un enlace BGP",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: PUE (Power Usage Effectiveness) mide eficiencia energética; un PUE de 1.2 significa muy poca pérdida en enfriamiento y conversión.",
+    "No mide puertos ni ancho de banda.",
+    "No está relacionado con BGP.",
+  ]}
+>
+  ¿Qué mide el indicador PUE en un centro de datos?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es una unidad U en un rack?", reverso: "Medida estándar de altura (1.75 pulgadas / 44.45 mm) para montar servidores y switches en racks de 19 pulgadas." },
+  { frente: "¿Qué diferencia Tier III de Tier IV?", reverso: "Tier III permite mantenimiento planificado sin caída; Tier IV además tolera fallas imprevistas de forma automática." },
+  { frente: "¿Para qué sirve conectar un servidor a dos PDU (A y B)?", reverso: "Elimina el punto único de fallo eléctrico en la alimentación del rack." },
+  { frente: "¿Qué es un buen PUE?", reverso: "Un valor cercano a 1.0 (por ejemplo 1.2–1.4), indicando que casi toda la electricidad alimenta cómputo y no se desperdicia." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Uptime Institute" gratis certificado="sin certificado" duracion="Estándar de industria" idioma="inglés" url="https://uptimeinstitute.com/tiers">
+  Estándar Tier de centros de datos del Uptime Institute
+</Recurso>

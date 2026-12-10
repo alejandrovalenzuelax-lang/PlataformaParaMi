@@ -1,0 +1,112 @@
+---
+titulo: "Continuidad operativa: respaldos, RPO/RTO y alta disponibilidad"
+materia: FI41
+orden: 5
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Definir RPO y RTO para traducir tolerancia de negocio en decisiones técnicas de respaldo."
+  - "Aplicar la regla 3-2-1 con copias inmutables y pruebas periódicas de restauración."
+  - "Diferenciar alta disponibilidad (HA) de recuperación ante desastres (DR)."
+fuentes:
+  - titulo: "Uptime Institute Tier Classification"
+    autor: "Uptime Institute"
+    url: "https://uptimeinstitute.com/tiers"
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+## Un respaldo que nunca se ha probado restaurar no existe
+
+Los discos fallan, las actualizaciones rompen cosas y los incidentes de ransomware ocurren. La continuidad operativa se diseña alrededor de dos números que acuerda el negocio:
+
+- **RPO (Recovery Point Objective):** cuántos datos máximos podemos permitirnos perder (por ejemplo, 1 hora → respaldos o replicación al menos cada hora).
+- **RTO (Recovery Time Objective):** cuánto tiempo máximo puede estar caído el servicio mientras restauramos (por ejemplo, 30 minutos).
+
+## Alta disponibilidad frente a recuperación ante desastres
+
+- **Alta disponibilidad (HA):** evita caídas ante fallos locales comunes (dos servidores detrás de un balanceador, doble enlace ISP, réplica síncrona). **Cuidado:** si alguien borra una tabla por error (`DROP TABLE`), la replicación en tiempo real replica también el borrado.
+- **Respaldos y recuperación ante desastres (DR):** copias históricas separadas siguiendo la **regla 3-2-1** (3 copias, 2 medios/cuentas distintas, 1 copia fuera de sitio e idealmente **inmutable**), con simulacros trimestrales de restauración real.
+
+<Video youtube="sdpxddDzXfE" inicio="6:00" fin="10:00" titulo="Resiliencia y protección de datos" canal="NOVA PBS Official (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "El tiempo máximo que el servicio puede permanecer caído",
+    "La cantidad máxima de datos recientes que el negocio tolera perder (frecuencia mínima de respaldo)",
+    "La velocidad de lectura de un disco SSD",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El tiempo máximo de caída es el RTO, no el RPO.",
+    "Correcto: RPO fija qué tan antiguo puede ser el último respaldo válido.",
+    "No mide velocidad de disco.",
+  ]}
+>
+  ¿Qué define el parámetro RPO (Recovery Point Objective)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "No, porque un borrado accidental o ransomware también se replica de inmediato a los nodos secundarios",
+    "Sí, tener dos servidores en vivo elimina por completo la necesidad de respaldos",
+    "Sí, siempre que los discos usen RAID 1",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: ni la replicación ni RAID protegen contra borrados lógicos, corrupción o ransomware; se necesitan respaldos históricos inmutables.",
+    "Alta disponibilidad y respaldos resuelven riesgos distintos y son complementarios.",
+    "RAID solo protege contra falla física de un disco, no contra errores humanos ni malware.",
+  ]}
+>
+  ¿Sustituye la alta disponibilidad (replicación en tiempo real o RAID) a los respaldos históricos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "3 copias de los datos, en 2 tipos de almacenamiento o cuentas distintas, con al menos 1 copia fuera de sitio (y preferentemente inmutable)",
+    "3 contraseñas, 2 firewalls y 1 servidor",
+    "3 copias guardadas en la misma carpeta del servidor",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la regla 3-2-1 protege contra fallas de disco, incendios locales y ataques de ransomware.",
+    "Es una regla de arquitectura de respaldos, no de contraseñas.",
+    "Guardar copias en la misma carpeta falla todo junto si se daña el servidor.",
+  ]}
+>
+  ¿Qué significa la regla 3-2-1 de respaldos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Confiar en que el script cron no devolvió error",
+    "Ejecutar pruebas periódicas de restauración en un entorno aislado verificando integridad de los datos y midiendo el tiempo real frente al RTO",
+    "Comprimir el archivo dos veces en formato ZIP",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un respaldo puede generarse vacío o corrupto sin lanzar error evidente.",
+    "Correcto: solo una restauración probada demuestra que el respaldo sirve y cumple el RTO.",
+    "Doble compresión no verifica integridad ni recuperabilidad.",
+  ]}
+>
+  ¿Cuál es la única forma confiable de saber que un plan de respaldos funcionará en una emergencia?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué diferencia RPO de RTO?", reverso: "RPO = pérdida máxima tolerable de datos en tiempo; RTO = tiempo máximo tolerable de interrupción." },
+  { frente: "¿RAID es un respaldo?", reverso: "No. RAID protege contra falla física de disco; un borrado o ransomware afecta al arreglo completo." },
+  { frente: "¿Qué es un respaldo inmutable?", reverso: "Copia que no puede modificarse ni borrarse durante un periodo de retención, clave frente a ransomware." },
+  { frente: "¿Qué debe validarse en un simulacro DR?", reverso: "Que la restauración completa funciona, que los datos son íntegros y que el tiempo real cumple el RTO." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco oficial" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  Función Recuperar (Recover) en NIST CSF
+</Recurso>

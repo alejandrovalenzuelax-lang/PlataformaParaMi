@@ -1,0 +1,114 @@
+---
+titulo: "Monitoreo y observabilidad: métricas, registros y alertas"
+materia: FI41
+orden: 4
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar los tres pilares de observabilidad: métricas, registros (logs) y trazas."
+  - "Aplicar las cuatro señales doradas (latencia, tráfico, errores y saturación) para diseñar tableros útiles."
+  - "Evitar la fatiga de alertas creando avisos accionables basados en síntomas."
+fuentes:
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+## Enterarte tú antes de que te llame el cliente
+
+Operar redes y servidores sin monitoreo es manejar de noche sin faros. La **observabilidad** se apoya en tres pilares complementarios:
+
+1. **Métricas:** series numéricas en el tiempo (uso de CPU, porcentaje de disco libre, latencia p95, paquetes descartados). Son baratas de guardar y graficar.
+2. **Registros (*logs*):** eventos con contexto (qué petición falló, qué intento de acceso fue rechazado, qué servicio reinició). Centralizarlos impide que se pierdan si un servidor muere.
+3. **Trazas (*traces*):** siguen una petición completa a través de balanceador, API y base de datos para ver exactamente dónde se gastó cada milisegundo.
+
+## Las cuatro señales doradas y alertas sin ruido
+
+- **Latencia** (especialmente percentil 95 y 99, no solo el promedio).
+- **Tráfico** (peticiones por segundo o Mbps).
+- **Errores** (tasa de respuestas `5xx` o enlaces caídos).
+- **Saturación** (disco al 85 %, cola de CPU llena, pool de conexiones agotado).
+
+Una alerta solo debe despertar a alguien cuando requiere **acción humana inmediata**; las alertas ruidosas que nadie atiende generan fatiga y hacen ignorar incidentes reales.
+
+<Video youtube="3QhU9jd03a0" inicio="6:00" fin="10:30" titulo="Operación y confiabilidad en redes" canal="CrashCourse (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "El promedio simple, porque oculta los casos lentos",
+    "Los percentiles altos (p95 o p99), porque revelan lo que experimentan los usuarios más afectados por picos de lentitud",
+    "La latencia mínima histórica",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un promedio de 120 ms puede esconder que 5 % de los usuarios esperan 6 segundos.",
+    "Correcto: p95 y p99 muestran la cola real de latencia que perciben los usuarios.",
+    "El mínimo no detecta degradaciones.",
+  ]}
+>
+  ¿Qué estadística de latencia resulta más útil en un tablero de monitoreo de producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Métricas, registros (logs) y trazas",
+    "Cables, racks y ventiladores",
+    "HTML, CSS y JavaScript",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las métricas dicen qué pasa, los logs explican el evento y las trazas muestran dónde ocurrió el cuello de botella.",
+    "Esos son componentes físicos del centro de datos.",
+    "Esos son lenguajes de frontend.",
+  ]}
+>
+  ¿Cuáles son los tres pilares clásicos de la observabilidad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Alertar cada vez que la CPU sube a 50 % durante 5 segundos",
+    "Alertar sobre síntomas accionables (por ejemplo, tasa sostenida de errores 5xx o disco > 85 % con tendencia a llenarse)",
+    "Desactivar todas las alertas para no recibir correos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Picos breves de CPU de 50 % son normales y generan fatiga de alertas.",
+    "Correcto: alertas basadas en síntomas reales y sostenidos mantienen al equipo enfocado en incidentes verdaderos.",
+    "Sin alertas te enteras de las caídas cuando ya afectaron a todos los usuarios.",
+  ]}
+>
+  ¿Qué criterio evita la fatiga de alertas en un equipo de operaciones?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque si un servidor falla o es comprometido, los registros locales pueden perderse o alterarse",
+    "Porque los archivos de texto no existen en Linux",
+    "Para duplicar el consumo de ancho de banda",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: enviar logs a un servidor central separado preserva la evidencia y facilita correlacionar varios nodos.",
+    "Linux registra extensamente en /var/log y journald.",
+    "Centralizar busca disponibilidad e integridad de registros, no gastar red.",
+  ]}
+>
+  ¿Por qué se centralizan los registros (logs) fuera del servidor que los genera?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cuáles son las cuatro señales doradas?", reverso: "Latencia, tráfico, errores y saturación." },
+  { frente: "¿Por qué vigilar p95/p99 en lugar de solo el promedio?", reverso: "Porque el promedio oculta picos severos de lentitud que degradan la experiencia real." },
+  { frente: "¿Qué es la fatiga de alertas?", reverso: "Desensibilización del equipo causada por exceso de falsas alarmas no accionables." },
+  { frente: "¿Por qué centralizar logs?", reverso: "Evita perder evidencia si un nodo muere o es comprometido y permite buscar en toda la flota a la vez." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco de referencia" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  Función Detectar (Detect) en el NIST Cybersecurity Framework
+</Recurso>

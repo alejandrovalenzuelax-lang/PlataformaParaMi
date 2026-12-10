@@ -1,0 +1,98 @@
+---
+titulo: "Autenticación y autorización: sesiones, tokens, OAuth y roles"
+materia: FP37
+orden: 4
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Comparar cookies de sesión en servidor frente a tokens firmados (JWT) y sus implicaciones de revocación."
+  - "Explicar el rol de OAuth 2.0 y OpenID Connect al iniciar sesión con un proveedor externo."
+  - "Implementar autorización por rol (RBAC) y por propiedad del recurso en el servidor."
+fuentes:
+  - titulo: "OWASP Session Management Cheat Sheet"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+  - titulo: "OWASP API Security Top 10"
+    autor: "OWASP"
+    url: "https://api-security.owasp.org/"
+---
+
+## Quién eres frente a qué puedes hacer
+
+- **Autenticación (AuthN):** verifica identidad (contraseña con `Argon2id`/`bcrypt` + MFA o proveedor OpenID Connect).
+- **Autorización (AuthZ):** verifica permisos sobre una acción o recurso concreto en cada petición.
+
+## Sesiones con cookie frente a JWT
+
+- **Cookies de sesión (`HttpOnly`, `Secure`, `SameSite=Lax`):** el servidor guarda el identificador de sesión y puede **revocarlo al instante** al cerrar sesión o detectar robo. Además `HttpOnly` impide que JavaScript lea la cookie.
+- **JWT (JSON Web Tokens):** son autosuficientes y firmados, pero **no pueden revocarse fácilmente antes de expirar** salvo manteniendo una lista de revocación; por eso se usan con vida muy corta (5–15 min) y *refresh tokens* rotatorios, evitando guardarlos en `localStorage` cuando haya riesgo de XSS.
+
+## Autorización real: RBAC + propiedad
+
+No basta revisar `usuario.rol === 'cliente'`. Antes de leer o modificar `/api/pedidos/:id`, tu consulta debe filtrar también por `usuarioId === sesion.usuarioId` (o rol `admin` verificado en servidor).
+
+<Video youtube="Oe421EPjeBE" inicio="6:30" fin="12:00" titulo="Autenticación y sesiones en backend" canal="freeCodeCamp.org (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Impide que el JavaScript de la página (y un posible script XSS) lea la cookie con document.cookie",
+    "Cifra la contraseña del usuario con SHA-256",
+    "Permite enviar la cookie por HTTP sin cifrar",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: HttpOnly protege el identificador de sesión frente a lectura desde scripts del navegador.",
+    "HttpOnly es un atributo de cookie, no un algoritmo hash.",
+    "El atributo Secure exige HTTPS; HttpOnly controla el acceso desde JavaScript.",
+  ]}
+>
+  ¿Qué protege el atributo `HttpOnly` en una cookie de sesión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que un JWT sin estado no puede invalidarse instantáneamente en el servidor si se roba antes de expirar, salvo añadiendo una lista de revocación",
+    "Que un JWT no puede leerse en el navegador porque está cifrado por defecto",
+    "Que un JWT solo funciona en Python",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: por eso los JWT de acceso deben tener expiración muy corta y combinarse con rotación segura.",
+    "Un JWT estándar (JWS) está firmado, no cifrado: su carga útil en Base64URL es legible por cualquiera.",
+    "JWT es un estándar abierto utilizable en cualquier lenguaje.",
+  ]}
+>
+  ¿Cuál es el compromiso principal al elegir JWT sin estado frente a sesiones almacenadas en servidor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Comprobar que el token sea válido y que el registro en la base de datos pertenezca al usuario autenticado (o tenga rol autorizado)",
+    "Confiar en que el ID del pedido es difícil de adivinar",
+    "Permitir cualquier petición GET si viene desde el dominio del frontend",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la verificación de propiedad en el servidor cierra la vulnerabilidad #1 de APIs (BOLA).",
+    "Los IDs secuenciales o filtrados no sustituyen el control de acceso.",
+    "Cualquier cliente puede falsificar encabezados o llamar directamente al endpoint.",
+  ]}
+>
+  ¿Qué verificación impide que un usuario autenticado lea pedidos de otro usuario cambiando el `:id` en la URL?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué atributos mínimos lleva una cookie de sesión?", reverso: "HttpOnly (no legible por JS), Secure (solo HTTPS) y SameSite=Lax o Strict (defensa CSRF)." },
+  { frente: "¿Un JWT estándar oculta su contenido?", reverso: "No: está firmado (integridad), pero codificado en Base64URL; nunca guardes secretos dentro del payload." },
+  { frente: "¿Qué diferencia OAuth 2.0 de OpenID Connect?", reverso: "OAuth 2.0 delega autorización de acceso; OpenID Connect añade la capa estándar de identidad (autenticación)." },
+  { frente: "¿Qué es RBAC?", reverso: "Control de acceso basado en roles (por ejemplo, cliente, editor, administrador), siempre validado en el servidor." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Guía técnica" idioma="inglés" url="https://cheatsheetseries.owasp.org/">
+  OWASP Authentication y Session Management Cheat Sheets
+</Recurso>

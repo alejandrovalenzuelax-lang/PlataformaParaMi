@@ -1,0 +1,93 @@
+---
+titulo: "Seguridad en APIs: OWASP API Security Top 10"
+materia: FP37
+orden: 5
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Identificar los riesgos más frecuentes del OWASP API Security Top 10 (BOLA, autenticación rota, consumo sin límites, asignación masiva)."
+  - "Aplicar limitación de peticiones (rate limiting), paginación obligatoria y listas blancas de campos."
+  - "Gestionar secretos y CORS de forma restrictiva en entornos de producción."
+fuentes:
+  - titulo: "OWASP API Security Top 10"
+    autor: "OWASP"
+    url: "https://api-security.owasp.org/"
+  - titulo: "OWASP Cheat Sheet Series"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## Por qué las APIs tienen su propio Top 10
+
+Una API expone datos estructurados directamente. Los errores más frecuentes del **OWASP API Security Top 10** nacen de confiar demasiado en el cliente:
+
+1. **API1 · BOLA (Broken Object Level Authorization):** cambiar `/api/pedidos/10` por `/api/pedidos/11` y ver datos ajenos. **Defensa:** verificar pertenencia en servidor.
+2. **API3 · Broken Object Property Level Authorization:** devolver campos sensibles (`hashContrasena`, notas internas) o aceptar campos no permitidos (`rol: "admin"`, `precio: 0`). **Defensa:** proyectar explícitamente solo los campos de salida (DTO) y validar entrada con esquema estricto.
+3. **API4 · Unrestricted Resource Consumption:** permitir pedir `?limite=1000000` o enviar miles de intentos de inicio de sesión por segundo. **Defensa:** *rate limiting*, tope máximo de paginación y límite de tamaño de cuerpo JSON.
+4. **API7 · SSRF (Server-Side Request Forgery):** dejar que el servidor descargue una URL enviada por el usuario sin restringir destinos internos (`127.0.0.1`, metadatos de nube). **Defensa:** lista blanca estricta de dominios o bloquear rangos privados.
+
+<Video youtube="-MTSQjw5DrM" inicio="0:00" fin="1:40" titulo="Diseño seguro de APIs REST" canal="Fireship (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Un ataque que llena el disco con imágenes",
+    "Permitir que un usuario acceda o modifique objetos de otro usuario por no verificar propiedad en el servidor",
+    "Enviar JSON sin sangría",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Llenar recursos corresponde a consumo sin límites (API4).",
+    "Correcto: BOLA es el riesgo #1 del OWASP API Security Top 10.",
+    "El formato visual del JSON no es una vulnerabilidad.",
+  ]}
+>
+  ¿Qué es la vulnerabilidad BOLA (API1) en el OWASP API Security Top 10?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Pasar req.body directamente a la función update() del ORM",
+    "Validar con un esquema explícito (como Zod) solo los campos permitidos y mapear manualmente los campos de respuesta (DTO)",
+    "Devolver el objeto completo del usuario incluyendo hash de contraseña para depurar más rápido",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Pasar req.body directo permite asignación masiva de campos privilegiados.",
+    "Correcto: controlar explícitamente entrada y salida cierra API3.",
+    "Nunca debe exponerse el hash de contraseña ni campos internos en respuestas JSON.",
+  ]}
+>
+  ¿Cómo previenes la exposición excesiva de propiedades y la asignación masiva (API3)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Establecer límites de tasa (rate limiting), tope máximo de paginación (por ejemplo, max 50 por página) y límite de tamaño de cuerpo",
+    "Eliminar toda paginación para devolver la tabla entera en una sola respuesta",
+    "Permitir que cualquier cliente suba archivos de tamaño ilimitado",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: acotar recursos protege disponibilidad y costos frente a abuso o errores de clientes.",
+    "Devolver tablas completas sin límite puede tumbar la memoria del servidor.",
+    "Subidas sin tope agotan disco y ancho de banda.",
+  ]}
+>
+  ¿Qué controles mitigan el consumo ilimitado de recursos (API4)?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué significa BOLA (API1)?", reverso: "Broken Object Level Authorization: acceder a recursos ajenos manipulando el identificador." },
+  { frente: "¿Qué es un DTO de salida?", reverso: "Objeto que selecciona explícitamente los campos públicos a devolver, ocultando columnas internas o sensibles." },
+  { frente: "¿Por qué fijar un tope en paginación y tamaño de JSON?", reverso: "Previene denegación de servicio y agotamiento de memoria/CPU (OWASP API4)." },
+  { frente: "¿Cómo configurar CORS de forma segura en una API privada?", reverso: "Permitir únicamente los orígenes exactos de tu frontend en lugar de usar comodín '*' con credenciales." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Estándar oficial" idioma="inglés" url="https://api-security.owasp.org/">
+  OWASP API Security Top 10
+</Recurso>
