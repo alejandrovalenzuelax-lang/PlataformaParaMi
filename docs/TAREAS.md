@@ -291,7 +291,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** cada nota guarda, si existe, la imagen que publica la propia fuente (`media:content`, `media:thumbnail`, `enclosure` de imagen o, como último recurso, `og:image` de la página con tiempo límite), con `imagen.url` (solo `https`, sin parámetros de rastreo), `imagen.alt` y `imagen.credito` (la fuente). No se descargan ni se guardan en el repo: se muestran enlazadas a su origen, con `loading="lazy"`, tamaño fijo y crédito visible; si falla, la tarjeta queda sin imagen. La CSP (`astro.config.mjs`) permite `img-src https:` solo para esto, con la decisión anotada en `docs/ARQUITECTURA.md`. El grupo de G-44 usa la imagen de la fuente con más detalle.
 
 ### G-46 · Página de noticias con contraste e imágenes
-- **Estado:** pendiente · Claude · depende de G-44 y G-45
+- **Estado:** en revisión · Claude · depende de G-44 y G-45
 - **Hecho cuando:** `/noticias` muestra cada grupo con su imagen y crédito, el estado del contraste como etiqueta discreta (sin colores que juzguen), "Qué se sabe", "En qué difieren", "Qué no está confirmado", las fuentes enlazadas y "Para pensar" plegable. Filtros por categoría. Sigue el diseño de `docs/DISENO.md` y del chat de diseño (G-41); el chat de diseño deja `/noticias` fuera de su grupo 5 para no chocar. Lighthouse ≥ 0.9 en `/noticias` con las imágenes.
 
 ### G-47 · Enlaces externos inestables en la CI

@@ -31,7 +31,11 @@ try {
 ---
 
 <Base titulo="Noticias">
-  <section data-noticias data-lote={JSON.stringify(lote)} data-error-carga={error ? 'si' : 'no'} class="max-w-lectura">
+  <section data-noticias data-lote={JSON.stringify(lote)} data-categorias={JSON.stringify(pestanas)} data-error-carga={error ? 'si' : 'no'} class="max-w-lectura">
+    <p class="mb-4 text-secundario">
+      Cada nota reúne cómo cuentan el mismo hecho distintas fuentes. La etiqueta dice si coinciden, difieren o se
+      contradicen; no califica a ninguna. Cada afirmación lleva el nombre de quien la publica.
+    </p>
     <div role="tablist" aria-label="Categorías de noticias" class="flex flex-wrap gap-2">
       {Object.entries(pestanas).map(([id, titulo]) => (
         <button
@@ -42,7 +46,7 @@ try {
           tabindex={id === 'todas' ? 0 : -1}
           aria-controls="panel-noticias"
           data-categoria={id}
-          class="min-h-toque rounded-control border border-borde px-3 text-sm hover:underline aria-selected:border-acento aria-selected:bg-seleccion aria-selected:font-semibold aria-selected:text-acento"
+          class="min-h-toque rounded-completo border border-borde px-4 text-sm transition-transform duration-(--duracion-rapida) ease-(--curva-estandar) hover:border-borde-fuerte active:scale-[0.97] motion-reduce:transition-none aria-selected:border-acento aria-selected:bg-seleccion aria-selected:font-semibold aria-selected:text-acento"
         >{titulo}</button>
       ))}
     </div>
@@ -50,7 +54,7 @@ try {
       <p data-mensaje-noticias role="status" class="text-secundario">
         {error ? 'No se pudo cargar el lote de noticias.' : 'Aún no hay noticias.'}
       </p>
-      <ul data-tarjetas-noticias class="grid gap-3"></ul>
+      <ul data-tarjetas-noticias class="grid gap-6"></ul>
     </div>
     <Tarjeta />
     <noscript>
