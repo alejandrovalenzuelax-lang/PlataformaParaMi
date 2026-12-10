@@ -11,84 +11,127 @@ const lecciones = await getCollection('ruta');
 ---
 
 <Base titulo="Ruta">
-  <p class="max-w-lectura text-secundario">
-    Cuatro caminos para tener bases fuertes, que avanzan junto con la carrera en cuatro etapas.
-  </p>
-
-  {caminos.map(({ clave, titulo, descripcion }) => {
-    const escritas = leccionesDeCamino(lecciones, clave);
-    const plan = leerPlan(rutaMd, clave);
-    const planeadas = new Set(plan.map(({ orden }) => orden));
-    const sueltas = escritas.filter(({ data }) => !planeadas.has(data.orden));
-    return (
-      <section id={clave} class="mt-8 max-w-lectura" aria-labelledby={`camino-${clave}`}>
-        <h2 id={`camino-${clave}`} class="text-xl font-semibold">{titulo}</h2>
-        <p class="mt-1 text-sm text-secundario">{descripcion}</p>
-        <p class="mt-2">
-          <a href={`/practicar/${clave}/`} class="inline-flex min-h-toque items-center text-sm text-acento underline underline-offset-4">
-            Practicar examen de {titulo}
-          </a>
-        </p>
-
-        {etapas.map((etapa) => {
-          const delaEtapa = plan.filter(({ etapa: numero }) => numero === etapa.numero);
-          if (!delaEtapa.length) return null;
-          return (
-            <div class="mt-4">
-              <h3 class="font-semibold">Etapa {etapa.numero} · {etapa.cuando}</h3>
-              <ul class="mt-2 divide-y divide-borde border-y border-borde">
-                {delaEtapa.map(({ orden, titulo: planeado, objetivo }) => {
-                  const leccion = escritas.find(({ data }) => data.orden === orden);
-                  return (
-                    <li class="py-3">
-                      {leccion
-                        ? <a href={`/ruta/${leccion.id}/`} class="font-medium text-acento underline underline-offset-4">{leccion.data.titulo}</a>
-                        : <span class="font-medium">{planeado}</span>}
-                      <p class="text-sm text-secundario">{objetivo}</p>
-                      {leccion
-                        ? <span class="text-sm text-secundario" data-progreso={`ruta/${leccion.id}`}>Avance: 0 %</span>
-                        : <span class="text-sm text-secundario">Próximamente</span>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          );
-        })}
-
-        {sueltas.length > 0 && (
-          <div class="mt-4">
-            <h3 class="font-semibold">Otras lecciones</h3>
-            <ul class="mt-2 divide-y divide-borde border-y border-borde">
-              {sueltas.map(({ id, data }) => (
-                <li class="py-3">
-                  <a href={`/ruta/${id}/`} class="font-medium text-acento underline underline-offset-4">{data.titulo}</a>
-                  <span class="block text-sm text-secundario" data-progreso={`ruta/${id}`}>Avance: 0 %</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-    );
-  })}
-
-  <section id="proyectos-puente" class="mt-10 max-w-lectura" aria-labelledby="titulo-proyectos-puente">
-    <h2 id="titulo-proyectos-puente" class="text-xl font-semibold">Proyectos puente</h2>
-    <p class="mt-1 text-sm text-secundario">
-      Cinco proyectos integradores que conectan los caminos de la ruta con entregables reales para tu portafolio.
+  <div class="max-w-contenido">
+    <p class="max-w-lectura text-base leading-relaxed text-secundario">
+      Cuatro caminos para tener bases fuertes, que avanzan junto con la carrera en cuatro etapas.
     </p>
-    <ul class="mt-3 divide-y divide-borde border-y border-borde">
-      {proyectosPuente.map((p) => (
-        <li class="py-3">
-          <a href={`/ruta/proyectos/${p.slug}/`} class="font-medium text-acento underline underline-offset-4">
-            {p.titulo}
-          </a>
-          <p class="text-sm text-secundario">Etapa {p.etapa} · {p.une} — {p.resumen}</p>
-        </li>
+
+    <nav aria-label="Caminos de la ruta" class="mt-5 flex flex-wrap gap-2">
+      {caminos.map(({ clave, titulo }) => (
+        <a href={`#${clave}`} class="chip">{titulo}</a>
       ))}
-    </ul>
-  </section>
+      <a href="#proyectos-puente" class="chip">Proyectos puente</a>
+    </nav>
+
+    <div class="mt-8 grid max-w-lectura gap-12">
+      {caminos.map(({ clave, titulo, descripcion }) => {
+        const escritas = leccionesDeCamino(lecciones, clave);
+        const plan = leerPlan(rutaMd, clave);
+        const planeadas = new Set(plan.map(({ orden }) => orden));
+        const sueltas = escritas.filter(({ data }) => !planeadas.has(data.orden));
+        return (
+          <section id={clave} class="scroll-mt-20" aria-labelledby={`camino-${clave}`}>
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borde pb-3">
+              <div class="min-w-0">
+                <h2 id={`camino-${clave}`} class="text-2xl font-semibold text-texto">{titulo}</h2>
+                <p class="mt-1 text-sm text-secundario">{descripcion}</p>
+              </div>
+              <a href={`/practicar/${clave}/`} class="btn btn-secundario shrink-0">
+                Practicar examen de {titulo}
+              </a>
+            </div>
+
+            {etapas.map((etapa) => {
+              const delaEtapa = plan.filter(({ etapa: numero }) => numero === etapa.numero);
+              if (!delaEtapa.length) return null;
+              return (
+                <div class="mt-6">
+                  <h3 class="text-sm font-semibold uppercase tracking-wide text-secundario">
+                    Etapa {etapa.numero} · {etapa.cuando}
+                  </h3>
+                  <ul class="mt-3 grid gap-2.5">
+                    {delaEtapa.map(({ orden, titulo: planeado, objetivo }) => {
+                      const leccion = escritas.find(({ data }) => data.orden === orden);
+                      return (
+                        <li>
+                          {leccion ? (
+                            <a
+                              href={`/ruta/${leccion.id}/`}
+                              class="tarjeta-interactiva flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
+                            >
+                              <div class="min-w-0">
+                                <p class="font-semibold text-texto">{leccion.data.titulo}</p>
+                                <p class="mt-0.5 text-sm text-secundario">{objetivo}</p>
+                              </div>
+                              <span class="insignia shrink-0 font-mono tabular-nums" data-progreso={`ruta/${leccion.id}`}>
+                                Avance: 0 %
+                              </span>
+                            </a>
+                          ) : (
+                            <div class="tarjeta flex flex-col gap-1.5 opacity-85 sm:flex-row sm:items-center sm:justify-between">
+                              <div class="min-w-0">
+                                <p class="font-medium text-texto">{planeado}</p>
+                                <p class="mt-0.5 text-sm text-secundario">{objetivo}</p>
+                              </div>
+                              <span class="insignia shrink-0">Próximamente</span>
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
+
+            {sueltas.length > 0 && (
+              <div class="mt-6">
+                <h3 class="text-sm font-semibold uppercase tracking-wide text-secundario">Otras lecciones</h3>
+                <ul class="mt-3 grid gap-2.5">
+                  {sueltas.map(({ id, data }) => (
+                    <li>
+                      <a
+                        href={`/ruta/${id}/`}
+                        class="tarjeta-interactiva flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <span class="font-semibold text-texto">{data.titulo}</span>
+                        <span class="insignia shrink-0 font-mono tabular-nums" data-progreso={`ruta/${id}`}>
+                          Avance: 0 %
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        );
+      })}
+
+      <section id="proyectos-puente" class="scroll-mt-20 border-t border-borde pt-8" aria-labelledby="titulo-proyectos-puente">
+        <h2 id="titulo-proyectos-puente" class="text-2xl font-semibold text-texto">Proyectos puente</h2>
+        <p class="mt-1.5 text-sm text-secundario">
+          Cinco proyectos integradores que conectan los caminos de la ruta con entregables reales para tu portafolio.
+        </p>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {proyectosPuente.map((p) => (
+            <li>
+              <a
+                href={`/ruta/proyectos/${p.slug}/`}
+                class="tarjeta-interactiva flex h-full flex-col justify-between gap-2"
+              >
+                <div>
+                  <span class="insignia">Etapa {p.etapa} · {p.une}</span>
+                  <p class="mt-2 font-semibold text-texto">{p.titulo}</p>
+                </div>
+                <p class="text-sm text-secundario">{p.resumen}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
 </Base>
 
 <script>
