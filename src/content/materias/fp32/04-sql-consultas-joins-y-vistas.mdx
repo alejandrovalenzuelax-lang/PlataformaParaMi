@@ -1,0 +1,107 @@
+---
+titulo: "SQL práctico: DDL, DML, JOIN, agregación y vistas"
+materia: FP32
+orden: 4
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar sentencias DDL (estructura de tablas) de DML (lectura y modificación de filas)."
+  - "Combinar tablas normalizadas con INNER JOIN, LEFT JOIN, GROUP BY, HAVING y subconsultas."
+  - "Encapsular consultas complejas reutilizables mediante vistas (CREATE VIEW)."
+fuentes:
+  - titulo: "SQLBolt · Learn SQL"
+    autor: "SQLBolt"
+    url: https://sqlbolt.com/
+  - titulo: "PostgreSQL Documentation · Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/tutorial.html
+---
+import ConsultasSql from '../../../componentes/interactivos/consultas-sql/ConsultasSql';
+
+Normalizar en tablas limpias solo brilla cuando sabes volver a unirlas con precisión en SQL. **SQL** es un lenguaje declarativo: le dices al motor *qué* resultado quieres y el optimizador decide el mejor plan para calcularlo.
+
+## DDL y DML
+
+- **DDL (Definición de Datos):** `CREATE TABLE`, `ALTER TABLE`, `DROP TABLE`, `CREATE VIEW`, `CREATE INDEX`.
+- **DML (Manipulación de Datos):** `SELECT`, `INSERT`, `UPDATE`, `DELETE` (recuerda siempre escribir `WHERE` antes de ejecutar un `UPDATE` o `DELETE`).
+
+## Practica `SELECT`, `WHERE`, `JOIN` y `GROUP BY` en vivo
+
+Prueba consultas directamente sobre datos ficticios de ejemplo aquí mismo:
+
+<ConsultasSql client:visible />
+
+## `WHERE` frente a `HAVING`, subconsultas y vistas
+
+- **`WHERE`** filtra filas individuales **antes** de agrupar con `GROUP BY`.
+- **`HAVING`** filtra grupos **después** de calcular agregaciones como `COUNT(*)` o `SUM(total)`.
+- **`CREATE VIEW`:** guarda una consulta `SELECT` con nombre propio para simplificar reportes y controlar qué columnas ven otros roles sin duplicar datos.
+
+<Video youtube="HXV3zeQKqGY" inicio="0:00" fin="20:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "WHERE filtra filas antes de agrupar; HAVING filtra grupos después de aplicar GROUP BY y funciones de agregación",
+    "Ambos se ejecutan exactamente en el mismo paso y son intercambiables siempre",
+    "HAVING solo funciona en sentencias DELETE",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: por ejemplo, WHERE estado = 'pagado' filtra filas y HAVING SUM(total) > 1000 filtra clientes agrupados.",
+    "No puedes usar agregaciones como COUNT(*) dentro de WHERE.",
+    "HAVING es parte de consultas SELECT con agrupación.",
+  ]}
+>
+  ¿Cuál es la diferencia entre `WHERE` y `HAVING` en SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "INNER JOIN devuelve solo coincidencias en ambas tablas; LEFT JOIN conserva todas las filas de la tabla izquierda aunque no tengan coincidencia (con NULL a la derecha)",
+    "LEFT JOIN borra las filas sin coincidencia",
+    "INNER JOIN solo une tablas con el mismo número de filas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: LEFT JOIN es indispensable, por ejemplo, para listar todos los clientes incluidos los que aún no tienen pedidos.",
+    "Justo al revés: LEFT JOIN preserva todas las filas de la izquierda.",
+    "Las tablas unidas pueden tener cualquier número de filas.",
+  ]}
+>
+  ¿En qué se diferencian `INNER JOIN` y `LEFT JOIN`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una consulta SELECT guardada con nombre que simplifica consultas frecuentes y puede restringir columnas expuestas",
+    "Una copia duplicada en disco de toda la base de datos",
+    "Una llave primaria automática",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una vista estándar se evalúa dinámicamente sobre las tablas base sin duplicar almacenamiento.",
+    "Solo una vista materializada almacena resultados precalculados.",
+    "Las vistas no son llaves primarias.",
+  ]}
+>
+  ¿Qué es una vista (`CREATE VIEW`) en SQL?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué distingue a DDL de DML en SQL?", reverso: "DDL define o modifica estructura (CREATE, ALTER, DROP); DML consulta o modifica datos (SELECT, INSERT, UPDATE, DELETE)." },
+  { frente: "¿Qué devuelve un LEFT JOIN cuando no hay coincidencia en la tabla derecha?", reverso: "Conserva la fila de la tabla izquierda rellenando con NULL las columnas de la derecha." },
+  { frente: "¿Cuándo se usa HAVING en lugar de WHERE?", reverso: "Cuando la condición depende de una función de agregación (COUNT, SUM, AVG) después de GROUP BY." },
+  { frente: "¿Para qué sirve una vista (VIEW)?", reverso: "Reutilizar consultas complejas bajo un nombre limpio y limitar las columnas visibles por rol." },
+  { frente: "¿Por qué conviene probar la cláusula WHERE con SELECT antes de correr UPDATE o DELETE?", reverso: "Para confirmar exactamente qué filas serán afectadas y evitar modificar toda la tabla por accidente." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Interactivo" proveedor="SQLBolt" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://sqlbolt.com/">
+  SQLBolt — Ejercicios interactivos gratuitos paso a paso de SELECT, JOIN y agregaciones.
+</Recurso>
