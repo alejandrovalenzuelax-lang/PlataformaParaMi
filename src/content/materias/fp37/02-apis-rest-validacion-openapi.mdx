@@ -1,0 +1,136 @@
+---
+titulo: "APIs REST, validación con Zod, códigos HTTP y OpenAPI"
+materia: FP37
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diseñar rutas REST consistentes usando sustantivos en plural y métodos HTTP semánticos."
+  - "Elegir el código de estado HTTP adecuado (201, 204, 400, 401, 403, 404, 409, 429) para cada resultado."
+  - "Validar entradas en los límites de la API con Zod y documentar el contrato con OpenAPI."
+fuentes:
+  - titulo: "Códigos de estado de respuesta HTTP"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status"
+  - titulo: "Zod — TypeScript-first schema validation"
+    autor: "Zod"
+    url: "https://zod.dev/"
+  - titulo: "OpenAPI Specification"
+    autor: "OpenAPI Initiative"
+    url: "https://swagger.io/specification/"
+---
+
+import DisenoRestHttp from '../../../componentes/interactivos/diseno-rest-http/DisenoRestHttp';
+
+## Una API de ejemplo paso a paso
+
+Imagina una API de pedidos para un negocio local:
+
+- `GET /api/pedidos` → lista los pedidos del usuario autenticado (`200 OK`).
+- `POST /api/pedidos` → valida el cuerpo con Zod y crea un pedido (`201 Created`).
+- `PATCH /api/pedidos/:id` → actualiza campos permitidos (`200 OK`).
+- `DELETE /api/pedidos/:id` → cancela y elimina (`204 No Content`).
+
+```ts
+import { z } from 'zod';
+
+const esquemaPedido = z.object({
+  productoId: z.string().trim().min(1),
+  cantidad: z.number().int().min(1).max(50),
+  notas: z.string().trim().max(200).optional(),
+});
+```
+
+Validar con Zod en la frontera de entrada garantiza que tu lógica y tu base de datos nunca reciban tipos inesperados ni campos extra inyectados (*mass assignment*).
+
+<DisenoRestHttp client:visible />
+
+## Documentar con OpenAPI
+
+La especificación **OpenAPI** describe en YAML o JSON todas tus rutas, parámetros, esquemas y códigos de respuesta. Permite generar documentación navegable y clientes tipados sin desincronizarse del código.
+
+<Video youtube="-MTSQjw5DrM" inicio="0:00" fin="2:00" titulo="RESTful APIs in 100 Seconds" canal="Fireship (inglés)" />
+<Video youtube="0oXYLzuucwE" inicio="0:00" fin="6:00" titulo="What is a RESTful API?" canal="Academind (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "POST /api/crearNuevoPedido",
+    "POST /api/pedidos respondiendo 201 Created con la cabecera Location",
+    "GET /api/pedidos?accion=crear",
+  ]}
+  correcta={1}
+  explicacion={[
+    "En REST el verbo va en el método HTTP (POST), no repetido en la URL.",
+    "Correcto: sustantivo en plural, método semántico y código 201 para creación.",
+    "Nunca uses GET para operaciones que modifican estado; rompe cachés y semántica HTTP.",
+  ]}
+>
+  ¿Qué diseño de ruta sigue mejor las convenciones REST para crear un pedido?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "401 significa 'no estás autenticado'; 403 significa 'sí estás autenticado pero no tienes permiso para ese recurso'",
+    "401 y 403 son idénticos y significan recurso no encontrado",
+    "403 significa error interno del servidor",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: distinguir autenticación (401) de autorización (403) hace claras las integraciones y el diagnóstico.",
+    "Recurso no encontrado es 404.",
+    "Error interno del servidor pertenece a la familia 5xx (como 500).",
+  ]}
+>
+  ¿Cuál es la diferencia clave entre 401 Unauthorized y 403 Forbidden?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Acelerar las consultas SQL en PostgreSQL",
+    "Validar en tiempo de ejecución la forma y restricciones de los datos de entrada (y rechazar campos inesperados) antes de tocar la base de datos",
+    "Sustituir HTTPS en producción",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Zod valida datos de entrada en la aplicación, no optimiza el motor SQL.",
+    "Correcto: TypeScript desaparece al compilar; Zod protege la frontera en tiempo de ejecución.",
+    "Zod no cifra el tráfico de red.",
+  ]}
+>
+  ¿Por qué una API escrita en TypeScript sigue necesitando validación en tiempo de ejecución con Zod?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "200 OK con el cuerpo de error en texto",
+    "409 Conflict",
+    "204 No Content",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Devolver 200 OK cuando falló la creación engaña al cliente.",
+    "Correcto: 409 Conflict indica un choque con el estado actual del recurso (como un correo único duplicado).",
+    "204 No Content indica éxito sin cuerpo de respuesta.",
+  ]}
+>
+  ¿Qué código HTTP es el más expresivo cuando un cliente intenta registrar un correo que ya existe?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Cuándo devolver 201 frente a 200?", reverso: "201 Created cuando la petición creó un recurso nuevo; 200 OK para lecturas o actualizaciones exitosas con cuerpo." },
+  { frente: "¿Cuándo devolver 204 No Content?", reverso: "Cuando una operación (como DELETE) tuvo éxito y no devuelve cuerpo." },
+  { frente: "¿Qué resuelve OpenAPI?", reverso: "Define un contrato legible por humanos y máquinas para rutas, esquemas y respuestas de la API." },
+  { frente: "¿Por qué usar z.strictObject() o esquemas explícitos?", reverso: "Evita que el cliente inyecte campos no autorizados como rol o precio (prevención de mass assignment)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="MDN Web Docs" gratis certificado="sin certificado" duracion="Referencia oficial" idioma="español" url="https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status">
+  Códigos de estado de respuesta HTTP en MDN
+</Recurso>
+<Recurso tipo="modulo" proveedor="Zod" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://zod.dev/">
+  Documentación oficial de Zod
+</Recurso>

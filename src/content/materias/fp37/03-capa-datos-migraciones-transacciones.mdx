@@ -1,0 +1,96 @@
+---
+titulo: "Capa de datos: consultas parametrizadas, migraciones y transacciones"
+materia: FP37
+orden: 3
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar consultas SQL parametrizadas, query builders y ORMs según las necesidades del proyecto."
+  - "Versionar cambios de esquema con migraciones reproducibles en lugar de editar tablas a mano."
+  - "Agrupar operaciones críticas en transacciones ACID para evitar estados inconsistentes."
+fuentes:
+  - titulo: "PostgreSQL Documentation — Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: "https://www.postgresql.org/docs/current/tutorial.html"
+  - titulo: "OWASP Query Parameterization Cheat Sheet"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## Conectar tu API con la base de datos sin romperla
+
+Una API real rara vez guarda datos en memoria: persiste en una base relacional (como PostgreSQL o SQLite). Tres hábitos separan una capa de datos mantenible de una fuente constante de fallos:
+
+1. **Siempre parametrizar:** tanto un ORM (Prisma, Drizzle, SQLAlchemy) como un cliente SQL directo deben enviar valores por parámetros (`$1`, `?`), nunca concatenados en cadenas.
+2. **Migraciones versionadas:** cada cambio (`CREATE TABLE`, `ALTER TABLE`, índices) vive como archivo numerado en Git para que desarrollo, pruebas y producción tengan exactamente el mismo esquema.
+3. **Transacciones atómicas:** si crear un pedido descuenta existencias e inserta partidas, ambas operaciones corren dentro de `BEGIN ... COMMIT` (o `ROLLBACK` si algo falla).
+
+## Evitar el problema N+1
+
+Si consultas 50 pedidos y dentro de un ciclo `for` lanzas una consulta adicional por cada pedido para traer al cliente, hiciste **51 consultas** en lugar de **1 `JOIN`**. Medir cuántas consultas dispara cada endpoint mantiene rápida tu API.
+
+<Video youtube="HXV3zeQKqGY" inicio="0:00" fin="6:00" titulo="SQL y persistencia en backend" canal="freeCodeCamp.org (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Entrar directo al servidor de producción y modificar columnas a mano",
+    "Registrar cada cambio en migraciones versionadas en Git y aplicarlas en orden en local, pruebas y producción",
+    "Borrar y recrear la base de datos completa en cada despliegue",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los cambios manuales desincronizan entornos y no son reproducibles ni auditables.",
+    "Correcto: las migraciones versionadas garantizan reproducibilidad y trazabilidad del esquema.",
+    "Borrar la base de datos destruiría los datos de los usuarios.",
+  ]}
+>
+  ¿Cuál es la práctica recomendada para evolucionar el esquema de base de datos de un backend?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Hacer 1 consulta para traer N registros y luego N consultas adicionales dentro de un ciclo para datos relacionados",
+    "Usar más de una tabla en la base de datos",
+    "Tener más de un índice en una tabla",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el problema N+1 multiplica la latencia y se resuelve con JOINs o carga agrupada (IN).",
+    "Normalizar en varias tablas es normal y saludable.",
+    "Los índices bien elegidos aceleran lecturas.",
+  ]}
+>
+  ¿Qué es el problema de consultas N+1 en un backend?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el inventario se descuente y luego, si falla insertar el pago, quede descontado para siempre",
+    "Que ambas operaciones se completen juntas o ninguna se aplique (atomicidad ACID)",
+    "Que la consulta se ejecute sin índices",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Justamente ese estado corrupto es lo que la transacción evita.",
+    "Correcto: con ROLLBACK ante cualquier error, la base regresa íntegra al estado previo.",
+    "Las transacciones no desactivan los índices.",
+  ]}
+>
+  ¿Qué garantiza envolver el descuento de inventario y la creación de un pedido en una transacción?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es una migración de base de datos?", reverso: "Archivo versionado en Git que describe un cambio incremental y reproducible del esquema." },
+  { frente: "¿Qué es el problema N+1?", reverso: "Disparar una consulta extra por cada elemento de una lista en vez de traerlos con JOIN o en lote." },
+  { frente: "¿Cuándo usar una transacción en backend?", reverso: "Siempre que varias escrituras deban completarse todas juntas o revertirse todas juntas." },
+  { frente: "¿Un ORM elimina por sí solo todo riesgo de SQL injection?", reverso: "Solo mientras uses su API parametrizada; si escribes consultas crudas concatenadas el riesgo reaparece." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="PostgreSQL" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://www.postgresql.org/docs/current/tutorial.html">
+  Tutorial oficial de PostgreSQL
+</Recurso>

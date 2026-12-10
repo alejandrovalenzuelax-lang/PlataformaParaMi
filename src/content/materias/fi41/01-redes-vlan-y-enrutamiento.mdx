@@ -1,0 +1,115 @@
+---
+titulo: "Redes empresariales: OSI, subredes, VLANs y enrutamiento"
+materia: FI41
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Relacionar el modelo OSI y TCP/IP con el diagnóstico de fallas de red capa por capa."
+  - "Segmentar una red corporativa usando subredes CIDR y VLANs para aislar tráfico."
+  - "Predecir el reenvío de paquetes aplicando la regla de coincidencia de prefijo más largo en una tabla de rutas."
+fuentes:
+  - titulo: "RFC 9110: HTTP Semantics"
+    autor: "IETF"
+    url: "https://datatracker.ietf.org/doc/html/rfc9110"
+  - titulo: "Uptime Institute Tier Classification"
+    autor: "Uptime Institute"
+    url: "https://uptimeinstitute.com/tiers"
+---
+
+import CalculadoraSubredes from '../../../componentes/interactivos/calculadora-subredes/CalculadoraSubredes';
+import SimuladorEnrutamiento from '../../../componentes/interactivos/simulador-enrutamiento/SimuladorEnrutamiento';
+
+## Segmentar primero, conectar después
+
+En una red pequeña todo puede vivir en el mismo segmento plano, pero en una organización o centro de datos mezclar servidores de base de datos, laptops de empleados e invitados Wi-Fi en la misma red convierte cualquier incidente en un problema global.
+
+- **Subredes (capa 3 / IP):** dividen el espacio de direcciones con prefijos CIDR (`/24`, `/26`) para asignar solo los hosts necesarios.
+- **VLANs (capa 2 / Ethernet):** separan lógicamente el tráfico sobre los mismos switches físicos (por ejemplo, VLAN 10 Administración, VLAN 20 Usuarios, VLAN 30 Servidores).
+- **Enrutamiento:** los enrutadores deciden por qué interfaz enviar cada paquete buscando la coincidencia de **prefijo más largo** (*longest prefix match*) en su tabla de rutas.
+
+<CalculadoraSubredes client:visible />
+
+<SimuladorEnrutamiento client:visible />
+
+<Video youtube="3QhU9jd03a0" inicio="0:00" fin="6:00" titulo="Computer Networks: Crash Course Computer Science #28" canal="CrashCourse (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "La primera ruta escrita en la tabla, sin importar su máscara",
+    "La entrada que coincida con el destino y tenga el prefijo más largo (máscara más específica)",
+    "Siempre la ruta por defecto 0.0.0.0/0",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El orden de captura no decide; decide la especificidad del prefijo.",
+    "Correcto: la regla de longest prefix match garantiza elegir la subred más exacta (por ejemplo, /24 antes que /16 y /0).",
+    "La ruta por defecto /0 solo gana cuando ninguna ruta más específica coincide.",
+  ]}
+>
+  Cuando una dirección IPv4 coincide simultáneamente con una entrada `/16`, una `/24` y `0.0.0.0/0`, ¿cuál elige el enrutador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Separar lógicamente dominios de difusión y aplicar políticas de seguridad distintas usando los mismos switches físicos",
+    "Duplicar la velocidad de la fibra óptica",
+    "Evitar el uso de direcciones IP",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las VLANs aíslan servidores, administración e invitados sin tener que comprar switches independientes por cada área.",
+    "Las VLANs segmentan lógicamente el tráfico; no multiplican el ancho de banda físico.",
+    "Cada VLAN suele corresponder a su propia subred IP para comunicarse entre segmentos mediante enrutamiento.",
+  ]}
+>
+  ¿Cuál es el beneficio principal de usar VLANs en una red empresarial?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cambiar el código del frontend inmediatamente",
+    "Diagnosticar capa por capa: enlace físico (capa 1/2), dirección IP y ruta (capa 3), puerto/firewall (capa 4) y DNS/HTTP (capa 7)",
+    "Reiniciar todos los servidores del centro de datos a la vez",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Tocar código sin confirmar conectividad hace perder tiempo.",
+    "Correcto: pensar en capas acota el fallo en minutos.",
+    "Reiniciar todo a ciegas oculta la causa raíz y empeora la indisponibilidad.",
+  ]}
+>
+  Un servidor dejó de responder desde otra subred. ¿Cómo ayuda el modelo OSI/TCP-IP a diagnosticarlo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "La ruta por defecto (gateway predeterminado) hacia donde se envían paquetes sin coincidencia más específica",
+    "Una dirección prohibida que bloquea todo el tráfico",
+    "La dirección loopback del propio equipo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: 0.0.0.0/0 coincide con cualquier destino IPv4 con prefijo 0, actuando como salida por defecto.",
+    "No bloquea el tráfico, lo encamina hacia el siguiente salto predeterminado.",
+    "La dirección loopback es 127.0.0.0/8.",
+  ]}
+>
+  ¿Qué representa la entrada `0.0.0.0/0` en una tabla de rutas IPv4?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es Longest Prefix Match?", reverso: "Regla por la que un enrutador elige la ruta coincidente con la máscara (prefijo) más larga y específica." },
+  { frente: "¿Qué aísla una VLAN?", reverso: "Separa dominios de difusión en capa 2 sobre un mismo switch físico." },
+  { frente: "¿Para qué sirve 0.0.0.0/0?", reverso: "Es la ruta por defecto que captura todo tráfico sin una ruta más específica." },
+  { frente: "¿Qué ventaja tiene separar DMZ de la red interna?", reverso: "Limita el impacto si un servicio público expuesto resulta comprometido." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Uptime Institute" gratis certificado="sin certificado" duracion="Referencia" idioma="inglés" url="https://uptimeinstitute.com/tiers">
+  Clasificación de infraestructura y disponibilidad de centros de datos
+</Recurso>
