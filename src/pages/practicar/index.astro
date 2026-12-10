@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../disenos/Base.astro';
+import { extraerPreguntasMdx } from '../../lib/examenes';
+import { materias } from '../../lib/materias';
+import { caminos } from '../../lib/ruta';
+
+const entradasMaterias = await getCollection('materias');
+const entradasRuta = await getCollection('ruta');
+
+const tarjetasMaterias = Object.entries(materias).map(([clave, nombre]) => {
+  const total = entradasMaterias
+    .filter((e) => e.data.materia.toLowerCase() === clave && 'orden' in e.data)
+    .reduce((acc, e) => acc + extraerPreguntasMdx(e.body ?? '', {
+      leccion: `materias/${e.id}`,
+      unidad: e.data.titulo,
+      ordenUnidad: 'orden' in e.data ? e.data.orden : 0,
+    }).length, 0);
+  return { clave, nombre, total };
+});
+
+const tarjetasCaminos = caminos.map(({ clave, titulo }) => {
+  const total = entradasRuta
+    .filter((e) => e.data.ruta === clave)
+    .reduce((acc, e) => acc + extraerPreguntasMdx(e.body ?? '', {
+      leccion: `ruta/${e.id}`,
+      unidad: e.data.titulo,
+      ordenUnidad: e.data.orden,
+    }).length, 0);
+  return { clave, titulo, total };
+});
+---
+
+<Base titulo="Exámenes de práctica">
+  <p class="max-w-lectura text-secundario">
+    Elige una materia o un camino para resolver un examen aleatorio con las preguntas de sus lecciones. Las preguntas que falles se agregan automáticamente a tu repaso espaciado.
+  </p>
+
+  <section class="mt-8 max-w-lectura" aria-labelledby="examenes-materias">
+    <h2 id="examenes-materias" class="text-xl font-semibold">Materias del bloque actual</h2>
+    <ul class="mt-3 divide-y divide-borde border-y border-borde">
+      {tarjetasMaterias.map(({ clave, nombre, total }) => (
+        <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+          <div>
+            <a href={`/practicar/${clave}/`} class="font-medium text-acento underline underline-offset-4">{nombre}</a>
+            <p class="text-sm text-secundario">{clave.toUpperCase()}</p>
+          </div>
+          <span class="text-sm text-secundario">{total} preguntas</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-8 max-w-lectura" aria-labelledby="examenes-ruta">
+    <h2 id="examenes-ruta" class="text-xl font-semibold">Caminos de la ruta</h2>
+    <ul class="mt-3 divide-y divide-borde border-y border-borde">
+      {tarjetasCaminos.map(({ clave, titulo, total }) => (
+        <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+          <a href={`/practicar/${clave}/`} class="font-medium text-acento underline underline-offset-4">{titulo}</a>
+          <span class="text-sm text-secundario">{total} preguntas</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

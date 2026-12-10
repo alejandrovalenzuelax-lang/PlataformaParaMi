@@ -1,4 +1,5 @@
 import type { IDBPDatabase } from 'idb';
+import { abrirBaseExamenes } from '../lib/examenes-locales';
 import { abrir as abrirNotas } from '../lib/notas';
 import { abrirGuardadas } from '../lib/noticias-locales';
 import { aplicarPreferencias, clavePreferencias, normalizarPreferencias } from '../lib/preferencias';
@@ -14,6 +15,7 @@ const abridores: Record<NombreBase, { abrir: () => Promise<Base>; cerrar: boolea
   'plataforma-para-mi': { abrir: () => abrirBase() as unknown as Promise<Base>, cerrar: false },
   'plataforma-para-mi-notas': { abrir: () => abrirNotas() as unknown as Promise<Base>, cerrar: true },
   'plataforma-para-mi-noticias': { abrir: () => abrirGuardadas() as unknown as Promise<Base>, cerrar: true },
+  'plataforma-para-mi-examenes': { abrir: () => abrirBaseExamenes() as unknown as Promise<Base>, cerrar: true },
 };
 
 const nombres = Object.keys(bases) as NombreBase[];
