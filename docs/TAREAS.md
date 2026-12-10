@@ -271,6 +271,10 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de G-35 a G-39
 - **Hecho cuando:** cada materia de los bloques 4 y 5 con su proyecto final paso a paso, criterios de evaluación y al menos 20 `<Pregunta>` para `/practicar/<materia>`.
 
+### G-42 · Limpieza de contenido, enlaces y videos comprobados
+- **Estado:** en revisión
+- **Hecho cuando:** sin marcas `{/* VERIFICAR: … */}` pendientes en `src/content/`, enlaces externos comprobados (C-02) y todos los `<Video>` verificados vía oEmbed con tabla en el PR.
+
 ### G-43 · Más fuentes: México y mundo, con líneas editoriales distintas
 - **Estado:** pendiente · chat de contenido
 - **Hecho cuando:** `fuentes.json` y `docs/FUENTES-NOTICIAS.md` suman una categoría `mexico-mundo` (política, economía y sociedad de México y del mundo) con al menos 10 fuentes en español de líneas editoriales distintas (medios nacionales de México de varias tendencias, públicos internacionales en español y al menos un verificador de datos). Cada feed se comprueba con `npm run noticias -- --sin-guardar` antes de agregarlo; nada de medios de pago con muro total ni sitios de clickbait. La tabla documenta la línea editorial de cada fuente citando una referencia pública, sin calificarla. Se descartan columnas y piezas de opinión (filtro por sección, URL o palabras como "opinión", "columna", "editorial").
