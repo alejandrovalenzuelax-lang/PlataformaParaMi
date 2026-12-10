@@ -1,19 +1,27 @@
 ---
 import Base from '../../disenos/Base.astro';
-import { materias } from '../../lib/materias';
+import { bloquesMaterias, materias } from '../../lib/materias';
 ---
 
 <Base titulo="Materias">
-  <ul class="max-w-lectura divide-y divide-borde border-y border-borde">
-    {Object.entries(materias).map(([clave, titulo]) => (
-      <li>
-        <a href={`/materias/${clave}/`} class="flex min-h-toque items-center gap-3 py-3 text-acento underline underline-offset-4">
-          <span class="text-sm text-secundario">{clave.toUpperCase()}</span>
-          {titulo}
-        </a>
-      </li>
+  <div class="grid max-w-lectura gap-8">
+    {bloquesMaterias.map((bloque) => (
+      <section aria-labelledby={`bloque-${bloque.id}`}>
+        <h2 id={`bloque-${bloque.id}`} class="text-xl font-semibold">{bloque.titulo}</h2>
+        <p class="mt-1 text-sm text-secundario">{bloque.descripcion}</p>
+        <ul class="mt-3 divide-y divide-borde border-y border-borde">
+          {bloque.claves.map((clave) => (
+            <li>
+              <a href={`/materias/${clave}/`} class="flex min-h-toque items-center gap-3 py-3 text-acento underline underline-offset-4">
+                <span class="text-sm text-secundario">{clave.toUpperCase()}</span>
+                {materias[clave]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     ))}
-  </ul>
+  </div>
   <p class="mt-6 max-w-lectura">
     <a href="/carrera/" class="inline-flex min-h-toque items-center font-medium text-acento underline underline-offset-4">
       Ver mapa completo de la carrera y seriación

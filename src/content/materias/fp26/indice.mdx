@@ -13,3 +13,24 @@ temario:
 ---
 
 Temario propuesto. En nueve lecciones recorres las ocho unidades de la materia —desde HTTP, HTML semántico y CSS adaptable hasta JavaScript moderno, DOM, APIs, seguridad web y el proyecto final publicado gratis para un negocio local o portafolio.
+
+## Proyecto final
+
+**Objetivo:** diseñar, programar y publicar gratuitamente (en Cloudflare Pages o GitHub Pages) un sitio web real para un negocio local o un proyecto propio, construido con HTML semántico, CSS adaptable y JavaScript limpio sin dependencias innecesarias.
+
+### Paso a paso
+
+1. **Estructura semántica (HTML):** maqueta las páginas usando etiquetas con significado (`header`, `nav`, `main`, `section`, `article`, `footer`), jerarquía ordenada de encabezados (`h1` a `h3`), textos alternativos útiles en imágenes y enlaces descriptivos.
+2. **Sistema visual adaptable (CSS):** define variables CSS para colores, tipografía y espaciado; maqueta con enfoque *mobile-first* usando Flexbox y Grid para que funcione sin desbordes desde 320 px hasta escritorio.
+3. **Interactividad y formulario validado (JS):** agrega un formulario útil (cotización, contacto o filtro) con validación accesible en el cliente, mensajes de error claros asociados con `aria-describedby` y persistencia ligera en `localStorage` cuando aporte valor.
+4. **Consumo de una API pública:** integra al menos una petición `fetch` con `async/await` que muestre datos reales (por ejemplo, clima, tipo de cambio o catálogo JSON), manejando estados de carga, vacío y error de red sin usar `innerHTML` con datos no confiables.
+5. **Auditoría de calidad y seguridad:** ejecuta Lighthouse en móvil y escritorio hasta lograr al menos 90 en rendimiento, accesibilidad y buenas prácticas; comprueba navegación completa con teclado y ausencia de XSS.
+6. **Publicación y documentación:** despliega el sitio en un dominio público gratuito y añade un `README.md` con instrucciones de ejecución, decisiones técnicas y captura de resultados de Lighthouse.
+
+### Criterios de evaluación
+
+- **HTML semántico y accesibilidad (25 %):** navegación por teclado, contraste AA, etiquetas en formularios y cero errores graves de accesibilidad.
+- **Diseño adaptable y CSS (20 %):** se ve bien en 320 px, tableta y escritorio sin desplazamiento horizontal ni estilos repetidos innecesariamente.
+- **JavaScript limpio y seguro (25 %):** separación de lógica, manejo de errores en `fetch`, validación clara y prevención de inyección DOM/XSS.
+- **Rendimiento y publicación (20 %):** imágenes optimizadas, Lighthouse ≥ 90 en móvil y sitio en línea accesible mediante URL pública.
+- **Documentación y control de versiones (10 %):** historial de commits claro en Git y `README.md` completo.

@@ -1,0 +1,98 @@
+---
+titulo: "Despliegue moderno: variables de entorno, CI/CD y hosting estático"
+materia: FP31
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Publicar una aplicación Astro o React en hosting estático gratuito (Cloudflare Pages o GitHub Pages) con HTTPS."
+  - "Diferenciar variables de entorno públicas de secretos exclusivos del servidor o del pipeline de build."
+  - "Configurar encabezados de seguridad (_headers) y verificación automática en GitHub Actions."
+fuentes:
+  - titulo: "Documentación de GitHub Actions"
+    autor: "GitHub"
+    url: https://docs.github.com/es/actions
+  - titulo: "Astro · Getting Started"
+    autor: "Equipo de Astro"
+    url: https://docs.astro.build/en/getting-started/
+---
+
+Publicar tu aplicación web hoy no cuesta nada si diseñas bien tu arquitectura. Un sitio estático compilado en `dist/` se sirve desde redes globales (CDN) con HTTPS automático, latencia baja y mantenimiento casi nulo.
+
+## Hosting estático y encabezados de seguridad
+
+Proveedores como **Cloudflare Pages**, **GitHub Pages** o **Netlify** se conectan a tu repositorio: cada vez que se integra un PR en `main`, ejecutan `npm run build` y publican la carpeta `dist/`. En PlataformaParaMi, `public/_headers` añade encabezados HTTP de seguridad (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) que el navegador aplica en cada respuesta.
+
+## Variables públicas frente a secretos
+
+- **Secretos de compilación o servidor** (por ejemplo, una llave de API usada por un script en GitHub Actions): viven en *GitHub Secrets* o variables privadas del proveedor y **nunca** llevan prefijo público ni se envían al navegador.
+- **Variables públicas** (`PUBLIC_*` en Astro o `VITE_*` en Vite): quedan incrustadas en el JavaScript que descarga cualquier visitante, así que solo deben contener valores públicos (como la URL base del sitio), jamás contraseñas ni llaves privadas.
+
+<Video youtube="R8_veQiYBjI" inicio="0:00" fin="14:00" titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker" canal="TechWorld with Nana (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Cualquier secreto que empiece con PUBLIC_ queda oculto del navegador",
+    "Toda variable con prefijo PUBLIC_ o VITE_ se incrusta en el bundle cliente y es visible para cualquier usuario",
+    "Las variables de entorno solo existen en Windows",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Es justo al revés: ese prefijo indica explícitamente que la variable es pública.",
+    "Correcto: nunca pongas llaves privadas ni tokens secretos en variables públicas del frontend.",
+    "Funcionan en Linux, macOS, Windows y todos los proveedores de nube.",
+  ]}
+>
+  ¿Qué debes recordar antes de poner un valor en una variable `PUBLIC_*` (Astro) o `VITE_*` (Vite)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "La carpeta dist/ con los archivos HTML, CSS, JS e imágenes optimizadas",
+    "La carpeta node_modules/ completa",
+    "El archivo .env local con tus claves",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: dist/ contiene únicamente los artefactos finales listos para servir desde el CDN.",
+    "node_modules/ solo se usa durante el build y nunca se despliega como sitio estático.",
+    "El archivo .env nunca debe subirse ni publicarse.",
+  ]}
+>
+  ¿Qué artefacto genera `astro build` para publicar en un hosting estático?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Bloquear despliegues rotos ejecutando tipos, pruebas, accesibilidad y presupuesto de JS antes de publicar",
+    "Evitar usar HTTPS en el dominio",
+    "Eliminar la necesidad de tener un repositorio Git",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la CI actúa como red de seguridad automática antes de llegar a los usuarios.",
+    "El hosting moderno ofrece HTTPS automático por defecto.",
+    "CI/CD trabaja directamente integrado con Git.",
+  ]}
+>
+  ¿Qué aporta conectar GitHub Actions antes del despliegue a producción?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué carpeta produce `astro build` lista para desplegar?", reverso: "dist/, con los archivos estáticos HTML, CSS, JS y activos optimizados." },
+  { frente: "¿Por qué nunca debe ponerse una llave secreta en una variable `PUBLIC_*`?", reverso: "Porque se compila dentro del JavaScript del navegador y cualquiera puede leerla en DevTools." },
+  { frente: "¿Para qué sirve el archivo `public/_headers` en Cloudflare Pages?", reverso: "Para configurar encabezados HTTP de respuesta como políticas de seguridad y caché." },
+  { frente: "¿Qué ventaja da desplegar un sitio estático en un CDN global?", reverso: "Alta velocidad de respuesta, HTTPS automático, escalabilidad y costo cero en proyectos personales." },
+  { frente: "¿Qué debe pasar en la CI antes de desplegar un cambio a producción?", reverso: "Todas las verificaciones automáticas (tipos, pruebas, accesibilidad, enlaces y rendimiento) en verde." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="GitHub" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://docs.github.com/es/actions">
+  Documentación de GitHub Actions — Crea flujos de CI/CD para compilar, probar y desplegar automáticamente.
+</Recurso>

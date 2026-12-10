@@ -1,0 +1,87 @@
+---
+titulo: "Modelos de nube: IaaS, PaaS, SaaS y serverless"
+materia: FP33
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar IaaS, PaaS, SaaS y serverless según quién administra el sistema operativo y el escalado."
+  - "Distinguir nube pública, privada e híbrida."
+  - "Ubicar el alojamiento de PlataformaParaMi (Cloudflare Pages) dentro de estos modelos."
+fuentes:
+  - titulo: "Cloudflare Pages Limits"
+    autor: "Cloudflare"
+    url: "https://developers.cloudflare.com/pages/platform/limits/"
+  - titulo: "AWS Shared Responsibility Model"
+    autor: "Amazon Web Services"
+    url: "https://aws.amazon.com/compliance/shared-responsibility-model/"
+---
+
+Hace quince años, publicar un proyecto universitario implicaba comprar o rentar un servidor físico, instalar Linux, configurar parches de seguridad y rogar que no se fuera la luz. Hoy esta misma plataforma se compila desde GitHub y se sirve globalmente desde **Cloudflare Pages** sin administrar un solo servidor. Entender los modelos de nube te permite elegir el nivel exacto de control que necesitas sin pagar complejidad de más.
+
+<Imagen src="/imagenes/fp33/despliegue-nube.svg"
+        alt="Flujo de despliegue estático de PlataformaParaMi desde GitHub hasta Cloudflare Pages"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Cuatro niveles de abstracción
+
+- **IaaS (Infraestructura como servicio):** rentas máquinas virtuales, discos y redes. Tú administras el sistema operativo, los parches y el software (ej. servidores virtuales en AWS, Google Cloud o proveedores de VPS).
+- **PaaS (Plataforma como servicio):** entregas tu código o contenedor y el proveedor maneja el sistema operativo, el balanceo y el despliegue (ej. Cloudflare Pages para sitios estáticos y funciones, o Cloud Run para contenedores).
+- **Serverless (Funciones bajo demanda):** escribes funciones cortas que solo se ejecutan cuando llega una petición y escalan a cero cuando nadie las usa (ej. AWS Lambda, Cloudflare Workers).
+- **SaaS (Software como servicio):** usas la aplicación terminada desde el navegador sin programar infraestructura (ej. correo institucional o herramientas colaborativas).
+
+<Clave>A mayor nivel de abstracción (de IaaS hacia PaaS/Serverless), menos mantenimiento operativo haces, pero más dependes de los límites y reglas del proveedor.</Clave>
+
+## Nube pública, privada e híbrida
+
+- **Pública:** infraestructura compartida y aislada lógicamente, operada por un proveedor externo.
+- **Privada:** hardware dedicado para una sola organización (común en banca o regulación estricta).
+- **Híbrida:** combina servidores locales propios con servicios en nube pública conectados de forma segura.
+
+<Cuidado>Serverless no significa "sin servidores": significa que el proveedor administra los servidores por ti y te cobra (o cuenta cuota) solo por ejecución real.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="M988_fsOSWo" inicio="0:00" fin="6:00"
+       titulo="Cloud Computing In 6 Minutes | What Is Cloud Computing?" canal="Simplilearn (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["IaaS","PaaS / alojamiento estático administrado","SaaS de oficina"]} correcta={1}
+          explicacion={["En IaaS administrarías el sistema operativo y parches de una VM.","Cloudflare Pages compila y sirve tu repositorio sin que administres servidores ni parches del SO.","SaaS es software final que no construyes ni despliegas con tu código." ]}>
+  ¿En qué modelo encaja desplegar PlataformaParaMi en Cloudflare Pages?
+</Pregunta>
+
+<Pregunta opciones={["IaaS","Serverless","SaaS"]} correcta={0}
+          explicacion={["En IaaS controlas desde el sistema operativo y sus parches hacia arriba.","En serverless el proveedor administra el SO y el runtime.","En SaaS solo configuras la aplicación como usuario." ]}>
+  ¿En qué modelo eres responsable de actualizar y parchar el sistema operativo Linux del servidor?
+</Pregunta>
+
+<Pregunta opciones={["Que el código corre sin ningún servidor físico en el mundo","Que el código escala a cero en reposo y el proveedor gestiona los servidores","Que nunca puede exceder límites gratuitos"]} correcta={1}
+          explicacion={["Siempre existen servidores físicos detrás, administrados por el proveedor.","Escalar a cero ahorra costos cuando no hay tráfico y quita mantenimiento del SO.","Todo servicio serverless tiene cuotas y precios si el tráfico crece mucho." ]}>
+  ¿Qué significa realmente que un servicio sea serverless?
+</Pregunta>
+
+<Pregunta opciones={["Nube híbrida","Nube exclusivamente pública","Nube exclusivamente local sin internet"]} correcta={0}
+          explicacion={["Combinar infraestructura local propia con servicios en nube pública define la nube híbrida.","Una nube pública no incluye hardware local propio.","Sin conexión a nube externa sería únicamente local (on-premises)." ]}>
+  Un hospital mantiene su base de expedientes en servidores locales y usa nube pública para copias cifradas y portal web. ¿Qué modelo usa?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp33-u1-iaas", frente: "¿Qué te entrega IaaS?", reverso: "Máquinas virtuales, redes y almacenamiento; tú administras el SO y las aplicaciones." },
+  { id: "fp33-u1-paas", frente: "¿Qué ventaja ofrece PaaS?", reverso: "Despliegas tu código sin administrar el sistema operativo ni los parches de infraestructura." },
+  { id: "fp33-u1-serverless", frente: "¿Qué distingue a serverless?", reverso: "Ejecución bajo demanda por petición o evento con escalado automático hasta cero." },
+  { id: "fp33-u1-saas", frente: "¿Qué es SaaS?", reverso: "Software terminado accesible por red donde el proveedor opera todo." },
+  { id: "fp33-u1-hibrida", frente: "¿Qué es una nube híbrida?", reverso: "Combinación de infraestructura local o privada conectada con servicios de nube pública." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Cloudflare" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Pages — Límites y arquitectura de despliegue</Recurso>
+
+<Recurso tipo="lectura" proveedor="Amazon Web Services" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://aws.amazon.com/compliance/shared-responsibility-model/">Modelo de responsabilidad compartida en la nube</Recurso>

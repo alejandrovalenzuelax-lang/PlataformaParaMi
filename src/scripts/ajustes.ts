@@ -97,18 +97,24 @@ function iniciar(raiz: HTMLElement) {
   const estado = raiz.querySelector<HTMLElement>('[data-estado-ajustes]')!;
   const temas = [...raiz.querySelectorAll<HTMLInputElement>('input[name="tema"]')];
   const movimiento = raiz.querySelector<HTMLInputElement>('[data-reducir-movimiento]')!;
+  const tamanos = [...raiz.querySelectorAll<HTMLInputElement>('input[name="tamano-letra"]')];
+  const mostrar = (preferencias: Preferencias) => {
+    for (const opcion of temas) opcion.checked = opcion.value === preferencias.tema;
+    for (const opcion of tamanos) opcion.checked = opcion.value === preferencias.tamanoLetra;
+    movimiento.checked = preferencias.reducirMovimiento;
+  };
   const archivo = raiz.querySelector<HTMLInputElement>('[data-archivo-respaldo]')!;
 
-  const actuales = leerPreferencias();
-  for (const opcion of temas) opcion.checked = opcion.value === actuales.tema;
-  movimiento.checked = actuales.reducirMovimiento;
+  mostrar(leerPreferencias());
 
   const cambiarPreferencias = () => {
     const tema = temas.find(({ checked }) => checked)?.value;
-    guardarPreferencias(normalizarPreferencias({ tema, reducirMovimiento: movimiento.checked }));
+    const tamanoLetra = tamanos.find(({ checked }) => checked)?.value;
+    guardarPreferencias(normalizarPreferencias({ tema, tamanoLetra, reducirMovimiento: movimiento.checked }));
     estado.textContent = 'Preferencias guardadas.';
   };
   for (const opcion of temas) opcion.addEventListener('change', cambiarPreferencias);
+  for (const opcion of tamanos) opcion.addEventListener('change', cambiarPreferencias);
   movimiento.addEventListener('change', cambiarPreferencias);
 
   raiz.querySelector('[data-exportar]')!.addEventListener('click', async () => {
@@ -134,8 +140,7 @@ function iniciar(raiz: HTMLElement) {
       const respaldo = leerRespaldo(await elegido.text());
       if (!confirm('Importar reemplaza tus notas, avance, tarjetas y noticias guardadas por las del respaldo. ¿Continuar?')) return;
       await importar(respaldo);
-      for (const opcion of temas) opcion.checked = opcion.value === leerPreferencias().tema;
-      movimiento.checked = leerPreferencias().reducirMovimiento;
+      mostrar(leerPreferencias());
       estado.textContent = `Respaldo del ${new Date(respaldo.exportado).toLocaleString('es-MX')} importado.`;
     } catch (error) {
       estado.textContent = error instanceof Error ? error.message : 'No se pudo importar el respaldo.';
@@ -149,8 +154,7 @@ function iniciar(raiz: HTMLElement) {
       localStorage.removeItem(clavePreferencias);
       const preferencias = leerPreferencias();
       aplicarPreferencias(document.documentElement, preferencias);
-      for (const opcion of temas) opcion.checked = opcion.value === preferencias.tema;
-      movimiento.checked = preferencias.reducirMovimiento;
+      mostrar(preferencias);
       estado.textContent = 'Datos borrados.';
     } catch {
       estado.textContent = 'No se pudieron borrar los datos. Cierra las otras pestañas de la plataforma e intenta de nuevo.';

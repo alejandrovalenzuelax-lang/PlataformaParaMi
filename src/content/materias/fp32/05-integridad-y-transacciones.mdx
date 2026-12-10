@@ -1,0 +1,103 @@
+---
+titulo: "Integridad, transacciones ACID y niveles de aislamiento"
+materia: FP32
+orden: 5
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Usar restricciones declarativas (NOT NULL, UNIQUE, CHECK, FOREIGN KEY) para que la BD rechace datos inválidos."
+  - "Explicar las cuatro propiedades ACID (Atomicidad, Consistencia, Aislamiento y Durabilidad) en una transferencia bancaria."
+  - "Distinguir fenómenos de concurrencia (lecturas sucias, no repetibles y fantasmas) según el nivel de aislamiento."
+fuentes:
+  - titulo: "PostgreSQL · Concurrency Control (MVCC)"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/mvcc-intro.html
+---
+
+Imagina transferir `$500` de la cuenta A a la cuenta B: restas `$500` de A y justo antes de sumarlos a B se corta la electricidad. Sin **transacciones**, el dinero desapareció en el aire.
+
+## Restricciones declarativas en el esquema
+
+No dejes las reglas de negocio solo en el frontend: decláralas en SQL con `NOT NULL`, `UNIQUE`, `CHECK (precio >= 0)` y `FOREIGN KEY ... ON DELETE RESTRICT`. Así ningún script, migración ni bug en la API podrá corromper la base.
+
+## Propiedades ACID
+
+Una transacción (`BEGIN` … `COMMIT` / `ROLLBACK`) garantiza:
+
+- **Atomicidad:** todo o nada; si falla cualquier sentencia, `ROLLBACK` revierte toda la transacción.
+- **Consistencia:** la base pasa de un estado válido a otro cumpliendo todas las restricciones.
+- **Aislamiento:** transacciones simultáneas no ven estados intermedios rotos unas de otras.
+- **Durabilidad:** una vez confirmado `COMMIT`, el cambio sobrevive a caídas de energía gracias al registro WAL (*Write-Ahead Log*).
+
+## Niveles de aislamiento
+
+SQL define cuatro niveles de menor a mayor aislamiento (y costo): `READ UNCOMMITTED`, `READ COMMITTED` (por defecto en PostgreSQL), `REPEATABLE READ` y `SERIALIZABLE`. A mayor aislamiento se previenen más anomalías (lecturas sucias, lecturas no repetibles, filas fantasma) a cambio de más posibles reintentos o bloqueos.
+
+<Video youtube="HXV3zeQKqGY" inicio="0:00" fin="15:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Atomicidad",
+    "Compresión",
+    "Visualización",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: si falla el abono en la cuenta B, el retiro en la cuenta A se revierte automáticamente con ROLLBACK.",
+    "La compresión no forma parte de ACID.",
+    "La visualización no pertenece a transacciones.",
+  ]}
+>
+  ¿Qué propiedad ACID garantiza que una transferencia entre dos cuentas se complete entera o no se aplique ninguna de sus dos partes?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "CHECK (stock >= 0)",
+    "ORDER BY stock",
+    "LIMIT 0",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: CHECK impide a nivel de motor cualquier INSERT o UPDATE que deje el inventario negativo.",
+    "ORDER BY solo ordena resultados en consultas SELECT.",
+    "LIMIT restringe cuántas filas devuelve una consulta.",
+  ]}
+>
+  ¿Qué restricción SQL impide que una columna `stock` tome valores negativos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Leer datos de otra transacción que todavía no hizo COMMIT y que luego puede hacer ROLLBACK",
+    "Leer una tabla sin usar índices",
+    "Consultar filas con valores NULL",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una lectura sucia (dirty read) expone estados temporales que nunca llegaron a existir oficialmente.",
+    "Leer sin índice es lento, pero no es una lectura sucia.",
+    "NULL es un valor legítimo del modelo relacional.",
+  ]}
+>
+  ¿Qué es una lectura sucia (dirty read) en concurrencia de bases de datos?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué significan las siglas ACID?", reverso: "Atomicidad, Consistencia, Aislamiento y Durabilidad." },
+  { frente: "¿Qué hace ROLLBACK en una transacción SQL?", reverso: "Deshace todos los cambios realizados desde el BEGIN si ocurre un error." },
+  { frente: "¿Qué garantiza el Write-Ahead Log (WAL)?", reverso: "La durabilidad: los cambios se registran en disco antes de confirmar COMMIT para poder recuperarse tras un apagón." },
+  { frente: "¿Cuál es el nivel de aislamiento predeterminado en PostgreSQL?", reverso: "READ COMMITTED, que evita lecturas sucias." },
+  { frente: "¿Por qué poner restricciones CHECK y UNIQUE en la BD además de validar en el backend?", reverso: "Porque protege la integridad ante cualquier cliente, migración o escritura concurrente." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="PostgreSQL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.postgresql.org/docs/current/mvcc-intro.html">
+  PostgreSQL · Concurrency Control — Explica MVCC, niveles de aislamiento y cómo PostgreSQL evita bloqueos innecesarios.
+</Recurso>

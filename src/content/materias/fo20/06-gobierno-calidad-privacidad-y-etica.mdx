@@ -1,0 +1,86 @@
+---
+titulo: "Gobierno de datos: calidad, privacidad y ética"
+materia: FO20
+orden: 6
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Definir qué cubre el gobierno de datos: linaje, diccionario, responsables y controles de calidad."
+  - "Aplicar el principio de minimización de datos para reducir riesgos de privacidad."
+  - "Detectar sesgos históricos y gráficos engañosos antes de publicar resultados."
+fuentes:
+  - titulo: "Censo de Población y Vivienda 2020"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+  - titulo: "Apache Parquet Documentation"
+    autor: "Apache Software Foundation"
+    url: "https://parquet.apache.org/docs/"
+---
+
+Un tablero bonito con datos desactualizados, columnas sin definición o nombres reales expuestos en un archivo público puede causar más daño que no tener tablero. El **gobierno de datos** es el conjunto de prácticas concretas que garantizan que sabes de dónde viene cada cifra, quién puede verla y qué decisiones éticas se toman con ella.
+
+<Imagen src="/imagenes/fo20/arquitectura-big-data.svg"
+        alt="Gobierno, calidad y privacidad cerrando el ciclo de arquitectura de big data"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Pilares del gobierno de datos
+
+1. **Linaje y fuente:** cada conjunto de datos lleva origen, fecha de descarga y transformaciones aplicadas (exactamente como el `README.md` de `public/datos/fo20/` en este repositorio).
+2. **Diccionario de datos:** qué significa cada columna, en qué unidades está y qué valores nulos son válidos.
+3. **Controles de calidad:** pruebas automáticas que verifican conteos, rangos y llaves antes de publicar (por ejemplo, confirmar que los 11 municipios de Aguascalientes siguen presentes y suman 1,425,607 habitantes).
+
+<Clave>Lo que no recolectas no se puede filtrar: aplica minimización de datos y guarda solo los campos estrictamente necesarios para el objetivo.</Clave>
+
+## Privacidad y ética en análisis a escala
+
+- **Anonimización cuidadosa:** quitar el nombre no siempre anonimiza; combinar código postal, fecha de nacimiento y ocupación puede reidentificar a una persona.
+- **Sesgos heredados:** si los datos históricos reflejan exclusión o falta de cobertura en ciertas zonas, un modelo entrenado sin revisión repetirá y amplificará ese sesgo.
+- **Honestidad visual:** ejes truncados o escalas manipuladas exageran diferencias mínimas y engañan a quien decide.
+
+<Cuidado>Nunca subas archivos con teléfonos, correos, direcciones reales o datos financieros de clientes a un repositorio de código ni a herramientas públicas de análisis.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="E91bGT9BjYk" inicio="0:00" fin="4:00"
+       titulo="How to spot a misleading graph - Lea Gaslowitz" canal="TED-Ed (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Decorar los tableros con más colores","Registrar fuente, fecha, diccionario y pruebas de calidad de cada dataset","Guardar copias duplicadas sin fecha en cada computadora"]} correcta={1}
+          explicacion={["La estética no garantiza trazabilidad ni calidad.","El linaje, el diccionario y las validaciones hacen confiables los datos.","Las copias sin control generan versiones contradictorias." ]}>
+  ¿Qué práctica forma parte esencial del gobierno de datos?
+</Pregunta>
+
+<Pregunta opciones={["Recolectar todos los datos personales posibles por si acaso","Recolectar y conservar solo los datos estrictamente necesarios para el fin declarado","Publicar los datos sin revisar para ser transparente"]} correcta={1}
+          explicacion={["Guardar de más aumenta el impacto de cualquier filtración.","La minimización reduce superficie de riesgo y respeta la privacidad.","Publicar datos personales sin base legal viola la privacidad." ]}>
+  ¿En qué consiste el principio de minimización de datos?
+</Pregunta>
+
+<Pregunta opciones={["Basta con borrar la columna del nombre","Combinar varios atributos aparentemente neutros puede reidentificar a una persona","Los archivos CSV nunca contienen datos sensibles"]} correcta={1}
+          explicacion={["Borrar el nombre no evita la reidentificación por cruces.","Código postal + fecha de nacimiento + cargo suelen identificar a un individuo.","Un CSV puede contener cualquier dato sensible en texto plano." ]}>
+  ¿Por qué anonimizar datos exige más cuidado que borrar el nombre de las personas?
+</Pregunta>
+
+<Pregunta opciones={["Comprobar conteos, claves y totales esperados antes de publicar","Omitir pruebas si el archivo abrió sin error","Redondear todos los números a cero"]} correcta={0}
+          explicacion={["Las pruebas de conciliación detectan filas perdidas o tipos corruptos a tiempo.","Un archivo puede abrir sin error y tener datos incompletos o desplazados.","Alterar cifras destruye la integridad del análisis." ]}>
+  ¿Qué control de calidad conviene automatizar antes de actualizar un tablero?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fo20-u6-linaje", frente: "¿Qué es el linaje de datos?", reverso: "El registro de origen, fecha y transformaciones que explican cómo se produjo un dato." },
+  { id: "fo20-u6-diccionario", frente: "¿Para qué sirve un diccionario de datos?", reverso: "Documenta el significado, tipo, unidades y reglas válidas de cada columna." },
+  { id: "fo20-u6-minimizacion", frente: "¿Qué es la minimización de datos?", reverso: "Recolectar y conservar únicamente los campos necesarios para un propósito concreto." },
+  { id: "fo20-u6-reident", frente: "¿Qué es la reidentificación?", reverso: "Deducir la identidad de una persona combinando varios atributos aunque se haya quitado su nombre." },
+  { id: "fo20-u6-sesgo", frente: "¿Por qué revisar sesgos históricos en un dataset?", reverso: "Porque los algoritmos aprenden y amplifican desigualdades presentes en los datos pasados." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/programas/ccpv/2020/">INEGI — Documentación y metodología del Censo 2020</Recurso>
+
+<Recurso tipo="lectura" proveedor="Apache Software Foundation" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://parquet.apache.org/docs/">Apache Parquet — Especificación y metadatos de esquema</Recurso>
