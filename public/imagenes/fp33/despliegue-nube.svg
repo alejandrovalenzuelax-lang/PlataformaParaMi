@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t-fp33 d-fp33">
+  <title id="t-fp33">Flujo de despliegue en la nube de PlataformaParaMi</title>
+  <desc id="d-fp33">Código en GitHub dispara CI en GitHub Actions, compila sitio estático en Astro y publica en la red CDN de Cloudflare Pages.</desc>
+  <rect width="760" height="220" rx="12" fill="#F7F8FA" stroke="#CBD3DF" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="15" font-weight="700" fill="#141923">Caso real: despliegue estático con costo $0 (GitHub Actions + Cloudflare Pages)</text>
+
+  <g font-family="IBM Plex Sans, system-ui, sans-serif">
+    <rect x="28" y="64" width="150" height="118" rx="8" fill="#FFFFFF" stroke="#CBD3DF" stroke-width="1.5"/>
+    <text x="40" y="88" font-size="11" font-weight="700" fill="#0E6278">1. REPOSITORIO</text>
+    <text x="40" y="112" font-size="12" font-weight="600" fill="#141923">GitHub (PR → main)</text>
+    <text x="40" y="132" font-size="11" fill="#434D5E">Código fuente,</text>
+    <text x="40" y="148" font-size="11" fill="#434D5E">MDX y workflows</text>
+
+    <path d="M182 123 L204 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="206" y="64" width="160" height="118" rx="8" fill="#E6EEFC" stroke="#1652C9" stroke-width="1.5"/>
+    <text x="218" y="88" font-size="11" font-weight="700" fill="#1652C9">2. CI / CD</text>
+    <text x="218" y="112" font-size="12" font-weight="600" fill="#141923">GitHub Actions</text>
+    <text x="218" y="132" font-size="11" fill="#434D5E">Tipos, Vitest, build,</text>
+    <text x="218" y="148" font-size="11" fill="#434D5E">Playwright y lychee</text>
+
+    <path d="M370 123 L392 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="394" y="64" width="164" height="118" rx="8" fill="#FFFFFF" stroke="#9A4A06" stroke-width="1.5"/>
+    <text x="406" y="88" font-size="11" font-weight="700" fill="#9A4A06">3. CDN / EDGE</text>
+    <text x="406" y="112" font-size="12" font-weight="600" fill="#141923">Cloudflare Pages</text>
+    <text x="406" y="132" font-size="11" fill="#434D5E">HTML/CSS/JS estático,</text>
+    <text x="406" y="148" font-size="11" fill="#434D5E">TLS y cabeceras CSP</text>
+
+    <path d="M562 123 L584 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="586" y="64" width="146" height="118" rx="8" fill="#E5F5EC" stroke="#156E3E" stroke-width="1.5"/>
+    <text x="598" y="88" font-size="11" font-weight="700" fill="#156E3E">4. USUARIO</text>
+    <text x="598" y="112" font-size="12" font-weight="600" fill="#141923">Celular y PC</text>
+    <text x="598" y="132" font-size="11" fill="#434D5E">Respuesta rápida</text>
+    <text x="598" y="148" font-size="11" fill="#434D5E">y caché PWA</text>
+  </g>
+</svg>

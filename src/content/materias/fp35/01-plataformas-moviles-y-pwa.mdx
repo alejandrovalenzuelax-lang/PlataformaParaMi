@@ -1,0 +1,90 @@
+---
+titulo: "Plataformas móviles: nativo, multiplataforma y PWA"
+materia: FP35
+orden: 1
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Comparar desarrollo nativo, multiplataforma (React Native, Flutter) y PWA según costo y capacidades."
+  - "Explicar por qué PlataformaParaMi eligió el enfoque PWA para estudiar en celular."
+  - "Elegir la arquitectura móvil adecuada según los requisitos de hardware y presupuesto."
+fuentes:
+  - titulo: "Learn PWA"
+    autor: "web.dev"
+    url: "https://web.dev/learn/pwa"
+  - titulo: "React Native Getting Started"
+    autor: "Meta Open Source"
+    url: "https://reactnative.dev/docs/getting-started"
+---
+
+Quieres que tu aplicación funcione en Android y en iOS, pero eres una sola persona con tiempo limitado y presupuesto de \$0. ¿Escribes dos bases de código separadas en Kotlin y Swift, compartes código con React Native o Flutter, o publicas una **PWA** (*Progressive Web App*) instalable desde el navegador? Esta decisión marca todo el proyecto.
+
+<Imagen src="/imagenes/fp35/arquitectura-pwa.svg"
+        alt="Arquitectura de la PWA de PlataformaParaMi: interfaz táctil, Service Worker, IndexedDB e instalación"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Tres caminos y cuándo elegir cada uno
+
+- **Nativo (Kotlin/Android, Swift/iOS):** acceso inmediato a todo el hardware, máximo rendimiento gráfico y adopción instantánea de guías del SO. Costo: mantener dos proyectos distintos.
+- **Multiplataforma (React Native, Flutter):** una sola base de código que compila a vistas nativas (React Native) o dibuja su propio motor gráfico (Flutter). Buen equilibrio cuando necesitas tiendas y sensores avanzados.
+- **PWA (Aplicación Web Progresiva):** corre sobre HTML, CSS y JavaScript estándar, se instala en la pantalla de inicio con un manifiesto web y funciona sin conexión gracias a un **Service Worker**.
+
+## Caso real: la PWA de PlataformaParaMi
+
+PlataformaParaMi está hecha para estudiar en celular sin conexión y con costo \$0. Con una PWA:
+- No requiere pagar cuotas anuales de tiendas ni esperar revisiones de publicación por cada corrección de una lección.
+- Reutiliza el mismo código Astro + React que funciona en escritorio.
+- Guarda lecciones en caché con Workbox y tus apuntes en IndexedDB.
+
+<Clave>Si tu aplicación no necesita APIs exclusivas de hardware (como Bluetooth de bajo nivel o realidad aumentada pesada), una PWA suele ser el camino más rápido y barato para llegar a todos los dispositivos.</Clave>
+
+<Cuidado>En iOS, las PWA tienen más restricciones en notificaciones y ejecución en segundo plano que en Android; comprueba siempre qué APIs web necesitas antes de comprometer el alcance.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30"
+       titulo="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" canal="Fireship (inglés)" />
+
+<Video youtube="gvkqT_Uoahw" inicio="0:00" fin="2:30"
+       titulo="React Native in 100 Seconds" canal="Fireship (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Solo funcionan con internet constante","Se instalan desde el navegador, usan Service Worker para modo sin conexión y no exigen tienda cerrada","Solo corren en computadoras de escritorio"]} correcta={1}
+          explicacion={["El Service Worker permite trabajar sin conexión con contenido ya visitado.","Combinan distribución web inmediata con experiencia instalable y caché local.","Están pensadas especialmente para celulares y tablets." ]}>
+  ¿Qué ventaja clave ofrece una PWA como la de PlataformaParaMi?
+</Pregunta>
+
+<Pregunta opciones={["Desarrollo nativo o multiplataforma con acceso a SDK del dispositivo","Una página HTML estática sin JavaScript","Un archivo CSV"]} correcta={0}
+          explicacion={["Cuando necesitas hardware profundo o publicación obligatoria en tiendas, nativo o multiplataforma es la opción.","HTML estático no accede a sensores nativos profundos.","CSV es solo un formato de datos." ]}>
+  ¿Qué enfoque conviene cuando tu app requiere sensores avanzados de Bluetooth en segundo plano y presencia en App Store y Google Play?
+</Pregunta>
+
+<Pregunta opciones={["Dos equipos separados escribiendo Kotlin y Swift","Un solo código en TypeScript/React que renderiza componentes nativos","Ejecutar un servidor Linux en el teléfono"]} correcta={1}
+          explicacion={["Eso describe desarrollo nativo doble.","React Native comparte lógica en JS/TS mientras usa componentes nativos de cada plataforma.","Los teléfonos no ejecutan servidores Linux tradicionales para la UI." ]}>
+  ¿Cuál es la propuesta principal de React Native?
+</Pregunta>
+
+<Pregunta opciones={["Flutter","HTML puro","SQL"]} correcta={0}
+          explicacion={["Flutter dibuja su propia interfaz consistente en Android e iOS usando Dart y su motor gráfico.","HTML depende del navegador.","SQL es un lenguaje de consultas de datos." ]}>
+  ¿Qué framework multiplataforma utiliza el lenguaje Dart y su propio motor de renderizado?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp35-u1-pwa", frente: "¿Qué hace que un sitio web sea una PWA?", reverso: "HTTPS, archivo Web App Manifest (instalable) y Service Worker para caché y uso sin conexión." },
+  { id: "fp35-u1-nativo", frente: "¿Cuándo elegir desarrollo nativo?", reverso: "Cuando necesitas acceso profundo al hardware, latencia mínima o funciones recién salidas del SO." },
+  { id: "fp35-u1-rn", frente: "¿En qué se basa React Native?", reverso: "Permite escribir apps móviles multiplataforma en JavaScript/TypeScript usando componentes nativos." },
+  { id: "fp35-u1-flutter", frente: "¿Cómo dibuja interfaces Flutter?", reverso: "Usa Dart y su propio motor gráfico para producir una interfaz idéntica en distintas plataformas." },
+  { id: "fp35-u1-caso", frente: "¿Por qué PlataformaParaMi es una PWA?", reverso: "Costo $0, despliegue instantáneo sin tiendas, mismo código web y estudio sin conexión con IndexedDB." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://web.dev/learn/pwa">Learn PWA — Curso completo de aplicaciones web progresivas</Recurso>
+
+<Recurso tipo="lectura" proveedor="Flutter" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.flutter.dev/">Documentación oficial de Flutter</Recurso>

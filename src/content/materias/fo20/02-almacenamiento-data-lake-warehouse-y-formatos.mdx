@@ -1,0 +1,90 @@
+---
+titulo: "Almacenamiento: data lake, data warehouse y formatos (CSV y Parquet)"
+materia: FO20
+orden: 2
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar un data lake de un data warehouse por su estructura y momento de esquema."
+  - "Explicar por qué el formato columnar Parquet es más eficiente que CSV en consultas analíticas."
+  - "Elegir el almacenamiento adecuado según si el dato está crudo o listo para reportes."
+fuentes:
+  - titulo: "Apache Parquet Documentation"
+    autor: "Apache Software Foundation"
+    url: "https://parquet.apache.org/docs/"
+  - titulo: "Censo de Población y Vivienda 2020"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+---
+
+Guardar millones de filas en CSV funciona para intercambiar archivos chicos como nuestro censo de Aguascalientes, pero en analítica masiva leer texto fila por fila desperdicia disco y CPU. Además, no es lo mismo guardar archivos crudos tal como llegan que mantener tablas limpias y modeladas para el equipo de negocio.
+
+<Imagen src="/imagenes/fo20/arquitectura-big-data.svg"
+        alt="Comparación del papel del data lake y data warehouse en la arquitectura de datos"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Data lake vs. data warehouse
+
+- **Data lake:** almacena datos en su formato original (CSV, JSON, imágenes, logs). Aplica **esquema al leer** (*schema-on-read*): ingieres rápido sin perder detalle y limpias después según el uso.
+- **Data warehouse:** almacena datos ya limpios, tipados y modelados en tablas listas para SQL y tableros (como el modelo estrella de FO19). Aplica **esquema al escribir** (*schema-on-write*).
+
+En la práctica moderna, muchas organizaciones combinan ambos: un *data lake* con capas (bronce crudo → plata limpio → oro listo para reportes) o un *lakehouse*.
+
+<Clave>Un data lake sin catálogo ni reglas de limpieza se convierte en un "pantano de datos" donde nadie sabe qué archivo es confiable.</Clave>
+
+## CSV (por filas) vs. Parquet (columnar)
+
+En un **CSV**, los valores se guardan como texto separados por comas, renglón por renglón. Si una tabla tiene 80 columnas y solo quieres sumar `poblacion`, igual debes leer el texto de las 80 columnas y convertir texto a número cada vez.
+
+**Apache Parquet** guarda los datos **por columna** en formato binario comprimido con tipos explícitos y metadatos (mínimo y máximo por bloque). Al consultar `SUM(poblacion)`:
+- Solo lee los bytes de la columna `poblacion`.
+- Comprime mucho mejor porque valores del mismo tipo van juntos.
+- Conserva tipos exactos (enteros, fechas, decimales) sin ambigüedades de formato.
+
+<Cuidado>Usa CSV para intercambiar tablas pequeñas legibles por humanos; usa Parquet cuando almacenas datasets analíticos grandes que se consultan repetidamente.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="J326LIUrZM8" inicio="0:00" fin="12:00"
+       titulo="Data Warehouse Tutorial For Beginners | Data Warehouse Concepts" canal="edureka! (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Almacena solo tablas SQL con esquema estricto desde el inicio","Guarda archivos crudos en múltiples formatos con esquema al leer","Sustituye por completo cualquier copia de respaldo"]} correcta={1}
+          explicacion={["Eso describe a un data warehouse, no a un data lake.","El data lake conserva la copia cruda (CSV, JSON, logs) para procesarla según necesidad.","Un data lake sigue requiriendo gobierno y respaldos." ]}>
+  ¿Qué caracteriza a un data lake?
+</Pregunta>
+
+<Pregunta opciones={["Guarda todo como texto plano legible en Bloc de notas","Almacena por columna en binario comprimido y solo lee las columnas consultadas","No guarda tipos de datos numéricos"]} correcta={1}
+          explicacion={["Eso es CSV; Parquet es binario.","El formato columnar evita leer columnas innecesarias y comprime mejor.","Parquet guarda el esquema y tipos exactos en sus metadatos." ]}>
+  ¿Por qué Apache Parquet acelera consultas analíticas frente a CSV?
+</Pregunta>
+
+<Pregunta opciones={["Data warehouse con esquema al escribir","Archivos sueltos sin nombres estándar","Guardar solo capturas de pantalla"]} correcta={0}
+          explicacion={["Garantiza tablas consistentes, tipadas y confiables para reportes recurrentes.","Los archivos sueltos generan cifras contradictorias entre áreas.","Las capturas no se pueden consultar ni auditar." ]}>
+  ¿Qué repositorio conviene para alimentar reportes semanales de dirección con definiciones oficiales?
+</Pregunta>
+
+<Pregunta opciones={["Un data lake muy rápido","Un data lake sin catálogo, limpieza ni control de versiones","Un formato columnar comprimido"]} correcta={1}
+          explicacion={["La velocidad no es el problema descrito.","Cuando se ingieren datos sin gobierno ni documentación, nadie puede confiar en ellos.","El formato columnar ayuda al orden y rendimiento." ]}>
+  ¿A qué se refiere el término "pantano de datos" (data swamp)?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fo20-u2-lake", frente: "¿Qué es un data lake?", reverso: "Repositorio que guarda datos crudos en su formato original con esquema al leer." },
+  { id: "fo20-u2-warehouse", frente: "¿Qué es un data warehouse?", reverso: "Almacén de datos limpios y modelados con esquema al escribir para consultas de negocio." },
+  { id: "fo20-u2-parquet", frente: "¿Qué ventaja principal tiene Parquet sobre CSV?", reverso: "Almacenamiento columnar comprimido con tipos exactos: solo lee las columnas necesarias." },
+  { id: "fo20-u2-csv", frente: "¿Cuándo sigue siendo útil el formato CSV?", reverso: "Para archivos pequeños, inspección rápida humana e intercambio sencillo entre herramientas." },
+  { id: "fo20-u2-capas", frente: "¿Para qué sirven las capas bronce, plata y oro?", reverso: "Separan datos crudos (bronce), limpios/validados (plata) y agregados listos para negocio (oro)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Apache Software Foundation" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://parquet.apache.org/docs/">Documentación oficial de Apache Parquet</Recurso>
+
+<Recurso tipo="lectura" proveedor="pandas" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html">Tutoriales oficiales de pandas (lectura de CSV y Parquet)</Recurso>

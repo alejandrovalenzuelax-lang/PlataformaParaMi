@@ -1,0 +1,96 @@
+---
+titulo: "Ciclo de vida móvil, funciones del dispositivo y permisos"
+materia: FP35
+orden: 4
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar las transiciones del ciclo de vida de una app móvil (activa, pausada, segundo plano, terminada)."
+  - "Aplicar las buenas prácticas de solicitud de permisos en contexto y degradación si se deniegan."
+  - "Experimentar cómo interactúan el estado del ciclo de vida y los permisos de cámara, ubicación y notificaciones."
+fuentes:
+  - titulo: "The activity lifecycle"
+    autor: "Android Developers"
+    url: "https://developer.android.com/guide/components/activities/activity-lifecycle"
+  - titulo: "Request runtime permissions"
+    autor: "Android Developers"
+    url: "https://developer.android.com/training/permissions/requesting"
+---
+
+import CicloVidaMovil from '../../../componentes/interactivos/ciclo-vida-movil/CicloVidaMovil';
+
+Estás llenando un formulario en tu teléfono, entra una llamada, cambias un segundo a otra app y al volver el sistema operativo cerró tu app para liberar memoria. Si guardaste el estado al pasar a segundo plano, el usuario ni lo nota; si no, perdió todo su avance. Además, tanto Android como iOS restringen cámara, ubicación y notificaciones según el estado actual de la app.
+
+<Imagen src="/imagenes/fp35/arquitectura-pwa.svg"
+        alt="Interacción de la aplicación móvil con el sistema operativo y sus permisos"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## El ciclo de vida que el sistema operativo controla
+
+A diferencia de una computadora donde el usuario cierra ventanas a mano, en móvil el **sistema operativo** pausa o mata procesos en segundo plano en cualquier momento para ahorrar batería y RAM:
+- **Primer plano activo (`onResume`):** la app recibe toques y puede usar cámara o sensores en primer plano.
+- **Pausada (`onPause`):** un diálogo del sistema aparece encima; pausa animaciones y audio.
+- **Segundo plano (`onStop` / `visibilitychange → hidden`):** guarda borradores en disco (IndexedDB/Room) y libera GPS o temporizadores.
+- **Terminada por memoria:** el SO puede cerrar el proceso sin ejecutar `onDestroy`; por eso se guarda antes, al pasar a segundo plano.
+
+## Permisos en tiempo de ejecución
+
+- **Pide en contexto:** solicita la cámara solo cuando el usuario toca "Escanear", nunca con cinco ventanas emergentes al abrir la app por primera vez.
+- **Respeta "Solo mientras se usa":** el SO bloqueará la ubicación si la app pasa a segundo plano.
+- **Degrada con gracia:** si el usuario deniega un permiso, ofrece una alternativa (por ejemplo, escribir el código postal a mano en lugar de usar GPS).
+
+<Clave>Guarda siempre el estado del usuario al pasar a segundo plano y libera sensores: el sistema operativo puede cerrar tu proceso sin previo aviso.</Clave>
+
+## Simula el ciclo de vida y los permisos
+
+Abre la app, concede o deniega permisos, envíala a segundo plano, simula presión de memoria y comprueba qué permite el sistema operativo en cada estado.
+
+<CicloVidaMovil client:visible />
+
+<Cuidado>Pedir permisos innecesarios ("ubicación en segundo plano" en una app de apuntes) genera desconfianza inmediata y suele ser motivo de rechazo en tiendas.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30"
+       titulo="Progressive Web Apps in 100 Seconds (capacidades y permisos web)" canal="Fireship (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Al pasar a segundo plano (onPause / onStop / visibilitychange)","Únicamente dentro de onDestroy","Nunca, el SO siempre conserva la RAM"]} correcta={0}
+          explicacion={["Guardar al pasar a segundo plano garantiza persistencia aunque el SO mate el proceso después.","onDestroy no siempre se ejecuta cuando el SO mata un proceso por falta de memoria.","El SO reclama RAM de apps en segundo plano con frecuencia." ]}>
+  ¿En qué momento debes guardar el estado o borrador del usuario en una app móvil?
+</Pregunta>
+
+<Pregunta opciones={["Al abrir la app por primera vez, todos juntos","Justo cuando el usuario activa la función que necesita ese permiso","Sin avisar ni explicar para qué sirve"]} correcta={1}
+          explicacion={["Bombardear al inicio provoca rechazos automáticos.","Pedir en contexto explica claramente el beneficio y aumenta la confianza.","Los sistemas operativos modernos exigen autorización explícita del usuario." ]}>
+  ¿Cuándo conviene solicitar un permiso como cámara o ubicación?
+</Pregunta>
+
+<Pregunta opciones={["El SO bloquea el acceso a ubicación mientras esté en segundo plano","La app puede leer GPS todo el día sin restricción","El teléfono se reinicia"]} correcta={0}
+          explicacion={["El permiso 'solo mientras se usa' limita el acceso al primer plano activo.","Para segundo plano se exige otro permiso explícito y justificado.","No reinicia el teléfono, simplemente deniega o pausa la lectura." ]}>
+  Si el usuario otorgó ubicación "solo mientras se usa" y envía tu app a segundo plano, ¿qué ocurre?
+</Pregunta>
+
+<Pregunta opciones={["Cerrar la app con un error fatal","Degradar con gracia y ofrecer una alternativa manual","Pedir el permiso en bucle infinito"]} correcta={1}
+          explicacion={["Cerrar la app castiga al usuario por cuidar su privacidad.","Ofrecer ingreso manual mantiene útil la app sin forzar permisos.","Los bucles molestos son mala práctica y el SO termina bloqueando el diálogo." ]}>
+  ¿Cómo debe responder una app bien diseñada cuando el usuario deniega un permiso?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp35-u4-onstop", frente: "¿Qué debes hacer en `onPause` / `onStop`?", reverso: "Guardar estado persistente y liberar cámara, GPS, audio y temporizadores." },
+  { id: "fp35-u4-memoria", frente: "¿Por qué no confiar en `onDestroy` para guardar datos?", reverso: "Porque el SO puede terminar el proceso en segundo plano por falta de memoria sin llamarlo." },
+  { id: "fp35-u4-contexto", frente: "¿Qué significa pedir permisos en contexto?", reverso: "Solicitarlos únicamente cuando el usuario toca la función que los requiere." },
+  { id: "fp35-u4-degradar", frente: "¿Qué es degradar con gracia ante un permiso denegado?", reverso: "Permitir seguir usando la app con una alternativa manual en lugar de bloquearla." },
+  { id: "fp35-u4-vis", frente: "¿Qué evento web avisa que una PWA pasó a segundo plano?", reverso: "`visibilitychange` cuando `document.visibilityState` cambia a `hidden`." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Android Developers" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://developer.android.com/guide/components/activities/activity-lifecycle">Android Developers — El ciclo de vida de una actividad</Recurso>
+
+<Recurso tipo="lectura" proveedor="Android Developers" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://developer.android.com/training/permissions/requesting">Android Developers — Solicitud de permisos en tiempo de ejecución</Recurso>

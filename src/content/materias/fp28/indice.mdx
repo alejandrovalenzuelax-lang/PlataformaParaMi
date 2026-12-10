@@ -11,4 +11,25 @@ temario:
   - "Gestión: políticas, análisis de riesgo e ISO/IEC 27001 en términos generales"
 ---
 
-Temario propuesto del Bloque 2 con enfoque defensivo y de concientización. Bases recomendadas antes: HTTP de FP26, redes básicas y terminal de Linux. Proyecto final: campaña simulada de concientización contra phishing (sin víctimas reales) y auditoría OWASP de una app propia en local.
+Temario propuesto del Bloque 2 con enfoque defensivo y de concientización. Bases recomendadas antes: HTTP de FP26, redes básicas y terminal de Linux.
+
+## Proyecto final
+
+**Objetivo:** entregar dos piezas estrictamente defensivas: (1) un paquete de concientización contra ingeniería social con ejemplos ficticios (sin víctimas reales ni suplantación de marcas reales) y (2) una auditoría OWASP Top 10 sobre una aplicación propia ejecutada en entorno local.
+
+### Paso a paso
+
+1. **Inventario y superficie de ataque:** documenta la aplicación propia elegida (arquitectura local, rutas, entradas de usuario, almacenamiento y roles) e identifica sus activos según la tríada CIA.
+2. **Material de concientización contra phishing:** diseña una guía educativa con 3 ejemplos de mensajes claramente ficticios (usando dominios reservados como `.example` o `.invalid`), señalando los sesgos explotados (urgencia, autoridad, escasez) y el protocolo correcto de verificación.
+3. **Revisión de autenticación y secretos:** audita cómo maneja la app contraseñas (hash lento con sal), sesiones, MFA y variables de entorno, comprobando que no haya credenciales en el historial de Git.
+4. **Lista de verificación OWASP en local:** evalúa la aplicación propia frente a control de acceso roto, inyección, XSS, encabezados de seguridad (CSP, `X-Content-Type-Options`) y dependencias desactualizadas, documentando hallazgos sin incluir cargas de ataque reutilizables.
+5. **Plan de respaldo y respuesta ante incidentes:** define una política 3-2-1 de respaldos y un procedimiento breve de contención, erradicación y recuperación ante un incidente simulado.
+6. **Remediación y verificación:** corrige en código al menos tres hallazgos detectados en la app propia y adjunta pruebas automatizadas que impidan su regresión.
+
+### Criterios de evaluación
+
+- **Enfoque ético y defensivo (20 %):** cero pruebas contra terceros, cero suplantación de marcas reales y ejemplos educativos seguros.
+- **Calidad de la campaña de concientización (20 %):** explica señales claras, sesgos psicológicos y pasos accionables para cualquier usuario no técnico.
+- **Rigor de la auditoría OWASP (25 %):** cada hallazgo indica severidad, impacto en CIA, ubicación exacta y mitigación concreta.
+- **Remediación verificable (25 %):** los controles implementados en código (validación, CSP, autorización o hash) cuentan con pruebas que pasan.
+- **Plan de respuesta y gestión (10 %):** incluye matriz de riesgos y pasos claros de respaldo y recuperación.

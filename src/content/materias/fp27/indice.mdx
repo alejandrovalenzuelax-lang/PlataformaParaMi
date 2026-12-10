@@ -1,0 +1,36 @@
+---
+titulo: "Arquitectura de computadoras"
+materia: FP27
+temario:
+  - Información en bits
+  - Lógica digital
+  - Aritmética y ALU
+  - Lógica secuencial y memoria
+  - El CPU y su lenguaje
+  - Rendimiento y pipeline
+  - Jerarquía de memoria
+  - Entrada/salida y paralelismo
+---
+
+Temario propuesto. En ocho unidades recorres la máquina desde los bits, las compuertas lógicas y la ALU hasta el CPU, el *pipeline*, la jerarquía de caché y el paralelismo moderno.
+
+## Proyecto final
+
+**Objetivo:** construir paso a paso la computadora Hack de *nand2tetris* (proyectos 1 al 5) desde la compuerta elemental `NAND` hasta un CPU funcional con memoria, ejecutando todas las pruebas automáticas del simulador de hardware y publicando el avance en GitHub.
+
+### Paso a paso
+
+1. **Compuertas lógicas elementales (Proyecto 1):** implementa en HDL las compuertas básicas (`Not`, `And`, `Or`, `Xor`, `Mux`, `DMux`) y sus versiones de 16 bits partiendo únicamente de `Nand`.
+2. **Aritmética booleana y ALU (Proyecto 2):** construye `HalfAdder`, `FullAdder`, `Add16`, `Inc16` y la `ALU` completa de Hack con sus banderas de salida (`zr` y `ng`).
+3. **Lógica secuencial y memoria (Proyecto 3):** combina registros de 1 bit (`Bit`) con el `DFF` primitivo para ensamblar `Register`, la memoria `RAM8` hasta `RAM16K` y el contador de programa (`PC`).
+4. **Programación en ensamblador Hack (Proyecto 4):** escribe y prueba dos programas en ensamblador (multiplicación por sumas sucesivas y control de pantalla/teclado) para comprender el conjunto de instrucciones antes de cablearlo.
+5. **Arquitectura completa del CPU y computadora (Proyecto 5):** diseña el mapa de `Memory`, cablea la unidad de control y registros del `CPU` (decodificando instrucciones A y C) y únelos en `Computer.hdl`.
+6. **Verificación y bitácora técnica:** ejecuta los scripts `.tst` oficiales en el simulador en línea de *nand2tetris*, documenta en un `README.md` cómo fluye una instrucción por el ciclo *fetch-decode-execute* y sube los archivos `.hdl` a un repositorio en GitHub.
+
+### Criterios de evaluación
+
+- **Exactitud funcional (35 %):** todos los chips de los proyectos 1 a 5 aprueban sin modificaciones los scripts de prueba oficiales (`.tst` y `.cmp`).
+- **Modularidad en HDL (20 %):** cada nivel reutiliza limpiamente los chips del nivel anterior sin lógica duplicada innecesaria.
+- **Comprensión del ensamblador y control (20 %):** los programas del proyecto 4 terminan correctamente y la decodificación de saltos en `CPU.hdl` cubre todos los casos.
+- **Documentación y trazabilidad (15 %):** explica con claridad la ruta de datos, las banderas de la ALU y las decisiones de diseño en el `README.md`.
+- **Organización del repositorio (10 %):** estructura por carpetas (`01` a `05`), commits descriptivos y evidencia de las pruebas pasadas.

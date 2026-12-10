@@ -449,3 +449,13 @@ Cuando exista P-01, este bloque se copia directamente a `src/estilos/tokens.css`
   --duracion-lenta: 0.01ms;
 }
 ```
+
+---
+
+## Lectura larga (diciembre 2026)
+
+Ajuste pedido por Howard: el contenido estaba bien, pero la lectura cansaba en sesiones de horas.
+
+- **Tipografía de prosa** (`src/estilos/prosa.css`, clase `.prosa`): lecciones e índices de materia a 17 px en celular y 18 px en computadora, interlineado 1.72 y renglones de 68 caracteres como máximo. Los títulos de sección llevan una pestaña de cobalto sobre una línea fina, como el separador de una libreta; las listas recuperan viñetas y números, y el código en línea va en un recuadro suave. Los interactivos dentro de la lección conservan su tamaño de interfaz.
+- **Paleta más suave:** el claro baja el blanco puro a un gris papel (`#F2F3F0` / `#FAFAF8`) y el oscuro baja el contraste del texto de 17:1 a 13:1 (`#D9DEE6` sobre `#16191E`) para no deslumbrar de noche. Todos los pares de texto siguen arriba de 4.5:1.
+- **Tamaño de letra en Ajustes:** Normal, Grande (112.5 %) o Muy grande (125 %). Se guarda en las preferencias y entra al respaldo.

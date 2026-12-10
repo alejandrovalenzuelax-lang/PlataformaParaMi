@@ -1,0 +1,81 @@
+---
+titulo: "Seguridad móvil: almacenamiento seguro y OWASP Mobile Top 10"
+materia: FP35
+orden: 5
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Identificar los riesgos más frecuentes en aplicaciones móviles según OWASP Mobile Top 10."
+  - "Explicar por qué nunca se incrustan llaves secretas ni credenciales en el código cliente."
+  - "Elegir almacenamiento seguro del SO (Keystore/Keychain) y transporte cifrado HTTPS."
+fuentes:
+  - titulo: "OWASP Mobile Top 10"
+    autor: "OWASP"
+    url: "https://owasp.org/www-project-mobile-top-10/"
+  - titulo: "Progressive Web Apps"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Web/Progressive_web_apps"
+---
+
+Cualquier archivo que instalas en un teléfono —un APK, un IPA o el JavaScript de una PWA— vive físicamente en un dispositivo que tú no controlas. Alguien puede inspeccionar el tráfico de red en un Wi-Fi público o descompilar el paquete en minutos. Por eso la seguridad móvil parte de una regla simple: **nunca confíes en el cliente**.
+
+<Imagen src="/imagenes/fp35/arquitectura-pwa.svg"
+        alt="Capas de seguridad en HTTPS, almacenamiento local y permisos de la PWA"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Riesgos principales de OWASP Mobile Top 10
+
+1. **Credenciales y secretos en el paquete:** poner una llave de API de pago o contraseña en el código móvil equivale a publicarla en internet. En PlataformaParaMi, `GEMINI_API_KEY` vive únicamente en GitHub Actions, jamás en el cliente.
+2. **Almacenamiento local inseguro:** guardar tokens de sesión en texto plano en `localStorage` o preferencias sin cifrar expone la cuenta si hay XSS o acceso al dispositivo. En nativo se usa **Android Keystore** o **iOS Keychain**; en web, cookies `HttpOnly` con `Secure` y `SameSite` emitidas por el backend.
+3. **Comunicación sin cifrado:** todo tráfico debe ir sobre **HTTPS (TLS)** validando certificados; jamás desactives la verificación de certificados en producción.
+4. **Validación solo en el cliente:** el servidor siempre debe volver a comprobar autenticación, permisos y totales.
+
+<Clave>Todo lo que llega al teléfono del usuario es público para quien quiera inspeccionarlo: las llaves privadas y las reglas de autorización viven en el servidor.</Clave>
+
+<Cuidado>Evita registrar tokens, contraseñas o datos personales en `console.log` o en logs del dispositivo, donde otras herramientas o reportes de fallos podrían recogerlos.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="WlmKwIe9z1Q" inicio="0:00" fin="12:00"
+       titulo="9. Securing Web Applications (principios de seguridad cliente-servidor)" canal="MIT OpenCourseWare (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Empaquetarla dentro de una constante en el código de la app","Mantenerla únicamente en un servidor o flujo seguro como GitHub Actions","Ofuscarla con Base64 en el frontend"]} correcta={1}
+          explicacion={["Cualquiera puede extraer cadenas de un paquete móvil o JS.","Los secretos nunca deben enviarse al dispositivo del usuario.","Base64 es codificación trivial, no cifrado ni protección." ]}>
+  ¿Dónde debe guardarse una llave secreta de API que utiliza tu aplicación móvil?
+</Pregunta>
+
+<Pregunta opciones={["Android Keystore / iOS Keychain","Un archivo .txt en almacenamiento externo compartido","Un comentario en el código"]} correcta={0}
+          explicacion={["Keystore y Keychain protegen claves y secretos apoyándose en el hardware del dispositivo.","El almacenamiento compartido puede ser leído por otras apps o backups.","El código fuente es inspeccionable." ]}>
+  En apps nativas, ¿qué mecanismo está diseñado para resguardar tokens o claves locales sensibles?
+</Pregunta>
+
+<Pregunta opciones={["Acelera las peticiones sin riesgo","Permite ataques de intermediario (MitM) en redes Wi-Fi públicas","Solo afecta a imágenes"]} correcta={1}
+          explicacion={["Omitir validación TLS rompe la confidencialidad e integridad.","Sin validar certificados, un atacante en la red puede interceptar y modificar todo el tráfico.","Afecta a toda petición HTTP incluyendo sesiones y datos." ]}>
+  ¿Por qué es grave desactivar la verificación de certificados TLS en una app móvil?
+</Pregunta>
+
+<Pregunta opciones={["Autorización exclusiva en la pantalla móvil","Validación de autenticación y permisos en el servidor en cada petición","Ocultar botones en CSS como única defensa"]} correcta={1}
+          explicacion={["El cliente puede modificarse o saltarse enviando peticiones directas a la API.","El backend es la única frontera confiable para controlar accesos.","Ocultar un botón en UI no impide llamar al endpoint directamente." ]}>
+  ¿Dónde debe aplicarse la verificación definitiva de permisos de usuario?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp35-u5-cliente", frente: "Regla base de seguridad móvil", reverso: "Nunca confiar en el cliente: secretos y autorización definitiva siempre viven en el servidor." },
+  { id: "fp35-u5-keystore", frente: "¿Para qué sirven Android Keystore e iOS Keychain?", reverso: "Para almacenar claves y secretos locales protegidos por el sistema operativo y hardware." },
+  { id: "fp35-u5-tls", frente: "¿Qué protege HTTPS (TLS) en móvil?", reverso: "Confidencialidad e integridad del tráfico frente a escuchas en redes públicas." },
+  { id: "fp35-u5-base64", frente: "¿Protege Base64 una llave de API en el frontend?", reverso: "No: Base64 es reversible al instante sin clave alguna." },
+  { id: "fp35-u5-owasp", frente: "¿Qué es OWASP Mobile Top 10?", reverso: "Catálogo abierto de los diez riesgos de seguridad más críticos en apps móviles." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="OWASP" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://owasp.org/www-project-mobile-top-10/">OWASP Mobile Top 10 — Guía oficial de riesgos móviles</Recurso>
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://web.dev/learn/pwa">Learn PWA — Seguridad, HTTPS y alcances de Service Worker</Recurso>
