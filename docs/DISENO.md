@@ -511,6 +511,16 @@ Extiende el cuidado de lectura larga al marco común y a los controles compartid
 - **Sin conexión (`/sin-conexion/`):** usa el componente compartido `<EstadoVacio />`.
 - **Alcance con G-46:** `/noticias` se deja intacto para el PR de contraste e imágenes (G-46) del chat de contenido.
 
+---
+
+## Interactivos a 360 px en Grande y Muy grande (G-41 · PR 6/6 · diciembre 2026)
+
+- **Auditoría completa de las 84 páginas con `<astro-island>`** a `360 px` de ancho, claro y oscuro, en `tamanoLetra = "grande"` (112.5 %) y `"muy-grande"` (125 %):
+  - Se detectaron y corrigieron desbordamientos reales en `LeanCanvas` (422 px), `EditorWeb` (413 px), `AsistenteNormalizacion` (723 px) y `CalculadoraNube` (583 px).
+- **Contención defensiva en `src/estilos/ui.css`:** `astro-island` y sus `select`, `input` y `textarea` aplican `max-width: 100%; min-width: 0;` para impedir que textos largos de `<option>` o grillas sin `min-w-0` rompan el ancho móvil cuando Howard sube el tamaño de letra.
+- **Unificación de controles:** los interactivos corregidos (`LeanCanvas`, `EditorWeb`, `AsistenteNormalizacion`, `CalculadoraNube`) y los paneles de PR 4 (`PanelProgreso`, `ExamenPractica`, `BuscadorGlosario`) usan las primitivas compartidas `.btn`, `.campo`, `.chip` y `.tarjeta`.
+
+
 
 
 

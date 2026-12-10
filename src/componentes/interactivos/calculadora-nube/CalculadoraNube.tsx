@@ -47,15 +47,15 @@ export default function CalculadoraNube() {
             Calculadora de costos de nube y cuotas gratuitas
           </h3>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor={idEscenario} className="text-xs font-medium text-secundario">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+          <label htmlFor={idEscenario} className="etiqueta-campo text-xs">
             Escenario
           </label>
           <select
             id={idEscenario}
             value={escenarioId}
             onChange={(e) => cargarEscenario(e.target.value)}
-            className="min-h-toque rounded-md border border-borde-fuerte bg-superficie-alt px-3 py-1.5 text-sm text-texto"
+            className="campo w-full sm:w-auto"
           >
             {ESCENARIOS_NUBE.map((esc) => (
               <option key={esc.id} value={esc.id}>

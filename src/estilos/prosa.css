@@ -135,6 +135,7 @@
     background: var(--color-superficie-alt);
     font-size: 0.88em;
     color: var(--color-texto);
+    overflow-wrap: anywhere;
   }
 
   .prosa > pre {
@@ -150,6 +151,7 @@
 
   .prosa > table {
     inline-size: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 0.9em;
     line-height: 1.5;

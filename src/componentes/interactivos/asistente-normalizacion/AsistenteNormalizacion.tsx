@@ -12,7 +12,7 @@ export function AsistenteNormalizacion() {
 
   return (
     <section
-      className={`my-6 grid gap-4 rounded-control border border-borde bg-superficie p-5 ${transicion}`}
+      className={`tarjeta my-6 grid min-w-0 gap-4 ${transicion}`}
       aria-labelledby="titulo-normalizacion"
     >
       <div>
@@ -31,7 +31,7 @@ export function AsistenteNormalizacion() {
             type="button"
             aria-pressed={forma === p.forma}
             onClick={() => setForma(p.forma)}
-            className="min-h-toque rounded-control border border-borde bg-fondo px-4 py-2 font-mono text-sm font-semibold aria-pressed:border-acento aria-pressed:bg-seleccion aria-pressed:text-acento"
+            className="chip font-mono font-semibold"
           >
             {p.forma}
           </button>
@@ -44,9 +44,9 @@ export function AsistenteNormalizacion() {
         <p className="mt-1 text-xs">{paso.dependencias.join(' ')}</p>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid min-w-0 gap-4">
         {paso.tablas.map((t) => (
-          <div key={t.nombre} className="rounded-control border border-borde bg-fondo p-3">
+          <div key={t.nombre} className="min-w-0 rounded-control border border-borde bg-fondo p-3">
             <p className="text-sm font-semibold">
               <span className="font-mono">{t.nombre}</span>{' '}
               <span className="text-xs font-normal text-secundario">· PK: {t.llavePrimaria}</span>
