@@ -10,22 +10,22 @@
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* Superficies y texto */
-  --color-fondo: #f7f8fa;
-  --color-superficie: #ffffff;
-  --color-superficie-alt: #edf0f5;
-  --color-texto: #141923;
-  --color-secundario: #434d5e;
-  --color-texto-tenue: #556174;
+  --color-fondo: #f2f3f0;
+  --color-superficie: #fafaf8;
+  --color-superficie-alt: #e8eae5;
+  --color-texto: #1e222a;
+  --color-secundario: #454c58;
+  --color-texto-tenue: #59606c;
 
   /* Bordes */
-  --color-borde: #cbd3df;
-  --color-borde-fuerte: #6d7a8f;
+  --color-borde: #d2d6ce;
+  --color-borde-fuerte: #6f7682;
 
   /* Acento principal (Cobalto Técnico) */
-  --color-acento: #1652c9;
-  --color-acento-hover: #103f9e;
-  --color-acento-suave: #e6eefc;
-  --color-seleccion: #e6eefc;
+  --color-acento: #1d4fb5;
+  --color-acento-hover: #173f91;
+  --color-acento-suave: #e2e9f7;
+  --color-seleccion: #e2e9f7;
   --color-sobre-acento: #ffffff;
 
   /* Estados semánticos */
@@ -48,7 +48,7 @@
   --spacing: 0.25rem;
   --spacing-toque: 2.75rem;
   --container-contenido: 72rem;
-  --container-lectura: 42rem;
+  --container-lectura: 44rem;
 
   --radius-sm: 0.25rem;
   --radius-control: 0.5rem;
@@ -67,26 +67,30 @@
 
 :root {
   color-scheme: light dark;
+  /* Lectura larga: ver src/estilos/prosa.css */
+  --texto-lectura: 1.0625rem;
+  --interlineado-lectura: 1.72;
+  --medida-lectura: 68ch;
   --sombra-flotante: 0 2px 8px rgba(20, 25, 35, 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --color-fondo: #0f131a;
-    --color-superficie: #161c26;
-    --color-superficie-alt: #1e2633;
-    --color-texto: #edf1f7;
-    --color-secundario: #b2bdd0;
-    --color-texto-tenue: #8f9db5;
+    --color-fondo: #16191e;
+    --color-superficie: #1c2027;
+    --color-superficie-alt: #242a33;
+    --color-texto: #d9dee6;
+    --color-secundario: #a9b1be;
+    --color-texto-tenue: #8f98a7;
 
-    --color-borde: #2d384b;
-    --color-borde-fuerte: #6f7f99;
+    --color-borde: #2f3640;
+    --color-borde-fuerte: #6f7988;
 
-    --color-acento: #6ea8fe;
-    --color-acento-hover: #93bfff;
-    --color-acento-suave: #182b49;
-    --color-seleccion: #182b49;
-    --color-sobre-acento: #0b1220;
+    --color-acento: #8db5f6;
+    --color-acento-hover: #aac8fa;
+    --color-acento-suave: #1e2b42;
+    --color-seleccion: #1e2b42;
+    --color-sobre-acento: #10161f;
 
     --color-exito: #4ade80;
     --color-exito-suave: #122d21;
@@ -109,21 +113,21 @@
 :root[data-tema="oscuro"] {
   color-scheme: dark;
 
-  --color-fondo: #0f131a;
-  --color-superficie: #161c26;
-  --color-superficie-alt: #1e2633;
-  --color-texto: #edf1f7;
-  --color-secundario: #b2bdd0;
-  --color-texto-tenue: #8f9db5;
+  --color-fondo: #16191e;
+  --color-superficie: #1c2027;
+  --color-superficie-alt: #242a33;
+  --color-texto: #d9dee6;
+  --color-secundario: #a9b1be;
+  --color-texto-tenue: #8f98a7;
 
-  --color-borde: #2d384b;
-  --color-borde-fuerte: #6f7f99;
+  --color-borde: #2f3640;
+  --color-borde-fuerte: #6f7988;
 
-  --color-acento: #6ea8fe;
-  --color-acento-hover: #93bfff;
-  --color-acento-suave: #182b49;
-  --color-seleccion: #182b49;
-  --color-sobre-acento: #0b1220;
+  --color-acento: #8db5f6;
+  --color-acento-hover: #aac8fa;
+  --color-acento-suave: #1e2b42;
+  --color-seleccion: #1e2b42;
+  --color-sobre-acento: #10161f;
 
   --color-exito: #4ade80;
   --color-exito-suave: #122d21;
@@ -140,6 +144,21 @@
   --color-subrayado-durazno: #4a2712;
 
   --sombra-flotante: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --texto-lectura: 1.125rem;
+  }
+}
+
+/* Tamaño de letra elegido en Ajustes: escala todo lo que se mide en rem. */
+:root[data-tamano-letra="grande"] {
+  font-size: 112.5%;
+}
+
+:root[data-tamano-letra="muy-grande"] {
+  font-size: 125%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -161,6 +180,8 @@
 @layer base {
   body {
     @apply bg-fondo text-texto font-sans antialiased;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
   }
 
   code,
@@ -168,6 +189,11 @@
   kbd,
   samp {
     font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background: var(--color-acento-suave);
+    color: var(--color-texto);
   }
 
   :focus-visible {
