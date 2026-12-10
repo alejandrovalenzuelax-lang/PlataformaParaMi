@@ -1,0 +1,94 @@
+---
+titulo: "Evaluación web defensiva en laboratorios locales"
+materia: FI40
+orden: 5
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo verificar controles frente a inyección, XSS y fallas de autenticación dentro de un laboratorio local."
+  - "Configurar el criterio de práctica segura usando OWASP Juice Shop en localhost."
+  - "Traducir cada hallazgo de laboratorio a su corrección definitiva en código."
+fuentes:
+  - titulo: "OWASP Juice Shop"
+    autor: "OWASP"
+    url: "https://owasp.org/projects/juice-shop"
+  - titulo: "OWASP Cheat Sheet Series"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## Practicar en un laboratorio local controlado
+
+Para aprender a defender aplicaciones web reales conviene ver cómo fallan los controles en un entorno **propio y aislado**, como **OWASP Juice Shop** ejecutándose localmente en `localhost` (por ejemplo, en un contenedor Docker sin exposición a internet).
+
+## Tres familias críticas que toda auditoría web revisa
+
+1. **Inyección (SQL / comandos):** se origina cuando se concatenan entradas del usuario con instrucciones ejecutables. **Defensa definitiva:** consultas parametrizadas (*prepared statements*), validación estricta de tipos y mínimo privilegio en la base de datos.
+2. **Cross-Site Scripting (XSS):** ocurre al insertar datos no confiables como HTML o JavaScript ejecutable (`innerHTML`, `dangerouslySetInnerHTML`). **Defensa definitiva:** escape contextual automático, `textContent`, y una política **CSP** estricta sin scripts ni estilos en línea (como la que verifica `csp.spec.ts` en esta misma plataforma).
+3. **Autenticación y control de acceso rotos:** contraseñas débiles, sesiones sin expiración o rutas que no comprueban si el usuario autenticado es dueño del recurso solicitado. **Defensa definitiva:** `Argon2id`/`bcrypt`, cookies `HttpOnly` + `Secure` + `SameSite`, y autorización en el servidor en cada petición.
+
+<Video youtube="fNzpcB7ODxQ" inicio="0:00" fin="6:00" titulo="Ethical Hacking - Introducción a laboratorios seguros" canal="The Cyber Mentors (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Consultas parametrizadas (prepared statements) separando la estructura SQL de los datos del usuario",
+    "Bloquear únicamente la palabra SELECT con un reemplazo de texto simple",
+    "Ocultar el formulario de búsqueda con CSS",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: parametrizar garantiza que el motor trate la entrada siempre como dato literal y nunca como código SQL.",
+    "Los filtros por lista negra de palabras se evaden fácilmente y rompen entradas legítimas.",
+    "Ocultar controles en el navegador no protege el endpoint del servidor.",
+  ]}
+>
+  ¿Cuál es la defensa principal y más confiable contra inyección SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Eliminar todas las validaciones de contraseña para facilitar pruebas",
+    "Ejecutarlo únicamente en localhost o una red aislada sin exponerlo a internet, porque es intencionalmente vulnerable",
+    "Desplegarlo junto a la base de datos de producción de la empresa",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Juice Shop ya viene diseñado para el aprendizaje; no requiere alterar sus reglas.",
+    "Correcto: al ser deliberadamente vulnerable, nunca debe quedar expuesto en servidores públicos ni junto a datos reales.",
+    "Mezclar laboratorios vulnerables con producción crea un riesgo gravísimo.",
+  ]}
+>
+  ¿Qué precaución esencial debes tomar al correr OWASP Juice Shop para estudiar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Comprobar en el servidor que el usuario autenticado tiene permiso o es dueño del recurso solicitado en cada operación",
+    "Confiar en que el botón de editar solo se muestra al dueño en el frontend",
+    "Enviar el rol de administrador en un campo oculto del formulario HTML",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el control de acceso siempre se impone en el servidor, nunca solo en la interfaz.",
+    "Cualquier cliente puede invocar la API directamente sin pasar por el botón del frontend.",
+    "Un campo oculto del formulario puede modificarse libremente en el navegador.",
+  ]}
+>
+  ¿Qué medida previene la falla de control de acceso roto en una aplicación web?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es OWASP Juice Shop?", reverso: "Aplicación web educativa deliberadamente vulnerable para practicar auditoría y corrección en entorno local." },
+  { frente: "¿Qué frena la inyección SQL?", reverso: "Consultas parametrizadas (prepared statements), validación de tipos y usuario de BD con mínimo privilegio." },
+  { frente: "¿Qué frena el XSS?", reverso: "Escape contextual automático (evitar innerHTML/set:html con datos) y una política CSP estricta." },
+  { frente: "¿Dónde debe hacerse siempre la autorización?", reverso: "En el servidor en cada petición, comprobando identidad y pertenencia del recurso." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Laboratorio local" idioma="inglés" url="https://owasp.org/projects/juice-shop">
+  Proyecto oficial OWASP Juice Shop
+</Recurso>

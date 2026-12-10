@@ -1,0 +1,99 @@
+---
+titulo: "Funciones hash, HMAC y resguardo de contraseñas"
+materia: FP36
+orden: 3
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar las propiedades de una función hash criptográfica (resistencia a preimagen y colisiones, efecto avalancha)."
+  - "Distinguir cuándo usar SHA-256, HMAC-SHA256 y una función lenta de derivación de contraseñas como Argon2id."
+  - "Comprobar experimentalmente el efecto avalancha al modificar un solo carácter."
+fuentes:
+  - titulo: "Cryptographic Standards and Guidelines"
+    autor: "NIST CSRC"
+    url: "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+  - titulo: "OWASP Password Storage Cheat Sheet"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+import HashAvalancha from '../../../componentes/interactivos/hash-avalancha/HashAvalancha';
+
+## Una huella digital irreversible
+
+Una función hash criptográfica (como **SHA-256** o **SHA-3**) toma datos de cualquier tamaño y produce un resumen de longitud fija. Si cambias una sola letra, alrededor de la mitad de los bits del resumen cambian por completo (**efecto avalancha**).
+
+<HashAvalancha client:visible />
+
+## Hash, HMAC y contraseñas: tres problemas distintos
+
+- **SHA-256 / SHA-3:** sirven para verificar integridad de archivos o compromisos de datos; son **rápidos a propósito**, por lo que **no sirven solos para contraseñas**.
+- **HMAC (Hash-based Message Authentication Code):** combina una llave secreta con el hash para verificar que un mensaje (por ejemplo, un *webhook*) proviene de quien conoce la llave y no fue alterado.
+- **Argon2id / bcrypt / scrypt:** son funciones **lentas y costosas en memoria** con **sal aleatoria única por usuario**; frenan ataques de fuerza bruta incluso si se filtra la base de datos.
+
+<Video youtube="b4b8ktEV4Bg" inicio="0:00" fin="7:30" titulo="Hashing Algorithms and Security - Computerphile" canal="Computerphile (inglés)" />
+<Video youtube="8ZtInClXe1Q" inicio="0:00" fin="7:00" titulo="How NOT to Store Passwords! - Computerphile" canal="Computerphile (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Porque SHA-256 es reversible con una clave pública",
+    "Porque SHA-256 es extremadamente rápido y permite probar miles de millones de contraseñas por segundo en GPUs",
+    "Porque SHA-256 solo acepta contraseñas menores a 8 caracteres",
+  ]}
+  correcta={1}
+  explicacion={[
+    "SHA-256 es irreversible; su problema para contraseñas no es la reversibilidad sino la velocidad.",
+    "Correcto: las contraseñas necesitan funciones lentas y costosas en memoria como Argon2id con sal única.",
+    "SHA-256 acepta entradas de prácticamente cualquier longitud.",
+  ]}
+>
+  ¿Por qué no debe guardarse una contraseña de usuario con SHA-256 simple?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que dos usuarios con la misma contraseña terminen con hashes distintos, inutilizando tablas arcoíris precalculadas",
+    "Acortar el tamaño del hash en disco",
+    "Permitir recuperar la contraseña original para enviarla por correo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una sal aleatoria única por usuario obliga al atacante a atacar cada contraseña por separado.",
+    "La sal se almacena junto al hash; no reduce espacio.",
+    "Las contraseñas nunca deben poder recuperarse en texto claro.",
+  ]}
+>
+  ¿Qué problema resuelve añadir una sal aleatoria única a cada contraseña antes de calcular su hash?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un hash simple sin llave",
+    "HMAC-SHA256 con una llave secreta compartida y comparación en tiempo constante",
+    "Cifrado César en el encabezado HTTP",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un hash sin llave cualquiera puede recalcularlo si modifica el cuerpo del webhook.",
+    "Correcto: HMAC autentica origen e integridad, y la comparación en tiempo constante evita fugas por temporización.",
+    "César no ofrece integridad ni autenticidad.",
+  ]}
+>
+  ¿Qué mecanismo verifica que un webhook recibido realmente fue emitido por tu proveedor de pagos y no fue alterado?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es el efecto avalancha?", reverso: "Cambiar un solo bit de la entrada modifica cerca del 50 % de los bits del hash de salida." },
+  { frente: "¿Para qué sirve HMAC?", reverso: "Autentica origen e integridad de un mensaje usando una llave secreta y una función hash." },
+  { frente: "¿Por qué Argon2id supera a SHA-256 para contraseñas?", reverso: "Consume memoria y tiempo configurables, frenando ataques masivos con GPU y ASIC." },
+  { frente: "¿Qué es una colisión de hash?", reverso: "Dos entradas distintas que producen el mismo resumen; MD5 y SHA-1 ya tienen colisiones prácticas y no deben usarse." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Referencia práctica" idioma="inglés" url="https://cheatsheetseries.owasp.org/">
+  Guía de almacenamiento de contraseñas (Password Storage Cheat Sheet)
+</Recurso>

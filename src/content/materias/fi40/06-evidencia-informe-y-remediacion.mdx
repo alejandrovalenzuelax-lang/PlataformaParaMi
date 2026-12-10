@@ -1,0 +1,102 @@
+---
+titulo: "Evidencia, informe ejecutivo y técnico y re-verificación"
+materia: FI40
+orden: 6
+duracion_min: 15
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Estructurar un informe de seguridad con dos audiencias: dirección (ejecutivo) e ingeniería (técnico)."
+  - "Documentar cada hallazgo con causa raíz, impacto, severidad CVSS y recomendación accionable."
+  - "Explicar el valor de la re-verificación tras las correcciones."
+fuentes:
+  - titulo: "OWASP Web Security Testing Guide"
+    autor: "OWASP"
+    url: "https://owasp.org/projects/web-security-testing-guide"
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+## Un hallazgo que nadie entiende no se corrige
+
+El entregable más valioso de una evaluación de seguridad no es demostrar que algo falló, sino **lograr que el equipo lo corrija de raíz**. Un buen informe separa claramente dos lectores:
+
+1. **Resumen ejecutivo (para negocio y dirección):**
+   - Objetivo, alcance evaluado y fechas.
+   - Panorama general del riesgo (cuántos hallazgos críticos/altos/medios/bajos y qué procesos del negocio protegen).
+   - Plan de remediación priorizado a corto, mediano y largo plazo sin jerga innecesaria.
+2. **Detalle técnico (para ingeniería):**
+   - Identificador, título claro, severidad y vector CVSS.
+   - Ubicación exacta (ruta, componente o archivo).
+   - Descripción de causa raíz y evidencia mínima controlada.
+   - **Remediación concreta** (cambio arquitectónico o de código + prueba automatizada para evitar regresiones).
+
+## Cierre del ciclo: re-verificación
+
+Una vez que el equipo aplica los parches, se realiza una **re-verificación** enfocada en confirmar que cada hallazgo quedó cerrado sin introducir nuevas fallas y que la prueba de regresión corre en la CI.
+
+<Video youtube="sdpxddDzXfE" inicio="0:00" fin="6:00" titulo="How to Protect Your Data Online - NOVA PBS" canal="NOVA PBS Official (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Una lista de direcciones IP y volcados crudos de consola",
+    "Panorama de riesgo en lenguaje de negocio, prioridades de remediación y alcance evaluado",
+    "El código fuente completo de la aplicación",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los volcados técnicos pertenecen (resumidos) al anexo técnico, no al resumen ejecutivo.",
+    "Correcto: dirección necesita entender impacto, prioridad y decisiones de inversión en pocas páginas.",
+    "El informe no es una copia del código fuente.",
+  ]}
+>
+  ¿Qué debe contener el resumen ejecutivo de un informe de evaluación de seguridad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Decir simplemente 'corregir la seguridad del sitio'",
+    "Explicar la causa raíz, ubicar el componente afectado, proponer la mitigación concreta y sugerir una prueba que impida regresión",
+    "Incluir insultos al equipo que programó el módulo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Una recomendación vaga no ayuda al desarrollador a arreglar el defecto.",
+    "Correcto: el objetivo del reporte técnico es habilitar una corrección rápida, precisa y duradera.",
+    "Un informe profesional siempre es constructivo, objetivo y basado en hechos.",
+  ]}
+>
+  ¿Qué convierte una recomendación técnica en un hallazgo realmente accionable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Confirmar que las correcciones aplicadas realmente cierran los hallazgos reportados y no rompieron otros controles",
+    "Cobrar un segundo proyecto sin revisar el código",
+    "Publicar los errores antiguos en internet",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cerrar el ciclo con re-verificación garantiza que el riesgo disminuyó efectivamente.",
+    "La re-verificación es una fase técnica de validación de parches.",
+    "Los informes de clientes son estrictamente confidenciales.",
+  ]}
+>
+  ¿Para qué sirve la fase de re-verificación al final de una evaluación?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué dos audiencias atiende un informe de seguridad?", reverso: "Dirección/negocio (resumen ejecutivo) e ingeniería (detalle técnico y remediación)." },
+  { frente: "¿Qué cuatro elementos mínimos lleva cada hallazgo técnico?", reverso: "Severidad/CVSS, ubicación exacta, causa raíz con evidencia mínima y recomendación concreta de corrección." },
+  { frente: "¿Por qué agregar pruebas automatizadas tras corregir un hallazgo?", reverso: "Para evitar regresiones futuras en la integración continua (CI)." },
+  { frente: "¿Cómo se maneja un informe terminado?", reverso: "Como documento confidencial: se entrega cifrado y se respeta el plazo de borrado acordado en las RoE." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco de referencia" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  NIST Cybersecurity Framework (CSF)
+</Recurso>

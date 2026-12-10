@@ -1,0 +1,118 @@
+---
+titulo: "Marco ético y legal: permiso por escrito y alcance"
+materia: FI40
+orden: 1
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar por qué el permiso expreso y por escrito separa la evaluación de seguridad autorizada del delito informático."
+  - "Identificar los elementos mínimos de un documento de alcance y reglas de enfrentamiento (RoE)."
+  - "Aplicar el flujo de divulgación responsable (coordinada) de vulnerabilidades."
+fuentes:
+  - titulo: "OWASP Web Security Testing Guide"
+    autor: "OWASP"
+    url: "https://owasp.org/projects/web-security-testing-guide"
+  - titulo: "picoCTF — Plataforma educativa legal"
+    autor: "Carnegie Mellon University"
+    url: "https://picoctf.org/"
+---
+
+## Sin permiso por escrito no es ética, es intrusión
+
+La diferencia entre un profesional de ciberseguridad y un atacante no está en las herramientas que conoce, sino en la **autorización legal explícita, el alcance acotado y el propósito defensivo**. Probar un sistema ajeno "para avisarles" sin autorización previa puede violar leyes de acceso ilícito y exponer a la organización a interrupciones no planeadas.
+
+## Qué debe incluir un documento de reglas de enfrentamiento (RoE)
+
+1. **Alcance explícito:** dominios, rangos de IP o entornos de pruebas autorizados (y qué queda **estrictamente fuera** de alcance, como sistemas de terceros o producción crítica).
+2. **Ventana de tiempo y contactos de emergencia:** fechas, horarios y canal directo para detener la evaluación si algo afecta la disponibilidad.
+3. **Pruebas permitidas y prohibidas:** por ejemplo, exclusión de denegación de servicio (DoS) o ingeniería social contra personal.
+4. **Manejo confidencial de evidencias:** cómo se cifra el informe y cuándo se destruyen las copias locales tras la entrega.
+
+## Divulgación coordinada de vulnerabilidades
+
+Si encuentras un problema de forma legítima (por ejemplo, en un programa público de *bug bounty* o mediante `/.well-known/security.txt`), reporta en privado al propietario, otorga un plazo razonable de corrección y evita publicar detalles explotables antes de que exista un parche.
+
+<Video youtube="inWWhr5tnEA" inicio="0:00" fin="6:00" titulo="What Is Cyber Security | How It Works?" canal="Simplilearn (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Tener buenas intenciones al buscar fallas en cualquier sitio público",
+    "Contar con autorización previa, explícita y por escrito del propietario dentro de un alcance definido",
+    "Usar una VPN para ocultar tu dirección IP mientras pruebas un servidor ajeno",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las buenas intenciones no eliminan la responsabilidad legal si no existe permiso.",
+    "Correcto: el permiso por escrito y el respeto estricto al alcance definen la práctica profesional legal.",
+    "Ocultar la IP no hace legal una intrusión no autorizada.",
+  ]}
+>
+  ¿Qué hace legal y ética una prueba de seguridad sobre un sistema?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Probar todos los dominios relacionados aunque no figuren en el contrato para dar más valor",
+    "Detener la acción sobre cualquier activo fuera de alcance y consultar por escrito al contacto autorizado antes de continuar",
+    "Publicar el hallazgo en redes sociales inmediatamente para presionar al cliente",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Salirse del alcance rompe el contrato y puede afectar infraestructura de terceros.",
+    "Correcto: nunca se amplía el alcance de forma unilateral; toda extensión requiere aprobación escrita.",
+    "La divulgación pública inmediata sin coordinación expone a los usuarios y rompe la confidencialidad.",
+  ]}
+>
+  Durante una evaluación autorizada descubres un subdominio que no aparece en el alcance firmado. ¿Cómo debes proceder?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Sitios gubernamentales o tiendas en línea reales que no hayan dado permiso",
+    "Laboratorios locales intencionalmente vulnerables (como OWASP Juice Shop en localhost) o plataformas educativas autorizadas (picoCTF)",
+    "Redes Wi-Fi de cafeterías o vecinos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Atacar sitios reales sin autorización es ilegal y dañino.",
+    "Correcto: practicar en laboratorios locales propios y plataformas educativas con permiso es seguro y legal.",
+    "Acceder o interceptar redes ajenas sin permiso viola la ley y la privacidad.",
+  ]}
+>
+  ¿Dónde debes practicar habilidades de evaluación de seguridad mientras estudias?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Publicar los datos personales descargados como prueba de concepto",
+    "Reportar el problema por el canal privado indicado en security.txt o el programa de bug bounty, minimizando la evidencia necesaria",
+    "Exigir dinero a cambio de no divulgar el fallo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Descargar o exponer datos personales agrava el daño a terceros.",
+    "Correcto: la divulgación coordinada protege a los usuarios y respeta las reglas del programa.",
+    "Exigir pagos bajo amenaza constituye extorsión.",
+  ]}
+>
+  ¿Qué define a una divulgación coordinada (responsable) de vulnerabilidades?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué son las Reglas de Enfrentamiento (RoE)?", reverso: "Documento firmado que fija alcance, horarios, pruebas permitidas/prohibidas, contactos de emergencia y manejo de evidencias." },
+  { frente: "¿Para qué sirve /.well-known/security.txt?", reverso: "Estándar donde una organización publica su contacto oficial y política para recibir reportes de seguridad." },
+  { frente: "¿Dónde practicar legalmente seguridad web?", reverso: "En entornos locales propios (OWASP Juice Shop) o plataformas educativas autorizadas (picoCTF)." },
+  { frente: "¿Qué principio rige la recolección de evidencias?", reverso: "Minimización: recopilar solo la prueba mínima indispensable, sin exfiltrar datos personales reales." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Guía completa" idioma="inglés" url="https://owasp.org/projects/web-security-testing-guide">
+  OWASP Web Security Testing Guide (WSTG)
+</Recurso>
+<Recurso tipo="curso" proveedor="Carnegie Mellon University" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://picoctf.org/">
+  picoCTF: retos legales de ciberseguridad para practicar
+</Recurso>

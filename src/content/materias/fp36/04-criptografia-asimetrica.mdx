@@ -1,0 +1,100 @@
+---
+titulo: "Criptografía asimétrica: Diffie-Hellman, RSA y curvas elípticas"
+materia: FP36
+orden: 4
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo Diffie-Hellman permite acordar una llave compartida sobre un canal público."
+  - "Comparar el fundamento matemático de RSA, Diffie-Hellman y curvas elípticas (ECC)."
+  - "Entender por qué los protocolos reales combinan criptografía asimétrica y simétrica (cifrado híbrido)."
+fuentes:
+  - titulo: "Cryptographic Standards and Guidelines"
+    autor: "NIST CSRC"
+    url: "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+---
+
+import DiffieHellman from '../../../componentes/interactivos/diffie-hellman/DiffieHellman';
+
+## Cómo acordar un secreto frente a todo el mundo
+
+Si nunca te has reunido en persona con un servidor web, ¿cómo acuerdan una llave para usar AES sin que un espía en el Wi-Fi la lea? La **criptografía asimétrica** resuelve este dilema con problemas matemáticos fáciles de calcular en una dirección pero impracticables de invertir con números suficientemente grandes.
+
+<DiffieHellman client:visible />
+
+## Tres familias principales
+
+1. **Diffie-Hellman (DH):** acuerda una llave secreta compartida basándose en la dificultad del logaritmo discreto.
+2. **RSA:** usa una pareja de llave pública y privada basada en la dificultad de factorizar el producto de dos primos enormes (hoy requiere llaves de al menos 2048–3072 bits).
+3. **Curvas elípticas (ECC, como X25519 y Ed25519):** alcanzan seguridad equivalente con llaves mucho más cortas (256 bits) y operaciones mucho más rápidas.
+
+## Cifrado híbrido en la práctica
+
+La criptografía asimétrica es cientos de veces más lenta que AES. Por eso TLS usa criptografía asimétrica solo al inicio (intercambio de llaves y autenticación) y luego cifra toda la conversación con **AES-GCM** o **ChaCha20-Poly1305**.
+
+<Video youtube="NmM9HA2MQGI" inicio="0:00" fin="7:30" titulo="Secret Key Exchange (Diffie-Hellman) - Computerphile" canal="Computerphile (inglés)" />
+<Video youtube="GSIDS_lvRv4" inicio="0:00" fin="7:00" titulo="Public Key Cryptography - Computerphile" canal="Computerphile (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Se envían la llave privada por texto claro esperando que nadie escuche",
+    "Intercambian valores públicos calculados con exponenciación modular y cada lado combina el valor del otro con su secreto privado",
+    "Usan la dirección IP como contraseña compartida",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Enviar secretos en claro permite a cualquier observador copiar la llave.",
+    "Correcto: g^(ab) mod p es idéntico en ambos extremos sin que a ni b viajen por la red.",
+    "La IP es pública y no sirve como secreto.",
+  ]}
+>
+  ¿Cómo logran Ana y Beto obtener la misma llave compartida en Diffie-Hellman?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque una llave ECC de 256 bits ofrece seguridad comparable a una RSA de ~3072 bits con menos ancho de banda y menor cómputo",
+    "Porque las curvas elípticas no necesitan llaves privadas",
+    "Porque RSA no puede usarse en servidores web",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: ECC reduce tamaño de certificados, latencia de handshake y consumo energético.",
+    "ECC también es criptografía de llave pública y privada.",
+    "RSA sigue existiendo, pero ECC (como X25519/Ed25519) es más eficiente en protocolos modernos.",
+  ]}
+>
+  ¿Por qué protocolos modernos como TLS 1.3 y SSH prefieren curvas elípticas frente a RSA clásico?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar asimétrica para cifrar gigabytes de video y simétrica para el saludo inicial",
+    "Usar asimétrica para intercambiar la llave de sesión y simétrica (AEAD) para cifrar el volumen de datos",
+    "Cifrar el mismo archivo dos veces con César",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Es al revés: la asimétrica sería demasiado lenta para grandes volúmenes de datos.",
+    "Correcto: el cifrado híbrido aprovecha lo mejor de ambos mundos.",
+    "César no ofrece seguridad alguna.",
+  ]}
+>
+  ¿En qué consiste el cifrado híbrido que usan HTTPS y SSH?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué problema matemático sustenta a Diffie-Hellman clásico?", reverso: "El problema del logaritmo discreto en un grupo modular grande." },
+  { frente: "¿Qué evita que Diffie-Hellman por sí solo detenga a un atacante activo (MITM)?", reverso: "Nada por sí solo: necesita firmas digitales y certificados (autenticación) para saber con quién hablas." },
+  { frente: "¿Qué es el cifrado híbrido?", reverso: "Combinar criptografía asimétrica para acordar la llave de sesión y simétrica (AEAD) para cifrar los datos." },
+  { frente: "¿Por qué el simulador usa primos chicos como 23 o 97?", reverso: "Solo para poder seguir las cuentas a mano; en producción se usan primos enormes o curvas elípticas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST CSRC" gratis certificado="sin certificado" duracion="Documentación oficial" idioma="inglés" url="https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines">
+  Estándares NIST de intercambio de llaves y curvas elípticas
+</Recurso>
