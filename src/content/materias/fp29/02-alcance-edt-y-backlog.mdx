@@ -1,0 +1,98 @@
+---
+titulo: "Alcance, EDT, backlog y control de cambios"
+materia: FP29
+orden: 2
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Descomponer un proyecto grande en entregables verificables mediante una Estructura de Desglose de Trabajo (EDT/WBS)."
+  - "Redactar historias de usuario y criterios de «Hecho cuando» como los de docs/TAREAS.md."
+  - "Gestionar solicitudes de cambio evaluando su impacto en alcance, tiempo y costo antes de aceptarlas."
+fuentes:
+  - titulo: "The Scrum Guide"
+    autor: "Ken Schwaber y Jeff Sutherland"
+    url: https://scrumguides.org/scrum-guide.html
+---
+
+«Ya que estás ahí, ¿le puedes agregar pagos con tarjeta y un chat en vivo?» Esa frase inocente ha hundido más presupuestos que cualquier fallo técnico. Se llama **corrupción del alcance (*scope creep*)** y se controla con tres herramientas: una buena descomposición, un *backlog* priorizado y un proceso simple de cambios.
+
+## EDT (WBS) e historias en `docs/TAREAS.md`
+
+Una **Estructura de Desglose de Trabajo (EDT o WBS)** divide el proyecto por **entregables verificables** (no solo por verbos genéricos), hasta llegar a paquetes pequeños que se puedan estimar y probar. En PlataformaParaMi, `docs/TAREAS.md` organiza el **backlog** en tareas concretas (`G-24`, `G-25`, …), cada una con su condición objetiva **«Hecho cuando»** y sus dependencias explícitas.
+
+## Control de cambios sin fricción
+
+Aceptar un cambio nuevo durante un proyecto no está prohibido; lo peligroso es aceptarlo **gratis y sin ajustar fechas**. Ante una petición nueva, evalúa y acuerda por escrito una de tres opciones:
+
+1. **Intercambiar:** entra la función nueva y sale otra de esfuerzo equivalente del mismo entregable.
+2. **Extender:** se suma al tiempo y al costo cotizados.
+3. **Diferir:** pasa a una fase 2 en el *backlog* después de lanzar la versión actual.
+
+<Video youtube="9TycLR0TqFA" inicio="2:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Cuando un cliente agrega requisitos nuevos poco a poco sin ajustar plazo ni presupuesto",
+    "Cuando se eliminan funciones innecesarias para lanzar antes",
+    "Cuando se automatizan pruebas en CI",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el scope creep erosiona margen, calidad y fechas de entrega si no se controla.",
+    "Reducir alcance deliberadamente es recorte estratégico, no scope creep.",
+    "Automatizar pruebas protege la calidad del alcance acordado.",
+  ]}
+>
+  ¿Qué es el scope creep (corrupción del alcance)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Dividir un proyecto en entregables pequeños, claros y verificables",
+    "Aumentar la complejidad del código para cobrar más horas",
+    "Reemplazar Git por hojas de cálculo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una EDT/WBS hace visible todo el trabajo real y facilita estimar y asignar tareas.",
+    "Al contrario: busca transparencia y precisión.",
+    "La EDT complementa, no reemplaza, las herramientas de desarrollo.",
+  ]}
+>
+  ¿Para qué sirve una Estructura de Desglose de Trabajo (EDT / WBS)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aceptarlo en silencio y trabajar el fin de semana sin avisar",
+    "Evaluar su impacto y acordar por escrito si se intercambia por otra tarea, se ajusta fecha/costo o pasa a fase 2",
+    "Rechazar siempre cualquier idea nueva aunque sea vital para el negocio",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Absorber cambios gratis quema al equipo y oculta el costo real al cliente.",
+    "Correcto: mantiene transparencia y protege la sostenibilidad del proyecto.",
+    "Los proyectos cambian; lo importante es decidir con información clara.",
+  ]}
+>
+  ¿Cuál es la respuesta profesional cuando un cliente pide una función nueva a mitad del proyecto?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es una EDT (WBS)?", reverso: "Estructura de Desglose de Trabajo: descomposición jerárquica de todo el alcance en entregables verificables." },
+  { frente: "¿Qué es el Product Backlog?", reverso: "Lista ordenada y viva de todo lo que podría construirse, priorizada por valor y dependencias." },
+  { frente: "¿Qué función cumple el campo «Hecho cuando» en docs/TAREAS.md?", reverso: "Define criterios objetivos de aceptación para saber sin ambigüedad cuándo una tarea está terminada." },
+  { frente: "¿Qué es el scope creep?", reverso: "El crecimiento no controlado del alcance sin ajustes correspondientes en tiempo, presupuesto o recursos." },
+  { frente: "¿Cuáles son las tres salidas sanas ante un cambio de alcance?", reverso: "Intercambiarlo por otra tarea, ajustar plazo y presupuesto, o moverlo a una fase posterior." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Scrum.org" gratis={true} certificado="sin certificado" duracion="30 min" idioma="inglés" url="https://scrumguides.org/scrum-guide.html">
+  The Scrum Guide — Definición oficial del Product Backlog, Incremento y Definición de Terminado.
+</Recurso>
