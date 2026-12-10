@@ -102,7 +102,8 @@ Aunque es personal, se hace bien:
 - Videos con `youtube-nocookie.com`; enlaces externos con `rel="noopener noreferrer"`.
 - Nada de `set:html` ni `dangerouslySetInnerHTML` con texto de feeds.
 - La llave de Gemini solo como secreto de GitHub Actions; nunca en el cliente.
-- CI con gitleaks, CodeQL y Dependabot.
+- CI con gitleaks, CodeQL y Dependabot. Acciones fijadas por SHA y `permissions: {}` en cada workflow.
+- Hallazgos de la última revisión y cómo repetirla: [`SEGURIDAD.md`](SEGURIDAD.md).
 - Opcional: proteger el sitio con **Cloudflare Access** (gratis) para que solo entre Howard.
 
 ## 8. Rendimiento y accesibilidad
