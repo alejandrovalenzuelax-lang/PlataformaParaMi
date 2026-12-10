@@ -59,6 +59,38 @@ Por defecto (`content-box`), CSS suma `padding` y `border` **por fuera** del `wi
   Una caja tiene `box-sizing: content-box`, `width: 200px`, `padding: 16px` y `border: 4px`. ¿Cuál es su ancho visible total?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    "Un selector de etiqueta (p) tiene mayor especificidad que una clase (.nota)",
+    "Una clase (.nota) tiene mayor especificidad que una etiqueta (p), y un id (#aviso) supera a ambos",
+    "Siempre gana la primera regla escrita en la hoja de estilos sin importar el selector",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Una clase (0,1,0) siempre supera a un selector de tipo o etiqueta (0,0,1).",
+    "La especificidad se calcula como (id, clase/atributo/pseudoclase, etiqueta), por eso se recomienda maquetar con clases predecibles.",
+    "El orden en la cascada solo desempata cuando dos reglas tienen exactamente la misma especificidad, y gana la última.",
+  ]}
+>
+  ¿Cómo decide CSS qué declaración aplicar cuando dos reglas apuntan al mismo elemento?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar CSS Grid cuando necesitas controlar filas y columnas al mismo tiempo",
+    "Usar position: absolute para acomodar todas las secciones de la página",
+    "Definir anchos fijos en píxeles de 1200px para todo el contenido",
+  ]}
+  correcta={0}
+  explicacion={[
+    "CSS Grid es un sistema bidimensional ideal para rejillas de tarjetas o estructuras de página completas.",
+    "Saca los elementos del flujo normal y provoca superposiciones al cambiar el tamaño de pantalla o la fuente.",
+    "Genera desplazamiento horizontal incómodo en pantallas móviles de 320 px a 430 px.",
+  ]}
+>
+  ¿Qué enfoque de maquetación conviene elegir para una galería de tarjetas que debe adaptarse de móvil a escritorio?
+</Pregunta>
+
 <Tarjetas items={[
   { frente: "¿Qué incluye width cuando box-sizing es border-box?", reverso: "Contenido + padding + border (el margin siempre queda fuera)." },
   { frente: "¿Cuándo preferir Flexbox frente a CSS Grid?", reverso: "Flexbox para una sola dirección (fila o columna); Grid para rejillas bidimensionales." },

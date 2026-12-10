@@ -9,6 +9,7 @@ test('agrupa /materias por bloque con el actual primero y muestra índices del b
   await page.getByRole('link', { name: /FA06\s*Testing/ }).click();
   await expect(page.getByRole('heading', { name: 'Testing' })).toBeVisible();
   await expect(page.getByText(/Particiones de equivalencia/i).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Proyecto final' })).toBeVisible();
 
   await page.goto('/materias/fp32/');
   await expect(page.getByRole('heading', { name: 'Modelado y simulación de bases de datos' })).toBeVisible();
