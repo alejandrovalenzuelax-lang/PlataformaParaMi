@@ -1,0 +1,18 @@
+# Configuración de lychee para la CI (G-47).
+# La acción la lee con --config; también sirve para correr lychee en local.
+
+# Reintentos ante caídas momentáneas.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+
+# 429 (demasiadas solicitudes) y 503 (servicio no disponible) son respuestas
+# temporales: el enlace existe, pero el sitio limita o está en mantenimiento.
+# NIST (csrc.nist.gov) responde 503 a menudo a los robots de la CI.
+accept = ["100..=103", "200..=299", "429", "503"]
+
+exclude = [
+  # INDAUTOR corta las conexiones automáticas ("Connection reset by peer"),
+  # aunque el sitio abre bien en el navegador. Se revisa a mano.
+  '^https?://(www\.)?indautor\.gob\.mx',
+]
