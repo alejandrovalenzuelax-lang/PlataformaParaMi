@@ -1,0 +1,113 @@
+---
+titulo: "Endurecimiento de infraestructura, monitoreo y respuesta a incidentes"
+materia: FI45
+orden: 3
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Aplicar endurecimiento práctico a contenedores, servidores, encabezados HTTP y base de datos."
+  - "Definir alertas de seguridad útiles (picos de 401/403/429, errores inesperados, cambios privilegiados)."
+  - "Seguir las fases de respuesta a incidentes: preparación, detección, contención, erradicación, recuperación y lecciones aprendidas."
+fuentes:
+  - titulo: "NIST Cybersecurity Framework"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+  - titulo: "Docker — Security & Get Started"
+    autor: "Docker"
+    url: "https://docs.docker.com/learn/"
+---
+
+## Endurecer antes y responder con calma cuando algo ocurre
+
+El endurecimiento de infraestructura complementa el código seguro:
+- **Encabezados HTTP de seguridad:** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` y `X-Frame-Options` / `frame-ancestors`.
+- **Contenedores y base de datos:** ejecutar procesos sin `root`, usuario de BD solo con permisos sobre sus tablas (nunca superusuario) y secretos cargados únicamente en tiempo de ejecución.
+- **Monitoreo de seguridad:** alertar picos anómalos de `401`/`403`/`429`, fallos repetidos de verificación de firma o consumo inusual de recursos.
+
+## Plan breve de respuesta ante incidentes
+
+1. **Preparación:** contactos definidos, respaldos 3-2-1 probados y acceso rápido a logs.
+2. **Detección y análisis:** confirmar qué ocurrió, alcance afectado y preservar evidencia sin alterarla.
+3. **Contención:** aislar la cuenta, revocar llaves comprometidas o limitar tráfico afectado antes de borrar nada.
+4. **Erradicación y recuperación:** corregir la causa raíz, restaurar desde copia limpia si hubo compromiso y monitorear de cerca.
+5. **Lecciones aprendidas:** actualizar pruebas de CI, runbooks y alertas.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Contener el daño (por ejemplo, revocar credenciales comprometidas o aislar el servicio afectado) preservando los registros antes de reinstalar o borrar",
+    "Borrar los logs de inmediato para que no ocupen espacio",
+    "Dejar las credenciales comprometidas activas hasta el lunes siguiente",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: contener rápido detiene la hemorragia mientras preservar logs permite encontrar y cerrar la causa raíz.",
+    "Borrar logs impide saber cómo entraron y si el atacante sigue dentro.",
+    "Retrasar la revocación permite que continúe el abuso.",
+  ]}
+>
+  Si detectas actividad sospechosa con una llave API filtrada en producción, ¿cuál es la prioridad inmediata?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar un usuario dedicado que solo tenga permisos SELECT/INSERT/UPDATE/DELETE sobre las tablas necesarias, nunca superusuario",
+    "Conectar la app web como superusuario (postgres/root) para evitar configurar permisos",
+    "Dejar el puerto 5432 abierto a 0.0.0.0/0 sin contraseña",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el mínimo privilegio en base de datos limita severamente el daño si la aplicación sufre un fallo.",
+    "Usar superusuario permite modificar configuración del servidor o leer otras bases.",
+    "Exponer la base de datos a internet sin restricciones es una falla crítica.",
+  ]}
+>
+  ¿Cómo debe configurarse la cuenta de base de datos que utiliza tu backend en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Content-Type-Options: nosniff y Referrer-Policy",
+    "X-Powered-By con la versión exacta del servidor y del sistema operativo",
+    "Access-Control-Allow-Origin: * junto con credenciales en una API bancaria",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: estos encabezados endurecen el navegador del usuario contra degradación a HTTP, XSS y MIME sniffing.",
+    "Anunciar versiones exactas en X-Powered-By solo regala información innecesaria.",
+    "Comodín con credenciales rompe el aislamiento entre orígenes.",
+  ]}
+>
+  ¿Qué encabezados HTTP forman parte del endurecimiento básico de una aplicación web en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque si recuperas el servidor sin haber identificado y corregido la vulnerabilidad que permitió el acceso, el incidente puede repetirse minutos después",
+    "Porque la erradicación solo consiste en reiniciar el router",
+    "Porque la fase de recuperación no usa respaldos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cerrar la causa raíz antes de reabrir tráfico evita ciclos repetitivos de compromiso.",
+    "Reiniciar el router no corrige vulnerabilidades en la aplicación ni revoca credenciales.",
+    "La recuperación limpia sí se apoya en respaldos íntegros verificados.",
+  ]}
+>
+  ¿Por qué la erradicación de la causa raíz precede a la recuperación completa en un incidente?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué hace X-Content-Type-Options: nosniff?", reverso: "Evita que el navegador adivine (MIME sniffing) un tipo de archivo distinto al declarado, bloqueando ejecuciones inesperadas." },
+  { frente: "¿Qué hace HSTS?", reverso: "Instruye al navegador a conectarse exclusivamente por HTTPS durante el periodo configurado." },
+  { frente: "¿Qué fases tiene la respuesta a incidentes?", reverso: "Preparación, detección/análisis, contención, erradicación, recuperación y lecciones aprendidas." },
+  { frente: "¿Por qué preservar evidencia antes de restaurar?", reverso: "Para diagnosticar la causa raíz real y asegurarse de cerrar la puerta de entrada." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Marco oficial" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  Funciones Proteger, Detectar, Responder y Recuperar en NIST CSF
+</Recurso>

@@ -1,0 +1,110 @@
+---
+titulo: "Cumplimiento y gobierno: NIST CSF e ISO/IEC 27001 en términos generales"
+materia: FI45
+orden: 4
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar las seis funciones del NIST Cybersecurity Framework 2.0 (Gobernar, Identificar, Proteger, Detectar, Responder, Recuperar)."
+  - "Describir qué es un Sistema de Gestión de Seguridad de la Información (SGSI) según ISO/IEC 27001 en términos generales."
+  - "Mapear controles técnicos reales de tu proyecto puente hacia objetivos de cumplimiento sin caer en burocracia vacía."
+fuentes:
+  - titulo: "NIST Cybersecurity Framework (CSF) 2.0"
+    autor: "NIST"
+    url: "https://www.nist.gov/cyberframework"
+---
+
+## Ordenar la seguridad para que escale con la organización
+
+Cuando un cliente corporativo pregunta "¿qué estándar de seguridad siguen?", conviene hablar su idioma con honestidad y precisión:
+
+1. **NIST Cybersecurity Framework (CSF 2.0):** marco voluntario y muy práctico organizado en **6 funciones**:
+   - **Gobernar (Govern):** política, roles, tolerancia al riesgo y cadena de suministro.
+   - **Identificar (Identify):** inventario de activos y evaluación de riesgos.
+   - **Proteger (Protect):** control de acceso, cifrado, capacitación y endurecimiento.
+   - **Detectar (Detect):** monitoreo continuo y análisis de anomalías.
+   - **Responder (Respond):** contención, comunicación y mitigación ante incidentes.
+   - **Recuperar (Recover):** restauración de respaldos y continuidad operativa.
+2. **ISO/IEC 27001 (en términos generales):** norma internacional certificable que define cómo operar un **Sistema de Gestión de Seguridad de la Información (SGSI)** basado en análisis de riesgos, mejora continua (ciclo PHVA) y controles seleccionados en su Declaración de Aplicabilidad.
+
+Lo más valioso para un equipo pequeño no es juntar carpetas de papel sin uso, sino **tener evidencia viva** (CI en verde, respaldos probados, políticas cortas reales y revisiones periódicas).
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Gobernar, Identificar, Proteger, Detectar, Responder y Recuperar",
+    "Programar, Compilar, Diseñar, Vender, Facturar y Cobrar",
+    "Cifrar, Comprimir, Copiar, Borrar, Formatear y Reiniciar",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: NIST CSF 2.0 incorpora Gobernar como función transversal junto a las cinco funciones operativas.",
+    "Esas son etapas comerciales o de desarrollo general.",
+    "No corresponden a NIST CSF.",
+  ]}
+>
+  ¿Cuáles son las seis funciones principales del NIST Cybersecurity Framework 2.0?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un enfoque sistemático y continuo (SGSI) para gestionar riesgos de seguridad de la información, seleccionar controles pertinentes y mejorar periódicamente",
+    "Una librería de JavaScript para validar formularios",
+    "Un certificado SSL gratuito",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: ISO/IEC 27001 certifica el sistema de gestión de riesgos y controles, no un solo producto técnico.",
+    "No es una librería de código.",
+    "Los certificados TLS son técnicos, distintos a la certificación organizacional ISO/IEC 27001.",
+  ]}
+>
+  ¿Qué establece en términos generales la norma ISO/IEC 27001?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Demostrar controles reales operando (CI con Gitleaks, pruebas de autorización, respaldos restaurados y matriz de riesgos viva) mapeados al marco",
+    "Comprar plantillas de 200 páginas que nadie en el equipo lee ni cumple",
+    "Declarar cumplimiento sin haber probado ningún respaldo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el cumplimiento genuino refleja controles reales y auditables, no solo documentación decorativa.",
+    "Documentación que contradice la realidad falla cualquier auditoría y deja expuesta a la organización.",
+    "Sin pruebas reales no hay garantía operativa.",
+  ]}
+>
+  ¿Qué diferencia el cumplimiento útil de la burocracia vacía en seguridad informática?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Proteger (Protect) y Gobernar (Govern) al controlar accesos, cadena de suministro y configuraciones seguras antes del despliegue",
+    "Ninguna función del marco contempla controles preventivos",
+    "Exclusivamente la función Recuperar",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: los controles preventivos en código, CI y autenticación fortalecen Proteger y Gobernar.",
+    "Proteger es precisamente la función preventiva central de NIST CSF.",
+    "Recuperar se enfoca en restaurar la operación tras un incidente.",
+  ]}
+>
+  ¿En qué funciones de NIST CSF se ubican principalmente el control de acceso, el cifrado y la validación en CI?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué es un SGSI (ISO/IEC 27001)?", reverso: "Sistema de Gestión de Seguridad de la Información orientado a riesgos y mejora continua." },
+  { frente: "¿Qué nueva función añadió NIST CSF 2.0?", reverso: "Gobernar (Govern), que alinea estrategia, roles, riesgos y cadena de suministro." },
+  { frente: "¿Por qué conviene mapear tus controles técnicos a NIST CSF?", reverso: "Permite comunicar con claridad a clientes y dirección qué riesgos están cubiertos y qué brechas faltan." },
+  { frente: "¿Basta tener políticas escritas para estar seguro?", reverso: "No: las políticas deben respaldarse con controles técnicos verificables y pruebas periódicas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST" gratis certificado="sin certificado" duracion="Estándar abierto" idioma="inglés" url="https://www.nist.gov/cyberframework">
+  Documentación oficial de NIST Cybersecurity Framework 2.0
+</Recurso>
