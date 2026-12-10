@@ -1,0 +1,88 @@
+---
+titulo: "Casos de negocio: segmentación, recomendación y detección de fraude"
+materia: FO20
+orden: 5
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Relacionar tres casos de negocio clásicos (segmentación, recomendación y fraude) con los datos que requieren."
+  - "Distinguir reglas simples auditables de modelos estadísticos más complejos."
+  - "Usar segmentación real sobre municipios del INEGI para priorizar cobertura de un servicio."
+fuentes:
+  - titulo: "Censo de Población y Vivienda 2020"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+  - titulo: "pandas GroupBy User Guide"
+    autor: "pandas"
+    url: "https://pandas.pydata.org/docs/user_guide/groupby.html"
+---
+
+import AgrupadorDatos from '../../../componentes/interactivos/agrupador-datos/AgrupadorDatos';
+
+Saber escribir `groupby` es útil, pero el verdadero valor aparece cuando lo conectas a una decisión concreta: dónde abrir una ruta de entrega, qué producto sugerir junto al carrito o qué pedido revisar antes de enviarlo. En negocios, la analítica de datos suele concentrarse en tres familias de casos.
+
+<Imagen src="/imagenes/fo20/arquitectura-big-data.svg"
+        alt="Salida de valor para casos de negocio a partir de datos procesados"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Tres casos de negocio frecuentes
+
+1. **Segmentación:** dividir clientes, territorios o productos en grupos con comportamiento parecido para diseñar ofertas distintas. Por ejemplo, usando el censo de Aguascalientes puedes segmentar municipios por volumen de población para decidir dónde enfocar visitas presenciales primero.
+2. **Recomendación:** sugerir artículos o contenidos relevantes a partir de coocurrencias ("quienes compraron libreta también llevaron bolsa") o similitud de perfil.
+3. **Detección de fraude:** identificar transacciones inusuales (picos repentinos de intentos, cambios bruscos de ubicación o montos atípicos) equilibrando dos errores: dejar pasar fraude real (falso negativo) y bloquear a un cliente legítimo (falso positivo).
+
+<Clave>Antes de entrenar un modelo complejo de recomendación o fraude, define una línea base con reglas claras y medibles: muchas veces resuelve el 80 % del problema con transparencia total.</Clave>
+
+## Practica segmentación territorial con datos reales
+
+Agrupa los municipios por `Rango de población` o `Nivel de ocupación por vivienda` y prueba filtros para decidir qué segmento concentra más viviendas habitadas.
+
+<AgrupadorDatos client:visible />
+
+<Cuidado>En detección de fraude, los casos reales suelen ser menos del 1 % del total: un modelo que siempre predice "no fraude" tendría 99 % de exactitud y sería completamente inútil.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="E91bGT9BjYk" inicio="0:00" fin="4:00"
+       titulo="How to spot a misleading graph - Lea Gaslowitz" canal="TED-Ed (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Segmentación","Compresión de archivos","Balanceo DNS"]} correcta={0}
+          explicacion={["Agrupar territorios o clientes por rasgos comunes para priorizar acciones es segmentación.","Comprimir archivos es almacenamiento.","DNS corresponde a redes." ]}>
+  Agrupar municipios por rango de población y viviendas para priorizar una campaña local es un ejemplo de:
+</Pregunta>
+
+<Pregunta opciones={["Un falso positivo (bloquear una compra legítima)","Un aumento de ancho de banda","Una mejora en la compresión Parquet"]} correcta={0}
+          explicacion={["Bloquear a un cliente real por error genera fricción y ventas perdidas.","No tiene relación con ancho de banda.","No tiene relación con formatos de archivo." ]}>
+  En detección de fraude, ¿qué riesgo aumenta si haces tus reglas demasiado estrictas?
+</Pregunta>
+
+<Pregunta opciones={["Porque la exactitud global se dispara aunque no detecte ningún fraude","Porque las clases están balanceadas 50/50","Porque pandas no soporta porcentajes"]} correcta={0}
+          explicacion={["Con clases muy desbalanceadas, predecir siempre la clase mayoritaria da exactitud engañosa.","En fraude el desbalance suele ser extremo.","pandas maneja métricas sin problema; el error es elegir mal la métrica." ]}>
+  ¿Por qué la exactitud (accuracy) sola es mala métrica en detección de fraude?
+</Pregunta>
+
+<Pregunta opciones={["Partir de una regla simple auditable como línea base","Desplegar de inmediato una red profunda sin medir resultados","Ocultar cómo se toman las decisiones al equipo de negocio"]} correcta={0}
+          explicacion={["Una línea base simple permite medir si un modelo más complejo realmente aporta valor.","Sin línea base no sabes si la complejidad extra compensa.","El negocio necesita entender y auditar las decisiones." ]}>
+  ¿Qué conviene construir primero al abordar un caso de recomendación o fraude?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fo20-u5-seg", frente: "¿Para qué sirve la segmentación en negocios?", reverso: "Para agrupar clientes o zonas similares y adaptar mensajes, precios o cobertura." },
+  { id: "fo20-u5-rec", frente: "¿En qué se basa una recomendación sencilla?", reverso: "En coocurrencias de compra o similitud entre perfiles y artículos." },
+  { id: "fo20-u5-fp", frente: "¿Qué es un falso positivo en detección de fraude?", reverso: "Marcar o bloquear por error una transacción legítima de un cliente real." },
+  { id: "fo20-u5-fn", frente: "¿Qué es un falso negativo en detección de fraude?", reverso: "Dejar pasar una transacción fraudulenta sin detectarla." },
+  { id: "fo20-u5-base", frente: "¿Por qué empezar con una línea base de reglas simples?", reverso: "Es rápida, explicable y sirve como referencia para evaluar si un modelo complejo mejora de verdad." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="INEGI" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://www.inegi.org.mx/programas/ccpv/2020/">INEGI — Censo de Población y Vivienda 2020</Recurso>
+
+<Recurso tipo="lectura" proveedor="pandas" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://pandas.pydata.org/docs/user_guide/groupby.html">pandas — Guía de agrupación y agregación</Recurso>
