@@ -1,0 +1,123 @@
+---
+titulo: Pruebas
+ruta: fullstack
+orden: 10
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Combinar pruebas unitarias, de integración/API y de extremo a extremo sin duplicar esfuerzo.
+  - Escribir pruebas deterministas y legibles con el patrón Arrange-Act-Assert en Vitest y Playwright.
+  - Detectar regresiones antes de llegar a producción ejecutando la suite en cada cambio.
+fuentes:
+  - titulo: Vitest Guide
+    autor: Equipo de Vitest
+    url: https://vitest.dev/guide/
+  - titulo: Playwright Documentation
+    autor: Microsoft
+    url: https://playwright.dev/docs/intro
+---
+
+Probar tu aplicación haciendo clic a mano cada vez que cambias una línea funciona los primeros tres días; al mes, siempre olvidas revisar un flujo y rompes algo que ya funcionaba. Las **pruebas automatizadas** son tu red de seguridad para refactorizar con confianza.
+
+## Tres capas que se complementan
+
+No todas las pruebas cuestan lo mismo ni detectan los mismos fallos:
+
+1. **Pruebas unitarias (Vitest):** verifican funciones puras y reglas de negocio en milisegundos, sin red ni navegador. Por ejemplo, el cálculo de dominio o la validación de respaldos con Zod en esta misma plataforma.
+2. **Pruebas de integración / API:** comprueban que rutas, controladores, validación de esquemas y base de datos de prueba cooperan bien (códigos HTTP 200, 400, 401, 404).
+3. **Pruebas de extremo a extremo (Playwright):** abren un navegador real, navegan como una persona usuaria y verifican que HTML, CSS, JavaScript, almacenamiento local y accesibilidad trabajan juntos.
+
+## El patrón Arrange · Act · Assert
+
+Una buena prueba se lee de arriba hacia abajo y falla por una sola razón clara:
+
+```ts
+import { describe, expect, test } from 'vitest';
+
+function aplicarDescuento(precio: number, porcentaje: number) {
+  if (porcentaje < 0 || porcentaje > 100) throw new Error('Porcentaje inválido');
+  return Math.round(precio * (1 - porcentaje / 100));
+}
+
+describe('aplicarDescuento', () => {
+  test('calcula el precio con 20 % de descuento', () => {
+    // Arrange & Act
+    const total = aplicarDescuento(500, 20);
+    // Assert
+    expect(total).toBe(400);
+  });
+});
+```
+
+## Evita pruebas frágiles
+
+En pruebas de interfaz con Playwright, selecciona elementos por su rol y etiqueta accesible (`getByRole('button', { name: 'Guardar' })`, `getByLabel('Correo')`) en lugar de clases CSS internas. Así tus pruebas sobreviven rediseños visuales y además validan accesibilidad de paso.
+
+<Video youtube="r9HdJ8P6GQI" inicio="0:00" fin="18:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Probar solo con Playwright cada pequeña función matemática",
+    "Combinar muchas pruebas unitarias rápidas con pruebas clave de integración y extremo a extremo",
+    "Escribir pruebas únicamente después de detectar fallos en producción",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Usar un navegador real para lógica pura vuelve lenta y frágil la suite.",
+    "Correcto: cada capa cubre un tipo de riesgo manteniendo retroalimentación rápida.",
+    "Las pruebas previenen regresiones antes de publicar, no solo después de un incidente.",
+  ]}
+>
+  ¿Qué estrategia de pruebas da mejor equilibrio entre velocidad y confianza?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Selectores frágiles como div > div:nth-child(3) > span",
+    "Roles y nombres accesibles como getByRole y getByLabel",
+    "Coordenadas fijas en píxeles de la pantalla",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Cualquier cambio menor en el marcado rompe el selector aunque la función siga bien.",
+    "Correcto: refleja cómo interactúan las personas y lectores de pantalla con tu app.",
+    "Las coordenadas cambian entre pantallas móviles y escritorio.",
+  ]}
+>
+  ¿Qué selector conviene preferir en pruebas de extremo a extremo con Playwright?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que dependa de la hora actual del sistema o de una API externa sin controlar",
+    "Que siempre produzca el mismo resultado al ejecutarse con los mismos datos",
+    "Que pruebe veinte funciones distintas en un solo bloque test()",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El tiempo real y redes externas provocan pruebas intermitentes (flaky).",
+    "Correcto: el determinismo asegura que un fallo rojo signifique un defecto real.",
+    "Cada prueba debe enfocarse en un comportamiento claro para diagnosticar rápido.",
+  ]}
+>
+  ¿Qué propiedad hace confiable a una prueba automatizada?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué verifica una prueba unitaria?", reverso: "Una función o módulo aislado en milisegundos, sin depender de red ni navegador." },
+  { frente: "¿Qué verifica una prueba E2E con Playwright?", reverso: "Flujos reales de usuario completos en un navegador, probando la integración entre HTML, JS, estado y accesibilidad." },
+  { frente: "¿Qué significan las tres etapas Arrange-Act-Assert?", reverso: "Preparar los datos iniciales, ejecutar la acción bajo prueba y comprobar el resultado esperado." },
+  { frente: "¿Por qué conviene separar la lógica pura de los componentes visuales?", reverso: "Porque permite probar reglas y casos borde con pruebas unitarias rápidas y deterministas." },
+  { frente: "¿Qué es una prueba flaky (intermitente)?", reverso: "Una prueba que a veces pasa y a veces falla sin cambios en el código, usualmente por esperas fijas, red externa o estado compartido." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="Microsoft" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://playwright.dev/docs/intro">
+  Playwright · Documentación oficial — Guía completa de pruebas E2E, selectores accesibles y trazas de depuración.
+</Recurso>

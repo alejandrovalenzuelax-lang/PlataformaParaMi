@@ -1,0 +1,118 @@
+---
+titulo: Despliegue y CI/CD
+ruta: fullstack
+orden: 11
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Configurar flujos de integración y entrega continua con GitHub Actions para compilar y probar cada cambio.
+  - Gestionar variables de entorno y secretos sin subir credenciales al repositorio.
+  - Comprender el papel de los contenedores para evitar el clásico «en mi máquina sí funcionaba».
+fuentes:
+  - titulo: Documentación de GitHub Actions
+    autor: GitHub
+    url: https://docs.github.com/es/actions
+  - titulo: Full Stack Open
+    autor: Universidad de Helsinki
+    url: https://fullstackopen.com/es/
+---
+
+Un proyecto que solo corre en tu laptop todavía está a medio camino. Llevarlo a producción de forma repetible —sin subir archivos por FTP a mano ni romper el sitio un viernes en la noche— depende de tres piezas: **variables de entorno**, **contenedores** y **CI/CD**.
+
+## Integración y entrega continua (CI/CD)
+
+La **integración continua (CI)** ejecuta automáticamente comprobación de tipos, pruebas unitarias, compilación y pruebas E2E cada vez que abres un Pull Request. La **entrega continua (CD)** despliega a producción únicamente cuando todo el pipeline está en verde.
+
+```yaml
+name: CI
+on: [pull_request]
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+```
+
+Usar `npm ci` en lugar de `npm install` instala exactamente las versiones fijadas en `package-lock.json`, garantizando compilaciones reproducibles.
+
+## Variables de entorno y secretos
+
+Las claves de API, cadenas de conexión a bases de datos y tokens **nunca** van en el código fuente ni en el historial de Git. Se inyectan en tiempo de ejecución mediante **variables de entorno** (en local con un archivo `.env` listado en `.gitignore`, y en producción desde el panel de secretos de tu proveedor o GitHub Secrets).
+
+## Contenedores para entornos reproducibles
+
+Cuando un backend necesita una versión exacta de Node.js, Python y librerías del sistema, un **contenedor** (por ejemplo, con `Dockerfile`) empaqueta tu aplicación junto con sus dependencias del sistema operativo. Así el entorno de pruebas y el de producción se comportan de la misma manera.
+
+<Video youtube="R8_veQiYBjI" inicio="0:00" fin="18:00" titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker" canal="TechWorld with Nana (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Instala siempre las versiones más nuevas ignorando el lockfile",
+    "Instala exactamente las versiones fijadas en package-lock.json de forma limpia y reproducible",
+    "Omite las dependencias de desarrollo para no correr pruebas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Al contrario: npm ci falla si el lockfile no coincide con package.json.",
+    "Correcto: evita sorpresas por actualizaciones silenciosas entre tu máquina y el servidor de CI.",
+    "npm ci instala también devDependencies necesarias para compilar y probar.",
+  ]}
+>
+  ¿Por qué los pipelines de CI prefieren npm ci en vez de npm install?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "En un archivo config.ts subido al repositorio privado",
+    "En variables de entorno configuradas como secretos en el proveedor y excluidas de Git",
+    "Comentadas al final del README para recordarlas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Incluso en repos privados, los secretos en Git quedan expuestos en clones, copias y registros.",
+    "Correcto: separar configuración secreta del código permite rotar llaves sin tocar el historial.",
+    "Nunca pongas credenciales en documentación ni comentarios.",
+  ]}
+>
+  ¿Dónde deben vivir las credenciales de base de datos o llaves de API de tu aplicación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permite subir código a main sin revisar",
+    "Detecta errores de tipos, pruebas o compilación antes de integrar cada PR",
+    "Reemplaza la necesidad de escribir pruebas automatizadas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La CI complementa la revisión de código; no la elimina.",
+    "Correcto: ofrece retroalimentación automática y objetiva en un entorno limpio.",
+    "Sin pruebas en el repo, la CI no tendría qué verificar.",
+  ]}
+>
+  ¿Cuál es el valor principal de ejecutar integración continua en cada Pull Request?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué hace la Integración Continua (CI)?", reverso: "Compila y ejecuta pruebas automáticamente en cada cambio o PR dentro de un entorno limpio." },
+  { frente: "¿Qué hace la Entrega Continua (CD)?", reverso: "Automatiza el despliegue a pruebas o producción una vez que las verificaciones de CI pasan en verde." },
+  { frente: "¿Por qué .env debe estar siempre en .gitignore?", reverso: "Para evitar filtrar secretos y credenciales locales en el historial del repositorio." },
+  { frente: "¿Qué problema resuelven los contenedores en despliegue?", reverso: "Empaquetan la app con sus dependencias exactas para evitar diferencias entre desarrollo y producción." },
+  { frente: "¿Qué comando asegura instalación reproducible en CI con Node.js?", reverso: "npm ci, que respeta estrictamente package-lock.json." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="GitHub" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="español" url="https://docs.github.com/es/actions">
+  Documentación de GitHub Actions — Guía oficial en español para crear workflows, secretos y despliegues automáticos.
+</Recurso>

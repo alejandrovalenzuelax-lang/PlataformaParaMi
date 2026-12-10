@@ -1,0 +1,127 @@
+---
+titulo: Algoritmos clásicos
+ruta: fundamentos
+orden: 13
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Comparar búsqueda binaria, ordenamiento eficiente y recorridos de grafos (BFS y DFS).
+  - Reconocer cuándo un problema tiene subestructura óptima y subproblemas repetidos para aplicar programación dinámica.
+  - Elegir un algoritmo adecuado según tamaño de entrada y restricciones de tiempo y memoria.
+fuentes:
+  - titulo: Open Data Structures
+    autor: Pat Morin
+    url: https://opendatastructures.org/
+---
+
+Buscar un nombre en un millón de registros ordenados no debería tomar un millón de pasos: con búsqueda binaria bastan 20 comparaciones. Detrás de casi cualquier sistema rápido —motores de búsqueda, mapas, bases de datos y entrevistas técnicas— vive un puñado de familias de algoritmos que se repiten una y otra vez.
+
+## Búsqueda binaria y divide y vencerás
+
+La **búsqueda binaria** requiere una condición clave: los datos deben estar ordenados (o cumplir una propiedad monótona). En cada paso descarta la mitad del espacio de búsqueda, lo que da tiempo $O(\log n)$.
+
+```python
+def busqueda_binaria(lista: list[int], objetivo: int) -> int:
+    izq, der = 0, len(lista) - 1
+    while izq <= der:
+        medio = (izq + der) // 2
+        if lista[medio] == objetivo:
+            return medio
+        if lista[medio] < objetivo:
+            izq = medio + 1
+        else:
+            der = medio - 1
+    return -1
+```
+
+El mismo principio de **divide y vencerás** impulsa a **Merge Sort** y **Quicksort**: dividen el arreglo en mitades, ordenan cada parte y combinan resultados en $O(n \log n)$ promedio, frente a $O(n^2)$ de algoritmos simples como inserción o burbuja.
+
+## Recorridos de grafos: BFS y DFS
+
+Cuando modelas redes, dependencias de materias o rutas en un mapa, necesitas recorrer grafos de forma sistemática:
+
+- **BFS (búsqueda en anchura):** usa una **cola** (FIFO) y explora por niveles de distancia. Garantiza encontrar el camino con menos aristas en un grafo no ponderado.
+- **DFS (búsqueda en profundidad):** usa una **pila** o recursión para avanzar lo más lejos posible antes de retroceder. Es ideal para detectar ciclos, componentes conexos y ordenamiento topológico.
+
+## Programación dinámica sin misterio
+
+Un algoritmo recursivo ingenuo como el cálculo de Fibonacci repite los mismos subproblemas exponencialmente ($O(2^n)$). La **programación dinámica** guarda resultados ya calculados (con *memoización* de arriba hacia abajo o con una tabla de abajo hacia arriba) para reducirlo a tiempo polinomial ($O(n)$):
+
+```python
+def fibonacci(n: int) -> int:
+    if n <= 1:
+        return n
+    anterior, actual = 0, 1
+    for _ in range(2, n + 1):
+        anterior, actual = actual, anterior + actual
+    return actual
+```
+
+<Video youtube="8hly31xKli0" inicio="0:00" fin="18:00" titulo="Algorithms and Data Structures Tutorial - Full Course for Beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Que todos los elementos sean números positivos",
+    "Que la colección esté ordenada según el criterio de búsqueda",
+    "Que el tamaño de la lista sea potencia de dos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La búsqueda binaria funciona igual con negativos, cadenas o fechas si hay un orden total.",
+    "Correcto: solo con orden garantizado puedes descartar con seguridad toda una mitad en cada paso.",
+    "Funciona para cualquier longitud; el índice medio se calcula con división entera.",
+  ]}
+>
+  ¿Qué requisito indispensable necesita la búsqueda binaria para funcionar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "DFS (búsqueda en profundidad)",
+    "BFS (búsqueda en anchura)",
+    "Ordenamiento por inserción",
+  ]}
+  correcta={1}
+  explicacion={[
+    "DFS puede encontrar primero un camino mucho más largo antes de explorar rutas cortas.",
+    "Correcto: al explorar nivel por nivel usando una cola, BFS llega primero al objetivo por la ruta con menos saltos.",
+    "El ordenamiento no calcula distancias ni recorridos en grafos.",
+  ]}
+>
+  Quieres hallar la ruta con menor número de trasbordos en una red de metro sin pesos en las aristas. ¿Qué algoritmo eliges?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando no hay subproblemas que se repitan",
+    "Cuando el problema se descompone en subproblemas superpuestos con subestructura óptima",
+    "Únicamente cuando se trabaja con grafos no dirigidos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Si los subproblemas nunca se repiten, guardar resultados en una tabla no ahorra trabajo.",
+    "Correcto: guardar y reutilizar soluciones de subproblemas repetidos evita el crecimiento exponencial.",
+    "La programación dinámica aplica a secuencias, tablas, cadenas, optimización y muchos dominios más.",
+  ]}
+>
+  ¿Cuándo conviene aplicar programación dinámica?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Cuál es la complejidad temporal de la búsqueda binaria?", reverso: "O(log n), porque reduce el espacio de búsqueda a la mitad en cada paso." },
+  { frente: "¿Qué estructura de datos utiliza BFS?", reverso: "Una cola (FIFO) para visitar primero los nodos más cercanos al origen." },
+  { frente: "¿Para qué sirve DFS en grafos?", reverso: "Para detectar ciclos, recorrer ramas completas y calcular ordenamientos topológicos." },
+  { frente: "¿Qué complejidad tiene Merge Sort en el peor caso?", reverso: "O(n log n) en tiempo y O(n) en memoria auxiliar." },
+  { frente: "¿Qué caracteriza a un problema de programación dinámica?", reverso: "Subestructura óptima y subproblemas repetidos que se almacenan para no recalcularlos." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Recurso" proveedor="Pat Morin" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://opendatastructures.org/">
+  Open Data Structures — Libro abierto y riguroso con implementaciones y análisis de estructuras y algoritmos.
+</Recurso>
