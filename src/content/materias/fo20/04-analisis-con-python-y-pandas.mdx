@@ -1,0 +1,97 @@
+---
+titulo: "Análisis con Python: pandas, agregaciones y visualización"
+materia: FO20
+orden: 4
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Aplicar el patrón dividir-aplicar-combinar (groupby y agg) sobre datos reales del INEGI."
+  - "Elegir entre suma, promedio, mínimo, máximo y conteo según la pregunta analítica."
+  - "Traducir una consulta exploratoria visual a código reproducible en Python con pandas."
+fuentes:
+  - titulo: "pandas GroupBy User Guide"
+    autor: "pandas"
+    url: "https://pandas.pydata.org/docs/user_guide/groupby.html"
+  - titulo: "Censo de Población y Vivienda 2020"
+    autor: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/"
+---
+
+import AgrupadorDatos from '../../../componentes/interactivos/agrupador-datos/AgrupadorDatos';
+
+Cuando abres un archivo real del INEGI con los 11 municipios de Aguascalientes, ver la tabla cruda apenas te da una idea suelta. En cuanto filtras, agrupas por rango poblacional y comparas la suma de habitantes contra el promedio por vivienda, el patrón salta a la vista: dos municipios concentran más de tres cuartas partes de toda la población estatal.
+
+<Imagen src="/imagenes/fo20/arquitectura-big-data.svg"
+        alt="Etapa de análisis con Python y pandas sobre datos censales"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## El patrón dividir-aplicar-combinar
+
+En **pandas**, casi toda agregación sigue tres pasos internos:
+1. **Dividir (*split*):** separar las filas en grupos según una columna categórica (por ejemplo, `rango_poblacion`).
+2. **Aplicar (*apply*):** calcular una función resumen sobre cada grupo (`sum`, `mean`, `min`, `max`, `count`).
+3. **Combinar (*combine*):** devolver una nueva tabla ordenada con un renglón por grupo.
+
+```python
+import pandas as pd
+
+df = pd.read_csv("censo-aguascalientes-2020.csv")
+df["ocupantes_por_vivienda"] = df["poblacion"] / df["viviendas_habitadas"]
+resumen = df.groupby("rango_poblacion")["poblacion"].agg(["count", "sum", "mean"])
+```
+
+<Clave>Un promedio sin conteo puede engañar: un grupo con 2 municipios grandes y otro con 5 medianos no pesan igual aunque sus promedios se parezcan.</Clave>
+
+## Explora el CSV real del INEGI
+
+Cambia la columna de agrupación, la métrica, el filtro y la función de agregación. Observa cómo se actualiza tanto la tabla como el código equivalente de `pandas`.
+
+<AgrupadorDatos client:visible />
+
+<Cuidado>Al calcular tasas derivadas como "habitantes por vivienda" sobre un grupo, no siempre es igual promediar las tasas municipales que dividir la suma total de población entre la suma total de viviendas.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="vmEHCJofslg" inicio="0:00" fin="15:00"
+       titulo="Complete Python Pandas Data Science Tutorial! (Reading CSV, Filtering, Groupby)" canal="Keith Galli (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Dividir en grupos, aplicar agregación y combinar resultados","Borrar duplicados, ordenar alfabéticamente y exportar","Convertir todas las columnas a texto"]} correcta={0}
+          explicacion={["Describe exactamente el modelo split-apply-combine de groupby.","Eso describe limpieza básica, no agrupación.","Convertir números a texto impediría sumar o promediar." ]}>
+  ¿Qué tres pasos ejecuta internamente `df.groupby(...).agg(...)` en pandas?
+</Pregunta>
+
+<Pregunta opciones={["Filtrar solo filas donde poblacion >= 50000","Agrupar los municipios por poblacion","Ordenar la tabla de menor a mayor"]} correcta={0}
+          explicacion={["La expresión booleana conserva únicamente las filas que cumplen la condición.","Para agrupar se usa groupby.","Para ordenar se usa sort_values." ]}>
+  ¿Qué hace `df[df["poblacion"] >= 50000]` en pandas?
+</Pregunta>
+
+<Pregunta opciones={["Mostrar el promedio solo, sin indicar cuántas filas hay","Acompañar el promedio con el conteo (count) y revisar valores extremos","Eliminar el municipio más poblado sin avisar"]} correcta={1}
+          explicacion={["Un promedio aislado oculta el tamaño del grupo y sesgos por valores extremos.","Conteo + tendencia central + extremos dan una lectura honesta.","Eliminar datos sin documentarlo distorsiona el análisis." ]}>
+  ¿Qué buena práctica evita malinterpretar un promedio por grupo?
+</Pregunta>
+
+<Pregunta opciones={["sum","count","min"]} correcta={1}
+          explicacion={["sum acumula valores numéricos.","count cuenta cuántos registros no nulos pertenecen a cada grupo.","min devuelve el valor más pequeño." ]}>
+  ¿Qué agregación usarías para saber cuántos municipios caen en cada rango de población?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fo20-u4-split", frente: "¿Qué significa split-apply-combine?", reverso: "Dividir filas por grupo, aplicar una agregación a cada grupo y combinar los resultados." },
+  { id: "fo20-u4-filtro", frente: "¿Cómo se filtra un DataFrame por condición numérica?", reverso: "Con máscara booleana: df[df['columna'] >= valor]." },
+  { id: "fo20-u4-sort", frente: "¿Qué método ordena resultados en pandas?", reverso: "sort_values(ascending=False) para ordenar de mayor a menor." },
+  { id: "fo20-u4-derivada", frente: "¿Cómo se crea una columna derivada en pandas?", reverso: "Asignando la operación vectorizada: df['tasa'] = df['a'] / df['b']." },
+  { id: "fo20-u4-conteo", frente: "¿Por qué conviene reportar count junto con mean?", reverso: "Para saber cuántas observaciones respaldan cada promedio y evitar conclusiones sobre muestras diminutas." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="pandas" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://pandas.pydata.org/docs/user_guide/groupby.html">pandas User Guide — Group by: split-apply-combine</Recurso>
+
+<Recurso tipo="lectura" proveedor="pandas" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html">pandas — Tutoriales introductorios oficiales</Recurso>

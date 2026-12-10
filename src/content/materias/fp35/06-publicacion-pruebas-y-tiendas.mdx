@@ -1,0 +1,87 @@
+---
+titulo: "Publicación móvil: pruebas, firma, tiendas y despliegue PWA"
+materia: FP35
+orden: 6
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diferenciar el proceso de publicación de una PWA frente a Google Play y App Store."
+  - "Explicar el papel de la firma criptográfica de paquetes y el versionado semántico."
+  - "Verificar una lista práctica de pruebas móviles (rendimiento, accesibilidad y sin conexión) antes de publicar."
+fuentes:
+  - titulo: "Learn PWA"
+    autor: "web.dev"
+    url: "https://web.dev/learn/pwa"
+  - titulo: "React Native Getting Started"
+    autor: "Meta Open Source"
+    url: "https://reactnative.dev/docs/getting-started"
+---
+
+Terminar el código en tu computadora es apenas la mitad del trabajo. Publicar una app móvil significa demostrar que arranca rápido en un teléfono de gama media, que las actualizaciones no rompen los datos guardados del usuario y que el paquete está firmado de forma auténtica.
+
+<Imagen src="/imagenes/fp35/arquitectura-pwa.svg"
+        alt="Instalación y despliegue continuo de la PWA frente a publicación en tiendas"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Pruebas antes de liberar una versión
+
+Antes de publicar una nueva versión (nativa o PWA), comprueba cuatro frentes:
+1. **Pruebas automatizadas:** lógica pura (Vitest/Jest) y flujos en navegador o emulador (Playwright/Detox).
+2. **Rendimiento en perfil móvil:** en PlataformaParaMi, la CI corre **Lighthouse móvil** exigiendo mínimo 90 en rendimiento y accesibilidad, y verifica que el JS por lección no pase de 150 KB gzip.
+3. **Actualización segura:** probar que los datos previos en IndexedDB o SQLite migran sin perderse.
+4. **Modo sin conexión y pantalla angosta:** abrir en modo avión y en 320–360 px.
+
+## Firma y publicación: tiendas vs. PWA
+
+- **Google Play (AAB) y App Store (IPA):** cada paquete se firma criptográficamente con una llave privada del desarrollador para garantizar que las actualizaciones provienen del mismo autor. Requieren cuenta de desarrollador, ficha de privacidad, capturas y revisión de políticas antes de publicarse.
+- **PWA (Cloudflare Pages):** al integrarse un PR en `main`, la nueva versión se publica en segundos con HTTPS, nuevo manifiesto y actualización automática del Service Worker.
+
+<Clave>Si pierdes la llave de firma de una app publicada en tiendas (y no activaste firma administrada), no podrás publicar actualizaciones sobre la misma app.</Clave>
+
+<Cuidado>Guarda las llaves de firma (`.keystore` y contraseñas) fuera del repositorio Git y con respaldo seguro en un gestor de contraseñas; jamás las subas a GitHub.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30"
+       titulo="Progressive Web Apps in 100 Seconds (instalación y despliegue)" canal="Fireship (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Aumentar el peso del paquete","Demostrar criptográficamente que una actualización proviene del mismo autor","Hacer que la app funcione sin HTTPS"]} correcta={1}
+          explicacion={["La firma agrega metadatos mínimos, no busca inflar el paquete.","El SO verifica la firma para impedir que terceros suplanten actualizaciones.","La firma del paquete es independiente del transporte HTTPS de tus APIs." ]}>
+  ¿Para qué sirve firmar criptográficamente un paquete Android (AAB) o iOS (IPA)?
+</Pregunta>
+
+<Pregunta opciones={["En la raíz del repositorio Git para no perderla","Fuera del repositorio, con respaldo seguro en un gestor o bóveda de secretos","En un correo sin cifrar"]} correcta={1}
+          explicacion={["Subirla a Git expone la llave a cualquiera con acceso al repo.","Debe vivir fuera de Git y respaldada de forma cifrada.","El correo sin cifrar es vulnerable a compromisos." ]}>
+  ¿Dónde debe conservarse la llave privada de firma de una aplicación móvil?
+</Pregunta>
+
+<Pregunta opciones={["Rendimiento y accesibilidad ≥ 90 en perfil móvil","Solo que la página abra en monitor 4K","Ninguna métrica de rendimiento"]} correcta={0}
+          explicacion={["La CI de PlataformaParaMi exige ≥ 90 en rendimiento y accesibilidad móvil con Lighthouse.","Un monitor 4K no refleja el CPU ni la pantalla de un celular de gama media.","El rendimiento móvil se mide automáticamente en cada PR." ]}>
+  ¿Qué umbral revisa Lighthouse CI en cada Pull Request de PlataformaParaMi?
+</Pregunta>
+
+<Pregunta opciones={["La PWA se despliega al instante tras pasar CI sin cuota ni revisión de tienda","La PWA solo se instala en escritorio","Las tiendas no piden políticas de privacidad"]} correcta={0}
+          explicacion={["Publicar en la web permite iterar rápido a costo $0 manteniendo HTTPS y Service Worker.","Las PWA se instalan en teléfonos Android e iOS desde el navegador.","Las tiendas exigen declaraciones de privacidad y revisión por cada versión." ]}>
+  ¿Cuál es una diferencia operativa importante entre publicar una PWA y publicar en tiendas cerradas?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp35-u6-firma", frente: "¿Qué garantiza la firma de un paquete móvil?", reverso: "Integridad del paquete y autenticidad del desarrollador en cada actualización." },
+  { id: "fp35-u6-aab", frente: "¿Qué formato pide Google Play para nuevas apps Android?", reverso: "Android App Bundle (AAB), que genera entregas optimizadas por dispositivo." },
+  { id: "fp35-u6-lh", frente: "¿Qué mide Lighthouse en perfil móvil?", reverso: "Rendimiento, accesibilidad, buenas prácticas y carga en dispositivos con CPU y red limitadas." },
+  { id: "fp35-u6-migracion", frente: "¿Qué probar al actualizar una app con datos locales?", reverso: "Que el esquema local (IndexedDB/SQLite) migre sin borrar las notas ni el progreso existente." },
+  { id: "fp35-u6-keystore-git", frente: "¿Se debe subir el archivo `.keystore` a Git?", reverso: "Nunca: es un secreto crítico que debe resguardarse fuera del repositorio." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://web.dev/learn/pwa">Learn PWA — Instalación, actualización y publicación</Recurso>
+
+<Recurso tipo="lectura" proveedor="Meta Open Source" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://reactnative.dev/docs/getting-started">React Native — Documentación oficial y guías de publicación</Recurso>

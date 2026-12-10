@@ -1,0 +1,91 @@
+---
+titulo: "Pagos en modo de prueba y seguridad (PCI DSS)"
+materia: FI39
+orden: 3
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar por qué tu servidor nunca debe recibir ni almacenar números reales de tarjetas bancarias."
+  - "Describir el flujo de una pasarela de pago hospedada (como Stripe Checkout) en modo de prueba."
+  - "Entender el rol de webhooks firmados y los principios generales de PCI DSS."
+fuentes:
+  - titulo: "Testing your integration"
+    autor: "Stripe"
+    url: "https://docs.stripe.com/testing"
+  - titulo: "Stripe Checkout"
+    autor: "Stripe"
+    url: "https://docs.stripe.com/payments/checkout"
+  - titulo: "PCI Security Standards"
+    autor: "PCI Security Standards Council"
+    url: "https://www.pcisecuritystandards.org/standards/"
+---
+
+Manejar dinero real en internet es una de las áreas más sensibles del desarrollo de software. La mejor decisión de seguridad que puede tomar un equipo pequeño o estudiantil es **no tocar nunca los datos de tarjeta**: delegar la captura al formulario hospedado de una pasarela certificada y desarrollar todo el proyecto exclusivamente en **modo de prueba (sandbox)** siguiendo la documentación oficial.
+
+<Imagen src="/imagenes/fi39/flujo-ecommerce-social.svg"
+        alt="Delegación de pagos a pasarela en modo de prueba sin almacenar tarjetas"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Qué es PCI DSS en términos generales
+
+**PCI DSS** (*Payment Card Industry Data Security Standard*) es el estándar de seguridad obligatorio para cualquier organización que procese, transmita o almacene datos de tarjetas de pago. Cumplirlo por cuenta propia exige auditorías, redes segmentadas y controles costosos.
+
+Al usar una **página de pago hospedada** (como Stripe Checkout) o elementos embebidos directamente desde la pasarela:
+- Los datos de la tarjeta viajan directo del navegador del cliente a la pasarela cifrados por TLS; **tu backend nunca los ve ni los guarda**.
+- Tu alcance de cumplimiento PCI se reduce al mínimo cuestionario de autoevaluación.
+
+## Flujo seguro en modo de prueba
+
+1. Tu backend calcula el total del pedido y crea una **sesión de pago de prueba** usando la llave secreta de prueba (guardada en variables de entorno del servidor, nunca en Git ni en el frontend).
+2. El cliente es redirigido a la página hospedada de la pasarela en **modo de prueba** (consulta los casos de prueba oficiales directamente en la documentación de Stripe Testing; nunca uses tarjetas reales en entornos de desarrollo).
+3. La pasarela avisa a tu servidor mediante un **webhook firmado** cuando el pago de prueba se aprueba o rechaza. Tu servidor verifica la firma criptográfica del webhook antes de marcar el pedido como pagado.
+
+<Clave>Nunca marques un pedido como "pagado" solo porque el navegador visitó `/gracias`: espera siempre la confirmación del webhook firmado por la pasarela y aplica idempotencia.</Clave>
+
+<Cuidado>Jamás introduzcas números de tarjetas reales en entornos de desarrollo, ni subas llaves de prueba o producción (`sk_test_...`, `sk_live_...`) al repositorio Git.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="1r-F3FIONl8" inicio="0:00" fin="14:00"
+       titulo="How To Accept Payments With Stripe (flujo en modo de prueba)" canal="Web Dev Simplified (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Guardar los números de tarjeta en tu propia tabla SQL","Delegar la captura a una pasarela certificada mediante checkout hospedado","Enviar el número de tarjeta por correo al administrador"]} correcta={1}
+          explicacion={["Guardar tarjetas propias dispara obligaciones estrictas de PCI DSS y un riesgo enorme ante brechas.","Con checkout hospedado tu servidor nunca recibe ni almacena datos de tarjeta.","El correo no es un canal seguro ni cumple PCI DSS." ]}>
+  ¿Cuál es la forma más segura de aceptar pagos en una tienda pequeña o proyecto social?
+</Pregunta>
+
+<Pregunta opciones={["Al abrirse la URL /gracias en el navegador","Al recibir y verificar la firma criptográfica del webhook oficial de la pasarela","Antes de que el usuario confirme el pago"]} correcta={1}
+          explicacion={["Cualquiera puede visitar /gracias escribiendo la URL o el usuario puede cerrar la pestaña antes de ser redirigido.","El webhook firmado confirma servidor-a-servidor que el pago realmente ocurrió.","Marcar pagado antes del cobro genera pérdidas inmediatas." ]}>
+  ¿Cuándo debe tu backend cambiar el estado de un pedido a "pagado"?
+</Pregunta>
+
+<Pregunta opciones={["Usar únicamente el entorno de prueba oficial de la pasarela con casos de prueba documentados","Probar con tu propia tarjeta real de débito","Desactivar HTTPS mientras pruebas"]} correcta={0}
+          explicacion={["El modo de prueba (sandbox) permite simular aprobaciones, rechazos y webhooks sin mover dinero real.","Nunca deben usarse tarjetas reales en entornos de desarrollo.","Las pasarelas y buenas prácticas exigen HTTPS." ]}>
+  ¿Cómo se deben probar los flujos de pago durante el desarrollo de FI39?
+</Pregunta>
+
+<Pregunta opciones={["Evitar procesar dos veces el mismo pedido si la pasarela reenvía el mismo webhook","Cifrar el HTML de la portada","Aumentar el precio del envío"]} correcta={0}
+          explicacion={["Las pasarelas reintentan webhooks ante fallos de red; la idempotencia asegura no duplicar envíos ni descuentos de inventario.","No se refiere a cifrar HTML.","No modifica tarifas de envío." ]}>
+  ¿Para qué sirve la idempotencia al recibir webhooks de pago?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fi39-u3-pci", frente: "¿Qué es PCI DSS?", reverso: "Estándar de seguridad que regula el manejo, transmisión y almacenamiento de datos de tarjetas de pago." },
+  { id: "fi39-u3-hospedado", frente: "¿Por qué usar un checkout hospedado por la pasarela?", reverso: "Evita que tu servidor toque o guarde datos de tarjetas y reduce al mínimo el alcance PCI." },
+  { id: "fi39-u3-webhook", frente: "¿Qué debes validar antes de confiar en un webhook de pago?", reverso: "Su firma criptográfica usando el secreto del webhook y la idempotencia del evento." },
+  { id: "fi39-u3-sandbox", frente: "¿Qué es el modo de prueba (sandbox) de una pasarela?", reverso: "Un entorno aislado para probar pagos y webhooks sin usar tarjetas reales ni cobrar dinero." },
+  { id: "fi39-u3-llaves", frente: "¿Dónde viven las llaves secretas de la pasarela?", reverso: "Solo en variables de entorno del servidor o secretos de CI; nunca en Git ni en el cliente." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Stripe" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.stripe.com/testing">Documentación oficial de Stripe — Testing y modo de prueba</Recurso>
+
+<Recurso tipo="lectura" proveedor="PCI Security Standards Council" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.pcisecuritystandards.org/standards/">PCI Security Standards — Visión general de estándares de pago</Recurso>

@@ -1,0 +1,98 @@
+---
+titulo: "Finanzas básicas: costos, precio y punto de equilibrio"
+materia: FA07
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Separar costos fijos mensuales de costos variables por unidad entregada."
+  - "Calcular el margen de contribución y el punto de equilibrio en unidades y pesos."
+  - "Evaluar escenarios de precio y meta de ventas con la calculadora interactiva."
+fuentes:
+  - titulo: "Startup School Curriculum"
+    autor: "Y Combinator"
+    url: "https://www.startupschool.org/"
+  - titulo: "YC Startup Library"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+import LeanCanvas from '../../../componentes/interactivos/lean-canvas/LeanCanvas';
+
+Vender mucho no sirve si pierdes dinero en cada entrega o si al final del mes no cubres tus gastos básicos. Antes de fijar un precio, necesitas tres números claros en tu cuaderno: cuánto pagas cada mes pase lo que pase, cuánto te cuesta cada proyecto nuevo y cuántas ventas necesitas para quedar en ceros.
+
+<Imagen src="/imagenes/fa07/ciclo-lanzamiento.svg"
+        alt="Etapa financiera y punto de equilibrio al final del ciclo de lanzamiento"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Costos fijos, costos variables y margen
+
+- **Costos fijos mensuales (`CF`):** se pagan igual vendas 0 o 10 proyectos (internet, transporte base, software de trabajo).
+- **Costo variable unitario (`CV`):** aparece solo cuando entregas una unidad más (dominio del cliente, comisiones de cobro, horas extra específicas).
+- **Margen de contribución (`MC`):** es lo que te queda de cada venta después de cubrir su costo variable: `MC = P − CV`, donde `P` es el precio de venta unitario. Si `MC ≤ 0`, vender más solo aumenta las pérdidas.
+
+## Fórmula del punto de equilibrio
+
+El **punto de equilibrio** en unidades indica cuántas ventas al mes cubren exactamente tus costos fijos:
+
+```text
+Unidades de equilibrio = redondear_arriba( Costos fijos / (Precio − Costo variable) )
+```
+
+Por ejemplo, si tus costos fijos son $2,400 MXN/mes, el costo variable por sitio es $450 MXN y cobras $1,650 MXN por entrega, tu margen es $1,200 MXN y necesitas **2 sitios al mes** para cubrir costos fijos; a partir del tercero generas utilidad.
+
+<Clave>Fijar el precio únicamente copiando al competidor más barato suele esconder costos de tiempo, soporte y transporte que terminan ahogando el proyecto.</Clave>
+
+## Prueba tus escenarios en vivo
+
+Ajusta los costos fijos, el costo variable, el precio y la meta mensual en la calculadora de la parte inferior del interactivo para ver cómo se mueve el punto de equilibrio.
+
+<LeanCanvas client:visible />
+
+<Cuidado>Recuerda incluir tu propio tiempo de soporte y cambios posteriores dentro del cálculo: un precio demasiado bajo te deja sin margen para atender bien al cliente.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="lJjILQu2xM8" inicio="0:00" fin="6:00"
+       titulo="How to be an Entrepreneur" canal="The School of Life (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Internet mensual del estudio","Dominio anual comprado para cada cliente nuevo","Renta fija del espacio de trabajo"]} correcta={1}
+          explicacion={["Se paga cada mes independientemente de cuántas ventas haya.","Solo se incurre en él cuando se vende un proyecto adicional.","Es un gasto fijo mensual."]}>
+  ¿Cuál de los siguientes es un costo variable unitario en un servicio de sitios web?
+</Pregunta>
+
+<Pregunta opciones={["2 unidades","3 unidades","4 unidades"]} correcta={1}
+          explicacion={["Con 2 unidades el margen acumulado es $2,000, menor a $2,500.","Margen = $1,500 − $500 = $1,000; 2,500 / 1,000 = 2.5, redondeado hacia arriba son 3 unidades.","4 unidades ya generan $1,500 de utilidad neta." ]}>
+  Con costos fijos de $2,500 MXN, costo variable de $500 MXN y precio de $1,500 MXN, ¿cuál es el punto de equilibrio en unidades enteras?
+</Pregunta>
+
+<Pregunta opciones={["Aumentas tu ganancia por volumen","Cada venta adicional aumenta tu pérdida","Llegas al equilibrio con 10 ventas"]} correcta={1}
+          explicacion={["El volumen nunca corrige un margen unitario negativo.","Si el precio no supera el costo variable, cada unidad resta dinero.","Sin margen positivo no existe punto de equilibrio."]}>
+  ¿Qué ocurre si el precio de venta es menor que el costo variable unitario?
+</Pregunta>
+
+<Pregunta opciones={["Precio menos costos fijos","Precio unitario menos costo variable unitario","Ingresos totales entre número de meses"]} correcta={1}
+          explicacion={["Los costos fijos se dividen entre el margen, no se restan al precio unitario.","El margen de contribución mide cuánto aporta cada venta a cubrir costos fijos y utilidad.","Eso daría un ingreso promedio mensual, no el margen por unidad."]}>
+  ¿Cómo se calcula el margen de contribución unitario?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fa07-u5-cf", frente: "¿Qué es un costo fijo mensual?", reverso: "Un gasto que debes pagar cada mes sin importar cuántas unidades vendas." },
+  { id: "fa07-u5-cv", frente: "¿Qué es un costo variable unitario?", reverso: "El gasto directo que aparece por cada producto o proyecto adicional entregado." },
+  { id: "fa07-u5-mc", frente: "Fórmula del margen de contribución", reverso: "Precio de venta unitario menos costo variable unitario (P − CV)." },
+  { id: "fa07-u5-eq", frente: "Fórmula del punto de equilibrio en unidades", reverso: "Costos fijos mensuales divididos entre el margen de contribución unitario, redondeado hacia arriba." },
+  { id: "fa07-u5-inviable", frente: "¿Cuándo es inviable un modelo a cualquier volumen?", reverso: "Cuando el precio es menor o igual al costo variable (margen de contribución ≤ 0)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.startupschool.org/">Startup School — fundamentos de precio y métricas financieras</Recurso>
+
+<Recurso tipo="lectura" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.ycombinator.com/library">YC Startup Library — fijación de precios y finanzas iniciales</Recurso>

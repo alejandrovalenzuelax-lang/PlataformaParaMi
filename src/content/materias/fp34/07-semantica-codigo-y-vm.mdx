@@ -1,0 +1,96 @@
+---
+titulo: "Del árbol al código: semántica, generación de código y máquinas virtuales"
+materia: FP34
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Distinguir errores sintácticos de errores semánticos (tipos, variables no declaradas, ámbitos)."
+  - "Comparar tres formas de ejecutar un AST: intérprete caminante de árbol, bytecode en VM y compilación a código nativo."
+  - "Traducir un AST aritmético a instrucciones simples de una máquina virtual de pila."
+fuentes:
+  - titulo: "Crafting Interpreters"
+    autor: "Robert Nystrom"
+    url: "https://craftinginterpreters.com/"
+  - titulo: "Nand2Tetris — Virtual Machine & Code Generation"
+    autor: "Noam Nisan y Shimon Schocken"
+    url: "https://www.nand2tetris.org/"
+---
+
+La frase *"el número 5 abrió la puerta"* es gramaticalmente correcta en español, pero no tiene sentido. En programación pasa igual: `let x = "hola" - 3` o usar una variable que nunca se declaró pasa la sintaxis, pero falla en el **análisis semántico**. Una vez validado el AST, el compilador o intérprete lo convierte en acción real.
+
+<Imagen src="/imagenes/fp34/fases-compilador.svg"
+        alt="Fases 3 y 4: análisis semántico y generación de código o ejecución en VM"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Análisis semántico
+
+Recorre el AST apoyándose en la **tabla de símbolos** para verificar:
+- Que cada variable usada exista en el ámbito actual o en uno superior.
+- Que los tipos sean compatibles (por ejemplo, que no sumes un booleano donde se espera una función).
+- Que el número de argumentos en una llamada coincida con la definición.
+
+## Tres caminos para ejecutar el AST
+
+1. **Intérprete caminante de árbol (*tree-walk*):** recorre el AST en postorden y calcula el resultado directo (como `evaluarAst()` en nuestro interactivo). Es sencillo y excelente para prototipos.
+2. **Bytecode + Máquina Virtual (VM):** traduce el AST a instrucciones compactas independientes del hardware (como Java JVM, Python CPython o la VM de pila de Nand2Tetris). Por ejemplo, `3 + 4 * 2` se vuelve:
+
+```text
+PUSH 3
+PUSH 4
+PUSH 2
+MUL
+ADD
+```
+
+3. **Compilación a código máquina (o JIT):** genera instrucciones nativas del CPU (x86/ARM) con optimizaciones agresivas para máximo rendimiento.
+
+<Clave>Una máquina virtual de pila traduce cualquier AST aritmético mediante un simple recorrido postorden: apila literales y aplica cada operador sobre los dos valores del tope.</Clave>
+
+<Cuidado>Muchos errores en tiempo de ejecución (como división entre cero o índice fuera de rango) no pueden comprobarse siempre solo con tipos estáticos y requieren validación en ejecución.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="5ZmFlxrNaN8" inicio="5:00" fin="13:00"
+       titulo="Introduction to Compiler Design (semántica y generación de código)" canal="Neso Academy (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Usar una variable que nunca fue declarada","Olvidar cerrar un paréntesis","Escribir un carácter ilegal '@'"]} correcta={0}
+          explicacion={["La sintaxis es válida, pero la tabla de símbolos detecta en fase semántica que el nombre no existe.","Un paréntesis abierto es error sintáctico.","Un carácter ilegal es error léxico." ]}>
+  ¿Cuál de los siguientes es un error semántico?
+</Pregunta>
+
+<Pregunta opciones={["PUSH 3, PUSH 4, PUSH 2, MUL, ADD","ADD, MUL, PUSH 3, PUSH 4, PUSH 2","PUSH 3, ADD, PUSH 4, MUL, PUSH 2"]} correcta={0}
+          explicacion={["Corresponde al recorrido postorden `3 4 2 * +`: multiplica 4×2=8 y suma 3+8=11.","Ejecutar ADD antes de apilar operandos dejaría la pila vacía.","ADD al principio no tendría dos operandos en la pila." ]}>
+  ¿Qué secuencia de instrucciones en una máquina virtual de pila calcula `3 + 4 * 2`?
+</Pregunta>
+
+<Pregunta opciones={["Portabilidad del mismo bytecode entre distintos CPUs y sistemas operativos","Evitar por completo el análisis léxico","Eliminar el uso de memoria RAM"]} correcta={0}
+          explicacion={["El mismo bytecode corre en cualquier plataforma que tenga implementada la VM.","Todo compilador a bytecode sigue necesitando lexer y parser.","La VM sigue usando memoria para pila y heap." ]}>
+  ¿Qué ventaja clave aporta compilar a bytecode para una máquina virtual (como JVM o Nand2Tetris VM)?
+</Pregunta>
+
+<Pregunta opciones={["Intérprete caminante de árbol (tree-walk)","Compilador optimizador en ensamblador a mano","Base de datos SQL"]} correcta={0}
+          explicacion={["Evaluar el AST recursivamente es rápido de construir y muy fácil de depurar en un primer intérprete.","Escribir un backend nativo completo es mucho más complejo para empezar.","SQL no ejecuta lenguajes de programación generales." ]}>
+  ¿Qué enfoque conviene más para construir tu primer intérprete funcional de una calculadora con variables?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp34-u7-sem", frente: "¿Qué comprueba el análisis semántico?", reverso: "Declaración de variables, ámbitos válidos y compatibilidad de tipos usando la tabla de símbolos." },
+  { id: "fp34-u7-treewalk", frente: "¿Qué es un intérprete tree-walk?", reverso: "Un intérprete que evalúa el programa recorriendo directamente los nodos del AST." },
+  { id: "fp34-u7-bytecode", frente: "¿Qué es el bytecode?", reverso: "Código intermedio compacto diseñado para ejecutarse en una máquina virtual portátil." },
+  { id: "fp34-u7-vm", frente: "¿Cómo evalúa `3 4 2 * +` una VM de pila?", reverso: "Apila 3, 4 y 2; MUL reemplaza 4 y 2 por 8; ADD reemplaza 3 y 8 por 11." },
+  { id: "fp34-u7-jit", frente: "¿Qué hace un compilador JIT (Just-In-Time)?", reverso: "Compila a código máquina nativo las rutas más ejecutadas durante el tiempo de ejecución." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Robert Nystrom" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://craftinginterpreters.com/">Crafting Interpreters — De tree-walk a máquina virtual de bytecode</Recurso>
+
+<Recurso tipo="curso" proveedor="Nand2Tetris" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.nand2tetris.org/">Nand2Tetris — Proyectos 7, 8 y 11: VM y generación de código</Recurso>
