@@ -1,0 +1,101 @@
+---
+titulo: "Planificación de CPU: FCFS, SJF y Round Robin"
+materia: FP30
+orden: 3
+duracion_min: 35
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Comparar FCFS, SJF y Round Robin en tiempo de espera, tiempo de retorno y capacidad de respuesta."
+  - "Explicar el efecto convoy en FCFS y el compromiso al elegir el quantum en Round Robin."
+  - "Analizar el riesgo de inanición (starvation) en algoritmos con prioridades y cómo evitarlo con envejecimiento."
+fuentes:
+  - titulo: "Operating Systems: Three Easy Pieces (OSTEP)"
+    autor: "Remzi y Andrea Arpaci-Dusseau"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+---
+import { PlanificadorProcesos } from '../../../componentes/interactivos/planificador-procesos/PlanificadorProcesos';
+
+Cuando diez procesos están listos para usar un solo núcleo de CPU, ¿a quién le toca primero? La respuesta cambia drásticamente si buscas terminar trabajos por lotes lo más rápido posible o si quieres que tu teclado responda al instante mientras compilas código.
+
+## Políticas clásicas de planificación
+
+- **FCFS (Primero en llegar, primero en servirse):** simple y sin inanición, pero sufre el **efecto convoy**: si un proceso largo entra primero, todos los procesos cortos detrás esperan demasiado.
+- **SJF (Trabajo más corto primero):** minimiza el tiempo de espera promedio en escenarios no expulsivos, pero requiere conocer (o estimar) la duración de cada ráfaga y puede causar **inanición** a procesos largos si siguen llegando trabajos cortos.
+- **Round Robin (RR):** reparte el CPU en rodajas fijas llamadas **quantum** (`q`). Garantiza excelente **tiempo de respuesta** para tareas interactivas. Si `q` es demasiado grande, se parece a FCFS; si `q` es diminuto, se desperdicia tiempo en demasiados cambios de contexto.
+
+Compara los tres algoritmos en vivo y ajusta el quantum de Round Robin:
+
+<PlanificadorProcesos client:visible />
+
+## Prioridades e inanición
+
+Los planificadores modernos (como las colas multinivel con retroalimentación, **MLFQ**) combinan prioridades con **envejecimiento (*aging*)**: si un proceso de baja prioridad espera demasiado, su prioridad sube gradualmente para garantizar que nunca quede hambriento (*starvation*).
+
+<Video youtube="26QPDBe-NB8" inicio="4:00" fin="13:35" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Cuando varios procesos cortos quedan atascados esperando detrás de un proceso muy largo en FCFS",
+    "Cuando dos procesos comparten memoria",
+    "Cuando se apaga la caché L1",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el efecto convoy dispara el tiempo de espera promedio en FCFS.",
+    "Compartir memoria no es el efecto convoy.",
+    "Es un fenómeno de planificación de CPU, no de caché.",
+  ]}
+>
+  ¿Qué es el efecto convoy en planificación de procesos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El sistema se vuelve idéntico a FCFS",
+    "Aumenta excesivamente la sobrecarga por cambios de contexto frecuentes",
+    "Desaparece la necesidad de memoria RAM",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso ocurre cuando el quantum es demasiado grande, no demasiado pequeño.",
+    "Correcto: el CPU pasa una fracción notable del tiempo cambiando de proceso en lugar de hacer trabajo útil.",
+    "El quantum no elimina el uso de RAM.",
+  ]}
+>
+  ¿Qué problema aparece si el quantum de Round Robin es demasiado pequeño?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aumentar gradualmente la prioridad de los procesos que llevan mucho tiempo esperando (envejecimiento / aging)",
+    "Eliminar las colas de procesos listos",
+    "Bajar todavía más la prioridad de los procesos en espera",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el envejecimiento garantiza que ningún proceso quede bloqueado indefinidamente por inanición.",
+    "Sin colas de listos no habría planificación.",
+    "Bajar su prioridad empeoraría la inanición.",
+  ]}
+>
+  ¿Qué técnica previene la inanición (starvation) en un planificador basado en prioridades?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Cómo se calcula el tiempo de retorno (turnaround) de un proceso?", reverso: "Tiempo de finalización menos tiempo de llegada." },
+  { frente: "¿Cómo se calcula el tiempo de espera de un proceso?", reverso: "Tiempo de retorno menos su tiempo de ráfaga (CPU usado)." },
+  { frente: "¿Qué ventaja principal ofrece Round Robin frente a FCFS?", reverso: "Mejor tiempo de respuesta y equidad para procesos interactivos, evitando el efecto convoy." },
+  { frente: "¿Qué es la inanición (starvation)?", reverso: "Situación donde un proceso listo nunca recibe CPU porque siempre llegan procesos con mayor prioridad o ráfagas más cortas." },
+  { frente: "¿Qué hace el envejecimiento (aging) en planificación?", reverso: "Eleva progresivamente la prioridad de procesos que llevan tiempo esperando para asegurar que se ejecuten." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Libro" proveedor="Universidad de Wisconsin-Madison" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://pages.cs.wisc.edu/~remzi/OSTEP/">
+  OSTEP — Capítulos de Scheduling (Introduction y Multi-Level Feedback Queue).
+</Recurso>

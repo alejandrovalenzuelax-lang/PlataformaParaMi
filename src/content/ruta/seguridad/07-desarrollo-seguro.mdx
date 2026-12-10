@@ -1,0 +1,184 @@
+---
+titulo: "Desarrollo seguro: validación, secretos, dependencias y CSP"
+ruta: seguridad
+orden: 7
+duracion_min: 40
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Validar toda entrada en el servidor con un esquema y una lista de lo permitido.
+  - Manejar secretos sin que lleguen al repositorio ni al navegador, y saber qué hacer si se filtran.
+  - Reducir el riesgo de dependencias y de la CI con lockfile, auditoría, acciones fijadas y permisos mínimos.
+fuentes:
+  - titulo: "A03:2025 Software Supply Chain Failures"
+    autor: "OWASP Top 10"
+    url: "https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/"
+  - titulo: "Input Validation Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+  - titulo: "Secrets Management Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+  - titulo: "Removing sensitive data from a repository"
+    autor: "GitHub Docs"
+    url: "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+  - titulo: "Security hardening for GitHub Actions"
+    autor: "GitHub Docs"
+    url: "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+  - titulo: "npm ci"
+    autor: "npm Docs"
+    url: "https://docs.npmjs.com/cli/v11/commands/npm-ci"
+  - titulo: "Content Security Policy Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+---
+
+{/* VERIFICAR: falta una imagen real para el gancho. */}
+
+Las lecciones 04 a 06 vieron fallas una por una. Esta lección es sobre **hábitos**: lo que haces en cada proyecto para que esas fallas no lleguen a producción. El ejemplo es esta misma plataforma. Su revisión de seguridad (`docs/SEGURIDAD.md`) encontró, por ejemplo, que el workflow de noticias tenía un token con permiso de escritura en el mismo job donde corrían dependencias de terceros. No había un ataque: había una puerta que no hacía falta dejar abierta. Así se ve casi todo el desarrollo seguro.
+
+## 1. Valida en el servidor, con un esquema
+
+Toda entrada que cruza una frontera de confianza (un formulario, una API, un archivo que sube alguien, un feed) se valida **en el servidor**, aunque el navegador ya la haya revisado. La hoja de OWASP pide validar dos cosas:
+
+- **Sintaxis:** el tipo y el formato (un correo, una fecha, un número entero).
+- **Semántica:** que tenga sentido (la fecha de salida después de la de llegada, una cantidad positiva).
+
+Y validar contra una **lista de lo permitido**, no contra una lista de lo prohibido: es imposible enumerar todo lo malo. Una librería de esquemas como Zod lo deja claro y en un solo lugar. Esta plataforma la usa para el contenido, el respaldo que importas y las fuentes de noticias:
+
+```ts
+import { z } from 'zod';
+
+const Reserva = z.strictObject({                // strict: rechaza campos que no esperabas
+  correo: z.email(),
+  personas: z.number().int().min(1).max(12),
+  llegada: z.iso.date(),
+  salida: z.iso.date(),
+}).refine(({ llegada, salida }) => salida > llegada, { message: 'La salida va después de la llegada' });
+
+app.post('/api/reservas', (req, res) => {
+  const resultado = Reserva.safeParse(req.body);
+  if (!resultado.success) return res.status(400).json({ error: 'datos_invalidos' });
+  guardarReserva(resultado.data);               // a partir de aquí, solo datos ya validados
+  res.status(201).end();
+});
+```
+
+<Cuidado>Validar no reemplaza lo que viste en la lección 05: aunque un texto pase el esquema, se sigue mandando a la base como parámetro y se sigue mostrando como texto.</Cuidado>
+
+## 2. Los secretos no viven en el código
+
+Una llave de API, la contraseña de la base de datos o el secreto de las sesiones **nunca** van en el repositorio ni en el código que llega al navegador (todo lo que llega al navegador lo puede leer cualquiera).
+
+- **En tu máquina:** un archivo `.env` que está en `.gitignore`, y un `.env.example` con los nombres de las variables y valores falsos, que sí se sube.
+- **En la CI y el hosting:** los secretos del servicio (en GitHub, *Settings → Secrets → Actions*). Así vive la llave de Gemini de esta plataforma.
+- **Una red de seguridad:** un escáner como gitleaks revisa el historial en cada PR. Esta plataforma lo corre en su CI.
+
+### Si un secreto se filtra
+
+GitHub lo dice en su guía: **primero revoca o rota el secreto**. Borrarlo del historial viene después y no basta, porque alguien pudo copiarlo en el momento en que se publicó (los clones, los forks y los cachés no se borran con tu commit).
+
+<Clave>Un secreto que se subió a Git está comprometido aunque lo borres en el siguiente commit. Se cambia, y después se limpia.</Clave>
+
+## 3. Tus dependencias son tu código
+
+Cuando instalas un paquete, corres código de otra persona con tus permisos. OWASP le da a esto su propia categoría en 2025: **A03, fallas en la cadena de suministro**. Lo que reduce el riesgo:
+
+| Práctica | Qué hace |
+|---|---|
+| `package-lock.json` en el repo y `npm ci` en la CI | Instala exactamente las versiones del lockfile; según npm, falla si no coincide con `package.json` en vez de cambiarlo |
+| `npm audit` | Revisa las versiones instaladas contra avisos de seguridad conocidos |
+| Dependabot | Abre PRs para actualizar lo vulnerable o lo viejo |
+| `npm ci --ignore-scripts` | No corre los scripts de instalación de los paquetes, cuando no los necesitas |
+| Pocas dependencias | Cada una que no instalas es una que no te pueden comprometer |
+
+Lo mismo vale para la CI. Las acciones de GitHub se pueden **fijar por el SHA completo de un commit** (GitHub lo recomienda en su guía de endurecimiento) en lugar de una etiqueta como `@v6`, que su dueño puede mover:
+
+```yaml
+permissions: {}                     # nada por omisión
+
+jobs:
+  pruebas:
+    permissions:
+      contents: read                # solo lo que este job necesita
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false  # el token no se queda en .git/config
+```
+
+Y la lección del workflow de noticias: **separa el paso que tiene permisos del paso que corre código ajeno**. Ahora un job descarga y procesa las noticias con permiso de solo lectura; otro, sin instalar nada, revisa el resultado y hace el commit.
+
+## 4. La CSP y los encabezados: la última red
+
+Aunque todo lo anterior falle, el navegador todavía puede frenar un ataque si el sitio le dice qué está permitido. Esta plataforma manda una **Content Security Policy** con estas ideas:
+
+- Solo corren scripts propios cuyo **hash** está en la política. Nada de `unsafe-inline` ni `unsafe-eval`.
+- `frame-ancestors 'none'`: ninguna otra página la puede meter en un `iframe` (evita el *clickjacking*).
+- El editor web de FP26 corre el código en un `iframe` con `sandbox` y con su propia CSP, sin acceso a la red.
+- Una prueba (`pruebas/e2e/csp.spec.ts`) abre cada página con la CSP de producción y falla si el navegador bloquea algo. Así la política no se rompe en silencio.
+
+Si tu sitio ya existe, el encabezado `Content-Security-Policy-Report-Only` manda la política sin aplicarla: el navegador solo reporta en la consola lo que habría bloqueado. Sirve para ver qué se rompería antes de activarla.
+
+## Videos de apoyo
+
+<Video youtube="N-pg_47s5Ok" inicio="0:00" fin="19:25" titulo="How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories" canal="NDSS Symposium (inglés)" />
+
+<Video youtube="bnddDz6y-ow" inicio="0:00" fin="34:55" titulo="npm install && pray: Defending Your Stack from Code You Didn't Write" canal="GitNation, Jo Franchetti (inglés)" />
+
+## Practica en un proyecto tuyo
+
+1. Corre gitleaks sobre el historial de un repo tuyo (o revisa que tu CI ya lo haga). Si encuentra algo real, rótalo antes de cualquier otra cosa.
+2. Corre `npm audit --omit=dev` y lee cada aviso: ¿la función vulnerable se usa en producción o solo al compilar?
+3. Escribe el esquema Zod de una ruta de tu API, con `strictObject` y una regla semántica, y una prueba que mande un campo de más y espere `400`.
+4. Revisa los workflows de tu repo: ¿tienen `permissions: {}` arriba y solo lo necesario en cada job? ¿Las acciones van fijadas por SHA?
+5. Agrega una CSP en modo `Report-Only` a un sitio tuyo y mira en la consola qué reporta.
+
+## Pruébalo
+
+<Pregunta opciones={["Solo en el navegador, para que sea rápido", "En el servidor, aunque el navegador ya lo haya revisado", "En la base de datos, con una restricción"]} correcta={1}
+          explicacion={["Cualquiera puede mandar la petición sin pasar por tu navegador.", "Correcto: el servidor es la frontera que controlas. Validar en el navegador solo mejora la experiencia.", "Las restricciones ayudan como última barrera, pero la validación va antes, en el servidor."]}>
+  ¿Dónde se valida la entrada de un formulario?
+</Pregunta>
+
+<Pregunta opciones={["Borrar el archivo y hacer otro commit", "Revocar o rotar la llave, y después limpiar el historial", "Hacer privado el repositorio"]} correcta={1}
+          explicacion={["La llave sigue en el historial y en cualquier copia que alguien ya haya hecho.", "Correcto: es lo primero que pide GitHub; limpiar el historial viene después.", "Hacerlo privado no deshace lo que alguien ya copió."]}>
+  Subiste por error una llave de API a un repositorio público. ¿Qué haces primero?
+</Pregunta>
+
+<Pregunta opciones={["Una etiqueta como @v6", "El SHA completo de un commit", "La rama main de la acción"]} correcta={1}
+          explicacion={["Su dueño puede mover la etiqueta a otro commit.", "Correcto: un SHA siempre apunta al mismo código.", "La rama cambia con cada commit que hagan."]}>
+  ¿Con qué se fija una acción de GitHub para que no cambie sin que te enteres?
+</Pregunta>
+
+<Pregunta opciones={["Porque es más rápido", "Porque instala exactamente el lockfile y falla si no coincide con package.json", "Porque no descarga nada"]} correcta={1}
+          explicacion={["Suele ser más rápido, pero no es la razón de seguridad.", "Correcto: la CI instala lo mismo que ya revisaste, sin actualizar nada por su cuenta.", "Sí descarga, pero solo lo que dice el lockfile."]}>
+  ¿Por qué se usa `npm ci` en la CI y no `npm install`?
+</Pregunta>
+
+<Pregunta opciones={["Con unsafe-inline, para no romper nada", "Con scripts por hash y sin unsafe-inline", "Sin CSP, si ya codificas la salida"]} correcta={1}
+          explicacion={["unsafe-inline deja correr scripts inyectados: la CSP ya no protege contra XSS.", "Correcto: solo corren los scripts que tú pusiste.", "La codificación es la defensa principal; la CSP es la red cuando algo falla."]}>
+  ¿Cómo se ve una CSP que sí ayuda contra el XSS?
+</Pregunta>
+
+<Tarjetas items={[
+  { id: "dev-validar-servidor", frente: "Dónde se valida la entrada", reverso: "En el servidor, con un esquema y una lista de lo permitido, aunque el navegador ya la haya revisado." },
+  { id: "dev-sintaxis-semantica", frente: "Validación sintáctica y semántica", reverso: "Sintáctica: tipo y formato. Semántica: que tenga sentido (salida después de llegada)." },
+  { id: "dev-env", frente: ".env y .env.example", reverso: ".env con los secretos reales en .gitignore; .env.example con nombres y valores falsos en el repo." },
+  { id: "dev-secreto-filtrado", frente: "Secreto subido a Git", reverso: "Primero se revoca o rota; después se limpia el historial." },
+  { id: "dev-a03", frente: "A03:2025", reverso: "Fallas en la cadena de suministro: dependencias, herramientas y servicios de terceros." },
+  { id: "dev-npm-ci", frente: "npm ci", reverso: "Instala exactamente el lockfile y falla si no coincide con package.json." },
+  { id: "dev-sha", frente: "Fijar una acción de GitHub", reverso: "Por el SHA completo de un commit; una etiqueta se puede mover." },
+  { id: "dev-permisos-ci", frente: "Permisos en un workflow", reverso: "permissions: {} arriba y solo lo necesario en cada job; persist-credentials: false en el checkout." },
+  { id: "dev-separar", frente: "Token con escritura y código de terceros", reverso: "En jobs separados: el que instala dependencias no tiene permiso de escritura." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="documentación" proveedor="OWASP Cheat Sheet Series" gratis={true} certificado="sin certificado" duracion="30 minutos" idioma="inglés" url="https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html">NPM Security Cheat Sheet</Recurso>
+
+<Recurso tipo="documentación" proveedor="GitHub Docs" gratis={true} certificado="sin certificado" duracion="45 minutos" idioma="inglés" url="https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions">Security hardening for GitHub Actions</Recurso>
+
+<Recurso tipo="herramienta" proveedor="Gitleaks" gratis={true} certificado="sin certificado" duracion="20 minutos" idioma="inglés" url="https://github.com/gitleaks/gitleaks">Gitleaks</Recurso>
+
+<Recurso tipo="documentación" proveedor="Zod" gratis={true} certificado="sin certificado" duracion="30 minutos" idioma="inglés" url="https://zod.dev/">Zod</Recurso>

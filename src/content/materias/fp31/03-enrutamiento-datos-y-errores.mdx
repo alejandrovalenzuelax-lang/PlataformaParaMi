@@ -1,0 +1,103 @@
+---
+titulo: "Enrutamiento, carga de datos y manejo de errores"
+materia: FP31
+orden: 3
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diseñar rutas estáticas y dinámicas basadas en archivos como src/pages/materias/[materia]/index.astro."
+  - "Manejar explícitamente los cuatro estados de datos: cargando, éxito, vacío y error."
+  - "Validar datos externos con Zod antes de pintarlos en la interfaz."
+fuentes:
+  - titulo: "Astro · Getting Started"
+    autor: "Equipo de Astro"
+    url: https://docs.astro.build/en/getting-started/
+---
+
+Una aplicación real no vive en una sola URL ni recibe siempre respuestas perfectas del servidor. Organizar bien sus **rutas** y diseñar sus **estados de carga y error** marca la diferencia entre un prototipo frágil y un producto confiable.
+
+## Enrutamiento basado en archivos
+
+Tanto Astro como Next.js mapean directamente el sistema de archivos a URLs:
+
+- `src/pages/materias/index.astro` → `/materias/`
+- `src/pages/materias/[materia]/index.astro` → `/materias/fa06/`, `/materias/fp31/`, …
+- `src/pages/materias/[...slug].astro` → captura rutas anidadas dinámicamente usando `getStaticPaths()` en SSG o parámetros de petición en SSR.
+
+## Los cuatro estados que toda pantalla con datos debe cubrir
+
+Cuando lees datos de una API o de IndexedDB, nunca asumas que el arreglo llegará lleno al instante:
+
+1. **Cargando:** mensaje o esqueleto claro sin saltos bruscos de diseño.
+2. **Vacío:** mensaje útil que diga qué hacer («Aún no tienes apuntes guardados»).
+3. **Error:** aviso honesto en español con opción de reintentar, sin exponer trazas técnicas crudas.
+4. **Éxito:** el contenido esperado, ya validado con un esquema (como **Zod** en `src/lib/esquemas.ts` y `src/lib/respaldo.ts`).
+
+<Video youtube="dsTXcSeAZq8" inicio="0:00" fin="2:30" titulo="Astro in 100 Seconds" canal="Fireship (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Un archivo que solo se abre en modo oscuro",
+    "Una ruta dinámica cuyo segmento [materia] cambia según el parámetro generado por getStaticPaths o la URL",
+    "Un archivo temporal que se borra al compilar",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los corchetes no tienen relación con temas visuales.",
+    "Correcto: permite generar `/materias/fp27/`, `/materias/fp31/`, etc. desde una sola plantilla.",
+    "Es el archivo fuente principal que genera todas esas rutas.",
+  ]}
+>
+  ¿Qué representa el archivo `src/pages/materias/[materia]/index.astro` en Astro?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cargando, vacío, error y éxito",
+    "Solo éxito",
+    "Únicamente error 500 y pantalla en blanco",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: diseñar los cuatro estados evita pantallas congeladas o confusas ante redes lentas o bases vacías.",
+    "Asumir siempre éxito rompe la experiencia al primer fallo de red o cuando un usuario nuevo entra por primera vez.",
+    "Nunca debe dejarse al usuario frente a una pantalla en blanco.",
+  ]}
+>
+  ¿Qué cuatro estados de interfaz debe contemplar cualquier vista que carga datos asíncronos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque TypeScript desaparece en tiempo de ejecución y Zod verifica que el JSON real cumpla el contrato esperado",
+    "Porque Zod reemplaza a HTML",
+    "Porque el navegador no soporta JSON.parse",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: TypeScript valida en compilación; Zod protege las fronteras en ejecución contra datos corruptos o inesperados.",
+    "Zod es una librería de validación de datos, no de marcado.",
+    "JSON.parse existe de forma nativa, pero devuelve unknown sin validar estructura.",
+  ]}
+>
+  ¿Por qué conviene validar datos externos o respaldos con Zod aunque el proyecto use TypeScript?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué hace getStaticPaths() en Astro?", reverso: "Declara en tiempo de compilación la lista de parámetros y props para generar todas las páginas de una ruta dinámica." },
+  { frente: "¿Cuáles son los cuatro estados básicos al cargar datos?", reverso: "Cargando, éxito, vacío y error." },
+  { frente: "¿Por qué validar con Zod en las fronteras de la app?", reverso: "Porque los tipos de TypeScript se borran al compilar y los datos externos pueden llegar incompletos o mal formados." },
+  { frente: "¿Qué debe ocurrir al desmontar un componente mientras una petición asíncrona sigue pendiente?", reverso: "Cancelar con AbortController o ignorar la actualización de estado con una bandera de limpieza." },
+  { frente: "¿Qué ventaja tiene el enrutamiento basado en archivos?", reverso: "Hace evidente la estructura de URLs del proyecto mirando directamente la carpeta src/pages/." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de Astro" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://docs.astro.build/en/getting-started/">
+  Astro Documentation — Explora Routing, Content Collections y Data Fetching.
+</Recurso>

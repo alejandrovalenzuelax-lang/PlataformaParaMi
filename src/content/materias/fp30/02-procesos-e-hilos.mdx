@@ -1,0 +1,109 @@
+---
+titulo: "Procesos, hilos y cambio de contexto"
+materia: FP30
+orden: 2
+duracion_min: 35
+nivel: basico
+estado: borrador
+objetivos:
+  - "Trazar el ciclo de vida de un proceso (listo, en ejecución, bloqueado) y el costo del cambio de contexto."
+  - "Explicar cómo Unix crea y reemplaza procesos mediante fork() y exec()."
+  - "Comparar procesos frente a hilos según aislamiento, memoria compartida y costo de creación."
+fuentes:
+  - titulo: "Operating Systems: Three Easy Pieces (OSTEP)"
+    autor: "Remzi y Andrea Arpaci-Dusseau"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+---
+
+Un archivo ejecutable guardado en disco es solo una receta quieta. Cuando lo lanzas, el sistema operativo crea un **proceso**: memoria asignada, registros, pila de llamadas, archivos abiertos y un identificador único (`PID`).
+
+## Estados de un proceso y cambio de contexto
+
+En cada instante, un proceso suele estar en uno de tres estados principales:
+
+- **En ejecución (*running*):** sus instrucciones corren ahora mismo en un núcleo del CPU.
+- **Listo (*ready*):** puede correr, pero espera su turno en la cola del planificador.
+- **Bloqueado (*blocked*):** espera un evento externo (lectura de disco, respuesta de red, entrada de teclado) y no consume CPU mientras tanto.
+
+Para pasar de un proceso A a un proceso B, el núcleo realiza un **cambio de contexto (*context switch*)**: guarda los registros y el contador de programa de A en su bloque de control (PCB) y carga los de B.
+
+## Creación de procesos en Unix: `fork()` y `exec()`
+
+Unix separa la creación de procesos en dos llamadas simples:
+
+1. `fork()` duplica el proceso actual creando un proceso hijo casi idéntico.
+2. `exec()` reemplaza la imagen del proceso hijo por otro programa distinto (por ejemplo, `ls` o `python3`).
+
+Separarlos permite que el *shell* redirija entrada/salida (`>` o `|`) entre el `fork()` y el `exec()` sin complicar el núcleo.
+
+## Hilos (*threads*)
+
+Un **hilo** vive dentro de un proceso y comparte su código, montículo (*heap*) y archivos abiertos, pero tiene su propia pila (*stack*) y registros. Crear y cambiar entre hilos es más barato que entre procesos, pero exige disciplina de sincronización para no corromper la memoria compartida.
+
+<Video youtube="pVzRTmdd9j0" inicio="0:00" fin="5:30" titulo="What is an Operating System as Fast As Possible" canal="Techquickie (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "En ejecución",
+    "Bloqueado (esperando E/S)",
+    "Terminado",
+  ]}
+  correcta={1}
+  explicacion={[
+    "No tiene sentido ocupar el CPU dando vueltas mientras el disco busca el bloque.",
+    "Correcto: el SO marca al proceso como bloqueado y aprovecha el CPU para ejecutar otro proceso listo.",
+    "El proceso volverá a estado listo en cuanto termine la lectura.",
+  ]}
+>
+  Un proceso solicita leer un archivo grande del disco. ¿A qué estado pasa mientras espera los datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "fork() compila código C y exec() lo borra",
+    "fork() clona el proceso actual y exec() reemplaza su programa por otro ejecutable",
+    "Ambos cierran el sistema operativo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ninguna de las dos compila código.",
+    "Correcto: ese diseño de dos pasos permite al shell configurar tuberías y redirecciones antes de lanzar el nuevo programa.",
+    "Son llamadas de creación y ejecución de procesos, no de apagado.",
+  ]}
+>
+  ¿Qué hace el par de llamadas al sistema fork() y exec() en Unix/Linux?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Guardar el estado de registros del proceso saliente y restaurar el del entrante",
+    "Formatear la memoria RAM completa",
+    "Reiniciar la tarjeta de red",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: así cada proceso retoma su ejecución exactamente donde se quedó.",
+    "La memoria de los procesos se conserva en sus tablas de páginas.",
+    "La red no se reinicia durante un cambio de contexto.",
+  ]}
+>
+  ¿Qué ocurre durante un cambio de contexto (context switch)?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Cuáles son los tres estados clásicos de un proceso?", reverso: "Listo (ready), En ejecución (running) y Bloqueado (blocked)." },
+  { frente: "¿Qué es el PCB (Process Control Block)?", reverso: "Estructura del núcleo que guarda PID, estado, registros, tabla de páginas y archivos abiertos de un proceso." },
+  { frente: "¿Para qué sirve separar fork() de exec() en Unix?", reverso: "Permite modificar descriptores de archivo (tuberías y redirecciones) en el hijo antes de cargar el nuevo programa." },
+  { frente: "¿Qué tiene propio cada hilo dentro de un proceso?", reverso: "Su propio contador de programa, registros y pila (stack); comparte el heap y los archivos abiertos." },
+  { frente: "¿Por qué cambiar de contexto demasiado seguido degrada el rendimiento?", reverso: "Porque el CPU gasta ciclos guardando/cargando estado y pierde localidad en la caché." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Libro" proveedor="Universidad de Wisconsin-Madison" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://pages.cs.wisc.edu/~remzi/OSTEP/">
+  OSTEP — Capítulos sobre Process API (`fork`/`exec`/`wait`) y Threads.
+</Recurso>

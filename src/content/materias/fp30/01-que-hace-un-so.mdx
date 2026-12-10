@@ -1,0 +1,100 @@
+---
+titulo: "Qué hace un sistema operativo: núcleo y llamadas al sistema"
+materia: FP30
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar los tres papeles fundamentales del sistema operativo: virtualización, concurrencia y persistencia."
+  - "Distinguir entre modo usuario y modo núcleo (kernel) y cómo protegen al hardware."
+  - "Describir cómo una llamada al sistema (syscall) transfiere el control al núcleo de forma segura."
+fuentes:
+  - titulo: "Operating Systems: Three Easy Pieces (OSTEP)"
+    autor: "Remzi y Andrea Arpaci-Dusseau"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+---
+
+Si cualquier programa que descargas de internet pudiera escribir directamente en cualquier sector del disco o leer la memoria de tu navegador, la computadora sería inutilizable y totalmente insegura. El **sistema operativo (SO)** es el árbitro que virtualiza el hardware y reparte recursos de forma aislada y justa.
+
+## Virtualización, concurrencia y persistencia
+
+El libro clásico *OSTEP* resume todo lo que hace un sistema operativo en tres grandes problemas:
+
+1. **Virtualización:** tomar un CPU físico y una RAM física y hacer que decenas de programas crean que tienen su propio procesador y su propia memoria privada.
+2. **Concurrencia:** coordinar programas e hilos que corren a la vez sin corromper datos compartidos.
+3. **Persistencia:** guardar información de forma duradera y recuperable en discos SSD/HDD mediante sistemas de archivos.
+
+## Modo usuario, modo núcleo y *syscalls*
+
+El procesador moderno tiene al menos dos niveles de privilegio: **modo usuario** (donde corren tus programas, navegadores y editores, sin acceso directo a hardware) y **modo núcleo (*kernel*)** (donde corre el SO con control total).
+
+Cuando tu programa necesita abrir un archivo o enviar datos por red, ejecuta una instrucción especial de trampa (*trap*) conocida como **llamada al sistema (*syscall*)** como `open()`, `read()`, `write()` o `fork()`. El CPU cambia al modo núcleo, el SO valida permisos, realiza la operación y devuelve el control al modo usuario.
+
+<Video youtube="26QPDBe-NB8" inicio="0:00" fin="13:35" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Para hacer más lentos los juegos",
+    "Para impedir que programas ordinarios accedan directamente al hardware o a la memoria de otros procesos",
+    "Porque el CPU no puede ejecutar instrucciones de suma en modo usuario",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La separación busca protección y estabilidad, no lentitud.",
+    "Correcto: solo el núcleo valida permisos y ejecuta instrucciones privilegiadas de E/S y memoria.",
+    "El modo usuario ejecuta toda la lógica normal (sumas, ciclos, funciones) a velocidad nativa.",
+  ]}
+>
+  ¿Por qué los procesadores separan modo usuario y modo núcleo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Una función matemática de la biblioteca estándar",
+    "Una petición controlada mediante la cual un proceso en modo usuario solicita un servicio privilegiado al núcleo",
+    "Un reinicio completo de la computadora",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Una función matemática corre por completo en modo usuario sin llamar al núcleo.",
+    "Correcto: ejemplos clásicos son open, read, write, fork y exec.",
+    "Las llamadas al sistema ocurren miles de veces por segundo sin reiniciar nada.",
+  ]}
+>
+  ¿Qué es una llamada al sistema (syscall)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Virtualización, concurrencia y persistencia",
+    "HTML, CSS y JavaScript",
+    "Compilación, tipado y diseño gráfico",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: son los tres pilares con los que OSTEP organiza el estudio de los sistemas operativos.",
+    "Esas son tecnologías del navegador web.",
+    "Esas corresponden a lenguajes de programación y diseño.",
+  ]}
+>
+  ¿Cuáles son los tres grandes problemas que resuelve un sistema operativo según OSTEP?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es el núcleo (kernel) de un sistema operativo?", reverso: "La parte central del SO que corre en modo privilegiado y administra CPU, memoria, dispositivos y permisos." },
+  { frente: "¿Qué ocurre al ejecutar una llamada al sistema (syscall)?", reverso: "El CPU cambia de modo usuario a modo núcleo mediante una trampa (trap), el SO valida y ejecuta el servicio y regresa al usuario." },
+  { frente: "¿Qué significa que el SO virtualiza el CPU?", reverso: "Alterna rápidamente entre procesos para dar a cada uno la ilusión de tener su propio procesador dedicado." },
+  { frente: "¿Por qué la persistencia requiere más cuidado que la RAM?", reverso: "Porque los discos conservan datos tras apagar la máquina y deben mantener consistencia incluso ante cortes de luz." },
+  { frente: "¿Qué pasa si un programa en modo usuario intenta ejecutar una instrucción privilegiada?", reverso: "El hardware dispara una excepción y el núcleo suele terminar el proceso para proteger al sistema." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Libro" proveedor="Universidad de Wisconsin-Madison" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://pages.cs.wisc.edu/~remzi/OSTEP/">
+  Operating Systems: Three Easy Pieces (OSTEP) — Libro gratuito de referencia mundial sobre sistemas operativos.
+</Recurso>

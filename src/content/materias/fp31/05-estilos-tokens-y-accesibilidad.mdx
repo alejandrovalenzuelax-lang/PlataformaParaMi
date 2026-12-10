@@ -1,0 +1,101 @@
+---
+titulo: "Estilos, sistemas de diseño y accesibilidad con Tailwind"
+materia: FP31
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Conectar variables CSS semánticas (tokens.css) con utilidades de Tailwind para soportar tema claro y oscuro sin duplicar colores."
+  - "Construir interfaces compatibles con CSP estricta evitando atributos style en línea."
+  - "Verificar accesibilidad real: contraste AA, áreas táctiles de 44 px, foco visible y preferencia de movimiento reducido."
+fuentes:
+  - titulo: "Tailwind CSS · Styling with Utility Classes"
+    autor: "Tailwind Labs"
+    url: https://tailwindcss.com/docs/styling-with-utility-classes
+  - titulo: "Learn Accessibility"
+    autor: "web.dev (Google)"
+    url: https://web.dev/learn/accessibility
+---
+
+Pintar un botón con `#2563eb` en quince archivos distintos parece rápido el lunes, hasta que el viernes agregas modo oscuro y tienes que perseguir cincuenta colores hexadecimales dispersos. Un **sistema de diseño basado en tokens** resuelve eso de raíz.
+
+## Tokens semánticos sobre Tailwind
+
+En PlataformaParaMi, todos los colores, bordes y tamaños viven en un solo lugar: `src/estilos/tokens.css` (`--color-fondo`, `--color-superficie`, `--color-texto`, `--color-acento`, `--color-borde`). Los componentes jamás escriben códigos hexadecimales ni `style={{ ... }}`; usan clases semánticas (`bg-superficie`, `border-borde`, `text-acento`, `min-h-toque`). Al cambiar entre tema claro y oscuro, solo cambian los valores de los tokens y **todo el sitio se adapta sin tocar un solo componente**.
+
+## Accesibilidad y movimiento responsable
+
+Un buen sistema de diseño hornea la accesibilidad desde el inicio:
+
+- **Contraste AA:** mínimo `4.5:1` en texto normal en ambos temas.
+- **Teclado y regiones con scroll:** todo control interactivo es un `<button>` o `<a>` nativo con foco visible; cualquier tabla con `overflow-x-auto` lleva `tabIndex={0}` y `role="region"` con etiqueta accesible.
+- **Movimiento reducido:** animar únicamente `transform` y `opacity`, y desactivar transiciones cuando el usuario activa `prefers-reduced-motion` o el ajuste manual (`usarReducirMovimiento()`).
+
+<Video youtube="mr15Xzb1Ook" inicio="0:00" fin="2:20" titulo="Tailwind in 100 Seconds" canal="Fireship (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Escribir el mismo código hexadecimal en cada componente para ser explícito",
+    "Definir tokens semánticos en CSS (--color-superficie, --color-acento) y referenciarlos mediante clases en todos los componentes",
+    "Usar atributos style en línea en cada elemento HTML",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Duplicar hexadecimales rompe la coherencia visual y vuelve doloroso mantener tema claro y oscuro.",
+    "Correcto: centraliza la paleta, facilita el modo oscuro y cumple con una CSP estricta.",
+    "Los atributos style en línea rompen la CSP sin unsafe-inline y dificultan mantener el diseño.",
+  ]}
+>
+  ¿Cuál es la mejor forma de manejar colores y temas claro/oscuro en una aplicación con Tailwind?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "width y height",
+    "transform y opacity",
+    "margin y top",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Animar width y height obliga al navegador a recalcular el layout en cada cuadro.",
+    "Correcto: transform y opacity se componen directo en la GPU a 60 fps sin provocar reflow.",
+    "Animar margin o top dispara recálculos costosos de diseño.",
+  ]}
+>
+  ¿Qué dos propiedades CSS conviene animar para mantener fluidez sin forzar recálculos de layout?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ocultar el anillo de foco con outline: none",
+    "Mantener un indicador de foco visible, áreas táctiles de al menos 44 px y soporte de prefers-reduced-motion",
+    "Usar solo color rojo o verde para indicar errores sin texto",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Quitar el foco deja perdidas a las personas que navegan con teclado.",
+    "Correcto: garantiza operabilidad con teclado, móvil y comodidad para usuarios sensibles al movimiento.",
+    "El color nunca debe ser el único medio para comunicar información.",
+  ]}
+>
+  ¿Qué combinación respeta los fundamentos de accesibilidad en componentes de interfaz?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es un token de diseño semántico?", reverso: "Una variable nombrada por su papel (--color-superficie, --color-acento) en vez de su color literal, para cambiar de tema fácilmente." },
+  { frente: "¿Por qué PlataformaParaMi prohíbe style={{ ... }} en React?", reverso: "Porque los estilos en línea violan una Content-Security-Policy estricta sin unsafe-inline." },
+  { frente: "¿Qué propiedades CSS deben animarse para evitar tirones?", reverso: "Únicamente transform y opacity, respetando prefers-reduced-motion." },
+  { frente: "¿Por qué un contenedor overflow-x-auto necesita tabIndex={0} y role=\"region\"?", reverso: "Para que quienes navegan solo con teclado puedan enfocar la tabla y desplazarse horizontalmente." },
+  { frente: "¿Qué contraste mínimo exige WCAG AA para texto normal?", reverso: "Al menos 4.5:1 entre el color de texto y su fondo." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Tailwind Labs" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://tailwindcss.com/docs/styling-with-utility-classes">
+  Tailwind CSS — Documentación oficial sobre utilidades, variables de tema y diseño adaptable.
+</Recurso>

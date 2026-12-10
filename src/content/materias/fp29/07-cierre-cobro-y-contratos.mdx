@@ -1,0 +1,100 @@
+---
+titulo: "Cierre de proyecto, cobro y contratos con clientes"
+materia: FP29
+orden: 7
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Ejecutar un cierre formal con acta de entrega, transferencia de accesos, documentación y lecciones aprendidas."
+  - "Estructurar cobros por hitos (anticipo, avance y cierre) y cláusulas básicas para trabajar con clientes."
+  - "Diferenciar garantía de corrección de defectos frente a mantenimiento evolutivo y nuevas funciones."
+fuentes:
+  - titulo: "Manifiesto por el Desarrollo Ágil de Software"
+    autor: "Agile Alliance"
+    url: https://agilemanifesto.org/iso/es/manifesto.html
+---
+
+Terminar de programar no significa que el proyecto esté cerrado. Si entregas un sitio web a un negocio local sin acuerdo escrito de alcance, sin pagos por hitos ni acta de aceptación, es muy común terminar dando soporte infinito gratis meses después.
+
+## Contratos sencillos y cobro por hitos
+
+Antes de iniciar cualquier proyecto pagado (incluso tu primer sitio web de etapa 1 para un negocio local), acuerda por escrito cinco puntos básicos:
+
+1. **Alcance exacto y exclusiones:** qué páginas, integraciones y rondas de revisión incluye el precio.
+2. **Pagos por hitos:** por ejemplo, **40–50 % de anticipo** para arrancar, **30 %** al aprobar el prototipo o versión de pruebas y **20–30 %** contra entrega final (antes de transferir el repositorio o publicar en el dominio definitivo).
+3. **Propiedad intelectual:** el cliente recibe los derechos del código una vez liquidado el pago total; tus librerías genéricas previas siguen siendo tuyas.
+4. **Garantía frente a mantenimiento:** ofrece una ventana clara (por ejemplo, 15 o 30 días) para corregir defectos del alcance original; cualquier función nueva o cambio posterior se cotiza aparte o en una póliza mensual.
+5. **Tiempos de respuesta del cliente:** si el cliente tarda tres semanas en entregar textos o fotos, la fecha de entrega se recorre automáticamente.
+
+## Cierre formal y lecciones aprendidas
+
+Al concluir: entrega manual breve de uso, credenciales bajo cuentas propiedad del cliente (dominio, hosting), firma de aceptación y una nota interna de **lecciones aprendidas** (qué estimaste mal, qué funcionó bien y qué plantilla reutilizarás en el siguiente cliente).
+
+<Video youtube="9TycLR0TqFA" inicio="4:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Cobrar el 100 % hasta dos meses después de entregar el código",
+    "Dividir el cobro en hitos (anticipo al iniciar, avance intermedio y saldo contra entrega)",
+    "No hablar de precio hasta terminar el proyecto",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Asumes todo el riesgo de impago o cancelación unilateral del cliente.",
+    "Correcto: protege el flujo de efectivo y alinea el compromiso de ambas partes durante todo el proyecto.",
+    "Trabajar sin precio acordado casi siempre termina en conflicto.",
+  ]}
+>
+  ¿Qué esquema de cobro protege mejor tanto al desarrollador como al cliente en un proyecto a medida?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "La garantía cubre defectos del alcance acordado durante un periodo definido; el mantenimiento evolutivo cubre nuevas funciones o cambios futuros",
+    "La garantía obliga a programar funciones nuevas gratis de por vida",
+    "No existe diferencia entre ambos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: dejarlo escrito desde el contrato evita malentendidos al cerrar el proyecto.",
+    "Eso volvería insostenible cualquier proyecto profesional.",
+    "Distinguirlos es clave para construir relaciones sanas y duraderas con clientes.",
+  ]}
+>
+  ¿Cómo se diferencia la garantía de entrega del mantenimiento evolutivo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Registrar qué funcionó, qué se desvió en tiempo y qué mejorarás en la próxima estimación",
+    "Borrar el repositorio apenas pague el cliente",
+    "Ocultar los errores que ocurrieron durante el proyecto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las lecciones aprendidas convierten la experiencia en mejores estimaciones y procesos futuros.",
+    "Conservar respaldos y documentación evita problemas si el cliente te contrata para la fase 2.",
+    "Analizar desviaciones con honestidad es lo que hace mejorar al equipo.",
+  ]}
+>
+  ¿Qué aporta el ejercicio de lecciones aprendidas al cerrar un proyecto?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Por qué se cobra un anticipo antes de iniciar un proyecto?", reverso: "Confirma el compromiso del cliente, financia el arranque y reduce el riesgo de cancelación sin pago." },
+  { frente: "¿Qué debe incluir el acta o correo de cierre formal?", reverso: "Confirmación de entregables recibidos, credenciales transferidas, fin del alcance y periodo de garantía." },
+  { frente: "¿A nombre de quién deben quedar el dominio y el hosting de un cliente?", reverso: "A nombre y cuenta del cliente, para evitar dependencias riesgosas o conflictos legales futuros." },
+  { frente: "¿Qué cláusula protege tu calendario si el cliente se atrasa entregando contenido?", reverso: "Establecer que la fecha de entrega depende de recibir insumos y aprobaciones en los plazos acordados." },
+  { frente: "¿Qué diferencia a la garantía del mantenimiento evolutivo?", reverso: "Garantía corrige defectos del alcance original; mantenimiento evolutivo cotiza mejoras, cambios y soporte continuo." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Lectura" proveedor="Agile Alliance" gratis={true} certificado="sin certificado" duracion="10 min" idioma="español" url="https://agilemanifesto.org/iso/es/manifesto.html">
+  Manifiesto por el Desarrollo Ágil de Software — Principios de colaboración transparente con clientes.
+</Recurso>

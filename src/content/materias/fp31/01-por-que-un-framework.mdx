@@ -1,0 +1,99 @@
+---
+titulo: "Por qué usar un framework web: componentes, estado y renderizado"
+materia: FP31
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Explicar qué problemas resuelven los frameworks modernos frente a manipular el DOM manualmente."
+  - "Comprender el modelo declarativo interfaz = f(estado) y la composición mediante componentes."
+  - "Comparar renderizado en cliente (CSR), en servidor (SSR) y generación estática (SSG)."
+fuentes:
+  - titulo: "React · Learn"
+    autor: "Equipo de React"
+    url: https://react.dev/learn
+---
+
+En una página pequeña con dos botones, `document.querySelector` y `addEventListener` bastan. Pero cuando una interfaz tiene filtros, listas que cambian, estados de error y decenas de pantallas que comparten encabezado, actualizar el DOM a mano se vuelve una fuente constante de desincronización.
+
+## Componentes y vista declarativa
+
+Un framework de componentes invierte el modelo: en lugar de dar instrucciones imperativas paso a paso («busca este `<span>`, cambia su texto, quita esta clase»), describes **qué debe verse para cada estado**. Cuando el estado cambia, el framework calcula la diferencia y actualiza solo lo necesario del DOM.
+
+- **Componente:** pieza reutilizable con entradas (`props`) y opcionalmente estado local.
+- **Estado:** los datos mínimos que cambian con el tiempo por interacción del usuario o respuestas de red.
+
+## Dónde se genera el HTML
+
+1. **CSR (Cliente):** el servidor manda un HTML casi vacío y JavaScript dibuja toda la pantalla en el navegador.
+2. **SSR (Servidor):** el servidor genera HTML listo en cada petición HTTP.
+3. **SSG (Estático):** el HTML se pregenera en tiempo de compilación (*build*), ideal para sitios educativos como **PlataformaParaMi**.
+
+<Video youtube="Tn6-PIqc4UM" inicio="0:00" fin="2:20" titulo="React in 100 Seconds" canal="Fireship (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Describes qué interfaz corresponde a cada estado y el framework sincroniza el DOM cuando el estado cambia",
+    "Debes manipular manualmente cada nodo HTML con innerHTML después de cada clic",
+    "No se utiliza HTML en el navegador",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el modelo declarativo reduce desincronizaciones entre datos y pantalla.",
+    "Eso es manipulación imperativa del DOM, justo lo que el enfoque declarativo evita.",
+    "Todo framework web termina produciendo HTML estándar para el navegador.",
+  ]}
+>
+  ¿Qué significa que un framework de componentes use un enfoque declarativo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para un sitio de tres párrafos estáticos sin interacción compleja",
+    "Para una interfaz con estado cambiante, formularios complejos y múltiples vistas que comparten componentes",
+    "Cuando quieres aumentar el peso de JavaScript sin motivo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Para texto estático basta HTML y CSS (o Astro sin enviar JS al cliente).",
+    "Correcto: ahí es donde la composición y sincronización automática del estado pagan su costo.",
+    "El buen uso de frameworks busca controlar complejidad manteniendo rendimiento.",
+  ]}
+>
+  ¿Cuándo aporta verdadero valor introducir un framework de componentes como React?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "En CSR el HTML se construye en el navegador con JS; en SSG el HTML ya viene compilado desde el build",
+    "En SSG el navegador compila TypeScript en cada clic",
+    "CSR no necesita JavaScript",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: SSG entrega contenido inmediato y reduce el trabajo inicial del teléfono.",
+    "El build de SSG ocurre antes del despliegue, no en el navegador.",
+    "CSR depende completamente de JavaScript para dibujar la pantalla.",
+  ]}
+>
+  ¿Cuál es la diferencia esencial entre CSR y SSG?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué expresa la idea UI = f(estado)?", reverso: "Que la interfaz visible es una función determinista del estado actual de la aplicación." },
+  { frente: "¿Qué problema resuelve la composición por componentes?", reverso: "Divide interfaces complejas en piezas pequeñas, reutilizables, fáciles de probar y mantener." },
+  { frente: "¿Qué desventaja tiene el CSR puro en páginas de contenido?", reverso: "Retrasa el primer pintado útil (LCP) porque el navegador debe descargar y ejecutar JS antes de mostrar el texto." },
+  { frente: "¿Qué es el estado derivado?", reverso: "Un valor que se calcula a partir del estado existente (por ejemplo, el total de un carrito) y no debería duplicarse en otro useState." },
+  { frente: "¿Por qué PlataformaParaMi combina Astro con islas de React?", reverso: "Para servir HTML estático ligero en las lecciones y cargar React únicamente en los simuladores interactivos." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de React" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://react.dev/learn">
+  React · Learn — Documentación oficial interactiva sobre pensar en React, componentes y estado.
+</Recurso>

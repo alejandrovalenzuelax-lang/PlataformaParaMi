@@ -1,0 +1,102 @@
+---
+titulo: "Diseño de casos de prueba"
+materia: FA06
+orden: 2
+duracion_min: 35
+nivel: basico
+estado: borrador
+objetivos:
+  - "Dividir un dominio de entradas en particiones de equivalencia válidas e inválidas."
+  - "Seleccionar valores límite exactos donde suelen concentrarse los errores de comparación."
+  - "Modelar combinaciones de reglas con tablas de decisión y flujos con transición de estados."
+fuentes:
+  - titulo: "Vitest Guide"
+    autor: "Equipo de Vitest"
+    url: https://vitest.dev/guide/
+---
+import { DisenadorCasosPrueba } from '../../../componentes/interactivos/disenador-casos-prueba/DisenadorCasosPrueba';
+
+Si una función acepta montos de compra desde `0` hasta `100000`, probar `10`, `20`, `30`, `40` y `50` desperdicia cinco pruebas sobre el mismo comportamiento y sigue dejando sin probar el lugar donde casi siempre viven los errores: las fronteras (`-1`, `0`, `499`, `500`, `999`, `1000`).
+
+## Particiones de equivalencia y valores límite
+
+- **Partición de equivalencia:** agrupa entradas que el sistema debe tratar de la misma manera. Basta elegir un representante por partición válida y al menos uno por cada partición inválida.
+- **Análisis de valores límite:** los errores típicos (`<` en vez de `<=`, índices fuera por uno) ocurren justo en los bordes de cada partición. Por eso probamos el valor exacto del límite y sus vecinos inmediatos.
+
+Prueba ambas técnicas en vivo sobre una función real de cálculo de envío:
+
+<DisenadorCasosPrueba client:visible />
+
+## Tablas de decisión y transición de estados
+
+Cuando un resultado depende de **varias condiciones combinadas** (por ejemplo: cliente nuevo + cupón vigente + compra mínima), una **tabla de decisión** lista cada combinación de verdadero/falso y su salida esperada para no olvidar casos.
+
+Cuando el comportamiento depende de la **historia previa** (por ejemplo: un pedido pasa de `borrador` → `pagado` → `enviado` → `entregado`, y solo puede cancelarse antes de `enviado`), un diagrama de **transición de estados** ayuda a probar tanto transiciones válidas como intentos inválidos (cancelar un pedido ya entregado).
+
+<Video youtube="zuKbR4Q428o" inicio="0:00" fin="12:00" titulo="JavaScript Unit Testing Tutorial for Beginners" canal="Programming with Mosh (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Probar 100 números aleatorios dentro del mismo rango",
+    "Elegir un representante por cada partición válida e inválida y reforzar con los valores exactos en cada frontera",
+    "Probar únicamente el caso feliz con un valor típico",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Cien valores dentro del mismo rango repiten el mismo camino sin revelar fallos en bordes.",
+    "Correcto: combina eficiencia (pocos casos) con alta probabilidad de detectar errores de límite.",
+    "Probar solo el caso feliz deja sin verificar validaciones y fronteras.",
+  ]}
+>
+  ¿Qué enfoque de caja negra maximiza la detección de defectos con pocos casos de prueba?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "0 y 100 solamente",
+    "-1, 0, 100 y 101",
+    "25, 50 y 75",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Falta comprobar justo fuera de ambos extremos para detectar límites abiertos mal escritos.",
+    "Correcto: cubre ambos límites válidos y los valores inmediatamente inválidos a cada lado.",
+    "Esos tres valores pertenecen al centro de la misma partición válida.",
+  ]}
+>
+  Un campo acepta calificaciones enteras de 0 a 100 inclusive. ¿Qué conjunto cubre mejor sus valores límite?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando la salida depende de combinar varias reglas o condiciones booleanas a la vez",
+    "Cuando la función no recibe parámetros",
+    "Cuando solo se quiere medir el tiempo de carga de una imagen",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una tabla de decisión garantiza cubrir combinaciones de reglas sin omisiones.",
+    "Sin parámetros no hay combinaciones de condiciones de entrada.",
+    "El tiempo de carga corresponde a pruebas de rendimiento, no a tablas de decisión.",
+  ]}
+>
+  ¿En qué situación resulta más útil una tabla de decisión?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es una partición de equivalencia?", reverso: "Un subconjunto de entradas que el sistema debe procesar de forma equivalente; un solo representante prueba la partición." },
+  { frente: "¿Por qué se aplica análisis de valores límite junto con particiones?", reverso: "Porque los errores de comparación (< frente a <=) se concentran exactamente en las fronteras entre particiones." },
+  { frente: "¿Para qué sirve una tabla de decisión?", reverso: "Para enumerar de manera sistemática combinaciones de múltiples condiciones y verificar la acción esperada en cada una." },
+  { frente: "¿Cuándo se usan pruebas de transición de estados?", reverso: "Cuando el sistema responde distinto según el estado actual y debemos probar tanto transiciones válidas como prohibidas." },
+  { frente: "¿Por qué estas técnicas se llaman pruebas de caja negra?", reverso: "Porque se diseñan a partir de la especificación y las entradas/salidas esperadas sin depender del código interno." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de Vitest" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://vitest.dev/guide/">
+  Vitest Guide — Ejecuta suites parametrizadas (`test.each`) para particiones y valores límite.
+</Recurso>

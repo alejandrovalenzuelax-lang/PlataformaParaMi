@@ -1,0 +1,106 @@
+---
+titulo: "Fundamentos del testing"
+materia: FA06
+orden: 1
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Distinguir con precisión entre error humano, defecto en el código y falla observable en ejecución."
+  - "Aplicar los siete principios clásicos del testing para priorizar qué probar y qué no."
+  - "Explicar por qué corregir un defecto en diseño o desarrollo cuesta una fracción de arreglarlo en producción."
+fuentes:
+  - titulo: "Vitest Guide"
+    autor: "Equipo de Vitest"
+    url: https://vitest.dev/guide/
+---
+
+Un solo signo `<` en lugar de `<=` en una función de cobro puede pasar desapercibido semanas hasta que un cliente intenta pagar exactamente el límite de una promoción. Probar software no consiste en «hacer clic hasta ver si truena»: es una disciplina para descubrir defectos pronto y reducir riesgo con evidencia.
+
+## Error, defecto y falla
+
+En ingeniería de pruebas (terminología estándar ISTQB), tres palabras que suelen mezclarse tienen significados distintos:
+
+- **Error (equivocación):** acción humana al interpretar mal un requisito o escribir una condición equivocada.
+- **Defecto (bug):** la imperfección concreta que quedó dentro del código, el esquema o la configuración.
+- **Falla:** el comportamiento incorrecto visible para el usuario o para otro sistema cuando ese código defectuoso llega a ejecutarse.
+
+Un defecto puede vivir meses sin provocar una falla hasta que aparece una entrada específica.
+
+## Los 7 principios del testing
+
+1. **Las pruebas muestran la presencia de defectos, no su ausencia:** que pasen todas tus pruebas reduce el riesgo, pero no demuestra perfección absoluta.
+2. **Las pruebas exhaustivas son imposibles:** probar todas las combinaciones posibles de entradas es inviable salvo en funciones triviales; se prioriza por riesgo y técnicas sistemáticas.
+3. **Pruebas tempranas ahorran tiempo y dinero:** revisar requisitos y escribir pruebas desde el desarrollo evita retrabajo costoso.
+4. **Los defectos se agrupan:** un pequeño porcentaje de módulos complejos suele concentrar la mayoría de los fallos.
+5. **Paradoja del pesticida:** repetir siempre exactamente las mismas pruebas deja de encontrar defectos nuevos; la suite debe evolucionar con el sistema.
+6. **Las pruebas dependen del contexto:** no se prueba igual un blog personal que un sistema bancario o un dispositivo médico.
+7. **Falacia de ausencia de errores:** un software sin fallos técnicos sigue fracasando si no resuelve la necesidad real del usuario.
+
+<Video youtube="r9HdJ8P6GQI" inicio="0:00" fin="10:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Un defecto es la imperfección en el código y la falla es el comportamiento incorrecto observable al ejecutarse",
+    "Ambos significan exactamente lo mismo en ingeniería de pruebas",
+    "Una falla siempre ocurre antes de escribir el código",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un error humano introduce un defecto en el código; cuando se ejecuta bajo ciertas condiciones produce una falla.",
+    "Distinguir causa, defecto y síntoma permite reportar y corregir problemas con claridad.",
+    "La falla se observa en ejecución; antes del código puede haber un error de requisitos.",
+  ]}
+>
+  ¿Cuál es la diferencia entre un defecto y una falla en testing?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Las pruebas garantizan que el programa tiene cero errores en cualquier escenario futuro",
+    "Las pruebas demuestran la presencia de defectos cuando fallan, pero no prueban su ausencia total",
+    "Si pasan 100 pruebas unitarias ya no hace falta validar requisitos con usuarios",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Ninguna suite finita puede probar todas las combinaciones infinitas de entradas y entornos.",
+    "Correcto: es el primer principio del testing y recuerda por qué priorizamos por riesgo.",
+    "Eso es justamente la falacia de ausencia de errores.",
+  ]}
+>
+  ¿Qué afirma el primer principio del testing?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque en producción los servidores son más lentos",
+    "Porque un defecto tardío ya afectó a usuarios, datos, despliegues y dependencias construidas encima",
+    "Porque en producción no se puede usar Git",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La velocidad del servidor no es la causa principal del costo.",
+    "Correcto: además de corregir el código, hay que limpiar datos dañados, responder a clientes y volver a desplegar.",
+    "Git se usa en todo el ciclo; el costo viene del impacto operativo y del retrabajo acumulado.",
+  ]}
+>
+  ¿Por qué corregir un defecto encontrado en producción cuesta mucho más que detectarlo durante el diseño o desarrollo?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué distingue a error, defecto y falla?", reverso: "Error es la equivocación humana; defecto es el fallo introducido en el código; falla es el mal comportamiento observable al ejecutarse." },
+  { frente: "¿Qué es la paradoja del pesticida en testing?", reverso: "Ejecutar siempre exactamente los mismos casos de prueba deja de descubrir defectos nuevos con el tiempo." },
+  { frente: "¿Qué significa que los defectos se agrupan?", reverso: "Una pequeña parte de los módulos (usualmente los más complejos o cambiantes) concentra la mayoría de los fallos." },
+  { frente: "¿Qué es la falacia de ausencia de errores?", reverso: "Creer que un sistema sin bugs técnicos es exitoso aunque no cumpla con las necesidades reales del usuario." },
+  { frente: "¿Por qué son imposibles las pruebas exhaustivas en software real?", reverso: "Porque la combinación de entradas, estados y entornos crece exponencialmente." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de Vitest" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://vitest.dev/guide/">
+  Vitest Guide — Documentación oficial para escribir y ejecutar pruebas rápidas en JavaScript y TypeScript.
+</Recurso>
