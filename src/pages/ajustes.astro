@@ -17,6 +17,16 @@ import Base from '../disenos/Base.astro';
       </div>
     </fieldset>
 
+    <fieldset class="rounded-control border border-borde bg-superficie p-4">
+      <legend class="px-1 text-xl font-semibold">Tamaño de letra</legend>
+      <p class="text-sm text-secundario">Cambia el tamaño del texto en toda la plataforma.</p>
+      <div class="mt-2 grid gap-1">
+        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tamano-letra" value="normal" /> Normal</label>
+        <label class="flex min-h-toque items-center gap-2 text-lg"><input type="radio" name="tamano-letra" value="grande" /> Grande</label>
+        <label class="flex min-h-toque items-center gap-2 text-xl"><input type="radio" name="tamano-letra" value="muy-grande" /> Muy grande</label>
+      </div>
+    </fieldset>
+
     <section class="rounded-control border border-borde bg-superficie p-4" aria-labelledby="movimiento">
       <h2 id="movimiento" class="text-xl font-semibold">Movimiento</h2>
       <label class="mt-2 flex min-h-toque items-center gap-2">

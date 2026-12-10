@@ -26,12 +26,12 @@ const descripcion = indice ? await render(indice) : undefined;
 <Base titulo={indice?.data.titulo ?? nombre}>
   <p class="text-sm text-secundario">{Astro.params.materia?.toUpperCase()}</p>
 
-  {descripcion && <div class="mt-4 max-w-lectura"><descripcion.Content components={componentesLeccion} /></div>}
+  {descripcion && <div class="prosa mt-6"><descripcion.Content components={componentesLeccion} /></div>}
 
   <section class="mt-8 max-w-lectura" aria-labelledby="temario">
     <h2 id="temario" class="mb-3 text-xl font-semibold">Temario</h2>
     {temario.length > 0
-      ? <ol class="list-decimal ps-5">{temario.map((tema) => <li>{tema}</li>)}</ol>
+      ? <ol class="list-decimal space-y-1.5 ps-6 leading-relaxed marker:text-texto-tenue">{temario.map((tema) => <li>{tema}</li>)}</ol>
       : <p class="text-secundario">Temario oficial pendiente.</p>}
   </section>
 

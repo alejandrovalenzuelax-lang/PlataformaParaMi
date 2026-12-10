@@ -17,6 +17,7 @@ import '@fontsource/ibm-plex-mono/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-ext-600.css';
 import '../estilos/tokens.css';
 import '../estilos/codigo.css';
+import '../estilos/prosa.css';
 
 interface Props {
   titulo: string;
@@ -47,6 +48,7 @@ const navegacion = [
         const r = document.documentElement;
         if (p.tema === 'claro' || p.tema === 'oscuro') r.dataset.tema = p.tema;
         if (p.reducirMovimiento === true) r.dataset.reducirMovimiento = 'true';
+        if (p.tamanoLetra === 'grande' || p.tamanoLetra === 'muy-grande') r.dataset.tamanoLetra = p.tamanoLetra;
       } catch {}
     </script>
     <link rel="manifest" href="/app.webmanifest" />
