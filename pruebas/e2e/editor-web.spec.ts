@@ -51,3 +51,15 @@ test('ejecuta el código del editor con la CSP y conserva el aislamiento al reca
   await editor.getByRole('button', { name: 'Recargar vista' }).click();
   await expect(contenido.getByText('Código ejecutado')).toBeVisible();
 });
+
+test('abierta fuera del iframe, la vista previa sigue con origen opaco', async ({ page }) => {
+  // La directiva sandbox de su CSP aísla el documento aunque alguien lo abra
+  // directo o lo incruste sin el atributo sandbox.
+  await page.route('**/vista-previa*', async (ruta) => {
+    const respuesta = await ruta.fetch();
+    await ruta.fulfill({ response: respuesta, headers: { ...respuesta.headers(), 'content-security-policy': cspVista } });
+  });
+  await page.goto('/vista-previa.html');
+  expect(cspVista).toContain('sandbox allow-scripts');
+  expect(await page.evaluate(() => window.origin)).toBe('null');
+});
