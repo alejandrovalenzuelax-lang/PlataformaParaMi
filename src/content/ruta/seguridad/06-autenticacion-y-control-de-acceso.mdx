@@ -1,0 +1,239 @@
+---
+titulo: "Autenticación y control de acceso: sesiones, IDOR y escalamiento"
+ruta: seguridad
+orden: 6
+duracion_min: 40
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Guardar contraseñas con un hash lento y diseñar un inicio de sesión que resista intentos masivos.
+  - Configurar una sesión segura (cookie, regeneración al entrar y cierre real).
+  - Distinguir IDOR de escalamiento de privilegios y corregirlos con comprobaciones en el servidor y pruebas.
+fuentes:
+  - titulo: "A07:2025 Authentication Failures"
+    autor: "OWASP Top 10"
+    url: "https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/"
+  - titulo: "A01:2025 Broken Access Control"
+    autor: "OWASP Top 10"
+    url: "https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/"
+  - titulo: "Password Storage Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+  - titulo: "Session Management Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+  - titulo: "Insecure Direct Object Reference Prevention Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+  - titulo: "NIST SP 800-63B-4: Authentication and Authenticator Management"
+    autor: "National Institute of Standards and Technology"
+    url: "https://pages.nist.gov/800-63-4/sp800-63b.html"
+  - titulo: "Row Security Policies"
+    autor: "PostgreSQL"
+    url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+---
+
+{/* VERIFICAR: falta una imagen real para el gancho. */}
+
+En la lección 04 viste el caso más simple de control de acceso roto: cambiar `pedido=41` por `42`. Esta lección completa el cuadro. Primero, **autenticación**: cómo sabe el servidor quién eres (contraseñas, intentos, sesiones). Después, **autorización**: qué puedes hacer una vez dentro. Las dos aparecen en el OWASP Top 10:2025, como A07 (fallas de autenticación) y A01 (control de acceso roto, la primera de la lista).
+
+## Guardar contraseñas: lento a propósito
+
+Una contraseña nunca se guarda tal cual ni cifrada (lo cifrado se puede descifrar). Se guarda su **hash**, calculado con un algoritmo **lento** y con **sal** (un valor aleatorio distinto por usuario), para que una base filtrada cueste muchísimo trabajo de adivinar.
+
+| Algoritmo | Qué recomienda OWASP |
+|---|---|
+| Argon2id | Primera opción. Mínimo 19 MiB de memoria, 2 iteraciones, 1 hilo |
+| scrypt | Si no hay Argon2id |
+| bcrypt | En sistemas viejos. Factor de trabajo de al menos 10; solo usa los primeros 72 bytes de la contraseña |
+| PBKDF2 | Cuando se exige FIPS-140. 600 000 iteraciones con HMAC-SHA-256 |
+
+MD5, SHA-1 y SHA-256 "a secas" son rápidos: sirven para comprobar archivos, no para contraseñas. No escribas tu propio esquema; usa una librería:
+
+```js
+import argon2 from 'argon2';
+
+// Al registrar: la librería usa Argon2id, genera la sal y la guarda dentro del hash.
+const hash = await argon2.hash(contrasena);
+
+// Al entrar: compara sin que tengas que tocar la sal.
+const valida = await argon2.verify(hash, contrasena);
+```
+
+## Un inicio de sesión que aguanta
+
+- **Límite de intentos.** NIST pide limitar los intentos fallidos seguidos en una cuenta a **no más de 100**. En la práctica se combinan esperas crecientes, CAPTCHA tras varios fallos y alertas.
+- **Mismo mensaje para todo error.** "Usuario o contraseña incorrectos", sin decir cuál falló, para no confirmar qué cuentas existen.
+- **Reglas de contraseña según NIST:** al menos 15 caracteres si la contraseña es el único factor (8 si va con un segundo factor), sin reglas de composición del tipo "una mayúscula y un símbolo" y sin obligar a cambiarla cada cierto tiempo (solo si hay señales de que se filtró).
+- **Segundo factor.** Lo viste en la lección 02: las llaves de acceso (passkeys) y las llaves físicas resisten el phishing; los códigos por SMS o de una app, no.
+
+## Sesiones: el boleto que te da el servidor
+
+Después de entrar, el servidor te da un **identificador de sesión**, casi siempre en una cookie. Quien tenga ese identificador **es tú** para el servidor, así que se protege como una contraseña:
+
+| Medida | Por qué |
+|---|---|
+| Identificador aleatorio y largo | OWASP pide al menos 64 bits de entropía para que no se pueda adivinar |
+| Cookie `Secure` | Solo viaja por HTTPS |
+| Cookie `HttpOnly` | El JavaScript de la página no la puede leer: un XSS no se la lleva |
+| Cookie `SameSite=Strict` o `Lax` | No se manda en peticiones que inician otros sitios |
+| Regenerar el identificador al entrar | Evita la **fijación de sesión**: que alguien te haga entrar con un identificador que ya conocía |
+| Cerrar sesión en el servidor | Borrar la cookie no basta: el servidor debe invalidar el identificador |
+| Expiración | Por inactividad y un máximo absoluto |
+
+Con `express-session`, por ejemplo:
+
+```js
+app.use(session({
+  secret: process.env.SECRETO_SESION,      // nunca en el código
+  cookie: { httpOnly: true, secure: true, sameSite: 'lax', maxAge: 2 * 60 * 60 * 1000 },
+  resave: false,
+  saveUninitialized: false,
+}));
+
+app.post('/entrar', async (req, res, next) => {
+  const usuario = await comprobarCredenciales(req.body);
+  if (!usuario) return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });
+  req.session.regenerate((error) => {       // identificador nuevo al subir de privilegio
+    if (error) return next(error);
+    req.session.usuarioId = usuario.id;
+    res.json({ ok: true });
+  });
+});
+```
+
+## Control de acceso: dos direcciones
+
+Una vez dentro, hay dos maneras de pasarte de tus permisos:
+
+| Tipo | Qué pasa | Ejemplo |
+|---|---|---|
+| **Horizontal** (IDOR) | Ves o cambias lo de **otro usuario de tu mismo nivel** | Cambias el id de una factura y ves la de otra persona |
+| **Vertical** (escalamiento) | Haces algo de **un nivel superior** | Un cliente llama a la ruta que borra usuarios, que solo debía usar un administrador |
+
+IDOR significa *Insecure Direct Object Reference*: el servidor usa el identificador que mandas sin preguntar si te pertenece. Cambiar los números por identificadores largos y aleatorios hace más difícil adivinarlos, pero **no corrige la falla**: la comprobación sigue faltando.
+
+### Cómo se corrige
+
+1. **Negar por omisión.** Salvo lo público, todo está prohibido hasta que una regla lo permita (así lo pide OWASP en A01).
+2. **Comprobar en el servidor, en cada petición**, en un solo lugar reutilizable, no repartido en cada ruta.
+3. **Filtrar por dueño en la propia consulta**, para que lo ajeno ni siquiera se lea.
+
+```js
+// Vertical: un middleware que exige el rol, puesto en cada ruta de administración.
+function requiereRol(rol) {
+  return (req, res, next) => (req.usuario?.rol === rol ? next() : res.status(403).end());
+}
+app.delete('/api/usuarios/:id', requiereSesion, requiereRol('admin'), borrarUsuario);
+
+// Horizontal: la consulta ya filtra por dueño; si no es tuyo, no existe.
+const factura = await db.query(
+  'SELECT * FROM facturas WHERE id = $1 AND cliente_id = $2',
+  [req.params.id, req.usuario.id],
+);
+if (!factura) return res.status(404).end();
+```
+
+### La base de datos como última barrera
+
+PostgreSQL permite políticas de seguridad por fila (**RLS**): la base misma decide qué filas ve cada usuario, aunque una ruta olvide la comprobación. Supabase las usa así:
+
+```sql
+alter table facturas enable row level security;
+
+create policy "cada quien ve sus facturas"
+  on facturas for select
+  to authenticated
+  using ((select auth.uid()) = cliente_id);
+```
+
+<Cuidado>Con RLS activado y sin ninguna política, nadie ve nada (se niega por omisión). Al revés, una tabla con RLS desactivado en Supabase queda expuesta a cualquiera con la llave pública. Revisa cada tabla.</Cuidado>
+
+<Clave>Autenticación responde "¿quién eres?"; autorización, "¿puedes hacer esto con esto?". La segunda se pregunta en cada petición y en el servidor.</Clave>
+
+## Videos de apoyo
+
+<Video youtube="8ZtInClXe1Q" inicio="0:00" fin="9:24" titulo="How NOT to Store Passwords!" canal="Computerphile (inglés)" />
+
+<Video youtube="vliEtDxQWNc" inicio="0:00" fin="7:33" titulo="IDOR Explained: The Most Common Web App Vulnerability" canal="Aikido Security (inglés)" />
+
+## Practica: una matriz de pruebas de acceso
+
+La mejor defensa contra el control de acceso roto es una prueba por cada combinación de **quién** pide y **qué** pide. Arma una tabla para tu app y conviértela en pruebas:
+
+| Ruta | Sin sesión | Cliente A (dueño) | Cliente B | Administrador |
+|---|---|---|---|---|
+| `GET /api/facturas/7` (de A) | 401 | 200 | 404 | 200 |
+| `DELETE /api/usuarios/3` | 401 | 403 | 403 | 204 |
+
+```js
+const casos = [
+  ['GET', '/api/facturas/7', null, 401],
+  ['GET', '/api/facturas/7', 'cliente-a', 200],
+  ['GET', '/api/facturas/7', 'cliente-b', 404],
+  ['DELETE', '/api/usuarios/3', 'cliente-a', 403],
+];
+
+test.each(casos)('%s %s como %s responde %i', async (metodo, ruta, como, esperado) => {
+  const respuesta = await pedir(ruta, { metodo, como });
+  expect(respuesta.status).toBe(esperado);
+});
+
+test('entrar cambia el identificador de sesión', async () => {
+  const antes = await cookieDeSesion();
+  const despues = await entrarComo('cliente-a');
+  expect(despues).not.toBe(antes);
+});
+```
+
+Cada ruta nueva agrega su fila. Si alguien quita una comprobación, la CI lo atrapa. Para ver estas fallas desde el otro lado, usa los laboratorios de autenticación y control de acceso de la Web Security Academy o Juice Shop en tu máquina: siempre con permiso, como en la lección 01.
+
+## Pruébalo
+
+<Pregunta opciones={["SHA-256", "Argon2id", "Cifrado AES con una llave del servidor"]} correcta={1}
+          explicacion={["SHA-256 es rápido: con una base filtrada se prueban miles de millones de contraseñas por segundo.", "Correcto: es lento a propósito, usa memoria y es la primera opción de OWASP.", "Lo cifrado se puede descifrar si se roba la llave; una contraseña no necesita descifrarse nunca."]}>
+  ¿Con qué guardas las contraseñas de tu app?
+</Pregunta>
+
+<Pregunta opciones={["Para que la cookie dure más", "Para evitar la fijación de sesión", "Para cifrar la cookie"]} correcta={1}
+          explicacion={["La duración se define con la expiración, no con la regeneración.", "Correcto: un identificador conocido antes de entrar deja de servir después.", "Regenerar no cifra nada; solo cambia el identificador."]}>
+  ¿Por qué se regenera el identificador de sesión al iniciar sesión?
+</Pregunta>
+
+<Pregunta opciones={["Secure", "HttpOnly", "SameSite"]} correcta={1}
+          explicacion={["Secure obliga a usar HTTPS, pero el JavaScript todavía la podría leer.", "Correcto: con HttpOnly el JavaScript de la página no puede leer la cookie.", "SameSite controla en qué peticiones de otros sitios se manda."]}>
+  ¿Qué atributo impide que un script inyectado lea la cookie de sesión?
+</Pregunta>
+
+<Pregunta opciones={["Horizontal (IDOR)", "Vertical (escalamiento)", "Fijación de sesión"]} correcta={1}
+          explicacion={["IDOR es ver lo de otro usuario de tu mismo nivel.", "Correcto: un cliente usa una función que es solo de administradores.", "La fijación tiene que ver con el identificador de sesión, no con funciones."]}>
+  Un cliente descubre que puede llamar a `/api/admin/reembolsos` y la ruta lo deja. ¿Qué tipo de falla es?
+</Pregunta>
+
+<Pregunta opciones={["Sí: así nadie puede adivinar el id", "No: falta comprobar en el servidor que la factura sea de quien la pide", "Sí, si además se usa HTTPS"]} correcta={1}
+          explicacion={["Un id puede filtrarse (un enlace compartido, un registro); la comprobación sigue faltando.", "Correcto: los ids aleatorios ayudan, pero solo la comprobación corrige la falla.", "HTTPS protege el viaje, no decide quién puede ver qué."]}>
+  Para corregir un IDOR, un equipo cambia los ids numéricos por ids aleatorios largos. ¿Basta?
+</Pregunta>
+
+<Tarjetas items={[
+  { id: "auth-hash-lento", frente: "Cómo se guarda una contraseña", reverso: "Con un hash lento y con sal: Argon2id primero, luego scrypt, bcrypt o PBKDF2." },
+  { id: "auth-argon2id", frente: "Mínimo de Argon2id según OWASP", reverso: "19 MiB de memoria, 2 iteraciones, 1 hilo." },
+  { id: "auth-nist-intentos", frente: "Límite de intentos fallidos según NIST", reverso: "No más de 100 intentos seguidos por cuenta." },
+  { id: "auth-nist-longitud", frente: "Longitud mínima de contraseña según NIST", reverso: "15 caracteres si es el único factor; 8 si va con un segundo factor." },
+  { id: "auth-cookie", frente: "Atributos de una cookie de sesión", reverso: "Secure (solo HTTPS), HttpOnly (sin acceso desde JS) y SameSite=Strict o Lax." },
+  { id: "auth-fijacion", frente: "Fijación de sesión", reverso: "Usar un identificador conocido antes de entrar. Se evita regenerándolo al iniciar sesión." },
+  { id: "auth-idor", frente: "IDOR", reverso: "Acceso horizontal: el servidor usa el id que mandas sin comprobar que te pertenece." },
+  { id: "auth-vertical", frente: "Escalamiento vertical", reverso: "Usar una función de un nivel superior, como una ruta de administración." },
+  { id: "auth-negar", frente: "Negar por omisión", reverso: "Salvo lo público, todo está prohibido hasta que una regla lo permita." },
+  { id: "auth-rls", frente: "RLS en PostgreSQL", reverso: "La base decide qué filas ve cada usuario; es la última barrera si una ruta olvida comprobar." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="laboratorio" proveedor="PortSwigger Web Security Academy" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://portswigger.net/web-security/authentication">Autenticación: teoría y laboratorios</Recurso>
+
+<Recurso tipo="laboratorio" proveedor="PortSwigger Web Security Academy" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://portswigger.net/web-security/access-control/idor">IDOR: teoría y laboratorios</Recurso>
+
+<Recurso tipo="documentación" proveedor="OWASP Cheat Sheet Series" gratis={true} certificado="sin certificado" duracion="45 minutos" idioma="inglés" url="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">Session Management Cheat Sheet</Recurso>
+
+<Recurso tipo="documentación" proveedor="Supabase" gratis={true} certificado="sin certificado" duracion="30 minutos" idioma="inglés" url="https://supabase.com/docs/guides/database/postgres/row-level-security">Row Level Security</Recurso>
