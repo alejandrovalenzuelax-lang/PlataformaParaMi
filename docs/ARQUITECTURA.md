@@ -71,6 +71,8 @@ cron cada 6 h ─▶ scripts/noticias/recolectar.ts
    1. lee las fuentes de scripts/noticias/fuentes.json (lista blanca)
    2. descarga RSS/Atom (timeout, tope de tamaño, User-Agent genérico)
    3. limpia: solo texto plano, quita HTML y rastreadores de los enlaces (utm_*)
+      y toma la imagen que publica la fuente (media:content, media:thumbnail,
+      enclosure o, como último recurso, og:image de la nota con 6 s y 256 KB de tope)
    4. filtra: últimas 72 h, palabras de clickbait, temas fuera de interés
    5. agrupa duplicados (URL canónica + títulos parecidos)
    6. resume en español:
@@ -100,6 +102,7 @@ Aunque es personal, se hace bien:
 - CSP estricta (solo `self` y los orígenes de video permitidos) en dos partes: Astro (`security.csp` en `astro.config.mjs`) escribe en cada página un `<meta>` con `script-src` y `style-src` por hashes y las directivas de recursos; `public/_headers` agrega lo que un `<meta>` no puede (`frame-ancestors`) y `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
 - Nada de atributos `style="…"` en el marcado (tampoco `style={{…}}` en React ni Shiki): la CSP los bloquea. Colores y tamaños con clases de Tailwind sobre los tokens; el código se resalta con Prism (clases). `pruebas/e2e/csp.spec.ts` recorre todas las páginas y falla si el navegador bloquea algo.
 - Videos con `youtube-nocookie.com`; enlaces externos con `rel="noopener noreferrer"`.
+- **Imágenes de las noticias (G-45):** `/noticias` amplía `img-src` a `'self' https:` con `Astro.csp.insertDirective`; el resto del sitio sigue con `img-src 'self'`. Se decidió así porque cada fuente sirve sus imágenes desde CDN distintos que cambian sin aviso (una lista de orígenes se rompería cada semana) y porque descargar las imágenes al repo copiaría material con derechos de terceros. Las imágenes no se copian: se muestran enlazadas a su origen, solo `https`, sin parámetros de rastreo, con `loading="lazy"`, tamaño fijo, `referrerpolicy="no-referrer"` (la fuente no ve desde qué página se pide) y crédito visible. Si una no carga, la tarjeta queda sin imagen. `img-src` no permite ejecutar código; el riesgo que queda es que una fuente sepa la IP de quien abre la página, igual que al visitar su sitio.
 - Nada de `set:html` ni `dangerouslySetInnerHTML` con texto de feeds.
 - La llave de Gemini solo como secreto de GitHub Actions; nunca en el cliente.
 - CI con gitleaks, CodeQL y Dependabot. Acciones fijadas por SHA y `permissions: {}` en cada workflow.

@@ -16,6 +16,10 @@ const pestanas = {
   guardadas: 'Guardadas',
 };
 
+// Las imágenes de las notas se muestran desde el sitio de cada fuente (G-45): solo esta
+// página amplía img-src a https:. Ver docs/ARQUITECTURA.md §7.
+Astro.csp?.insertDirective("img-src 'self' https:");
+
 let lote: Noticia[] = [];
 let error = false;
 try {

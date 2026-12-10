@@ -1,5 +1,9 @@
 <template data-tarjeta-noticia>
   <li class="min-w-0 rounded-control border border-borde bg-superficie p-4">
+    <figure data-figura-noticia hidden class="mb-3">
+      <img data-imagen-noticia loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360" alt="" class="aspect-video w-full rounded-control bg-borde object-cover" />
+      <figcaption class="mt-1 text-xs text-secundario">Imagen: <span data-credito-noticia></span></figcaption>
+    </figure>
     <p data-meta-noticia class="text-sm text-secundario"></p>
     <h2 data-titulo-noticia class="mt-1 break-words text-lg font-semibold"></h2>
     <p data-resumen-noticia class="mt-2 break-words"></p>

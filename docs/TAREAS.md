@@ -287,7 +287,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - El resumen lo hace Gemini (nivel gratis) con salida JSON estricta, en español, con estas reglas en el prompt y en una prueba: no toma partido, no usa adjetivos valorativos, atribuye cada afirmación, usa verbos neutros ("dijo", no "admitió" ni "reconoció"), no rellena huecos y da a cada versión un espacio proporcional. Sin llave de Gemini, el grupo se publica solo con "cómo lo cuenta cada fuente". Pruebas con fixtures que cubran coincidencia, contradicción y fuente única.
 
 ### G-45 · Imágenes en las noticias
-- **Estado:** pendiente · Claude
+- **Estado:** en revisión · Claude
 - **Hecho cuando:** cada nota guarda, si existe, la imagen que publica la propia fuente (`media:content`, `media:thumbnail`, `enclosure` de imagen o, como último recurso, `og:image` de la página con tiempo límite), con `imagen.url` (solo `https`, sin parámetros de rastreo), `imagen.alt` y `imagen.credito` (la fuente). No se descargan ni se guardan en el repo: se muestran enlazadas a su origen, con `loading="lazy"`, tamaño fijo y crédito visible; si falla, la tarjeta queda sin imagen. La CSP (`astro.config.mjs`) permite `img-src https:` solo para esto, con la decisión anotada en `docs/ARQUITECTURA.md`. El grupo de G-44 usa la imagen de la fuente con más detalle.
 
 ### G-46 · Página de noticias con contraste e imágenes
