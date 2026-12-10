@@ -1,0 +1,162 @@
+---
+titulo: "SQL: consultas, JOIN, agregación e índices"
+ruta: fullstack
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Escribir consultas SELECT con filtros WHERE, ordenamiento ORDER BY y límites LIMIT.
+  - Combinar tablas relacionadas con INNER JOIN y resumir métricas con GROUP BY, COUNT, SUM y AVG.
+  - Explicar cómo funcionan los índices en bases de datos relacionales y cuándo conviene crearlos.
+fuentes:
+  - titulo: "SQLBolt — Learn SQL with simple, interactive exercises"
+    autor: "SQLBolt"
+    url: "https://sqlbolt.com/"
+  - titulo: "PostgreSQL Tutorial"
+    autor: "PostgreSQL Global Development Group"
+    url: "https://www.postgresql.org/docs/current/tutorial.html"
+---
+
+import ConsultasSql from '../../../componentes/interactivos/consultas-sql/ConsultasSql.tsx';
+
+Casi toda aplicación fullstack seria guarda su información en una base de datos relacional (PostgreSQL, SQLite, MySQL). Dominar **SQL** te permite responder preguntas complejas sobre miles o millones de registros en milisegundos sin cargar tablas enteras en la memoria de Node.js.
+
+## Orden lógico de ejecución de una consulta `SELECT`
+
+Aunque escribes `SELECT` al principio, el motor de base de datos evalúa las cláusulas en este orden interno:
+
+1. **`FROM` y `JOIN`:** reúne las tablas y empareja filas relacionadas (por ejemplo, `pedidos.cliente_id = clientes.id`).
+2. **`WHERE`:** filtra filas individuales **antes** de agrupar.
+3. **`GROUP BY`:** agrupa filas que comparten un valor (por ejemplo, `categoria` o `clientes.nombre`).
+4. **`SELECT`:** calcula columnas y funciones de agregación (`COUNT(*)`, `SUM(total)`, `AVG(total)`).
+5. **`ORDER BY` y `LIMIT`:** ordena el resultado final y devuelve solo las primeras `N` filas.
+
+## Practica SQL en vivo con datos ficticios
+
+Prueba las consultas de ejemplo o escribe tus propias consultas `SELECT`, `JOIN`, `WHERE` y `GROUP BY` sobre las tablas ficticias `clientes` y `pedidos` (incluyendo *"Café de ejemplo A"*):
+
+<ConsultasSql client:visible />
+
+## Índices: por qué una consulta tarda 2 ms en vez de 4 segundos
+
+Sin un **índice**, buscar `WHERE cliente_id = 42` obliga a la base de datos a leer la tabla fila por fila (*sequential scan*, `O(n)`). Un **índice B-Tree** mantiene una estructura ordenada aparte (como el índice temático al final de un libro) que localiza filas en tiempo logarítmico `O(log n)`.
+
+- Las llaves primarias (`PRIMARY KEY`) suelen crear un índice automáticamente.
+- Conviene crear índices en llaves foráneas (`cliente_id`) y columnas usadas con frecuencia en `WHERE` o `ORDER BY`.
+- **Compromiso:** cada índice acelera lecturas (`SELECT`), pero ocupa disco y hace ligeramente más lentas las escrituras (`INSERT`, `UPDATE`, `DELETE`) porque el índice también debe actualizarse.
+
+<Clave>
+  Nunca concatenes texto del usuario dentro de una cadena SQL. Usa siempre **consultas parametrizadas** (`SELECT * FROM pedidos WHERE cliente_id = $1`) para que el motor trate la entrada estrictamente como dato y nunca como instrucción SQL.
+</Clave>
+
+<Cuidado>
+  Evita `SELECT *` en producción dentro de APIs: trae columnas que no necesitas, aumenta el tráfico de red y puede exponer accidentalmente campos sensibles (como hashes de contraseña) si alguien agrega columnas nuevas a la tabla.
+</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="HXV3zeQKqGY" inicio="0:00" fin="15:00" titulo="SQL Tutorial - Full Database Course: tablas, SELECT, WHERE y relaciones" canal="freeCodeCamp.org (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'WHERE filtra filas individuales antes de agrupar; GROUP BY agrupa filas para aplicar funciones como COUNT o SUM.',
+    'WHERE solo sirve con números y GROUP BY solo sirve con texto.',
+    'WHERE se ejecuta siempre después de LIMIT.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: WHERE descarta filas antes del agrupamiento (y HAVING filtraría grupos ya agregados).',
+    'Ambas cláusulas funcionan con texto, fechas y números.',
+    'LIMIT es el último paso, después de WHERE, GROUP BY y ORDER BY.',
+  ]}
+>
+  ¿Cuál es la diferencia entre `WHERE` y `GROUP BY` en una consulta SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Aceleran todas las escrituras (INSERT/UPDATE) al doble de velocidad.',
+    'Aceleran búsquedas y ordenamientos (SELECT) a cambio de espacio extra y un ligero costo en escrituras.',
+    'Eliminan la necesidad de usar llaves primarias.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Al contrario: cada índice debe mantenerse actualizado en cada INSERT o UPDATE.',
+    'Correcto: los índices B-Tree aceleran enormemente las consultas frecuentes, por lo que se crean selectivamente donde importan.',
+    'Las llaves primarias garantizan unicidad de identidad, algo distinto de crear índices secundarios.',
+  ]}
+>
+  ¿Cuál es el compromiso principal al agregar un índice en una tabla SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Concatenar strings con plantillas literales de JavaScript (`SELECT ... ${id}`).',
+    'Usar consultas parametrizadas (placeholders como $1 o ?) que separan la estructura SQL de los datos.',
+    'Ocultar el nombre de las tablas en minúsculas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Concatenar entrada de usuario abre la puerta a inyección SQL.',
+    'Correcto: las consultas parametrizadas garantizan que el motor nunca interprete los valores como comandos SQL.',
+    'Cambiar mayúsculas o minúsculas no protege contra inyección.',
+  ]}
+>
+  ¿Qué práctica protege a tu backend contra inyección SQL al ejecutar consultas con parámetros enviados por el usuario?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fs-06-1',
+      frente: '¿Qué hace un INNER JOIN entre pedidos y clientes?',
+      reverso: 'Devuelve únicamente las filas que tienen coincidencia en ambas tablas según la condición ON (por ejemplo, pedidos.cliente_id = clientes.id).',
+    },
+    {
+      id: 'fs-06-2',
+      frente: '¿Qué calculan COUNT(*), SUM(col) y AVG(col)?',
+      reverso: 'COUNT(*) cuenta filas del grupo, SUM suma los valores numéricos y AVG calcula el promedio.',
+    },
+    {
+      id: 'fs-06-3',
+      frente: '¿Por qué conviene evitar SELECT * en un backend en producción?',
+      reverso: 'Reduce tráfico innecesario y evita filtrar columnas sensibles agregadas posteriormente a la tabla.',
+    },
+    {
+      id: 'fs-06-4',
+      frente: '¿Qué diferencia a una consulta parametrizada de concatenar texto SQL?',
+      reverso: 'La consulta parametrizada envía la estructura SQL y los valores por separado, impidiendo que un dato altere la consulta.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Práctica interactiva"
+  proveedor="SQLBolt"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://sqlbolt.com/"
+>
+  SQLBolt — ejercicios guiados paso a paso de SELECT, JOIN, agregaciones y filtros directamente en el navegador.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="PostgreSQL"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://www.postgresql.org/docs/current/tutorial.html"
+>
+  Tutorial oficial de PostgreSQL — creación de tablas, llaves foráneas, vistas y agregaciones.
+</Recurso>
