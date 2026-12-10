@@ -142,7 +142,7 @@ export function evaluarCostosNube(raw: ParametrosNube): ResultadoProveedorNube[]
       detalleCalculo: cfGratis
         ? `${builds}/500 builds y ${Math.round(peticiones / 30).toLocaleString('es-MX')}/100,000 req promedio al día.`
         : 'Supera 500 builds/mes o 100,000 req/día; requiere plan de pago (consulta tarifas vigentes).',
-      urlOficial: 'https://developers.cloudflare.com/pages/platform/pricing/',
+      urlOficial: 'https://developers.cloudflare.com/pages/platform/limits/',
       fechaVerificacion: FECHA_VERIFICACION_PRECIOS,
     },
     {
