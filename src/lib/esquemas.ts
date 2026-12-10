@@ -50,7 +50,7 @@ export const noticia = z.strictObject({
   titulo: texto,
   fuente: texto,
   fecha: z.iso.datetime({ offset: true }),
-  categoria: z.enum(['ia', 'tecnologia', 'ciberseguridad', 'cursos', 'mexico-latam']),
+  categoria: z.enum(['ia', 'tecnologia', 'ciberseguridad', 'cursos', 'mexico-latam', 'mexico-mundo']),
   resumen: texto,
   url,
   tambien_en: z.array(z.object({ fuente: texto, url })),

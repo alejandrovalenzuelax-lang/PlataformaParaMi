@@ -75,5 +75,65 @@
     "categoria": "mexico-latam",
     "url": "https://www.eleconomista.com.mx/rss/ultimas-noticias",
     "requiere_tema": "tecnologia"
+  },
+  {
+    "nombre": "La Jornada",
+    "categoria": "mexico-mundo",
+    "url": "https://www.jornada.com.mx/rss/edicion.xml"
+  },
+  {
+    "nombre": "El Universal (Nación)",
+    "categoria": "mexico-mundo",
+    "url": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/category/nacion/?outputType=xml"
+  },
+  {
+    "nombre": "El Financiero (Nacional)",
+    "categoria": "mexico-mundo",
+    "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/category/nacional/?outputType=xml"
+  },
+  {
+    "nombre": "Excélsior",
+    "categoria": "mexico-mundo",
+    "url": "https://www.excelsior.com.mx/rss"
+  },
+  {
+    "nombre": "El Sol de México",
+    "categoria": "mexico-mundo",
+    "url": "https://oem.com.mx/elsoldemexico/rss"
+  },
+  {
+    "nombre": "Expansión",
+    "categoria": "mexico-mundo",
+    "url": "https://expansion.mx/rss"
+  },
+  {
+    "nombre": "El País México",
+    "categoria": "mexico-mundo",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/mexico/portada"
+  },
+  {
+    "nombre": "BBC News Mundo",
+    "categoria": "mexico-mundo",
+    "url": "https://feeds.bbci.co.uk/mundo/rss.xml"
+  },
+  {
+    "nombre": "DW Español",
+    "categoria": "mexico-mundo",
+    "url": "https://rss.dw.com/xml/rss-sp-all"
+  },
+  {
+    "nombre": "France 24 Español",
+    "categoria": "mexico-mundo",
+    "url": "https://www.france24.com/es/rss"
+  },
+  {
+    "nombre": "RFI Español",
+    "categoria": "mexico-mundo",
+    "url": "https://www.rfi.fr/es/rss"
+  },
+  {
+    "nombre": "Chequeado",
+    "categoria": "mexico-mundo",
+    "url": "https://chequeado.com/feed/"
   }
 ]
