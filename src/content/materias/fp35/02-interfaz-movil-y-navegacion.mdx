@@ -1,0 +1,81 @@
+---
+titulo: "Interfaz móvil: navegación, gestos y guías de Android e iOS"
+materia: FP35
+orden: 2
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diseñar pantallas móviles cómodas para el pulgar con objetivos táctiles de al menos 44×44 px."
+  - "Comparar patrones de navegación móvil (barra inferior, pila y cajón) según la frecuencia de uso."
+  - "Aplicar principios de diseño adaptable desde 320 px sin desplazamiento horizontal."
+fuentes:
+  - titulo: "Learn PWA"
+    autor: "web.dev"
+    url: "https://web.dev/learn/pwa"
+  - titulo: "Progressive Web Apps"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Web/Progressive_web_apps"
+---
+
+En escritorio tienes un puntero preciso de 1 píxel y 1,280 px de ancho; en el camión camino a la escuela tienes una pantalla de 360 px, reflejo del sol y un solo pulgar. Una interfaz móvil bien diseñada no "encoge" la versión de escritorio: reorganiza las prioridades para que las acciones frecuentes queden al alcance cómodo de la mano.
+
+<Imagen src="/imagenes/fp35/arquitectura-pwa.svg"
+        alt="Interfaz táctil adaptable desde 320 px en la arquitectura de la PWA"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Reglas prácticas de ergonomía móvil
+
+- **Área táctil mínima:** botones, pestañas y enlaces interactivos deben medir al menos **44 × 44 px** (en `src/estilos/tokens.css` de esta plataforma verás `--spacing-toque: 2.75rem`, es decir 44 px).
+- **Zona del pulgar:** las acciones frecuentes van abajo o al alcance natural del pulgar; acciones destructivas (como "Borrar datos") van protegidas con confirmación.
+- **Sin desbordamiento horizontal:** en 320 px todo texto, tabla o bloque de código debe fluir o tener su propio contenedor desplazable (`overflow-x-auto`) sin ensanchar la página entera.
+- **Navegación predecible:** barra inferior para 3 a 5 destinos principales; navegación en pila (con botón "Atrás") para entrar a detalles como una lección.
+
+<Clave>No confíes solo en gestos ocultos (como deslizar hacia un lado): ofrece siempre un botón visible y accesible con teclado o lector de pantalla para la misma acción.</Clave>
+
+<Cuidado>Evita textos diminutos menores a 14–16 px en formularios móviles: además de cansar la vista, algunos navegadores móviles hacen zoom automático incómodo al enfocar campos pequeños.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="lHhRhPV--G0" inicio="0:00" fin="2:30"
+       titulo="Flutter in 100 seconds" canal="Fireship (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["16 × 16 px","Al menos 44 × 44 px","120 × 120 px obligatoriamente"]} correcta={1}
+          explicacion={["16 px es demasiado pequeño para un dedo y causa toques erróneos.","44 × 44 px (48 dp en Material) reduce errores táctiles y cumple accesibilidad.","120 px desperdicia demasiado espacio de pantalla." ]}>
+  ¿Cuál es el tamaño táctil mínimo recomendado para botones y controles móviles?
+</Pregunta>
+
+<Pregunta opciones={["3 a 5 destinos principales usados con frecuencia","20 enlaces secundarios","Solo acciones de borrar cuenta"]} correcta={0}
+          explicacion={["La barra inferior mantiene las secciones clave al alcance del pulgar.","Más de 5 pestañas saturan el ancho móvil.","Las acciones destructivas no van en la navegación principal." ]}>
+  ¿Para qué sirve mejor una barra de navegación inferior en una app móvil?
+</Pregunta>
+
+<Pregunta opciones={["Dejar el gesto como única forma de borrar o volver","Acompañar cualquier gesto con un control visible y accesible","Desactivar el desplazamiento vertical"]} correcta={1}
+          explicacion={["Muchos usuarios no descubren gestos ocultos o no pueden ejecutarlos por accesibilidad.","Un botón visible garantiza descubribilidad y accesibilidad para todos.","El scroll vertical es la interacción natural de lectura en móvil." ]}>
+  ¿Qué buena práctica aplica cuando diseñas gestos (como deslizar una tarjeta)?
+</Pregunta>
+
+<Pregunta opciones={["Ancho de 320 px en modo claro y oscuro","Solo pantallas de 1920 px","Únicamente en modo horizontal"]} correcta={0}
+          explicacion={["Probar a 320 px asegura que no haya desbordamiento ni botones encimados en teléfonos compactos.","1920 px oculta errores graves de diseño móvil.","La mayoría de la lectura móvil ocurre en vertical." ]}>
+  ¿En qué ancho mínimo verifica PlataformaParaMi sus páginas con pruebas automáticas de accesibilidad?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp35-u2-toque", frente: "¿Cuánto mide `--spacing-toque` en PlataformaParaMi?", reverso: "2.75rem (44 px), el área táctil mínima recomendada para controles móviles." },
+  { id: "fp35-u2-pulgar", frente: "¿Qué es la zona del pulgar?", reverso: "El área inferior y central de la pantalla más cómoda de alcanzar con una mano." },
+  { id: "fp35-u2-pila", frente: "¿Qué es la navegación en pila (stack)?", reverso: "Entrar a pantallas de detalle apiladas donde el botón Atrás devuelve exactamente al paso previo." },
+  { id: "fp35-u2-gestos", frente: "¿Por qué no depender solo de gestos ocultos?", reverso: "Por descubribilidad y accesibilidad: siempre debe existir un botón equivalente." },
+  { id: "fp35-u2-320", frente: "¿Cómo manejar tablas anchas en pantallas de 320 px?", reverso: "Envueltas en un contenedor con scroll horizontal interno (`overflow-x-auto`) sin romper el ancho de la página." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://web.dev/learn/pwa">Learn PWA — Diseño y experiencia tipo app en móvil</Recurso>
+
+<Recurso tipo="lectura" proveedor="MDN Web Docs" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://developer.mozilla.org/es/docs/Web/Progressive_web_apps">MDN — Guías de aplicaciones web progresivas</Recurso>

@@ -1,0 +1,100 @@
+---
+titulo: "Cómputo: máquinas virtuales, contenedores Docker y escalado"
+materia: FP33
+orden: 2
+duracion_min: 30
+nivel: basico
+estado: borrador
+objetivos:
+  - "Comparar máquinas virtuales con contenedores Docker en aislamiento y consumo de recursos."
+  - "Leer un Dockerfile básico que empaqueta una aplicación Node.js de forma reproducible."
+  - "Distinguir escalado vertical de escalado horizontal."
+fuentes:
+  - titulo: "Docker Get Started"
+    autor: "Docker"
+    url: "https://docs.docker.com/get-started/"
+  - titulo: "Google Cloud Run Pricing"
+    autor: "Google Cloud"
+    url: "https://cloud.google.com/run/pricing"
+---
+
+"En mi máquina sí funcionaba" es el síntoma clásico de depender de versiones distintas de Node.js, bibliotecas del sistema o variables de entorno. Los **contenedores** resuelven ese problema empaquetando tu aplicación junto con sus dependencias exactas para que corra igual en tu laptop, en GitHub Actions y en la nube.
+
+<Imagen src="/imagenes/fp33/despliegue-nube.svg"
+        alt="Cómputo reproducible en CI y despliegue en nube"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Máquinas virtuales vs. contenedores
+
+- **Máquina virtual (VM):** incluye un sistema operativo invitado completo encima de un hipervisor. Arranca en decenas de segundos y consume gigabytes de RAM, pero ofrece aislamiento fuerte a nivel de kernel.
+- **Contenedor (Docker):** comparte el kernel Linux del anfitrión y aísla procesos, archivos y red mediante *namespaces* y *cgroups*. Arranca en milisegundos y ocupa decenas de megabytes.
+
+```dockerfile
+FROM node:24-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+USER node
+EXPOSE 3000
+CMD ["node", "servidor.js"]
+```
+
+Observa dos detalles clave de seguridad y caché: copiar `package*.json` antes del código aprovecha la caché de capas de Docker, y `USER node` evita ejecutar la aplicación como `root`.
+
+<Clave>Un contenedor es inmutable y efímero: nunca guardes archivos de usuarios o bases de datos dentro del contenedor si esperas conservarlos al reiniciar.</Clave>
+
+## Escalado vertical vs. horizontal
+
+- **Vertical (*scale up*):** dar más CPU y RAM a la misma máquina. Simple, pero tiene límite físico y suele exigir reinicio.
+- **Horizontal (*scale out*):** levantar varias copias idénticas del contenedor detrás de un balanceador. Requiere que tu app sea **sin estado (*stateless*)** (las sesiones viven en caché o base externa, no en memoria local).
+
+<Cuidado>Si tu app guarda sesiones en una variable en memoria del proceso, al escalar a dos contenedores la mitad de las peticiones de un usuario perderán su sesión.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="Gjnup-PuquQ" inicio="0:00" fin="2:30"
+       titulo="Docker in 100 Seconds" canal="Fireship (inglés)" />
+
+<Video youtube="fqMOX6JJhGo" inicio="0:00" fin="15:00"
+       titulo="Docker Tutorial for Beginners - A Full DevOps Course" canal="freeCodeCamp.org (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Cada contenedor incluye su propio kernel completo de Linux","Los contenedores comparten el kernel del anfitrión y aíslan procesos y archivos","Los contenedores solo funcionan en Windows"]} correcta={1}
+          explicacion={["Incluir un kernel completo es propio de una máquina virtual.","Compartir el kernel hace a los contenedores ligeros y rápidos de iniciar.","Los contenedores nacen sobre primitivas del kernel Linux (namespaces y cgroups)." ]}>
+  ¿Por qué un contenedor Docker arranca mucho más rápido que una máquina virtual?
+</Pregunta>
+
+<Pregunta opciones={["Para aprovechar la caché de capas y no reinstalar dependencias en cada cambio de código","Porque Docker prohíbe copiar archivos JS antes de JSON","Para que la imagen ocupe el doble de disco"]} correcta={0}
+          explicacion={["Si package-lock.json no cambió, Docker reutiliza la capa de npm ci.","Docker no impone esa restricción sintáctica; es una optimización de build.","El objetivo es justamente acelerar compilaciones y mantener capas limpias." ]}>
+  ¿Por qué en un Dockerfile se copia `package*.json` y se ejecuta `npm ci` antes de copiar el resto del código?
+</Pregunta>
+
+<Pregunta opciones={["Escalado vertical","Escalado horizontal","Compresión de imágenes"]} correcta={1}
+          explicacion={["El vertical solo agranda la misma máquina.","El horizontal suma réplicas idénticas detrás de un balanceador y exige apps sin estado local.","La compresión optimiza transferencia, no capacidad de cómputo." ]}>
+  Agregar más réplicas de un contenedor para absorber tráfico simultáneo se llama:
+</Pregunta>
+
+<Pregunta opciones={["Correr el proceso como root siempre","Cambiar a un usuario sin privilegios como USER node","Guardar secretos en variables ENV dentro del Dockerfile"]} correcta={1}
+          explicacion={["Correr como root amplía el daño si alguien compromete la app.","Limitar privilegios con un usuario no root reduce el impacto de una falla.","Las variables ENV en una imagen quedan visibles en el historial de la imagen." ]}>
+  ¿Qué buena práctica de seguridad conviene incluir en un Dockerfile de Node.js?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp33-u2-vm", frente: "¿Qué aísla una máquina virtual?", reverso: "Un sistema operativo completo con su propio kernel sobre un hipervisor." },
+  { id: "fp33-u2-docker", frente: "¿Cómo aísla procesos un contenedor?", reverso: "Comparte el kernel del anfitrión y usa namespaces y cgroups para aislar recursos." },
+  { id: "fp33-u2-vertical", frente: "¿Qué es el escalado vertical?", reverso: "Aumentar CPU o RAM de una misma instancia." },
+  { id: "fp33-u2-horizontal", frente: "¿Qué requisito exige el escalado horizontal?", reverso: "Que las instancias sean sin estado local (stateless) para que cualquier réplica atienda una petición." },
+  { id: "fp33-u2-user", frente: "¿Por qué usar USER node en un Dockerfile?", reverso: "Para seguir el principio de mínimo privilegio y no ejecutar la app como root." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Docker" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.docker.com/get-started/">Guía oficial de inicio con Docker</Recurso>
+
+<Recurso tipo="lectura" proveedor="Google Cloud" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://cloud.google.com/run/pricing">Google Cloud Run — Contenedores serverless y cuotas gratuitas</Recurso>
