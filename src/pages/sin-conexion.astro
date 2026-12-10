@@ -1,8 +1,15 @@
 ---
 import Base from '../disenos/Base.astro';
+import EstadoVacio from '../componentes/ui/EstadoVacio.astro';
 ---
 
 <Base titulo="Sin conexión">
-  <p class="max-w-lectura text-secundario">Esta página aún no está disponible sin internet. Puedes volver a una lección que ya abriste.</p>
-  <a href="/" class="mt-4 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Ir a Inicio</a>
+  <div class="max-w-lectura">
+    <EstadoVacio
+      titulo="Sin acceso a internet"
+      descripcion="Esta página aún no está disponible sin internet. Puedes volver a una lección que ya abriste."
+      accionTexto="Ir a Inicio"
+      accionUrl="/"
+    />
+  </div>
 </Base>

@@ -5,19 +5,31 @@ import { materias } from '../lib/materias';
 
 <Base titulo="Apuntes">
   <div data-apuntes class="max-w-lectura">
-    <p class="text-secundario">Tus notas viven en este navegador. Exporta un respaldo de vez en cuando.</p>
-    <form data-buscar-apuntes hidden class="mt-6 grid gap-3 sm:grid-cols-2">
-      <label for="buscar-apunte" class="font-semibold sm:col-start-1 sm:row-start-1">Buscar</label>
-      <input id="buscar-apunte" name="buscar" type="search" class="min-h-toque min-w-0 rounded-control border border-borde bg-superficie px-3" />
-      <label for="materia-apunte" class="font-semibold sm:col-start-2 sm:row-start-1">Materia</label>
-      <select id="materia-apunte" name="materia" class="min-h-toque min-w-0 rounded-control border border-borde bg-superficie px-3">
-        <option value="">Todas</option>
-        {Object.entries(materias).map(([clave, nombre]) => <option value={clave.toUpperCase()}>{nombre}</option>)}
-      </select>
-      <button type="button" data-exportar-apuntes class="min-h-toque justify-self-start rounded-control bg-seleccion px-3 font-semibold text-acento sm:col-span-2">Exportar a Markdown</button>
+    <p class="text-base leading-relaxed text-secundario">
+      Tus notas viven en este navegador. Exporta un respaldo de vez en cuando.
+    </p>
+
+    <form data-buscar-apuntes hidden class="tarjeta mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-1.5">
+        <label for="buscar-apunte" class="etiqueta-campo">Buscar</label>
+        <input id="buscar-apunte" name="buscar" type="search" placeholder="Palabra o cita..." class="campo" />
+      </div>
+      <div class="grid gap-1.5">
+        <label for="materia-apunte" class="etiqueta-campo">Materia</label>
+        <select id="materia-apunte" name="materia" class="campo">
+          <option value="">Todas</option>
+          {Object.entries(materias).map(([clave, nombre]) => <option value={clave.toUpperCase()}>{nombre}</option>)}
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <button type="button" data-exportar-apuntes class="btn btn-secundario">
+          Exportar a Markdown
+        </button>
+      </div>
     </form>
-    <p data-estado-apuntes role="status" class="my-4 text-sm text-secundario"></p>
-    <ul data-lista-apuntes class="divide-y divide-borde"></ul>
+
+    <p data-estado-apuntes role="status" class="my-4 text-sm font-medium text-secundario tabular-nums"></p>
+    <ul data-lista-apuntes class="divide-y divide-borde border-t border-borde"></ul>
   </div>
 </Base>
 

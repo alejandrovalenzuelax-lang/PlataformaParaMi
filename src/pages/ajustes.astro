@@ -4,56 +4,79 @@ import Base from '../disenos/Base.astro';
 
 <Base titulo="Ajustes">
   <div data-ajustes inert class="grid max-w-lectura gap-6">
-    <p class="rounded-control bg-seleccion p-3 text-acento">
+    <p class="rounded-lg border border-borde border-s-4 border-s-acento bg-seleccion/60 p-4 text-sm leading-relaxed text-texto">
       Tus notas, avance y tarjetas viven en este navegador. Exporta un respaldo de vez en cuando.
     </p>
 
-    <fieldset class="rounded-control border border-borde bg-superficie p-4">
-      <legend class="px-1 text-xl font-semibold">Tema</legend>
-      <div class="mt-2 grid gap-1">
-        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tema" value="sistema" /> Como el sistema</label>
-        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tema" value="claro" /> Claro</label>
-        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tema" value="oscuro" /> Oscuro</label>
+    <fieldset class="tarjeta">
+      <legend class="px-1 text-lg font-semibold text-texto">Tema</legend>
+      <div class="mt-3 grid gap-2 sm:grid-cols-3">
+        <label class="flex min-h-toque cursor-pointer items-center gap-2.5 rounded-control border border-borde bg-fondo px-3.5 py-2 text-sm font-medium text-texto hover:border-borde-fuerte">
+          <input type="radio" name="tema" value="sistema" class="accent-acento" />
+          <span>Como el sistema</span>
+        </label>
+        <label class="flex min-h-toque cursor-pointer items-center gap-2.5 rounded-control border border-borde bg-fondo px-3.5 py-2 text-sm font-medium text-texto hover:border-borde-fuerte">
+          <input type="radio" name="tema" value="claro" class="accent-acento" />
+          <span>Claro</span>
+        </label>
+        <label class="flex min-h-toque cursor-pointer items-center gap-2.5 rounded-control border border-borde bg-fondo px-3.5 py-2 text-sm font-medium text-texto hover:border-borde-fuerte">
+          <input type="radio" name="tema" value="oscuro" class="accent-acento" />
+          <span>Oscuro</span>
+        </label>
       </div>
     </fieldset>
 
-    <fieldset class="rounded-control border border-borde bg-superficie p-4">
-      <legend class="px-1 text-xl font-semibold">Tamaño de letra</legend>
-      <p class="text-sm text-secundario">Cambia el tamaño del texto en toda la plataforma.</p>
-      <div class="mt-2 grid gap-1">
-        <label class="flex min-h-toque items-center gap-2"><input type="radio" name="tamano-letra" value="normal" /> Normal</label>
-        <label class="flex min-h-toque items-center gap-2 text-lg"><input type="radio" name="tamano-letra" value="grande" /> Grande</label>
-        <label class="flex min-h-toque items-center gap-2 text-xl"><input type="radio" name="tamano-letra" value="muy-grande" /> Muy grande</label>
+    <fieldset class="tarjeta">
+      <legend class="px-1 text-lg font-semibold text-texto">Tamaño de letra</legend>
+      <p class="mt-1 text-sm text-secundario">Cambia el tamaño del texto en toda la plataforma.</p>
+      <div class="mt-3 grid gap-2 sm:grid-cols-3">
+        <label class="flex min-h-toque cursor-pointer items-center gap-2.5 rounded-control border border-borde bg-fondo px-3.5 py-2 text-base font-medium text-texto hover:border-borde-fuerte">
+          <input type="radio" name="tamano-letra" value="normal" class="accent-acento" />
+          <span>Normal</span>
+        </label>
+        <label class="flex min-h-toque cursor-pointer items-center gap-2.5 rounded-control border border-borde bg-fondo px-3.5 py-2 text-lg font-medium text-texto hover:border-borde-fuerte">
+          <input type="radio" name="tamano-letra" value="grande" class="accent-acento" />
+          <span>Grande</span>
+        </label>
+        <label class="flex min-h-toque cursor-pointer items-center gap-2.5 rounded-control border border-borde bg-fondo px-3.5 py-2 text-xl font-medium text-texto hover:border-borde-fuerte">
+          <input type="radio" name="tamano-letra" value="muy-grande" class="accent-acento" />
+          <span>Muy grande</span>
+        </label>
       </div>
     </fieldset>
 
-    <section class="rounded-control border border-borde bg-superficie p-4" aria-labelledby="movimiento">
-      <h2 id="movimiento" class="text-xl font-semibold">Movimiento</h2>
-      <label class="mt-2 flex min-h-toque items-center gap-2">
-        <input type="checkbox" data-reducir-movimiento /> Reducir movimiento
+    <section class="tarjeta" aria-labelledby="movimiento">
+      <h2 id="movimiento" class="text-lg font-semibold text-texto">Movimiento</h2>
+      <label class="mt-3 flex min-h-toque cursor-pointer items-center gap-2.5 text-sm font-medium text-texto">
+        <input type="checkbox" data-reducir-movimiento class="h-4 w-4 accent-acento" />
+        <span>Reducir movimiento</span>
       </label>
-      <p class="text-sm text-secundario">Apaga las animaciones aunque tu sistema no lo pida.</p>
+      <p class="mt-1 text-sm text-secundario">Apaga las animaciones aunque tu sistema no lo pida.</p>
     </section>
 
-    <section class="rounded-control border border-borde bg-superficie p-4" aria-labelledby="respaldo">
-      <h2 id="respaldo" class="text-xl font-semibold">Respaldo</h2>
-      <p class="mt-1 text-sm text-secundario">Un archivo JSON con tus notas, avance, tarjetas, exámenes, días de estudio, noticias guardadas y preferencias.</p>
-      <div class="mt-3 flex flex-wrap gap-3">
-        <button type="button" data-exportar class="min-h-toque rounded-control border border-acento px-4 font-semibold text-acento">Exportar respaldo</button>
-        <label class="inline-flex min-h-toque cursor-pointer items-center rounded-control border border-borde px-4 font-semibold">
+    <section class="tarjeta" aria-labelledby="respaldo">
+      <h2 id="respaldo" class="text-lg font-semibold text-texto">Respaldo</h2>
+      <p class="mt-1.5 text-sm leading-relaxed text-secundario">
+        Un archivo JSON con tus notas, avance, tarjetas, exámenes, días de estudio, noticias guardadas y preferencias.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" data-exportar class="btn btn-primario">Exportar respaldo</button>
+        <label class="btn btn-secundario cursor-pointer">
           Importar respaldo
           <input type="file" accept="application/json,.json" data-archivo-respaldo class="sr-only" />
         </label>
       </div>
     </section>
 
-    <section class="rounded-control border border-borde bg-superficie p-4" aria-labelledby="borrar">
-      <h2 id="borrar" class="text-xl font-semibold">Borrar datos</h2>
-      <p class="mt-1 text-sm text-secundario">Borra todo lo guardado en este navegador. No se puede deshacer: exporta antes un respaldo.</p>
-      <button type="button" data-borrar class="mt-3 min-h-toque rounded-control border border-error px-4 font-semibold text-error">Borrar todos mis datos</button>
+    <section class="tarjeta" aria-labelledby="borrar">
+      <h2 id="borrar" class="text-lg font-semibold text-texto">Borrar datos</h2>
+      <p class="mt-1.5 text-sm leading-relaxed text-secundario">
+        Borra todo lo guardado en este navegador. No se puede deshacer: exporta antes un respaldo.
+      </p>
+      <button type="button" data-borrar class="btn btn-peligro mt-4">Borrar todos mis datos</button>
     </section>
 
-    <p data-estado-ajustes role="status" class="text-secundario"></p>
+    <p data-estado-ajustes role="status" class="text-sm font-medium text-secundario"></p>
   </div>
 </Base>
 
