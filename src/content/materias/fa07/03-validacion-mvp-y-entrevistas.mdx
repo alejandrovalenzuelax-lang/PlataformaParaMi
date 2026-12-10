@@ -1,0 +1,94 @@
+---
+titulo: "Validación: MVP, experimentos y entrevistas"
+materia: FA07
+orden: 3
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - "Definir un producto mínimo viable (MVP) que entregue valor sin sobreconstruir."
+  - "Formular preguntas de entrevista que exploren hechos pasados en vez de promesas."
+  - "Diseñar un experimento pequeño con criterio claro de éxito o ajuste."
+fuentes:
+  - titulo: "Startup School Curriculum"
+    autor: "Y Combinator"
+    url: "https://www.startupschool.org/"
+  - titulo: "YC Startup Library"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+Si le preguntas a un conocido "¿pagarías por un sitio web para tu negocio?", por cortesía casi siempre dirá "sí, estaría genial". Dos semanas después, cuando terminas de programarlo, nadie contesta el mensaje. Validar no es pedir cumplidos: es observar comportamientos reales con el menor trabajo posible.
+
+<Imagen src="/imagenes/fa07/ciclo-lanzamiento.svg"
+        alt="Etapa de validación con MVP y entrevistas dentro del ciclo de lanzamiento"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Qué sí y qué no es un MVP
+
+Un **Producto Mínimo Viable (MVP)** no es un sitio roto o descuidado: es la versión más pequeña que resuelve el problema principal hoy. Para un taller local ficticio (*Taller de ejemplo A*), el MVP es una página rápida de una sola vista con servicios, precios orientativos, horario, mapa y botón de llamada o mensaje. No necesita panel administrativo complejo ni blog en la semana uno.
+
+<Clave>Un MVP busca aprender si alguien usa y paga por el resultado principal antes de invertir meses en funciones secundarias.</Clave>
+
+## Entrevistas sin sesgo de cortesía
+
+En lugar de preguntar por el futuro hipotético, pregunta por el **pasado concreto**:
+- En vez de *"¿Te gustaría tener página web?"*, pregunta: *"La última vez que un cliente nuevo te buscó, ¿cómo te encontró?"*
+- En vez de *"¿Cuánto pagarías por esto?"*, pregunta: *"¿Qué has pagado en los últimos seis meses para atraer clientes (volantes, anuncios, rótulos)?"*
+
+<Cuidado>Cuando hablas más del 30 % del tiempo en una entrevista, estás vendiendo tu idea en lugar de descubrir si el problema existe.</Cuidado>
+
+## Experimentos rápidos y criterio de decisión
+
+Antes de salir a probar, escribe tu experimento en tres líneas:
+1. **Hipótesis:** "Al menos 2 de cada 10 negocios locales sin sitio aceptarán una demo de 5 minutos en su local."
+2. **Acción:** visitar 10 negocios en una zona definida con una maqueta funcional cargada en el teléfono.
+3. **Decisión:** si menos de 2 muestran interés real, ajustar la oferta, el segmento o el canal antes de construir más.
+
+## Video de apoyo
+
+<Video youtube="1hHMwLxN6EM" inicio="0:00" fin="10:00"
+       titulo="Michael Seibel - How to Plan an MVP" canal="Y Combinator (inglés)" />
+
+<Video youtube="z1iF1c8w5Lg" inicio="0:00" fin="10:00"
+       titulo="How To Talk To Users | Startup School" canal="Y Combinator (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Un prototipo lleno de errores para salir rápido","La versión más pequeña que entrega valor real y permite aprender","Una aplicación con todas las funciones planeadas a un año"]} correcta={1}
+          explicacion={["Mínimo no significa roto; debe cumplir bien su promesa central.","Combina alcance acotado con utilidad real para probar demanda.","Construir todo antes de validar dispara el riesgo de desperdicio."]}>
+  ¿Qué describe mejor un Producto Mínimo Viable (MVP)?
+</Pregunta>
+
+<Pregunta opciones={["¿Te gustaría usar una app así en el futuro?","¿Cómo resolviste este problema la última semana y cuánto te costó?","¿Verdad que mi diseño se ve muy profesional?"]} correcta={1}
+          explicacion={["Las preguntas hipotéticas invitan a responder sí por amabilidad.","Los hechos pasados revelan comportamiento real y gasto efectivo.","Pide validación personal en lugar de evidencia del problema."]}>
+  ¿Qué pregunta evita el sesgo de cortesía en una entrevista de validación?
+</Pregunta>
+
+<Pregunta opciones={["Definir de antemano qué resultado cuenta como éxito o ajuste","Cambiar el objetivo después de ver que nadie compró","Construir el backend completo antes de preguntar"]} correcta={0}
+          explicacion={["Un criterio previo evita autoengañarse al interpretar los resultados.","Mover la meta a posteriori destruye el aprendizaje del experimento.","Construir de más antes de probar contradice la validación ligera."]}>
+  ¿Qué hace útil a un experimento de validación?
+</Pregunta>
+
+<Pregunta opciones={["Un amigo dice que la idea está padre","Un cliente firma un compromiso o paga un anticipo por la entrega","El proyecto recibe muchos clics de prueba propios"]} correcta={1}
+          explicacion={["Los elogios sin compromiso no predicen compras reales.","Un anticipo o compromiso concreto confirma disposición real de pago.","El tráfico propio no representa demanda del mercado."]}>
+  ¿Cuál es la evidencia más sólida de validación comercial?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fa07-u3-mvp", frente: "¿Qué significa MVP?", reverso: "Producto Mínimo Viable: la versión más acotada que resuelve el problema principal y genera aprendizaje real." },
+  { id: "fa07-u3-entrevista", frente: "Regla de oro al entrevistar clientes", reverso: "Preguntar por hechos concretos del pasado, nunca por promesas hipotéticas del futuro." },
+  { id: "fa07-u3-experimento", frente: "Partes de un experimento de validación", reverso: "Hipótesis medible, acción concreta y umbral previo para decidir si seguir o ajustar." },
+  { id: "fa07-u3-sesgo", frente: "¿Por qué fallan las encuestas a familiares y amigos?", reverso: "Por el sesgo de cortesía: suelen elogiar la idea aunque no pagarían por ella." },
+  { id: "fa07-u3-pivote", frente: "¿Cuándo conviene ajustar (pivotar) la oferta?", reverso: "Cuando los experimentos muestran consistentemente bajo interés o un problema distinto al supuesto." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.startupschool.org/">Startup School — validación con usuarios y MVP</Recurso>
+
+<Recurso tipo="lectura" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://www.ycombinator.com/library">YC Startup Library — artículos sobre entrevistas a usuarios</Recurso>

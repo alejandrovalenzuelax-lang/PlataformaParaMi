@@ -1,0 +1,91 @@
+---
+titulo: "Análisis léxico: tokens, expresiones regulares y autómatas finitos"
+materia: FP34
+orden: 5
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar el papel del analizador léxico (lexer/scanner) al convertir texto plano en tokens."
+  - "Relacionar expresiones regulares con autómatas finitos deterministas (AFD)."
+  - "Inspeccionar tokens, lexemas y posiciones reales con el analizador interactivo."
+fuentes:
+  - titulo: "Crafting Interpreters — Scanning"
+    autor: "Robert Nystrom"
+    url: "https://craftinginterpreters.com/"
+  - titulo: "Expresiones regulares"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions"
+---
+
+import AnalizadorExpresiones from '../../../componentes/interactivos/analizador-expresiones/AnalizadorExpresiones';
+
+Para un compilador, el archivo `programa.js` no son "variables ni operaciones": al principio es solo una secuencia plana de caracteres (`'3'`, `' '`, `'+'`, `' '`, `'4'`). El **analizador léxico** (*lexer* o *scanner*) recorre esos caracteres una sola vez en `O(n)`, descarta espacios y comentarios, y agrupa piezas con significado llamadas **tokens**.
+
+<Imagen src="/imagenes/fp34/fases-compilador.svg"
+        alt="Fase 1 de análisis léxico convirtiendo texto fuente en lista de tokens"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Tokens, lexemas y autómatas finitos
+
+Cada token guarda al menos tres datos:
+- **Tipo:** `NUMERO`, `OP`, `PAREN_IZQ`, `PAREN_DER`, `FIN`.
+- **Lexema:** el texto exacto leído (`"42.5"`, `"*"`).
+- **Posición:** índice o línea/columna para reportar errores claros al programador.
+
+Los patrones léxicos se describen con **expresiones regulares** (por ejemplo `[0-9]+(\.[0-9]+)?` para números decimales) y se ejecutan con **autómatas finitos**: máquinas con un conjunto finito de estados que avanzan carácter por carácter sin retroceder innecesariamente.
+
+<Clave>Separar el análisis léxico del sintáctico simplifica enormemente el compilador: el parser ya no se preocupa por espacios en blanco, saltos de línea ni dígitos sueltos.</Clave>
+
+## Observa el lexer en acción
+
+Escribe expresiones válidas o introduce un carácter inválido (como `3 + @`) para ver cómo el analizador léxico genera tokens o detiene el proceso en la fase léxica con la posición exacta.
+
+<AnalizadorExpresiones client:visible />
+
+<Cuidado>Un error léxico (como un símbolo desconocido `@` o un número con dos puntos decimales `1.2.3`) se detecta antes de intentar construir el árbol sintáctico.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="5ZmFlxrNaN8" inicio="0:00" fin="10:00"
+       titulo="Introduction to Compiler Design (fases y análisis léxico)" canal="Neso Academy (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Convertir la secuencia de caracteres en una secuencia de tokens clasificados","Generar código máquina directamente","Ejecutar pruebas unitarias"]} correcta={0}
+          explicacion={["El lexer agrupa caracteres en tokens con tipo, lexema y posición.","La generación de código es una fase posterior.","Las pruebas unitarias son ajenas al lexer." ]}>
+  ¿Cuál es la tarea principal del analizador léxico (lexer)?
+</Pregunta>
+
+<Pregunta opciones={["El texto exacto del código fuente que originó el token","El resultado numérico final de todo el programa","Una estructura de grafo ponderado"]} correcta={0}
+          explicacion={["Por ejemplo, para el token NUMERO el lexema puede ser '12.5'.","El resultado final viene hasta la evaluación.","No es un grafo ponderado." ]}>
+  ¿Qué es el lexema de un token?
+</Pregunta>
+
+<Pregunta opciones={["Fase léxica","Fase de generación de código","Fase de optimización"]} correcta={0}
+          explicacion={["El lexer rechaza caracteres fuera del alfabeto permitido del lenguaje.","No llega a generación de código.","No llega a optimización." ]}>
+  En nuestro analizador aritmético, ¿en qué fase se reporta un carácter no reconocido como `@`?
+</Pregunta>
+
+<Pregunta opciones={["Autómatas finitos","Bases de datos relacionales","Balanceadores de carga"]} correcta={0}
+          explicacion={["Las expresiones regulares equivalen teóricamente a autómatas finitos que reconocen patrones en tiempo lineal.","Las bases relacionales no implementan lexers.","Los balanceadores son de red." ]}>
+  ¿Qué modelo matemático formal respalda el reconocimiento de tokens definidos por expresiones regulares?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp34-u5-lexer", frente: "¿Qué hace un analizador léxico (lexer)?", reverso: "Recorre el texto fuente carácter por carácter y produce una lista de tokens." },
+  { id: "fp34-u5-token", frente: "¿Qué información lleva un token?", reverso: "Tipo de token, lexema (texto original) y posición para reportar errores." },
+  { id: "fp34-u5-regex", frente: "¿Qué relación hay entre expresiones regulares y autómatas finitos?", reverso: "Describen exactamente la misma familia de lenguajes regulares; el autómata ejecuta el patrón en O(n)." },
+  { id: "fp34-u5-eof", frente: "¿Por qué se agrega un token FIN (EOF) al final?", reverso: "Para que el parser sepa con certeza que terminó la entrada y no quedaron tokens sueltos." },
+  { id: "fp34-u5-errorlex", frente: "Ejemplo de error léxico en aritmética", reverso: "Un carácter fuera del alfabeto (`@`) o un número con dos puntos decimales (`1.2.3`)." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Robert Nystrom" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://craftinginterpreters.com/">Crafting Interpreters — Capítulo de Scanning (análisis léxico)</Recurso>
+
+<Recurso tipo="lectura" proveedor="MDN Web Docs" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions">MDN — Guía de expresiones regulares</Recurso>

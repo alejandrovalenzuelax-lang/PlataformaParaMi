@@ -4,7 +4,7 @@ Cola de trabajo. Cómo se toma y se entrega cada una: [`EQUIPO.md`](EQUIPO.md). 
 
 Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `bloqueada: motivo`.
 
-**Reparto (2026-12-10):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Hay dos chats de Antigravity a la vez: el primero toma G-24 a G-28 (bloque 2) y el segundo G-29 a G-33 (bloque 3). El esquema de materias (G-24) lo cambia solo el primero; el segundo empieza por los interactivos (G-29). Claude revisa e integra.
+**Reparto (2026-12-10):** solo Antigravity (Gemini) programa y escribe contenido en este repo; Codex no trabaja aquí. Gemini toma G-34 a G-40 (bloques 4 y 5 de la carrera). Claude revisa e integra.
 
 **Trabajo en paralelo:** al inicio, Codex hace P-01 (el esqueleto) mientras Gemini hace G-01 (diseño) y Claude hace A-01 (la ruta). Al integrar P-01, todos los demás pueden avanzar a la vez sin tocar los mismos archivos.
 
@@ -242,6 +242,34 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 ### G-33 · Repaso del bloque 3 y su proyecto final
 - **Estado:** pendiente · depende de G-30, G-31 y G-32
 - **Hecho cuando:** cada materia del bloque 3 tiene en su índice el proyecto final paso a paso con criterios de evaluación y al menos 20 `<Pregunta>` repartidas en sus lecciones para `/practicar/<materia>`.
+
+### G-34 · Materias de los bloques 4 y 5 en la plataforma
+- **Estado:** pendiente · depende de que G-24 (#75) y el esquema del bloque 3 (#88) estén en main
+- **Hecho cuando:** el esquema y el catálogo aceptan las materias técnicas y de negocio de `docs/temarios/BLOQUE-4.md` (FA08, FI40, FI41, FO21, FP36, FP37) y `BLOQUE-5.md` (FA09, FI42, FI43, FI44, FI45, FP38), con su bloque, sin romper las anteriores; cada una con `indice.mdx` y su temario. Un solo PR chico, antes que el contenido.
+
+### G-35 · Contenido FP36 · Criptografía y FI40 · Ética hacking
+- **Estado:** pendiente · depende de G-34
+- **Hecho cuando:** una lección por unidad de cada una. FP36 reutiliza el interactivo de efecto avalancha y agrega uno de cifrado clásico (César y Vigenère) y otro de intercambio de llaves Diffie-Hellman con números chicos. FI40 en línea defensiva y legal: permiso por escrito, alcance, metodología, reconocimiento pasivo con información pública, lectura de CVE y CVSS, informe; práctica solo en laboratorios locales o plataformas con permiso (OWASP Juice Shop, picoCTF), sin comandos de explotación listos para usar contra terceros.
+
+### G-36 · Contenido FP37 · Backend y FI41 · Centros de datos y redes
+- **Estado:** pendiente · depende de G-34
+- **Hecho cuando:** una lección por unidad de cada una. FP37 con una API de ejemplo explicada paso a paso (validación con Zod, autenticación, OWASP API Top 10) y un interactivo de códigos de estado HTTP y diseño de rutas REST. FI41 reutiliza la calculadora de subredes y agrega un simulador de enrutamiento con tablas de rutas.
+
+### G-37 · Contenido FA08 · Métricas, FO21 · Marco legal y FA09 · Comercialización
+- **Estado:** pendiente · depende de G-34
+- **Hecho cuando:** una lección por unidad de cada una. FA08 con un interactivo de embudo AARRR y unidad económica (CAC, LTV, churn) sobre datos ficticios. FO21 y su derecho mexicano (IMPI, INDAUTOR, contratos) con enlaces a las leyes y sitios oficiales y la nota de que no es asesoría legal. FA09 usa como caso el servicio de sitios para negocios locales.
+
+### G-38 · Contenido FI42 · Blockchain, FI44 · IA y ML y FP38 · Derecho informático
+- **Estado:** pendiente · depende de G-34
+- **Hecho cuando:** una lección por unidad de cada una. FI42 con un interactivo de cadena de bloques mínima (hash, prueba de trabajo con dificultad baja, alterar un bloque rompe la cadena), sin criptomonedas reales ni consejos de inversión. FI44 reutiliza los interactivos de ML y la ruta de ML como base y suma las unidades que faltan. FP38 con leyes mexicanas y el Convenio de Budapest, enlazados a sus fuentes oficiales.
+
+### G-39 · Contenido FI43 · Técnicas sistemáticas de hackeo y FI45 · Taller de industria y seguridad
+- **Estado:** pendiente · depende de G-35
+- **Hecho cuando:** una lección por unidad de cada una, en línea defensiva: modelado de amenazas, MITRE ATT&CK como marco de lectura, cómo funcionan las protecciones de memoria (ASLR, DEP, canarios) y cómo se detecta y reporta, sin exploits ni cargas útiles. Práctica solo en CTF legales. FI45 como proyecto puente fullstack y seguridad sobre una app propia, con su informe.
+
+### G-40 · Proyecto final y preguntas de los bloques 4 y 5
+- **Estado:** pendiente · depende de G-35 a G-39
+- **Hecho cuando:** cada materia de los bloques 4 y 5 con su proyecto final paso a paso, criterios de evaluación y al menos 20 `<Pregunta>` para `/practicar/<materia>`.
 
 ## Claude — arquitectura, ruta y seguridad
 

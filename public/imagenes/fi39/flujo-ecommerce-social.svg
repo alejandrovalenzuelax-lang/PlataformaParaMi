@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t-fi39 d-fi39">
+  <title id="t-fi39">Flujo seguro de comercio electrónico con impacto social</title>
+  <desc id="d-fi39">Catálogo e inventario, carrito con totales, pasarela de pago en modo de prueba sin guardar tarjetas y medición de impacto.</desc>
+  <rect width="760" height="220" rx="12" fill="#F7F8FA" stroke="#CBD3DF" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="15" font-weight="700" fill="#141923">Flujo de e-commerce social: inventario, pasarela en modo prueba y transparencia</text>
+
+  <g font-family="IBM Plex Sans, system-ui, sans-serif">
+    <rect x="28" y="64" width="150" height="118" rx="8" fill="#FFFFFF" stroke="#CBD3DF" stroke-width="1.5"/>
+    <text x="40" y="88" font-size="11" font-weight="700" fill="#0E6278">1. DIAGNÓSTICO</text>
+    <text x="40" y="112" font-size="12" font-weight="600" fill="#141923">Causa social</text>
+    <text x="40" y="132" font-size="11" fill="#434D5E">Cooperativa o taller</text>
+    <text x="40" y="148" font-size="11" fill="#434D5E">y metas de impacto</text>
+
+    <path d="M182 123 L204 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="206" y="64" width="156" height="118" rx="8" fill="#E6EEFC" stroke="#1652C9" stroke-width="1.5"/>
+    <text x="218" y="88" font-size="11" font-weight="700" fill="#1652C9">2. CARRITO</text>
+    <text x="218" y="112" font-size="12" font-weight="600" fill="#141923">Pedido e inventario</text>
+    <text x="218" y="132" font-size="11" fill="#434D5E">Totales en servidor,</text>
+    <text x="218" y="148" font-size="11" fill="#434D5E">stock y envío</text>
+
+    <path d="M366 123 L388 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="390" y="64" width="164" height="118" rx="8" fill="#FEF3E2" stroke="#9A4A06" stroke-width="1.5"/>
+    <text x="402" y="88" font-size="11" font-weight="700" fill="#9A4A06">3. PASARELA</text>
+    <text x="402" y="112" font-size="12" font-weight="600" fill="#141923">Modo de prueba</text>
+    <text x="402" y="132" font-size="11" fill="#434D5E">Sin tocar tarjetas</text>
+    <text x="402" y="148" font-size="11" fill="#434D5E">en tu servidor</text>
+
+    <path d="M558 123 L580 123" stroke="#6D7A8F" stroke-width="2"/>
+
+    <rect x="582" y="64" width="150" height="118" rx="8" fill="#E5F5EC" stroke="#156E3E" stroke-width="1.5"/>
+    <text x="594" y="88" font-size="11" font-weight="700" fill="#156E3E">4. CONFIANZA</text>
+    <text x="594" y="112" font-size="12" font-weight="600" fill="#141923">Legal e impacto</text>
+    <text x="594" y="132" font-size="11" fill="#434D5E">Aviso de privacidad</text>
+    <text x="594" y="148" font-size="11" fill="#434D5E">y métricas reales</text>
+  </g>
+</svg>

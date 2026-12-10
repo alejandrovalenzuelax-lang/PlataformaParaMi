@@ -1,0 +1,87 @@
+---
+titulo: "Procesamiento: lotes, flujo y Apache Spark"
+materia: FO20
+orden: 3
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Comparar el procesamiento por lotes (batch) con el procesamiento en flujo (streaming)."
+  - "Explicar cómo Apache Spark reparte transformaciones en paralelo entre varios nodos."
+  - "Distinguir transformaciones perezosas de acciones que disparan el cálculo."
+fuentes:
+  - titulo: "Apache Spark Documentation"
+    autor: "Apache Software Foundation"
+    url: "https://spark.apache.org/docs/latest/"
+  - titulo: "pandas GroupBy User Guide"
+    autor: "pandas"
+    url: "https://pandas.pydata.org/docs/user_guide/groupby.html"
+---
+
+Calcular el cierre mensual de ventas a medianoche no tiene la misma urgencia que detectar tres cobros sospechosos en la misma cuenta dentro de los últimos 30 segundos. Elegir entre **lotes** y **flujo** define tanto la arquitectura como el costo del sistema.
+
+<Imagen src="/imagenes/fo20/arquitectura-big-data.svg"
+        alt="Etapa de procesamiento por lotes y flujo dentro de la arquitectura de big data"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Procesamiento por lotes (batch) vs. flujo (streaming)
+
+- **Lotes (*batch*):** junta datos durante un periodo (cada hora, cada noche o cada semana) y procesa todo el bloque de golpe. Es más simple, fácil de reejecutar si hay un error y suficiente para reportes financieros o censales.
+- **Flujo (*streaming*):** procesa cada evento apenas llega, con latencia de milisegundos o segundos. Se usa en detección de fraude, monitoreo de servidores o alertas en tiempo real.
+
+<Clave>No construyas una arquitectura en tiempo real si el negocio solo revisa el tablero una vez al día: el procesamiento por lotes cuesta menos y falla menos.</Clave>
+
+## Cómo funciona Apache Spark en términos generales
+
+Cuando un archivo de cientos de gigabytes no cabe en una sola computadora, **Apache Spark** divide los datos en **particiones** y reparte el trabajo entre varios nodos (*workers*) coordinados por un *driver*.
+
+Una idea central de Spark es la **evaluación perezosa (*lazy evaluation*)**:
+- Cuando encadenas filtros y agrupaciones (`filter`, `select`, `groupBy`), Spark primero arma un **plan de ejecución** optimizado sin mover todavía los datos.
+- Solo cuando pides una **acción** (`count`, `collect`, `write`), Spark ejecuta el plan optimizado en paralelo, evitando lecturas innecesarias.
+
+<Cuidado>En cómputo distribuido, operaciones como `groupBy` o `join` requieren redistribuir datos por la red (*shuffle*), que suele ser la operación más costosa.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="r-uOLxNrNk8" inicio="12:00" fin="24:00"
+       titulo="Data Analysis with Python - Full Course for Beginners (flujos de transformación)" canal="freeCodeCamp.org (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Procesamiento en flujo con latencia de milisegundos","Procesamiento por lotes programado cada noche","Procesamiento manual en hoja de cálculo"]} correcta={1}
+          explicacion={["El tiempo real añade complejidad innecesaria para un reporte diario.","Un lote nocturno es más simple, económico y reproducible.","Lo manual no escala ni evita errores humanos." ]}>
+  Para actualizar un tablero de ventas que gerencia revisa cada mañana a las 8:00, ¿qué modo conviene?
+</Pregunta>
+
+<Pregunta opciones={["Ejecutar cada filtro al instante aunque no se use el resultado","Construir un plan optimizado y ejecutarlo solo cuando se invoca una acción","Ignorar errores de sintaxis hasta el final"]} correcta={1}
+          explicacion={["Eso sería evaluación ansiosa, no perezosa.","La evaluación perezosa permite a Spark fusionar pasos y leer menos datos.","Los errores de sintaxis o esquema se detectan al analizar el plan." ]}>
+  ¿Qué significa la evaluación perezosa (lazy evaluation) en Apache Spark?
+</Pregunta>
+
+<Pregunta opciones={["Detección de fraude en transacciones con tarjeta","Reporte trimestral de población censal","Archivo histórico anual"]} correcta={0}
+          explicacion={["Exige actuar en segundos antes de aprobar un cobro fraudulento.","El censo se analiza en lotes sin necesidad de milisegundos.","Un archivo anual se procesa por lotes." ]}>
+  ¿Cuál caso justifica claramente el procesamiento en flujo (streaming)?
+</Pregunta>
+
+<Pregunta opciones={["Comprimir un archivo local","Redistribuir registros entre nodos por la red al hacer groupBy o join","Borrar columnas vacías"]} correcta={1}
+          explicacion={["Comprimir ocurre dentro del nodo.","El shuffle mueve datos por red entre nodos y suele ser el principal cuello de botella.","Eliminar columnas reduce volumen sin exigir redistribución." ]}>
+  ¿Por qué el shuffle es costoso en un clúster distribuido como Spark?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fo20-u3-batch", frente: "¿Qué es el procesamiento por lotes (batch)?", reverso: "Procesar bloques acumulados de datos en intervalos programados (cada hora, día o mes)." },
+  { id: "fo20-u3-stream", frente: "¿Qué es el procesamiento en flujo (streaming)?", reverso: "Procesar eventos continuamente conforme llegan, con baja latencia." },
+  { id: "fo20-u3-spark", frente: "¿Cómo escala Apache Spark?", reverso: "Divide los datos en particiones y ejecuta transformaciones en paralelo en varios nodos." },
+  { id: "fo20-u3-lazy", frente: "¿Qué diferencia una transformación de una acción en Spark?", reverso: "La transformación construye el plan lógico; la acción dispara la ejecución real." },
+  { id: "fo20-u3-shuffle", frente: "¿Qué es un shuffle en cómputo distribuido?", reverso: "El intercambio de datos por red entre nodos necesario para agrupar o unir claves." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Apache Software Foundation" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://spark.apache.org/docs/latest/">Documentación oficial de Apache Spark</Recurso>
+
+<Recurso tipo="lectura" proveedor="pandas" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://pandas.pydata.org/docs/user_guide/groupby.html">Guía de usuario de GroupBy en pandas</Recurso>

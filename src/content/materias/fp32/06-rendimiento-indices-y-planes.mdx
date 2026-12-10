@@ -1,0 +1,104 @@
+---
+titulo: "Rendimiento en bases de datos: índices y planes de ejecución"
+materia: FP32
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo un índice B-Tree acelera búsquedas de O(n) a O(log n) y cuál es su costo al escribir."
+  - "Leer un plan de ejecución con EXPLAIN ANALYZE para distinguir Seq Scan de Index Scan."
+  - "Elegir columnas adecuadas para índices simples y compuestos sin sobreindexar."
+fuentes:
+  - titulo: "PostgreSQL Documentation · Indexes"
+    autor: "PostgreSQL Global Development Group"
+    url: https://www.postgresql.org/docs/current/indexes.html
+---
+
+Tu consulta `SELECT * FROM pedidos WHERE cliente_id = 42` tarda 2 milisegundos con cien filas en desarrollo y 4 segundos con cinco millones de filas en producción. La causa casi siempre es un recorrido secuencial completo (*Seq Scan*) que un **índice** adecuado resuelve al instante.
+
+## Cómo funciona un índice B-Tree
+
+El índice por defecto en PostgreSQL y MySQL es un **árbol B balanceado (B-Tree)** que mantiene ordenadas las llaves con apuntadores a las filas de la tabla. Buscar en 10 millones de filas pasa de recorrer 10 millones de registros (`O(n)`) a solo ~24 comparaciones (`O(log n)`).
+
+Sin embargo, **los índices no son gratis**: ocupan espacio en disco y hacen ligeramente más lentos cada `INSERT`, `UPDATE` y `DELETE` porque el motor también debe actualizar los árboles afectados.
+
+## Medir antes de adivinar: `EXPLAIN ANALYZE`
+
+```sql
+EXPLAIN ANALYZE
+SELECT id, fecha, total
+FROM pedidos
+WHERE cliente_id = 42
+ORDER BY fecha DESC;
+```
+
+`EXPLAIN ANALYZE` ejecuta la consulta y muestra el plan real elegido por el optimizador: si ves `Seq Scan` sobre millones de filas con un filtro muy selectivo, crear un índice compuesto `(cliente_id, fecha DESC)` suele reducir el tiempo en varios órdenes de magnitud.
+
+<Video youtube="HXV3zeQKqGY" inicio="15:00" fin="30:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Acelera lecturas selectivas pero ocupa espacio extra y añade costo en escrituras (INSERT/UPDATE/DELETE)",
+    "Acelera tanto lecturas como escrituras sin ningún costo",
+    "Reduce el tamaño de la base de datos a la mitad",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: por eso se indexan las columnas consultadas con frecuencia (FKs, filtros, ordenamientos), no todas las columnas a ciegas.",
+    "Cada escritura debe mantener actualizados los índices existentes.",
+    "Los índices consumen espacio adicional en almacenamiento y caché.",
+  ]}
+>
+  ¿Cuál es el compromiso real al agregar índices B-Tree a una tabla?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Muestra el plan de ejecución real del motor (Seq Scan, Index Scan, costos y tiempos medidos)",
+    "Borra los índices duplicados automáticamente",
+    "Traduce SQL a Python",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: permite diagnosticar cuellos de botella con datos reales en lugar de suposiciones.",
+    "Solo inspecciona y reporta; no modifica el esquema.",
+    "Es una herramienta de diagnóstico propia del SGBD.",
+  ]}
+>
+  ¿Para qué sirve `EXPLAIN ANALYZE` en PostgreSQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "En llaves foráneas y columnas usadas en cláusulas WHERE y JOIN frecuentes con alta selectividad",
+    "En una columna booleana en una tabla de 10 filas",
+    "En absolutamente todas las columnas de todas las tablas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: ahí el índice evita recorridos secuenciales costosos.",
+    "En tablas diminutas o baja selectividad el motor suele preferir un Seq Scan porque es más rápido.",
+    "Sobreindexar desperdicia RAM/disco y frena las escrituras.",
+  ]}
+>
+  ¿Dónde suele dar mayor beneficio crear un índice B-Tree?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué estructura de datos usa por defecto un índice SQL?", reverso: "Un árbol B balanceado (B-Tree) que soporta búsquedas por igualdad (=) y rangos (<, >, BETWEEN)." },
+  { frente: "¿Qué significa Seq Scan en un plan de ejecución?", reverso: "Recorrido secuencial completo de toda la tabla fila por fila." },
+  { frente: "¿Por qué no conviene crear índices en todas las columnas?", reverso: "Porque aumentan el tamaño en disco/memoria y ralentizan cada INSERT, UPDATE y DELETE." },
+  { frente: "¿Qué es un índice compuesto?", reverso: "Un índice sobre varias columnas en orden específico (por ejemplo `(cliente_id, fecha)`), útil cuando se filtran juntas." },
+  { frente: "¿Qué comando muestra tiempos y operaciones reales de una consulta en PostgreSQL?", reverso: "EXPLAIN ANALYZE." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="PostgreSQL" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://www.postgresql.org/docs/current/indexes.html">
+  PostgreSQL Documentation · Indexes — Tipos de índices (B-Tree, GIN, Hash), índices compuestos y parciales.
+</Recurso>
