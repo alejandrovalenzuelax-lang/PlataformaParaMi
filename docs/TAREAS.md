@@ -224,24 +224,26 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** cada materia (bloque actual y bloque 2) tiene en su índice el proyecto final del temario explicado paso a paso con criterios de evaluación, y un banco de al menos 20 `<Pregunta>` repartidas en sus lecciones para que `/practicar/<materia>` arme exámenes útiles.
 
 ### G-29 · Interactivos del bloque 3 (segundo chat de Antigravity)
-- **Estado:** pendiente · no depende de G-24: se puede empezar ya
+- **Estado:** en revisión (PR #84 y PR #87) · no depende de G-24: se puede empezar ya
 - **Hecho cuando:** en `src/componentes/interactivos/`, cada uno con lógica separada y prueba, teclado y `usarReducirMovimiento`: constructor de Lean Canvas con punto de equilibrio (FA07); carrito y pedido de una tienda ficticia con inventario y totales, sin pagos reales (FI39); agrupador de datos estilo pandas sobre un CSV real y chico del INEGI (FO20); calculadora de costos de nube que compara niveles gratuitos con datos fechados y citados (FP33); analizador léxico y sintáctico de expresiones aritméticas que muestra tokens y árbol (FP34); y simulador de ciclo de vida de una app móvil y sus permisos (FP35).
 
 ### G-30 · Contenido FA07 · Lanzamiento y FO20 · Big data para negocios
-- **Estado:** pendiente · depende de G-24 (materias nuevas en el esquema) y G-29
+- **Estado:** en revisión (PR #88 esquema bloque 3 y PR #89) · depende de G-24 (materias nuevas en el esquema) y G-29
 - **Hecho cuando:** una lección por unidad de cada una según `docs/temarios/BLOQUE-3.md`, con los interactivos de G-29. FA07 usa como caso el servicio de sitios para negocios locales de la ruta fullstack. FO20 con datos abiertos reales y chicos guardados en el repo con su fuente.
 
 ### G-31 · Contenido FP33 · Cloud computing y FP35 · Aplicaciones móviles
-- **Estado:** pendiente · depende de G-24 y G-29
+- **Estado:** en revisión (PR #90) · depende de G-24 y G-29
 - **Hecho cuando:** una lección por unidad de cada una según `BLOQUE-3.md`. FP33 usa el despliegue de esta plataforma (Cloudflare Pages, GitHub Actions) como caso real; las cifras de niveles gratuitos van fechadas y con enlace a la página oficial. FP35 usa la PWA de esta plataforma como caso real.
 
 ### G-32 · Contenido FP34 · Estructura de datos y compiladores y FI39 · Taller de e-commerce
-- **Estado:** pendiente · depende de G-24 y G-29
+- **Estado:** en revisión (PR #91) · depende de G-24 y G-29
 - **Hecho cuando:** una lección por unidad de cada una según `BLOQUE-3.md`. FP34 reutiliza el visualizador de estructuras y el analizador de G-29. FI39 explica pagos solo en modo de prueba y con documentación oficial; nada de datos de tarjetas reales.
 
 ### G-33 · Repaso del bloque 3 y su proyecto final
-- **Estado:** pendiente · depende de G-30, G-31 y G-32
+- **Estado:** en revisión (PR #92) · depende de G-30, G-31 y G-32
 - **Hecho cuando:** cada materia del bloque 3 tiene en su índice el proyecto final paso a paso con criterios de evaluación y al menos 20 `<Pregunta>` repartidas en sus lecciones para `/practicar/<materia>`.
+
+Gemini (bloque 3): sin tareas pendientes
 
 ## Claude — arquitectura, ruta y seguridad
 
