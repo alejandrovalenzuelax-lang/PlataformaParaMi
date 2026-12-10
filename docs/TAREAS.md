@@ -317,5 +317,5 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 |---|---|---|
 | C-01 | Contenido FO18 · Ética profesional: casos reales de tecnología con decisiones que se eligen (`<Pregunta>`) y fuentes | pasa a Gemini como G-10 |
 | C-02 | Arreglar los enlaces rotos que reporte lychee | continua |
-| C-03 | Pruebas que falten en `src/lib/` | pendiente · depende de P-03 |
+| C-03 | Pruebas que falten en `src/lib/` | en revisión (gemini) |
 | C-04 | Revisar `alt` de imágenes, etiquetas de botones y orden de foco en todas las páginas | pendiente · depende de P-02 |
