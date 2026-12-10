@@ -133,5 +133,35 @@
     "autor": "PlataformaParaMi",
     "licencia": "CC0 1.0",
     "origen": "Diagrama vectorial original para FA05"
+  },
+  "/imagenes/fa07/ciclo-lanzamiento.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FA07"
+  },
+  "/imagenes/fo20/arquitectura-big-data.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FO20"
+  },
+  "/imagenes/fp33/despliegue-nube.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP33"
+  },
+  "/imagenes/fp35/arquitectura-pwa.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP35"
+  },
+  "/imagenes/fp34/fases-compilador.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP34"
+  },
+  "/imagenes/fi39/flujo-ecommerce-social.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FI39"
   }
 }

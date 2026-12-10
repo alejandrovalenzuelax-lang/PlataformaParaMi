@@ -1,0 +1,92 @@
+---
+titulo: "Seguridad y costos: IAM, responsabilidad compartida y niveles gratuitos"
+materia: FP33
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Aplicar el principio de mínimo privilegio con IAM y permisos acotados en workflows."
+  - "Distinguir qué protege el proveedor de nube y qué sigue siendo responsabilidad tuya."
+  - "Comparar cuotas gratuitas reales (verificadas al 2026-12-09) para evitar sorpresas en la factura."
+fuentes:
+  - titulo: "AWS Shared Responsibility Model"
+    autor: "Amazon Web Services"
+    url: "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  - titulo: "About billing for GitHub Actions"
+    autor: "GitHub"
+    url: "https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions"
+  - titulo: "Cloudflare Pages Limits"
+    autor: "Cloudflare"
+    url: "https://developers.cloudflare.com/pages/platform/limits/"
+---
+
+import CalculadoraNube from '../../../componentes/interactivos/calculadora-nube/CalculadoraNube';
+
+Un error común al empezar en la nube es pensar que "la nube se encarga de la seguridad" o que "el nivel gratuito nunca puede cobrar". En realidad, dejar una llave con permisos totales filtrada o dejar encendido un recurso que excede la cuota puede causar un incidente de seguridad o una factura inesperada en una sola tarde.
+
+<Imagen src="/imagenes/fp33/despliegue-nube.svg"
+        alt="Control de seguridad y costos en el despliegue gratuito de PlataformaParaMi"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Modelo de responsabilidad compartida e IAM
+
+- **El proveedor protege *la* nube:** centros de datos físicos, hardware, red física y capa de virtualización.
+- **Tú proteges lo que pones *en* la nube:** tu código, configuración de permisos (**IAM**), secretos, cifrado de datos sensibles y reglas de acceso.
+
+En este mismo repositorio verás el principio de **mínimo privilegio** aplicado directamente en `.github/workflows/ci.yml`: el workflow inicia con `permissions: {}` y otorga únicamente `contents: read` al job que verifica el código.
+
+<Clave>Activa siempre alertas de presupuesto desde el día uno y nunca uses la cuenta raíz (root) para tareas diarias ni despliegues.</Clave>
+
+## Compara niveles gratuitos con cifras fechadas
+
+Todas las cuotas del siguiente simulador fueron verificadas el **2026-12-09** contra las páginas oficiales de Cloudflare Pages/Workers, AWS Lambda, Google Cloud Run y GitHub Actions. Prueba el escenario de `PlataformaParaMi` y observa qué ocurre al subir tráfico o minutos de CI en repositorio privado.
+
+<CalculadoraNube client:visible />
+
+<Cuidado>Incluso en niveles "Always Free" (como Google Cloud Run), configurar instancias mínimas activas todo el mes (`min-instances > 0`) o exceder 1 GB de salida puede disparar cobros si hay tarjeta vinculada.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="R8_veQiYBjI" inicio="0:00" fin="14:00"
+       titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline" canal="TechWorld with Nana (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["El proveedor de nube únicamente","El equipo que despliega la aplicación (tú)","El navegador del usuario"]} correcta={1}
+          explicacion={["El proveedor protege la infraestructura física, no tus configuraciones de IAM.","Configurar roles, secretos y reglas de acceso en la nube es responsabilidad del cliente.","El navegador no controla políticas de IAM en tu cuenta." ]}>
+  Según el modelo de responsabilidad compartida, ¿quién es responsable de configurar los permisos IAM y proteger los secretos de tu app?
+</Pregunta>
+
+<Pregunta opciones={["Dar permisos de administrador global a cada script","Conceder únicamente los permisos exactos que necesita cada proceso o usuario","Compartir la cuenta raíz entre todo el equipo"]} correcta={1}
+          explicacion={["Permisos globales convierten cualquier fuga en compromiso total.","Mínimo privilegio limita el radio de daño ante un error o compromiso.","La cuenta raíz debe protegerse con MFA y casi nunca usarse." ]}>
+  ¿Qué exige el principio de mínimo privilegio en IAM y en GitHub Actions?
+</Pregunta>
+
+<Pregunta opciones={["Repositorios públicos en runners estándar","Repositorios privados que superan 2,000 minutos Linux (2-core) al mes","Leer el README en GitHub"]} correcta={1}
+          explicacion={["Los repos públicos cuentan con runners estándar ilimitados.","En GitHub Free (verificado 2026-12-09), los repos privados incluyen 2,000 min Linux/mes antes de cobrar o bloquear.","Navegar el repo no consume minutos de Actions." ]}>
+  En GitHub Free, ¿en qué situación se agota la cuota gratuita mensual de GitHub Actions?
+</Pregunta>
+
+<Pregunta opciones={["Configurar alertas de presupuesto y revisar límites antes de activar servicios","Desactivar las notificaciones de facturación","Dejar instancias de prueba encendidas sin apagarlas"]} correcta={0}
+          explicacion={["Las alertas tempranas evitan sorpresas si un bucle o pico de tráfico dispara el consumo.","Apagar alertas oculta cobros hasta fin de mes.","Recursos ociosos encendidos consumen cuota o dinero continuamente." ]}>
+  ¿Qué hábito básico evita facturas sorpresa al practicar en proveedores de nube?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp33-u6-resp", frente: "¿Qué divide el modelo de responsabilidad compartida?", reverso: "El proveedor protege la infraestructura física; tú proteges tu código, datos, secretos y permisos IAM." },
+  { id: "fp33-u6-iam", frente: "¿Qué es IAM?", reverso: "Gestión de Identidades y Accesos: controla quién puede hacer qué sobre cada recurso." },
+  { id: "fp33-u6-minpriv", frente: "¿Cómo aplica mínimo privilegio en `.github/workflows/ci.yml`?", reverso: "Empieza con `permissions: {}` y solo concede `contents: read` donde hace falta." },
+  { id: "fp33-u6-cf", frente: "Límite gratuito de Cloudflare Pages (verificado 2026-12-09)", reverso: "Peticiones y ancho de banda estáticos ilimitados y 500 builds al mes." },
+  { id: "fp33-u6-alertas", frente: "¿Qué hacer apenas creas una cuenta en la nube?", reverso: "Activar MFA en la cuenta raíz, crear usuario con mínimo privilegio y configurar alertas de presupuesto." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Amazon Web Services" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS — Modelo de responsabilidad compartida</Recurso>
+
+<Recurso tipo="lectura" proveedor="GitHub" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions">Facturación y cuotas de GitHub Actions</Recurso>

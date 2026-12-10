@@ -1,0 +1,81 @@
+---
+titulo: "Redes en la nube: VPC, balanceadores, DNS y CDN"
+materia: FP33
+orden: 3
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar el papel de DNS, balanceadores de carga y CDN cuando un usuario abre un sitio."
+  - "Distinguir subredes públicas de subredes privadas dentro de una red virtual (VPC)."
+  - "Identificar cómo la CDN de Cloudflare Pages acelera la entrega de PlataformaParaMi en México."
+fuentes:
+  - titulo: "Cloudflare Pages Limits"
+    autor: "Cloudflare"
+    url: "https://developers.cloudflare.com/pages/platform/limits/"
+  - titulo: "AWS Shared Responsibility Model"
+    autor: "Amazon Web Services"
+    url: "https://aws.amazon.com/compliance/shared-responsibility-model/"
+---
+
+Cuando abres esta plataforma desde Aguascalientes, tu celular no viaja hasta un único servidor remoto en otro continente por cada archivo CSS o imagen. Primero el **DNS** traduce el dominio a una IP cercana; luego la **CDN** (*Content Delivery Network*) entrega los archivos estáticos desde un nodo de borde cercano con cifrado HTTPS.
+
+<Imagen src="/imagenes/fp33/despliegue-nube.svg"
+        alt="Entrega mediante red CDN de Cloudflare Pages hacia dispositivos finales"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Cuatro piezas clave de red en la nube
+
+1. **DNS (Sistema de Nombres de Dominio):** agenda distribuida que convierte un nombre legible en direcciones IP (`A`, `AAAA`) o alias (`CNAME`).
+2. **CDN (Red de distribución de contenido):** red de servidores repartidos geográficamente que guardan copias cercanas de HTML, CSS, JS e imágenes para reducir latencia. Cloudflare Pages publica tu carpeta `dist/` directamente en su red global.
+3. **Balanceador de carga:** distribuye peticiones entrantes entre varias instancias saludables y retira automáticamente la que falla.
+4. **VPC (Nube privada virtual):** red lógica aislada donde separas **subredes públicas** (balanceadores) de **subredes privadas** (bases de datos que nunca deben quedar expuestas directo a internet).
+
+<Clave>Tu base de datos nunca debe vivir en una subred pública con puerto abierto a internet: solo el backend dentro de la red privada debe poder alcanzarla.</Clave>
+
+<Cuidado>Configurar un TTL (tiempo de vida) muy largo en DNS antes de una migración hace que muchos usuarios sigan apuntando al servidor viejo durante horas.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="mpQZVYPuDGU" inicio="0:00" fin="6:30"
+       titulo="How a DNS Server (Domain Name System) works." canal="PowerCert Animated Videos (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Almacenar bases de datos relacionales","Servir copias cercanas de archivos estáticos para bajar latencia","Compilar código TypeScript en el navegador"]} correcta={1}
+          explicacion={["Las bases de datos viven en almacenamiento o servicios administrados, no en la CDN.","Una CDN acerca archivos estáticos al usuario y absorbe picos de lectura.","La compilación ocurre en build (CI), no en la CDN." ]}>
+  ¿Cuál es la función principal de una CDN como Cloudflare Pages?
+</Pregunta>
+
+<Pregunta opciones={["En una subred pública con acceso desde 0.0.0.0/0","En una subred privada accesible solo desde los servicios autorizados","En la carpeta public/ del frontend"]} correcta={1}
+          explicacion={["Exponer la base de datos a todo internet invita ataques automatizados.","Aislar la base en subred privada reduce drásticamente la superficie de ataque.","public/ es accesible públicamente por cualquiera." ]}>
+  Dentro de una VPC, ¿dónde debe ubicarse una base de datos de producción?
+</Pregunta>
+
+<Pregunta opciones={["Repartir tráfico entre réplicas saludables y retirar instancias caídas","Traducir nombres de dominio a IP","Cifrar archivos locales en el celular"]} correcta={0}
+          explicacion={["El balanceador hace chequeos de salud y distribuye peticiones entrantes.","Eso es trabajo del DNS.","El cifrado local depende del sistema operativo o navegador." ]}>
+  ¿Qué hace un balanceador de carga en una arquitectura con varias réplicas?
+</Pregunta>
+
+<Pregunta opciones={["Qué tanto tiempo puede guardarse en caché una respuesta DNS","La velocidad máxima de la CPU","El número máximo de contenedores"]} correcta={0}
+          explicacion={["TTL (Time To Live) define los segundos que los resolvers conservan un registro antes de volver a consultar.","No mide CPU.","No limita contenedores." ]}>
+  ¿Qué controla el parámetro TTL de un registro DNS?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp33-u3-dns", frente: "¿Qué hace el DNS?", reverso: "Traduce nombres de dominio legibles a direcciones IP o alias (A, AAAA, CNAME)." },
+  { id: "fp33-u3-cdn", frente: "¿Por qué una CDN mejora la velocidad?", reverso: "Entrega archivos desde nodos cercanos geográficamente al usuario." },
+  { id: "fp33-u3-vpc", frente: "¿Para qué sirve una VPC?", reverso: "Aísla tu red lógica en la nube y permite separar subredes públicas y privadas." },
+  { id: "fp33-u3-lb", frente: "¿Qué papel cumple un balanceador de carga?", reverso: "Distribuye peticiones entre instancias sanas y evita enviar tráfico a réplicas caídas." },
+  { id: "fp33-u3-ttl", frente: "¿Por qué bajar el TTL antes de migrar un dominio?", reverso: "Para que el cambio de IP se propague rápido y menos usuarios queden en el servidor anterior." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="lectura" proveedor="Cloudflare" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Pages — Plataforma y red global</Recurso>
+
+<Recurso tipo="lectura" proveedor="GitHub" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://docs.github.com/en/actions">Documentación oficial de GitHub Actions</Recurso>
