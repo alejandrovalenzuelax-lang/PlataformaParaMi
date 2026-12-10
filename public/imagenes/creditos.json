@@ -133,5 +133,15 @@
     "autor": "PlataformaParaMi",
     "licencia": "CC0 1.0",
     "origen": "Diagrama vectorial original para FA05"
+  },
+  "/imagenes/fp33/despliegue-nube.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP33"
+  },
+  "/imagenes/fp35/arquitectura-pwa.svg": {
+    "autor": "PlataformaParaMi",
+    "licencia": "CC0 1.0",
+    "origen": "Diagrama vectorial original para FP35"
   }
 }

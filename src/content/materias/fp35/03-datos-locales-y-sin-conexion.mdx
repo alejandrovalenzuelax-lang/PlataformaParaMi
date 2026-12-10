@@ -1,0 +1,86 @@
+---
+titulo: "Datos móviles: almacenamiento local, APIs y modo sin conexión"
+materia: FP35
+orden: 3
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Elegir entre Cache Storage, IndexedDB y almacenamiento nativo según el tipo de dato."
+  - "Explicar cómo el Service Worker de PlataformaParaMi permite estudiar sin red."
+  - "Diseñar estados de carga, error y sincronización resilientes ante redes intermitentes."
+fuentes:
+  - titulo: "Learn PWA"
+    autor: "web.dev"
+    url: "https://web.dev/learn/pwa"
+  - titulo: "Progressive Web Apps"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Web/Progressive_web_apps"
+---
+
+En el transporte público la señal va y viene cada tres minutos. Si tu app móvil muestra una pantalla en blanco cada vez que falla una petición de red, el usuario la cierra. Diseñar **primero sin conexión (*offline-first*)** convierte una red inestable en un detalle casi invisible.
+
+<Imagen src="/imagenes/fp35/arquitectura-pwa.svg"
+        alt="Service Worker y almacenamiento IndexedDB para uso sin conexión en PlataformaParaMi"
+        credito="Diagrama original de PlataformaParaMi, CC0 1.0." />
+
+## Cómo se guardan los datos en una app móvil / PWA
+
+1. **Cache Storage (Service Worker):** guarda respuestas HTTP completas (HTML de lecciones, CSS, JS, fuentes WOFF2 e imágenes). En PlataformaParaMi, Workbox precachea los recursos críticos y sirve las lecciones ya abiertas incluso en modo avión.
+2. **IndexedDB (o SQLite/Room en nativo):** base estructurada local para datos del usuario. Aquí viven tus subrayados, notas, progreso y tarjetas FSRS, con respaldo exportable en JSON desde Ajustes.
+3. **Preferencias pequeñas (`localStorage` o DataStore/UserDefaults):** solo para ajustes simples como tema claro/oscuro o "Reducir movimiento" (nunca para datos grandes ni secretos).
+
+<Clave>Distingue siempre entre caché de activos de red (Cache Storage) y datos estructurados del usuario (IndexedDB/SQLite): si el navegador limpia caché de red, tus notas deben seguir intactas.</Clave>
+
+## Estrategias comunes del Service Worker
+
+- **Cache-First:** devuelve rápido desde caché (ideal para fuentes e imágenes inmutables con hash).
+- **Network-First con respaldo en caché:** intenta traer la versión más reciente de la red y, si no hay conexión, entrega la copia guardada (ideal para páginas HTML y noticias).
+- **Stale-While-Revalidate:** muestra rápido la copia en caché mientras actualiza en segundo plano para la siguiente apertura.
+
+<Cuidado>Avisa siempre al usuario cuando está sin conexión (como el indicador "Sin conexión" de PlataformaParaMi) para que sepa por qué los enlaces externos o las noticias nuevas no cargan.</Cuidado>
+
+## Video de apoyo
+
+<Video youtube="0-S5a0eXPoc" inicio="0:00" fin="14:00"
+       titulo="React Native Tutorial for Beginners - Build a React Native App" canal="Programming with Mosh (inglés)" />
+
+## Práctica
+
+<Pregunta opciones={["Cache Storage","IndexedDB","Variables en memoria RAM únicamente"]} correcta={1}
+          explicacion={["Cache Storage está pensado para respuestas HTTP (archivos estáticos).","IndexedDB almacena registros estructurados y consultables de forma persistente en el navegador.","La RAM se borra al cerrar la pestaña o app." ]}>
+  ¿Dónde guarda PlataformaParaMi tus notas, subrayados, progreso y tarjetas de repaso FSRS?
+</Pregunta>
+
+<Pregunta opciones={["Cache-First","Network-Only","Sin caché"]} correcta={0}
+          explicacion={["Si el nombre del archivo lleva hash inmutable, servirlo desde caché ahorra datos y acelera la carga.","Network-Only falla sin conexión.","Sin caché obliga a redescargar cada vez." ]}>
+  ¿Qué estrategia de Service Worker conviene para fuentes e imágenes estáticas con hash en el nombre?
+</Pregunta>
+
+<Pregunta opciones={["Mostrar una pantalla blanca sin explicación","Mostrar el contenido guardado en caché y un aviso claro de Sin conexión","Borrar las notas locales del usuario"]} correcta={1}
+          explicacion={["Una pantalla en blanco parece un fallo grave.","Degradar con aviso claro permite seguir estudiando lo ya abierto.","Nunca se deben borrar datos del usuario por falta de red." ]}>
+  ¿Cuál es el comportamiento esperado de una PWA cuando el celular pierde señal?
+</Pregunta>
+
+<Pregunta opciones={["Porque localStorage es síncrono, tiene cuota chica y no soporta índices complejos","Porque localStorage no existe en Android","Porque IndexedDB solo guarda texto plano"]} correcta={0}
+          explicacion={["localStorage bloquea el hilo principal y se queda corto para miles de registros.","localStorage sí existe, pero es limitado para bases estructuradas.","IndexedDB guarda objetos estructurados e índices de forma asíncrona." ]}>
+  ¿Por qué se prefiere IndexedDB sobre `localStorage` para guardar notas y progreso?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas items={[
+  { id: "fp35-u3-sw", frente: "¿Qué es un Service Worker?", reverso: "Un script en segundo plano del navegador que intercepta peticiones de red y gestiona cachés sin conexión." },
+  { id: "fp35-u3-idb", frente: "¿Para qué se usa IndexedDB en una PWA?", reverso: "Para almacenar datos estructurados del usuario de forma asíncrona y persistente." },
+  { id: "fp35-u3-cachefirst", frente: "¿Cuándo usar estrategia Cache-First?", reverso: "Para archivos estáticos versionados (fuentes, CSS/JS con hash, imágenes)." },
+  { id: "fp35-u3-netfirst", frente: "¿Cuándo usar Network-First?", reverso: "Cuando interesa mostrar contenido fresco si hay red, pero caer a caché si falla la conexión." },
+  { id: "fp35-u3-respaldo", frente: "¿Por qué ofrecer exportar/importar JSON en apps locales?", reverso: "Para que el usuario no pierda sus datos al cambiar de teléfono o limpiar el navegador." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="curso" proveedor="web.dev" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="inglés"
+         url="https://web.dev/learn/pwa">Learn PWA — Service Workers, caché y almacenamiento</Recurso>
+
+<Recurso tipo="lectura" proveedor="MDN Web Docs" gratis certificado="sin certificado" duracion="A tu ritmo" idioma="español"
+         url="https://developer.mozilla.org/es/docs/Web/Progressive_web_apps">MDN — Aplicaciones web progresivas sin conexión</Recurso>
