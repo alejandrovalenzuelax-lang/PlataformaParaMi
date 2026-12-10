@@ -63,6 +63,7 @@
   --duracion-lenta: 420ms;
   --curva-estandar: cubic-bezier(0.2, 0, 0, 1);
   --curva-salida: cubic-bezier(0.4, 0, 1, 1);
+  --curva-salida-rapida: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 :root {
@@ -71,6 +72,7 @@
   --texto-lectura: 1.0625rem;
   --interlineado-lectura: 1.72;
   --medida-lectura: 68ch;
+  --color-superficie-vidrio: color-mix(in oklab, var(--color-superficie) 92%, transparent);
   --sombra-flotante: 0 2px 8px rgba(20, 25, 35, 0.1);
 }
 
@@ -177,11 +179,22 @@
   --duracion-lenta: 0.01ms;
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-superficie-vidrio: var(--color-superficie);
+  }
+}
+
 @layer base {
   body {
     @apply bg-fondo text-texto font-sans antialiased;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
   }
 
   code,

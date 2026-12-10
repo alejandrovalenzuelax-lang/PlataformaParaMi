@@ -16,8 +16,10 @@ import '@fontsource/ibm-plex-mono/latin-ext-500.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-ext-600.css';
 import '../estilos/tokens.css';
+import '../estilos/ui.css';
 import '../estilos/codigo.css';
 import '../estilos/prosa.css';
+import PiePagina from '../componentes/ui/PiePagina.astro';
 
 interface Props {
   titulo: string;
@@ -26,15 +28,26 @@ interface Props {
 const { titulo } = Astro.props;
 const sitio = 'PlataformaParaMi';
 const rutaActual = Astro.url.pathname.replace(/\/$/, '') || '/';
+
 const navegacion = [
-  { texto: 'Inicio', url: '/' },
-  { texto: 'Materias', url: '/materias' },
-  { texto: 'Ruta', url: '/ruta' },
-  { texto: 'Noticias', url: '/noticias' },
-  { texto: 'Cursos', url: '/cursos' },
-  { texto: 'Apuntes', url: '/apuntes' },
-  { texto: 'Ajustes', url: '/ajustes' },
-];
+  { texto: 'Inicio', url: '/', icono: 'inicio' },
+  { texto: 'Materias', url: '/materias', icono: 'materias' },
+  { texto: 'Ruta', url: '/ruta', icono: 'ruta' },
+  { texto: 'Noticias', url: '/noticias', icono: 'noticias' },
+  { texto: 'Cursos', url: '/cursos', icono: 'cursos' },
+  { texto: 'Apuntes', url: '/apuntes', icono: 'apuntes' },
+  { texto: 'Ajustes', url: '/ajustes', icono: 'ajustes' },
+] as const;
+
+const trazosIcono: Record<(typeof navegacion)[number]['icono'], string> = {
+  inicio: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z',
+  materias: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zm0 0V19m0 0a2.5 2.5 0 0 1 2.5-2.5H20',
+  ruta: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h4a3 3 0 0 0 3-3v-2a3 3 0 0 1 3-3',
+  noticias: 'M4 5h13a1 1 0 0 1 1 1v13H5a1 1 0 0 1-1-1zm14 4h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2h-1M8 9h6M8 13h6M8 17h4',
+  cursos: 'M3 8.5L12 4l9 4.5-9 4.5zm3 3.2V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.3',
+  apuntes: 'M6 3h9l4 4v14H6zm9 0v4h4M9 12h6M9 16h4',
+  ajustes: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.4-2.1a1 1 0 0 0 .2 1.1l.1.1a1.5 1.5 0 0 1-2.1 2.1l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9v.2a1.5 1.5 0 0 1-3 0v-.1a1 1 0 0 0-.7-.9 1 1 0 0 0-1.1.2l-.1.1a1.5 1.5 0 1 1-2.1-2.1l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 0-.9-.6h-.2a1.5 1.5 0 0 1 0-3h.1a1 1 0 0 0 .9-.7 1 1 0 0 0-.2-1.1l-.1-.1a1.5 1.5 0 1 1 2.1-2.1l.1.1a1 1 0 0 0 1.1.2h.1a1 1 0 0 0 .6-.9V4a1.5 1.5 0 0 1 3 0v.1a1 1 0 0 0 .6.9 1 1 0 0 0 1.1-.2l.1-.1a1.5 1.5 0 1 1 2.1 2.1l-.1.1a1 1 0 0 0-.2 1.1v.1a1 1 0 0 0 .9.6h.2a1.5 1.5 0 0 1 0 3h-.1a1 1 0 0 0-.9.6z',
+};
 ---
 
 <!doctype html>
@@ -55,40 +68,81 @@ const navegacion = [
     <link rel="apple-touch-icon" href="/iconos/pwa-192.png" />
     <title>{rutaActual === '/' ? sitio : `${titulo} | ${sitio}`}</title>
   </head>
-  <body>
-    <a href="#contenido" class="sr-only focus:not-sr-only focus:block focus:bg-superficie focus:p-3">
+  <body class="flex min-h-screen flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-control focus:border focus:border-acento focus:bg-superficie focus:px-4 focus:py-2 focus:font-semibold focus:text-acento">
       Saltar al contenido
     </a>
+
     <header class="border-b border-borde bg-superficie">
-      <div class="mx-auto max-w-contenido px-4 pt-4 sm:px-6 lg:flex lg:items-center lg:justify-between lg:py-4">
-        <p class="text-lg font-bold tracking-tight">{sitio}</p>
-        <nav aria-label="Principal" class="py-2 lg:py-0">
-          <ul class="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap">
-            {navegacion.map(({ texto, url }) => {
+      <div class="mx-auto flex max-w-contenido items-center justify-between gap-3 px-4 py-2.5 sm:px-6 md:py-3">
+        <a href="/" class="inline-flex min-h-toque items-center gap-2 rounded-control px-1 text-base font-bold tracking-tight text-texto hover:text-acento sm:text-lg">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-acento" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 12h8M8 17h5" />
+          </svg>
+          <span>{sitio}</span>
+        </a>
+
+        <nav
+          aria-label="Principal"
+          class="barra-nav-movil fixed inset-x-0 bottom-0 z-30 border-t border-borde md:static md:z-auto md:border-0"
+        >
+          <ul class="flex snap-x items-center gap-0.5 overflow-x-auto px-1.5 py-1.5 md:flex-wrap md:gap-1 md:overflow-visible md:p-0">
+            {navegacion.map(({ texto, url, icono }) => {
               const actual = rutaActual === url;
               const seccion = actual || (url !== '/' && rutaActual.startsWith(`${url}/`));
               return (
-                <li>
+                <li class="shrink-0 snap-start">
                   <a
                     href={url}
                     aria-current={actual ? 'page' : undefined}
                     class:list={[
-                      'flex min-h-toque items-center justify-center rounded-control px-2 text-sm font-medium hover:underline sm:px-3',
-                      seccion ? 'bg-seleccion text-acento font-semibold' : 'text-secundario',
+                      'flex min-h-toque flex-col items-center justify-center gap-0.5 rounded-control px-2.5 py-1 text-xs font-medium md:flex-row md:gap-1.5 md:px-3 md:text-sm',
+                      seccion
+                        ? 'bg-seleccion font-semibold text-acento'
+                        : 'text-secundario hover:bg-superficie-alt hover:text-texto',
                     ]}
                   >
-                    {texto}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4 shrink-0 md:hidden"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d={trazosIcono[icono]} />
+                    </svg>
+                    <span>{texto}</span>
                   </a>
                 </li>
               );
             })}
           </ul>
         </nav>
+
+        <a
+          href="/buscar/"
+          aria-label="Buscar en la plataforma"
+          class="inline-flex min-h-toque items-center gap-1.5 rounded-control border border-borde bg-fondo px-3 text-sm text-secundario hover:border-borde-fuerte hover:text-texto"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="hidden sm:inline">Buscar</span>
+          <kbd class="hidden rounded-sm border border-borde bg-superficie px-1.5 py-0.5 font-mono text-xs text-texto-tenue lg:inline">/</kbd>
+        </a>
       </div>
     </header>
-    <main id="contenido" tabindex="-1" class="mx-auto max-w-contenido px-4 py-8 sm:px-6 sm:py-12">
-      <h1 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">{titulo}</h1>
+
+    <main id="contenido" tabindex="-1" class="mx-auto w-full max-w-contenido flex-1 px-4 py-7 sm:px-6 sm:py-10">
+      <h1 class="mb-6 text-2xl font-bold tracking-tight text-texto sm:text-3xl lg:text-4xl">{titulo}</h1>
       <slot />
     </main>
+
+    <PiePagina />
   </body>
 </html>
