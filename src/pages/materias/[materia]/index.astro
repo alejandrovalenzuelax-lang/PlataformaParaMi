@@ -19,40 +19,72 @@ export async function getStaticPaths() {
 }
 
 const { nombre, indice, lecciones } = Astro.props;
+const clave = Astro.params.materia?.toUpperCase() ?? '';
 const temario = indice && 'temario' in indice.data ? indice.data.temario : [];
 const descripcion = indice ? await render(indice) : undefined;
 ---
 
 <Base titulo={indice?.data.titulo ?? nombre}>
-  <p class="text-sm text-secundario">{Astro.params.materia?.toUpperCase()}</p>
-
-  {descripcion && <div class="prosa mt-6"><descripcion.Content components={componentesLeccion} /></div>}
-
-  <section class="mt-8 max-w-lectura" aria-labelledby="temario">
-    <h2 id="temario" class="mb-3 text-xl font-semibold">Temario</h2>
-    {temario.length > 0
-      ? <ol class="list-decimal space-y-1.5 ps-6 leading-relaxed marker:text-texto-tenue">{temario.map((tema) => <li>{tema}</li>)}</ol>
-      : <p class="text-secundario">Temario oficial pendiente.</p>}
-  </section>
-
-  <section class="mt-8 max-w-lectura" aria-labelledby="lecciones">
-    <h2 id="lecciones" class="mb-3 text-xl font-semibold">Lecciones</h2>
-    <div class="mb-3 flex flex-wrap gap-4">
-      <a href="/repasar/" class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Repasar tarjetas</a>
-      <a href={`/practicar/${Astro.params.materia}/`} class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Practicar examen</a>
+  <div class="max-w-lectura">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borde pb-4">
+      <div class="flex items-center gap-2.5">
+        <a href="/materias/" class="enlace inline-flex min-h-toque items-center gap-1 text-sm font-medium">
+          <span aria-hidden="true">←</span>
+          <span>Materias</span>
+        </a>
+        <span class="insignia font-mono">{clave}</span>
+        <span class="insignia">{lecciones.length} {lecciones.length === 1 ? 'lección' : 'lecciones'}</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="/repasar/" class="btn btn-secundario">Repasar tarjetas</a>
+        <a href={`/practicar/${Astro.params.materia}/`} class="btn btn-primario">Practicar examen</a>
+      </div>
     </div>
-    {lecciones.length > 0 ? (
-      <ul class="divide-y divide-borde border-y border-borde">
-        {lecciones.map(({ id, titulo, duracion_min, estado }) => (
-          <li class="py-3">
-            <a href={`/materias/${id}/`} class="font-medium text-acento underline underline-offset-4">{titulo}</a>
-            <p class="text-sm text-secundario">{duracion_min} min · {estado === 'borrador' ? 'Borrador' : 'Revisada'}</p>
-            <span class="text-sm text-secundario" data-progreso={`materias/${id}`}>Avance: 0 %</span>
-          </li>
-        ))}
-      </ul>
-    ) : <p class="text-secundario">Aún no hay lecciones.</p>}
-  </section>
+
+    {descripcion && <div class="prosa mt-6"><descripcion.Content components={componentesLeccion} /></div>}
+
+    <section class="mt-10" aria-labelledby="lecciones">
+      <h2 id="lecciones" class="text-xl font-semibold text-texto">Lecciones</h2>
+      {lecciones.length > 0 ? (
+        <ul class="mt-4 grid gap-3">
+          {lecciones.map(({ id, titulo, duracion_min, estado }, idx) => (
+            <li>
+              <a
+                href={`/materias/${id}/`}
+                class="tarjeta-interactiva flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div class="min-w-0">
+                  <p class="font-semibold text-texto">
+                    <span class="me-2 font-mono text-xs text-secundario">{String(idx + 1).padStart(2, '0')}</span>
+                    {titulo}
+                  </p>
+                  <p class="mt-1 text-xs text-secundario">
+                    {duracion_min} min · {estado === 'borrador' ? 'Borrador' : 'Revisada'}
+                  </p>
+                </div>
+                <span class="insignia shrink-0 font-mono tabular-nums" data-progreso={`materias/${id}`}>
+                  Avance: 0 %
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 text-secundario">Aún no hay lecciones.</p>
+      )}
+    </section>
+
+    <section class="tarjeta mt-10" aria-labelledby="temario">
+      <h2 id="temario" class="text-lg font-semibold text-texto">Temario</h2>
+      {temario.length > 0 ? (
+        <ol class="mt-3 list-decimal space-y-2 ps-6 leading-relaxed text-texto marker:font-mono marker:text-sm marker:text-texto-tenue">
+          {temario.map((tema) => <li>{tema}</li>)}
+        </ol>
+      ) : (
+        <p class="mt-2 text-sm text-secundario">Temario oficial pendiente.</p>
+      )}
+    </section>
+  </div>
 </Base>
 
 <script>

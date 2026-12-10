@@ -44,75 +44,132 @@ const conCierre = (await getCollection('recursos'))
 ---
 
 <Base titulo="Inicio">
-  <div class="grid max-w-contenido gap-6 lg:grid-cols-2" data-inicio data-catalogo={JSON.stringify(catalogo)}>
-    <section aria-labelledby="hoy" class="rounded-control border border-borde bg-superficie p-4">
-      <h2 id="hoy" class="text-xl font-semibold">Hoy te toca</h2>
-      <p data-siguiente class="mt-2 text-secundario">
-        {propuestaInicial
-          ? <>Empieza: <a href={propuestaInicial.leccion.url} class="font-medium text-acento underline underline-offset-4">{propuestaInicial.leccion.titulo}</a></>
-          : 'Aún no hay lecciones.'}
-      </p>
-      <p class="mt-2">
-        <a href="/repasar/" data-tarjetas-hoy class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">No tienes tarjetas por repasar hoy</a>
-      </p>
-      <p data-racha class="mt-1 text-sm text-secundario">Sin racha todavía: estudia hoy para empezar una.</p>
+  <div class="grid max-w-contenido gap-8" data-inicio data-catalogo={JSON.stringify(catalogo)}>
+    <section
+      aria-labelledby="hoy"
+      class="rounded-lg border border-borde border-s-4 border-s-acento bg-superficie p-5 sm:p-6"
+    >
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
+        <div>
+          <h2 id="hoy" class="text-xs font-semibold uppercase tracking-wide text-acento">Hoy te toca</h2>
+          <p data-siguiente class="mt-2 text-lg leading-snug text-texto sm:text-xl">
+            {propuestaInicial
+              ? <>Empieza: <a href={propuestaInicial.leccion.url} class="enlace font-semibold">{propuestaInicial.leccion.titulo}</a></>
+              : 'Aún no hay lecciones.'}
+          </p>
+        </div>
+
+        <div class="grid gap-2 border-t border-borde pt-4 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
+          <a href="/repasar/" data-tarjetas-hoy class="enlace inline-flex min-h-toque items-center font-medium">
+            No tienes tarjetas por repasar hoy
+          </a>
+          <p data-racha class="text-sm text-secundario">Sin racha todavía: estudia hoy para empezar una.</p>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="avance" class="rounded-control border border-borde bg-superficie p-4">
-      <h2 id="avance" class="text-xl font-semibold">Tu avance</h2>
-      {catalogo.length > 0
-        ? <ul class="mt-2 grid gap-2">
-            {gruposIniciales.map(({ grupo, lecciones }) => (
-              <li data-avance-grupo={grupo}>
-                <p class="flex flex-wrap justify-between text-sm">
-                  <span>{grupo}</span>
-                  <span><span data-porcentaje>0</span> % · {lecciones} {lecciones === 1 ? 'lección' : 'lecciones'}</span>
-                </p>
-                <progress max="100" value="0" class="block w-full accent-acento" aria-label={`Avance de ${grupo}`}></progress>
-              </li>
-            ))}
-          </ul>
-        : <p class="mt-2 text-secundario">Aún no hay lecciones.</p>}
-      <a href="/progreso/" class="mt-3 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Ver progreso y dominio detallado</a>
-    </section>
+    <section aria-labelledby="avance" class="tarjeta">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde pb-3">
+        <h2 id="avance" class="text-xl font-semibold text-texto">Tu avance</h2>
+        <a href="/progreso/" class="enlace inline-flex min-h-toque items-center text-sm font-medium">
+          Ver progreso y dominio detallado
+        </a>
+      </div>
 
-    <section aria-labelledby="noticias-hoy" class="rounded-control border border-borde bg-superficie p-4 lg:col-span-2">
-      <h2 id="noticias-hoy" class="text-xl font-semibold">Noticias del día</h2>
-      {noticias.length > 0 ? (
-        <ol class="mt-2 divide-y divide-borde">
-          {noticias.map(({ titulo, fuente, fecha, resumen, url }) => (
-            <li class="py-3">
-              <a href={url} rel="noopener noreferrer" class="font-medium text-acento underline underline-offset-4">{titulo}</a>
-              <p class="text-sm text-secundario">{fuente} · {formatoFecha.format(new Date(fecha))}</p>
-              <p class="mt-1 text-sm">{resumen}</p>
+      {catalogo.length > 0 ? (
+        <ul class="mt-4 grid gap-x-6 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {gruposIniciales.map(({ grupo, lecciones }) => (
+            <li data-avance-grupo={grupo} class="grid gap-1.5">
+              <p class="flex items-baseline justify-between gap-2 text-sm">
+                <span class="font-medium text-texto">{grupo}</span>
+                <span class="font-mono text-xs text-secundario tabular-nums">
+                  <span data-porcentaje>0</span> % · {lecciones} {lecciones === 1 ? 'lección' : 'lecciones'}
+                </span>
+              </p>
+              <progress
+                max="100"
+                value="0"
+                class="barra-avance block h-1.5 w-full overflow-hidden rounded-full"
+                aria-label={`Avance de ${grupo}`}
+              ></progress>
             </li>
           ))}
-        </ol>
-      ) : <p class="mt-2 text-secundario">Aún no hay noticias. El recolector las trae varias veces al día.</p>}
-      <a href="/noticias/" class="mt-2 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Ver todas las noticias</a>
+        </ul>
+      ) : (
+        <p class="mt-3 text-secundario">Aún no hay lecciones.</p>
+      )}
     </section>
 
-    <section aria-labelledby="cierres" class="rounded-control border border-borde bg-superficie p-4 lg:col-span-2">
-      <h2 id="cierres" class="text-xl font-semibold">Cursos que cierran pronto</h2>
-      <ul class="mt-2 divide-y divide-borde">
-        {conCierre.map(({ id, titulo, proveedor, fecha_limite }) => (
-          <li data-cierre={fecha_limite} hidden class="py-3">
-            <a href={`/cursos/#recurso-${id}`} class="font-medium text-acento underline underline-offset-4">{titulo}</a>
-            <p class="text-sm text-secundario">{proveedor} · cierra el <time datetime={fecha_limite}>{formatoFecha.format(new Date(`${fecha_limite}T12:00:00Z`))}</time></p>
-          </li>
-        ))}
-      </ul>
-      <p data-sin-cierres class="mt-2 text-secundario">Ningún curso cierra en los próximos 14 días.</p>
-      <a href="/cursos/" class="mt-2 inline-flex min-h-toque items-center text-acento underline underline-offset-4">Ver todos los cursos</a>
-    </section>
-  </div>
+    <div class="grid gap-6 lg:grid-cols-3 lg:items-start">
+      <section aria-labelledby="noticias-hoy" class="tarjeta lg:col-span-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde pb-3">
+          <h2 id="noticias-hoy" class="text-xl font-semibold text-texto">Noticias del día</h2>
+          <a href="/noticias/" class="enlace inline-flex min-h-toque items-center text-sm font-medium">
+            Ver todas las noticias
+          </a>
+        </div>
+        {noticias.length > 0 ? (
+          <ol class="mt-1 divide-y divide-borde">
+            {noticias.map(({ titulo, fuente, fecha, resumen, url }) => (
+              <li class="py-3.5">
+                <a href={url} rel="noopener noreferrer" class="enlace font-medium">{titulo}</a>
+                <p class="mt-0.5 text-xs text-secundario">{fuente} · {formatoFecha.format(new Date(fecha))}</p>
+                <p class="mt-1.5 text-sm leading-relaxed text-secundario">{resumen}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="mt-3 text-sm text-secundario">Aún no hay noticias. El recolector las trae varias veces al día.</p>
+        )}
+      </section>
 
-  <div class="mt-6 flex flex-wrap gap-6">
-    <a href="/buscar/" class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Buscar lecciones y recursos</a>
-    <a href="/glosario/" class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Glosario técnico</a>
+      <section aria-labelledby="cierres" class="tarjeta">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde pb-3">
+          <h2 id="cierres" class="text-xl font-semibold text-texto">Cursos que cierran pronto</h2>
+        </div>
+        <ul class="mt-1 divide-y divide-borde">
+          {conCierre.map(({ id, titulo, proveedor, fecha_limite }) => (
+            <li data-cierre={fecha_limite} hidden class="py-3">
+              <a href={`/cursos/#recurso-${id}`} class="enlace font-medium">{titulo}</a>
+              <p class="mt-0.5 text-xs text-secundario">
+                {proveedor} · cierra el <time datetime={fecha_limite}>{formatoFecha.format(new Date(`${fecha_limite}T12:00:00Z`))}</time>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p data-sin-cierres class="mt-3 text-sm text-secundario">Ningún curso cierra en los próximos 14 días.</p>
+        <a href="/cursos/" class="btn btn-secundario mt-4 w-full">Ver todos los cursos</a>
+      </section>
+    </div>
   </div>
 </Base>
 
 <script>
   import '../scripts/inicio';
 </script>
+
+<style>
+  @reference "../estilos/tokens.css";
+
+  .barra-avance {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--color-superficie-alt);
+    border: 0;
+  }
+
+  .barra-avance::-webkit-progress-bar {
+    background-color: var(--color-superficie-alt);
+    border-radius: 9999px;
+  }
+
+  .barra-avance::-webkit-progress-value {
+    background-color: var(--color-acento);
+    border-radius: 9999px;
+  }
+
+  .barra-avance::-moz-progress-bar {
+    background-color: var(--color-acento);
+    border-radius: 9999px;
+  }
+</style>
