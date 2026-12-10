@@ -1,0 +1,101 @@
+---
+titulo: "Calidad en frontend: TypeScript, pruebas y rendimiento"
+materia: FP31
+orden: 6
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Usar TypeScript estricto y astro check para detectar contratos rotos antes de compilar."
+  - "Separar lógica pura en logica.ts para probar componentes con Vitest y flujos completos con Playwright."
+  - "Controlar el peso de JavaScript con import() diferido y presupuestos automatizados en CI."
+fuentes:
+  - titulo: "Vitest Guide"
+    autor: "Equipo de Vitest"
+    url: https://vitest.dev/guide/
+  - titulo: "Playwright Documentation"
+    autor: "Microsoft"
+    url: https://playwright.dev/docs/intro
+---
+
+Cuando un proyecto crece de cinco a cien páginas, la memoria humana ya no alcanza para recordar qué prop cambió o qué librería infló el paquete de JavaScript. Tres defensas automáticas mantienen sano el frontend: **tipos estrictos**, **pruebas separadas** y **presupuesto de peso**.
+
+## TypeScript estricto y lógica desacoplada
+
+En cada interactivo de PlataformaParaMi:
+
+1. `logica.ts` contiene únicamente funciones puras tipadas (cálculos, filtros, validaciones).
+2. `logica.test.ts` las prueba en milisegundos con **Vitest**.
+3. El componente `.tsx` solo conecta estado e interfaz accesible, y **Playwright** verifica el flujo real, la CSP y la accesibilidad (`axe-core`) en navegador.
+
+## Carga diferida y presupuesto de JavaScript
+
+Una librería pesada como Three.js (~180 KB gzip) nunca debe entrar en el paquete global de todo el sitio. Cargándola únicamente mediante `import()` dinámico dentro de la página o isla que realmente la usa —y midiendo cada lección con `npm run presupuesto:js`— el resto del sitio se mantiene ligero (~31 KB gzip).
+
+<Video youtube="r9HdJ8P6GQI" inicio="0:00" fin="14:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
+
+## Pruébalo
+
+<Pregunta
+  opciones={[
+    "Permite probar la lógica con Vitest en milisegundos sin depender del navegador ni del DOM",
+    "Elimina la necesidad de usar TypeScript",
+    "Hace que React no necesite JSX",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: aislar lógica pura produce pruebas rápidas, claras y reutilizables.",
+    "Al contrario, TypeScript hace aún más seguras esas funciones puras.",
+    "El componente visual sigue usando JSX para renderizar.",
+  ]}
+>
+  ¿Qué ventaja directa ofrece separar `logica.ts` del componente React `.tsx`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Importar la librería pesada en el layout base para que esté siempre lista",
+    "Cargarla con import() diferido únicamente en la página o componente que la necesita",
+    "Desactivar las pruebas de rendimiento en CI",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Importarla en el layout base penalizaría a todas las páginas del sitio aunque no la usen.",
+    "Correcto: el code splitting evita que los usuarios descarguen código que nunca verán.",
+    "Apagar la medición solo oculta la degradación real.",
+  ]}
+>
+  ¿Cómo debes integrar una librería pesada (por ejemplo 3D o un editor avanzado) sin afectar el peso del resto del sitio?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Verifica tipos en archivos .ts, .tsx y .astro antes de compilar",
+    "Minifica imágenes WebP",
+    "Despliega el sitio a producción",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: atrapa props faltantes, tipos incompatibles y errores de esquema de colecciones.",
+    "No procesa imágenes.",
+    "Solo analiza tipos; el despliegue es un paso posterior.",
+  ]}
+>
+  ¿Qué verifica el comando `astro check` en un proyecto Astro + TypeScript?
+</Pregunta>
+
+## Tarjetas para repasar
+
+<Tarjetas items={[
+  { frente: "¿Qué es el code splitting con import() dinámico?", reverso: "Dividir el paquete de JS para descargar ciertos módulos solo cuando realmente se necesitan en pantalla." },
+  { frente: "¿Qué comprueba `npm run check` en PlataformaParaMi?", reverso: "Tipos (astro check), pruebas unitarias (Vitest), compilación (astro build) y pruebas E2E/CSP/accesibilidad (Playwright)." },
+  { frente: "¿Por qué conviene evitar `any` en TypeScript?", reverso: "Porque desactiva la verificación de tipos y permite que errores de contrato lleguen hasta ejecución." },
+  { frente: "¿Cuál es el presupuesto de JS por lección (sin 3D) en esta plataforma?", reverso: "Máximo 150 KB comprimidos con gzip." },
+  { frente: "¿Qué herramienta audita automáticamente contraste y ARIA en Playwright?", reverso: "@axe-core/playwright." },
+]} />
+
+## Para profundizar
+
+<Recurso tipo="Guía" proveedor="Equipo de Vitest" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://vitest.dev/guide/">
+  Vitest Guide — Pruebas unitarias rápidas y nativas para proyectos Vite, Astro y TypeScript.
+</Recurso>
