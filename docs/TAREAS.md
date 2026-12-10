@@ -243,6 +243,8 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado:** pendiente · depende de G-30, G-31 y G-32
 - **Hecho cuando:** cada materia del bloque 3 tiene en su índice el proyecto final paso a paso con criterios de evaluación y al menos 20 `<Pregunta>` repartidas en sus lecciones para `/practicar/<materia>`.
 
+Gemini: sin tareas pendientes
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
