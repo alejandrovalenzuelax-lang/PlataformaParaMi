@@ -1,0 +1,182 @@
+---
+titulo: "Calidad, seguridad web y proyecto final paso a paso"
+materia: FP26
+orden: 9
+duracion_min: 30
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Auditar un sitio con Lighthouse y criterios WCAG 2.2 para alcanzar al menos 90 en rendimiento y accesibilidad móvil.
+  - Aplicar defensas concretas contra XSS, scripts externos no confiables y encabezados de seguridad en despliegue estático.
+  - Ejecutar paso a paso el proyecto final de FP26 y publicarlo gratis en Cloudflare Pages o GitHub Pages.
+fuentes:
+  - titulo: "Lighthouse Overview"
+    autor: "Chrome for Developers"
+    url: "https://developer.chrome.com/docs/lighthouse/overview"
+  - titulo: "Web Content Accessibility Guidelines (WCAG)"
+    autor: "W3C WAI"
+    url: "https://www.w3.org/WAI/standards-guidelines/wcag/"
+  - titulo: "Cloudflare Pages"
+    autor: "Cloudflare"
+    url: "https://pages.cloudflare.com/"
+---
+
+Un sitio terminado no es el que «se ve bien en tu laptop», sino el que carga rápido en un celular con datos móviles, se puede navegar con teclado, protege al usuario contra inyección de código y está publicado en una URL real con HTTPS.
+
+## Rendimiento (Lighthouse ≥ 90) y accesibilidad (WCAG)
+
+Antes de entregar un sitio a un cliente o sumarlo a tu portafolio, corre **Lighthouse** en Chrome DevTools (perfil **Mobile**) y revisa cuatro puntos críticos:
+
+1. **Imágenes optimizadas:** usa formatos modernos (WebP/AVIF o SVG para diagramas), declara `width` y `height` para evitar saltos de diseño (*CLS*) y activa `loading="lazy"` en imágenes debajo del primer pliegue.
+2. **JavaScript ligero:** evita importar librerías gigantes para tareas que HTML y CSS ya resuelven; difiere scripts que no bloquean el primer pintado.
+3. **Contraste y foco (WCAG AA):** relación de contraste `≥ 4.5:1` en texto normal, foco visible (`:focus-visible`), jerarquía de encabezados ordenada y áreas táctiles de al menos `44 × 44 px`.
+4. **Metadatos básicos:** `<title>` único por página, `<meta name="description">` y `<html lang="es-MX">`.
+
+## Lista de verificación de seguridad antes de publicar
+
+En paralelo con la ruta de seguridad (`/ruta/seguridad/04-owasp-top-10/`), comprueba siempre:
+
+- Cero usos de `innerHTML` con entradas de usuarios o APIs externas (usa `textContent` y `createElement`).
+- Encabezados de seguridad en `public/_headers` (en Cloudflare Pages): `Content-Security-Policy` estricta, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `frame-ancestors 'none'` (o `'self'`).
+- Enlaces externos con `rel="noopener noreferrer"` cuando abren en nueva pestaña.
+- Cero llaves privadas o tokens de API escritos en archivos del cliente.
+
+## Proyecto final de FP26 paso a paso
+
+Construye y publica un sitio real para un negocio local (cafetería, taller, consultorio) o un proyecto propio de portafolio:
+
+1. **Paso 1 — Estructura y contenido real:** define 3 o 4 secciones claras (propuesta de valor, catálogo/servicios, ubicación/horarios y contacto) en HTML semántico (`<header>`, `<main>`, `<section>`, `<footer>`) sin texto *Lorem ipsum*.
+2. **Paso 2 — Diseño adaptable y tokens:** declara tus colores, tipografía y espacios en `:root`, maqueta primero para `320 px` y escala con Flexbox/Grid y `@media (min-width: ...)`. Incluye soporte de modo oscuro y `prefers-reduced-motion`.
+3. **Paso 3 — Formulario validado y accesible:** agrega un formulario de contacto o cotización con `<label>` en cada campo, validación HTML5 + JavaScript en `submit` y mensajes en una región `aria-live="polite"`.
+4. **Paso 4 — Consumo de una API o datos JSON:** carga dinámicamente una lista (por ejemplo, catálogo desde JSON o una API pública con CORS habilitado) manejando los cuatro estados (cargando, datos, vacío y error) con `textContent`.
+5. **Paso 5 — Auditoría de calidad:** corre Lighthouse en modo móvil hasta obtener `≥ 90` en Rendimiento, Accesibilidad y Buenas Prácticas; prueba todo el sitio usando únicamente las teclas `Tab`, `Enter` y `Espacio`.
+6. **Paso 6 — Publicación gratuita con HTTPS:** sube el repositorio a GitHub, conéctalo a **Cloudflare Pages** (o GitHub Pages), añade tu archivo `_headers` de seguridad y verifica la URL pública desde tu celular.
+
+<Clave>
+  Un proyecto final bien documentado —con enlace vivo, puntuación Lighthouse ≥ 90, código semántico y README claro— vale más en una entrevista o con tu primer cliente que diez ejercicios locales sin publicar.
+</Clave>
+
+<Cuidado>
+  Nunca pruebes Lighthouse solo con tu sesión llena de extensiones del navegador: las extensiones alteran las métricas de rendimiento. Usa siempre una ventana de incógnito para auditar.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="0hqhAIjE_8I" inicio="0:00" fin="10:00" titulo="ARIA HTML Tutorial: roles, etiquetas y accesibilidad real" canal="DesignCourse (inglés)" />
+
+<Video youtube="WlmKwIe9z1Q" inicio="0:00" fin="12:00" titulo="Securing Web Applications: defensas del lado cliente y servidor (MIT 6.858)" canal="MIT OpenCourseWare (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Aumentar el peso de las imágenes a 4 MB para que se vean más nítidas.',
+    'Declarar width y height en las imágenes, usar WebP/AVIF y diferir la carga de imágenes fuera de pantalla.',
+    'Desactivar las hojas de estilo en dispositivos móviles.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Imágenes sin comprimir arruinan el LCP (Largest Contentful Paint) en redes móviles.',
+    'Correcto: reservar dimensiones evita CLS (saltos de diseño) y los formatos modernos reducen drásticamente el tiempo de carga.',
+    'El sitio debe conservar diseño legible y adaptable en móvil.',
+  ]}
+>
+  ¿Qué combinación mejora directamente las métricas de rendimiento (LCP y CLS) en Lighthouse móvil?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'X-Content-Type-Options: nosniff y una Content-Security-Policy (CSP) restrictiva.',
+    'Access-Control-Allow-Origin: * con credenciales abiertas en todo el sitio.',
+    'Guardar la llave secreta de la API en un archivo config.js público.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: nosniff evita que el navegador adivine tipos MIME peligrosos y la CSP restringe qué scripts y orígenes pueden ejecutarse.',
+    'Abrir orígenes y credenciales sin control expone sesiones de usuario.',
+    'Cualquier archivo enviado al navegador es público; los secretos nunca van en el cliente.',
+  ]}
+>
+  ¿Qué encabezados conviene incluir en `public/_headers` al desplegar tu proyecto final en Cloudflare Pages?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ventana normal con diez pestañas y extensiones activas.',
+    'Ventana de incógnito en perfil Mobile de Lighthouse, complementada con recorrido completo por teclado.',
+    'Solo revisar que abra en localhost sin errores de consola.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Las extensiones inyectan scripts que distorsionan los resultados de Lighthouse.',
+    'Correcto: incógnito da mediciones limpias y el recorrido con Tab/Enter confirma accesibilidad real que las herramientas automáticas no detectan por sí solas.',
+    'Que abra en localhost no garantiza rendimiento móvil ni accesibilidad.',
+  ]}
+>
+  ¿Cómo debes auditar tu proyecto final antes de entregarlo?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp26-09-1',
+      frente: '¿Por qué conviene correr Lighthouse en una ventana de incógnito?',
+      reverso: 'Para evitar que las extensiones del navegador inyecten código o bloqueen recursos y distorsionen las métricas de rendimiento.',
+    },
+    {
+      id: 'fp26-09-2',
+      frente: '¿Qué previene el encabezado X-Content-Type-Options: nosniff?',
+      reverso: 'Impide que el navegador intente adivinar (MIME sniffing) el tipo de un archivo y ejecute texto o imágenes como si fueran scripts.',
+    },
+    {
+      id: 'fp26-09-3',
+      frente: '¿Cuál es el tamaño mínimo recomendado para áreas táctiles accesibles en móvil?',
+      reverso: 'Al menos 44 × 44 px (en este proyecto, token --spacing-toque: 2.75rem).',
+    },
+    {
+      id: 'fp26-09-4',
+      frente: '¿Por qué debes declarar width y height en etiquetas <img>?',
+      reverso: 'Para que el navegador reserve el espacio antes de descargar la imagen y evite saltos bruscos de diseño (CLS).',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="Chrome for Developers"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="25 min"
+  idioma="inglés"
+  url="https://developer.chrome.com/docs/lighthouse/overview"
+>
+  Lighthouse Overview — guía oficial para medir y mejorar rendimiento, accesibilidad y SEO.
+</Recurso>
+
+<Recurso
+  tipo="Estándar oficial"
+  proveedor="W3C WAI"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="30 min"
+  idioma="inglés"
+  url="https://www.w3.org/WAI/standards-guidelines/wcag/"
+>
+  WCAG — pautas de accesibilidad para el contenido web.
+</Recurso>
+
+<Recurso
+  tipo="Plataforma de despliegue"
+  proveedor="Cloudflare"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="20 min"
+  idioma="inglés"
+  url="https://pages.cloudflare.com/"
+>
+  Cloudflare Pages — despliegue estático gratuito con HTTPS automático desde GitHub.
+</Recurso>

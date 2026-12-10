@@ -1,0 +1,188 @@
+---
+titulo: "JavaScript: el lenguaje, arreglos, ámbito y módulos"
+materia: FP26
+orden: 6
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Distinguir tipos primitivos frente a objetos/arreglos y elegir const o let correctamente.
+  - Transformar datos con funciones puras y métodos de arreglos (map, filter, reduce) sin mutar el arreglo original.
+  - Organizar código en módulos ES (import/export) comprendiendo ámbito léxico y cierres (closures).
+fuentes:
+  - titulo: "Aprende desarrollo web — JavaScript"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+  - titulo: "Learn JavaScript"
+    autor: "web.dev"
+    url: "https://web.dev/learn/"
+---
+
+Antes de manipular el DOM o usar React, necesitas dominar JavaScript como lenguaje de programación. La mayoría de errores frustrantes en proyectos web vienen de mutar objetos por accidente, confundir `==` con `===` o no entender cómo funciona el ámbito (*scope*) de las variables.
+
+## `const`, `let`, tipos y comparación estricta
+
+- Usa **`const`** por defecto y **`let`** solo cuando una variable realmente cambie de valor. Evita `var` (tiene ámbito de función y *hoisting* confuso).
+- Usa siempre **`===`** y **`!==`** (comparación estricta sin conversión implícita): `"5" == 5` es `true`, pero `"5" === 5` es `false`.
+- Los tipos primitivos (`string`, `number`, `boolean`, `null`, `undefined`) se copian por valor; los objetos y arreglos se manejan por referencia.
+
+## Funciones puras y métodos de arreglos (`map`, `filter`, `reduce`)
+
+Una **función pura** devuelve siempre la misma salida para las mismas entradas y no modifica datos fuera de ella. Combinada con `map`, `filter` y `reduce`, hace tu código fácil de leer y probar con Vitest:
+
+```js
+const cursos = [
+  { nombre: 'HTML', horas: 4, gratis: true },
+  { nombre: 'SQL', horas: 6, gratis: true },
+  { nombre: 'Cloud', horas: 8, gratis: false },
+];
+
+const totalHorasGratis = cursos
+  .filter((curso) => curso.gratis)
+  .map((curso) => curso.horas)
+  .reduce((acum, horas) => acum + horas, 0);
+// Resultado: 10 (y el arreglo `cursos` original queda intacto)
+```
+
+## Ámbito (*scope*), cierres (*closures*) y módulos ES
+
+Un **cierre (*closure*)** ocurre cuando una función interna recuerda las variables del ámbito donde fue creada, incluso después de que la función externa terminó:
+
+```js
+export function crearContador(inicio = 0) {
+  let cuenta = inicio;
+  return () => {
+    cuenta += 1;
+    return cuenta;
+  };
+}
+```
+
+Los **módulos ES** (`export` / `import`) encapsulan cada archivo en su propio ámbito para evitar contaminar el espacio global `window`:
+
+```js
+// precios.js
+export function calcularIva(monto, tasa = 0.16) {
+  return Number((monto * tasa).toFixed(2));
+}
+
+// app.js
+import { calcularIva } from './precios.js';
+```
+
+<Clave>
+  Prefiere operaciones inmutables (`filter`, `map`, `[...lista, nuevo]`, `{ ...obj, clave: valor }`) en lugar de mutar arreglos compartidos con `push` o `sort` en sitio. Eso previene bugs invisibles tanto en JavaScript puro como en React.
+</Clave>
+
+<Cuidado>
+  `Array.prototype.sort()` **muta** el arreglo original y, si no le pasas función comparadora, ordena números alfabéticamente (`[10, 2, 1].sort()` produce `[1, 10, 2]`). Usa `lista.toSorted((a, b) => a - b)` o `[...lista].sort((a, b) => a - b)`.
+</Cuidado>
+
+## Videos de apoyo
+
+<Video youtube="DHjqpvDnNGE" inicio="0:00" fin="2:30" titulo="JavaScript in 100 Seconds: panorama rápido del lenguaje y su runtime" canal="Fireship (inglés)" />
+
+<Video youtube="W6NZfCO5SIk" inicio="0:00" fin="15:00" titulo="JavaScript Course for Beginners: variables, tipos, objetos y funciones" canal="Programming with Mosh (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    '["1", "2", "10"] y no modifica el arreglo original.',
+    '[1, 10, 2] porque sort() sin comparador convierte a texto y además muta el arreglo original.',
+    '[1, 2, 10] automáticamente por orden numérico.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'sort() conserva los números como números, pero los compara como cadenas y sí muta el arreglo.',
+    'Correcto: sin función comparadora (a, b) => a - b, sort() ordena lexicográficamente y modifica el arreglo en sitio.',
+    'Para orden numérico ascendente siempre debes pasar (a, b) => a - b.',
+  ]}
+>
+  ¿Qué produce `[10, 2, 1].sort()` en JavaScript?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'filter para quitar elementos y reduce para acumular un único valor.',
+    'map para eliminar elementos del arreglo.',
+    'forEach para devolver un arreglo nuevo automáticamente.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: filter selecciona los elementos que cumplen la condición y reduce los combina en un resultado (como una suma).',
+    'map siempre devuelve un arreglo con la misma longitud que el original.',
+    'forEach siempre devuelve undefined; se usa solo para efectos secundarios.',
+  ]}
+>
+  Si tienes una lista de productos y quieres obtener el total en pesos solo de los que están en existencia sin mutar la lista, ¿qué métodos encadenas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque === es más lento pero compatible con navegadores viejos.',
+    'Porque === compara valor y tipo sin conversiones implícitas sorprendentes.',
+    'Porque == dejó de existir en JavaScript moderno.',
+  ]}
+  correcta={1}
+  explicacion={[
+    '=== es igual o más rápido porque no ejecuta coerción de tipos.',
+    'Correcto: evita sorpresas como "" == 0 o "5" == 5 evaluando a true.',
+    '== sigue existiendo por compatibilidad hacia atrás, pero se evita en código moderno.',
+  ]}
+>
+  ¿Por qué las guías de estilo modernas recomiendan usar `===` en lugar de `==`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp26-06-1',
+      frente: '¿Qué diferencia a map de filter en arreglos de JavaScript?',
+      reverso: 'map transforma cada elemento devolviendo un arreglo de la misma longitud; filter devuelve un subconjunto con los elementos que cumplen una condición.',
+    },
+    {
+      id: 'fp26-06-2',
+      frente: '¿Qué es un cierre (closure) en JavaScript?',
+      reverso: 'Una función que conserva acceso a las variables de su ámbito léxico exterior incluso después de que la función externa haya terminado de ejecutarse.',
+    },
+    {
+      id: 'fp26-06-3',
+      frente: '¿Por qué const permite modificar propiedades dentro de un objeto?',
+      reverso: 'Porque const impide reasignar la referencia de la variable, no congela el contenido interno del objeto.',
+    },
+    {
+      id: 'fp26-06-4',
+      frente: '¿Qué ventaja tienen los módulos ES (import / export) frente a scripts clásicos?',
+      reverso: 'Aíslan el ámbito de cada archivo, hacen explícitas las dependencias y permiten optimización (tree-shaking) al compilar.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="MDN Web Docs"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="español"
+  url="https://developer.mozilla.org/es/docs/Learn_web_development"
+>
+  Guía de JavaScript en MDN — funciones, arreglos, objetos y módulos ES en español.
+</Recurso>
+
+<Recurso
+  tipo="Curso estructurado"
+  proveedor="web.dev"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://web.dev/learn/"
+>
+  Learn JavaScript — fundamentos modernos del lenguaje explicados con precisión.
+</Recurso>

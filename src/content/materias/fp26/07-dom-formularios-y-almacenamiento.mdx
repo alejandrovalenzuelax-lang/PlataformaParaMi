@@ -1,0 +1,190 @@
+---
+titulo: "JavaScript en el navegador: eventos, formularios y localStorage"
+materia: FP26
+orden: 7
+duracion_min: 25
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Aplicar delegación de eventos para manejar listas dinámicas de forma eficiente en el DOM.
+  - Validar formularios combinando atributos HTML5 nativos y retroalimentación accesible con JavaScript.
+  - Persistir estado sencillo en el navegador con localStorage manejando errores de JSON y límites de seguridad.
+fuentes:
+  - titulo: "Aprende desarrollo web — Formularios web y DOM"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+  - titulo: "Learn Forms"
+    autor: "web.dev"
+    url: "https://web.dev/learn/"
+---
+
+import { EditorWeb } from '../../../componentes/interactivos/editor-web/EditorWeb';
+
+En la lección 4 viste por qué usar `textContent` en lugar de `innerHTML` protege contra XSS. Ahora vas a construir interactividad completa sin librerías: listas que reaccionan con un solo escuchador de eventos, formularios validados de verdad y datos que sobreviven cuando el usuario recarga la página.
+
+## Delegación de eventos
+
+Si tienes una lista con 100 tarjetas o tareas que se agregan dinámicamente, añadir 100 `addEventListener` desperdicia memoria y falla con elementos nuevos. La solución es **delegación de eventos**: colocas un solo escuchador en el contenedor padre y aprovechas el burbujeo (*event bubbling*):
+
+```js
+lista.addEventListener('click', (evento) => {
+  const boton = evento.target.closest('button[data-accion="borrar"]');
+  if (!boton) return;
+  boton.closest('li')?.remove();
+});
+```
+
+## Formularios y validación accesible
+
+Empieza siempre con validación nativa de HTML5 (`required`, `type="email"`, `minlength`, `pattern`) porque funciona incluso sin JavaScript. Luego, mejora la experiencia en el evento `submit` del `<form>` (nunca solo en `click` del botón, porque el usuario también envía con `Enter`):
+
+```js
+formulario.addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  const datos = new FormData(formulario);
+  const correo = String(datos.get('correo') ?? '').trim();
+  if (!correo.includes('@')) {
+    mensajeError.textContent = 'Escribe un correo electrónico válido.';
+    campoCorreo.focus();
+    return;
+  }
+  mensajeError.textContent = '';
+});
+```
+
+Colocar `role="status"` o `aria-live="polite"` en `mensajeError` hace que los lectores de pantalla anuncien el error en cuanto aparece.
+
+## Guardar estado con `localStorage`
+
+`localStorage` guarda pares clave-valor de **texto** (hasta ~5 MB por origen). Para guardar arreglos u objetos se serializa con `JSON.stringify` y se lee dentro de un `try/catch` con `JSON.parse`:
+
+```js
+function leerTareas() {
+  try {
+    return JSON.parse(localStorage.getItem('tareas') ?? '[]');
+  } catch {
+    return [];
+  }
+}
+```
+
+<Clave>
+  `localStorage` es excelente para preferencias ligeras (tema claro/oscuro, borrador de formulario), mientras que para datos estructurados grandes (como notas y tarjetas FSRS en esta plataforma) conviene **IndexedDB**.
+</Clave>
+
+<Cuidado>
+  Nunca guardes contraseñas, tokens secretos ni datos sensibles en `localStorage`: cualquier script que se ejecute en el mismo origen puede leerlo. Además, validar un formulario en el navegador mejora la experiencia, pero **nunca reemplaza** validar también en el servidor.
+</Cuidado>
+
+## Practica en el editor web
+
+Prueba agregar un formulario simple con validación y manejo de eventos dentro del editor aislado:
+
+<EditorWeb client:visible />
+
+## Video de apoyo
+
+<Video youtube="5fb2aPlgoys" inicio="0:00" fin="15:00" titulo="JavaScript DOM Manipulation: selección de nodos, eventos y delegación" canal="freeCodeCamp.org (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'Escuchar el evento click únicamente en el botón de envío.',
+    'Escuchar el evento submit en el elemento <form> y llamar a evento.preventDefault().',
+    'Leer los valores cada 100 ms con setInterval.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Si el usuario presiona Enter dentro de un campo de texto, el evento click del botón podría no cubrir toda la validación del formulario.',
+    'Correcto: submit captura tanto el clic en el botón como la tecla Enter y se integra con la validación nativa HTML5.',
+    'Usar setInterval para leer formularios es ineficiente y propenso a errores.',
+  ]}
+>
+  ¿Cuál es la forma correcta de interceptar y validar un formulario con JavaScript?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Adjuntar un solo addEventListener al contenedor padre y verificar evento.target.closest(...).',
+    'Crear un addEventListener nuevo en cada botón cada vez que cambia el texto.',
+    'Usar atributos onclick="..." escritos en el HTML.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la delegación de eventos usa menos memoria y funciona automáticamente para elementos creados dinámicamente.',
+    'Adjuntar escuchadores repetidos genera fugas de memoria y llamadas duplicadas.',
+    'Los atributos inline onclick violan una política CSP estricta.',
+  ]}
+>
+  ¿En qué consiste la delegación de eventos en el DOM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Guardar el objeto directamente sin convertirlo: localStorage.setItem("k", objeto).',
+    'Serializar con JSON.stringify al guardar y envolver JSON.parse en try/catch al leer.',
+    'Guardar contraseñas de usuario en texto plano para iniciar sesión más rápido.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'localStorage solo guarda cadenas; un objeto sin serializar se convierte en "[object Object]".',
+    'Correcto: JSON.stringify conserva la estructura y try/catch protege si el almacenamiento está corrupto o deshabilitado.',
+    'Nunca deben guardarse contraseñas ni secretos en localStorage.',
+  ]}
+>
+  ¿Cuál es la práctica segura para guardar y leer un arreglo de objetos en `localStorage`?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp26-07-1',
+      frente: '¿Por qué es útil evento.target.closest("button") en delegación de eventos?',
+      reverso: 'Porque si el usuario hace clic en un ícono o span dentro del botón, closest sube por el árbol DOM y encuentra el botón real.',
+    },
+    {
+      id: 'fp26-07-2',
+      frente: '¿Qué ventaja da FormData(formulario) al procesar un formulario?',
+      reverso: 'Recoge automáticamente todos los campos con atributo name sin tener que consultar cada input por ID uno por uno.',
+    },
+    {
+      id: 'fp26-07-3',
+      frente: '¿Qué tipo de datos almacena localStorage?',
+      reverso: 'Exclusivamente cadenas de texto (strings), por lo que objetos y arreglos deben convertirse con JSON.stringify y JSON.parse.',
+    },
+    {
+      id: 'fp26-07-4',
+      frente: '¿Por qué la validación en el cliente no basta para seguridad?',
+      reverso: 'Porque cualquiera puede saltarse el navegador y enviar peticiones HTTP directas al servidor; el backend siempre debe volver a validar.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso práctico"
+  proveedor="web.dev"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h 30 min"
+  idioma="inglés"
+  url="https://web.dev/learn/"
+>
+  Learn Forms — diseño, validación accesible y buenas prácticas de formularios en la web.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="MDN Web Docs"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="español"
+  url="https://developer.mozilla.org/es/docs/Learn_web_development"
+>
+  Eventos del DOM y almacenamiento del lado del cliente en MDN en español.
+</Recurso>

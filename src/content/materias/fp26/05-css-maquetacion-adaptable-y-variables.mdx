@@ -1,0 +1,182 @@
+---
+titulo: "CSS: maquetación adaptable, Flexbox, Grid y variables"
+materia: FP26
+orden: 5
+duracion_min: 25
+nivel: basico
+estado: borrador
+objetivos:
+  - Elegir entre Flexbox (una dimensión) y CSS Grid (dos dimensiones) para maquetar componentes reales.
+  - Escribir media queries con enfoque móvil primero (min-width) que funcionen desde 320 px hasta escritorio.
+  - Centralizar colores, espacios y tipografía con propiedades personalizadas (variables CSS) para mantener modo claro y oscuro.
+fuentes:
+  - titulo: "Learn CSS"
+    autor: "web.dev"
+    url: "https://web.dev/learn/"
+  - titulo: "Aprende desarrollo web — Diseño CSS"
+    autor: "MDN Web Docs"
+    url: "https://developer.mozilla.org/es/docs/Learn_web_development"
+---
+
+import { EditorWeb } from '../../../componentes/interactivos/editor-web/EditorWeb';
+
+En la lección 3 aprendiste a calcular el tamaño de una caja individual. El siguiente paso es acomodar **varias cajas juntas** para que un menú, una galería de productos o un panel de notas se vean limpios tanto en un celular de `320 px` como en un monitor ancho, sin barras de desplazamiento horizontales.
+
+## Flexbox (una dimensión) frente a Grid (dos dimensiones)
+
+- **Flexbox (`display: flex`):** organiza elementos en **una sola fila o una sola columna**. Es ideal para barras de navegación, filas de botones, etiquetas (*badges*) y centrar contenido con `justify-content`, `align-items` y `gap`.
+- **CSS Grid (`display: grid`):** controla **filas y columnas al mismo tiempo**. Es ideal para la estructura general de la página y cuadrículas de tarjetas que se adaptan solas sin escribir decenas de reglas:
+
+```css
+.rejilla-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+```
+
+Esa sola declaración coloca una columna en celular y dos o tres columnas en pantallas más anchas automáticamente.
+
+## Enfoque móvil primero (*mobile-first*) y *media queries*
+
+En lugar de diseñar primero para monitor grande y luego «apretar» todo con `max-width`, empieza con el diseño base de una columna para `320 px` y agrega complejidad solo cuando sobra espacio con `min-width`:
+
+```css
+.layout {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: 16rem 1fr;
+  }
+}
+```
+
+## Variables CSS (`--custom-properties`)
+
+Las propiedades personalizadas se declaran con doble guion (normalmente en `:root`) y se leen con `var(--nombre)`. Su gran ventaja frente a constantes estáticas es que **respetan la cascada en tiempo real**: basta cambiar sus valores dentro de `:root[data-tema="oscuro"]` para activar el modo oscuro en todo el sitio (exactamente como hace `src/estilos/tokens.css` en esta plataforma).
+
+<Clave>
+  Usa Flexbox cuando el contenido fluye en una sola línea (fila o columna) y CSS Grid cuando necesitas alinear filas y columnas a la vez. Combina ambos dentro del mismo diseño.
+</Clave>
+
+<Cuidado>
+  Evita fijar `height` rígidos en tarjetas con texto: si el usuario aumenta el tamaño de letra del navegador o traduce la página, el texto se desbordará por fuera del contenedor. Usa `min-height` y `padding`.
+</Cuidado>
+
+## Practica en el editor web
+
+Prueba cambiar `display: flex` por `display: grid` y ajustar `gap` o variables CSS dentro del editor aislado:
+
+<EditorWeb client:visible />
+
+## Videos de apoyo
+
+<Video youtube="JJSoEo8JSnc" inicio="0:00" fin="12:00" titulo="Flexbox CSS In 20 Minutes: ejes, alineación y wrapping" canal="Traversy Media (inglés)" />
+
+<Video youtube="jV8B24rSN5o" inicio="0:00" fin="12:00" titulo="CSS Grid Layout Crash Course: columnas fr, gap y rejillas adaptables" canal="Traversy Media (inglés)" />
+
+## Practica
+
+<Pregunta
+  opciones={[
+    'CSS Grid siempre reemplaza a Flexbox en todos los casos.',
+    'Flexbox brilla en alineación unidimensional (fila o columna); Grid brilla en rejillas bidimensionales (filas y columnas a la vez).',
+    'Flexbox solo funciona en escritorio y Grid solo en celulares.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Ambos son complementarios y conviven en casi cualquier interfaz moderna.',
+    'Correcto: elegir según una dimensión (Flexbox) frente a dos dimensiones (Grid) simplifica mucho el CSS.',
+    'Ambos tienen soporte completo en navegadores móviles y de escritorio.',
+  ]}
+>
+  ¿Cuál es el criterio más claro para elegir entre Flexbox y CSS Grid?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Escribir reglas base para una columna en celular (320 px) y añadir columnas con @media (min-width: ...).',
+    'Diseñar primero para monitor 4K y ocultar secciones en celular con display: none.',
+    'Usar anchos fijos en píxeles para todas las tarjetas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: mobile-first garantiza legibilidad en pantallas pequeñas y mantiene el CSS más limpio y progresivo.',
+    'Ocultar contenido en móvil priva de funciones a quienes navegan desde el teléfono.',
+    'Los anchos fijos grandes provocan scroll horizontal a 320 px.',
+  ]}
+>
+  ¿En qué consiste el enfoque de diseño «móvil primero» (*mobile-first*) en CSS?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Solo sirven para almacenar colores hexadecimales.',
+    'Permiten redefinir tokens de color, espacio o duración por contexto (como modo oscuro o reducir movimiento) sin duplicar reglas.',
+    'Requieren instalar Sass o un compilador externo para funcionar en el navegador.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Pueden guardar colores, tamaños, fuentes, radios y duraciones.',
+    'Correcto: las variables CSS son nativas del navegador y se heredan en cascada, lo que hace trivial cambiar de tema.',
+    'Son CSS estándar soportado directamente por los navegadores sin preprocesador.',
+  ]}
+>
+  ¿Qué ventaja clave ofrecen las variables CSS (`--color-fondo`, `var(...)`) en un sistema de diseño?
+</Pregunta>
+
+## Tarjetas de repaso
+
+<Tarjetas
+  items={[
+    {
+      id: 'fp26-05-1',
+      frente: '¿Qué hace grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))?',
+      reverso: 'Crea automáticamente tantas columnas de al menos 240 px como quepan en el contenedor, repartiendo el espacio sobrante de forma equitativa.',
+    },
+    {
+      id: 'fp26-05-2',
+      frente: '¿Por qué es mejor usar gap en Flexbox y Grid en lugar de margin entre tarjetas?',
+      reverso: 'Porque gap aplica espacio únicamente entre elementos vecinos sin agregar márgenes sobrantes en los bordes externos.',
+    },
+    {
+      id: 'fp26-05-3',
+      frente: '¿Qué media query se usa en diseño móvil primero?',
+      reverso: '@media (min-width: ...), que activa mejoras progresivas conforme crece el ancho de la pantalla.',
+    },
+    {
+      id: 'fp26-05-4',
+      frente: '¿Dónde se declaran normalmente los tokens CSS globales?',
+      reverso: 'En el selector :root, y se sobrescriben en bloques como :root[data-tema="oscuro"] para cambiar el tema.',
+    },
+  ]}
+/>
+
+## Recursos para profundizar
+
+<Recurso
+  tipo="Curso interactivo"
+  proveedor="web.dev"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="2 h"
+  idioma="inglés"
+  url="https://web.dev/learn/"
+>
+  Learn CSS — módulos de Flexbox, Grid, Logical Properties y Custom Properties con ejemplos en vivo.
+</Recurso>
+
+<Recurso
+  tipo="Documentación oficial"
+  proveedor="MDN Web Docs"
+  gratis={true}
+  certificado="sin certificado"
+  duracion="1 h"
+  idioma="español"
+  url="https://developer.mozilla.org/es/docs/Learn_web_development"
+>
+  Guía de diseño CSS adaptable y media queries en español.
+</Recurso>

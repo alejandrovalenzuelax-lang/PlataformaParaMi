@@ -156,7 +156,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Hecho cuando:** cada lección sin `<Video>` (FP26, FP27, FA05 y las rutas de seguridad, fullstack y ML) tiene 1 o 2 videos de canales reconocidos, con el minuto de inicio y fin que importa. Cada ID se comprueba con el oEmbed de YouTube (que exista y que título y canal coincidan) y se anota en el PR. Si no hay un video bueno, la lección se queda sin él.
 
 ### G-12 · Completar FP26 · Lenguajes de programación web
-- **Estado:** pendiente
+- **Estado:** en revisión
 - **Hecho cuando:** las 8 unidades de `docs/temarios/FP26.md` quedan cubiertas. Hoy hay 4 lecciones (01 a 04): léelas primero y escribe las que faltan (desde la 05) sin repetir lo que ya explican, más `indice.mdx` con el temario. Usa el editor web, la petición HTTP y el modelo de cajas donde ayuden. Proyecto final de la materia descrito paso a paso.
 
 ### G-13 · Completar FA05 · Prototipado
