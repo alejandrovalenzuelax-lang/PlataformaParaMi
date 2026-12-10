@@ -1,0 +1,102 @@
+---
+titulo: "Firmas digitales, PKI y TLS"
+materia: FP36
+orden: 5
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Explicar cómo una firma digital garantiza autenticidad, integridad y no repudio."
+  - "Describir la cadena de confianza en PKI y el rol de las autoridades certificadoras (CA)."
+  - "Resumir qué logra el handshake de TLS 1.3 para proteger una conexión HTTPS."
+fuentes:
+  - titulo: "Cryptographic Standards and Guidelines"
+    autor: "NIST CSRC"
+    url: "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+  - titulo: "RFC 9110: HTTP Semantics"
+    autor: "IETF"
+    url: "https://datatracker.ietf.org/doc/html/rfc9110"
+---
+
+## Cómo sabes que realmente hablas con tu banco
+
+Diffie-Hellman protege contra espías pasivos, pero ¿qué impide que un atacante en medio suplante al servidor? La respuesta son las **firmas digitales** respaldadas por una **infraestructura de llave pública (PKI)**.
+
+## Cómo funciona una firma digital
+
+1. El emisor calcula el hash del documento o mensaje.
+2. Firma ese hash con su **llave privada** (por ejemplo, con **Ed25519** o **ECDSA**).
+3. Cualquier receptor verifica la firma usando la **llave pública** del emisor. Si cambió un solo byte del documento o la firma no corresponde a la llave privada, la verificación falla.
+
+## Certificados X.509 y TLS 1.3
+
+Un **certificado TLS** vincula un dominio (`ejemplo.com`) con su llave pública y está firmado por una **Autoridad Certificadora (CA)** en la que tu navegador confía. Durante el *handshake* de **TLS 1.3**:
+
+- El servidor demuestra poseer la llave privada del certificado.
+- Cliente y servidor ejecutan Diffie-Hellman efímero (ECDHE), logrando **secreto hacia adelante (*forward secrecy*)**: si la llave privada del servidor se filtrara años después, el tráfico pasado capturado sigue sin poder descifrarse.
+- El resto de la sesión viaja cifrado y autenticado con AEAD.
+
+<Video youtube="GSIDS_lvRv4" inicio="7:00" fin="10:00" titulo="Public Key Cryptography - Computerphile" canal="Computerphile (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Se firma con la llave pública y se verifica con la privada",
+    "Se firma con la llave privada del emisor y cualquiera verifica con su llave pública",
+    "Se cifra el archivo completo con AES-ECB",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Si se firmara con la pública cualquiera podría falsificar firmas.",
+    "Correcto: solo el titular de la llave privada puede producir una firma válida, pero cualquiera puede verificarla.",
+    "El cifrado simétrico no provee firma digital asimétrica.",
+  ]}
+>
+  ¿Qué llave se usa para crear una firma digital y cuál para verificarla?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el sitio web nunca puede tener vulnerabilidades como XSS",
+    "Que el certificado del dominio está firmado por una CA confiable y el canal en tránsito está cifrado",
+    "Que el dueño del dominio es legalmente inmune a ataques",
+  ]}
+  correcta={1}
+  explicacion={[
+    "HTTPS cifra el tránsito, pero no corrige fallas de lógica o XSS en la aplicación.",
+    "Correcto: TLS autentica el dominio y protege la confidencialidad e integridad en tránsito.",
+    "Un certificado no vuelve invulnerable la infraestructura del servidor.",
+  ]}
+>
+  ¿Qué garantiza realmente el candado HTTPS en un navegador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que las llaves de sesión son efímeras y filtrar la llave privada del servidor en el futuro no permite descifrar sesiones pasadas",
+    "Que el certificado nunca expira",
+    "Que no se necesita ninguna autoridad certificadora",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el intercambio efímero (ECDHE) en TLS 1.3 aísla cada sesión.",
+    "Los certificados tienen vigencia limitada y deben renovarse periódicamente.",
+    "La autenticación del servidor sigue apoyándose en PKI y certificados.",
+  ]}
+>
+  ¿Qué aporta el secreto hacia adelante (forward secrecy) en TLS 1.3?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué garantiza una firma digital?", reverso: "Autenticidad del emisor e integridad del contenido; alterar un byte invalida la verificación." },
+  { frente: "¿Qué hace una Autoridad Certificadora (CA)?", reverso: "Verifica el control del dominio y firma el certificado que vincula ese dominio con su llave pública." },
+  { frente: "¿Qué es forward secrecy?", reverso: "Propiedad de usar llaves de sesión efímeras para que filtrar la llave del servidor después no exponga tráfico pasado." },
+  { frente: "¿Qué protege TLS y qué NO protege?", reverso: "Protege los datos en tránsito entre cliente y servidor; no corrige vulnerabilidades en la app ni malware en el dispositivo." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="IETF" gratis certificado="sin certificado" duracion="Especificación" idioma="inglés" url="https://datatracker.ietf.org/doc/html/rfc9110">
+  Semántica de HTTP y transporte seguro (RFC 9110)
+</Recurso>

@@ -1,0 +1,114 @@
+---
+titulo: "Historia de la criptografía y principio de Kerckhoffs"
+materia: FP36
+orden: 1
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Distinguir entre cifrado por sustitución monoalfabética (César) y polialfabética (Vigenère)."
+  - "Aplicar el principio de Kerckhoffs para evaluar si un sistema criptográfico depende de la llave y no del secreto del algoritmo."
+  - "Explicar por qué el análisis de frecuencias rompe los cifrados clásicos."
+fuentes:
+  - titulo: "Cryptographic Standards and Guidelines"
+    autor: "NIST CSRC"
+    url: "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+---
+
+import CifradoClasico from '../../../componentes/interactivos/cifrado-clasico/CifradoClasico';
+
+## ¿Por qué ocultar el algoritmo es una mala idea?
+
+Durante siglos, gobiernos y ejércitos pensaron que un cifrado era seguro mientras nadie conociera cómo funcionaba. En 1883 Auguste Kerckhoffs formuló el principio que aún gobierna la criptografía moderna: **un sistema debe ser seguro incluso si todo sobre él es público, excepto la llave**.
+
+## Cifrados clásicos: César y Vigenère
+
+- **César** desplaza cada letra un número fijo de posiciones (solo 25 llaves posibles; se rompe a mano en minutos).
+- **Vigenère** repite una palabra clave para variar el desplazamiento por posición, pero la longitud de la clave deja patrones repetidos que permiten agrupar letras y aplicar análisis de frecuencias.
+
+<CifradoClasico client:visible />
+
+## Seguridad por oscuridad frente a revisión pública
+
+Un algoritmo secreto no recibe escrutinio de la comunidad y, si se filtra una sola vez, todo el sistema cae. Por eso estándares modernos como AES o SHA-256 son 100 % públicos y auditados por miles de especialistas.
+
+<Video youtube="jhXCTbFnK8o" inicio="0:00" fin="7:00" titulo="Cryptography: Crash Course Computer Science #33" canal="CrashCourse (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Mantener en secreto el código fuente del algoritmo para que nadie lo analice",
+    "Garantizar la seguridad únicamente mediante el secreto de la llave aunque el algoritmo sea público",
+    "Cambiar el alfabeto cada semana sin usar llaves",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso es seguridad por oscuridad; si el algoritmo se filtra o se aplica ingeniería inversa, se pierde toda protección.",
+    "Correcto: el principio de Kerckhoffs exige que la seguridad dependa solo de la llave.",
+    "Rotar alfabetos sin un esquema revisado equivale a una sustitución simple vulnerable a frecuencias.",
+  ]}
+>
+  ¿Qué establece el principio de Kerckhoffs?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque usa números primos demasiado grandes",
+    "Porque conserva la frecuencia relativa de las letras del idioma y solo tiene 25 desplazamientos útiles",
+    "Porque requiere conexión a internet para descifrar",
+  ]}
+  correcta={1}
+  explicacion={[
+    "César no utiliza aritmética de números primos grandes.",
+    "Correcto: en español las letras E y A dominan; basta probar los 25 desplazamientos o contar frecuencias.",
+    "César es un algoritmo puramente local y manual.",
+  ]}
+>
+  ¿Por qué el cifrado César se rompe con facilidad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Hace invulnerable el mensaje frente a cualquier computadora moderna",
+    "Aplana parcialmente las frecuencias usando varios desplazamientos según una palabra clave, pero sigue siendo vulnerable si se descubre la longitud de la clave",
+    "Convierte el texto en un hash irreversible",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Vigenère es un cifrado histórico y no resiste criptoanálisis moderno.",
+    "Correcto: al repetir la clave periódicamente, cada columna se comporta como un César independiente.",
+    "Vigenère es reversible con la clave; no es una función hash.",
+  ]}
+>
+  ¿Qué diferencia a Vigenère frente a César?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar Vigenère con una clave larga para guardar contraseñas en producción",
+    "Usar algoritmos públicos y estandarizados (como AES-GCM) con llaves generadas aleatoriamente",
+    "Inventar un cifrado propio con operaciones XOR repetidas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los cifrados clásicos nunca deben usarse para proteger datos reales.",
+    "Correcto: cumple Kerckhoffs y aprovecha años de criptoanálisis público.",
+    "Inventar criptografía propia introduce fallas sutiles difíciles de detectar.",
+  ]}
+>
+  ¿Qué práctica aplica correctamente los fundamentos de criptografía moderna en software real?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué dice el principio de Kerckhoffs?", reverso: "El sistema debe ser seguro aunque el algoritmo sea público; solo la llave debe permanecer secreta." },
+  { frente: "¿Qué es el análisis de frecuencias?", reverso: "Técnica de criptoanálisis que aprovecha que unas letras aparecen mucho más que otras en un idioma." },
+  { frente: "¿Cuántas llaves útiles tiene el cifrado César en alfabeto de 26 letras?", reverso: "25 desplazamientos distintos de cero." },
+  { frente: "¿Por qué se estudian César y Vigenère si no son seguros?", reverso: "Para entender sustitución, espacio de llaves y por qué la criptografía moderna exige revisión pública." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="NIST CSRC" gratis certificado="sin certificado" duracion="Lectura de referencia" idioma="inglés" url="https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines">
+  Estándares y guías criptográficas oficiales del NIST
+</Recurso>

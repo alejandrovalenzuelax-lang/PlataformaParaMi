@@ -1,0 +1,117 @@
+---
+titulo: "Criptografía simétrica: AES y modos de operación"
+materia: FP36
+orden: 2
+duracion_min: 20
+nivel: basico
+estado: borrador
+objetivos:
+  - "Diferenciar cifrado de bloque y cifrado de flujo en criptografía simétrica."
+  - "Explicar por qué el modo ECB filtra patrones y por qué se prefiere cifrado autenticado (AES-GCM)."
+  - "Reconocer el papel del nonce o vector de inicialización (IV) y el riesgo de reutilizarlo."
+fuentes:
+  - titulo: "Cryptographic Standards and Guidelines"
+    autor: "NIST CSRC"
+    url: "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+  - titulo: "OWASP Cryptographic Storage Cheat Sheet"
+    autor: "OWASP"
+    url: "https://cheatsheetseries.owasp.org/"
+---
+
+## La misma llave abre y cierra
+
+En la criptografía simétrica, emisor y receptor comparten una misma llave secreta. Es extremadamente rápida (incluso acelerada por hardware en CPUs modernos mediante AES-NI), por lo que cifra casi todo el tráfico y los discos del mundo.
+
+## Cifrado de bloque frente a cifrado de flujo
+
+- **Bloque (AES):** transforma bloques fijos de 128 bits usando llaves de 128, 192 o 256 bits.
+- **Flujo (ChaCha20):** genera una secuencia pseudoaleatoria (*keystream*) que se combina con el texto claro mediante XOR, muy eficiente en dispositivos sin aceleración AES por hardware.
+
+## Modos de operación: por qué ECB falla y GCM domina
+
+Un cifrado de bloque por sí solo cifra 16 bytes. Para mensajes más largos se necesita un **modo de operación**:
+
+1. **ECB (Electronic Codebook):** cifra bloques iguales con la misma salida. Si cifras una imagen con zonas uniformes, su silueta sigue siendo visible. Nunca lo uses.
+2. **CBC (Cipher Block Chaining):** encadena cada bloque con el anterior usando un IV aleatorio, pero no incluye autenticación automática (vulnerable a *padding oracle* si se implementa sin MAC).
+3. **AES-GCM y ChaCha20-Poly1305 (AEAD):** ofrecen **confidencialidad + integridad + autenticidad** en una sola operación usando un *nonce* único por mensaje.
+
+<Video youtube="jhXCTbFnK8o" inicio="7:00" fin="10:10" titulo="Cryptography: Crash Course Computer Science #33" canal="CrashCourse (inglés)" />
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Porque AES-ECB solo funciona con archivos menores a 1 KB",
+    "Porque dos bloques de texto claro idénticos producen bloques cifrados idénticos, revelando patrones estructurales",
+    "Porque ECB no utiliza llave secreta",
+  ]}
+  correcta={1}
+  explicacion={[
+    "ECB puede cifrar archivos de cualquier tamaño, pero de forma insegura.",
+    "Correcto: al no usar IV ni encadenamiento, los bloques repetidos dejan visible la estructura del mensaje.",
+    "ECB sí usa llave, pero de forma determinista por bloque.",
+  ]}
+>
+  ¿Por qué el modo ECB está desaconsejado para cifrar datos reales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Solo confidencialidad sin verificar si alguien alteró el mensaje",
+    "Confidencialidad, integridad y autenticidad simultáneamente mediante una etiqueta de autenticación",
+    "Intercambio de llaves sin necesidad de secreto compartido",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Sin autenticación un atacante puede modificar bits del texto cifrado sin que el receptor lo note.",
+    "Correcto: AEAD (como AES-256-GCM o ChaCha20-Poly1305) rechaza el mensaje si se alteró un solo bit.",
+    "El intercambio de llaves pertenece a la criptografía asimétrica.",
+  ]}
+>
+  ¿Qué garantiza un modo de cifrado autenticado (AEAD) como AES-GCM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Reutilizar el mismo nonce con la misma llave en AES-GCM puede romper tanto la confidencialidad como la autenticidad",
+    "El nonce debe mantenerse tan secreto como la llave privada",
+    "Un nonce fijo hace el cifrado más rápido y seguro",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: en GCM y ChaCha20-Poly1305 repetir un nonce con la misma llave es catastrófico; siempre debe ser único.",
+    "El nonce puede viajar en claro junto al mensaje cifrado; lo crucial es que no se repita con la misma llave.",
+    "Un nonce fijo destruye la seguridad semántica y expone el flujo de cifrado.",
+  ]}
+>
+  ¿Cuál es la regla crítica sobre el nonce en AES-GCM o ChaCha20-Poly1305?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "AES-256-ECB con llave escrita en el código fuente",
+    "AES-256-GCM o ChaCha20-Poly1305 con llave aleatoria gestionada fuera del repositorio y nonce único por mensaje",
+    "DES con clave de 56 bits",
+  ]}
+  correcta={1}
+  explicacion={[
+    "ECB filtra patrones y guardar llaves en el código compromete todo el sistema.",
+    "Correcto: combina un estándar AEAD moderno con buena gestión de llaves y nonces únicos.",
+    "DES es obsoleto y se rompe por fuerza bruta en horas.",
+  ]}
+>
+  ¿Qué configuración simétrica es adecuada para cifrar respaldos en una aplicación moderna?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué significa AEAD?", reverso: "Cifrado autenticado con datos asociados: protege confidencialidad e integridad a la vez." },
+  { frente: "¿Por qué falla el modo ECB?", reverso: "Bloques idénticos de entrada generan bloques idénticos de salida, dejando ver patrones." },
+  { frente: "¿El nonce debe ser secreto?", reverso: "No, puede enviarse junto al texto cifrado, pero nunca debe repetirse con la misma llave." },
+  { frente: "¿Cuándo elegir ChaCha20-Poly1305?", reverso: "Es una alternativa AEAD moderna muy rápida en software, ideal en móviles o CPUs sin AES-NI." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="OWASP" gratis certificado="sin certificado" duracion="Guía técnica" idioma="inglés" url="https://cheatsheetseries.owasp.org/">
+  Hojas de referencia de criptografía y almacenamiento seguro de OWASP
+</Recurso>
