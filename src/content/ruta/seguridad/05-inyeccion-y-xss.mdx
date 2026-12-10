@@ -1,0 +1,205 @@
+---
+titulo: "Inyección y XSS: cuando un dato se vuelve código"
+ruta: seguridad
+orden: 5
+duracion_min: 40
+nivel: intermedio
+estado: borrador
+objetivos:
+  - Explicar por qué la inyección SQL, la de comandos y el XSS son la misma falla en distintos intérpretes.
+  - Corregir en código las partes que una consulta parametrizada no cubre, las llamadas a la terminal y la salida a HTML.
+  - Escribir pruebas que demuestren que un dato se trata como texto, y practicar solo en laboratorios con permiso.
+fuentes:
+  - titulo: "A05:2025 Injection"
+    autor: "OWASP Top 10"
+    url: "https://owasp.org/Top10/2025/A05_2025-Injection/"
+  - titulo: "SQL Injection Prevention Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+  - titulo: "OS Command Injection Defense Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+  - titulo: "Cross Site Scripting Prevention Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+  - titulo: "DOM based XSS Prevention Cheat Sheet"
+    autor: "OWASP Cheat Sheet Series"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html"
+  - titulo: "Child process"
+    autor: "Node.js"
+    url: "https://nodejs.org/api/child_process.html"
+  - titulo: "Cross-site scripting"
+    autor: "PortSwigger Web Security Academy"
+    url: "https://portswigger.net/web-security/cross-site-scripting"
+---
+
+import CodificacionSalida from '../../../componentes/interactivos/codificacion-salida/CodificacionSalida.tsx';
+
+{/* VERIFICAR: falta una imagen real para el gancho. */}
+
+En la lección 04 viste la inyección SQL y su defensa, la consulta parametrizada. Aquí vas un paso más allá: la inyección no es un problema de SQL, sino de **mezclar datos con código** en cualquier intérprete. Una base de datos, la terminal y el navegador son intérpretes: reciben texto y lo ejecutan. Si un dato de un usuario llega a ellos pegado a tus instrucciones, el intérprete no sabe dónde termina lo tuyo y empieza lo ajeno.
+
+<Clave>La defensa siempre tiene la misma forma: mantener el dato separado del código (parámetros, arreglos de argumentos) o, si tiene que ir dentro, codificarlo para el contexto exacto donde va.</Clave>
+
+## SQL: lo que la consulta parametrizada no cubre
+
+Los parámetros sirven para **valores**. Hay partes de una consulta que no pueden ir como parámetro: nombres de tabla, de columna y la dirección de un `ORDER BY`. La hoja de OWASP indica convertir la elección del usuario en una **lista cerrada de valores fijos** que decide tu programa:
+
+```js
+// El usuario elige cómo ordenar. Nunca se pega su texto: se busca en una lista cerrada.
+const COLUMNAS = { nombre: 'nombre', precio: 'precio', fecha: 'creado_en' };
+const DIRECCIONES = { asc: 'ASC', desc: 'DESC' };
+
+function consultaProductos(orden, direccion) {
+  const columna = COLUMNAS[orden] ?? 'nombre';
+  const sentido = DIRECCIONES[direccion] ?? 'ASC';
+  return `SELECT id, nombre, precio FROM productos ORDER BY ${columna} ${sentido} LIMIT $1`;
+}
+```
+
+El texto del usuario nunca llega a la consulta: solo sirve para elegir una de tus opciones. Lo mismo vale si usas un ORM: casi todos tienen una función para escribir SQL "crudo", y ahí vuelve el riesgo si pegas texto.
+
+<Cuidado>Validar la entrada (por ejemplo, que un id sea número) ayuda, pero OWASP lo dice claro: la validación complementa a los parámetros, no los reemplaza.</Cuidado>
+
+## Comandos: no le pases texto a una terminal
+
+Si tu programa arma un comando como texto y se lo da a una terminal (`exec` en Node, `os.system` en Python), los caracteres especiales de la terminal en el dato se interpretan como órdenes. La defensa, en este orden:
+
+1. **No llames a la terminal.** Casi siempre hay una librería que hace lo mismo (comprimir, convertir una imagen, leer un archivo).
+2. Si necesitas un programa externo, pásale los argumentos **como arreglo y sin terminal**. En Node, `execFile` y `spawn` no abren una terminal por omisión, según su documentación.
+3. Valida el dato contra lo que esperas (por ejemplo, un nombre de archivo de tu carpeta).
+
+```js
+import { execFile } from 'node:child_process';
+
+// Vulnerable: el nombre del archivo se pega dentro de un comando de terminal.
+// exec(`convert ${nombre} miniatura.png`);
+
+// Corregido: sin terminal; el nombre es un argumento y nunca se interpreta.
+execFile('convert', [nombre, 'miniatura.png'], (error) => { /* … */ });
+```
+
+## XSS: inyección en el navegador
+
+**Cross-site scripting** (XSS) es inyección donde el intérprete es el navegador. Si un texto de un usuario se inserta como HTML, el navegador puede ejecutar código con la sesión de quien está viendo la página: leer sus datos, hacer acciones a su nombre. Hay tres formas, según de dónde viene el dato:
+
+| Tipo | De dónde llega el dato | Dónde se corrige |
+|---|---|---|
+| Reflejado | De la petición (la URL o un formulario) y se devuelve en la respuesta | En el servidor, al armar el HTML |
+| Almacenado | De la base de datos: alguien lo guardó antes (un comentario, un perfil) | En el servidor o en el cliente, al mostrarlo |
+| Basado en el DOM | Lo toma y lo inserta el JavaScript del propio navegador | En el cliente, con APIs seguras |
+
+### La defensa principal: codificar según el contexto
+
+No hay un solo "escape" que sirva para todo. Un dato dentro de una etiqueta, dentro de un atributo, dentro de una URL o dentro de una cadena de JavaScript necesita una codificación distinta. Escribe cualquier texto y mira cómo cambia:
+
+<CodificacionSalida client:visible />
+
+En la práctica casi nunca escribes estas funciones: las plantillas de Astro, React y similares **codifican por omisión** todo lo que pintas con llaves. El peligro está en las "salidas de emergencia" que se saltan esa protección:
+
+| Herramienta | Seguro | Se salta la protección |
+|---|---|---|
+| DOM | `elemento.textContent = dato` | `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write` |
+| React | `<p>{dato}</p>` | `dangerouslySetInnerHTML` |
+| Astro | `<p>{dato}</p>` | `set:html` |
+
+Esta plataforma tiene prohibido usar esas salidas con datos externos (`docs/CONVENCIONES.md`): las noticias y tus notas se pintan con `textContent`.
+
+### Cuando de verdad necesitas HTML
+
+A veces el usuario sí debe poder dar formato (un editor de comentarios con negritas). Entonces el HTML se **sanitiza** con una librería probada que deja solo etiquetas y atributos seguros. La hoja de OWASP recomienda DOMPurify:
+
+```js
+import DOMPurify from 'dompurify';
+
+contenedor.innerHTML = DOMPurify.sanitize(htmlDelUsuario);
+```
+
+Nunca escribas tu propio filtro con expresiones regulares: el HTML tiene demasiadas formas de escribir lo mismo.
+
+### Una segunda capa: la CSP
+
+Una **Content Security Policy** le dice al navegador de dónde puede cargar scripts. Esta plataforma la usa: solo corren scripts propios cuyo hash está en la política, así que un script inyectado no correría. Pero OWASP advierte que es fácil configurarla mal y que **no debe ser tu defensa principal**: es la red de seguridad, no el piso.
+
+## Videos de apoyo
+
+<Video youtube="L5l9lSnNMxg" inicio="0:00" fin="8:33" titulo="Cracking Websites with Cross Site Scripting" canal="Computerphile (inglés)" />
+
+<Video youtube="EoaDgUgS6QA" inicio="0:00" fin="11:27" titulo="Cross-Site Scripting (XSS) Explained" canal="PwnFunction (inglés)" />
+
+## Practica: pruebas que demuestran la defensa
+
+Como en la lección 04, la práctica segura es probar **tu propio código**. Dos ideas para tu suite:
+
+```js
+test('el comentario se muestra como texto', () => {
+  const lista = document.createElement('ul');
+  mostrarComentario(lista, 'Me gustó <b>mucho</b>');
+  expect(lista.querySelector('b')).toBeNull();          // no se creó ninguna etiqueta
+  expect(lista.textContent).toContain('<b>mucho</b>');  // se ve tal cual lo escribió
+});
+
+test('el orden solo acepta columnas conocidas', () => {
+  expect(consultaProductos('precio', 'desc')).toContain('ORDER BY precio DESC');
+  expect(consultaProductos('cualquier cosa', 'otra')).toContain('ORDER BY nombre ASC');
+});
+```
+
+La primera necesita un DOM en las pruebas (en Vitest, el entorno `jsdom` o `happy-dom`). Si alguien cambia `textContent` por `innerHTML`, falla.
+
+### Laboratorios con permiso
+
+Para ver estas fallas en acción, usa sitios hechos para eso:
+
+- **PortSwigger Web Security Academy:** laboratorios gratuitos en sus propios servidores, con permiso explícito para atacarlos.
+- **OWASP Juice Shop:** una tienda vulnerable a propósito que corres en tu máquina.
+
+<Cuidado>Probar estas técnicas contra un sitio sin permiso de su dueño puede ser delito aunque no hagas daño (lo viste en la lección 01: artículo 211 bis 1 del Código Penal Federal). Lo que aprendas, úsalo en laboratorios y en tu propio código.</Cuidado>
+
+## Pruébalo
+
+<Pregunta opciones={["Pasar el texto del usuario como parámetro de la consulta", "Elegir la columna de una lista cerrada que define el programa", "Quitar las comillas del texto"]} correcta={1}
+          explicacion={["Los nombres de columna no pueden ir como parámetro: solo los valores.", "Correcto: el texto del usuario solo sirve para elegir una opción tuya.", "Quitar caracteres a mano es frágil y no cubre todos los casos."]}>
+  El usuario elige por qué columna ordenar una tabla. ¿Cómo se arma el `ORDER BY` de forma segura?
+</Pregunta>
+
+<Pregunta opciones={["exec con el nombre dentro del comando", "execFile con el nombre como argumento en un arreglo", "exec, pero validando que el nombre no tenga espacios"]} correcta={1}
+          explicacion={["Una terminal interpreta los caracteres especiales del nombre.", "Correcto: sin terminal, el nombre es un argumento y no se interpreta.", "Los espacios son solo uno de muchos caracteres especiales."]}>
+  Tu programa en Node debe llamar a un convertidor con un nombre de archivo que subió el usuario. ¿Qué usas?
+</Pregunta>
+
+<Pregunta opciones={["Reflejado", "Almacenado", "Basado en el DOM"]} correcta={1}
+          explicacion={["El reflejado viaja en la misma petición y no se guarda.", "Correcto: el dato se guardó y afecta a todos los que abren la página.", "Podría ser, si lo inserta el JavaScript del cliente; pero lo que lo define aquí es que quedó guardado."]}>
+  Un comentario guardado en la base de datos se muestra como HTML a todos los visitantes. ¿Qué tipo de XSS es?
+</Pregunta>
+
+<Pregunta opciones={["innerHTML", "textContent", "insertAdjacentHTML"]} correcta={1}
+          explicacion={["innerHTML interpreta el texto como HTML.", "Correcto: el texto se pinta como texto, sin interpretar etiquetas.", "insertAdjacentHTML también interpreta HTML."]}>
+  ¿Con qué propiedad muestras de forma segura el nombre que escribió un usuario?
+</Pregunta>
+
+<Pregunta opciones={["Sí: con CSP ya no hace falta codificar", "No: la CSP es una segunda capa; la defensa principal es codificar la salida", "Solo si la CSP permite unsafe-inline"]} correcta={1}
+          explicacion={["Una CSP mal configurada o una ruta sin ella deja pasar el XSS.", "Correcto: OWASP la describe como defensa adicional, no principal.", "unsafe-inline debilita la CSP; no la hace suficiente."]}>
+  ¿Una CSP estricta reemplaza la codificación de salida?
+</Pregunta>
+
+<Tarjetas items={[
+  { id: "inyeccion-idea", frente: "La idea detrás de toda inyección", reverso: "Un dato del usuario llega a un intérprete mezclado con código y se ejecuta." },
+  { id: "inyeccion-identificadores", frente: "Nombres de columna o ORDER BY elegidos por el usuario", reverso: "No pueden ser parámetros: se eligen de una lista cerrada de valores fijos." },
+  { id: "inyeccion-comandos", frente: "Defensa contra inyección de comandos", reverso: "Evitar la terminal; si no se puede, execFile o spawn con argumentos en arreglo." },
+  { id: "xss-tipos", frente: "Tres tipos de XSS", reverso: "Reflejado (en la petición), almacenado (guardado) y basado en el DOM (lo inserta el JS del cliente)." },
+  { id: "xss-contexto", frente: "Codificación según el contexto", reverso: "HTML, atributo, URL y cadena de JS necesitan codificaciones distintas." },
+  { id: "xss-salidas-emergencia", frente: "Salidas que se saltan la protección", reverso: "innerHTML, dangerouslySetInnerHTML (React) y set:html (Astro)." },
+  { id: "xss-dompurify", frente: "Si necesitas mostrar HTML del usuario", reverso: "Sanitizarlo con una librería probada como DOMPurify, nunca con expresiones regulares propias." },
+  { id: "xss-csp", frente: "Papel de la CSP contra el XSS", reverso: "Segunda capa: limita qué scripts corren, pero no reemplaza la codificación." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="laboratorio" proveedor="PortSwigger Web Security Academy" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://portswigger.net/web-security/cross-site-scripting">Cross-site scripting: teoría y laboratorios</Recurso>
+
+<Recurso tipo="laboratorio" proveedor="PortSwigger Web Security Academy" gratis={true} certificado="sin certificado" duracion="A tu ritmo" idioma="inglés" url="https://portswigger.net/web-security/os-command-injection">OS command injection: teoría y laboratorios</Recurso>
+
+<Recurso tipo="documentación" proveedor="OWASP Cheat Sheet Series" gratis={true} certificado="sin certificado" duracion="45 minutos" idioma="inglés" url="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">Cross Site Scripting Prevention Cheat Sheet</Recurso>
+
+<Recurso tipo="librería" proveedor="Cure53" gratis={true} certificado="sin certificado" duracion="15 minutos" idioma="inglés" url="https://github.com/cure53/DOMPurify">DOMPurify</Recurso>

@@ -79,6 +79,41 @@
     "licencia": "CC0 1.0",
     "origen": "Diagrama vectorial original para FP25"
   },
+  "/imagenes/fp27/02-oblea-silicio.webp": {
+    "autor": "Ehsanshahoseini",
+    "licencia": "CC BY-SA 4.0",
+    "origen": "https://commons.wikimedia.org/wiki/File:Silicon_Photonics_300mm_wafer.JPG"
+  },
+  "/imagenes/fp27/06-microprocesador-die.webp": {
+    "autor": "Pauli Rautakorpi",
+    "licencia": "CC BY 3.0",
+    "origen": "https://commons.wikimedia.org/wiki/File:MME_80A-CPU_die.JPG"
+  },
+  "/imagenes/fp27/08-placa-madre-ram.webp": {
+    "autor": "4300streetcar",
+    "licencia": "CC BY 4.0",
+    "origen": "https://commons.wikimedia.org/wiki/File:Teamgroup_LGA_1851_CAMM2_motherboard_Computex_2025.jpg"
+  },
+  "/imagenes/fp27/09-centro-datos-servidores.webp": {
+    "autor": "Derrick Coetzee",
+    "licencia": "CC0 1.0",
+    "origen": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg"
+  },
+  "/imagenes/fp26/01-switches-cables-red.webp": {
+    "autor": "Dsimic",
+    "licencia": "CC BY-SA 4.0",
+    "origen": "https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg"
+  },
+  "/imagenes/fa05/01-taller-diseno-inclusivo.webp": {
+    "autor": "John Robert McPherson",
+    "licencia": "CC0 1.0",
+    "origen": "https://commons.wikimedia.org/wiki/File:Inclusive_Design_Workshop_Qld_Anti_Discrimination_Commission_53_Albert_St_Brisbane_P1420127.jpg"
+  },
+  "/imagenes/fa05/03-taller-notas-usabilidad.webp": {
+    "autor": "Jan Dittrich (WMDE)",
+    "licencia": "CC BY 4.0",
+    "origen": "https://commons.wikimedia.org/wiki/File:TechnicalWishlist_Workshop_Search_16-18_Munich_StickyNotesWall1.jpg"
+  },
   "/imagenes/fa05/04-mapa-empatia-journey.svg": {
     "autor": "PlataformaParaMi",
     "licencia": "CC0 1.0",

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../disenos/Base.astro';
+import { BuscadorGlosario } from '../componentes/interactivos/buscador-glosario/BuscadorGlosario';
+import { ordenarGlosario } from '../lib/glosario';
+
+const entradas = ordenarGlosario((await getCollection('glosario')).map((e) => e.data));
+---
+
+<Base titulo="Glosario">
+  <p class="max-w-lectura text-secundario">
+    Definiciones breves y propias de {entradas.length} conceptos clave de las materias y la ruta, cada uno enlazado a la lección donde se explica con ejemplos.
+  </p>
+
+  <div class="mt-6">
+    <BuscadorGlosario client:load entradas={entradas} />
+  </div>
+</Base>
