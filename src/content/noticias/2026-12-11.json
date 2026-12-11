@@ -1,0 +1,174 @@
+{
+  "noticias": [
+    {
+      "titulo": "¿Tienes 5G o una señal de cuarta?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-11T13:44:20.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La experiencia de Internet móvil en México no está a la altura de las expectativas de los usuarios ni de las posibilidades de la tecnología. Las redes siguen dependiendo de 4G, el país carece de 5G puro o Standalone y los elevados costos del espectro, junto con la incertidumbre…",
+      "url": "https://www.eleconomista.com.mx/opinion/tienes-5g-senal-cuarta-20261211-848545.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-11T09:34:17.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Is your son an open source AI hacker?",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-11T05:00:21.000Z",
+      "categoria": "ia",
+      "resumen": "https://gwern.net/doc/cs/security/2001-12-02-treginaldgibbon... ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50848787 Points: 746 # Comments: 138",
+      "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Dynon SkyView HDX EFIS",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-10T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of these vulnerabilities could allow an attacker to execute unauthorized commands, which would impact the confidentiality, integrity, and availability of the product. The following versions of Dynon SkyView HDX EFIS are affected: *…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-03",
+      "tambien_en": [],
+      "relevancia": 13
+    },
+    {
+      "titulo": "Día Internacional de las Montañas: su papel frente a la escasez de agua y el cambio climático",
+      "fuente": "El Economista",
+      "fecha": "2026-12-11T14:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El cambio climático y la degradación de los ecosistemas montañosos amenazan el abastecimiento de agua, la producción de alimentos y la seguridad hídrica mundial.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/dia-internacional-montanas-papel-frente-escasez-agua-cambio-climatico-20261211-848433.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "fuente": "Krebs on Security",
+      "fecha": "2026-12-11T13:07:34.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since the U.K. sanctions, Cryptomus --…",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Elizabeth Warren is sharpening her knives for the AI industry",
+      "fuente": "The Verge",
+      "fecha": "2026-12-11T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Sen. Elizabeth Warren (D-MA) is ready to use her power as incoming chair of the Senate Banking Committee to rein in AI - even if it means threatening executives with prison. \"Companies and executives shouldn't be able to escape civil and criminal accountability for harms their…",
+      "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Meta’s Muse Charm is a little too cute",
+      "fuente": "The Verge",
+      "fecha": "2026-12-11T13:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "The Muse Charm lives up to its name: It is charming. But after using it for a week, I can't for the life of me tell you who it's for. I mean, I do know who it's for. It's for Mark Zuckerberg, who wants to get a piece of hardware into your hands that isn't […]",
+      "url": "https://www.theverge.com/tech/1053803/meta-muse-charm-ai-review",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Fallas en sistemas de inmigración revelan datos del CEO de OpenAI y miembros de la realeza",
+      "fuente": "El Economista",
+      "fecha": "2026-12-11T12:45:10.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Fallas de seguridad en los sistemas de inmigración de seis países han dejado al descubierto datos confidenciales sobre viajes y pasaportes de millones de personas, entre ellas miembros de la realeza europea, funcionarios del Gobierno británico y ejecutivos de empresas.",
+      "url": "https://www.eleconomista.com.mx/internacionales/fallas-sistemas-inmigracion-revelan-datos-ceo-openai-miembros-realeza-20261211-848540.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Anthropic eleva alerta por riesgos catastróficos de la IA y critica a líderes tecnológicos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-11T12:39:34.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Anthropic pasó a clasificar como \"incierto\" el riesgo de utilizar modelos de IA para entrenar a sus sucesores, frente a la categoría de \"bajo\" asignada en agosto, al citar avances en sus modelos más recientes y preocupaciones de seguridad.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/anthropic-eleva-alerta-riesgos-catastroficos-ia-critica-lideres-tecnologicos-20261211-848539.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Microsoft publica un parche de emergencia para vulnerabilidad crítica bajo ataque activo",
+      "fuente": "El Economista",
+      "fecha": "2026-12-11T12:29:36.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Microsoft dijo el jueves que publicó una actualización de seguridad de emergencia fuera de su calendario habitual para corregir una vulnerabilidad crítica que los piratas informáticos ya están explotando.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/microsoft-publica-parche-emergencia-vulnerabilidad-critica-ataque-activo-20261211-848538.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "2026 was a year for the film nerds",
+      "fuente": "The Verge",
+      "fecha": "2026-12-11T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Times are strange in Hollywood. Consolidation is threatening the established order, new formats are destroying attention spans, and the murky shadow of AI looms large. All of those things, along with dangers we're not even aware of yet, could one day completely upend the way…",
+      "url": "https://www.theverge.com/entertainment/1048359/film-2026",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "After outcry, Chamberlain decides it doesn’t own your data",
+      "fuente": "The Verge",
+      "fecha": "2026-12-11T09:07:13.000Z",
+      "categoria": "ia",
+      "resumen": "On Friday, we told you how garage door opener giant Chamberlain had seemingly given itself a forever license to do anything it wants with your data, including training AI, in new MyQ Terms of Service effective January 6th for Chamberlain and Liftmaster openers and cameras. But…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Big Walk developer says ‘Free Palestine’ and calls for Xbox boycott at The Game Awards",
+      "fuente": "The Verge",
+      "fecha": "2026-12-11T02:57:18.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Big Walk games studio House House just won the Games for Impact award at The Game Awards, and developer Jake Strasser had a message for the crowd that received 25 seconds of applause: \"Free Palestine.\" After giving the audience nearly half a minute to clap and shout, he added a…",
+      "url": "https://www.theverge.com/news/1054482/big-walk-developer-says-free-palestine-and-calls-for-xbox-boycott-at-the-game-awards",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-11T02:39:54.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://twitter.com/franzbruckhoff/status/2130839147124519241 Comments URL: https://news.ycombinator.com/item?id=50847856 Points: 794 # Comments: 410",
+      "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-11T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+      "url": "https://huggingface.co/blog/hf-s3ream",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-11T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "tambien_en": [],
+      "relevancia": 4
+    }
+  ]
+}
