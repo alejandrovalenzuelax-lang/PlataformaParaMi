@@ -52,11 +52,17 @@ export const noticia = z.strictObject({
   titulo: texto,
   fuente: texto,
   fecha: z.iso.datetime({ offset: true }),
-  categoria: z.enum(['ia', 'tecnologia', 'ciberseguridad', 'cursos', 'mexico-latam']),
+  categoria: z.enum(['ia', 'tecnologia', 'ciberseguridad', 'cursos', 'mexico-latam', 'mexico-mundo']),
   resumen: texto,
   url,
   tambien_en: z.array(z.object({ fuente: texto, url })),
   relevancia: z.number().nonnegative(),
+  // Imagen que publica la propia fuente (G-45). Se muestra enlazada a su origen; no se descarga.
+  imagen: z.strictObject({
+    url: z.url({ protocol: /^https$/ }),
+    alt: texto,
+    credito: texto,
+  }).optional(),
 });
 
 export const terminoGlosario = z.strictObject({
