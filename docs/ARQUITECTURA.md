@@ -71,17 +71,29 @@ cron cada 6 h ─▶ scripts/noticias/recolectar.ts
    1. lee las fuentes de scripts/noticias/fuentes.json (lista blanca)
    2. descarga RSS/Atom (timeout, tope de tamaño, User-Agent genérico)
    3. limpia: solo texto plano, quita HTML y rastreadores de los enlaces (utm_*)
+      y toma la imagen que publica la fuente (media:content, media:thumbnail,
+      enclosure o, como último recurso, og:image de la nota con 6 s y 256 KB de tope)
    4. filtra: últimas 72 h, palabras de clickbait, temas fuera de interés
-   5. agrupa duplicados (URL canónica + títulos parecidos)
+   5. agrupa el mismo hecho contado por varias fuentes (URL canónica, títulos
+      parecidos o nombres propios y cifras en común, en 48 h)
    6. resume en español:
         - si existe el secreto GEMINI_API_KEY: resumen de 2-3 líneas a partir
           del título y la descripción del feed (nunca del artículo completo)
         - si no, o si falla: recorte limpio de la descripción del feed
    7. clasifica en categoría y calcula relevancia
+   7b. contraste de fuentes por grupo (G-44, ver abajo)
    8. escribe src/content/noticias/<fecha>.json (se conservan 30 días)
    9. commit del bot ─▶ Cloudflare Pages vuelve a compilar
 ```
 Reglas: nunca se guarda el artículo completo; el resumen es propio y corto; cada tarjeta lleva fuente, fecha y enlace. El texto del feed es **dato no confiable**: se muestra como texto plano y nunca se usa como instrucción para el modelo (el prompt lo envuelve como contenido a resumir).
+
+### Contraste de fuentes (G-44)
+Cada grupo guarda en `contraste` (esquema `contraste` de `src/lib/esquemas.ts`):
+- **Cómo lo cuenta cada fuente:** su propio título, con enlace. Lo arma el recolector sin modelo (`src/lib/contraste.ts`).
+- **Qué se sabe** (lo que dicen al menos dos fuentes, con sus nombres), **en qué difieren** (con qué dice cada una), **qué no está confirmado** (con su fuente), **estado** (`coinciden`, `difieren`, `se contradicen`) y **para pensar** (una o dos preguntas abiertas). Lo escribe Gemini (`contrastar` en `scripts/noticias/resumen.ts`) en una sola llamada por corrida, hasta 8 grupos, con salida JSON estricta.
+- Con una sola fuente el estado es `una sola fuente` y no se llama al modelo. Sin `GEMINI_API_KEY`, o si la respuesta falla, el grupo queda solo con "cómo lo cuenta cada fuente". Que no haya conclusión es un resultado válido.
+- **Neutralidad.** Las reglas van en el prompt y en `src/lib/neutralidad.ts`, que revisa cada respuesta antes de guardarla: atribución a fuentes del grupo, estado coherente con las diferencias, espacio proporcional entre versiones, preguntas que no sugieren respuesta, y sin adjetivos valorativos, verbos cargados ("admitió", "reconoció"), conclusiones propias ni enlaces. Si un análisis rompe una regla, se descarta entero y queda en el registro del job.
+- Un análisis se reutiliza mientras el grupo tenga las mismas fuentes; si llega otra, se rehace. La imagen del grupo es la de la fuente con el extracto más largo.
 
 ## 6. Datos personales en el navegador
 | Almacén (IndexedDB) | Guarda |
@@ -100,6 +112,7 @@ Aunque es personal, se hace bien:
 - CSP estricta (solo `self` y los orígenes de video permitidos) en dos partes: Astro (`security.csp` en `astro.config.mjs`) escribe en cada página un `<meta>` con `script-src` y `style-src` por hashes y las directivas de recursos; `public/_headers` agrega lo que un `<meta>` no puede (`frame-ancestors`) y `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
 - Nada de atributos `style="…"` en el marcado (tampoco `style={{…}}` en React ni Shiki): la CSP los bloquea. Colores y tamaños con clases de Tailwind sobre los tokens; el código se resalta con Prism (clases). `pruebas/e2e/csp.spec.ts` recorre todas las páginas y falla si el navegador bloquea algo.
 - Videos con `youtube-nocookie.com`; enlaces externos con `rel="noopener noreferrer"`.
+- **Imágenes de las noticias (G-45):** `/noticias` amplía `img-src` a `'self' https:` con `Astro.csp.insertDirective`; el resto del sitio sigue con `img-src 'self'`. Se decidió así porque cada fuente sirve sus imágenes desde CDN distintos que cambian sin aviso (una lista de orígenes se rompería cada semana) y porque descargar las imágenes al repo copiaría material con derechos de terceros. Las imágenes no se copian: se muestran enlazadas a su origen, solo `https`, sin parámetros de rastreo, con `loading="lazy"`, tamaño fijo, `referrerpolicy="no-referrer"` (la fuente no ve desde qué página se pide) y crédito visible. Si una no carga, la tarjeta queda sin imagen. `img-src` no permite ejecutar código; el riesgo que queda es que una fuente sepa la IP de quien abre la página, igual que al visitar su sitio.
 - Nada de `set:html` ni `dangerouslySetInnerHTML` con texto de feeds.
 - La llave de Gemini solo como secreto de GitHub Actions; nunca en el cliente.
 - CI con gitleaks, CodeQL y Dependabot. Acciones fijadas por SHA y `permissions: {}` en cada workflow.

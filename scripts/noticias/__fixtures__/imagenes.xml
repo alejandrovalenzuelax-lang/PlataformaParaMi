@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Diario con imágenes</title>
+    <link>https://diario.example/</link>
+    <description>Ejemplos de imágenes</description>
+    <item>
+      <title>Nota con media content</title>
+      <link>https://diario.example/nacional/media-content</link>
+      <pubDate>Fri, 27 Nov 2026 19:00:00 GMT</pubDate>
+      <description>Primera.</description>
+      <media:content url="https://cdn.diario.example/foto.jpg?auth=abc&amp;width=500&amp;utm_source=rss" type="image/jpeg" medium="image">
+        <media:title>Vista del Congreso durante la votación</media:title>
+      </media:content>
+    </item>
+    <item>
+      <title>Nota con enclosure</title>
+      <link>https://diario.example/nacional/enclosure</link>
+      <pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate>
+      <description>Segunda.</description>
+      <enclosure url="https://cdn.diario.example/enclosure.png" length="1000" type="image/png" />
+    </item>
+    <item>
+      <title>Nota con miniatura</title>
+      <link>https://diario.example/nacional/miniatura</link>
+      <pubDate>Fri, 27 Nov 2026 17:00:00 GMT</pubDate>
+      <description>Tercera.</description>
+      <media:thumbnail url="https://cdn.diario.example/miniatura.webp" />
+    </item>
+    <item>
+      <title>Nota con imagen sin https</title>
+      <link>https://diario.example/nacional/sin-https</link>
+      <pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate>
+      <description>Cuarta.</description>
+      <enclosure url="http://cdn.diario.example/inseguro.jpg" length="1000" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

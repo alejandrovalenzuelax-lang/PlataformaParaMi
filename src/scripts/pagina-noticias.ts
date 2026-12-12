@@ -1,8 +1,16 @@
 import { cambiarGuardado, convertirEnApunte, leerGuardadas } from '../lib/noticias-locales';
-import type { Noticia } from '../lib/noticias';
+import type { Contraste, Noticia } from '../lib/noticias';
 
 const raiz = document.querySelector<HTMLElement>('[data-noticias]');
 const fechaLocal = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone: 'America/Mexico_City' });
+const enLista = new Intl.ListFormat('es-MX', { type: 'conjunction' });
+// Mismo estilo para todos: la etiqueta describe el resultado del contraste, no lo califica.
+const estados: Record<NonNullable<Contraste['estado']>, string> = {
+  coinciden: 'Las fuentes coinciden',
+  difieren: 'Las fuentes difieren',
+  'se contradicen': 'Las fuentes se contradicen',
+  'una sola fuente': 'Una sola fuente',
+};
 
 if (raiz) iniciar(raiz);
 
@@ -13,6 +21,7 @@ function iniciar(raiz: HTMLElement) {
   const lista = raiz.querySelector<HTMLUListElement>('[data-tarjetas-noticias]')!;
   const plantilla = raiz.querySelector<HTMLTemplateElement>('[data-tarjeta-noticia]')!;
   const lote: Noticia[] = JSON.parse(raiz.dataset.lote ?? '[]');
+  const categorias: Record<string, string> = JSON.parse(raiz.dataset.categorias ?? '{}');
   let guardadas = new Map<string, Noticia>();
   const convertidas = new Set<string>();
   let disponible = true;
@@ -38,10 +47,17 @@ function iniciar(raiz: HTMLElement) {
 
     elemento.querySelector('[data-titulo-noticia]')!.textContent = noticia.titulo;
     elemento.querySelector('[data-resumen-noticia]')!.textContent = noticia.resumen;
-    elemento.querySelector('[data-meta-noticia]')!.textContent = `${noticia.fuente} · ${fechaLocal.format(new Date(noticia.fecha))}`;
+    elemento.querySelector('[data-meta-noticia]')!.textContent = [
+      actual === 'todas' || actual === 'guardadas' ? categorias[noticia.categoria] : undefined,
+      noticia.fuente,
+      fechaLocal.format(new Date(noticia.fecha)),
+    ].filter(Boolean).join(' · ');
     prepararEnlace(leer, noticia.url);
+    mostrarImagen(elemento, noticia.imagen);
 
-    if (noticia.tambien_en.length) {
+    if (noticia.contraste) {
+      mostrarContraste(elemento, noticia.contraste);
+    } else if (noticia.tambien_en.length) {
       const mas = elemento.querySelector<HTMLElement>('[data-mas-noticia]')!;
       const alternativas = mas.querySelector('[data-alternativas-noticia]')!;
       mas.hidden = false;
@@ -143,6 +159,94 @@ function iniciar(raiz: HTMLElement) {
   dibujar();
   void cargarGuardadas();
   window.addEventListener('pageshow', ({ persisted }) => { if (persisted) void cargarGuardadas(); });
+}
+
+function seccion(elemento: HTMLElement, nombre: string, llenar: (lista: HTMLElement) => void, mostrar: boolean) {
+  const bloque = elemento.querySelector<HTMLElement>(`[data-seccion-noticia="${nombre}"]`)!;
+  if (!mostrar) return bloque.remove();
+  llenar(bloque.querySelector<HTMLElement>('[data-lista-noticia]')!);
+  bloque.hidden = false;
+}
+
+function nodo<K extends keyof HTMLElementTagNameMap>(etiqueta: K, texto: string, clase = '') {
+  const creado = document.createElement(etiqueta);
+  creado.textContent = texto;
+  if (clase) creado.className = clase;
+  return creado;
+}
+
+/** Secciones del contraste de G-44. Cada afirmación lleva el nombre de quien la dice. */
+function mostrarContraste(elemento: HTMLElement, contraste: Contraste) {
+  const etiqueta = elemento.querySelector<HTMLElement>('[data-estado-contraste]')!;
+  const fuentes = contraste.como_lo_cuenta.length;
+  etiqueta.textContent = contraste.estado ? estados[contraste.estado] : `${fuentes} fuentes, sin contraste`;
+  etiqueta.hidden = false;
+
+  seccion(elemento, 'se-sabe', (lista) => {
+    for (const { texto, fuentes: quienes } of contraste.se_sabe) {
+      const punto = nodo('li', `${texto} `);
+      punto.append(nodo('span', `Según ${enLista.format(quienes)}.`, 'text-secundario'));
+      lista.append(punto);
+    }
+  }, contraste.se_sabe.length > 0);
+
+  seccion(elemento, 'difieren', (lista) => {
+    for (const { tema, versiones } of contraste.difieren) {
+      const bloque = nodo('div', '');
+      bloque.append(nodo('h4', tema, 'font-medium text-secundario'));
+      // Columnas iguales: cada versión ocupa el mismo espacio.
+      const pares = nodo('dl', '', 'mt-1 grid gap-2 sm:grid-cols-2');
+      for (const { fuente, dice } of versiones) {
+        const version = nodo('div', '', 'rounded-md border border-borde p-2');
+        version.append(nodo('dt', fuente, 'text-sm font-semibold'), nodo('dd', dice));
+        pares.append(version);
+      }
+      bloque.append(pares);
+      lista.append(bloque);
+    }
+  }, contraste.difieren.length > 0);
+
+  seccion(elemento, 'sin-confirmar', (lista) => {
+    for (const { texto, fuente } of contraste.sin_confirmar) {
+      const punto = nodo('li', `${texto} `);
+      punto.append(nodo('span', `Solo lo publica ${fuente}.`, 'text-secundario'));
+      lista.append(punto);
+    }
+  }, contraste.sin_confirmar.length > 0);
+
+  seccion(elemento, 'como-lo-cuenta', (lista) => {
+    for (const { fuente, url, titulo } of contraste.como_lo_cuenta) {
+      const punto = nodo('li', '');
+      const enlace = nodo('a', titulo, 'text-acento underline underline-offset-4');
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      prepararEnlace(enlace, url);
+      punto.append(nodo('span', `${fuente}: `, 'font-semibold'), enlace);
+      lista.append(punto);
+    }
+  }, contraste.como_lo_cuenta.length > 0);
+
+  seccion(elemento, 'para-pensar', (lista) => {
+    for (const pregunta of contraste.para_pensar) lista.append(nodo('li', pregunta));
+  }, contraste.para_pensar.length > 0);
+}
+
+/** La imagen se pide a su origen (no se copia al sitio). Si no carga, la tarjeta queda sin ella. */
+function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen']) {
+  const figura = elemento.querySelector<HTMLElement>('[data-figura-noticia]')!;
+  if (!imagen) return figura.remove();
+  try {
+    const origen = new URL(imagen.url);
+    if (origen.protocol !== 'https:' || origen.username || origen.password) return figura.remove();
+    const foto = figura.querySelector<HTMLImageElement>('[data-imagen-noticia]')!;
+    foto.addEventListener('error', () => figura.remove(), { once: true });
+    foto.alt = imagen.alt;
+    foto.src = origen.href;
+    figura.querySelector('[data-credito-noticia]')!.textContent = imagen.credito;
+    figura.hidden = false;
+  } catch {
+    figura.remove();
+  }
 }
 
 function prepararEnlace(enlace: HTMLAnchorElement, url: string) {

@@ -50,3 +50,118 @@ test('muestra una noticia como texto, cambia de pestaña, guarda y convierte en 
   await page.getByRole('button', { name: 'Quitar de guardadas' }).click();
   await expect(page.getByText('Aún no hay noticias guardadas.')).toBeVisible();
 });
+
+test('muestra la imagen de la fuente enlazada a su origen, diferida y con crédito, y la quita si falla', async ({ page }) => {
+  const base = { fecha: '2026-11-28T19:00:00Z', categoria: 'mexico-mundo', resumen: 'Resumen.', tambien_en: [], relevancia: 1 };
+  const notas = [
+    {
+      ...base, titulo: 'Nota con imagen', fuente: 'Diario A', url: 'https://example.com/a',
+      imagen: { url: 'https://imagenes.example/foto.png', alt: 'Fachada del Senado', credito: 'Diario A' },
+    },
+    {
+      ...base, titulo: 'Nota con imagen rota', fuente: 'Diario B', url: 'https://example.com/b',
+      imagen: { url: 'https://imagenes.example/rota.png', alt: 'Imagen rota', credito: 'Diario B' },
+    },
+    { ...base, titulo: 'Nota sin imagen', fuente: 'Diario C', url: 'https://example.com/c' },
+  ];
+  const datos = JSON.stringify(notas).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+  const pedidas: { url: string; referer?: string }[] = [];
+  await page.route('https://imagenes.example/**', async (ruta) => {
+    pedidas.push({ url: ruta.request().url(), referer: ruta.request().headers().referer });
+    if (ruta.request().url().endsWith('rota.png')) return ruta.fulfill({ status: 404 });
+    return ruta.fulfill({ status: 200, contentType: 'image/png', body: png });
+  });
+  await page.route('**/noticias/', async (ruta) => {
+    const respuesta = await ruta.fetch();
+    const html = (await respuesta.text()).replace(/data-lote="[^"]*"/, `data-lote="${datos}"`);
+    await ruta.fulfill({ response: respuesta, body: html });
+  });
+
+  await page.goto('/noticias/');
+  const foto = page.getByRole('img', { name: 'Fachada del Senado' });
+  await expect(foto).toBeVisible();
+  await expect(foto).toHaveAttribute('src', 'https://imagenes.example/foto.png');
+  await expect(foto).toHaveAttribute('loading', 'lazy');
+  await expect(foto).toHaveAttribute('width', '640');
+  await expect(foto).toHaveAttribute('height', '360');
+  await expect(foto).toHaveAttribute('referrerpolicy', 'no-referrer');
+  await expect(page.getByText('Imagen: Diario A')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Imagen rota' })).toHaveCount(0);
+  await expect(page.getByText('Imagen: Diario B')).toHaveCount(0);
+  await expect(page.locator('[data-figura-noticia]')).toHaveCount(1);
+  expect(pedidas.every(({ referer }) => !referer)).toBe(true);
+  const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+  expect(csp).toMatch(/img-src 'self' https:/);
+});
+
+test('fuera de /noticias la CSP sigue permitiendo solo imágenes propias', async ({ page }) => {
+  await page.goto('/');
+  const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+  expect(csp).toMatch(/img-src 'self'(;|$)/);
+});
+
+test('muestra el contraste de fuentes con etiqueta neutra, secciones atribuidas, "Para pensar" plegable y filtro', async ({ page }) => {
+  const base = { fecha: '2026-11-28T19:00:00Z', categoria: 'mexico-mundo', tambien_en: [], relevancia: 1 };
+  const notas = [
+    {
+      ...base, titulo: 'Sismo en Oaxaca', fuente: 'Diario A', url: 'https://example.com/sismo-a', resumen: 'Resumen del sismo.',
+      tambien_en: [{ fuente: 'Diario B', url: 'https://example.com/sismo-b' }],
+      contraste: {
+        estado: 'se contradicen',
+        se_sabe: [{ texto: 'Hubo un sismo cerca de Juchitán.', fuentes: ['Diario A', 'Diario B'] }],
+        difieren: [{ tema: 'Magnitud', versiones: [{ fuente: 'Diario A', dice: 'Dijo 6.1.' }, { fuente: 'Diario B', dice: 'Dijo 5.8.' }] }],
+        sin_confirmar: [{ texto: 'Grietas en 12 viviendas.', fuente: 'Diario B' }],
+        para_pensar: ['¿Qué registro oficial permitiría comparar las magnitudes?'],
+        como_lo_cuenta: [
+          { fuente: 'Diario A', url: 'https://example.com/sismo-a', titulo: 'Sismo de 6.1 sin daños' },
+          { fuente: 'Diario B', url: 'https://example.com/sismo-b', titulo: 'Sismo de 5.8 con daños' },
+        ],
+      },
+    },
+    {
+      ...base, titulo: 'Becas de la UNAM', fuente: 'Diario A', url: 'https://example.com/unam', resumen: 'Convocatoria abierta.',
+      categoria: 'mexico-latam',
+      contraste: {
+        estado: 'una sola fuente', se_sabe: [], difieren: [], sin_confirmar: [], para_pensar: [],
+        como_lo_cuenta: [{ fuente: 'Diario A', url: 'https://example.com/unam', titulo: 'Becas de la UNAM' }],
+      },
+    },
+  ];
+  const datos = JSON.stringify(notas).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  await page.route('**/noticias/', async (ruta) => {
+    const respuesta = await ruta.fetch();
+    const html = (await respuesta.text()).replace(/data-lote="[^"]*"/, `data-lote="${datos}"`);
+    await ruta.fulfill({ response: respuesta, body: html });
+  });
+
+  await page.goto('/noticias/');
+  const sismo = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Sismo en Oaxaca' }) });
+  await expect(sismo.getByText('Las fuentes se contradicen')).toBeVisible();
+  await expect(sismo.getByRole('heading', { name: 'Qué se sabe' })).toBeVisible();
+  await expect(sismo.getByText('Según Diario A y Diario B.')).toBeVisible();
+  await expect(sismo.getByRole('heading', { name: 'En qué difieren' })).toBeVisible();
+  await expect(sismo.getByText('Dijo 6.1.')).toBeVisible();
+  await expect(sismo.getByText('Dijo 5.8.')).toBeVisible();
+  await expect(sismo.getByText('Solo lo publica Diario B.')).toBeVisible();
+  await expect(sismo.getByRole('link', { name: 'Sismo de 5.8 con daños' })).toHaveAttribute('href', 'https://example.com/sismo-b');
+
+  const pregunta = sismo.getByText('¿Qué registro oficial permitiría comparar las magnitudes?');
+  await expect(pregunta).toBeHidden();
+  await sismo.getByText('Para pensar').click();
+  await expect(pregunta).toBeVisible();
+
+  const unam = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Becas de la UNAM' }) });
+  await expect(unam.getByText('Una sola fuente')).toBeVisible();
+  await expect(unam.getByRole('heading', { name: 'En qué difieren' })).toHaveCount(0);
+  await expect(unam.getByText('Para pensar')).toHaveCount(0);
+
+  // La etiqueta usa el mismo estilo para todos los estados: no juzga con colores.
+  const clases = await page.locator('[data-estado-contraste]').evaluateAll((etiquetas) => etiquetas.map((etiqueta) => etiqueta.className));
+  expect(new Set(clases).size).toBe(1);
+  expect(clases[0]).not.toMatch(/exito|aviso|error|info/);
+
+  await page.getByRole('tab', { name: 'México y mundo' }).click();
+  await expect(page.getByRole('heading', { name: 'Sismo en Oaxaca' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Becas de la UNAM' })).toHaveCount(0);
+});
