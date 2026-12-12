@@ -48,15 +48,42 @@ export const recurso = z.strictObject({
   comprobado_el: z.iso.date(),
 });
 
+// Contraste de fuentes de un mismo hecho (G-44). "Cómo lo cuenta cada fuente" se arma sin modelo;
+// lo demás lo escribe Gemini y el recolector lo revisa contra las reglas de src/lib/neutralidad.ts.
+// Sin análisis, solo va `como_lo_cuenta` (y `estado: 'una sola fuente'` si hay una sola).
+export const contraste = z.strictObject({
+  estado: z.enum(['coinciden', 'difieren', 'se contradicen', 'una sola fuente']).optional(),
+  se_sabe: z.array(z.strictObject({ texto, fuentes: z.array(texto).min(2) })),
+  difieren: z.array(z.strictObject({
+    tema: texto,
+    versiones: z.array(z.strictObject({ fuente: texto, dice: texto })).min(2),
+  })),
+  sin_confirmar: z.array(z.strictObject({ texto, fuente: texto })),
+  para_pensar: z.array(texto).max(2),
+  como_lo_cuenta: z.array(z.strictObject({
+    fuente: texto,
+    url,
+    titulo: texto,
+    extracto: texto.optional(),
+  })).min(1),
+});
+
 export const noticia = z.strictObject({
   titulo: texto,
   fuente: texto,
   fecha: z.iso.datetime({ offset: true }),
-  categoria: z.enum(['ia', 'tecnologia', 'ciberseguridad', 'cursos', 'mexico-latam']),
+  categoria: z.enum(['ia', 'tecnologia', 'ciberseguridad', 'cursos', 'mexico-latam', 'mexico-mundo']),
   resumen: texto,
   url,
   tambien_en: z.array(z.object({ fuente: texto, url })),
   relevancia: z.number().nonnegative(),
+  // Imagen que publica la propia fuente (G-45). Se muestra enlazada a su origen; no se descarga.
+  imagen: z.strictObject({
+    url: z.url({ protocol: /^https$/ }),
+    alt: texto,
+    credito: texto,
+  }).optional(),
+  contraste: contraste.optional(),
 });
 
 export const terminoGlosario = z.strictObject({
