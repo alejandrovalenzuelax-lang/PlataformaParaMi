@@ -41,6 +41,76 @@
       "relevancia": 12
     },
     {
+      "titulo": "¿Vacaciones con niños? Netflix revela sus novedades para esta Navidad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-13T02:01:29.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Desde un cortometraje navideño de Sing hasta videojuegos que funcionan sin conexión a internet, Netflix amplía su oferta para las vacaciones decembrinas y adelanta los estrenos infantiles que llegarán en 2027.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/vacaciones-ninos-netflix-revela-novedades-navidad-20261212-848697.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Narco sufre tercer golpe en una semana; Gabinete de Seguridad decomisa media tonelada de meta",
+      "fuente": "El Economista",
+      "fecha": "2026-12-12T21:48:25.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Uno de los aseguramientos de droga fue valuado en más de 500 millones de dólares.",
+      "url": "https://www.eleconomista.com.mx/politica/narco-sufre-tercer-golpe-semana-gabinete-seguridad-decomisa-media-tonelada-meta-20261212-848684.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Researchers derailed AI cyberattacks with video games",
+      "fuente": "The Verge",
+      "fecha": "2026-12-12T19:13:02.000Z",
+      "categoria": "ia",
+      "resumen": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Agencia nuclear del Reino Unido contiene incidente de ciberseguridad que interrumpió sus operaciones",
+      "fuente": "El Economista",
+      "fecha": "2026-12-12T17:57:24.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los incidentes informáticos también han afectado a aerolíneas, cadenas hoteleras y plataformas digitales, con filtraciones de datos de miles de clientes.",
+      "url": "https://www.eleconomista.com.mx/internacionales/agencia-nuclear-reino-unido-contiene-incidente-ciberseguridad-interrumpio-operaciones-20261212-848669.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "EVE Online data breach exposes players' real-world identities",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-12T17:50:56.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Propone Gobierno de Tamaulipas presupuesto de más de 86 mil 460 millones de pesos para 2027, sin nuevos impuestos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-12T17:25:10.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "-El Paquete Económico prioriza educación, salud, seguridad y bienestar, e incluye apoyos para pequeños comerciantes y la propuesta de una licencia de conducir digital gratuita",
+      "url": "https://www.eleconomista.com.mx/politica/propone-gobierno-tamaulipas-presupuesto-86-mil-460-millones-pesos-2027-nuevos-impuestos-20261212-848667.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Ciberseguridad 2027: las tres amenazas que marcarán el próximo año con el avance de la inteligencia artificial",
+      "fuente": "El Economista",
+      "fecha": "2026-12-12T17:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El uso de agentes de inteligencia artificial para acelerar los ciberataques, el robo de sesiones digitales y la expansión de la infraestructura tecnológica de las empresas figuran entre los principales desafíos de ciberseguridad para 2027, de acuerdo con ESET.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/ciberseguridad-2027-tres-amenazas-marcaran-proximo-ano-avance-inteligencia-artificial-20261212-848566.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
       "titulo": "Asesinan a aspirante del PAN",
       "fuente": "El Economista",
       "fecha": "2026-12-12T02:34:19.000Z",
@@ -99,6 +169,26 @@
       "url": "https://arstechnica.com/staff/2026/12/ars-is-looking-to-hire-a-senior-ai-reporter-apply-if-thats-you",
       "tambien_en": [],
       "relevancia": 5
+    },
+    {
+      "titulo": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-12T15:16:54.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "AI fan films have none of their low-budget predecessors’ human charm",
+      "fuente": "The Verge",
+      "fecha": "2026-12-12T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Most of this year's bigger AI \"films\" like Odysseus: The Fall have just been pale imitations of studio blockbusters. They've been sloppy, but you could see how their creators were trying to mimic the look and feel of professionally produced, prestige features. But one of the…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "tambien_en": [],
+      "relevancia": 4
     },
     {
       "titulo": "VMware now requires “entitlement-verified logins” to access support articles",
