@@ -1,6 +1,26 @@
 {
   "noticias": [
     {
+      "titulo": "Opensky – Open-source alternative to OpenAI Skydive",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-16T15:19:06.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://github.com/saadkamal/opensky Comments URL: https://news.ycombinator.com/item?id=50920909 Points: 316 # Comments: 92",
+      "url": "https://github.com/saadkamal/opensky",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "México debe reformar su Constitución para aprobar la ley general de inteligencia artificial",
+      "fuente": "El Economista",
+      "fecha": "2026-12-16T14:26:41.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La reforma al artículo 73 para regular la IA en México requiere dos tercios de los votos en cada cámara del Congreso y el respaldo de al menos 17 legislaturas locales.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/mexico-debe-reformar-constitucion-aprobar-ley-general-inteligencia-artificial-20261216-849284.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
       "titulo": "AI Attack Tools are Making Margin Calls on Tech Debt",
       "fuente": "Krebs on Security",
       "fecha": "2026-12-16T03:00:29.000Z",
@@ -49,6 +69,226 @@
       "url": "https://www.eleconomista.com.mx/videos/mexico-coloca-siete-mayores-exportadores-productos-mundo-20261215-849140.html",
       "tambien_en": [],
       "relevancia": 15
+    },
+    {
+      "titulo": "Cruzan miles de paisanos por las carreteras de Tamaulipas para llegar seguros a sus hogares",
+      "fuente": "El Economista",
+      "fecha": "2026-12-16T20:55:45.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Ciudad Victoria, Tamaulipas.- Por la confianza que brinda Tamaulipas al garantizarles seguridad, asistencia y apoyo en su recorrido, el cruce entre Nuevo Laredo y Laredo, Texas, se convirtió en el primer punto de ingreso de casi seis mil heroínas y héroes paisanos procedentes…",
+      "url": "https://www.eleconomista.com.mx/politica/cruzan-miles-paisanos-carreteras-tamaulipas-llegar-seguros-hogares-20261216-849360.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Resy dining reservation service taken offline after security incident",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-16T20:46:03.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-16T20:42:34.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Italia prohíbe las redes sociales a menores de 13 años: ¿cómo funcionará la medida?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-16T20:40:31.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las medidas, incluidas en un decreto de seguridad más amplio presentado por el Gobierno de derecha de la primera ministra Giorgia Meloni, permiten a los niños de 13 y 14 años utilizar las redes sociales únicamente a través de cuentas vinculadas a las de sus padres.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/italia-prohibe-redes-sociales-menores-13-anos-funcionara-medida-20261216-849354.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-16T19:04:36.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-16T18:47:34.000Z",
+      "categoria": "ia",
+      "resumen": "US tech firms found Russian recruiters using their AI and social media tools.",
+      "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "You can talk to Muse on Meta’s AI smart glasses now",
+      "fuente": "The Verge",
+      "fecha": "2026-12-16T18:30:00.000Z",
+      "categoria": "ia",
+      "resumen": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name. Meta says you can use it on compatible glasses for things like setting a sale reminder for something you see while you're…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google scraps plan to force schools to allow AI summaries to use search",
+      "fuente": "The Verge",
+      "fecha": "2026-12-16T18:20:59.000Z",
+      "categoria": "ia",
+      "resumen": "Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC). On Wednesday, Google VP and General Manager of Education Chris Phillips wrote in a blog post that Google would soon let…",
+      "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-16T18:15:05.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A critical pre-authentication remote code execution (RCE) vulnerability hidden for 24 years in Oracle Database's default configuration could allow attackers to execute commands with system privileges. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google’s hard stance on AI search in schools just cost it $1 billion",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-16T17:49:10.000Z",
+      "categoria": "ia",
+      "resumen": "FTC gets Google to cave to parents’ demands on AI search in schools.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Más de 100 centrales eléctricas en EU para la IA contaminarían más que Alemania, según ONG",
+      "fuente": "El Economista",
+      "fecha": "2026-12-16T17:04:59.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Tendrían una capacidad de 191 gigavatios, suficiente para abastecer un año a 167 millones de hogares, más de los que hay en Estados Unidos.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/100-centrales-electricas-eu-ia-contaminarian-alemania-ong-20261216-849314.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-16T16:46:07.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "OpenAI thinks AI agents need to get simpler",
+      "fuente": "The Verge",
+      "fecha": "2026-12-16T16:33:19.000Z",
+      "categoria": "ia",
+      "resumen": "Since the hype around AI agents picked up speed, the industry has declared a loose annual theme for the tech's development: There was the year of ideation, the year of experimentation, the year of deployment, and - most recently - the year of actually becoming able to handle…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Allstate has been attacked almost continuously by AI tools",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-16T16:22:03.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.allstate.com/serviceupdate Comments URL: https://news.ycombinator.com/item?id=50921788 Points: 325 # Comments: 249",
+      "url": "https://www.allstate.com/serviceupdate",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Wall Street muestra desempeños mixtos y modera una apertura positiva",
+      "fuente": "El Economista",
+      "fecha": "2026-12-16T16:11:56.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El entusiasmo inicial por la recuperación de los valores relacionados con la IA se moderó tras la publicación de cifras preliminares de la actividad empresarial.",
+      "url": "https://www.eleconomista.com.mx/mercados/wall-street-muestra-desempenos-mixtos-modera-apertura-positiva-20261216-849299.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Gemini Titanium",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-16T16:03:28.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/ Comments URL: https://news.ycombinator.com/item?id=50921547 Points: 549 # Comments: 254",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-16T15:54:59.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/ Comments URL: https://news.ycombinator.com/item?id=50921426 Points: 458 # Comments: 185",
+      "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Bots have taken over the internet. The data confirms it",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-16T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a…",
+      "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Modernizing enterprise infrastructure for AI",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-16T13:30:00.000Z",
+      "categoria": "ia",
+      "resumen": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders are reassessing that strategy, with many seeking to keep key business-critical…",
+      "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Making data security an advantage in the AI era",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-16T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental…",
+      "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Hugging Face Memo Series",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-16T12:20:44.000Z",
+      "categoria": "ia",
+      "resumen": "Hugging Face Memo Series",
+      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-16T12:15:53.000Z",
+      "categoria": "ia",
+      "resumen": "Kansas man fighting Airbnb faces sanctions over his AI use.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence",
+      "tambien_en": [],
+      "relevancia": 5
     },
     {
       "titulo": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
@@ -139,6 +379,36 @@
       "url": "https://www.health100.com/phr_privacy_policy",
       "tambien_en": [],
       "relevancia": 5
+    },
+    {
+      "titulo": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-16T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "How Brex is testing Daybreak to speed up security reviews",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-16T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
+      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "How Deutsche Telekom turns conversation into connection",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-16T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "tambien_en": [],
+      "relevancia": 4
     },
     {
       "titulo": "OpenPilot 1.0",
