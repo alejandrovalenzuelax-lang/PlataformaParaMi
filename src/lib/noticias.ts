@@ -12,10 +12,11 @@ export type Fuente = {
   requiere_tema?: keyof typeof filtros.temas;
 };
 export type Entrada = Omit<Noticia, 'resumen'> & { descripcion: string };
+export type Imagen = NonNullable<Noticia['imagen']>;
 
 const hora = 60 * 60 * 1000;
 const palabrasVacias = new Set(['de', 'el', 'la', 'los', 'las', 'un', 'una', 'the', 'a', 'an', 'and', 'y', 'for', 'para']);
-const rastreador = /^(utm_.+|at_(campaign|medium|link_id|ptr_name|custom\d*)|fbclid|gclid|dclid|mc_cid|mc_eid|igshid)$/i;
+const rastreador = /^(utm_.+|at_(campaign|medium|link_id|ptr_name|custom\d*)|maca|fbclid|gclid|dclid|mc_cid|mc_eid|igshid)$/i;
 
 export function textoPlano(html: string) {
   // Algunos feeds escapan dos veces el CDATA y entregan "<![CDATA[…]]>" como texto.
@@ -80,6 +81,29 @@ export function esSeccionDescartada(url: string, categorias: string[], titulo: s
     || prefijoOpinion.test(titulo);
 }
 
+/** Solo `https`, sin usuario ni contraseña y sin parámetros de rastreo. */
+export function limpiarImagen(enlace: string | null | undefined, origen: string) {
+  if (!enlace) return;
+  try {
+    const url = new URL(enlace.trim(), origen);
+    if (url.protocol !== 'https:' || url.username || url.password) return;
+    url.hash = '';
+    // Solo se tocan los parámetros si hay rastreadores: los CDN de imágenes firman la consulta tal cual.
+    const rastreadores = [...url.searchParams.keys()].filter((parametro) => rastreador.test(parametro));
+    for (const parametro of rastreadores) url.searchParams.delete(parametro);
+    return url.href;
+  } catch {
+    return;
+  }
+}
+
+export function imagenDe(enlace: string | null | undefined, origen: string, alt: string | null | undefined, titulo: string, fuente: string): Imagen | undefined {
+  const url = limpiarImagen(enlace, origen);
+  if (!url) return;
+  const descripcion = recortar(textoPlano(alt ?? ''), 200);
+  return { url, alt: descripcion || `Imagen de la nota: ${titulo}`, credito: fuente };
+}
+
 function clasificar(texto: string, categoria: Noticia['categoria']): Noticia['categoria'] {
   if (categoria !== 'tecnologia') return categoria;
   if (['cve', 'ciberseguridad', 'cybersecurity', 'zero day'].some((tema) => contiene(texto, tema))) return 'ciberseguridad';
@@ -107,6 +131,8 @@ export function extraerNoticias(xml: string, fuente: Fuente, ahora: Date): Entra
     const relevancia = filtros.relevancia.filter((tema) => contiene(texto, tema)).length * 10
       + Math.floor((72 * hora - edad) / (12 * hora));
 
+    const imagen = imagenDe(item.image?.url, fuente.url, item.image?.title, titulo, fuente.nombre);
+
     return [{
       titulo,
       descripcion,
@@ -116,6 +142,7 @@ export function extraerNoticias(xml: string, fuente: Fuente, ahora: Date): Entra
       fecha: fecha.toISOString(),
       tambien_en: [],
       relevancia,
+      ...(imagen ? { imagen } : {}),
     }];
   });
 

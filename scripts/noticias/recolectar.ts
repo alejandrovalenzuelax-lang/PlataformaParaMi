@@ -6,6 +6,7 @@ import { z } from 'astro/zod';
 import { noticia } from '../../src/lib/esquemas.ts';
 import { agrupar, coinciden, extraerNoticias, ordenar } from '../../src/lib/noticias.ts';
 import type { Entrada, Fuente, Noticia } from '../../src/lib/noticias.ts';
+import { completarImagenes } from './imagen.ts';
 import { descargarTexto } from './red.ts';
 import { resumir } from './resumen.ts';
 import fuentesConfiguradas from './fuentes.json' with { type: 'json' };
@@ -84,6 +85,8 @@ async function ejecutar() {
     coinciden(nota, entrada) || nota.tambien_en.some(({ url }) => url === entrada.url)
       || entrada.tambien_en.some(({ url }) => url === nota.url),
   ));
+  // Las entradas son los mismos objetos en `nuevas` y `entradas`: la imagen llega también a las alternativas.
+  await completarImagenes(nuevas, fuentes);
   const nuevasResumidas = await resumir(nuevas, sinGuardar ? undefined : process.env.GEMINI_API_KEY);
   const alternativas = entradas.map(({ descripcion, ...entrada }) => ({ ...entrada, resumen: descripcion }));
   const noticias = agrupar([...actuales, ...nuevasResumidas, ...alternativas])

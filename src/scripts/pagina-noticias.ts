@@ -40,6 +40,7 @@ function iniciar(raiz: HTMLElement) {
     elemento.querySelector('[data-resumen-noticia]')!.textContent = noticia.resumen;
     elemento.querySelector('[data-meta-noticia]')!.textContent = `${noticia.fuente} · ${fechaLocal.format(new Date(noticia.fecha))}`;
     prepararEnlace(leer, noticia.url);
+    mostrarImagen(elemento, noticia.imagen);
 
     if (noticia.tambien_en.length) {
       const mas = elemento.querySelector<HTMLElement>('[data-mas-noticia]')!;
@@ -143,6 +144,24 @@ function iniciar(raiz: HTMLElement) {
   dibujar();
   void cargarGuardadas();
   window.addEventListener('pageshow', ({ persisted }) => { if (persisted) void cargarGuardadas(); });
+}
+
+/** La imagen se pide a su origen (no se copia al sitio). Si no carga, la tarjeta queda sin ella. */
+function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen']) {
+  const figura = elemento.querySelector<HTMLElement>('[data-figura-noticia]')!;
+  if (!imagen) return figura.remove();
+  try {
+    const origen = new URL(imagen.url);
+    if (origen.protocol !== 'https:' || origen.username || origen.password) return figura.remove();
+    const foto = figura.querySelector<HTMLImageElement>('[data-imagen-noticia]')!;
+    foto.addEventListener('error', () => figura.remove(), { once: true });
+    foto.alt = imagen.alt;
+    foto.src = origen.href;
+    figura.querySelector('[data-credito-noticia]')!.textContent = imagen.credito;
+    figura.hidden = false;
+  } catch {
+    figura.remove();
+  }
 }
 
 function prepararEnlace(enlace: HTMLAnchorElement, url: string) {
