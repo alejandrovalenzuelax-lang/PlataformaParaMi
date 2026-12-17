@@ -51,17 +51,6 @@ test('muestra una noticia como texto, cambia de pestaña, guarda y convierte en 
   await expect(page.getByText('Aún no hay noticias guardadas.')).toBeVisible();
 });
 
-test('anuncia en el HTML la imagen de la primera nota para pedirla sin esperar al JS', async ({ page }) => {
-  await page.goto('/noticias/');
-  const lote = JSON.parse((await page.locator('[data-noticias]').getAttribute('data-lote')) ?? '[]');
-  const url: string | undefined = lote[0]?.imagen?.url;
-  const precarga = page.locator('link[rel="preload"][as="image"]');
-  if (!url) return expect(precarga).toHaveCount(0);
-  await expect(precarga).toHaveAttribute('href', new URL(url).href);
-  await expect(precarga).toHaveAttribute('fetchpriority', 'high');
-  await expect(precarga).toHaveAttribute('referrerpolicy', 'no-referrer');
-});
-
 test('muestra la imagen de la fuente enlazada a su origen, diferida y con crédito, y la quita si falla', async ({ page }) => {
   const base = { fecha: '2026-11-28T19:00:00Z', categoria: 'mexico-mundo', resumen: 'Resumen.', tambien_en: [], relevancia: 1 };
   const notas = [

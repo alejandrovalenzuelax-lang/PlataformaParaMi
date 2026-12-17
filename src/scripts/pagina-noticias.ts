@@ -49,12 +49,15 @@ function iniciar(raiz: HTMLElement) {
 
   // Se dibujan por tandas: armar las 150 tarjetas de golpe retrasaba la primera pintura
   // y la imagen principal (Lighthouse móvil). El resto llega con "Mostrar más noticias".
+  // Al abrir la página se pintan primero 6 y la tanda se completa cuando terminó de cargar.
   const porTanda = 12;
+  const primeraPintura = 6;
+  const refrescos = new WeakMap<Element, () => void>();
   let noticias: Noticia[] = [];
   let mostradas = 0;
 
-  function mostrarTanda() {
-    const tanda = noticias.slice(mostradas, mostradas + porTanda);
+  function mostrarTanda(cuantas = porTanda) {
+    const tanda = noticias.slice(mostradas, mostradas + cuantas);
     lista.append(...tanda.map((noticia, indice) => tarjeta(noticia, mostradas === 0 && indice === 0)));
     mostradas += tanda.length;
     const faltan = noticias.length - mostradas;
@@ -62,13 +65,13 @@ function iniciar(raiz: HTMLElement) {
     mas.textContent = `Mostrar más noticias (${faltan} restantes)`;
   }
 
-  function dibujar() {
+  function dibujar(cuantas = porTanda) {
     noticias = actual === 'guardadas' ? [...guardadas.values()].sort((a, b) => b.fecha.localeCompare(a.fecha))
       : actual === 'todas' ? lote : lote.filter(({ categoria }) => categoria === actual);
     porCargar?.disconnect();
     lista.replaceChildren();
     mostradas = 0;
-    mostrarTanda();
+    mostrarTanda(cuantas);
     if (actual === 'guardadas' && !disponible) mensaje.textContent = 'No se pudieron abrir las noticias guardadas.';
     else if (actual !== 'guardadas' && raiz.dataset.errorCarga === 'si') mensaje.textContent = 'No se pudo cargar el lote de noticias.';
     else if (noticias.length > 0) mensaje.textContent = '';
@@ -154,6 +157,7 @@ function iniciar(raiz: HTMLElement) {
     });
 
     actualizarBotones();
+    refrescos.set(elemento, actualizarBotones);
     return elemento;
   }
 
@@ -191,10 +195,18 @@ function iniciar(raiz: HTMLElement) {
     } catch {
       disponible = false;
     }
-    dibujar();
+    // Fuera de "Guardadas" basta con actualizar los botones: volver a dibujar duplicaría el trabajo.
+    if (actual === 'guardadas') dibujar(Math.max(mostradas, porTanda));
+    else for (const elemento of lista.children) refrescos.get(elemento)?.();
   }
 
-  dibujar();
+  function completarTanda() {
+    if (mostradas < porTanda) mostrarTanda(porTanda - mostradas);
+  }
+
+  dibujar(primeraPintura);
+  if (document.readyState === 'complete') completarTanda();
+  else window.addEventListener('load', completarTanda, { once: true });
   void cargarGuardadas();
   window.addEventListener('pageshow', ({ persisted }) => { if (persisted) void cargarGuardadas(); });
 }
