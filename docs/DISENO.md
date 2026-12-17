@@ -501,6 +501,17 @@ Extiende el cuidado de lectura larga al marco común y a los controles compartid
 - **Carrera (`/carrera/`):** atajos `.chip` por bloque, tarjetas unificadas para bases transversales, temarios propuestos, materias aprobadas y notas.
 - **Glosario (`/glosario/`):** filtros con `.campo` y `.etiqueta-campo`, índice alfabético en `.chip` monoespaciados, tarjetas con insignia de grupo y estado vacío `.estado-vacio`.
 
+---
+
+## Cursos, Apuntes, Buscar, Ajustes y Sin conexión (G-41 · PR 5/6 · diciembre 2026)
+
+- **Cursos y becas (`/cursos/`):** filtros en `.tarjeta` con `.campo` y `.etiqueta-campo`; tarjetas de catálogo con insignia de tipo, fecha de cierre en `--color-aviso` y fecha de comprobación discreta al pie.
+- **Apuntes (`/apuntes/`) y Buscar (`/buscar/`):** formularios unificados en `.tarjeta` con `.campo`, `.btn-primario` / `.btn-secundario` y conteos en `tabular-nums`.
+- **Ajustes (`/ajustes/`):** secciones en `.tarjeta`, selectores táctiles de `Tema` y `Tamaño de letra` en rejilla adaptable (con vista previa real del tamaño), respaldo con `.btn-primario` / `.btn-secundario` y borrado con `.btn-peligro`.
+- **Sin conexión (`/sin-conexion/`):** usa el componente compartido `<EstadoVacio />`.
+- **Alcance con G-46:** `/noticias` se deja intacto para el PR de contraste e imágenes (G-46) del chat de contenido.
+
+
 
 
 
