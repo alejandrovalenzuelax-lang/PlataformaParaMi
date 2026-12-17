@@ -239,6 +239,20 @@
     }
   }
 
+  /* --- Contención segura para islas interactivas --- */
+  astro-island {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  astro-island select,
+  astro-island input:not([type="checkbox"]):not([type="radio"]),
+  astro-island textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .btn:active:not(:disabled),
     .chip:active,
