@@ -136,8 +136,8 @@ export function PeticionHttp() {
       </div>
 
       {/* Detalle de petición y respuesta */}
-      <div className="grid gap-3 md:grid-cols-2">
-        <div className={`rounded-lg border p-3 font-mono text-xs ${pasoIdx <= 2 ? 'border-acento bg-fondo' : 'border-borde bg-superficie'}`}>
+      <div className="grid min-w-0 gap-3 md:grid-cols-2">
+        <div className={`min-w-0 rounded-lg border p-3 font-mono text-xs ${pasoIdx <= 2 ? 'border-acento bg-fondo' : 'border-borde bg-superficie'}`}>
           <div className="mb-1.5 font-sans font-semibold text-texto">Petición (Request)</div>
           <div className="font-semibold text-acento">
             {escenario.metodo} {escenario.ruta} HTTP/2
@@ -146,13 +146,13 @@ export function PeticionHttp() {
             <div key={h} className="text-secundario">{h}</div>
           ))}
           {escenario.cuerpoPeticion && (
-            <pre className="mt-2 overflow-x-auto rounded-control border border-borde bg-superficie p-2 text-[11px] text-texto">
+            <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-control border border-borde bg-superficie p-2 text-xs text-texto">
               {escenario.cuerpoPeticion}
             </pre>
           )}
         </div>
 
-        <div className={`rounded-lg border p-3 font-mono text-xs ${pasoIdx >= 4 ? 'border-acento bg-fondo' : 'border-borde bg-superficie'}`}>
+        <div className={`min-w-0 rounded-lg border p-3 font-mono text-xs ${pasoIdx >= 4 ? 'border-acento bg-fondo' : 'border-borde bg-superficie'}`}>
           <div className="mb-1.5 font-sans font-semibold text-texto">Respuesta (Response)</div>
           <div className={escenario.codigo < 400 ? 'font-semibold text-acento' : 'font-semibold text-texto underline'}>
             HTTP/2 {escenario.estadoTexto}
@@ -160,7 +160,7 @@ export function PeticionHttp() {
           {escenario.encabezadosRespuesta.map((h) => (
             <div key={h} className="text-secundario">{h}</div>
           ))}
-          <pre className="mt-2 overflow-x-auto rounded-control border border-borde bg-superficie p-2 text-[11px] text-texto">
+          <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-control border border-borde bg-superficie p-2 text-xs text-texto">
             {escenario.cuerpoRespuesta}
           </pre>
         </div>
