@@ -63,6 +63,10 @@ test('muestra la imagen de la fuente enlazada a su origen, diferida y con crédi
       imagen: { url: 'https://imagenes.example/rota.png', alt: 'Imagen rota', credito: 'Diario B' },
     },
     { ...base, titulo: 'Nota sin imagen', fuente: 'Diario C', url: 'https://example.com/c' },
+    {
+      ...base, titulo: 'Nota con imagen más abajo', fuente: 'Diario D', url: 'https://example.com/d',
+      imagen: { url: 'https://imagenes.example/abajo.png', alt: 'Plaza principal', credito: 'Diario D' },
+    },
   ];
   const datos = JSON.stringify(notas).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -82,14 +86,17 @@ test('muestra la imagen de la fuente enlazada a su origen, diferida y con crédi
   const foto = page.getByRole('img', { name: 'Fachada del Senado' });
   await expect(foto).toBeVisible();
   await expect(foto).toHaveAttribute('src', 'https://imagenes.example/foto.png');
-  await expect(foto).toHaveAttribute('loading', 'lazy');
+  // La primera imagen está en la primera pantalla: se pide ya y con prioridad; las demás, diferidas.
+  await expect(foto).toHaveAttribute('loading', 'eager');
+  await expect(foto).toHaveAttribute('fetchpriority', 'high');
+  await expect(page.getByRole('img', { name: 'Plaza principal' })).toHaveAttribute('loading', 'lazy');
   await expect(foto).toHaveAttribute('width', '640');
   await expect(foto).toHaveAttribute('height', '360');
   await expect(foto).toHaveAttribute('referrerpolicy', 'no-referrer');
   await expect(page.getByText('Imagen: Diario A')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Imagen rota' })).toHaveCount(0);
   await expect(page.getByText('Imagen: Diario B')).toHaveCount(0);
-  await expect(page.locator('[data-figura-noticia]')).toHaveCount(1);
+  await expect(page.locator('[data-figura-noticia]')).toHaveCount(2);
   expect(pedidas.every(({ referer }) => !referer)).toBe(true);
   const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
   expect(csp).toMatch(/img-src 'self' https:/);
@@ -164,4 +171,31 @@ test('muestra el contraste de fuentes con etiqueta neutra, secciones atribuidas,
   await page.getByRole('tab', { name: 'México y mundo' }).click();
   await expect(page.getByRole('heading', { name: 'Sismo en Oaxaca' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Becas de la UNAM' })).toHaveCount(0);
+});
+
+test('dibuja las noticias por tandas de 12 y muestra más con el botón', async ({ page }) => {
+  const notas = Array.from({ length: 30 }, (_, indice) => ({
+    titulo: `Noticia ${indice + 1}`, fuente: 'Diario', fecha: '2026-11-28T19:00:00Z', categoria: 'ia',
+    resumen: 'Resumen.', url: `https://example.com/${indice + 1}`, tambien_en: [], relevancia: 1,
+  }));
+  const datos = JSON.stringify(notas).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  await page.route('**/noticias/', async (ruta) => {
+    const respuesta = await ruta.fetch();
+    const html = (await respuesta.text()).replace(/data-lote="[^"]*"/, `data-lote="${datos}"`);
+    await ruta.fulfill({ response: respuesta, body: html });
+  });
+
+  await page.goto('/noticias/');
+  const tarjetas = page.locator('[data-tarjetas-noticias] > li');
+  await expect(tarjetas).toHaveCount(12);
+  const mas = page.getByRole('button', { name: 'Mostrar más noticias (18 restantes)' });
+  await mas.click();
+  await expect(tarjetas).toHaveCount(24);
+  await expect(page.getByRole('link', { name: 'Leer en la fuente' }).nth(12)).toBeFocused();
+  await page.getByRole('button', { name: 'Mostrar más noticias (6 restantes)' }).click();
+  await expect(tarjetas).toHaveCount(30);
+  await expect(page.locator('[data-mas-noticias]')).toBeHidden();
+
+  await page.getByRole('tab', { name: 'IA', exact: true }).click();
+  await expect(tarjetas).toHaveCount(12);
 });

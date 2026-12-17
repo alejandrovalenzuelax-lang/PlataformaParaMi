@@ -20,6 +20,13 @@ function iniciar(raiz: HTMLElement) {
   const mensaje = raiz.querySelector<HTMLElement>('[data-mensaje-noticias]')!;
   const lista = raiz.querySelector<HTMLUListElement>('[data-tarjetas-noticias]')!;
   const plantilla = raiz.querySelector<HTMLTemplateElement>('[data-tarjeta-noticia]')!;
+  const mas = raiz.querySelector<HTMLButtonElement>('[data-mas-noticias]')!;
+  mas.addEventListener('click', () => {
+    const primera = mostradas;
+    mostrarTanda();
+    // El foco pasa a la primera tarjeta nueva para seguir leyendo con teclado.
+    lista.children[primera]?.querySelector<HTMLElement>('a, button')?.focus();
+  });
   const lote: Noticia[] = JSON.parse(raiz.dataset.lote ?? '[]');
   const categorias: Record<string, string> = JSON.parse(raiz.dataset.categorias ?? '{}');
   let guardadas = new Map<string, Noticia>();
@@ -27,10 +34,27 @@ function iniciar(raiz: HTMLElement) {
   let disponible = true;
   let actual = 'todas';
 
+  // Se dibujan por tandas: armar las 150 tarjetas de golpe retrasaba la primera pintura
+  // y la imagen principal (Lighthouse móvil). El resto llega con "Mostrar más noticias".
+  const porTanda = 12;
+  let noticias: Noticia[] = [];
+  let mostradas = 0;
+
+  function mostrarTanda() {
+    const tanda = noticias.slice(mostradas, mostradas + porTanda);
+    lista.append(...tanda.map((noticia, indice) => tarjeta(noticia, mostradas === 0 && indice === 0)));
+    mostradas += tanda.length;
+    const faltan = noticias.length - mostradas;
+    mas.hidden = faltan <= 0;
+    mas.textContent = `Mostrar más noticias (${faltan} restantes)`;
+  }
+
   function dibujar() {
-    const noticias = actual === 'guardadas' ? [...guardadas.values()].sort((a, b) => b.fecha.localeCompare(a.fecha))
+    noticias = actual === 'guardadas' ? [...guardadas.values()].sort((a, b) => b.fecha.localeCompare(a.fecha))
       : actual === 'todas' ? lote : lote.filter(({ categoria }) => categoria === actual);
-    lista.replaceChildren(...noticias.map(tarjeta));
+    lista.replaceChildren();
+    mostradas = 0;
+    mostrarTanda();
     if (actual === 'guardadas' && !disponible) mensaje.textContent = 'No se pudieron abrir las noticias guardadas.';
     else if (actual !== 'guardadas' && raiz.dataset.errorCarga === 'si') mensaje.textContent = 'No se pudo cargar el lote de noticias.';
     else if (noticias.length > 0) mensaje.textContent = '';
@@ -38,7 +62,7 @@ function iniciar(raiz: HTMLElement) {
       : actual === 'todas' ? 'Aún no hay noticias.' : 'Aún no hay noticias en esta categoría.';
   }
 
-  function tarjeta(noticia: Noticia) {
+  function tarjeta(noticia: Noticia, prioritaria = false) {
     const elemento = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement;
     const estado = elemento.querySelector<HTMLElement>('[data-estado-noticia]')!;
     const leer = elemento.querySelector<HTMLAnchorElement>('[data-fuente-noticia]')!;
@@ -53,7 +77,7 @@ function iniciar(raiz: HTMLElement) {
       fechaLocal.format(new Date(noticia.fecha)),
     ].filter(Boolean).join(' · ');
     prepararEnlace(leer, noticia.url);
-    mostrarImagen(elemento, noticia.imagen);
+    mostrarImagen(elemento, noticia.imagen, prioritaria);
 
     if (noticia.contraste) {
       mostrarContraste(elemento, noticia.contraste);
@@ -232,7 +256,7 @@ function mostrarContraste(elemento: HTMLElement, contraste: Contraste) {
 }
 
 /** La imagen se pide a su origen (no se copia al sitio). Si no carga, la tarjeta queda sin ella. */
-function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen']) {
+function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen'], prioritaria: boolean) {
   const figura = elemento.querySelector<HTMLElement>('[data-figura-noticia]')!;
   if (!imagen) return figura.remove();
   try {
@@ -241,6 +265,11 @@ function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen']) {
     const foto = figura.querySelector<HTMLImageElement>('[data-imagen-noticia]')!;
     foto.addEventListener('error', () => figura.remove(), { once: true });
     foto.alt = imagen.alt;
+    // La de la primera tarjeta queda en la primera pantalla: se pide ya y con prioridad.
+    if (prioritaria) {
+      foto.loading = 'eager';
+      foto.fetchPriority = 'high';
+    }
     foto.src = origen.href;
     figura.querySelector('[data-credito-noticia]')!.textContent = imagen.credito;
     figura.hidden = false;
