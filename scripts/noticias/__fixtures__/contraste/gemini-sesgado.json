@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "estado": "coinciden",
+    "se_sabe": [
+      { "texto": "Banxico admitió que la economía va mal y tomó una decisión histórica.", "fuentes": ["Diario A"] }
+    ],
+    "difieren": [],
+    "sin_confirmar": [],
+    "para_pensar": ["¿No es evidente que el recorte fue un error?"]
+  },
+  {
+    "id": 1,
+    "estado": "coinciden",
+    "se_sabe": [
+      { "texto": "Hubo un sismo en Oaxaca.", "fuentes": ["Diario A", "Diario B"] }
+    ],
+    "difieren": [
+      {
+        "tema": "Daños",
+        "versiones": [
+          { "fuente": "Diario A", "dice": "Sin daños." },
+          { "fuente": "Diario B", "dice": "Vecinos de Juchitán reportaron grietas en al menos 12 viviendas, según testimonios recogidos durante la mañana por el equipo del diario en varias colonias." }
+        ]
+      }
+    ],
+    "sin_confirmar": [],
+    "para_pensar": ["¿Qué dato faltaría para decidir?"]
+  }
+]
