@@ -240,7 +240,8 @@ Sirve para escanear rápido sin caer en clickbait ni leer muros de texto. Priori
 ```
 
 - **Reglas de la tarjeta de noticia:**
-  - **Sin miniaturas clickbait:** las noticias se muestran sin imágenes externas de feeds (evita carga pesada, enlaces rotos y ruido visual).
+  - **Imagen de la propia fuente (G-45/G-46):** solo la que publica la fuente en su feed u `og:image`, enlazada a su origen (no se copia), en 16:9 con `width`/`height` fijos, `loading="lazy"` y crédito visible ("Imagen: <fuente>"). Si falla, la tarjeta queda sin imagen. Nada de imágenes de banco ni miniaturas armadas por nosotros.
+  - **Contraste de fuentes (G-46):** etiqueta de estado (`Las fuentes coinciden`, `difieren`, `se contradicen`, `Una sola fuente`) con **el mismo estilo neutro para todos** (borde `--color-borde-fuerte`, texto `--color-secundario`): ningún estado lleva color de éxito, aviso o error, porque no se juzga. Secciones "Qué se sabe", "En qué difieren" (versiones en columnas iguales), "Qué no está confirmado", "Cómo lo cuenta cada fuente" y "Para pensar" plegable (`<details>`), con la tipografía de `.prosa`.
   - **Texto plano garantizado:** título y resumen nunca interpretan HTML del feed.
   - **Botones de acción:** `Guardar` alterna estado con `aria-pressed="true"` (relleno `--color-acento-suave`, texto `--color-acento`); `Leer en la fuente` abre en pestaña nueva con `rel="noopener noreferrer"` y lleva el ícono `↗` solo para indicar enlace externo.
 
