@@ -16,7 +16,7 @@ if (!['https:', 'http:'].includes(new URL(url).protocol)) {
 const detalles = [tipo, proveedor, gratis ? 'Gratis' : 'De pago', certificado === 'sin certificado' ? 'Sin certificado' : `Certificado ${certificado}`, duracion, idioma];
 ---
 
-<div class="my-4 rounded-control border border-borde bg-superficie p-4">
-  <a href={url} rel="noopener noreferrer" class="font-semibold text-acento underline underline-offset-4"><slot /></a>
-  <p class="mt-1 text-sm text-secundario">{detalles.filter(Boolean).join(' · ')}</p>
+<div class="tarjeta my-4">
+  <a href={url} rel="noopener noreferrer" class="enlace font-semibold"><slot /></a>
+  <p class="mt-1.5 text-sm text-secundario">{detalles.filter(Boolean).join(' · ')}</p>
 </div>

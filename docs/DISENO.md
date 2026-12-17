@@ -471,3 +471,15 @@ Extiende el cuidado de lectura larga al marco común y a los controles compartid
 - **Sistema de controles en `src/estilos/ui.css`:** clases semánticas reutilizables en `@layer components` (`.btn`, `.btn-primario`, `.btn-secundario`, `.btn-fantasma`, `.btn-peligro`, `.enlace`, `.campo`, `.etiqueta-campo`, `.ayuda-campo`, `.tarjeta`, `.tarjeta-interactiva`, `.insignia`, `.chip`, `.estado-vacio`) y el componente `<EstadoVacio />`. Todo medido en `rem`/`em` para escalar con el tamaño de letra de Ajustes.
 - **Microinteracciones sobrias:** respuesta táctil `:active { transform: scale(0.97) }` con curva `cubic-bezier(0.23, 1, 0.32, 1)` (`--curva-salida-rapida`), elevación `-2 px` en `.tarjeta-interactiva` solo bajo `@media (hover: hover) and (pointer: fine)` y desactivada con `prefers-reduced-motion` o `[data-reducir-movimiento="true"]`. Solo se animan `transform` y `opacity`.
 
+---
+
+## Página de lección (G-41 · PR 2/6 · diciembre 2026)
+
+- **Columna de lectura intacta (`68ch`):** la rejilla de escritorio (`lg:grid-cols-[minmax(0,var(--medida-lectura))_16.5rem]`) reserva siempre el ancho completo `--medida-lectura` para el artículo; el panel lateral solo sostiene el índice **Contenido** (`lg:sticky lg:top-24`), con un enlace rápido a los apuntes.
+- **Índice "Contenido" plegable en móvil y fijo en escritorio:** usa un único `<nav aria-label="Contenido de la lección">` con `<details>` cerrado por defecto en `< 1024 px` para que el texto empiece arriba del pliegue, y abierto automáticamente en escritorio mediante `matchMedia('(min-width: 64rem)')`.
+- **Panel de Apuntes sin robar ancho:** `<Anotaciones />` vive debajo de la lección (tras `Fuentes` y `Anterior / Siguiente`), conservando el ancho de lectura intacto en escritorio y evitando saturar el inicio en celular. La barra flotante de selección (`Subrayar` / `Nota`) se posiciona en `bottom-20 md:bottom-5` sobre la barra móvil y usa primitivas `.btn`.
+- **Barra de avance discreta:** `<progress>` estilizado a `0.25rem` (4 px) de altura fijo bajo el encabezado con etiqueta `sr-only` ("Avance de lectura") para mantener accesibilidad y liberar ~50 px de altura útil.
+- **Objetivos, Fuentes y navegación contigua:** `Objetivos` y `Fuentes` adoptan el tamaño e interlineado de `.prosa`; al pie de cada lección (materias y ruta) se muestra navegación `← Anterior` y `Siguiente →` en tarjetas interactivas.
+- **Bloques de lección unificados:** `<Clave>`, `<Cuidado>` (con `--color-aviso` y `--color-aviso-suave`), `<Pregunta>`, `<Tarjetas>`, `<Recurso>` y `<Video>` reutilizan `.tarjeta`, `.btn` y `.enlace`.
+
+
