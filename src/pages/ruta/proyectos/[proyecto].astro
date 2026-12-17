@@ -31,56 +31,61 @@ const { proyecto, previas } = Astro.props;
 ---
 
 <Base titulo={`Proyecto · ${proyecto.titulo}`}>
-  <p class="text-sm text-secundario">Etapa {proyecto.etapa} · Une: {proyecto.une}</p>
-  <p class="mt-2">
-    <a href="/ruta/#proyectos-puente" class="text-sm text-acento underline underline-offset-4">Volver a proyectos puente</a>
-  </p>
+  <div class="max-w-lectura">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borde pb-4">
+      <a href="/ruta/#proyectos-puente" class="enlace inline-flex min-h-toque items-center gap-1 text-sm font-medium">
+        <span aria-hidden="true">←</span>
+        <span>Volver a proyectos puente</span>
+      </a>
+      <span class="insignia">Etapa {proyecto.etapa} · {proyecto.une}</span>
+    </div>
 
-  <div class="mt-6 grid max-w-lectura gap-6">
-    <section class="rounded-control border border-borde bg-superficie p-5" aria-labelledby="objetivo">
-      <h2 id="objetivo" class="text-xl font-semibold">Objetivo</h2>
-      <p class="mt-2">{proyecto.objetivo}</p>
-    </section>
+    <div class="mt-6 grid gap-6">
+      <section class="tarjeta" aria-labelledby="objetivo">
+        <h2 id="objetivo" class="text-lg font-semibold text-texto">Objetivo</h2>
+        <p class="mt-2 leading-relaxed text-texto">{proyecto.objetivo}</p>
+      </section>
 
-    <section class="rounded-control border border-borde bg-superficie p-5" aria-labelledby="lecciones-previas">
-      <h2 id="lecciones-previas" class="text-xl font-semibold">Lecciones previas recomendadas</h2>
-      <ul class="mt-2 list-disc space-y-1 ps-5">
-        {previas.map((item) => (
-          <li>
-            <a href={item.href} class="font-medium text-acento underline underline-offset-4">{item.titulo}</a>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <section class="tarjeta" aria-labelledby="lecciones-previas">
+        <h2 id="lecciones-previas" class="text-lg font-semibold text-texto">Lecciones previas recomendadas</h2>
+        <ul class="mt-2.5 list-disc space-y-1.5 ps-5">
+          {previas.map((item) => (
+            <li>
+              <a href={item.href} class="enlace font-medium">{item.titulo}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-    <section class="rounded-control border border-borde bg-superficie p-5" aria-labelledby="requisitos">
-      <h2 id="requisitos" class="text-xl font-semibold">Requisitos</h2>
-      <ul class="mt-2 list-disc space-y-1 ps-5 text-sm">
-        {proyecto.requisitos.map((req) => <li>{req}</li>)}
-      </ul>
-    </section>
+      <section class="tarjeta" aria-labelledby="requisitos">
+        <h2 id="requisitos" class="text-lg font-semibold text-texto">Requisitos</h2>
+        <ul class="mt-2.5 list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-texto">
+          {proyecto.requisitos.map((req) => <li>{req}</li>)}
+        </ul>
+      </section>
 
-    <ListaProyecto client:load proyecto={proyecto} />
+      <ListaProyecto client:load proyecto={proyecto} />
 
-    <section class="rounded-control border border-borde bg-superficie p-5" aria-labelledby="criterios-terminado">
-      <h2 id="criterios-terminado" class="text-xl font-semibold">Criterios de «terminado»</h2>
-      <ul class="mt-2 list-disc space-y-1 ps-5 text-sm">
-        {proyecto.criteriosTerminado.map((criterio) => <li>{criterio}</li>)}
-      </ul>
-    </section>
+      <section class="tarjeta" aria-labelledby="criterios-terminado">
+        <h2 id="criterios-terminado" class="text-lg font-semibold text-texto">Criterios de «terminado»</h2>
+        <ul class="mt-2.5 list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-texto">
+          {proyecto.criteriosTerminado.map((criterio) => <li>{criterio}</li>)}
+        </ul>
+      </section>
 
-    <section class="rounded-control border border-borde bg-superficie p-5" aria-labelledby="recursos">
-      <h2 id="recursos" class="text-xl font-semibold">Recursos comprobados</h2>
-      <ul class="mt-3 divide-y divide-borde border-y border-borde">
-        {proyecto.recursos.map((recurso) => (
-          <li class="py-3">
-            <a href={recurso.url} rel="noopener noreferrer" class="font-medium text-acento underline underline-offset-4">
-              {recurso.titulo}
-            </a>
-            <p class="mt-1 text-sm text-secundario">{recurso.nota}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <section class="tarjeta" aria-labelledby="recursos">
+        <h2 id="recursos" class="text-lg font-semibold text-texto">Recursos comprobados</h2>
+        <ul class="mt-3 divide-y divide-borde border-y border-borde">
+          {proyecto.recursos.map((recurso) => (
+            <li class="py-3">
+              <a href={recurso.url} rel="noopener noreferrer" class="enlace font-medium">
+                {recurso.titulo}
+              </a>
+              <p class="mt-1 text-sm text-secundario">{recurso.nota}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </div>
 </Base>

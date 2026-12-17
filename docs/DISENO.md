@@ -482,4 +482,14 @@ Extiende el cuidado de lectura larga al marco común y a los controles compartid
 - **Objetivos, Fuentes y navegación contigua:** `Objetivos` y `Fuentes` adoptan el tamaño e interlineado de `.prosa`; al pie de cada lección (materias y ruta) se muestra navegación `← Anterior` y `Siguiente →` en tarjetas interactivas.
 - **Bloques de lección unificados:** `<Clave>`, `<Cuidado>` (con `--color-aviso` y `--color-aviso-suave`), `<Pregunta>`, `<Tarjetas>`, `<Recurso>` y `<Video>` reutilizan `.tarjeta`, `.btn` y `.enlace`.
 
+---
+
+## Inicio, Materias, índice de materia y Ruta (G-41 · PR 3/6 · diciembre 2026)
+
+- **Inicio (`/`) legible en 5 segundos sin parecer tablero SaaS:** franja superior `Hoy te toca` con borde cobalto a la izquierda destacando la siguiente lección, las tarjetas de hoy y la racha sin tarjetas KPI decorativas; `Tu avance` pasa de una columna vertical larga a una rejilla compacta de 2–3 columnas con barras finas (`0.375rem`) y números tabulares (`tabular-nums`); `Noticias del día` y `Cursos que cierran pronto` se ordenan en una rejilla 2:1 en escritorio.
+- **Catálogo de Materias (`/materias/`):** atajos por bloque en `.chip` arriba, botón hacia `/carrera/` y tarjetas `.tarjeta-interactiva` en rejilla adaptable (1/2/3 columnas) mostrando la clave en `IBM Plex Mono` encima del nombre de cada materia.
+- **Índice de materia (`/materias/<clave>/`):** barra superior con regreso a Materias, insignias de clave y conteo de lecciones, y accesos directos a `Repasar tarjetas` y `Practicar examen`; las lecciones aparecen como tarjetas numeradas con su `Avance: N %` en insignia monoespaciada y el temario en una tarjeta ordenada.
+- **Ruta (`/ruta/` y `/ruta/proyectos/<proyecto>/`):** barra superior de `.chip` para saltar a cada camino y a `Proyectos puente`; etapas claras con tarjetas de lección interactivas o en estado `Próximamente`, y proyectos puente en rejilla de 2 columnas.
+
+
 
