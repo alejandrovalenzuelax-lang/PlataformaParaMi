@@ -71,6 +71,96 @@
       "relevancia": 15
     },
     {
+      "titulo": "El territorio que ocupa la nube",
+      "fuente": "El Economista",
+      "fecha": "2026-12-17T05:33:21.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La nube y todo lo que cabe en ella: fotos, chats, transacciones, películas y ahora también todo lo que consultamos con nuestra IA de confianza. Decimos “nube” y pensamos en una extensión del mundo, un lugar sin coordenadas, ajeno a las limitaciones físicas. Pero la nube no…",
+      "url": "https://www.eleconomista.com.mx/opinion/territorio-ocupa-nube-20261216-849456.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "OpenAI evalúa salir a Bolsa en la primavera del 2027",
+      "fuente": "El Economista",
+      "fecha": "2026-12-17T03:09:24.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Ejecutivos de Open AI han discutido hacer pública la solicitud de salida a Bolsa de la empresa a finales de febrero, lo que podría preparar el terreno para una oferta en primavera, según The Information.",
+      "url": "https://www.eleconomista.com.mx/mercados/openai-evalua-salir-bolsa-primavera-20261216-849427.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Producción manufacturera de EU cayó en noviembre",
+      "fuente": "El Economista",
+      "fecha": "2026-12-17T02:49:57.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El sector manufacturero, que representa alrededor del 9.7% de la economía, se ha visto impulsado por las inversiones relacionadas con la IA.",
+      "url": "https://www.eleconomista.com.mx/empresas/produccion-manufacturera-eu-cayo-noviembre-20261216-849436.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "2027: quince predicciones de IA que todo consejo debería leer",
+      "fuente": "El Economista",
+      "fecha": "2026-12-17T02:24:43.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En diciembre, los laboratorios, los inversionistas y los analistas publicaron sus apuestas para 2027. Revisé decenas de pronósticos, de PwC y Andreessen Horowitz al reporte State of AI, y los ordené por una sola pregunta: ¿cuál cambia más el trabajo de una empresa, de sus…",
+      "url": "https://www.eleconomista.com.mx/opinion/2027-quince-predicciones-ia-consejo-deberia-leer-20261216-849414.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "US Justice Department confirms cyberattack amid AI hacking wave",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-17T01:34:34.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-16T23:44:46.000Z",
+      "categoria": "ia",
+      "resumen": "According to the Canadian Civil Liberties Association, the bill lets the government order any digital service–your messaging apps, smart home devices, your laptop or your phone–to build surveillance tools into their products without judicial authorization, and companies could…",
+      "url": "https://news.ycombinator.com/item?id=50927980",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Herbalife apuesta por talento tecnológico en Jalisco",
+      "fuente": "El Economista",
+      "fecha": "2026-12-16T22:46:46.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La compañía emplea a más de 1,700 personas en el estado; desde Guadalajara desarrolla software para sus operaciones en más de 90 países y centraliza servicios de atención telefónica, contabilidad y nómina.",
+      "url": "https://www.eleconomista.com.mx/estados/herbalife-apuesta-talento-tecnologico-jalisco-20261216-849378.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-16T22:32:21.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Hostelworld data breach exposes guest bookings, contact details",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-16T21:37:40.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
       "titulo": "Cruzan miles de paisanos por las carreteras de Tamaulipas para llegar seguros a sus hogares",
       "fuente": "El Economista",
       "fecha": "2026-12-16T20:55:45.000Z",
@@ -127,6 +217,16 @@
       "categoria": "ia",
       "resumen": "US tech firms found Russian recruiters using their AI and social media tools.",
       "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-16T18:45:47.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://redis.io/blog/security-incident-redis-development-systems-122026/ Comments URL: https://news.ycombinator.com/item?id=50923985 Points: 317 # Comments: 81",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026",
       "tambien_en": [],
       "relevancia": 5
     },
@@ -379,6 +479,16 @@
       "url": "https://www.health100.com/phr_privacy_policy",
       "tambien_en": [],
       "relevancia": 5
+    },
+    {
+      "titulo": "AI undermines decades of research on effective problem solving",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-16T16:23:17.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.fast.ai/posts/2026-12-09-problem-finding/ Comments URL: https://news.ycombinator.com/item?id=50921804 Points: 435 # Comments: 193",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding",
+      "tambien_en": [],
+      "relevancia": 4
     },
     {
       "titulo": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
