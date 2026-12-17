@@ -15,4 +15,7 @@ exclude = [
   # INDAUTOR corta las conexiones automáticas ("Connection reset by peer"),
   # aunque el sitio abre bien en el navegador. Se revisa a mano.
   '^https?://(www\.)?indautor\.gob\.mx',
+  # unicode.org (detrás de Cloudflare) responde 409 a las IP de GitHub Actions,
+  # aunque desde un navegador o una conexión doméstica responde 200.
+  '^https?://(www\.)?unicode\.org',
 ]

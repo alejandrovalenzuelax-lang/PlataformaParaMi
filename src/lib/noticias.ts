@@ -15,10 +15,12 @@ export type Entrada = Omit<Noticia, 'resumen'> & { descripcion: string };
 
 const hora = 60 * 60 * 1000;
 const palabrasVacias = new Set(['de', 'el', 'la', 'los', 'las', 'un', 'una', 'the', 'a', 'an', 'and', 'y', 'for', 'para']);
-const rastreador = /^(utm_.+|fbclid|gclid|dclid|mc_cid|mc_eid|igshid)$/i;
+const rastreador = /^(utm_.+|at_(campaign|medium|link_id|ptr_name|custom\d*)|fbclid|gclid|dclid|mc_cid|mc_eid|igshid)$/i;
 
 export function textoPlano(html: string) {
-  return convert(html, {
+  // Algunos feeds escapan dos veces el CDATA y entregan "<![CDATA[…]]>" como texto.
+  const sinCdata = html.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  return convert(sinCdata, {
     wordwrap: false,
     selectors: [
       { selector: 'a', options: { ignoreHref: true } },
@@ -61,6 +63,23 @@ export function canonizarUrl(enlace: string, origen: string) {
   }
 }
 
+const secciones = new Set(filtros.secciones_descartadas.map(normalizar));
+const prefijoOpinion = /^\s*(opini[oó]n|columna|editorial|tribuna)\s*[:|.\-–—]/i;
+
+/** Columnas, opinión y secciones ajenas (deportes, espectáculos): por ruta, categoría o prefijo del título. */
+export function esSeccionDescartada(url: string, categorias: string[], titulo: string) {
+  const segmentos = new URL(url).pathname.split('/').map((segmento) => {
+    try {
+      return normalizar(decodeURIComponent(segmento));
+    } catch {
+      return normalizar(segmento);
+    }
+  });
+  return segmentos.some((segmento) => secciones.has(segmento))
+    || categorias.some((categoria) => secciones.has(normalizar(categoria)))
+    || prefijoOpinion.test(titulo);
+}
+
 function clasificar(texto: string, categoria: Noticia['categoria']): Noticia['categoria'] {
   if (categoria !== 'tecnologia') return categoria;
   if (['cve', 'ciberseguridad', 'cybersecurity', 'zero day'].some((tema) => contiene(texto, tema))) return 'ciberseguridad';
@@ -79,6 +98,7 @@ export function extraerNoticias(xml: string, fuente: Fuente, ahora: Date): Entra
     const descripcion = recortar(textoPlano(item.description ?? ''), 800);
     const url = item.url && canonizarUrl(item.url, fuente.url);
     if (!titulo || !url) return [];
+    if (esSeccionDescartada(url, item.categories.map(({ term }) => term), titulo)) return [];
     const texto = normalizar(`${titulo} ${descripcion}`);
 
     if (filtros.descartar.some((frase) => contiene(texto, frase))) return [];
