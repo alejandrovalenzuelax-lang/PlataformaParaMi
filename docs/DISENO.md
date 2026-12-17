@@ -459,3 +459,15 @@ Ajuste pedido por Howard: el contenido estaba bien, pero la lectura cansaba en s
 - **Tipografía de prosa** (`src/estilos/prosa.css`, clase `.prosa`): lecciones e índices de materia a 17 px en celular y 18 px en computadora, interlineado 1.72 y renglones de 68 caracteres como máximo. Los títulos de sección llevan una pestaña de cobalto sobre una línea fina, como el separador de una libreta; las listas recuperan viñetas y números, y el código en línea va en un recuadro suave. Los interactivos dentro de la lección conservan su tamaño de interfaz.
 - **Paleta más suave:** el claro baja el blanco puro a un gris papel (`#F2F3F0` / `#FAFAF8`) y el oscuro baja el contraste del texto de 17:1 a 13:1 (`#D9DEE6` sobre `#16191E`) para no deslumbrar de noche. Todos los pares de texto siguen arriba de 4.5:1.
 - **Tamaño de letra en Ajustes:** Normal, Grande (112.5 %) o Muy grande (125 %). Se guarda en las preferencias y entra al respaldo.
+
+---
+
+## Marco general y controles reutilizables (G-41 · diciembre 2026)
+
+Extiende el cuidado de lectura larga al marco común y a los controles compartidos de toda la plataforma:
+
+- **Navegación móvil para el pulgar:** en pantallas `< 768 px` (`md`), el encabezado se compacta a una sola fila (marca enlazada al inicio + acceso rápido a Buscar) y `<nav aria-label="Principal">` pasa a una barra inferior fija con desplazamiento horizontal suave, íconos de trazo uniforme (`1.75 px`), área táctil `≥ 44 px` y respeto de `safe-area-inset-bottom` y `prefers-reduced-transparency`. En escritorio (`≥ 768 px`), las 7 secciones viven en una sola fila superior.
+- **Pie de página de herramientas:** reúne el aviso de almacenamiento local en el navegador y enlaces directos a las utilidades de estudio (`/buscar/`, `/repasar/`, `/practicar/`, `/progreso/`, `/carrera/`, `/glosario/`).
+- **Sistema de controles en `src/estilos/ui.css`:** clases semánticas reutilizables en `@layer components` (`.btn`, `.btn-primario`, `.btn-secundario`, `.btn-fantasma`, `.btn-peligro`, `.enlace`, `.campo`, `.etiqueta-campo`, `.ayuda-campo`, `.tarjeta`, `.tarjeta-interactiva`, `.insignia`, `.chip`, `.estado-vacio`) y el componente `<EstadoVacio />`. Todo medido en `rem`/`em` para escalar con el tamaño de letra de Ajustes.
+- **Microinteracciones sobrias:** respuesta táctil `:active { transform: scale(0.97) }` con curva `cubic-bezier(0.23, 1, 0.32, 1)` (`--curva-salida-rapida`), elevación `-2 px` en `.tarjeta-interactiva` solo bajo `@media (hover: hover) and (pointer: fine)` y desactivada con `prefers-reduced-motion` o `[data-reducir-movimiento="true"]`. Solo se animan `transform` y `opacity`.
+
