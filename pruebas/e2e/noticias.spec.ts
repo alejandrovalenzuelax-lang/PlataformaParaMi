@@ -51,6 +51,17 @@ test('muestra una noticia como texto, cambia de pestaña, guarda y convierte en 
   await expect(page.getByText('Aún no hay noticias guardadas.')).toBeVisible();
 });
 
+test('anuncia en el HTML la imagen de la primera nota para pedirla sin esperar al JS', async ({ page }) => {
+  await page.goto('/noticias/');
+  const lote = JSON.parse((await page.locator('[data-noticias]').getAttribute('data-lote')) ?? '[]');
+  const url: string | undefined = lote[0]?.imagen?.url;
+  const precarga = page.locator('link[rel="preload"][as="image"]');
+  if (!url) return expect(precarga).toHaveCount(0);
+  await expect(precarga).toHaveAttribute('href', new URL(url).href);
+  await expect(precarga).toHaveAttribute('fetchpriority', 'high');
+  await expect(precarga).toHaveAttribute('referrerpolicy', 'no-referrer');
+});
+
 test('muestra la imagen de la fuente enlazada a su origen, diferida y con crédito, y la quita si falla', async ({ page }) => {
   const base = { fecha: '2026-11-28T19:00:00Z', categoria: 'mexico-mundo', resumen: 'Resumen.', tambien_en: [], relevancia: 1 };
   const notas = [
@@ -89,12 +100,17 @@ test('muestra la imagen de la fuente enlazada a su origen, diferida y con crédi
   // La primera imagen está en la primera pantalla: se pide ya y con prioridad; las demás, diferidas.
   await expect(foto).toHaveAttribute('loading', 'eager');
   await expect(foto).toHaveAttribute('fetchpriority', 'high');
-  await expect(page.getByRole('img', { name: 'Plaza principal' })).toHaveAttribute('loading', 'lazy');
   await expect(foto).toHaveAttribute('width', '640');
   await expect(foto).toHaveAttribute('height', '360');
   await expect(foto).toHaveAttribute('referrerpolicy', 'no-referrer');
   await expect(page.getByText('Imagen: Diario A')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Imagen rota' })).toHaveCount(0);
+  const rota = page.getByRole('img', { name: 'Imagen rota' });
+  await rota.scrollIntoViewIfNeeded().catch(() => {});
+  await expect(rota).toHaveCount(0);
+  const abajo = page.getByRole('img', { name: 'Plaza principal' });
+  await expect(abajo).toHaveAttribute('loading', 'lazy');
+  await abajo.scrollIntoViewIfNeeded();
+  await expect(abajo).toHaveAttribute('src', 'https://imagenes.example/abajo.png');
   await expect(page.getByText('Imagen: Diario B')).toHaveCount(0);
   await expect(page.locator('[data-figura-noticia]')).toHaveCount(2);
   expect(pedidas.every(({ referer }) => !referer)).toBe(true);

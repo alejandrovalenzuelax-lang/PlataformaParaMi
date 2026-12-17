@@ -28,9 +28,23 @@ try {
 } catch {
   error = true;
 }
+
+// La imagen de la primera tarjeta se anuncia en el HTML para que el navegador la pida sin
+// esperar al JS: es el elemento más grande de la primera pantalla (LCP).
+function imagenSegura(url: string | undefined) {
+  if (!url) return undefined;
+  try {
+    const origen = new URL(url);
+    return origen.protocol === 'https:' && !origen.username && !origen.password ? origen.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+const primeraImagen = imagenSegura(lote[0]?.imagen?.url);
 ---
 
 <Base titulo="Noticias">
+  {primeraImagen && <link rel="preload" as="image" href={primeraImagen} fetchpriority="high" referrerpolicy="no-referrer" />}
   <section data-noticias data-lote={JSON.stringify(lote)} data-categorias={JSON.stringify(pestanas)} data-error-carga={error ? 'si' : 'no'} class="max-w-lectura">
     <p class="mb-4 text-secundario">
       Cada nota reúne cómo cuentan el mismo hecho distintas fuentes. La etiqueta dice si coinciden, difieren o se

@@ -12,6 +12,19 @@ const estados: Record<NonNullable<Contraste['estado']>, string> = {
   'una sola fuente': 'Una sola fuente',
 };
 
+// Las imágenes de la página, salvo la primera, se piden al acercarse a la pantalla.
+// `loading="lazy"` no basta: en conexiones lentas Chrome adelanta varias pantallas y esas
+// descargas compiten con la primera imagen.
+const porCargar = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entradas, observador) => {
+    for (const { isIntersecting, target } of entradas) {
+      if (!isIntersecting || !(target instanceof HTMLImageElement)) continue;
+      observador.unobserve(target);
+      if (target.dataset.origen) target.src = target.dataset.origen;
+    }
+  }, { rootMargin: '0px 0px 300px 0px' })
+  : null;
+
 if (raiz) iniciar(raiz);
 
 function iniciar(raiz: HTMLElement) {
@@ -52,6 +65,7 @@ function iniciar(raiz: HTMLElement) {
   function dibujar() {
     noticias = actual === 'guardadas' ? [...guardadas.values()].sort((a, b) => b.fecha.localeCompare(a.fecha))
       : actual === 'todas' ? lote : lote.filter(({ categoria }) => categoria === actual);
+    porCargar?.disconnect();
     lista.replaceChildren();
     mostradas = 0;
     mostrarTanda();
@@ -270,7 +284,12 @@ function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen'], priorit
       foto.loading = 'eager';
       foto.fetchPriority = 'high';
     }
-    foto.src = origen.href;
+    if (prioritaria || !porCargar) {
+      foto.src = origen.href;
+    } else {
+      foto.dataset.origen = origen.href;
+      porCargar.observe(foto);
+    }
     figura.querySelector('[data-credito-noticia]')!.textContent = imagen.credito;
     figura.hidden = false;
   } catch {
