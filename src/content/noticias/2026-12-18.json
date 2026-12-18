@@ -1,0 +1,1082 @@
+{
+  "noticias": [
+    {
+      "titulo": "JAC anticipa cierres de agencias automotrices en 2027 y ajustes en la cobertura de las marcas en México",
+      "fuente": "Expansión",
+      "fecha": "2026-12-18T11:34:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Isidoro Massri, director de JAC en México, prevé que el nuevo límite a las deducciones fiscales presionará a concesionarias poco rentables, lo que podría dejar a algunas regiones sin puntos cercanos de venta y servicio.",
+      "url": "https://expansion.mx/empresas/2026/12/18/jac-cierre-agencias-autos-2027-deducciones-rentabilidad",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/2e9a96c/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F0d%2Fc4%2F40c40c4340129919ce7ba826e063%2Fisidoro-massri-jac.png",
+        "alt": "Imagen de la nota: JAC anticipa cierres de agencias automotrices en 2027 y ajustes en la cobertura de las marcas en México",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/empresas/2026/12/18/jac-cierre-agencias-autos-2027-deducciones-rentabilidad",
+            "titulo": "JAC anticipa cierres de agencias automotrices en 2027 y ajustes en la cobertura de las marcas en México",
+            "extracto": "Isidoro Massri, director de JAC en México, prevé que el nuevo límite a las deducciones fiscales presionará a concesionarias poco rentables, lo que podría dejar a algunas regiones sin puntos cercanos de venta y servicio."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T11:24:48.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks",
+            "titulo": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+            "extracto": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Logra la CDMX récord histórico de afiliados al IMSS; se crearon 199 mil empleos formales",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-18T09:49:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Ciudad de México alcanzó en noviembre un récord histórico de 3 millones 728 mil trabajadores afiliados al Instituto Mexicano del Seguro Social (IMSS), y acumuló 199 mil nuevos empleos formales desde el inicio de la actual administración.",
+      "url": "https://www.jornada.com.mx/2026/12/18/capital/024n2cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/18/capital/024n2cap?partner=rss",
+            "titulo": "Logra la CDMX récord histórico de afiliados al IMSS; se crearon 199 mil empleos formales",
+            "extracto": "La Ciudad de México alcanzó en noviembre un récord histórico de 3 millones 728 mil trabajadores afiliados al Instituto Mexicano del Seguro Social (IMSS), y acumuló 199 mil nuevos empleos formales desde el inicio de la actual administración."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Promulga el gobierno decreto que tipifica el acecho como delito",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-18T09:49:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El delito de acecho quedó incorporado en el Código Penal capitalino con sanciones de tres meses a dos años de prisión y multa de hasta 500 unidades de medida y actualización (UMA), luego de que el decreto correspondiente fue publicado en la Gaceta Oficial de la Ciudad de México.",
+      "url": "https://www.jornada.com.mx/2026/12/18/capital/026n2cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/18/capital/026n2cap?partner=rss",
+            "titulo": "Promulga el gobierno decreto que tipifica el acecho como delito",
+            "extracto": "El delito de acecho quedó incorporado en el Código Penal capitalino con sanciones de tres meses a dos años de prisión y multa de hasta 500 unidades de medida y actualización (UMA), luego de que el decreto correspondiente fue publicado en la Gaceta Oficial de la Ciudad de México."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La UNAM celebra a León-Portilla con edición especial de Visión de los vencidos",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-18T09:49:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Para celebrar el legado del historiador y filósofo Miguel León-Portilla (1926-2019), la Coordinación de Humanidades de la Universidad Nacional Autónoma de México (UNAM) lanzó una edición conmemorativa de la Visión de los vencidos (1959), el título más vendido en la historia de…",
+      "url": "https://www.jornada.com.mx/2026/12/18/cultura/a02n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/18/cultura/a02n1cul?partner=rss",
+            "titulo": "La UNAM celebra a León-Portilla con edición especial de Visión de los vencidos",
+            "extracto": "Para celebrar el legado del historiador y filósofo Miguel León-Portilla (1926-2019), la Coordinación de Humanidades de la Universidad Nacional Autónoma de México (UNAM) lanzó una edición conmemorativa de la Visión de los vencidos (1959), el título más vendido en la historia de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Resplandor sagrado entabla un diálogo entre la antigua China y el mundo prehispánico",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-18T09:49:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La exhibición Resplandor sagrado, formas auspiciosas: Escultura budista de Hebei, China, busca ser un puente entre la historia cultural de ese país asiático con la de México. Instalada en la Sala de Exposiciones Temporales del Museo Nacional de Antropología (MNA), la muestra…",
+      "url": "https://www.jornada.com.mx/2026/12/18/cultura/a05n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.jornada.com.mx/2026/12/18/fotos/a05n1cul-1.jpg",
+        "alt": "Imagen de la nota: Resplandor sagrado entabla un diálogo entre la antigua China y el mundo prehispánico",
+        "credito": "La Jornada"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/18/cultura/a05n1cul?partner=rss",
+            "titulo": "Resplandor sagrado entabla un diálogo entre la antigua China y el mundo prehispánico",
+            "extracto": "La exhibición Resplandor sagrado, formas auspiciosas: Escultura budista de Hebei, China, busca ser un puente entre la historia cultural de ese país asiático con la de México. Instalada en la Sala de Exposiciones Temporales del Museo Nacional de Antropología (MNA), la muestra…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mantiene BdeM tasa en 6.25% y prevé repunte inflacionario",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-18T09:49:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Junta de Gobierno del Banco de México (BdeM) decidió ayer por mayoría mantener en 6.25 por ciento el objetivo de tasa de interés interbancaria a un día, al tiempo que elevó sus pronósticos de inflación para el cuarto trimestre de 2026 y el primero de 2027.",
+      "url": "https://www.jornada.com.mx/2026/12/18/economia/013n1eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/18/economia/013n1eco?partner=rss",
+            "titulo": "Mantiene BdeM tasa en 6.25% y prevé repunte inflacionario",
+            "extracto": "La Junta de Gobierno del Banco de México (BdeM) decidió ayer por mayoría mantener en 6.25 por ciento el objetivo de tasa de interés interbancaria a un día, al tiempo que elevó sus pronósticos de inflación para el cuarto trimestre de 2026 y el primero de 2027."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Alarma por la desaparición de dos adolescentes en el Estado de México: no llevaban celular y las cámaras de la zona no funcionan",
+      "fuente": "El País México",
+      "fecha": "2026-12-18T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El 30 de noviembre se perdió la pista de la colombiana María Fernanda Vásquez y del mexicano Jesús Giovanni Martínez, de 17 y 16 años, en la puerta de entrada de su escuela preparatoria en Tlanepantla",
+      "url": "https://elpais.com/mexico/2026-12-18/alarma-por-la-desaparicion-de-dos-adolescentes-en-el-estado-de-mexico-no-llevaban-celular-y-las-camaras-de-la-zona-no-funcionan.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/OKACL3ZB3NDQ3L6424ZM52PJIY.jpg?auth=e76797107ccb2f6a7c603a855b6d1237f9c2beb42ca476fa266e12b0cc94ad9d",
+        "alt": "MÉXICO-",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-18/alarma-por-la-desaparicion-de-dos-adolescentes-en-el-estado-de-mexico-no-llevaban-celular-y-las-camaras-de-la-zona-no-funcionan.html",
+            "titulo": "Alarma por la desaparición de dos adolescentes en el Estado de México: no llevaban celular y las cámaras de la zona no funcionan",
+            "extracto": "El 30 de noviembre se perdió la pista de la colombiana María Fernanda Vásquez y del mexicano Jesús Giovanni Martínez, de 17 y 16 años, en la puerta de entrada de su escuela preparatoria en Tlanepantla"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Dónde encontrar las mejores canastas navideñas en Ciudad de México?",
+      "fuente": "El País México",
+      "fecha": "2026-12-18T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Ya casi es Nochebuena y en esta guía te digo dónde puedes comprar canastas navideñas o conseguir la mejor botana para estas celebraciones",
+      "url": "https://elpais.com/mexico/2026-12-18/donde-encontrar-las-mejores-canastas-navidenas-en-ciudad-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://vdmedia.elpais.com/elpaistop/202612/15/1797374882_still.jpg",
+        "alt": "Videocolumna | ¿Dónde encontrar las mejores canastas navideñas?",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-18/donde-encontrar-las-mejores-canastas-navidenas-en-ciudad-de-mexico.html",
+            "titulo": "¿Dónde encontrar las mejores canastas navideñas en Ciudad de México?",
+            "extracto": "Ya casi es Nochebuena y en esta guía te digo dónde puedes comprar canastas navideñas o conseguir la mejor botana para estas celebraciones"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Un tribunal ordena la protección de Asiel, un adolescente de 16 años amenazado por su activismo en el Estado de México",
+      "fuente": "El País México",
+      "fecha": "2026-12-18T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El joven tuvo que marcharse a la capital por su defensa de las familias buscadoras, las víctimas de feminicidio y por denunciar agresiones sexuales",
+      "url": "https://elpais.com/mexico/2026-12-18/un-tribunal-ordena-la-proteccion-de-asiel-un-adolescente-de-16-anos-amenazado-por-su-activismo-en-el-estado-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/YQ6FYDYMY5DV3MBIIYP23I5K2Y.jpg?auth=94231c8ce784c91ed5bddad614557d695ebfbe15e6ccb89478a2b8e3f7720d50",
+        "alt": "MÉXICO-ASIEL-ACTIVISTA",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-18/un-tribunal-ordena-la-proteccion-de-asiel-un-adolescente-de-16-anos-amenazado-por-su-activismo-en-el-estado-de-mexico.html",
+            "titulo": "Un tribunal ordena la protección de Asiel, un adolescente de 16 años amenazado por su activismo en el Estado de México",
+            "extracto": "El joven tuvo que marcharse a la capital por su defensa de las familias buscadoras, las víctimas de feminicidio y por denunciar agresiones sexuales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "2026, el antes y el después para México",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-18T06:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "2026, el antes y el después para México",
+      "url": "https://oem.com.mx/elsoldemexico/analisis/2026-el-antes-y-el-despues-para-mexico-33643364",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/analisis/2026-el-antes-y-el-despues-para-mexico-33643364",
+            "titulo": "2026, el antes y el después para México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Microplásticos en México: partículas pequeñas, ecosistemas conectados",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-18T06:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Microplásticos en México: partículas pequeñas, ecosistemas conectados",
+      "url": "https://oem.com.mx/elsoldemexico/analisis/microplasticos-en-mexico-particulas-pequenas-ecosistemas-conectados-33639650",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/analisis/microplasticos-en-mexico-particulas-pequenas-ecosistemas-conectados-33639650",
+            "titulo": "Microplásticos en México: partículas pequeñas, ecosistemas conectados"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Misión GAIA: cartografiar nuestra Vía Láctea",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T12:36:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Agencia Espacial Europea ha logrado hacer el mapa más extenso y mas preciso que jamás se ha obtenido de nuestra galaxia. Es la misián GAIA. Agujeros negros, exoplanetas, corrientes de estrellas en dirección contraria, la Vía Láctea es mucho más dinámica de lo que se pensaba…",
+      "url": "https://www.rfi.fr/es/programas/mundo-ciencia/20261218-misi%C3%B3n-gaia-cartografiar-nuestra-v%C3%ADa-l%C3%A1ctea-cuarta-publicaci%C3%B3n-esa",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/bd89215c-fad9-11f1-84da-dda51d11c6f2/w:1024/p:16x9/gaia-dr4-rgb-cartesian-2000x1000.png",
+        "alt": "Imagen de la nota: Misión GAIA: cartografiar nuestra Vía Láctea",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/mundo-ciencia/20261218-misi%C3%B3n-gaia-cartografiar-nuestra-v%C3%ADa-l%C3%A1ctea-cuarta-publicaci%C3%B3n-esa",
+            "titulo": "Misión GAIA: cartografiar nuestra Vía Láctea",
+            "extracto": "La Agencia Espacial Europea ha logrado hacer el mapa más extenso y mas preciso que jamás se ha obtenido de nuestra galaxia. Es la misián GAIA. Agujeros negros, exoplanetas, corrientes de estrellas en dirección contraria, la Vía Láctea es mucho más dinámica de lo que se pensaba…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Nombres falsos y transferencias: Así ayudó un mexicano a mover dinero del CJNG en EU",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-18T12:26:12.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El exempleado dividía el dinero en varios envíos de menos de mil dólares.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/18/nombres-falsos-y-transferencias-asi-ayudo-un-mexicano-a-mover-dinero-del-cjng-en-eu",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/6cq6d7D-zZs0StFspKd6owHdJmU=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/XLMH7NM3EBDFJMFJ5L6WLBEDRA.jpg",
+        "alt": "Un hombre mexicano se declaró culpable en EU de lavar dinero para el CJNG.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/18/nombres-falsos-y-transferencias-asi-ayudo-un-mexicano-a-mover-dinero-del-cjng-en-eu",
+            "titulo": "Nombres falsos y transferencias: Así ayudó un mexicano a mover dinero del CJNG en EU",
+            "extracto": "El exempleado dividía el dinero en varios envíos de menos de mil dólares."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Micron señala presión sobre la demanda de chips por controles de exportación y debilidad en China",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T12:14:15.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Micron Technology dijo el jueves que los controles de exportación y la débil demanda de los consumidores en China, junto con la regulación de los centros de datos, estaban mermando la demanda de algunos de sus chips de memoria.",
+      "url": "https://www.eleconomista.com.mx/empresas/micron-senala-presion-sobre-demanda-chips-controles-exportacion-debilidad-china-20261218-849707.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/06/24/6a3cb1f887c99.jpeg",
+        "alt": "Imagen de la nota: Micron señala presión sobre la demanda de chips por controles de exportación y debilidad en China",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/empresas/micron-senala-presion-sobre-demanda-chips-controles-exportacion-debilidad-china-20261218-849707.html",
+            "titulo": "Micron señala presión sobre la demanda de chips por controles de exportación y debilidad en China",
+            "extracto": "Micron Technology dijo el jueves que los controles de exportación y la débil demanda de los consumidores en China, junto con la regulación de los centros de datos, estaban mermando la demanda de algunos de sus chips de memoria."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rivian thinks it can shrink Tesla’s self-driving lead — here’s how",
+      "fuente": "The Verge",
+      "fecha": "2026-12-18T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Can Rivian catch up to Tesla? It's a question I pondered during Rivian's AI and Autonomy event last week in Palo Alto, California, at which the automaker made a series of bold predictions about its future autonomous-driving capabilities. Turns out, I wasn't the only one…",
+      "url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309066915.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "AMER General News Bucket 2026",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+            "titulo": "Rivian thinks it can shrink Tesla’s self-driving lead — here’s how",
+            "extracto": "Can Rivian catch up to Tesla? It's a question I pondered during Rivian's AI and Autonomy event last week in Palo Alto, California, at which the automaker made a series of bold predictions about its future autonomous-driving capabilities. Turns out, I wasn't the only one…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Más allá de la Sociedad\" en Netflix: lo que los sobrevivientes de la tragedia de los Andes le contaron a la BBC sobre las decisiones que les salvaron la vida",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T11:54:24.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los miembros de un equipo de rugby de Uruguay quedó atrapado en la cordillera de los Andes en octubre de 1972. Los sobrevivientes le contaron a la BBC cómo soportaron un frío intenso y una situación cercana a la inanición antes de emprender una travesía en busca de ayuda.",
+      "url": "https://www.bbc.com/mundo/articles/cv8e0zz583xlo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/934a/live/de489b20-fade-11f1-9a3b-5d1eca5dc5f4.jpg",
+        "alt": "Imagen de la nota: \"Más allá de la Sociedad\" en Netflix: lo que los sobrevivientes de la tragedia de los Andes le contaron a la BBC sobre las decisiones que les salvaron la vida",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cv8e0zz583xlo",
+            "titulo": "\"Más allá de la Sociedad\" en Netflix: lo que los sobrevivientes de la tragedia de los Andes le contaron a la BBC sobre las decisiones que les salvaron la vida",
+            "extracto": "Los miembros de un equipo de rugby de Uruguay quedó atrapado en la cordillera de los Andes en octubre de 1972. Los sobrevivientes le contaron a la BBC cómo soportaron un frío intenso y una situación cercana a la inanición antes de emprender una travesía en busca de ayuda."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Inteligencia artificial: el “principio del fin del mundo” tiene fecha, el 15 de junio de 2027",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T11:36:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Se multiplican las señales de alerta sobre los riesgos del desarrollo de la inteligencia artificial (IA). Sin embargo, los países del G20 no contemplan ninguna regulación internacional. El motivo es que Donald Trump se niega a considerar una negociación multilateral sobre un…",
+      "url": "https://www.rfi.fr/es/ciencia/20261218-inteligencia-artificial-el-principio-del-fin-del-mundo-tiene-fecha-el-15-de-junio-de-2027",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/5bb29d52-d6a1-11f1-aa47-695cb59fade5/w:1024/p:16x9/AP26289259936992.jpg",
+        "alt": "Imagen de la nota: Inteligencia artificial: el “principio del fin del mundo” tiene fecha, el 15 de junio de 2027",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/ciencia/20261218-inteligencia-artificial-el-principio-del-fin-del-mundo-tiene-fecha-el-15-de-junio-de-2027",
+            "titulo": "Inteligencia artificial: el “principio del fin del mundo” tiene fecha, el 15 de junio de 2027",
+            "extracto": "Se multiplican las señales de alerta sobre los riesgos del desarrollo de la inteligencia artificial (IA). Sin embargo, los países del G20 no contemplan ninguna regulación internacional. El motivo es que Donald Trump se niega a considerar una negociación multilateral sobre un…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Alemania: Bundesrat aprueba examinar una ilegalización de AfD",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T11:29:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cámara Alta del Parlamento alemán aprueba la creación de un grupo de trabajo, con representantes federales y de los estados, para analizar un posible procedimiento de ilegalización del partido de ultraderecha.",
+      "url": "https://www.dw.com/es/alemania-bundesrat-aprueba-examinar-una-ilegalizaci%C3%B3n-de-afd/a-80261619",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80209862_6.jpg",
+        "alt": "Manifestación de ciudadanos y organizaciones de la sociedad civil, pidiendo la prohibición del partido de ultraderecha AfD, en auge en Alemania.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/alemania-bundesrat-aprueba-examinar-una-ilegalizaci%C3%B3n-de-afd/a-80261619",
+            "titulo": "Alemania: Bundesrat aprueba examinar una ilegalización de AfD",
+            "extracto": "Cámara Alta del Parlamento alemán aprueba la creación de un grupo de trabajo, con representantes federales y de los estados, para analizar un posible procedimiento de ilegalización del partido de ultraderecha."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sicilia aprueba pagar a los jóvenes cientos de euros al mes para evitar que emigren de la isla",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T11:26:10.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Esta medida es el incentivo más reciente destinado a frenar la emigración desde una de las regiones más pobres de Italia.",
+      "url": "https://www.bbc.com/mundo/articles/cq14333kkyxyo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6c8d/live/8e3a9250-fad4-11f1-9a3b-5d1eca5dc5f4.jpg",
+        "alt": "Imagen de la nota: Sicilia aprueba pagar a los jóvenes cientos de euros al mes para evitar que emigren de la isla",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cq14333kkyxyo",
+            "titulo": "Sicilia aprueba pagar a los jóvenes cientos de euros al mes para evitar que emigren de la isla",
+            "extracto": "Esta medida es el incentivo más reciente destinado a frenar la emigración desde una de las regiones más pobres de Italia."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Reino Unido: Andy Burnham plantea una gran reforma de la Cámara de los Lores",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T11:22:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En una entrevista a la BBC, el primer ministro británico, Andy Burnham, precisó este viernes los detalles de su proyecto para abolir la Cámara de los Lores. Propone una reforma progresiva y la creación de una cámara cuyo tamaño se reduciría a la mitad, lo que suscitó numerosas…",
+      "url": "https://www.rfi.fr/es/europa/20261218-reino-unido-andy-burnham-plantea-una-gran-reforma-de-la-c%C3%A1mara-de-los-lores",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/8e0a19a4-f7b4-11f1-8643-af8654021c81/w:1024/p:16x9/AP26341531353364.jpg",
+        "alt": "Imagen de la nota: Reino Unido: Andy Burnham plantea una gran reforma de la Cámara de los Lores",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261218-reino-unido-andy-burnham-plantea-una-gran-reforma-de-la-c%C3%A1mara-de-los-lores",
+            "titulo": "Reino Unido: Andy Burnham plantea una gran reforma de la Cámara de los Lores",
+            "extracto": "En una entrevista a la BBC, el primer ministro británico, Andy Burnham, precisó este viernes los detalles de su proyecto para abolir la Cámara de los Lores. Propone una reforma progresiva y la creación de una cámara cuyo tamaño se reduciría a la mitad, lo que suscitó numerosas…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Policía portuguesa identifica nueva droga inédita en el mundo",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T11:06:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Policía Judicial (PJ) portuguesa anunció que ha identificado por primera vez en el mundo una nueva sustancia psicoactiva, de la que no existían referencias, en colaboración con la Universidad Nova de Lisboa.",
+      "url": "https://www.dw.com/es/polic%C3%ADa-portuguesa-identifica-nueva-droga-in%C3%A9dita-en-el-mundo/a-80261458",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/75886859_6.jpg",
+        "alt": "Foto de archivo de una operación de la Policía Judicial (PJ) portuguesa, junto a paquetes de cocaína incautados.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/polic%C3%ADa-portuguesa-identifica-nueva-droga-in%C3%A9dita-en-el-mundo/a-80261458",
+            "titulo": "Policía portuguesa identifica nueva droga inédita en el mundo",
+            "extracto": "La Policía Judicial (PJ) portuguesa anunció que ha identificado por primera vez en el mundo una nueva sustancia psicoactiva, de la que no existían referencias, en colaboración con la Universidad Nova de Lisboa."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Francia elimina definitivamente el \"deber conyugal\" en los matrimonios",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T11:00:23.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Dos años después de que Francia fuera condenada por el Tribunal Europeo de Derechos Humanos, el Senado aprobó la iniciativa que establecerá explícitamente en el Código Civil que estar casados no obliga a mantener relaciones sexuales.",
+      "url": "https://www.rfi.fr/es/francia/20261218-francia-elimina-definitivamente-el-deber-conyugal-en-los-matrimonios",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/eb683e00-f895-11f1-b70e-dda51d11c6f2/w:1024/p:16x9/AP957873285411.jpg",
+        "alt": "Imagen de la nota: Francia elimina definitivamente el \"deber conyugal\" en los matrimonios",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/francia/20261218-francia-elimina-definitivamente-el-deber-conyugal-en-los-matrimonios",
+            "titulo": "Francia elimina definitivamente el \"deber conyugal\" en los matrimonios",
+            "extracto": "Dos años después de que Francia fuera condenada por el Tribunal Europeo de Derechos Humanos, el Senado aprobó la iniciativa que establecerá explícitamente en el Código Civil que estar casados no obliga a mantener relaciones sexuales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mueren ahogados 14 migrantes en un naufragio frente a la isla italiana de Lampedusa",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T10:59:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Al menos 14 migrantes fueron hallados muertos este viernes tras naufragar la lancha neumática",
+      "url": "https://www.excelsior.com.mx/internacional/mueren-ahogados-14-migrantes-naufragio-frente-isla-italiana-lampedusa",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b2511b3ac391.jpeg",
+        "alt": "Imagen de la nota: Mueren ahogados 14 migrantes en un naufragio frente a la isla italiana de Lampedusa",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/mueren-ahogados-14-migrantes-naufragio-frente-isla-italiana-lampedusa",
+            "titulo": "Mueren ahogados 14 migrantes en un naufragio frente a la isla italiana de Lampedusa",
+            "extracto": "Al menos 14 migrantes fueron hallados muertos este viernes tras naufragar la lancha neumática"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Arrecifes de coral en el mundo sufren por El Niño",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T10:39:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Científicos advirtieron que se prevé que los frágiles arrecifes de coral del mundo sufran otro episodio de blanqueamiento",
+      "url": "https://www.excelsior.com.mx/internacional/arrecifes-coral-mundo-sufren-por-nino",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/18/6b250d177ff1d.r_d.327-282-0.png",
+        "alt": "Imagen de la nota: Arrecifes de coral en el mundo sufren por El Niño",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/arrecifes-coral-mundo-sufren-por-nino",
+            "titulo": "Arrecifes de coral en el mundo sufren por El Niño",
+            "extracto": "Científicos advirtieron que se prevé que los frágiles arrecifes de coral del mundo sufran otro episodio de blanqueamiento"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las influencers adolescentes a las que les pagan para divulgar desinformación sobre anticonceptivos",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T10:38:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Empresas dedican amplios recursos para difundir información falsa sobre las pastillas anticonceptivas en EE.UU. y Reino Unido.",
+      "url": "https://www.bbc.com/mundo/articles/cqpv9744nygdo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/72c2/live/80577b70-ef13-11f1-99a1-253766e7ad8b.png",
+        "alt": "Imagen de la nota: Las influencers adolescentes a las que les pagan para divulgar desinformación sobre anticonceptivos",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqpv9744nygdo",
+            "titulo": "Las influencers adolescentes a las que les pagan para divulgar desinformación sobre anticonceptivos",
+            "extracto": "Empresas dedican amplios recursos para difundir información falsa sobre las pastillas anticonceptivas en EE.UU. y Reino Unido."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Aboga por el camino hacia la democracia; Perkins Rocha, libre en Venezuela",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T10:34:54.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El opositor celebró las órdenes de arresto de la CPI contra altos mandos militares",
+      "url": "https://www.excelsior.com.mx/internacional/aboga-por-camino-hacia-democracia-perkins-rocha-libre-venezuela",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b250bdf43036.jpeg",
+        "alt": "Imagen de la nota: Aboga por el camino hacia la democracia; Perkins Rocha, libre en Venezuela",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/aboga-por-camino-hacia-democracia-perkins-rocha-libre-venezuela",
+            "titulo": "Aboga por el camino hacia la democracia; Perkins Rocha, libre en Venezuela",
+            "extracto": "El opositor celebró las órdenes de arresto de la CPI contra altos mandos militares"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rusia reporta nuevo ataque de Ucrania contra puente de Crimea",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T10:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las autoridades rusas informaron de un nuevo ataque ucraniano contra la infraestructura que conecta Rusia con la península de Crimea, anexionada por Moscú en 2014.",
+      "url": "https://www.dw.com/es/rusia-reporta-nuevo-ataque-de-ucrania-contra-puente-de-crimea/a-80261094",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/79995588_6.jpg",
+        "alt": "Vista aérea del puente de Crimea",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/rusia-reporta-nuevo-ataque-de-ucrania-contra-puente-de-crimea/a-80261094",
+            "titulo": "Rusia reporta nuevo ataque de Ucrania contra puente de Crimea",
+            "extracto": "Las autoridades rusas informaron de un nuevo ataque ucraniano contra la infraestructura que conecta Rusia con la península de Crimea, anexionada por Moscú en 2014."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "En Cutzamala, riesgo de falla estructural; alertan expertos de Agua Capital y UNAM",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T10:23:21.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Urgen a darle mantenimiento, conservación de fuentes y rehabilitar el acuífero",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/cutzamala-riesgo-falla-estructural-alertan-expertos-agua-capital-y-unam",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b2509423cb41.jpeg",
+        "alt": "Imagen de la nota: En Cutzamala, riesgo de falla estructural; alertan expertos de Agua Capital y UNAM",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/cutzamala-riesgo-falla-estructural-alertan-expertos-agua-capital-y-unam",
+            "titulo": "En Cutzamala, riesgo de falla estructural; alertan expertos de Agua Capital y UNAM",
+            "extracto": "Urgen a darle mantenimiento, conservación de fuentes y rehabilitar el acuífero"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Chile: Renuncia el ministro de Trabajo en medio de un desempleo récord",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T10:20:46.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente chileno José Antonio Kast aceptó este jueves la dimisión del ministro de Trabajo Tomás Rau, presentada “hace semanas” por diferencias con el gobierno sobre las prioridades económicas. El nombre de su sucesor se conocerá este viernes.",
+      "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261218-chile-renuncia-el-ministro-de-trabajo-en-medio-de-un-desempleo-r%C3%A9cord",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/a5006dc8-facc-11f1-b354-216aed18483f/w:1024/p:16x9/AFP-20260121-93FM6WH-v1-MidRes-ChilePoliticsGovernmentCabinet.jpg",
+        "alt": "Imagen de la nota: Chile: Renuncia el ministro de Trabajo en medio de un desempleo récord",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261218-chile-renuncia-el-ministro-de-trabajo-en-medio-de-un-desempleo-r%C3%A9cord",
+            "titulo": "Chile: Renuncia el ministro de Trabajo en medio de un desempleo récord",
+            "extracto": "El presidente chileno José Antonio Kast aceptó este jueves la dimisión del ministro de Trabajo Tomás Rau, presentada “hace semanas” por diferencias con el gobierno sobre las prioridades económicas. El nombre de su sucesor se conocerá este viernes."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Deloitte data breach exposed info of nearly 390,000 employees",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T10:20:40.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees",
+            "titulo": "Deloitte data breach exposed info of nearly 390,000 employees",
+            "extracto": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Trump dice que no tiene \"nada que ocultar\" después de que el Congreso anulara su veto a los documentos sobre Epstein",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T09:25:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El masivo rechazo a Trump se produjo horas después de que vetara el proyecto de ley, argumentando que ponía en riesgo la privacidad de las víctimas y exponía a los funcionarios a \"ataques\" legales.",
+      "url": "https://www.bbc.com/mundo/articles/ck0533rq9zdyo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/4580/live/080e3b20-fa64-11f1-8fdb-85c4c29a2888.jpg",
+        "alt": "Imagen de la nota: Trump dice que no tiene \"nada que ocultar\" después de que el Congreso anulara su veto a los documentos sobre Epstein",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/ck0533rq9zdyo",
+            "titulo": "Trump dice que no tiene \"nada que ocultar\" después de que el Congreso anulara su veto a los documentos sobre Epstein",
+            "extracto": "El masivo rechazo a Trump se produjo horas después de que vetara el proyecto de ley, argumentando que ponía en riesgo la privacidad de las víctimas y exponía a los funcionarios a \"ataques\" legales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T09:16:32.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks",
+            "titulo": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+            "extracto": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Justin Timberlake: \"Fui víctima de abuso\" en una guardería de iglesia",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T08:47:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La estrella de la música y actor Justin Timberlake ofrece, en el documental \"Timberlake\", una visión de capítulos difíciles de su vida. El tercer episodio aborda sus dificultades con la paternidad y la razón para ellas.",
+      "url": "https://www.dw.com/es/justin-timberlake-fui-v%C3%ADctima-de-abuso-en-una-guarder%C3%ADa-de-iglesia/a-80260666",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/64931283_6.jpg",
+        "alt": "Justin Timberlake canta a un micrófono, en imagen de archivo de 2013.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/justin-timberlake-fui-v%C3%ADctima-de-abuso-en-una-guarder%C3%ADa-de-iglesia/a-80260666",
+            "titulo": "Justin Timberlake: \"Fui víctima de abuso\" en una guardería de iglesia",
+            "extracto": "La estrella de la música y actor Justin Timberlake ofrece, en el documental \"Timberlake\", una visión de capítulos difíciles de su vida. El tercer episodio aborda sus dificultades con la paternidad y la razón para ellas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "1Password links November security breach to fake job interview",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T08:13:51.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview",
+            "titulo": "1Password links November security breach to fake job interview",
+            "extracto": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Aseguran 2.5 toneladas de metanfetamina en Sinaloa",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T07:03:43.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Según una comunicación conjunta del Gabinete de Seguridad, el aseguramiento incluyó precursores químicos, equipo y materiales utilizados para la producción de drogas sintéticas. El valor estimado del conjunto de lo decomisado durante el operativo ascendió a 558 millones 544,000…",
+      "url": "https://www.eleconomista.com.mx/politica/aseguran-2-5-toneladas-metanfetamina-sinaloa-20261218-849687.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/06/22/6a39bdbe452d9.jpeg",
+        "alt": "Imagen de la nota: Aseguran 2.5 toneladas de metanfetamina en Sinaloa",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/politica/aseguran-2-5-toneladas-metanfetamina-sinaloa-20261218-849687.html",
+            "titulo": "Aseguran 2.5 toneladas de metanfetamina en Sinaloa",
+            "extracto": "Según una comunicación conjunta del Gabinete de Seguridad, el aseguramiento incluyó precursores químicos, equipo y materiales utilizados para la producción de drogas sintéticas. El valor estimado del conjunto de lo decomisado durante el operativo ascendió a 558 millones 544,000…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tres muertos en nuevo ataque de EE.UU. contra una lancha en el Caribe",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T05:49:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Comando Sur identificó a los fallecidos como \"narcoterroristas\" y dijo que la embarcación navegaba por rutas establecidas del narcotráfico en la región.",
+      "url": "https://www.dw.com/es/tres-muertos-en-nuevo-ataque-de-ee-uu-contra-una-lancha-en-el-caribe/a-80260452",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/tres-muertos-en-nuevo-ataque-de-ee-uu-contra-una-lancha-en-el-caribe/a-80260452",
+            "titulo": "Tres muertos en nuevo ataque de EE.UU. contra una lancha en el Caribe",
+            "extracto": "El Comando Sur identificó a los fallecidos como \"narcoterroristas\" y dijo que la embarcación navegaba por rutas establecidas del narcotráfico en la región."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-18T05:40:48.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://github.com/jonathanmuller/NoModem Comments URL: https://news.ycombinator.com/item?id=50947421 Points: 329 # Comments: 88",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://github.com/jonathanmuller/NoModem",
+            "titulo": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+            "extracto": "Article URL: https://github.com/jonathanmuller/NoModem Comments URL: https://news.ycombinator.com/item?id=50947421 Points: 329 # Comments: 88"
+          }
+        ]
+      }
+    }
+  ]
+}
