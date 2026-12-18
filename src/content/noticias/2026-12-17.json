@@ -1,6 +1,256 @@
 {
   "noticias": [
     {
+      "titulo": "Francisco Aguirre, acusado de abuso sexual infantil a Ximena Santaolalla, es captado en restaurante de Texas",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-18T05:00:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Mientras las autoridades de México lo investigan, Francisco Aguirre fue captado comiendo en un restaurante de Texas.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/17/francisco-aguirre-acusado-de-abuso-sexual-infantil-a-ximena-santaolalla-es-captado-en-restaurante-de-texas",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/Ww62fz_UQEj9Jwgc3vgzFFYZuS4=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/VBGVLKOMSFHB5BOAL3VSMXIA4A.jpeg",
+        "alt": "Francisco Aguirre fue captado en un restaurante en Texas este 17 de diciembre.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/17/francisco-aguirre-acusado-de-abuso-sexual-infantil-a-ximena-santaolalla-es-captado-en-restaurante-de-texas",
+            "titulo": "Francisco Aguirre, acusado de abuso sexual infantil a Ximena Santaolalla, es captado en restaurante de Texas",
+            "extracto": "Mientras las autoridades de México lo investigan, Francisco Aguirre fue captado comiendo en un restaurante de Texas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EU emite alerta sanitaria por garrapatas y fiebre manchada para quienes viajan al norte de México",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T03:02:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La alerta incluye Chihuahua, Baja California, Sonora, Coahuila y Nuevo León, estados fronterizos con Estados Unidos.",
+      "url": "https://www.excelsior.com.mx/internacional/eu-emite-alerta-sanitaria-por-garrapatas-y-fiebre-manchada-para-quienes-viajan-norte-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/17/6b24a0acb6178.jpeg",
+        "alt": "Imagen de la nota: EU emite alerta sanitaria por garrapatas y fiebre manchada para quienes viajan al norte de México",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/eu-emite-alerta-sanitaria-por-garrapatas-y-fiebre-manchada-para-quienes-viajan-norte-mexico",
+            "titulo": "EU emite alerta sanitaria por garrapatas y fiebre manchada para quienes viajan al norte de México",
+            "extracto": "La alerta incluye Chihuahua, Baja California, Sonora, Coahuila y Nuevo León, estados fronterizos con Estados Unidos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "L’Oréal México amadrina la primera generación de Beauty in Tech para reducir la brecha en tecnología",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T01:55:04.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "46 mujeres concluyeron exitosamente el programa intensivo enfocado en desarrollo web, datos e inteligencia artificial aplicada, alcanzando una tasa de permanencia del 90 por ciento.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/l-oreal-mexico-amadrina-primera-generacion-beauty-in-tech-reducir-brecha-tecnologia-20261217-849634.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/17/6b2490a61b515.jpeg",
+        "alt": "Imagen de la nota: L’Oréal México amadrina la primera generación de Beauty in Tech para reducir la brecha en tecnología",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/arteseideas/l-oreal-mexico-amadrina-primera-generacion-beauty-in-tech-reducir-brecha-tecnologia-20261217-849634.html",
+            "titulo": "L’Oréal México amadrina la primera generación de Beauty in Tech para reducir la brecha en tecnología",
+            "extracto": "46 mujeres concluyeron exitosamente el programa intensivo enfocado en desarrollo web, datos e inteligencia artificial aplicada, alcanzando una tasa de permanencia del 90 por ciento."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Violencia política en México: Asesinan a 196 personas de enero a noviembre de 2026",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-18T01:51:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México registró 196 asesinatos por violencia político-criminal entre enero y noviembre de 2026, un 33.3 por ciento menos interanual.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/17/violencia-politica-en-mexico-asesinan-a-196-personas-de-enero-a-noviembre-de-2026",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/h9pzdhJNWN0yv3elLmLdrZx4MxQ=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/IOSZUCAW7NC6FCU2GRMTNVJSCM.jpg",
+        "alt": "Las agresiones afectaron a 24 hombres, dos mujeres y dos instalaciones gubernamentales, precisó la organización. (Foto: EFE)",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/17/violencia-politica-en-mexico-asesinan-a-196-personas-de-enero-a-noviembre-de-2026",
+            "titulo": "Violencia política en México: Asesinan a 196 personas de enero a noviembre de 2026",
+            "extracto": "México registró 196 asesinatos por violencia político-criminal entre enero y noviembre de 2026, un 33.3 por ciento menos interanual."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cumplimentan nuevas órdenes de aprehensión contra “La Vaca” y “El Abulón” de Los Mezcales; los acusan de homicidio",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-18T00:42:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "“La Vaca” se encuentra recluido en el penal del Altiplano, Estado de México, mientras que “El Abulón” permanece en un centro penitenciario de Oaxaca",
+      "url": "https://www.eluniversal.com.mx/nacion/cumplimentan-nuevas-ordenes-de-aprehension-contra-la-vaca-y-el-abulon-de-los-mezcales-los-acusan-de-homicidio",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/MTELSCHGPZGA3EN5UH7JSYUH2Q.png?auth=3f624727673f1d956fdf5ee701d2a3999601e2137e4df82a2156e7a424b81122&smart=true&width=500",
+        "alt": "“La Vaca” y “El Abulón” reciben nuevas órdenes de aprehensión (17/12/2026). Foto: Marina",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/cumplimentan-nuevas-ordenes-de-aprehension-contra-la-vaca-y-el-abulon-de-los-mezcales-los-acusan-de-homicidio",
+            "titulo": "Cumplimentan nuevas órdenes de aprehensión contra “La Vaca” y “El Abulón” de Los Mezcales; los acusan de homicidio",
+            "extracto": "“La Vaca” se encuentra recluido en el penal del Altiplano, Estado de México, mientras que “El Abulón” permanece en un centro penitenciario de Oaxaca"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "ONU adopta iniciativa de México contra la pena de muerte; propone también cooperación internacional para combatir el narcotráfico",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-18T00:22:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La resolución sobre la pena capital recibió 131 votos a favor, mientras que la iniciativa para atender el problema mundial de las drogas obtuvo 156, informó la SRE",
+      "url": "https://www.eluniversal.com.mx/nacion/onu-adopta-iniciativa-de-mexico-contra-la-pena-de-muerte-propone-cooperacion-internacional-para-combatir-el-narcotrafico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/XZMVHCJSIJCZNCT6KHZEQYXDZI.jpg?auth=c15a96fc40f414dd850a89234ccbd61d822145bcfe0622a02f65b9a6b7839729&smart=true&width=500",
+        "alt": "ONU aprueba dos resoluciones impulsadas por México (17/12/2026). Foto: SRE",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/onu-adopta-iniciativa-de-mexico-contra-la-pena-de-muerte-propone-cooperacion-internacional-para-combatir-el-narcotrafico",
+            "titulo": "ONU adopta iniciativa de México contra la pena de muerte; propone también cooperación internacional para combatir el narcotráfico",
+            "extracto": "La resolución sobre la pena capital recibió 131 votos a favor, mientras que la iniciativa para atender el problema mundial de las drogas obtuvo 156, informó la SRE"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Nvidia salta 11.75% y lidera el rebote de Wall Street",
+      "fuente": "Expansión",
+      "fecha": "2026-12-18T00:12:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Nasdaq ganó 4.14% y el S&P 500 avanzó 3.19%, con las tecnológicas a la cabeza. En México, la Bolsa rompió una racha de cinco caídas y el dólar cerró en 19.94 pesos.",
+      "url": "https://expansion.mx/mercados/2026/12/17/nvidia-salta-11-75-y-lidera-el-rebote-de-wall-street",
+      "tambien_en": [
+        {
+          "fuente": "El Economista",
+          "url": "https://www.eleconomista.com.mx/mercados/wall-street-recupera-confianza-ia-sube-jornada-20261217-849650.html"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/27a82ee/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Ff8%2Fe8%2Fb2c7cede4bd4a9b850584d3b34ff%2Fnvidia-repunta-mas-de-11.jpeg",
+        "alt": "Imagen de la nota: Nvidia salta 11.75% y lidera el rebote de Wall Street",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/mercados/2026/12/17/nvidia-salta-11-75-y-lidera-el-rebote-de-wall-street",
+            "titulo": "Nvidia salta 11.75% y lidera el rebote de Wall Street",
+            "extracto": "El Nasdaq ganó 4.14% y el S&P 500 avanzó 3.19%, con las tecnológicas a la cabeza. En México, la Bolsa rompió una racha de cinco caídas y el dólar cerró en 19.94 pesos."
+          },
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/mercados/wall-street-recupera-confianza-ia-sube-jornada-20261217-849650.html",
+            "titulo": "Wall Street recupera la confianza en la IA y sube en la jornada",
+            "extracto": "En lo que va de diciembre, los referenciales presentan caídas. El Dow Jones baja 3.6%, el Nasdaq pierde 2% y el S&P 500 desciende 0.24 por ciento."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las cámaras que fotografiaron la llegada a la Luna ahora se venden en México por poco más de 150,000 pesos",
+      "fuente": "Expansión",
+      "fecha": "2026-12-17T23:30:35.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La firma sueca que acompañó a los astronautas del Apollo 11 también desarrolla tecnología de imagen para teléfonos OPPO",
+      "url": "https://expansion.mx/tecnologia/2026/12/17/camaras-llegada-a-la-luna-se-venden-en-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/0a4eae2/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fa9%2Fae%2Fb076aced45429c9fde4fb7bbaace%2Fhasselblad-camaras-luna-mexico.jpeg",
+        "alt": "Imagen de la nota: Las cámaras que fotografiaron la llegada a la Luna ahora se venden en México por poco más de 150,000 pesos",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/tecnologia/2026/12/17/camaras-llegada-a-la-luna-se-venden-en-mexico",
+            "titulo": "Las cámaras que fotografiaron la llegada a la Luna ahora se venden en México por poco más de 150,000 pesos",
+            "extracto": "La firma sueca que acompañó a los astronautas del Apollo 11 también desarrolla tecnología de imagen para teléfonos OPPO"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "¿Quién es ‘El Tarjetas’, el hombre que planeó el atentado contra Harfuch y que vale 10 mdd para el FBI?",
       "fuente": "El Financiero (Nacional)",
       "fecha": "2026-12-17T21:51:48.000Z",
@@ -26,6 +276,31 @@
             "url": "https://www.elfinanciero.com.mx/nacional/2026/12/17/quien-es-el-tarjetas-el-hombre-que-planeo-el-atentado-contra-harfuch-y-que-vale-10-mdd-para-el-fbi",
             "titulo": "¿Quién es ‘El Tarjetas’, el hombre que planeó el atentado contra Harfuch y que vale 10 mdd para el FBI?",
             "extracto": "‘El Tarjetas’, de 44 años, nació en México el 2 de junio de 1982. Tiene cabello y ojos color café."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EU solicita investigar posibles violaciones laborales en empresa de autopartes de Chihuahua",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-17T21:23:20.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El gobierno estadounidense señala posibles violaciones a los derechos laborales en Hansuh Automotive México, empresa que fabrica cubiertas para asientos de automóviles destinados a su mercado",
+      "url": "https://oem.com.mx/elsoldemexico/finanzas/eu-pide-investigar-a-empresa-de-autopartes-en-chihuahua-33648301",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/finanzas/eu-pide-investigar-a-empresa-de-autopartes-en-chihuahua-33648301",
+            "titulo": "EU solicita investigar posibles violaciones laborales en empresa de autopartes de Chihuahua",
+            "extracto": "El gobierno estadounidense señala posibles violaciones a los derechos laborales en Hansuh Automotive México, empresa que fabrica cubiertas para asientos de automóviles destinados a su mercado"
           }
         ]
       }
@@ -175,7 +450,7 @@
             "fuente": "El País México",
             "url": "https://elpais.com/mexico/2026-12-17/dos-decadas-para-cambiar-ciudad-de-mexico-lo-que-promete-el-plan-general-de-desarrollo-2027-2047.html",
             "titulo": "Dos décadas para cambiar Ciudad de México: lo que promete el Plan General de Desarrollo 2027-2047",
-            "extracto": "El Congreso local ha avalado en comisiones una hoja de ruta que ordenará las políticas públicas de la capital durante las próximas dos décadas"
+            "extracto": "El Congreso local aprobó una hoja de ruta que ordenará las políticas públicas de la capital durante las próximas dos décadas"
           }
         ]
       }
@@ -910,6 +1185,96 @@
       }
     },
     {
+      "titulo": "México tiene el mejor trato arancelario del mundo frente a EU, afirma Sheinbaum; destaca posición preferencial",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-17T17:05:25.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La titular del Ejecutivo sostuvo que el objetivo de su administración es conseguir una reducción de aranceles y evitar nuevos",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-tiene-el-mejor-trato-arancelario-del-mundo-frente-a-eu-afirma-sheinbaum-destaca-posicion-preferencial",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/XNKB63CVFFGHHP77DI4CROBB3Y.jpg?auth=91b6af6da826a631d39c0b396e3833c78160cb48b23907e5f9f96fb543d0a713&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta Claudia Sheinbaum Pardo en Palacio Nacional el 17 de diciembre de 2026. Foto: Hugo Salvador/EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-tiene-el-mejor-trato-arancelario-del-mundo-frente-a-eu-afirma-sheinbaum-destaca-posicion-preferencial",
+            "titulo": "México tiene el mejor trato arancelario del mundo frente a EU, afirma Sheinbaum; destaca posición preferencial",
+            "extracto": "La titular del Ejecutivo sostuvo que el objetivo de su administración es conseguir una reducción de aranceles y evitar nuevos"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Llega Defensa a ocho años de construcción de proyectos estratégicos; presenta avances en trenes de carga y pasajeros",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-17T16:08:25.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El general Ricardo Vallejo Suárez destacó avances en proyectos como el Tren Maya de carga y el Tren México-Querétaro de pasajeros, entre otros",
+      "url": "https://www.eluniversal.com.mx/nacion/llega-defensa-a-ocho-anos-de-construccion-de-proyectos-estrategicos-presenta-avances-en-trenes-de-carga-y-pasajeros",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/JS6D32YVFZGCDPLHNXXOXYBOGU.jpg?auth=2e8bdcb4f801393ee379f5d8b140c37fd46f5dea78993e396d147fbeefe3bd43&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta Claudia Sheinbaum Pardo en Palacio Nacional el 17 de diciembre de 2026. Foto: Hugo Salvador/EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/llega-defensa-a-ocho-anos-de-construccion-de-proyectos-estrategicos-presenta-avances-en-trenes-de-carga-y-pasajeros",
+            "titulo": "Llega Defensa a ocho años de construcción de proyectos estratégicos; presenta avances en trenes de carga y pasajeros",
+            "extracto": "El general Ricardo Vallejo Suárez destacó avances en proyectos como el Tren Maya de carga y el Tren México-Querétaro de pasajeros, entre otros"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La mañanera de Sheinbaum, 17 de diciembre, minuto a minuto",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-17T13:25:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sigue lo más relevante de la conferencia matutina de la Presidenta de México",
+      "url": "https://www.eluniversal.com.mx/nacion/la-mananera-de-sheinbaum-17-de-diciembre-minuto-a-minuto-2",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/XQGRX6GCN5EJRAS3XUOPZRLB7U.jpg?auth=137cfc1dc1a136a8cdc343c6bed88cc8eb7bce7c97b639ccb41b24239f8d2dd1&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta Claudia Sheinbaum Pardo en Palacio Nacional el 16 de diciembre de 2026. Foto: EFE / Isaac Esquivel",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/la-mananera-de-sheinbaum-17-de-diciembre-minuto-a-minuto-2",
+            "titulo": "La mañanera de Sheinbaum, 17 de diciembre, minuto a minuto",
+            "extracto": "Sigue lo más relevante de la conferencia matutina de la Presidenta de México"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Estrechar lazos sin romper con EE. UU.: el delicado equilibrio de la alianza entre Canadá, México y Brasil",
       "fuente": "France 24 Español",
       "fecha": "2026-12-16T23:55:22.000Z",
@@ -1230,6 +1595,10 @@
         {
           "fuente": "El Financiero (Nacional)",
           "url": "https://www.elfinanciero.com.mx/nacional/2026/12/15/mexico-sera-sede-de-la-cumbre-del-g20-en-2029"
+        },
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/estados-unidos-registra-en-2026-m%C3%A1s-salidas-de-migrantes-que-llegadas/a-80260360"
         }
       ],
       "relevancia": 14,
@@ -1255,6 +1624,12 @@
             "url": "https://www.elfinanciero.com.mx/nacional/2026/12/15/mexico-sera-sede-de-la-cumbre-del-g20-en-2029",
             "titulo": "A ‘engalanar’ Palacio Nacional: Sheinbaum y México recibirán la cumbre del G20 en 2029",
             "extracto": "La declaración final de la cumbre del G20 en Miami confirmó el calendario de países anfitriones hasta 2030, que incluye a Reino Unido, Corea del Sur, México y Arabia Saudita."
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/estados-unidos-registra-en-2026-m%C3%A1s-salidas-de-migrantes-que-llegadas/a-80260360",
+            "titulo": "Estados Unidos registra en 2026 más salidas de migrantes que llegadas",
+            "extracto": "El fenómeno comenzó en 2025, coincidiendo con el inicio del segundo mandato de Donald Trump y la aplicación de sus políticas antiinmigratorias."
           }
         ]
       }
@@ -1380,6 +1755,475 @@
       }
     },
     {
+      "titulo": "Samuel García asegura que un juez le otorgó suspensión para liberar cuentas bloqueadas por la UIF",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T05:08:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Samuel García afirmó que un juez de distrito ordenó liberar sus cuentas bloqueadas por la UIF tras señalamientos de desvío hacia su despacho.",
+      "url": "https://www.excelsior.com.mx/nacional/amuel-garcia-asegura-suspension-amparo-bloqueo-cuentas-uif-nuevo-leon",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/17/6b24bef745ae5.png",
+        "alt": "Imagen de la nota: Samuel García asegura que un juez le otorgó suspensión para liberar cuentas bloqueadas por la UIF",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/amuel-garcia-asegura-suspension-amparo-bloqueo-cuentas-uif-nuevo-leon",
+            "titulo": "Samuel García asegura que un juez le otorgó suspensión para liberar cuentas bloqueadas por la UIF",
+            "extracto": "Samuel García afirmó que un juez de distrito ordenó liberar sus cuentas bloqueadas por la UIF tras señalamientos de desvío hacia su despacho."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bloqueo de cuentas es ‘una medida preventiva’: ASF explica cómo aplica la medida contra funcionarios",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-18T05:05:25.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Con cuatro pasos, la Auditoría Superior de la Federación (ASF) explicó cómo es que se consigue el bloqueo de cuentas de funcionarios.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/17/asf-explica-como-aplica-el-bloqueo-de-cuentas-de-funcionarios-como-samuel-garcia-es-una-medida-preventiva",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/B8txh7qk8gWxOW5y6fe73w_y6Ng=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/JRTCJKYYKVCL5MWHXOROP4LMVQ.jpeg",
+        "alt": "La ASF explicó cómo es que se logra el bloqueo de cuentas de funcionarios tras detectar irregularidades.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/17/asf-explica-como-aplica-el-bloqueo-de-cuentas-de-funcionarios-como-samuel-garcia-es-una-medida-preventiva",
+            "titulo": "Bloqueo de cuentas es ‘una medida preventiva’: ASF explica cómo aplica la medida contra funcionarios",
+            "extracto": "Con cuatro pasos, la Auditoría Superior de la Federación (ASF) explicó cómo es que se consigue el bloqueo de cuentas de funcionarios."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-18T05:00:13.000Z",
+      "categoria": "ia",
+      "resumen": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg",
+        "alt": "Imagen de la nota: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+        "credito": "Hugging Face Blog"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hugging Face Blog",
+            "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+            "titulo": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Por qué hay empresas chinas que están pagando a jóvenes africanos para que jueguen a videojuegos",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T04:56:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En China, los fanáticos del videojuego Delta Force pagan a jóvenes africanos para que disputen las partes aburridas del juego.",
+      "url": "https://www.bbc.com/mundo/articles/cmn0ddr3kr22o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/516d/live/49613700-f94a-11f1-8195-9b194497d3ab.png",
+        "alt": "Imagen de la nota: Por qué hay empresas chinas que están pagando a jóvenes africanos para que jueguen a videojuegos",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cmn0ddr3kr22o",
+            "titulo": "Por qué hay empresas chinas que están pagando a jóvenes africanos para que jueguen a videojuegos",
+            "extracto": "En China, los fanáticos del videojuego Delta Force pagan a jóvenes africanos para que disputen las partes aburridas del juego."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Congreso de EE.UU. aprueba prohibición para importar carros chinos",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T04:54:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La medida abarcaría al menos 15 años; el Gobierno chino instó a Estados Unidos a “respetar los principios de la economía de mercado\".",
+      "url": "https://www.dw.com/es/congreso-de-ee-uu-aprueba-prohibici%C3%B3n-para-importar-carros-chinos/a-80260461",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/congreso-de-ee-uu-aprueba-prohibici%C3%B3n-para-importar-carros-chinos/a-80260461",
+            "titulo": "Congreso de EE.UU. aprueba prohibición para importar carros chinos",
+            "extracto": "La medida abarcaría al menos 15 años; el Gobierno chino instó a Estados Unidos a “respetar los principios de la economía de mercado\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tras 20 años, reabre el Orquideario de Chapultepec",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T04:52:14.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Orquideario del Jardín Botánico cuenta con más de mil 600 ejemplares de 100 especies de orquídeas, 240 vitrales Art Déco",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/tras-20-anos-reabre-orquideario-chapultepec",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/17/6b24b86c1e579.jpeg",
+        "alt": "Imagen de la nota: Tras 20 años, reabre el Orquideario de Chapultepec",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/tras-20-anos-reabre-orquideario-chapultepec",
+            "titulo": "Tras 20 años, reabre el Orquideario de Chapultepec",
+            "extracto": "El Orquideario del Jardín Botánico cuenta con más de mil 600 ejemplares de 100 especies de orquídeas, 240 vitrales Art Déco"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La hija de Félix Salgado Macedonio es la virtual candidata de Morena para Iguala",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T04:24:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Morena publicó registros definitivos de coordinadores municipales en Guerrero, con Manuela Celeste Salgado Pineda en Iguala y Ricardo Salinas Méndez en Acapulco.",
+      "url": "https://www.excelsior.com.mx/politica/morena-coordinadores-municipales-guerrero-manuela-salgado-iguala-acapulco-1",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/17/6b24b8f11b284.png",
+        "alt": "Imagen de la nota: La hija de Félix Salgado Macedonio es la virtual candidata de Morena para Iguala",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/politica/morena-coordinadores-municipales-guerrero-manuela-salgado-iguala-acapulco-1",
+            "titulo": "La hija de Félix Salgado Macedonio es la virtual candidata de Morena para Iguala",
+            "extracto": "Morena publicó registros definitivos de coordinadores municipales en Guerrero, con Manuela Celeste Salgado Pineda en Iguala y Ricardo Salinas Méndez en Acapulco."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Nick Srnicek: “Cuando usamos IA en el trabajo, le estamos enseñando a sustituirnos”",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T03:34:14.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El estilo de Nick Srnicek (su apellido se pronuncia /sernik/) es engañosamente didáctico: su reciente libro ‘Imperios de silicio: la lucha por el control de la IA’ (Caja Negra) se empieza leyendo como una enciclopedia de la IA termina llevando al lector a territorios…",
+      "url": "https://www.eleconomista.com.mx/tecnologia/nick-srnicek-ia-trabajo-le-ensenando-sustituirnos-20261217-849653.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/17/6b24a9570a0aa.jpeg",
+        "alt": "Imagen de la nota: Nick Srnicek: “Cuando usamos IA en el trabajo, le estamos enseñando a sustituirnos”",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/nick-srnicek-ia-trabajo-le-ensenando-sustituirnos-20261217-849653.html",
+            "titulo": "Nick Srnicek: “Cuando usamos IA en el trabajo, le estamos enseñando a sustituirnos”",
+            "extracto": "El estilo de Nick Srnicek (su apellido se pronuncia /sernik/) es engañosamente didáctico: su reciente libro ‘Imperios de silicio: la lucha por el control de la IA’ (Caja Negra) se empieza leyendo como una enciclopedia de la IA termina llevando al lector a territorios…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Descartan fallo de inteligencia en atentado antisemita en Australia",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T02:37:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El primer ministro australiano, Anthony Albanese, afirmó que el informe muestra \"magnitud del antisemitismo\" en el país y prometió adoptar sus recomendaciones.",
+      "url": "https://www.dw.com/es/descartan-fallo-de-inteligencia-en-atentado-antisemita-en-australia/a-80260385",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/75601060_6.jpg",
+        "alt": "En la imagen aparece varias ofrendas en memoria de las víctimas del atentado.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/descartan-fallo-de-inteligencia-en-atentado-antisemita-en-australia/a-80260385",
+            "titulo": "Descartan fallo de inteligencia en atentado antisemita en Australia",
+            "extracto": "El primer ministro australiano, Anthony Albanese, afirmó que el informe muestra \"magnitud del antisemitismo\" en el país y prometió adoptar sus recomendaciones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+      "fuente": "The Verge",
+      "fecha": "2026-12-18T02:01:55.000Z",
+      "categoria": "ia",
+      "resumen": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "Photo collage of a server room with data visualizations.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+            "titulo": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+            "extracto": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Día Internacional del Migrante: la era de las expulsiones y los retornos sin red",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-18T02:01:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Con casi un millón de deportados desde Estados Unidos, centros de “retorno” impulsados por Europa en África y fallos judiciales que avalan devoluciones en frontera, el Día Internacional del Migrante, que se celebra este viernes 18 de diciembre, encuentra a más de 300 millones…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261218-d%C3%ADa-internacional-del-migrante-la-era-de-las-expulsiones-y-los-retornos-sin-red",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/c51b0e56-fa86-11f1-ad94-c96e65c7c051/w:1024/p:16x9/9b1de77715f86a60d294622c1806e8a1c5918423w.jpg",
+        "alt": "Imagen de la nota: Día Internacional del Migrante: la era de las expulsiones y los retornos sin red",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261218-d%C3%ADa-internacional-del-migrante-la-era-de-las-expulsiones-y-los-retornos-sin-red",
+            "titulo": "Día Internacional del Migrante: la era de las expulsiones y los retornos sin red",
+            "extracto": "Con casi un millón de deportados desde Estados Unidos, centros de “retorno” impulsados por Europa en África y fallos judiciales que avalan devoluciones en frontera, el Día Internacional del Migrante, que se celebra este viernes 18 de diciembre, encuentra a más de 300 millones…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Jefe de ONU condena ataque israelí que mató a cascos azules en Siria",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T01:54:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "\"Nadie debería tener que morir jamás al servicio de la causa de la paz\", afirmó Stéphane Dujarric, portavoz del secretario general António Guterres, en un comunicado.",
+      "url": "https://www.dw.com/es/jefe-de-onu-condena-ataque-israel%C3%AD-que-mat%C3%B3-a-cascos-azules-en-siria/a-80260378",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80245772_6.jpg",
+        "alt": "Un médico de la Fuerza Aérea israelí y un paramédico transportan a un soldado de las fuerzas de paz de la ONU herido en el ataque en el sur de Siria. (16.12.2026)",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/jefe-de-onu-condena-ataque-israel%C3%AD-que-mat%C3%B3-a-cascos-azules-en-siria/a-80260378",
+            "titulo": "Jefe de ONU condena ataque israelí que mató a cascos azules en Siria",
+            "extracto": "\"Nadie debería tener que morir jamás al servicio de la causa de la paz\", afirmó Stéphane Dujarric, portavoz del secretario general António Guterres, en un comunicado."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cientos de manifestantes salen a las calles de Israel para protestar contra Eisenkot",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-18T01:52:21.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Simpatizantes de Benjamin Netanyahu y opositores salieron a las calles de Israel para expresar su rechazo al gobierno de Gadi Eisenkot, a quien acusan de fraude. Los manifestantes protagonizaron bloqueos en las vías y agresiones racistas, asegurando que \"el proyecto sionista…",
+      "url": "https://www.france24.com/es/video/20261218-cientos-de-manifestantes-salen-a-las-calles-de-israel-para-protestar-contra-eisenkot",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/379c9e6a-fa85-11f1-9a17-c96e65c7c051/w:1024/p:16x9/ES-20261217-191008-191204-CS.jpg",
+        "alt": "Imagen de la nota: Cientos de manifestantes salen a las calles de Israel para protestar contra Eisenkot",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261218-cientos-de-manifestantes-salen-a-las-calles-de-israel-para-protestar-contra-eisenkot",
+            "titulo": "Cientos de manifestantes salen a las calles de Israel para protestar contra Eisenkot",
+            "extracto": "Simpatizantes de Benjamin Netanyahu y opositores salieron a las calles de Israel para expresar su rechazo al gobierno de Gadi Eisenkot, a quien acusan de fraude. Los manifestantes protagonizaron bloqueos en las vías y agresiones racistas, asegurando que \"el proyecto sionista…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Informe desde Buenos Aires: Tribunal suaviza las restricciones de Cristina Fernández",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-18T01:36:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Justicia argentina suavizó las condenas contra la expresidenta Cristina Fernández de Kichner, quien enfrenta seis años de prisión domiciliaria por corrupción. Entre las restricciones que se flexibilizaron se encuentran retirarle la tobillera electrónica y levantó las…",
+      "url": "https://www.france24.com/es/video/20261218-informe-desde-buenos-aires-tribunal-suaviza-las-restricciones-de-cristina-fern%C3%A1ndez",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/0398bcaa-fa82-11f1-add1-b345180e84f4/w:1024/p:16x9/ES-20261217-183607-183726-CS.jpg",
+        "alt": "Imagen de la nota: Informe desde Buenos Aires: Tribunal suaviza las restricciones de Cristina Fernández",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261218-informe-desde-buenos-aires-tribunal-suaviza-las-restricciones-de-cristina-fern%C3%A1ndez",
+            "titulo": "Informe desde Buenos Aires: Tribunal suaviza las restricciones de Cristina Fernández",
+            "extracto": "La Justicia argentina suavizó las condenas contra la expresidenta Cristina Fernández de Kichner, quien enfrenta seis años de prisión domiciliaria por corrupción. Entre las restricciones que se flexibilizaron se encuentran retirarle la tobillera electrónica y levantó las…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Jueza de EE.UU. pospone decisión sobre inmunidad de Maduro y Flores",
+      "fuente": "DW Español",
+      "fecha": "2026-12-17T23:45:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La fiscalía y los abogados defensores fueron interrogados por la jueza Analisa Torres, quien pospuso su decisión sobre la inmunidad de Nicolás Maduro y Cilia Flores, que estuvieron en la audiencia.",
+      "url": "https://www.dw.com/es/jueza-de-ee-uu-pospone-decisi%C3%B3n-sobre-inmunidad-de-maduro-y-flores/a-80260342",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/jueza-de-ee-uu-pospone-decisi%C3%B3n-sobre-inmunidad-de-maduro-y-flores/a-80260342",
+            "titulo": "Jueza de EE.UU. pospone decisión sobre inmunidad de Maduro y Flores",
+            "extracto": "La fiscalía y los abogados defensores fueron interrogados por la jueza Analisa Torres, quien pospuso su decisión sobre la inmunidad de Nicolás Maduro y Cilia Flores, que estuvieron en la audiencia."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Dreame drops out of CES 2027 amid signs of financial trouble",
+      "fuente": "The Verge",
+      "fecha": "2026-12-17T23:05:35.000Z",
+      "categoria": "tecnologia",
+      "resumen": "At CES this year, a Dreame PR representative told me the company had just signed the agreement for CES 2027 and would have the biggest booth in CES history. Fast forward 11 months, and the robot vacuum company, which has much grander aspirations, confirmed it has pulled out of…",
+      "url": "https://www.theverge.com/tech/1058720/dreame-cancels-ces-2027-booth-reported-financial-trouble",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/IMG_6183.jpg?quality=90&strip=all&crop=0%2C15.095986038394%2C100%2C69.808027923211&w=1200",
+        "alt": "IMG_6183",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1058720/dreame-cancels-ces-2027-booth-reported-financial-trouble",
+            "titulo": "Dreame drops out of CES 2027 amid signs of financial trouble",
+            "extracto": "At CES this year, a Dreame PR representative told me the company had just signed the agreement for CES 2027 and would have the biggest booth in CES history. Fast forward 11 months, and the robot vacuum company, which has much grander aspirations, confirmed it has pulled out of…"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Volodimir Zelenski: Trump “se está poniendo del lado de Rusia”",
       "fuente": "DW Español",
       "fecha": "2026-12-17T21:59:00.000Z",
@@ -1465,6 +2309,31 @@
             "url": "https://www.eleconomista.com.mx/tecnologia/audiencias-sinteticas-marcas-prueban-campanas-consumidores-creados-ia-20261217-849588.html",
             "titulo": "Audiencias sintéticas: marcas prueban sus campañas con consumidores creados por IA",
             "extracto": "Las empresas comienzan a utilizar perfiles generados con inteligencia artificial para probar campañas, empaques y productos. Aunque prometen reducir costos y tiempos de investigación, un estudio independiente advierte que todavía tienen dificultades para reproducir la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Keycloak authentication bypass/account takeover vulnerability",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-17T20:44:55.000Z",
+      "categoria": "tecnologia",
+      "resumen": "https://cert.europa.eu/publications/security-advisories/2026... ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50942394 Points: 318 # Comments: 94",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+            "titulo": "Keycloak authentication bypass/account takeover vulnerability",
+            "extracto": "https://cert.europa.eu/publications/security-advisories/2026... ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50942394 Points: 318 # Comments: 94"
           }
         ]
       }
@@ -1748,7 +2617,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://mistral.ai/news/mistral-5",
             "titulo": "Mistral 5 Nano and Flash",
-            "extracto": "Article URL: https://mistral.ai/news/mistral-5/ Comments URL: https://news.ycombinator.com/item?id=50940325 Points: 602 # Comments: 188"
+            "extracto": "Article URL: https://mistral.ai/news/mistral-5/ Comments URL: https://news.ycombinator.com/item?id=50940325 Points: 1132 # Comments: 311"
           }
         ]
       }
@@ -1838,6 +2707,31 @@
             "fuente": "Hugging Face Blog",
             "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
             "titulo": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "1Password autofill leaked name, email and partial card numbers",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-17T17:43:42.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://www.terra.security/blog/1leak-1password-autofill-leak Comments URL: https://news.ycombinator.com/item?id=50939439 Points: 393 # Comments: 190",
+      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+            "titulo": "1Password autofill leaked name, email and partial card numbers",
+            "extracto": "Article URL: https://www.terra.security/blog/1leak-1password-autofill-leak Comments URL: https://news.ycombinator.com/item?id=50939439 Points: 393 # Comments: 190"
           }
         ]
       }
@@ -2177,7 +3071,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://opencode.ai/changelog/v2.6.0",
             "titulo": "Goodbye Electron: Native desktop and web on Rune",
-            "extracto": "Article URL: https://opencode.ai/changelog/v2.6.0 Comments URL: https://news.ycombinator.com/item?id=50936753 Points: 714 # Comments: 399"
+            "extracto": "Article URL: https://opencode.ai/changelog/v2.6.0 Comments URL: https://news.ycombinator.com/item?id=50936753 Points: 868 # Comments: 501"
           }
         ]
       }
@@ -2253,6 +3147,10 @@
         {
           "fuente": "France 24 Español",
           "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261217-la-cpi-publica-sus-primeras-%C3%B3rdenes-de-arresto-contra-militares-venezolanos-por-cr%C3%ADmenes-de-lesa-humanidad"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261218-cpi-publica-%C3%B3rdenes-de-captura-contra-dos-ex-altos-mandos-militares-venezolanos"
         }
       ],
       "relevancia": 5,
@@ -2589,15 +3487,19 @@
       "categoria": "mexico-mundo",
       "resumen": "La Knéset derogó la Ley de Comunicaciones, aprobada en julio por el pasado Gobierno de Benjamín Netanyahu y paralizada por el Supremo, que ampliaba el control político sobre los medios de comunicación en Israel.",
       "url": "https://www.dw.com/es/kn%C3%A9set-deroga-ley-que-ampliaba-control-pol%C3%ADtico-sobre-medios-en-israel/a-80247448",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261218-cientos-de-manifestantes-salen-a-las-calles-de-israel-para-protestar-contra-eisenkot"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://static.dw.com/image/80248788_6.jpg",
-        "alt": "bnderas de Israel ante el Parlamento, la Knéset.",
-        "credito": "DW Español"
+        "url": "https://s.france24.com/media/display/379c9e6a-fa85-11f1-9a17-c96e65c7c051/w:1024/p:16x9/ES-20261217-191008-191204-CS.jpg",
+        "alt": "Imagen de la nota: Cientos de manifestantes salen a las calles de Israel para protestar contra Eisenkot",
+        "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -2608,6 +3510,12 @@
             "url": "https://www.dw.com/es/kn%C3%A9set-deroga-ley-que-ampliaba-control-pol%C3%ADtico-sobre-medios-en-israel/a-80247448",
             "titulo": "Knéset deroga ley que ampliaba control político sobre medios en Israel",
             "extracto": "La Knéset derogó la Ley de Comunicaciones, aprobada en julio por el pasado Gobierno de Benjamín Netanyahu y paralizada por el Supremo, que ampliaba el control político sobre los medios de comunicación en Israel."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261218-cientos-de-manifestantes-salen-a-las-calles-de-israel-para-protestar-contra-eisenkot",
+            "titulo": "Cientos de manifestantes salen a las calles de Israel para protestar contra Eisenkot",
+            "extracto": "Simpatizantes de Benjamin Netanyahu y opositores salieron a las calles de Israel para expresar su rechazo al gobierno de Gadi Eisenkot, a quien acusan de fraude. Los manifestantes protagonizaron bloqueos en las vías y agresiones racistas, asegurando que \"el proyecto sionista…"
           }
         ]
       }
@@ -2784,6 +3692,10 @@
         {
           "fuente": "France 24 Español",
           "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261217-proyecto-de-ley-sobre-el-caso-epstein-la-c%C3%A1mara-de-representantes-logra-anular-el-veto-de-trump"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261218-qu%C3%A9-expone-el-respaldo-de-republicano-a-la-anulaci%C3%B3n-del-veto-de-trump-a-ley-sobre-el-caso-epstein"
         }
       ],
       "relevancia": 5,
@@ -2959,7 +3871,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends",
             "titulo": "Reflections on xkcd's “Internet Friends”",
-            "extracto": "Related: Internet Friends - https://news.ycombinator.com/item?id=50924121 ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50931374 Points: 332 # Comments: 244"
+            "extracto": "Related: Internet Friends - https://news.ycombinator.com/item?id=50924121 ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=50931374 Points: 489 # Comments: 342"
           }
         ]
       }
