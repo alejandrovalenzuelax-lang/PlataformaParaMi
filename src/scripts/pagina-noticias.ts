@@ -12,6 +12,19 @@ const estados: Record<NonNullable<Contraste['estado']>, string> = {
   'una sola fuente': 'Una sola fuente',
 };
 
+// Las imágenes de la página, salvo la primera, se piden al acercarse a la pantalla.
+// `loading="lazy"` no basta: en conexiones lentas Chrome adelanta varias pantallas y esas
+// descargas compiten con la primera imagen.
+const porCargar = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entradas, observador) => {
+    for (const { isIntersecting, target } of entradas) {
+      if (!isIntersecting || !(target instanceof HTMLImageElement)) continue;
+      observador.unobserve(target);
+      if (target.dataset.origen) target.src = target.dataset.origen;
+    }
+  }, { rootMargin: '0px 0px 300px 0px' })
+  : null;
+
 if (raiz) iniciar(raiz);
 
 function iniciar(raiz: HTMLElement) {
@@ -20,6 +33,13 @@ function iniciar(raiz: HTMLElement) {
   const mensaje = raiz.querySelector<HTMLElement>('[data-mensaje-noticias]')!;
   const lista = raiz.querySelector<HTMLUListElement>('[data-tarjetas-noticias]')!;
   const plantilla = raiz.querySelector<HTMLTemplateElement>('[data-tarjeta-noticia]')!;
+  const mas = raiz.querySelector<HTMLButtonElement>('[data-mas-noticias]')!;
+  mas.addEventListener('click', () => {
+    const primera = mostradas;
+    mostrarTanda();
+    // El foco pasa a la primera tarjeta nueva para seguir leyendo con teclado.
+    lista.children[primera]?.querySelector<HTMLElement>('a, button')?.focus();
+  });
   const lote: Noticia[] = JSON.parse(raiz.dataset.lote ?? '[]');
   const categorias: Record<string, string> = JSON.parse(raiz.dataset.categorias ?? '{}');
   let guardadas = new Map<string, Noticia>();
@@ -27,10 +47,31 @@ function iniciar(raiz: HTMLElement) {
   let disponible = true;
   let actual = 'todas';
 
-  function dibujar() {
-    const noticias = actual === 'guardadas' ? [...guardadas.values()].sort((a, b) => b.fecha.localeCompare(a.fecha))
+  // Se dibujan por tandas: armar las 150 tarjetas de golpe retrasaba la primera pintura
+  // y la imagen principal (Lighthouse móvil). El resto llega con "Mostrar más noticias".
+  // Al abrir la página se pintan primero 6 y la tanda se completa cuando terminó de cargar.
+  const porTanda = 12;
+  const primeraPintura = 6;
+  const refrescos = new WeakMap<Element, () => void>();
+  let noticias: Noticia[] = [];
+  let mostradas = 0;
+
+  function mostrarTanda(cuantas = porTanda) {
+    const tanda = noticias.slice(mostradas, mostradas + cuantas);
+    lista.append(...tanda.map((noticia, indice) => tarjeta(noticia, mostradas === 0 && indice === 0)));
+    mostradas += tanda.length;
+    const faltan = noticias.length - mostradas;
+    mas.hidden = faltan <= 0;
+    mas.textContent = `Mostrar más noticias (${faltan} restantes)`;
+  }
+
+  function dibujar(cuantas = porTanda) {
+    noticias = actual === 'guardadas' ? [...guardadas.values()].sort((a, b) => b.fecha.localeCompare(a.fecha))
       : actual === 'todas' ? lote : lote.filter(({ categoria }) => categoria === actual);
-    lista.replaceChildren(...noticias.map(tarjeta));
+    porCargar?.disconnect();
+    lista.replaceChildren();
+    mostradas = 0;
+    mostrarTanda(cuantas);
     if (actual === 'guardadas' && !disponible) mensaje.textContent = 'No se pudieron abrir las noticias guardadas.';
     else if (actual !== 'guardadas' && raiz.dataset.errorCarga === 'si') mensaje.textContent = 'No se pudo cargar el lote de noticias.';
     else if (noticias.length > 0) mensaje.textContent = '';
@@ -38,7 +79,7 @@ function iniciar(raiz: HTMLElement) {
       : actual === 'todas' ? 'Aún no hay noticias.' : 'Aún no hay noticias en esta categoría.';
   }
 
-  function tarjeta(noticia: Noticia) {
+  function tarjeta(noticia: Noticia, prioritaria = false) {
     const elemento = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement;
     const estado = elemento.querySelector<HTMLElement>('[data-estado-noticia]')!;
     const leer = elemento.querySelector<HTMLAnchorElement>('[data-fuente-noticia]')!;
@@ -53,7 +94,7 @@ function iniciar(raiz: HTMLElement) {
       fechaLocal.format(new Date(noticia.fecha)),
     ].filter(Boolean).join(' · ');
     prepararEnlace(leer, noticia.url);
-    mostrarImagen(elemento, noticia.imagen);
+    mostrarImagen(elemento, noticia.imagen, prioritaria);
 
     if (noticia.contraste) {
       mostrarContraste(elemento, noticia.contraste);
@@ -116,6 +157,7 @@ function iniciar(raiz: HTMLElement) {
     });
 
     actualizarBotones();
+    refrescos.set(elemento, actualizarBotones);
     return elemento;
   }
 
@@ -153,10 +195,18 @@ function iniciar(raiz: HTMLElement) {
     } catch {
       disponible = false;
     }
-    dibujar();
+    // Fuera de "Guardadas" basta con actualizar los botones: volver a dibujar duplicaría el trabajo.
+    if (actual === 'guardadas') dibujar(Math.max(mostradas, porTanda));
+    else for (const elemento of lista.children) refrescos.get(elemento)?.();
   }
 
-  dibujar();
+  function completarTanda() {
+    if (mostradas < porTanda) mostrarTanda(porTanda - mostradas);
+  }
+
+  dibujar(primeraPintura);
+  if (document.readyState === 'complete') completarTanda();
+  else window.addEventListener('load', completarTanda, { once: true });
   void cargarGuardadas();
   window.addEventListener('pageshow', ({ persisted }) => { if (persisted) void cargarGuardadas(); });
 }
@@ -232,7 +282,7 @@ function mostrarContraste(elemento: HTMLElement, contraste: Contraste) {
 }
 
 /** La imagen se pide a su origen (no se copia al sitio). Si no carga, la tarjeta queda sin ella. */
-function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen']) {
+function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen'], prioritaria: boolean) {
   const figura = elemento.querySelector<HTMLElement>('[data-figura-noticia]')!;
   if (!imagen) return figura.remove();
   try {
@@ -241,7 +291,17 @@ function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen']) {
     const foto = figura.querySelector<HTMLImageElement>('[data-imagen-noticia]')!;
     foto.addEventListener('error', () => figura.remove(), { once: true });
     foto.alt = imagen.alt;
-    foto.src = origen.href;
+    // La de la primera tarjeta queda en la primera pantalla: se pide ya y con prioridad.
+    if (prioritaria) {
+      foto.loading = 'eager';
+      foto.fetchPriority = 'high';
+    }
+    if (prioritaria || !porCargar) {
+      foto.src = origen.href;
+    } else {
+      foto.dataset.origen = origen.href;
+      porCargar.observe(foto);
+    }
     figura.querySelector('[data-credito-noticia]')!.textContent = imagen.credito;
     figura.hidden = false;
   } catch {
