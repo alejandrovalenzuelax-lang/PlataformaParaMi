@@ -1,6 +1,306 @@
 {
   "noticias": [
     {
+      "titulo": "Dos disparos devuelven la tensión a Polanco",
+      "fuente": "El País México",
+      "fecha": "2026-12-18T21:20:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los tiros dejan un herido al que trataron de robar una bolsa con dinero y traen de vuelta la angustia al exclusivo barrio de Ciudad de México un año después del asesinato del estilista Micky Hair",
+      "url": "https://elpais.com/mexico/2026-12-18/dos-disparos-devuelven-la-tension-a-polanco.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/KQOFAODDMBDCJKHLJE2PQOV4WQ.jpg?auth=a5c242b15e7cfd62488b515178dd2ec3ab0b8156aa61d54a0b6b0af318bb5fee",
+        "alt": "Así luce la joyería que fue robada el pasado 26 de junio en una plaza comercial de Polanco, donde cuatro sujetos con marros, rompieron la vitrina de la tienda y sustrajeron relojes de lujo, dándose…",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-18/dos-disparos-devuelven-la-tension-a-polanco.html",
+            "titulo": "Dos disparos devuelven la tensión a Polanco",
+            "extracto": "Los tiros dejan un herido al que trataron de robar una bolsa con dinero y traen de vuelta la angustia al exclusivo barrio de Ciudad de México un año después del asesinato del estilista Micky Hair"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Qué es un río atmosférico, el fenómeno que ‘empapará’ a México el fin de semana?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-18T19:56:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Conagua también informó que el frente frío 13 se desplazará rápidamente sobre el noreste y oriente del país.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/18/que-es-un-rio-atmosferico-el-fenomeno-que-empapara-a-mexico-el-fin-de-semana",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/V_P5LDWPG9SIkb84BxblHVnbF7Y=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/7IU3ZOYWKBBJPPNGW2QKTTFVNY.jpg",
+        "alt": "Es común que un río atmosférico aparezca en los meses de invierno sobre el océano Pacífico, explicó la Conagua. (Cuartoscuro).",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/18/que-es-un-rio-atmosferico-el-fenomeno-que-empapara-a-mexico-el-fin-de-semana",
+            "titulo": "¿Qué es un río atmosférico, el fenómeno que ‘empapará’ a México el fin de semana?",
+            "extracto": "La Conagua también informó que el frente frío 13 se desplazará rápidamente sobre el noreste y oriente del país."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México se suma a coalición internacional para erradicar la violencia contra las mujeres; detectan fallas en políticas de cuidados",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-18T19:53:44.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Con la inclusión a dicha coalición, la Secretaría de las Mujeres busca mejorar la atención a víctimas y combatir agresiones digitales",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-se-suma-a-coalicion-internacional-para-erradicar-la-violencia-contra-las-mujeres-detectan-fallas-en-politicas-de-cuidados",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/MD2N4YAFJJA33MZ6C74QYOJDLQ.png?auth=5b12a6016b5519229c10b37bc939852936080f56cb78f45a808d674383324ca5&smart=true&width=500",
+        "alt": "Secretaria de las Mujeres, Laura Itzel Castillo. Foto: Secretaría de las Mujeres",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-se-suma-a-coalicion-internacional-para-erradicar-la-violencia-contra-las-mujeres-detectan-fallas-en-politicas-de-cuidados",
+            "titulo": "México se suma a coalición internacional para erradicar la violencia contra las mujeres; detectan fallas en políticas de cuidados",
+            "extracto": "Con la inclusión a dicha coalición, la Secretaría de las Mujeres busca mejorar la atención a víctimas y combatir agresiones digitales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Detenida María del Carmen Albarrán Gabriel, alcaldesa de Donato Guerra en el Estado de México",
+      "fuente": "El País México",
+      "fecha": "2026-12-18T19:17:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta municipal está acusada de peculado por la Fiscalía General de la República",
+      "url": "https://elpais.com/mexico/2026-12-18/detenida-maria-del-carmen-albarran-gabriel-alcaldesa-de-donato-guerra-en-el-estado-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/FKSCLY74NVE7ZEUCCTTNXKIG4M.jpg?auth=0191bb957b6c69e8949a609fcf424f3017b95b47f1adf3a67465eba6d9f133dc",
+        "alt": "MÉXICO - MARÍA DEL CARMEN ALBARRÁN",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-18/detenida-maria-del-carmen-albarran-gabriel-alcaldesa-de-donato-guerra-en-el-estado-de-mexico.html",
+            "titulo": "Detenida María del Carmen Albarrán Gabriel, alcaldesa de Donato Guerra en el Estado de México",
+            "extracto": "La presidenta municipal está acusada de peculado por la Fiscalía General de la República"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Brasil, Canadá y México intentan forjar un contrapeso a Trump en las Américas",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T17:35:12.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Brasil, México y Canadá anunciaron esta semana una inesperada alianza estratégica y de seguridad, un intento de crear un contrapeso a la hegemonía del presidente estadounidense Donald Trump y sus aliados conservadores en Latinoamérica, según analistas.",
+      "url": "https://www.eleconomista.com.mx/internacionales/brasil-canada-mexico-intentan-forjar-contrapeso-trump-americas-20261218-849761.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/18/6b256e79cc4ce.png",
+        "alt": "Imagen de la nota: Brasil, Canadá y México intentan forjar un contrapeso a Trump en las Américas",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/brasil-canada-mexico-intentan-forjar-contrapeso-trump-americas-20261218-849761.html",
+            "titulo": "Brasil, Canadá y México intentan forjar un contrapeso a Trump en las Américas",
+            "extracto": "Brasil, México y Canadá anunciaron esta semana una inesperada alianza estratégica y de seguridad, un intento de crear un contrapeso a la hegemonía del presidente estadounidense Donald Trump y sus aliados conservadores en Latinoamérica, según analistas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Segob y embajador Lazzeri destacan protección a mexicanos en EU; \"no están solos\", dicen",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-18T16:37:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "\"México es y será siempre su casa\", sostuvo la secretaria de Gobernación, Rosa Icela Rodríguez",
+      "url": "https://www.eluniversal.com.mx/nacion/segob-y-embajador-lazzeri-destacan-proteccion-a-mexicanos-en-eu-no-estan-solos-dicen",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/SWXV37C2WFEHDIDKNDCFTBPJYQ.jpg?auth=9c3c39fc8aed3336a3a0d9256835b3bf7d9601dfcbe21f8f1ec93609567e3b4e&smart=true&width=500",
+        "alt": "La secretaria de Gobernación, Rosa Icela Rodríguez. Foto: Presidencia",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/segob-y-embajador-lazzeri-destacan-proteccion-a-mexicanos-en-eu-no-estan-solos-dicen",
+            "titulo": "Segob y embajador Lazzeri destacan protección a mexicanos en EU; \"no están solos\", dicen",
+            "extracto": "\"México es y será siempre su casa\", sostuvo la secretaria de Gobernación, Rosa Icela Rodríguez"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México se acerca a Estados Unidos en uso de IA, pero el impacto económico sigue siendo bajo",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T16:16:42.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "México se acerca a Estados Unidos en uso de IA generativa, aunque sólo una de cada tres empresas la utiliza y 70% de los especialistas consultados por la FGV considera que su impacto económico todavía es bajo.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/mexico-acerca-estados-unidos-ia-impacto-economico-sigue-siendo-20261218-849746.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/10/21/6ad914ec2c5ff.png",
+        "alt": "Imagen de la nota: México se acerca a Estados Unidos en uso de IA, pero el impacto económico sigue siendo bajo",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/mexico-acerca-estados-unidos-ia-impacto-economico-sigue-siendo-20261218-849746.html",
+            "titulo": "México se acerca a Estados Unidos en uso de IA, pero el impacto económico sigue siendo bajo",
+            "extracto": "México se acerca a Estados Unidos en uso de IA generativa, aunque sólo una de cada tres empresas la utiliza y 70% de los especialistas consultados por la FGV considera que su impacto económico todavía es bajo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Así se utilizan los drones en México una década después de su llegada",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T16:02:38.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Mientras el reparto de mercancías avanza lentamente, los drones industriales de hasta un millón de pesos encuentran oportunidades de negocio en la construcción, el campo y la seguridad privada.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/asi-utilizan-drones-mexico-decada-llegada-20261218-849743.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/files/fp/uploads/2025/08/08/6896373c551b5.r_d.714-903-0.jpeg",
+        "alt": "Imagen de la nota: Así se utilizan los drones en México una década después de su llegada",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/asi-utilizan-drones-mexico-decada-llegada-20261218-849743.html",
+            "titulo": "Así se utilizan los drones en México una década después de su llegada",
+            "extracto": "Mientras el reparto de mercancías avanza lentamente, los drones industriales de hasta un millón de pesos encuentran oportunidades de negocio en la construcción, el campo y la seguridad privada."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "GAFI exige más controles a México, repuntan bolsas por IA, crece oposición a Trump y avanzan trenes",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T14:29:39.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "\"La Primera de El Economista\" concentra las notas más relevantes de la portada del periódico, con el contexto y análisis que marcan la agenda económica del día. ¡Síguenos en nuestras redes sociales para mantenerte informado!",
+      "url": "https://www.eleconomista.com.mx/videos/gafi-exige-controles-mexico-repuntan-bolsas-ia-crece-oposicion-trump-avanzan-trenes-20261218-849725.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/18/6b25430540ec4.jpeg",
+        "alt": "Imagen de la nota: GAFI exige más controles a México, repuntan bolsas por IA, crece oposición a Trump y avanzan trenes",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/videos/gafi-exige-controles-mexico-repuntan-bolsas-ia-crece-oposicion-trump-avanzan-trenes-20261218-849725.html",
+            "titulo": "GAFI exige más controles a México, repuntan bolsas por IA, crece oposición a Trump y avanzan trenes",
+            "extracto": "\"La Primera de El Economista\" concentra las notas más relevantes de la portada del periódico, con el contexto y análisis que marcan la agenda económica del día. ¡Síguenos en nuestras redes sociales para mantenerte informado!"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La mañanera de Sheinbaum, 18 de diciembre, transmisión en vivo",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-18T13:24:18.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sigue lo más relevante de la conferencia matutina de la Presidenta de México",
+      "url": "https://www.eluniversal.com.mx/nacion/la-mananera-de-sheinbaum-18-de-diciembre-transmision-en-vivo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/IENVLWJAA5CVLKL6NIKVJ2EKKQ.jpg?auth=ecbeefbc366ebc9c892241ff9aa21ee2f8bf9a751f8b334575dcc882f568a9ef&smart=true&width=500",
+        "alt": "Presidenta Claudia Sheinbaum durante su conferencia de prensa este 17 de diciembre desde Palacio Nacional. Foto: EFE / Mario Guzmán",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/la-mananera-de-sheinbaum-18-de-diciembre-transmision-en-vivo",
+            "titulo": "La mañanera de Sheinbaum, 18 de diciembre, transmisión en vivo",
+            "extracto": "Sigue lo más relevante de la conferencia matutina de la Presidenta de México"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "JAC anticipa cierres de agencias automotrices en 2027 y ajustes en la cobertura de las marcas en México",
       "fuente": "Expansión",
       "fecha": "2026-12-18T11:34:52.000Z",
@@ -324,6 +624,870 @@
       }
     },
     {
+      "titulo": "Alertan aumento de fraudes cibernéticos en temporada decembrina en Nuevo León",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T21:51:27.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Autoridades estatales recomendaron extremar precauciones al realizar compras por internet, evitar pagos fuera de las plataformas oficiales y proteger los datos personales.",
+      "url": "https://www.excelsior.com.mx/nacional/nuevoleon-alertan-fraudes-ciberneticos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b25a9fda68a6.jpeg",
+        "alt": "Imagen de la nota: Alertan aumento de fraudes cibernéticos en temporada decembrina en Nuevo León",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/nuevoleon-alertan-fraudes-ciberneticos",
+            "titulo": "Alertan aumento de fraudes cibernéticos en temporada decembrina en Nuevo León",
+            "extracto": "Autoridades estatales recomendaron extremar precauciones al realizar compras por internet, evitar pagos fuera de las plataformas oficiales y proteger los datos personales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Eres fan de Harry Potter? Habrá un paseo navideño gratis en CDMX",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T21:50:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Si eres fan de Harry Potter y buscas un plan diferente para esta Navidad, hay una experiencia que podría interesarte. Parque La Mexicana tendrá un paseo...",
+      "url": "https://www.excelsior.com.mx/cultura/harry-potter-tendra-paseo-navideno-gratis-cdmx-fechas-horarios-y-como-reservar",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/18/6b25a5051d5df.r_d.241-221-0.jpeg",
+        "alt": "Imagen de la nota: ¿Eres fan de Harry Potter? Habrá un paseo navideño gratis en CDMX",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/cultura/harry-potter-tendra-paseo-navideno-gratis-cdmx-fechas-horarios-y-como-reservar",
+            "titulo": "¿Eres fan de Harry Potter? Habrá un paseo navideño gratis en CDMX",
+            "extracto": "Si eres fan de Harry Potter y buscas un plan diferente para esta Navidad, hay una experiencia que podría interesarte. Parque La Mexicana tendrá un paseo..."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Condenan a Luigi Mangione a más de 35 años de prisión por el asesinato del director de la mayor aseguradora de salud de EE.UU.",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T21:48:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Mangione fue condenado este viernes a más de 35 años de prisión por asesinar a tiros a Brian Thompson, director ejecutivo de UnitedHealthcare, la mayor aseguradora de salud de EE.UU.",
+      "url": "https://www.bbc.com/mundo/articles/cwyvdv4m885po",
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261218-luigi-mangione-es-condenado-a-m%C3%A1s-de-35-a%C3%B1os-de-prisi%C3%B3n-por-el-asesinato-del-ceo-de-unitedhealthcare"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/5b7e3c20-f694-11f1-a3bd-2733bb4eb9ba/w:1024/p:16x9/aa586f124763265d680c00380040cb2d867ac75d.jpg",
+        "alt": "Imagen de la nota: Luigi Mangione es condenado a más de 35 años de prisión por el asesinato del CEO de UnitedHealthcare",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cwyvdv4m885po",
+            "titulo": "Condenan a Luigi Mangione a más de 35 años de prisión por el asesinato del director de la mayor aseguradora de salud de EE.UU.",
+            "extracto": "Mangione fue condenado este viernes a más de 35 años de prisión por asesinar a tiros a Brian Thompson, director ejecutivo de UnitedHealthcare, la mayor aseguradora de salud de EE.UU."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261218-luigi-mangione-es-condenado-a-m%C3%A1s-de-35-a%C3%B1os-de-prisi%C3%B3n-por-el-asesinato-del-ceo-de-unitedhealthcare",
+            "titulo": "Luigi Mangione es condenado a más de 35 años de prisión por el asesinato del CEO de UnitedHealthcare",
+            "extracto": "Luigi Mangione fue sentenciado el viernes 18 de diciembre a más de 35 años de prisión por acosar y disparar mortalmente contra el director ejecutivo de UnitedHealthcare, Brian Thompson, en Nueva York. Antes de que se dictara la sentencia, Mangione pidió perdón a la familia de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Procesan a 3 de La Unión Tepito por narcomenudeo y posesión de arma",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T21:30:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los acusados fueron detenidos cuando viajaban a exceso de velocidad en una motocicleta y chocaron contra una patrulla",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/union-tepito-procesan-integrantes-narcomenudeo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b25a53ad6a1b.jpeg",
+        "alt": "Imagen de la nota: Procesan a 3 de La Unión Tepito por narcomenudeo y posesión de arma",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/union-tepito-procesan-integrantes-narcomenudeo",
+            "titulo": "Procesan a 3 de La Unión Tepito por narcomenudeo y posesión de arma",
+            "extracto": "Los acusados fueron detenidos cuando viajaban a exceso de velocidad en una motocicleta y chocaron contra una patrulla"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EU designa al grupo neonazi Maniac Murder Cult como organización terrorista extranjera",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-18T21:23:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Rubio dijo que el grupo neonazi opera principalmente en internet, pero comete actos de violencia fuera de la red",
+      "url": "https://www.excelsior.com.mx/internacional/eu-designa-grupo-neonazi-maniac-murder-cult-como-organizacion-terrorista-extranjera",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b25a283546c6.jpeg",
+        "alt": "Imagen de la nota: EU designa al grupo neonazi Maniac Murder Cult como organización terrorista extranjera",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/eu-designa-grupo-neonazi-maniac-murder-cult-como-organizacion-terrorista-extranjera",
+            "titulo": "EU designa al grupo neonazi Maniac Murder Cult como organización terrorista extranjera",
+            "extracto": "Rubio dijo que el grupo neonazi opera principalmente en internet, pero comete actos de violencia fuera de la red"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "NVIDIA integra los mapas de HERE a su software de conducción autónoma Alpamayo",
+      "fuente": "El Economista",
+      "fecha": "2026-12-18T21:21:19.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Además, mostrarán en el CES 2027 una solución preintegrada para armadoras con ADAS y manejo automatizado",
+      "url": "https://www.eleconomista.com.mx/autos/nvidia-integra-mapas-here-software-conduccion-autonoma-alpamayo-20261218-849795.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/18/6b25a3a97995c.webp",
+        "alt": "Imagen de la nota: NVIDIA integra los mapas de HERE a su software de conducción autónoma Alpamayo",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/autos/nvidia-integra-mapas-here-software-conduccion-autonoma-alpamayo-20261218-849795.html",
+            "titulo": "NVIDIA integra los mapas de HERE a su software de conducción autónoma Alpamayo",
+            "extracto": "Además, mostrarán en el CES 2027 una solución preintegrada para armadoras con ADAS y manejo automatizado"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "FreshBooks takes accounting platform offline after security threat",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T21:11:31.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat",
+            "titulo": "FreshBooks takes accounting platform offline after security threat",
+            "extracto": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "State Department takes systems offline amid cybersecurity investigation",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-18T20:48:59.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The shutdown comes amid active exploitation of a critical Windows flaw.",
+      "url": "https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Exterior_of_the_United_States_Department_of_State_Harry_S_Truman_Building-500x500.jpg",
+        "alt": "Imagen de la nota: State Department takes systems offline amid cybersecurity investigation",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation",
+            "titulo": "State Department takes systems offline amid cybersecurity investigation",
+            "extracto": "The shutdown comes amid active exploitation of a critical Windows flaw."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Qué supone para Asia una tregua comercial entre Trump y Xi?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T20:40:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El conflicto comercial entre EE. UU. y China ha abierto nuevas oportunidades para India y el sudeste asiático. Un acuerdo entre Trump y Xi podría reducir los incentivos para trasladar más producción a estas regiones.",
+      "url": "https://www.dw.com/es/%C2%BFqu%C3%A9-supone-para-asia-una-tregua-comercial-entre-trump-y-xi/a-80265208",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/%C2%BFqu%C3%A9-supone-para-asia-una-tregua-comercial-entre-trump-y-xi/a-80265208",
+            "titulo": "¿Qué supone para Asia una tregua comercial entre Trump y Xi?",
+            "extracto": "El conflicto comercial entre EE. UU. y China ha abierto nuevas oportunidades para India y el sudeste asiático. Un acuerdo entre Trump y Xi podría reducir los incentivos para trasladar más producción a estas regiones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rumania confirma que dron impactó un petrolero en sus aguas territoria",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T20:39:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Hasta el momento se desconoce a quién pertenece la aeronave no tripulada que atacó al navío en el mar Negro.",
+      "url": "https://www.dw.com/es/rumania-confirma-que-dron-impact%C3%B3-un-petrolero-en-sus-aguas-territoria/a-80265123",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/rumania-confirma-que-dron-impact%C3%B3-un-petrolero-en-sus-aguas-territoria/a-80265123",
+            "titulo": "Rumania confirma que dron impactó un petrolero en sus aguas territoria",
+            "extracto": "Hasta el momento se desconoce a quién pertenece la aeronave no tripulada que atacó al navío en el mar Negro."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Francia: Lecornu logra la aprobación presupuestaria tras superar las últimas cuatro mociones de censura",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-18T20:38:36.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Francia: Lecornu logra la aprobación presupuestaria tras superar las últimas cuatro mociones de censura",
+      "url": "https://www.france24.com/es/francia/20261218-francia-lecornu-logra-la-aprobaci%C3%B3n-presupuestaria-tras-superar-las-%C3%BAltimas-cuatro-mociones-de-censura",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/2569b0a8-f57f-11f1-9136-af8654021c81/w:1280/p:16x9/AP26345373371391.jpg",
+        "alt": "Imagen de la nota: Francia: Lecornu logra la aprobación presupuestaria tras superar las últimas cuatro mociones de censura",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/francia/20261218-francia-lecornu-logra-la-aprobaci%C3%B3n-presupuestaria-tras-superar-las-%C3%BAltimas-cuatro-mociones-de-censura",
+            "titulo": "Francia: Lecornu logra la aprobación presupuestaria tras superar las últimas cuatro mociones de censura"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Qué logró en su carrera la niña que se ha vuelto viral por una entrevista con la BBC en 1971 en la que cuestionaba la desigualdad femenina",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T20:30:30.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Polly Weitzman apareció en un video de 1971 que hace unos días se volvió viral por las respuestas que ella y Vivienne Cole dieron sobre la igualdad de género.",
+      "url": "https://www.bbc.com/mundo/articles/cm4gng91zd5po",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/04f5/live/bbca22a0-fb09-11f1-a65e-c357c97eeb8b.png",
+        "alt": "Imagen de la nota: Qué logró en su carrera la niña que se ha vuelto viral por una entrevista con la BBC en 1971 en la que cuestionaba la desigualdad femenina",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm4gng91zd5po",
+            "titulo": "Qué logró en su carrera la niña que se ha vuelto viral por una entrevista con la BBC en 1971 en la que cuestionaba la desigualdad femenina",
+            "extracto": "Polly Weitzman apareció en un video de 1971 que hace unos días se volvió viral por las respuestas que ella y Vivienne Cole dieron sobre la igualdad de género."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T20:12:09.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales",
+            "titulo": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+            "extracto": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cuba y Venezuela: ¿qué hay detrás de la liberación de presos?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T20:04:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "¿Señales de apertura política o estrategias para mantenerse en el poder? Cuatro expertos consultados por DW analizan las motivaciones de ambos gobiernos y el papel clave de Estados Unidos.",
+      "url": "https://www.dw.com/es/cuba-y-venezuela-%C2%BFqu%C3%A9-hay-detr%C3%A1s-de-la-liberaci%C3%B3n-de-presos/a-80264872",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/cuba-y-venezuela-%C2%BFqu%C3%A9-hay-detr%C3%A1s-de-la-liberaci%C3%B3n-de-presos/a-80264872",
+            "titulo": "Cuba y Venezuela: ¿qué hay detrás de la liberación de presos?",
+            "extracto": "¿Señales de apertura política o estrategias para mantenerse en el poder? Cuatro expertos consultados por DW analizan las motivaciones de ambos gobiernos y el papel clave de Estados Unidos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Queda en libertad un hombre que estuvo al borde de la ejecución 9 veces en EE.UU.",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-18T20:01:24.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Richard Glossip fue declarado culpable de asesinato en 1997 y su lucha por demostrar su inocencia recibió el apoyo de varias celebridades.",
+      "url": "https://www.bbc.com/mundo/articles/cqly4yjvr8p6o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/420a/live/c2f65e90-fafa-11f1-b462-6bbda1ac84cb.jpg",
+        "alt": "Imagen de la nota: Queda en libertad un hombre que estuvo al borde de la ejecución 9 veces en EE.UU.",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqly4yjvr8p6o",
+            "titulo": "Queda en libertad un hombre que estuvo al borde de la ejecución 9 veces en EE.UU.",
+            "extracto": "Richard Glossip fue declarado culpable de asesinato en 1997 y su lucha por demostrar su inocencia recibió el apoyo de varias celebridades."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La ONU aprueba retirada de cascos azules del Líbano",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T19:57:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La misión de ayuda y apoyo del organismo internacional se encuentra presente en el país árabe desde 1978.",
+      "url": "https://www.dw.com/es/la-onu-aprueba-retirada-de-cascos-azules-del-l%C3%ADbano/a-80265113",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80243710_6.jpg",
+        "alt": "Un miembro de los cascos azules de la ONU con su arma y frente a una camioneta de Naciones Unidas en el Líbano.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/la-onu-aprueba-retirada-de-cascos-azules-del-l%C3%ADbano/a-80265113",
+            "titulo": "La ONU aprueba retirada de cascos azules del Líbano",
+            "extracto": "La misión de ayuda y apoyo del organismo internacional se encuentra presente en el país árabe desde 1978."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Side-channel attack could leak 1Password vault data to any site",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T19:54:51.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site",
+            "titulo": "Side-channel attack could leak 1Password vault data to any site",
+            "extracto": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Tienes un Cupra o Audi? Profeco alerta por posible falla en los cinturones de 626 autos",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-18T19:51:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "¿Tienes un Cupra Terramar o un Audi Q5? La Profeco emitió una alerta por fallas en los cinturones de seguridad que podrían poner en riesgo a los ocupantes.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/18/tienes-un-cupra-o-audi-profeco-alerta-por-posible-falla-en-los-cinturones-de-626-autos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/asxTV7g69TVKBbihufYlu6eUD7s=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/W6CARLWQXRFGHFRD4FNVKPXQYA.png",
+        "alt": "Alerta Profeco: Estos modelos Audi y Cupra necesitan una revisión de seguridad. (Fotoarte: El Financiero | Crédito: audi.com.mx/cupraoficial.mx)",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/18/tienes-un-cupra-o-audi-profeco-alerta-por-posible-falla-en-los-cinturones-de-626-autos",
+            "titulo": "¿Tienes un Cupra o Audi? Profeco alerta por posible falla en los cinturones de 626 autos",
+            "extracto": "¿Tienes un Cupra Terramar o un Audi Q5? La Profeco emitió una alerta por fallas en los cinturones de seguridad que podrían poner en riesgo a los ocupantes."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Vampire Survivors’ new ‘time-waster’ party spinoff is free until Sunday",
+      "fuente": "The Verge",
+      "fecha": "2026-12-18T19:01:12.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Vampire Survivors developer Poncle's next title is Vampire Party, a party game with a retro style where you throw rocks at your opponents. It's out now on Steam, and you can get it for free until December 20th at 11AM ET. After that, it will cost $1.99. Vampire Party seems to…",
+      "url": "https://www.theverge.com/games/1059335/vampire-survivors-party-poncle",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ss_14fa82dfffbc9cbf71fd0b1820c6a6b68bd2c627.1920x1080.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "alt": "A screenshot from Vampire Party.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/games/1059335/vampire-survivors-party-poncle",
+            "titulo": "Vampire Survivors’ new ‘time-waster’ party spinoff is free until Sunday",
+            "extracto": "Vampire Survivors developer Poncle's next title is Vampire Party, a party game with a retro style where you throw rocks at your opponents. It's out now on Steam, and you can get it for free until December 20th at 11AM ET. After that, it will cost $1.99. Vampire Party seems to…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "RWE ante la Justicia: ¿quién paga por el deshielo de los Andes?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-18T18:57:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Al estilo de David contra Goliat, ciudadanos peruanos presentaron una nueva demanda contra una empresa energética alemana para proteger su ciudad de la amenaza de una inundación provocada por un lago glaciar.",
+      "url": "https://www.dw.com/es/rwe-ante-la-justicia-%C2%BFqui%C3%A9n-paga-por-el-deshielo-de-los-andes/a-80264908",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/rwe-ante-la-justicia-%C2%BFqui%C3%A9n-paga-por-el-deshielo-de-los-andes/a-80264908",
+            "titulo": "RWE ante la Justicia: ¿quién paga por el deshielo de los Andes?",
+            "extracto": "Al estilo de David contra Goliat, ciudadanos peruanos presentaron una nueva demanda contra una empresa energética alemana para proteger su ciudad de la amenaza de una inundación provocada por un lago glaciar."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-18T17:59:32.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Europe buys Greyshark drones to guard subsea Internet cables, map naval mines.",
+      "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GREYSHARK-with-dolphins-500x500.jpg",
+        "alt": "Imagen de la nota: Drone swarm talks like dolphins to hide military comms while hunting subs",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs",
+            "titulo": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+            "extracto": "Europe buys Greyshark drones to guard subsea Internet cables, map naval mines."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Gemini Helium",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-18T16:33:12.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ Comments URL: https://news.ycombinator.com/item?id=50953587 Points: 498 # Comments: 424",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+            "titulo": "Gemini Helium",
+            "extracto": "Article URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ Comments URL: https://news.ycombinator.com/item?id=50953587 Points: 498 # Comments: 424"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-18T16:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EOY_Wrap_up_hero.max-600x600.format-webp.webp",
+        "alt": "Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.",
+        "credito": "Google AI Blog"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Google AI Blog",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
+            "titulo": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+            "extracto": "Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Picasso, Miró, Chagall…: Bélgica revela un tráfico de falsificaciones que engañó a muchos",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T15:48:10.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Entre 5.500 y 6.500 obras de arte fueron incautadas en Bélgica como parte de una investigación sobre un gran tráfico de falsificaciones que probablemente engañó a los organizadores de exposiciones en varios países, incluida Francia.",
+      "url": "https://www.rfi.fr/es/cultura/20261218-picasso-mir%C3%B3-chagall-b%C3%A9lgica-revela-un-tr%C3%A1fico-de-obras-de-arte-que-enga%C3%B1%C3%B3-a-muchos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/5a802c1a-fafa-11f1-9cdb-216aed18483f/w:1024/p:16x9/AFP-20251026-AA-26102025-2488592-v1-MidRes-HalcyonGalleryHostsPicassoasLatePeri.jpg",
+        "alt": "Imagen de la nota: Picasso, Miró, Chagall…: Bélgica revela un tráfico de falsificaciones que engañó a muchos",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/cultura/20261218-picasso-mir%C3%B3-chagall-b%C3%A9lgica-revela-un-tr%C3%A1fico-de-obras-de-arte-que-enga%C3%B1%C3%B3-a-muchos",
+            "titulo": "Picasso, Miró, Chagall…: Bélgica revela un tráfico de falsificaciones que engañó a muchos",
+            "extracto": "Entre 5.500 y 6.500 obras de arte fueron incautadas en Bélgica como parte de una investigación sobre un gran tráfico de falsificaciones que probablemente engañó a los organizadores de exposiciones en varios países, incluida Francia."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "007 First Light is getting a sequel",
+      "fuente": "The Verge",
+      "fecha": "2026-12-18T15:18:04.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Hitman developer IO Interactive crafted a big hit with its take on James Bond, and now the game is getting a sequel. There aren't many details available yet, but the studio says it's making a follow-up to 007 First Light, and that development is currently underway. While we…",
+      "url": "https://www.theverge.com/entertainment/1059072/007-first-light-sequel",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/06/ss_7683959b09f7863c5eb23bfdbcf039269765b5d6.1920x1080.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "alt": "A screenshot from 007 First Light.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/entertainment/1059072/007-first-light-sequel",
+            "titulo": "007 First Light is getting a sequel",
+            "extracto": "Hitman developer IO Interactive crafted a big hit with its take on James Bond, and now the game is getting a sequel. There aren't many details available yet, but the studio says it's making a follow-up to 007 First Light, and that development is currently underway. While we…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-18T15:00:10.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot…",
+      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk",
+            "titulo": "Chatbots Are Your Frontline and Your Biggest Risk",
+            "extracto": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Silksong’s first expansion feels like a grand pirate adventure",
+      "fuente": "The Verge",
+      "fecha": "2026-12-18T14:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Hollow Knight: Silksong was already a vast game before its new, free Sea of Sorrow expansion was released last week. With Silksong, developer Team Cherry constructed an intricately crafted world using color, sound, platforming, and combat. Each area felt distinct from the rest,…",
+      "url": "https://www.theverge.com/games/1058487/hollow-knight-silksong-sea-of-sorrow-review",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/videoframe_505522.png?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "alt": "A screenshot from Hollow Knight: Silksong — Sea of Sorrow.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/games/1058487/hollow-knight-silksong-sea-of-sorrow-review",
+            "titulo": "Silksong’s first expansion feels like a grand pirate adventure",
+            "extracto": "Hollow Knight: Silksong was already a vast game before its new, free Sea of Sorrow expansion was released last week. With Silksong, developer Team Cherry constructed an intricately crafted world using color, sound, platforming, and combat. Each area felt distinct from the rest,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bélgica: Ante la crisis política, Bart de Wever allana el camino para elecciones anticipadas",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T13:17:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El primer ministro belga dimisionario, Bart De Wever, declaró el jueves ante el Parlamento que, en este momento, se decanta por la opción de volver a las urnas para devolver al país una mayoría parlamentaria, ante el estancamiento entre los partidos de su coalición en torno al…",
+      "url": "https://www.rfi.fr/es/europa/20261218-b%C3%A9lgica-ante-la-crisis-pol%C3%ADtica-bart-de-wever-allana-el-camino-para-elecciones-anticipadas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/9d62b466-f6d7-11f1-9687-79671445f994/w:1024/p:16x9/AFP-20261210-195304035-v1-MidRes-PoliticsChamberPlenarySession.jpg",
+        "alt": "Imagen de la nota: Bélgica: Ante la crisis política, Bart de Wever allana el camino para elecciones anticipadas",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261218-b%C3%A9lgica-ante-la-crisis-pol%C3%ADtica-bart-de-wever-allana-el-camino-para-elecciones-anticipadas",
+            "titulo": "Bélgica: Ante la crisis política, Bart de Wever allana el camino para elecciones anticipadas",
+            "extracto": "El primer ministro belga dimisionario, Bart De Wever, declaró el jueves ante el Parlamento que, en este momento, se decanta por la opción de volver a las urnas para devolver al país una mayoría parlamentaria, ante el estancamiento entre los partidos de su coalición en torno al…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+      "fuente": "The Verge",
+      "fecha": "2026-12-18T13:00:03.000Z",
+      "categoria": "ia",
+      "resumen": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100 million in grants to encourage them to do…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "STKB364_CLAUDE_2_C_96d15c (3)",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+            "titulo": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+            "extracto": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100 million in grants to encourage them to do…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EEUU: el funeral de un chef chino asesinado en el metro reaviva el debate sobre el racismo contra los asiáticos",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-18T12:49:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Nueva York rinde homenaje este viernes 18 de diciembre a Liang Jiecai, un cocinero chino de 42 años que murió el 4 de diciembre tras ser agredido a golpes en el metro por tres adolescentes que hoy tienen entre 13 y 17 años. Dos de ellos están acusados de homicidio. Su familia…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261218-eeuu-el-funeral-de-un-chef-chino-asesinado-en-el-metro-reaviva-el-debate-sobre-el-racismo-contra-los-asi%C3%A1ticos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/3b0c7798-f65a-11f1-a52d-79671445f994/w:1024/p:16x9/2026-12-12T171507Z-799514455-RC2H6PAP6E6R-RTRMADP-3-USA-CRIME-NEW-YORK.jpg",
+        "alt": "Imagen de la nota: EEUU: el funeral de un chef chino asesinado en el metro reaviva el debate sobre el racismo contra los asiáticos",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261218-eeuu-el-funeral-de-un-chef-chino-asesinado-en-el-metro-reaviva-el-debate-sobre-el-racismo-contra-los-asi%C3%A1ticos",
+            "titulo": "EEUU: el funeral de un chef chino asesinado en el metro reaviva el debate sobre el racismo contra los asiáticos",
+            "extracto": "Nueva York rinde homenaje este viernes 18 de diciembre a Liang Jiecai, un cocinero chino de 42 años que murió el 4 de diciembre tras ser agredido a golpes en el metro por tres adolescentes que hoy tienen entre 13 y 17 años. Dos de ellos están acusados de homicidio. Su familia…"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Misión GAIA: cartografiar nuestra Vía Láctea",
       "fuente": "RFI Español",
       "fecha": "2026-12-18T12:36:22.000Z",
@@ -504,21 +1668,54 @@
       }
     },
     {
+      "titulo": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-18T11:30:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "OpenAI News",
+            "url": "https://openai.com/index/human-oversight-of-ai-research",
+            "titulo": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+            "extracto": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Alemania: Bundesrat aprueba examinar una ilegalización de AfD",
       "fuente": "DW Español",
       "fecha": "2026-12-18T11:29:00.000Z",
       "categoria": "mexico-mundo",
       "resumen": "Cámara Alta del Parlamento alemán aprueba la creación de un grupo de trabajo, con representantes federales y de los estados, para analizar un posible procedimiento de ilegalización del partido de ultraderecha.",
       "url": "https://www.dw.com/es/alemania-bundesrat-aprueba-examinar-una-ilegalizaci%C3%B3n-de-afd/a-80261619",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/europa/20261218-la-c%C3%A1mara-alta-alemana-aprueba-estudiar-la-prohibici%C3%B3n-del-partido-ultraderechista-afd"
+        },
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/europa/20261218-alemania-avanza-una-propuesta-para-estudiar-la-posible-prohibici%C3%B3n-de-afd"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://static.dw.com/image/80209862_6.jpg",
-        "alt": "Manifestación de ciudadanos y organizaciones de la sociedad civil, pidiendo la prohibición del partido de ultraderecha AfD, en auge en Alemania.",
-        "credito": "DW Español"
+        "url": "https://s.rfi.fr/media/display/11076efc-fad4-11f1-a4ed-dda51d11c6f2/w:1024/p:16x9/2026-12-15T110811Z-643004354-RC2B8PAT67NL-RTRMADP-3-GERMANY-POLITICS-SAXONY-ANHALT.jpg",
+        "alt": "Imagen de la nota: Alemania: avanza una propuesta para estudiar la posible prohibición de AfD",
+        "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -529,6 +1726,18 @@
             "url": "https://www.dw.com/es/alemania-bundesrat-aprueba-examinar-una-ilegalizaci%C3%B3n-de-afd/a-80261619",
             "titulo": "Alemania: Bundesrat aprueba examinar una ilegalización de AfD",
             "extracto": "Cámara Alta del Parlamento alemán aprueba la creación de un grupo de trabajo, con representantes federales y de los estados, para analizar un posible procedimiento de ilegalización del partido de ultraderecha."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/europa/20261218-la-c%C3%A1mara-alta-alemana-aprueba-estudiar-la-prohibici%C3%B3n-del-partido-ultraderechista-afd",
+            "titulo": "La Cámara Alta alemana aprueba estudiar la prohibición del partido ultraderechista AfD",
+            "extracto": "La Cámara Alta alemana (Bundesrat) respaldó una moción no vinculante de diez estados federados para crear, junto al Gobierno federal, un grupo de expertos que analice si es viable ilegalizar al partido de extrema derecha Alternativa para Alemania (AfD). La votación dejó a la…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261218-alemania-avanza-una-propuesta-para-estudiar-la-posible-prohibici%C3%B3n-de-afd",
+            "titulo": "Alemania: avanza una propuesta para estudiar la posible prohibición de AfD",
+            "extracto": "El Consejo Federal de Alemania aprobó este viernes 18 de diciembre una propuesta para estudiar si se puede prohibir el partido de extrema derecha Alternativa para Alemania (AfD). La elección, la semana pasada, del primer jefe de gobierno regional de ese partido, en el estado de…"
           }
         ]
       }
@@ -899,7 +2108,7 @@
       "relevancia": 5,
       "imagen": {
         "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/4580/live/080e3b20-fa64-11f1-8fdb-85c4c29a2888.jpg",
-        "alt": "Imagen de la nota: Trump dice que no tiene \"nada que ocultar\" después de que el Congreso anulara su veto a los documentos sobre Epstein",
+        "alt": "Imagen de la nota: Trump dice que no tiene \"nada que ocultar\" después de que el Congreso anulara su veto a la nueva ley sobre los archivos Epstein",
         "credito": "BBC News Mundo"
       },
       "contraste": {
@@ -912,7 +2121,7 @@
           {
             "fuente": "BBC News Mundo",
             "url": "https://www.bbc.com/mundo/articles/ck0533rq9zdyo",
-            "titulo": "Trump dice que no tiene \"nada que ocultar\" después de que el Congreso anulara su veto a los documentos sobre Epstein",
+            "titulo": "Trump dice que no tiene \"nada que ocultar\" después de que el Congreso anulara su veto a la nueva ley sobre los archivos Epstein",
             "extracto": "El masivo rechazo a Trump se produjo horas después de que vetara el proyecto de ley, argumentando que ponía en riesgo la privacidad de las víctimas y exponía a los funcionarios a \"ataques\" legales."
           }
         ]
@@ -1073,7 +2282,136 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://github.com/jonathanmuller/NoModem",
             "titulo": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
-            "extracto": "Article URL: https://github.com/jonathanmuller/NoModem Comments URL: https://news.ycombinator.com/item?id=50947421 Points: 329 # Comments: 88"
+            "extracto": "Article URL: https://github.com/jonathanmuller/NoModem Comments URL: https://news.ycombinator.com/item?id=50947421 Points: 637 # Comments: 168"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Lies, Damned Lies, and AI Benchmarks",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-18T08:44:07.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://hamel.dev/blog/posts/benchmarks/ Comments URL: https://news.ycombinator.com/item?id=50948647 Points: 431 # Comments: 166",
+      "url": "https://hamel.dev/blog/posts/benchmarks",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://hamel.dev/blog/posts/benchmarks",
+            "titulo": "Lies, Damned Lies, and AI Benchmarks",
+            "extracto": "Article URL: https://hamel.dev/blog/posts/benchmarks/ Comments URL: https://news.ycombinator.com/item?id=50948647 Points: 431 # Comments: 166"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "How we built Intelligent UI in ChatGPT",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-18T08:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "OpenAI News",
+            "url": "https://openai.com/index/how-we-built-intelligent-ui",
+            "titulo": "How we built Intelligent UI in ChatGPT",
+            "extracto": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Introducing GPT-Live-1.2 with full-duplex video",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-18T08:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "OpenAI News",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2",
+            "titulo": "Introducing GPT-Live-1.2 with full-duplex video",
+            "extracto": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-18T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "tambien_en": [],
+      "relevancia": 4,
+      "imagen": {
+        "url": "https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png",
+        "alt": "Imagen de la nota: The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "credito": "Hugging Face Blog"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hugging Face Blog",
+            "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+            "titulo": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Market beyond your means",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-18T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "OpenAI News",
+            "url": "https://openai.com/index/market-beyond-your-means",
+            "titulo": "Market beyond your means",
+            "extracto": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin."
           }
         ]
       }
