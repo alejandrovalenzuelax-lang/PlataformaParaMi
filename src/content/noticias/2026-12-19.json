@@ -1,6 +1,116 @@
 {
   "noticias": [
     {
+      "titulo": "INM reporta 446 mil trámites migratorios en 2026; registra más de 44 millones de entradas a México",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-19T20:07:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La institución señaló que realizó 36 mil 95 trámites por razones humanitarias",
+      "url": "https://www.eluniversal.com.mx/nacion/inm-reporta-446-mil-tramites-migratorios-en-2026-registra-mas-de-44-millones-de-entradas-a-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/H2HQUHU555DX5DCJ3DDKHUUPPY.jpg?auth=ab81c482687b7b12e6ba0836e65c54b25eb4851352eac001ad56f283e4dfe66a&smart=true&width=500",
+        "alt": "INM reporta 446 mil trámites migratorios. Foto: INM",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/inm-reporta-446-mil-tramites-migratorios-en-2026-registra-mas-de-44-millones-de-entradas-a-mexico",
+            "titulo": "INM reporta 446 mil trámites migratorios en 2026; registra más de 44 millones de entradas a México",
+            "extracto": "La institución señaló que realizó 36 mil 95 trámites por razones humanitarias"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Nevará antes de Navidad? Estados donde podría caer nieve o aguanieve y habrá temperaturas de hasta -15° C",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-19T19:04:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Conagua prevé de -5 a 0 grados en zonas serranas de Coahuila, Nuevo León, Zacatecas, Estado de México, Tlaxcala y Puebla.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/19/nevara-antes-de-navidad-estados-donde-podria-caer-nieve-o-aguanieve-y-habra-temperaturas-de-hasta-15",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/xUk10DHm_JxxdCHi8DgCWOWyhD8=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/LCQTUSMRVNBTBLNBGC7PBCYPRU.jpg",
+        "alt": "Debido a un río atmosférico, una vaguada y una circulación ciclónica en altura, habrá lluvias puntuales intensas en Sinaloa, Durango, Nayarit y Jalisco. (Cuartoscuro).",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/19/nevara-antes-de-navidad-estados-donde-podria-caer-nieve-o-aguanieve-y-habra-temperaturas-de-hasta-15",
+            "titulo": "¿Nevará antes de Navidad? Estados donde podría caer nieve o aguanieve y habrá temperaturas de hasta -15° C",
+            "extracto": "Conagua prevé de -5 a 0 grados en zonas serranas de Coahuila, Nuevo León, Zacatecas, Estado de México, Tlaxcala y Puebla."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México pide esclarecer muerte de Silverio Villegas durante operativo migratorio en EU",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T18:16:46.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México respalda la revisión del caso de Silverio Villegas, fallecido durante un operativo migratorio en Illinois, y pide determinar posibles responsabilidades.",
+      "url": "https://www.excelsior.com.mx/nacional/mexico-esclarecer-muerte-silverio-villegas-detenido-ice",
+      "tambien_en": [
+        {
+          "fuente": "El Universal (Nación)",
+          "url": "https://www.eluniversal.com.mx/nacion/mexico-destaca-revision-exhaustiva-del-informe-policial-de-la-muerte-de-silverio-villegas-fue-asesinado-en-operativo-del-ice"
+        },
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-pide-esclarecer-la-muerte-del-migrante-silverio-villegas-a-manos-del-ice-en-eu-33669480"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/04/04/69d0b9a1ce661.jpeg",
+        "alt": "Imagen de la nota: México pide esclarecer muerte de Silverio Villegas durante operativo migratorio en EU",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/mexico-esclarecer-muerte-silverio-villegas-detenido-ice",
+            "titulo": "México pide esclarecer muerte de Silverio Villegas durante operativo migratorio en EU",
+            "extracto": "México respalda la revisión del caso de Silverio Villegas, fallecido durante un operativo migratorio en Illinois, y pide determinar posibles responsabilidades."
+          },
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-destaca-revision-exhaustiva-del-informe-policial-de-la-muerte-de-silverio-villegas-fue-asesinado-en-operativo-del-ice",
+            "titulo": "México destaca revisión exhaustiva del informe policial de la muerte de Silverio Villegas; fue asesinado en operativo del ICE",
+            "extracto": "La SRE sostuvo que busca determinar si existen fundamentos para presentar cargos penales"
+          },
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-pide-esclarecer-la-muerte-del-migrante-silverio-villegas-a-manos-del-ice-en-eu-33669480",
+            "titulo": "México pide esclarecer la muerte del migrante Silverio Villegas a manos del ICE en EU",
+            "extracto": "La Cancillería mexicana llamó a que los hechos se esclarezcan mediante una investigación imparcial y completa para deslindar responsabilidades"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Marcha, manifestaciones y eventos hoy 19 de diciembre en CDMX",
       "fuente": "Excélsior",
       "fecha": "2026-12-19T15:32:40.000Z",
@@ -330,6 +440,215 @@
       }
     },
     {
+      "titulo": "Desmantelan narcolaboratorio en Durango; estiman golpe económico de 244 mdp",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T21:04:47.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Fuerzas federales localizaron un laboratorio clandestino en el poblado de Carricitos, donde aseguraron cerca de dos mil litros de metanfetamina en proceso de elaboración.",
+      "url": "https://www.excelsior.com.mx/nacional/desmantelan-narcolaboratorio-durango-golpe-millonario",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b26f06211159.jpeg",
+        "alt": "Imagen de la nota: Desmantelan narcolaboratorio en Durango; estiman golpe económico de 244 mdp",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/desmantelan-narcolaboratorio-durango-golpe-millonario",
+            "titulo": "Desmantelan narcolaboratorio en Durango; estiman golpe económico de 244 mdp",
+            "extracto": "Fuerzas federales localizaron un laboratorio clandestino en el poblado de Carricitos, donde aseguraron cerca de dos mil litros de metanfetamina en proceso de elaboración."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Detienen a tres extranjeros tras investigación por robo de vivienda en Benito Juárez",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T21:00:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La captura ocurrió en una vivienda en calles de la alcaldía Álvaro Obregón en donde también se aseguraron dosis de droga",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/extranjeros-detenidos-narcomenudeo-alvaro-obregon",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/19/6b26efe5bb026.r_d.396-52-0.jpeg",
+        "alt": "Imagen de la nota: Detienen a tres extranjeros tras investigación por robo de vivienda en Benito Juárez",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/extranjeros-detenidos-narcomenudeo-alvaro-obregon",
+            "titulo": "Detienen a tres extranjeros tras investigación por robo de vivienda en Benito Juárez",
+            "extracto": "La captura ocurrió en una vivienda en calles de la alcaldía Álvaro Obregón en donde también se aseguraron dosis de droga"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Envíos falsos, así operan las tiendas en línea que estafan a compradores",
+      "fuente": "El Economista",
+      "fecha": "2026-12-19T21:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "NordVPN identificó una red de 54 empresas de mensajería ficticias que facilitan fraudes en las compras por internet. Una sola plataforma registra hasta 4,000 envíos falsos al día.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/envios-falsos-asi-operan-tiendas-linea-estafan-compradores-20261219-849877.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/09/18/6aae10e414128.jpeg",
+        "alt": "Imagen de la nota: Envíos falsos, así operan las tiendas en línea que estafan a compradores",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/envios-falsos-asi-operan-tiendas-linea-estafan-compradores-20261219-849877.html",
+            "titulo": "Envíos falsos, así operan las tiendas en línea que estafan a compradores",
+            "extracto": "NordVPN identificó una red de 54 empresas de mensajería ficticias que facilitan fraudes en las compras por internet. Una sola plataforma registra hasta 4,000 envíos falsos al día."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Policía detiene a 662 personas en Francia en protestas por el costo de la vida",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T20:55:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La policía detuvo a cientos de personas y lanzó gases lacrimógenos este sábado para contener las protestas por el aumento del costo de la vida que...",
+      "url": "https://www.excelsior.com.mx/internacional/policia-detiene-662-personas-francia-protestas-por-costo-vida",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b26eef1514c8.jpeg",
+        "alt": "Imagen de la nota: Policía detiene a 662 personas en Francia en protestas por el costo de la vida",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/policia-detiene-662-personas-francia-protestas-por-costo-vida",
+            "titulo": "Policía detiene a 662 personas en Francia en protestas por el costo de la vida",
+            "extracto": "La policía detuvo a cientos de personas y lanzó gases lacrimógenos este sábado para contener las protestas por el aumento del costo de la vida que..."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Un mundo en guerra? El año del enfrentamiento global",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-19T19:56:41.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "¿Qué ha marcado la actualidad internacional en 2026 y qué consecuencias deja en lo local, lo regional y lo global? En esta edición especial de Un Año en el Mundo analizamos el impacto de la guerra de Estados Unidos e Israel contra Irán, lo que la llamada \"doctrina Donroe\" ha…",
+      "url": "https://www.france24.com/es/programas/una-semana-en-el-mundo/20261219-un-mundo-en-guerra-el-a%C3%B1o-del-enfrentamiento-global",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/b35e8d18-f4e2-11f1-83ec-f11af202405b/w:1024/p:16x9/WEB-PORTADA-08DIC-UN-A%C3%91O-EN-EL-MUNDO.jpg",
+        "alt": "Imagen de la nota: ¿Un mundo en guerra? El año del enfrentamiento global",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/programas/una-semana-en-el-mundo/20261219-un-mundo-en-guerra-el-a%C3%B1o-del-enfrentamiento-global",
+            "titulo": "¿Un mundo en guerra? El año del enfrentamiento global",
+            "extracto": "¿Qué ha marcado la actualidad internacional en 2026 y qué consecuencias deja en lo local, lo regional y lo global? En esta edición especial de Un Año en el Mundo analizamos el impacto de la guerra de Estados Unidos e Israel contra Irán, lo que la llamada \"doctrina Donroe\" ha…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Argentina: a 25 años del corralito, la desconfianza bancaria sigue siendo una de las secuelas de la crisis de 2001",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-19T18:18:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Argentina: a 25 años del corralito, la desconfianza bancaria sigue siendo una de las secuelas de la crisis de 2001",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261219-argentina-a-25-a%C3%B1os-del-corralito-la-desconfianza-bancaria-sigue-siendo-una-de-las-secuelas-de-la-crisis-de-2001",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/801f0e40-f952-11f1-9df8-93f4f5b28d02/w:1280/p:16x9/de1840c1683c34fa7eb9aec315ecfb7567daff3a.jpg",
+        "alt": "Imagen de la nota: Argentina: a 25 años del corralito, la desconfianza bancaria sigue siendo una de las secuelas de la crisis de 2001",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261219-argentina-a-25-a%C3%B1os-del-corralito-la-desconfianza-bancaria-sigue-siendo-una-de-las-secuelas-de-la-crisis-de-2001",
+            "titulo": "Argentina: a 25 años del corralito, la desconfianza bancaria sigue siendo una de las secuelas de la crisis de 2001"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Reino Unido: el rey Carlos III se pronuncia en el debate sobre la Cámara de los Lores",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-19T18:09:07.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El primer ministro británico, Andy Burnham, propone abolir la histórica Cámara de los Lores y sustituirla por un Senado electo que represente a las naciones y regiones del Reino Unido. La reforma, incluida en su plan de gobierno a diez años, enfrenta una fuerte oposición…",
+      "url": "https://www.france24.com/es/video/20261219-reino-unido-el-rey-carlos-iii-se-pronuncia-en-el-debate-sobre-la-c%C3%A1mara-de-los-lores",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/16728826-fbd4-11f1-8ad1-c96e65c7c051/w:1024/p:16x9/ES-20261219-120328-120541-CS.jpg",
+        "alt": "Imagen de la nota: Reino Unido: el rey Carlos III se pronuncia en el debate sobre la Cámara de los Lores",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261219-reino-unido-el-rey-carlos-iii-se-pronuncia-en-el-debate-sobre-la-c%C3%A1mara-de-los-lores",
+            "titulo": "Reino Unido: el rey Carlos III se pronuncia en el debate sobre la Cámara de los Lores",
+            "extracto": "El primer ministro británico, Andy Burnham, propone abolir la histórica Cámara de los Lores y sustituirla por un Senado electo que represente a las naciones y regiones del Reino Unido. La reforma, incluida en su plan de gobierno a diez años, enfrenta una fuerte oposición…"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Beltrones impulsa protección legal y apoyo para mujeres buscadoras desde el Senado",
       "fuente": "Excélsior",
       "fecha": "2026-12-19T16:56:24.000Z",
@@ -458,7 +777,7 @@
             "fuente": "DW Español",
             "url": "https://www.dw.com/es/la-onu-extiende-un-a%C3%B1o-m%C3%A1s-la-misi%C3%B3n-de-paz-en-rdc/a-80266779",
             "titulo": "La ONU extiende un año más la misión de paz en RDC",
-            "extracto": "La situación humanitaria en el país africano es muy frágil debido al conflicto entre el Ejército y grupos armados, a lo que se suma la epidemia de ébola desatada el mes de mayo."
+            "extracto": "La situación humanitaria en el país africano es muy frágil debido al conflicto entre el Ejército y grupos armados, a lo que se suma la epidemia de ébola desatada este año."
           }
         ]
       }
@@ -560,7 +879,12 @@
       "categoria": "mexico-mundo",
       "resumen": "El presidente de Rumania, Nicusor Dan, acusó el sábado a Moscú de los ataques con drones contra tres buques mercantes el viernes en el mar Negro, en nuevos episodios que evidencian la escalada de la guerra entre Rusia y Ucrania.",
       "url": "https://www.rfi.fr/es/europa/20261219-rumania-acusa-a-rusia-de-ataques-a-tres-buques-mercantes-en-el-mar-negro",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/rumania-derriba-dron-que-viol%C3%B3-su-espacio-a%C3%A9reo-sobre-el-mar-negro/a-80266988"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.rfi.fr/media/display/62316860-fbaa-11f1-82cd-b345180e84f4/w:1024/p:16x9/INSTANT-MAI-DAN-DRONE-000-INQUAM-Photos-Octav-Ganea.jpg",
@@ -568,7 +892,6 @@
         "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -579,6 +902,12 @@
             "url": "https://www.rfi.fr/es/europa/20261219-rumania-acusa-a-rusia-de-ataques-a-tres-buques-mercantes-en-el-mar-negro",
             "titulo": "Rumania acusa a Rusia de ataques a tres buques mercantes en el mar Negro",
             "extracto": "El presidente de Rumania, Nicusor Dan, acusó el sábado a Moscú de los ataques con drones contra tres buques mercantes el viernes en el mar Negro, en nuevos episodios que evidencian la escalada de la guerra entre Rusia y Ucrania."
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/rumania-derriba-dron-que-viol%C3%B3-su-espacio-a%C3%A9reo-sobre-el-mar-negro/a-80266988",
+            "titulo": "Rumania derriba dron que violó su espacio aéreo sobre el mar Negro",
+            "extracto": "F-16 rumanos y turcos fueron movilizados para neutralizar amenazas de aeronaves no tripuladas cerca de la frontera con Ucrania."
           }
         ]
       }
@@ -747,7 +1076,7 @@
             "fuente": "BleepingComputer",
             "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003",
             "titulo": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-            "extracto": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style. [...]"
+            "extracto": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]"
           }
         ]
       }
@@ -928,6 +1257,36 @@
             "url": "https://www.eleconomista.com.mx/tecnologia/investigador-chino-advierte-ia-romper-cifrado-protege-banca-digital-bitcoin-20261219-849844.html",
             "titulo": "Investigador chino advierte que la IA podría romper el cifrado que protege a la banca digital y al bitcoin",
             "extracto": "Los hallazgos de Kaiyi Zhang son teóricos y no representan una amenaza inmediata, pero el informático declaró a la AFP que está \"realmente preocupado\" por la posibilidad de que la IA más avanzada tenga capacidad para causar estragos en internet."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Optimismo por la inteligencia artificial impulsa el cierre semanal de las bolsas asiáticas",
+      "fuente": "El Economista",
+      "fecha": "2026-12-19T13:47:15.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las bolsas de Tokio, Hong Kong y Taipéi encabezaron las subidas, mientras que Seúl, Hong Kong, Sídney, Singapur, Wellington, Manila y Yakarta también registraron importantes avances.",
+      "url": "https://www.eleconomista.com.mx/mercados/optimismo-inteligencia-artificial-impulsa-cierre-semanal-bolsas-asiaticas-20261219-849843.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/04/09/67f7331b7d28e.png",
+        "alt": "Imagen de la nota: Optimismo por la inteligencia artificial impulsa el cierre semanal de las bolsas asiáticas",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/mercados/optimismo-inteligencia-artificial-impulsa-cierre-semanal-bolsas-asiaticas-20261219-849843.html",
+            "titulo": "Optimismo por la inteligencia artificial impulsa el cierre semanal de las bolsas asiáticas",
+            "extracto": "Las bolsas de Tokio, Hong Kong y Taipéi encabezaron las subidas, mientras que Seúl, Hong Kong, Sídney, Singapur, Wellington, Manila y Yakarta también registraron importantes avances."
           }
         ]
       }
@@ -1412,7 +1771,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
             "titulo": "Expanding our safeguards on AI research",
-            "extracto": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 551 # Comments: 578"
+            "extracto": "Article URL: https://www.anthropic.com/news/expanding-safeguards-ai-research Comments URL: https://news.ycombinator.com/item?id=50960304 Points: 710 # Comments: 739"
           }
         ]
       }
