@@ -1,6 +1,136 @@
 {
   "noticias": [
     {
+      "titulo": "Marcha, manifestaciones y eventos hoy 19 de diciembre en CDMX",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T15:32:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Este sábado en la Ciudad de México habrá una marcha, 10 manifestaciones y varias rodadas ciclistas, así como 23 eventos de esparcimiento.",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/marcha-manifestaciones-eventos-hoy-19-diciembre-cdmx",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/02/6b10b8410f391.jpeg",
+        "alt": "Imagen de la nota: Marcha, manifestaciones y eventos hoy 19 de diciembre en CDMX",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/marcha-manifestaciones-eventos-hoy-19-diciembre-cdmx",
+            "titulo": "Marcha, manifestaciones y eventos hoy 19 de diciembre en CDMX",
+            "extracto": "Este sábado en la Ciudad de México habrá una marcha, 10 manifestaciones y varias rodadas ciclistas, así como 23 eventos de esparcimiento."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Agresores de estudiantes de la UAM, vinculados con la alcaldía: Cravioto",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-19T10:58:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Gobierno de la Ciudad de México identificó que el grupo de motociclistas encapuchados que el jueves agredió a estudiantes de la Universidad Autónoma Metropolitana (UAM) Cuajimalpa que se manifestaban en las inmediaciones de ese campus, mantuvo comunicación con personal de la…",
+      "url": "https://www.jornada.com.mx/2026/12/19/capital/024n1cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/19/capital/024n1cap?partner=rss",
+            "titulo": "Agresores de estudiantes de la UAM, vinculados con la alcaldía: Cravioto",
+            "extracto": "El Gobierno de la Ciudad de México identificó que el grupo de motociclistas encapuchados que el jueves agredió a estudiantes de la Universidad Autónoma Metropolitana (UAM) Cuajimalpa que se manifestaban en las inmediaciones de ese campus, mantuvo comunicación con personal de la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Publican decreto para creación de nuevo Instituto de Transparencia",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-19T10:58:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Gobierno de la Ciudad de México concretó la extinción del Instituto de Transparencia, Acceso a la Información Pública, Protección de Datos Personales y Rendición de Cuentas (Info CDMX), como órgano autónomo con personalidad jurídica, al emitir un decreto por el que se crea…",
+      "url": "https://www.jornada.com.mx/2026/12/19/capital/024n2cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/19/capital/024n2cap?partner=rss",
+            "titulo": "Publican decreto para creación de nuevo Instituto de Transparencia",
+            "extracto": "El Gobierno de la Ciudad de México concretó la extinción del Instituto de Transparencia, Acceso a la Información Pública, Protección de Datos Personales y Rendición de Cuentas (Info CDMX), como órgano autónomo con personalidad jurídica, al emitir un decreto por el que se crea…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rehabilitan 200 autobuses de la RTP; se ahorraron mil mdp",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-19T10:58:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Al menos 200 autobuses de la Red de Transporte de Pasajeros (RTP) que estaban parados por fallas mecánicas fueron rehabilitados, con lo que se logró un ahorro de mil millones de pesos, es decir, el costo de renovar la flota, informó la jefa de Gobierno de la Ciudad de México,…",
+      "url": "https://www.jornada.com.mx/2026/12/19/capital/025n2cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/19/capital/025n2cap?partner=rss",
+            "titulo": "Rehabilitan 200 autobuses de la RTP; se ahorraron mil mdp",
+            "extracto": "Al menos 200 autobuses de la Red de Transporte de Pasajeros (RTP) que estaban parados por fallas mecánicas fueron rehabilitados, con lo que se logró un ahorro de mil millones de pesos, es decir, el costo de renovar la flota, informó la jefa de Gobierno de la Ciudad de México,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Abriendo brecha reúne a mujeres que renovaron la creación y la gestión del arte",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-19T10:58:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las mujeres que renovaron las formas de crear y aquellas que propiciaron cambios en la manera de exhibir, coleccionar y discutir las expresiones artísticas en México comparten las salas de Abriendo brecha: Las mujeres en el arte, exposición que se presenta en el Museo de Arte…",
+      "url": "https://www.jornada.com.mx/2026/12/19/cultura/a02n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/19/cultura/a02n1cul?partner=rss",
+            "titulo": "Abriendo brecha reúne a mujeres que renovaron la creación y la gestión del arte",
+            "extracto": "Las mujeres que renovaron las formas de crear y aquellas que propiciaron cambios en la manera de exhibir, coleccionar y discutir las expresiones artísticas en México comparten las salas de Abriendo brecha: Las mujeres en el arte, exposición que se presenta en el Museo de Arte…"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "México, Brasil y Canadá, un nuevo eje progresista frente a Donald Trump",
       "fuente": "El País México",
       "fecha": "2026-12-19T09:30:00.000Z",
@@ -146,10 +276,14 @@
       "categoria": "mexico-mundo",
       "resumen": "Con el nacimiento viviente, los tres reyes magos, piñatas y otros elementos típicos, interpretan bailes de Michoacán, Veracruz, Oaxaca y Chiapas, entre otros estados, acompañados de música en vivo",
       "url": "https://oem.com.mx/elsoldemexico/cultura/ballet-folklorico-de-mexico-inicia-su-temporada-navidena-en-el-castillo-de-chapultepec-33653783",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "La Jornada",
+          "url": "https://www.jornada.com.mx/2026/12/19/cultura/a03n1cul?partner=rss"
+        }
+      ],
       "relevancia": 15,
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -160,6 +294,12 @@
             "url": "https://oem.com.mx/elsoldemexico/cultura/ballet-folklorico-de-mexico-inicia-su-temporada-navidena-en-el-castillo-de-chapultepec-33653783",
             "titulo": "Ballet Folklórico de México inicia su temporada navideña en el Castillo de Chapultepec",
             "extracto": "Con el nacimiento viviente, los tres reyes magos, piñatas y otros elementos típicos, interpretan bailes de Michoacán, Veracruz, Oaxaca y Chiapas, entre otros estados, acompañados de música en vivo"
+          },
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/19/cultura/a03n1cul?partner=rss",
+            "titulo": "Pastorela multicolor en Chapultepec, con el ballet de Amalia Hernández",
+            "extracto": "Con el Castillo de Chapultepec de fondo y bajo la luz de la Luna, el Ballet Folklórico de Amalia Hernández presentó su tradicional espectáculo Navidades en México, que realiza desde hace 18 años de manera consecutiva, por lo que se ha vuelto uno de los más esperados de la…"
           }
         ]
       }
@@ -185,6 +325,699 @@
             "url": "https://oem.com.mx/elsoldemexico/metropoli/cdmx-registra-la-menor-tasa-de-jovenes-que-no-estudian-ni-trabajan-en-el-pais-33656548",
             "titulo": "CDMX registra el menor porcentaje de jóvenes que no estudian ni trabajan en el país",
             "extracto": "El resultado de la capital queda casi a la mitad del promedio estatal de México, que alcanzó 18.8 por ciento"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Beltrones impulsa protección legal y apoyo para mujeres buscadoras desde el Senado",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T16:56:24.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En el marco del Día Internacional de Reconocimiento a las Mujeres Buscadoras, el senador recordó su iniciativa para garantizar protección, atención médica y seguro de vida a quienes buscan a familiares desaparecidos.",
+      "url": "https://www.excelsior.com.mx/nacional/beltrones-impulsa-proteccion-legal-mujeres-buscadoras",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b26b604723f8.jpeg",
+        "alt": "Imagen de la nota: Beltrones impulsa protección legal y apoyo para mujeres buscadoras desde el Senado",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/beltrones-impulsa-proteccion-legal-mujeres-buscadoras",
+            "titulo": "Beltrones impulsa protección legal y apoyo para mujeres buscadoras desde el Senado",
+            "extracto": "En el marco del Día Internacional de Reconocimiento a las Mujeres Buscadoras, el senador recordó su iniciativa para garantizar protección, atención médica y seguro de vida a quienes buscan a familiares desaparecidos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "De Colombia a Ucrania: mujeres se entrenan para combatir contra Rusia",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-19T16:53:44.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un grupo de mujeres latinoamericanas se prepara para combatir en las filas del Ejército ucraniano. Entre ellas hay colombianas que llegaron al país por motivos económicos o con la intención de apoyar a Ucrania frente a la invasión rusa. Las reclutas reciben entrenamiento en…",
+      "url": "https://www.france24.com/es/video/20261219-de-colombia-a-ucrania-mujeres-se-entrenan-para-combatir-en-ucrania",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/f8ab8e3c-fbc4-11f1-afa3-216aed18483f/w:1024/p:16x9/ES-20261219-100257-100454-CS.jpg",
+        "alt": "Imagen de la nota: De Colombia a Ucrania: mujeres se entrenan para combatir contra Rusia",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261219-de-colombia-a-ucrania-mujeres-se-entrenan-para-combatir-en-ucrania",
+            "titulo": "De Colombia a Ucrania: mujeres se entrenan para combatir contra Rusia",
+            "extracto": "Un grupo de mujeres latinoamericanas se prepara para combatir en las filas del Ejército ucraniano. Entre ellas hay colombianas que llegaron al país por motivos económicos o con la intención de apoyar a Ucrania frente a la invasión rusa. Las reclutas reciben entrenamiento en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Estados Unidos: protestas en Los Ángeles contra la presencia del ICE en aeropuertos",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-19T16:49:29.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cientos de manifestantes se concentraron en el aeropuerto de Los Ángeles para exigir la salida del Servicio de Inmigración y Control de Aduanas (ICE) de las terminales aéreas. En plena temporada de viajes por las fiestas de fin de año, organizaciones defensoras de los migrantes…",
+      "url": "https://www.france24.com/es/video/20261219-estados-unidos-protestas-en-los-%C3%A1ngeles-contra-la-presencia-del-ice-en-aeropuertos",
+      "tambien_en": [
+        {
+          "fuente": "El Economista",
+          "url": "https://www.eleconomista.com.mx/internacionales/estados-unidos-estudia-implantar-ia-control-trafico-aereo-nyt-20261219-849856.html"
+        },
+        {
+          "fuente": "El Economista",
+          "url": "https://www.eleconomista.com.mx/internacionales/democratas-perfilan-agenda-nuevo-congreso-estados-unidos-enfasis-costo-vida-ia-20261219-849850.html"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/4c61eb6e-fbbd-11f1-996f-216aed18483f/w:1024/p:16x9/ES-20261219-081021-081200-CS.jpg",
+        "alt": "Imagen de la nota: Estados Unidos: protestas en Los Ángeles contra la presencia del ICE en aeropuertos",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261219-estados-unidos-protestas-en-los-%C3%A1ngeles-contra-la-presencia-del-ice-en-aeropuertos",
+            "titulo": "Estados Unidos: protestas en Los Ángeles contra la presencia del ICE en aeropuertos",
+            "extracto": "Cientos de manifestantes se concentraron en el aeropuerto de Los Ángeles para exigir la salida del Servicio de Inmigración y Control de Aduanas (ICE) de las terminales aéreas. En plena temporada de viajes por las fiestas de fin de año, organizaciones defensoras de los migrantes…"
+          },
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/estados-unidos-estudia-implantar-ia-control-trafico-aereo-nyt-20261219-849856.html",
+            "titulo": "Estados Unidos estudia implantar la IA en el control del tráfico aéreo: NYT",
+            "extracto": "Bryan Bedford, administrador de la FAA, encabeza esta iniciativa que se encuentra en fase embrionaria, indicó el diario neoyorquino, que cita a funcionarios y un informe sobre una reunión reciente sobre el proyecto."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La ONU extiende un año más la misión de paz en RDC",
+      "fuente": "DW Español",
+      "fecha": "2026-12-19T16:28:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La situación humanitaria en el país africano es muy frágil debido al conflicto entre el Ejército y grupos armados, a lo que se suma la epidemia de ébola desatada el mes de mayo.",
+      "url": "https://www.dw.com/es/la-onu-extiende-un-a%C3%B1o-m%C3%A1s-la-misi%C3%B3n-de-paz-en-rdc/a-80266779",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/73939595_6.jpg",
+        "alt": "Porton de entrada con la palabra MONUSCO, nombre de la misión de paz que se encuentra en República Democrática del Congo desde 2010.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/la-onu-extiende-un-a%C3%B1o-m%C3%A1s-la-misi%C3%B3n-de-paz-en-rdc/a-80266779",
+            "titulo": "La ONU extiende un año más la misión de paz en RDC",
+            "extracto": "La situación humanitaria en el país africano es muy frágil debido al conflicto entre el Ejército y grupos armados, a lo que se suma la epidemia de ébola desatada el mes de mayo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rechazan que Cablebús CDMX afecte estacionamiento de Prepa del IEMS",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T16:27:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La estación Oasis afectaría 50 por ciento del estacionamiento",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/rechazan-cablebus-l5-cdmx-afecte-estacionamiento-prepa-iems",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b26b453a6270.jpeg",
+        "alt": "Imagen de la nota: Rechazan que Cablebús CDMX afecte estacionamiento de Prepa del IEMS",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/rechazan-cablebus-l5-cdmx-afecte-estacionamiento-prepa-iems",
+            "titulo": "Rechazan que Cablebús CDMX afecte estacionamiento de Prepa del IEMS",
+            "extracto": "La estación Oasis afectaría 50 por ciento del estacionamiento"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Simulador de cena navideña 2026: calcula cuánto gastarás según tus invitados",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T16:26:36.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Calcula el costo de tu cena navideña 2026 según tus invitados, elige tu menú y genera una lista de compras.",
+      "url": "https://www.excelsior.com.mx/finanzas/simulador-cena-navidad-2026-calcula-presupuesto",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/17/6b2492c87bcb8.png",
+        "alt": "Imagen de la nota: Simulador de cena navideña 2026: calcula cuánto gastarás según tus invitados",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/finanzas/simulador-cena-navidad-2026-calcula-presupuesto",
+            "titulo": "Simulador de cena navideña 2026: calcula cuánto gastarás según tus invitados",
+            "extracto": "Calcula el costo de tu cena navideña 2026 según tus invitados, elige tu menú y genera una lista de compras."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Detienen a \"El Abogado\" y \"El Cejón\" de Los Mezcales en Aguascalientes",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-19T16:18:23.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En un operativo conjunto con la Semar, autoridades detuvieron en Aguascalientes a Agustín \"N\", alias \"El Abogado\", y a su hermano \"El Cejón\", presuntos operadores del Cártel Independiente de Colima.",
+      "url": "https://www.excelsior.com.mx/nacional/detienen-abogado-y-cejon-mezcales-aguascalientes",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b26ad512ba50.jpeg",
+        "alt": "Imagen de la nota: Detienen a \"El Abogado\" y \"El Cejón\" de Los Mezcales en Aguascalientes",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/detienen-abogado-y-cejon-mezcales-aguascalientes",
+            "titulo": "Detienen a \"El Abogado\" y \"El Cejón\" de Los Mezcales en Aguascalientes",
+            "extracto": "En un operativo conjunto con la Semar, autoridades detuvieron en Aguascalientes a Agustín \"N\", alias \"El Abogado\", y a su hermano \"El Cejón\", presuntos operadores del Cártel Independiente de Colima."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rumania acusa a Rusia de ataques a tres buques mercantes en el mar Negro",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-19T16:14:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente de Rumania, Nicusor Dan, acusó el sábado a Moscú de los ataques con drones contra tres buques mercantes el viernes en el mar Negro, en nuevos episodios que evidencian la escalada de la guerra entre Rusia y Ucrania.",
+      "url": "https://www.rfi.fr/es/europa/20261219-rumania-acusa-a-rusia-de-ataques-a-tres-buques-mercantes-en-el-mar-negro",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/62316860-fbaa-11f1-82cd-b345180e84f4/w:1024/p:16x9/INSTANT-MAI-DAN-DRONE-000-INQUAM-Photos-Octav-Ganea.jpg",
+        "alt": "Imagen de la nota: Rumania acusa a Rusia de ataques a tres buques mercantes en el mar Negro",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261219-rumania-acusa-a-rusia-de-ataques-a-tres-buques-mercantes-en-el-mar-negro",
+            "titulo": "Rumania acusa a Rusia de ataques a tres buques mercantes en el mar Negro",
+            "extracto": "El presidente de Rumania, Nicusor Dan, acusó el sábado a Moscú de los ataques con drones contra tres buques mercantes el viernes en el mar Negro, en nuevos episodios que evidencian la escalada de la guerra entre Rusia y Ucrania."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Francia afronta una nueva jornada de protestas, entre temores por los desmanes del 17 de octubre",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-19T16:07:06.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Francia afronta una nueva jornada de protestas, entre temores por los desmanes del 17 de octubre",
+      "url": "https://www.france24.com/es/francia/20261219-francia-afronta-una-nueva-jornada-de-protestas-entre-temores-por-los-desmanes-del-17-de-octubre",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/856977c6-fbb6-11f1-8277-b345180e84f4/w:1280/p:16x9/Manif-Paris1.jpg",
+        "alt": "Imagen de la nota: Francia afronta una nueva jornada de protestas, entre temores por los desmanes del 17 de octubre",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/francia/20261219-francia-afronta-una-nueva-jornada-de-protestas-entre-temores-por-los-desmanes-del-17-de-octubre",
+            "titulo": "Francia afronta una nueva jornada de protestas, entre temores por los desmanes del 17 de octubre"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Trump prevé que pasará \"algo muy dramático y positivo\" en Cuba en los próximos dos años",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-19T16:01:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente de Estados Unidos, Donald Trump, dijo el viernes que \"algo muy dramático y positivo\" ocurrirá en Cuba en los próximos dos años, en medio de crecientes especulaciones sobre una posible acción militar estadounidense contra el gobierno de la isla.",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261219-trump-prev%C3%A9-que-pasar%C3%A1-algo-muy-dram%C3%A1tico-y-positivo-en-cuba-en-los-pr%C3%B3ximos-dos-a%C3%B1os",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/d94322a8-f935-11f1-a101-dda51d11c6f2/w:1024/p:16x9/AP26349837547188.jpg",
+        "alt": "Imagen de la nota: Trump prevé que pasará \"algo muy dramático y positivo\" en Cuba en los próximos dos años",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261219-trump-prev%C3%A9-que-pasar%C3%A1-algo-muy-dram%C3%A1tico-y-positivo-en-cuba-en-los-pr%C3%B3ximos-dos-a%C3%B1os",
+            "titulo": "Trump prevé que pasará \"algo muy dramático y positivo\" en Cuba en los próximos dos años",
+            "extracto": "El presidente de Estados Unidos, Donald Trump, dijo el viernes que \"algo muy dramático y positivo\" ocurrirá en Cuba en los próximos dos años, en medio de crecientes especulaciones sobre una posible acción militar estadounidense contra el gobierno de la isla."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-19T15:26:32.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code repositories, among dozens of other projects.…",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware",
+            "titulo": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+            "extracto": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code repositories, among dozens of other projects.…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La policía se moviliza en Francia por las nuevas protestas en vísperas de Navidad",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-19T15:20:36.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Francia desplegó este sábado a 70.000 policías por miedo a actos violentos en los centros urbanos durante las manifestaciones del último fin de semana de compras antes de Navidad.",
+      "url": "https://www.rfi.fr/es/francia/20261219-la-polic%C3%ADa-se-moviliza-en-francia-por-las-nuevas-protestas-en-v%C3%ADsperas-de-navidad",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/b8dfe08a-fbad-11f1-aa9b-216aed18483f/w:1024/p:16x9/AFP-20261219-E2ZL9A4-v1-MidRes-FranceSocialDemo.jpg",
+        "alt": "Imagen de la nota: La policía se moviliza en Francia por las nuevas protestas en vísperas de Navidad",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/francia/20261219-la-polic%C3%ADa-se-moviliza-en-francia-por-las-nuevas-protestas-en-v%C3%ADsperas-de-navidad",
+            "titulo": "La policía se moviliza en Francia por las nuevas protestas en vísperas de Navidad",
+            "extracto": "Francia desplegó este sábado a 70.000 policías por miedo a actos violentos en los centros urbanos durante las manifestaciones del último fin de semana de compras antes de Navidad."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "China advierte a Japón sobre las líneas rojas en Taiwán",
+      "fuente": "DW Español",
+      "fecha": "2026-12-19T15:18:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Desde noviembre de 2025 China y Japón mantienen una disputa diplomática luego de que la primera ministra nipona, Sanae Takaichi, advirtiera sobre los peligros que implicaría un ataque chino contra Taiwán.",
+      "url": "https://www.dw.com/es/china-advierte-a-jap%C3%B3n-sobre-las-l%C3%ADneas-rojas-en-taiw%C3%A1n/a-80265952",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80229722_6.jpg",
+        "alt": "Sanae Takaichi y Xi Jinping se dan la mano. Observan varios otros mandatarios.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/china-advierte-a-jap%C3%B3n-sobre-las-l%C3%ADneas-rojas-en-taiw%C3%A1n/a-80265952",
+            "titulo": "China advierte a Japón sobre las líneas rojas en Taiwán",
+            "extracto": "Desde noviembre de 2025 China y Japón mantienen una disputa diplomática luego de que la primera ministra nipona, Sanae Takaichi, advirtiera sobre los peligros que implicaría un ataque chino contra Taiwán."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-19T15:17:34.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003",
+            "titulo": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+            "extracto": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "The year AI got better, and the backlash got worse",
+      "fuente": "The Verge",
+      "fecha": "2026-12-19T15:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to agents, when the models got shockingly more capable, and the…",
+      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268921_Decoder_Lead_Art_for_12_19_EOY_AI_wrapup_CVirginia.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "A photo illustration featuring the mascots of Meta’s Muse and OpenAI’s Dots.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+            "titulo": "The year AI got better, and the backlash got worse",
+            "extracto": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to agents, when the models got shockingly more capable, and the…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Siria y Nepal: ONU debe investigar ataque israelí que dejó 4 muertos",
+      "fuente": "DW Español",
+      "fecha": "2026-12-19T14:37:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un bombardeo con artillería alcanzó a un puesto de los cascos azules en el sur del territorio sirio el pasado miércoles, causando la muerte de cuatro soldados nepalíes.",
+      "url": "https://www.dw.com/es/siria-y-nepal-onu-debe-investigar-ataque-israel%C3%AD-que-dej%C3%B3-4-muertos/a-80266557",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80251433_6.jpg",
+        "alt": "Una persona es trasladada en camilla. Dos soldados y un médico observan la escena.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/siria-y-nepal-onu-debe-investigar-ataque-israel%C3%AD-que-dej%C3%B3-4-muertos/a-80266557",
+            "titulo": "Siria y Nepal: ONU debe investigar ataque israelí que dejó 4 muertos",
+            "extracto": "Un bombardeo con artillería alcanzó a un puesto de los cascos azules en el sur del territorio sirio el pasado miércoles, causando la muerte de cuatro soldados nepalíes."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"A los 12 años atrapé con mis manos una boa y ahora gente de todo Puerto Rico me pide ayuda para cazar serpientes\"",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-19T14:01:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De niño solitario y apasionado por la naturaleza a fenómeno en las redes, Gongo convirtió su pasión más insólita en una misión.",
+      "url": "https://www.bbc.com/mundo/articles/cr742w1zjyw8o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e815/live/c481f820-f319-11f1-88b9-059a8c8889e3.jpg",
+        "alt": "Imagen de la nota: \"A los 12 años atrapé con mis manos una boa y ahora gente de todo Puerto Rico me pide ayuda para cazar serpientes\"",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cr742w1zjyw8o",
+            "titulo": "\"A los 12 años atrapé con mis manos una boa y ahora gente de todo Puerto Rico me pide ayuda para cazar serpientes\"",
+            "extracto": "De niño solitario y apasionado por la naturaleza a fenómeno en las redes, Gongo convirtió su pasión más insólita en una misión."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Of course AI can’t make GTA VI",
+      "fuente": "The Verge",
+      "fecha": "2026-12-19T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge technical achievement, but also one filled with carefully…",
+      "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/GTAVI-18-copy.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "alt": "A screenshot from GTA 6 depicting a couple standing in an empty farm amidst burning wreckage.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+            "titulo": "Of course AI can’t make GTA VI",
+            "extracto": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge technical achievement, but also one filled with carefully…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Hamás acusa a Eisenkot de “desprecio flagrante” de los acuerdos",
+      "fuente": "DW Español",
+      "fecha": "2026-12-19T13:52:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Basem Naim aseguró que el nuevo primer ministro de Israel no cumple los compromisos de la hoja de ruta fijada por la Junta de Paz.",
+      "url": "https://www.dw.com/es/ham%C3%A1s-acusa-a-eisenkot-de-desprecio-flagrante-de-los-acuerdos/a-80266425",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80195479_6.jpg",
+        "alt": "Gadi Eisenkot habla ante el Parlamento.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ham%C3%A1s-acusa-a-eisenkot-de-desprecio-flagrante-de-los-acuerdos/a-80266425",
+            "titulo": "Hamás acusa a Eisenkot de “desprecio flagrante” de los acuerdos",
+            "extracto": "Basem Naim aseguró que el nuevo primer ministro de Israel no cumple los compromisos de la hoja de ruta fijada por la Junta de Paz."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Investigador chino advierte que la IA podría romper el cifrado que protege a la banca digital y al bitcoin",
+      "fuente": "El Economista",
+      "fecha": "2026-12-19T13:51:04.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los hallazgos de Kaiyi Zhang son teóricos y no representan una amenaza inmediata, pero el informático declaró a la AFP que está \"realmente preocupado\" por la posibilidad de que la IA más avanzada tenga capacidad para causar estragos en internet.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/investigador-chino-advierte-ia-romper-cifrado-protege-banca-digital-bitcoin-20261219-849844.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/16/6b235453e03c3.jpeg",
+        "alt": "Imagen de la nota: Investigador chino advierte que la IA podría romper el cifrado que protege a la banca digital y al bitcoin",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/investigador-chino-advierte-ia-romper-cifrado-protege-banca-digital-bitcoin-20261219-849844.html",
+            "titulo": "Investigador chino advierte que la IA podría romper el cifrado que protege a la banca digital y al bitcoin",
+            "extracto": "Los hallazgos de Kaiyi Zhang son teóricos y no representan una amenaza inmediata, pero el informático declaró a la AFP que está \"realmente preocupado\" por la posibilidad de que la IA más avanzada tenga capacidad para causar estragos en internet."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Expertos cuestionan el relato de Irán sobre las explosiones de buques en Ormuz",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-19T13:40:55.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El régimen iraní sostiene que el tránsito de buques por Ormuz sigue perturbado por la explosión de minas navales, pero expertos y asociaciones de armadores niegan esta versión y apuntan a drones y misiles disparados por las fuerzas de Teherán.",
+      "url": "https://www.rfi.fr/es/oriente-medio/20261219-expertos-cuestionan-el-relato-de-ir%C3%A1n-sobre-las-explosiones-de-buques-en-ormuz",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/436737ae-e429-11f1-8113-ebb478925cf0/w:1024/p:16x9/2026-11-17T171352Z-450277371-RC2SPOAB868L-RTRMADP-3-IRAN-CRISIS-TANKER.jpg",
+        "alt": "Imagen de la nota: Expertos cuestionan el relato de Irán sobre las explosiones de buques en Ormuz",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261219-expertos-cuestionan-el-relato-de-ir%C3%A1n-sobre-las-explosiones-de-buques-en-ormuz",
+            "titulo": "Expertos cuestionan el relato de Irán sobre las explosiones de buques en Ormuz",
+            "extracto": "El régimen iraní sostiene que el tránsito de buques por Ormuz sigue perturbado por la explosión de minas navales, pero expertos y asociaciones de armadores niegan esta versión y apuntan a drones y misiles disparados por las fuerzas de Teherán."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Our favorite Installer things of 2026",
+      "fuente": "The Verge",
+      "fecha": "2026-12-19T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you're new here, welcome, stay warm, and also you can read all the old editions at the Installer homepage.) This week, I've been reading about Mira Murati and AI computers…",
+      "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Installer-156.jpg?quality=90&strip=all&crop=0%2C3.4314055370866%2C100%2C93.137188925827&w=1200",
+        "alt": "Installer 156",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+            "titulo": "Our favorite Installer things of 2026",
+            "extracto": "Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you're new here, welcome, stay warm, and also you can read all the old editions at the Installer homepage.) This week, I've been reading about Mira Murati and AI computers…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cómo fueron aniquilados los selk'nam de Tierra del Fuego (y la lucha de sus descendientes para que Chile reconociera que todavía existen)",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-19T12:08:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Hema'ny Molina descubrió que el abuelo que hablaba con los árboles era un niño shelknam arrancado de su tierra y dedicó décadas a demostrarle a Chile que su pueblo seguía vivo.",
+      "url": "https://www.bbc.com/mundo/articles/c6d0199jpnldo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0f2c/live/2214c960-fa3e-11f1-9bf3-3358e77b22d3.jpg",
+        "alt": "Imagen de la nota: Cómo fueron aniquilados los selk'nam de Tierra del Fuego (y la lucha de sus descendientes para que Chile reconociera que todavía existen)",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c6d0199jpnldo",
+            "titulo": "Cómo fueron aniquilados los selk'nam de Tierra del Fuego (y la lucha de sus descendientes para que Chile reconociera que todavía existen)",
+            "extracto": "Hema'ny Molina descubrió que el abuelo que hablaba con los árboles era un niño shelknam arrancado de su tierra y dedicó décadas a demostrarle a Chile que su pueblo seguía vivo."
           }
         ]
       }
