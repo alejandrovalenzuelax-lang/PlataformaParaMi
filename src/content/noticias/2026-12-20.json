@@ -1,6 +1,186 @@
 {
   "noticias": [
     {
+      "titulo": "ANAM y Semar frenan envío de metanfetamina a tres países; decomisan más de 15 kilos en el AICM",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-20T21:10:21.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La droga fue localizada en tres paquetes durante revisiones en el área de exportación postal de la Aduana del Aeropuerto Internacional de la Ciudad de México",
+      "url": "https://www.eluniversal.com.mx/nacion/anam-y-semar-frenan-envio-de-metanfetamina-a-tres-paises-decomisan-mas-de-15-kilos-en-el-aicm",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/PX5PR7VXGFFOBDXT5QUEO5KSZM.jpg?auth=083f24d7ab487adb4455246c1cd70d6408be180ad3d889d490fda5198181d91a&smart=true&width=500",
+        "alt": "Aseguramiento de metanfetamina en el AICM. Foto: cortesía Semar",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/anam-y-semar-frenan-envio-de-metanfetamina-a-tres-paises-decomisan-mas-de-15-kilos-en-el-aicm",
+            "titulo": "ANAM y Semar frenan envío de metanfetamina a tres países; decomisan más de 15 kilos en el AICM",
+            "extracto": "La droga fue localizada en tres paquetes durante revisiones en el área de exportación postal de la Aduana del Aeropuerto Internacional de la Ciudad de México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Archivo Carlos Monsiváis: Una ciudad del conocimiento",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T20:38:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La biblioteca personal de Monsiváis se encuentra entre los libros de la Biblioteca de México, un acervo ligado a las motivaciones del autor.",
+      "url": "https://www.excelsior.com.mx/cultura/archivo-carlos-monsivais-ciudad-conocimiento",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/20/6b283b11cadbc.jpeg",
+        "alt": "Imagen de la nota: Archivo Carlos Monsiváis: Una ciudad del conocimiento",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/cultura/archivo-carlos-monsivais-ciudad-conocimiento",
+            "titulo": "Archivo Carlos Monsiváis: Una ciudad del conocimiento",
+            "extracto": "La biblioteca personal de Monsiváis se encuentra entre los libros de la Biblioteca de México, un acervo ligado a las motivaciones del autor."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "PAN acudirá a instancias internacionales en defensa de la democracia mexicana: Jorge Romero; \"ningún voto debe valer más que otro\"",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-20T19:53:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente del Partido Acción Nacional explicó que la defensa del voto continuará también en México",
+      "url": "https://www.eluniversal.com.mx/nacion/pan-acudira-a-instancias-internacionales-en-defensa-de-la-democracia-mexicana-jorge-romero-ningun-voto-debe-valer-mas-que-otro",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/BCQ7WYMOA5DKRIPQLTBRFXOPRQ.jpeg?auth=d9793e14acc6fc8c3abed690f7ca275c437ea2e2e445092f652ba1bd76afb8b0&smart=true&width=500",
+        "alt": "Jorge Romero Herrera, presidente del Partido Acción Nacional (PAN). (01/12/2026). Foto: Cortesía del PAN",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/pan-acudira-a-instancias-internacionales-en-defensa-de-la-democracia-mexicana-jorge-romero-ningun-voto-debe-valer-mas-que-otro",
+            "titulo": "PAN acudirá a instancias internacionales en defensa de la democracia mexicana: Jorge Romero; \"ningún voto debe valer más que otro\"",
+            "extracto": "El presidente del Partido Acción Nacional explicó que la defensa del voto continuará también en México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Más lluvias antes de que termine el año? Alertan por aguaceros y entrada del frente frío 14 este domingo",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-20T19:16:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México espera lluvias fuertes y bajas temperaturas para este domingo 20 de diciembre.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/clima-en-mexico-hoy-domingo-20-de-diciembre-lluvias-fuertes-por-frente-frio-14",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/EZApzoxhxuZ6UtmCd20gmxGG5WM=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/YW3QR3JVL5GQJNQMZJFWJ7WWHQ.jpg",
+        "alt": "México espera lluvias fuertes para este domingo 20 de diciembre.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/clima-en-mexico-hoy-domingo-20-de-diciembre-lluvias-fuertes-por-frente-frio-14",
+            "titulo": "¿Más lluvias antes de que termine el año? Alertan por aguaceros y entrada del frente frío 14 este domingo",
+            "extracto": "México espera lluvias fuertes y bajas temperaturas para este domingo 20 de diciembre."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Embajador Johnson presume 12 logros en 2026; reporta decomiso de 56 mil armas y más de 10 mil detenciones",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-20T19:02:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Como parte del cierre del año 2026, el embajador de Estados Unidos en México destacó el combate al fentanilo y tráfico de armas",
+      "url": "https://www.eluniversal.com.mx/nacion/embajador-johnson-presume-12-logros-en-2026-reporta-decomiso-de-56-mil-armas-y-mas-de-10-mil-detenciones",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/A3VXIASCKVF4PE42J3EPY543WA.jpg?auth=936f366f493d72fa974c38fbad7925e9be7485e677f361ecf8c9e1ea1fe6224f&smart=true&width=500",
+        "alt": "Ronald Johnson, embajador de Estados Unidos en México (23/09/2026). Foto: Fernanda Rojas / EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/embajador-johnson-presume-12-logros-en-2026-reporta-decomiso-de-56-mil-armas-y-mas-de-10-mil-detenciones",
+            "titulo": "Embajador Johnson presume 12 logros en 2026; reporta decomiso de 56 mil armas y más de 10 mil detenciones",
+            "extracto": "Como parte del cierre del año 2026, el embajador de Estados Unidos en México destacó el combate al fentanilo y tráfico de armas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "FGR ejecuta orden de aprehensión contra Michelle “N”, ex alcaldesa de Valle de Bravo, por lavado",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T18:31:09.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Michelle “N” quedó a disposición de una Jueza de Distrito Especializada en el Sistema Penal Acusatorio en el Estado de México.",
+      "url": "https://www.excelsior.com.mx/estado-de-mexico/fgr-ejecuta-orden-aprehension-contra-michelle-n-ex-alcaldesa-valle-bravo-por-lavado",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/11/6b1c3a7e822bb.r_d.628-482-0.jpeg",
+        "alt": "Imagen de la nota: FGR ejecuta orden de aprehensión contra Michelle “N”, ex alcaldesa de Valle de Bravo, por lavado",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/estado-de-mexico/fgr-ejecuta-orden-aprehension-contra-michelle-n-ex-alcaldesa-valle-bravo-por-lavado",
+            "titulo": "FGR ejecuta orden de aprehensión contra Michelle “N”, ex alcaldesa de Valle de Bravo, por lavado",
+            "extracto": "Michelle “N” quedó a disposición de una Jueza de Distrito Especializada en el Sistema Penal Acusatorio en el Estado de México."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Gobierno de México refuerza búsqueda de desaparecidos",
       "fuente": "Excélsior",
       "fecha": "2026-12-20T15:54:36.000Z",
@@ -56,6 +236,31 @@
             "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/el-negocio-del-chantaje-intimo-asi-operan-las-redes-de-sextorsion-en-mexico",
             "titulo": "El negocio del chantaje íntimo: Así operan las redes de sextorsión en México",
             "extracto": "Conoce cómo operan las redes de sextorsión en México, cuáles son sus principales víctimas, qué cifras reportan las autoridades y cómo denunciar el chantaje íntimo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EU incluye una incursión militar en México entre sus riesgos para 2027",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-20T13:07:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Consejo de Relaciones Exteriores de EU mantiene por segundo año consecutivo la posibilidad de una acción militar directa en territorio mexicano",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/eu-incluye-una-incursion-militar-en-mexico-entre-sus-riesgos-para-2027-33677993",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/eu-incluye-una-incursion-militar-en-mexico-entre-sus-riesgos-para-2027-33677993",
+            "titulo": "EU incluye una incursión militar en México entre sus riesgos para 2027",
+            "extracto": "El Consejo de Relaciones Exteriores de EU mantiene por segundo año consecutivo la posibilidad de una acción militar directa en territorio mexicano"
           }
         ]
       }
@@ -336,6 +541,256 @@
       }
     },
     {
+      "titulo": "Estudiantes de Manzanillo denuncian riesgo de colapso de su escuela; exigen intervención de la SEP",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T21:13:07.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Estudiantes del Cetmar número 12, ubicado en la comunidad de Campos, en Manzanillo, Colima, denunciaron las condiciones de deterioro en las que reciben clases.",
+      "url": "https://www.excelsior.com.mx/nacional/estudiantes-manzanillo-denuncian-riesgo-colapso-escuela-exigen-intervencion-sep",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/20/6b2842d7d561e.jpeg",
+        "alt": "Imagen de la nota: Estudiantes de Manzanillo denuncian riesgo de colapso de su escuela; exigen intervención de la SEP",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/estudiantes-manzanillo-denuncian-riesgo-colapso-escuela-exigen-intervencion-sep",
+            "titulo": "Estudiantes de Manzanillo denuncian riesgo de colapso de su escuela; exigen intervención de la SEP",
+            "extracto": "Estudiantes del Cetmar número 12, ubicado en la comunidad de Campos, en Manzanillo, Colima, denunciaron las condiciones de deterioro en las que reciben clases."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El 'fenómeno Lula': el líder progresista de 81 años que sigue despertando pasiones enfrentadas",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T21:01:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De la confrontación con Donald Trump a una investidura que se espera multitudinaria: el presidente brasileño, reelegido en octubre pasado, ha hecho de la defensa de la soberanía nacional y de la lucha contra la desigualdad las dos grandes banderas de su mandato. No obstante, en…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261220-el-fen%C3%B3meno-lula-el-l%C3%ADder-progresista-de-81-a%C3%B1os-que-sigue-despertando-pasiones-enfrentadas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/c780f964-d874-11f1-b6cb-d18c5759e759/w:1024/p:16x9/6b50922dd33905a14360b50b0afa2e654afd868d.jpg",
+        "alt": "Imagen de la nota: El 'fenómeno Lula': el líder progresista de 81 años que sigue despertando pasiones enfrentadas",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261220-el-fen%C3%B3meno-lula-el-l%C3%ADder-progresista-de-81-a%C3%B1os-que-sigue-despertando-pasiones-enfrentadas",
+            "titulo": "El 'fenómeno Lula': el líder progresista de 81 años que sigue despertando pasiones enfrentadas",
+            "extracto": "De la confrontación con Donald Trump a una investidura que se espera multitudinaria: el presidente brasileño, reelegido en octubre pasado, ha hecho de la defensa de la soberanía nacional y de la lucha contra la desigualdad las dos grandes banderas de su mandato. No obstante, en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Hutíes reivindican ataques contra puertos e instalaciones sauditas",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T21:01:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los rebeldes de Yemen afirmaron que las agresiones son una respuesta a los recientes bombardeos de la coalición liderada por Rian contra Saná y Taiz.",
+      "url": "https://www.dw.com/es/hut%C3%ADes-reivindican-ataques-contra-puertos-e-instalaciones-sauditas/a-80268479",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/79676384_6.jpg",
+        "alt": "Partidarios armados de los hutíes en una manifestación tribal.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/hut%C3%ADes-reivindican-ataques-contra-puertos-e-instalaciones-sauditas/a-80268479",
+            "titulo": "Hutíes reivindican ataques contra puertos e instalaciones sauditas",
+            "extracto": "Los rebeldes de Yemen afirmaron que las agresiones son una respuesta a los recientes bombardeos de la coalición liderada por Rian contra Saná y Taiz."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Qué hacer en Guadalajara en vacaciones? El MUSA exhibe obras originales de Caravaggio gratis",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T20:54:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El MUSA de la Universidad de Guadalajara mantiene abiertas durante las vacaciones de invierno cuatro exposiciones que llegaron con Italia como invitado de honor de la FIL 2026",
+      "url": "https://www.excelsior.com.mx/cultura/que-hacer-guadalajara-vacaciones-musa-exhibe-obras-originales-caravaggio-gratis",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/20/6b283e2dbcb8c.jpeg",
+        "alt": "Imagen de la nota: ¿Qué hacer en Guadalajara en vacaciones? El MUSA exhibe obras originales de Caravaggio gratis",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/cultura/que-hacer-guadalajara-vacaciones-musa-exhibe-obras-originales-caravaggio-gratis",
+            "titulo": "¿Qué hacer en Guadalajara en vacaciones? El MUSA exhibe obras originales de Caravaggio gratis",
+            "extracto": "El MUSA de la Universidad de Guadalajara mantiene abiertas durante las vacaciones de invierno cuatro exposiciones que llegaron con Italia como invitado de honor de la FIL 2026"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ataques con drones dejan decenas de muertos, incluidos niños, en un campamento de desplazados en Sudán",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T20:46:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La ONU informó este domingo 20 de diciembre que ataques con drones contra un campamento de desplazados cerca de la ciudad sudanesa de Nyala causaron la muerte de decenas de personas, entre ellas varios niños. Nyala, capital del estado sudanés de Darfur del Sur, está controlada…",
+      "url": "https://www.france24.com/es/%C3%A1frica/20261220-ataques-con-drones-dejan-decenas-de-muertos-incluidos-ni%C3%B1os-en-un-campamento-de-desplazados-en-sud%C3%A1n",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/6c5c86c2-e11c-11ee-b205-005056bfb2b6/w:1024/p:16x9/ae5961862cee6e2cf14ba3207f7bbfbbce870449.jpg",
+        "alt": "Imagen de la nota: Ataques con drones dejan decenas de muertos, incluidos niños, en un campamento de desplazados en Sudán",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/%C3%A1frica/20261220-ataques-con-drones-dejan-decenas-de-muertos-incluidos-ni%C3%B1os-en-un-campamento-de-desplazados-en-sud%C3%A1n",
+            "titulo": "Ataques con drones dejan decenas de muertos, incluidos niños, en un campamento de desplazados en Sudán",
+            "extracto": "La ONU informó este domingo 20 de diciembre que ataques con drones contra un campamento de desplazados cerca de la ciudad sudanesa de Nyala causaron la muerte de decenas de personas, entre ellas varios niños. Nyala, capital del estado sudanés de Darfur del Sur, está controlada…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EE. UU.: Vance es abucheado por jóvenes en encuentro durante el AmericaFest",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T20:31:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Lo que debía ser un espacio ameno y a favor del vicepresidente JD Vance se convirtió en un momento tenso de abucheos y cuestionamientos, principalmente por parte de los jóvenes. Durante el evento America Fest, el vicemandatario recibió gritos de \"nunca Vance\" e increpaciones…",
+      "url": "https://www.france24.com/es/video/20261220-ee-uu-vance-es-abucheado-por-j%C3%B3venes-en-encuentro-durante-el-americafest",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/96a84894-fcb2-11f1-853b-216aed18483f/w:1024/p:16x9/ES-20261220-123824-124001-CS.jpg",
+        "alt": "Imagen de la nota: EE. UU.: Vance es abucheado por jóvenes en encuentro durante el AmericaFest",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-ee-uu-vance-es-abucheado-por-j%C3%B3venes-en-encuentro-durante-el-americafest",
+            "titulo": "EE. UU.: Vance es abucheado por jóvenes en encuentro durante el AmericaFest",
+            "extracto": "Lo que debía ser un espacio ameno y a favor del vicepresidente JD Vance se convirtió en un momento tenso de abucheos y cuestionamientos, principalmente por parte de los jóvenes. Durante el evento America Fest, el vicemandatario recibió gritos de \"nunca Vance\" e increpaciones…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Emergencia por El Niño en Ecuador: ¿Por qué son criticadas las medidas impuestas por Noboa?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T20:24:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las lluvias intensas asociadas al fenómeno de El Niño dejaron al menos 75 muertos en Ecuador en los últimos meses. Además, hay decenas de miles de familias evacuadas o damnificadas, mientras los equipos de rescate continúan buscando a 17 personas que se encuentran…",
+      "url": "https://www.france24.com/es/video/20261220-emergencia-por-el-ni%C3%B1o-en-ecuador-por-qu%C3%A9-son-criticadas-las-medidas-impuestas-por-noboa",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/b04be7ae-fcaf-11f1-ab77-c96e65c7c051/w:1024/p:16x9/ES-20261220-100648-101211-CS.jpg",
+        "alt": "Imagen de la nota: Emergencia por El Niño en Ecuador: ¿Por qué son criticadas las medidas impuestas por Noboa?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-emergencia-por-el-ni%C3%B1o-en-ecuador-por-qu%C3%A9-son-criticadas-las-medidas-impuestas-por-noboa",
+            "titulo": "Emergencia por El Niño en Ecuador: ¿Por qué son criticadas las medidas impuestas por Noboa?",
+            "extracto": "Las lluvias intensas asociadas al fenómeno de El Niño dejaron al menos 75 muertos en Ecuador en los últimos meses. Además, hay decenas de miles de familias evacuadas o damnificadas, mientras los equipos de rescate continúan buscando a 17 personas que se encuentran…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ataque a tiros contra simpatizantes de Hezbolá deja al menos un muerto",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T18:06:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Ejército del Líbano informó que el autor de los disparos fue detenido, aunque no se revelò su identidad ni a qué grupo político o religioso pertenece.",
+      "url": "https://www.dw.com/es/ataque-a-tiros-contra-simpatizantes-de-hezbol%C3%A1-deja-al-menos-un-muerto/a-80268340",
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/oriente-medio/20261220-l%C3%ADder-de-hezbol%C3%A1-en-l%C3%ADbano-afirma-que-su-movimiento-de-protesta-contra-el-desarme-no-tiene-l%C3%ADmites"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/0e24747a-fc76-11f1-a523-93f4f5b28d02/w:1024/p:16x9/Des-partisans-du-Hezbollah-se-rassemblent-pre%CC%80s-du-palais-du-gouvernement-a%CC%80-Beyrouth-au-Liban-dimanche-20-de%CC%81cembre-2026.jpg",
+        "alt": "Imagen de la nota: Líder de Hezbolá en Líbano afirma que su movimiento de protesta contra el desarme \"no tiene límites\"",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ataque-a-tiros-contra-simpatizantes-de-hezbol%C3%A1-deja-al-menos-un-muerto/a-80268340",
+            "titulo": "Ataque a tiros contra simpatizantes de Hezbolá deja al menos un muerto",
+            "extracto": "El Ejército del Líbano informó que el autor de los disparos fue detenido, aunque no se revelò su identidad ni a qué grupo político o religioso pertenece."
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261220-l%C3%ADder-de-hezbol%C3%A1-en-l%C3%ADbano-afirma-que-su-movimiento-de-protesta-contra-el-desarme-no-tiene-l%C3%ADmites",
+            "titulo": "Líder de Hezbolá en Líbano afirma que su movimiento de protesta contra el desarme \"no tiene límites\"",
+            "extracto": "El líder de Hezbolá, Naim Qassem, afirmó que el movimiento de protesta que desde hace semanas se desarrolla en Líbano contra los esfuerzos del Gobierno por desarmar a su grupo \"no tiene límites\", en un discurso transmitido por pantalla ante decenas de miles de simpatizantes en…"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Líbano: Hezbolá convocó en Beirut su mayor protesta contra el Gobierno de las últimas tres semanas",
       "fuente": "France 24 Español",
       "fecha": "2026-12-20T17:03:28.000Z",
@@ -420,9 +875,9 @@
       ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.france24.com/media/display/aece35be-fc80-11f1-a57f-216aed18483f/w:1024/p:16x9/ES-20261220-080504-080654-CS.jpg",
-        "alt": "Imagen de la nota: Inteligencia de EE. UU. apunta a Rusia por la explosión en una fábrica de Serbia, según el NYT",
-        "credito": "France 24 Español"
+        "url": "https://s.rfi.fr/media/display/14de68dc-f7a5-11f1-95a0-79671445f994/w:1024/p:16x9/2026-12-13T175552Z-1589999772-RC2W6PAAL11B-RTRMADP-3-SERBIA-BLAST.jpg",
+        "alt": "Imagen de la nota: La inteligencia estadounidense acusa a Rusia de las explosiones en Serbia informa el New York Times",
+        "credito": "RFI Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -869,9 +1324,9 @@
       ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.france24.com/media/display/4ca5d04c-fc7e-11f1-a535-dda51d11c6f2/w:1024/p:16x9/ES-20261220-080145-080320-CS.jpg",
-        "alt": "Imagen de la nota: Eisenkot condena violencia de protestas en su contra convocadas por Netanyahu",
-        "credito": "France 24 Español"
+        "url": "https://s.rfi.fr/media/display/b3e2415e-fa63-11f1-96b6-93f4f5b28d02/w:1024/p:16x9/2026-12-14T135018Z-322864552-RC2P7PA9HLW1-RTRMADP-3-ISRAEL-POLITICS.jpg",
+        "alt": "Imagen de la nota: Eisenkot responde a los disturbios en Israel: \"no cederemos\"",
+        "credito": "RFI Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -961,19 +1416,14 @@
       }
     },
     {
-      "titulo": "Violencia y decenas de heridos en protestas contra el nuevo gobierno en Israel convocadas por Netanyahu",
-      "fuente": "BBC News Mundo",
-      "fecha": "2026-12-20T09:51:40.000Z",
-      "categoria": "mexico-mundo",
-      "resumen": "Las protestas han sido lideradas por el ex primer ministro Benjamin Netanyahu, quien pide el fin de la actual coalición.",
-      "url": "https://www.bbc.com/mundo/articles/ck1ll542jv61o",
+      "titulo": "Show HN: A web browser for going down rabbit holes",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-20T09:50:06.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Hey HN! I'm John, the solo dev behind Canvas Browser. I've been working with canvas like UIs for work and wondered: what if we could apply the same UX to browsing the internet? After a few months of working on this, I'm sharing my little experiment: https://canvasbrowser.io…",
+      "url": "https://news.ycombinator.com/item?id=50975131",
       "tambien_en": [],
       "relevancia": 5,
-      "imagen": {
-        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2c1b/live/06988fb0-fc54-11f1-83aa-1be806eb3ef7.jpg",
-        "alt": "Imagen de la nota: Violencia y decenas de heridos en protestas contra el nuevo gobierno en Israel convocadas por Netanyahu",
-        "credito": "BBC News Mundo"
-      },
       "contraste": {
         "estado": "una sola fuente",
         "se_sabe": [],
@@ -982,10 +1432,10 @@
         "para_pensar": [],
         "como_lo_cuenta": [
           {
-            "fuente": "BBC News Mundo",
-            "url": "https://www.bbc.com/mundo/articles/ck1ll542jv61o",
-            "titulo": "Violencia y decenas de heridos en protestas contra el nuevo gobierno en Israel convocadas por Netanyahu",
-            "extracto": "Las protestas han sido lideradas por el ex primer ministro Benjamin Netanyahu, quien pide el fin de la actual coalición."
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://news.ycombinator.com/item?id=50975131",
+            "titulo": "Show HN: A web browser for going down rabbit holes",
+            "extracto": "Hey HN! I'm John, the solo dev behind Canvas Browser. I've been working with canvas like UIs for work and wondered: what if we could apply the same UX to browsing the internet? After a few months of working on this, I'm sharing my little experiment: https://canvasbrowser.io…"
           }
         ]
       }
