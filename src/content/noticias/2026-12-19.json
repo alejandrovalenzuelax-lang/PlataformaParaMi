@@ -1,6 +1,141 @@
 {
   "noticias": [
     {
+      "titulo": "La marcha de los zapatistas y familias buscadoras en Ciudad de México, en imágenes",
+      "fuente": "El País México",
+      "fecha": "2026-12-20T03:24:35.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La movilización, que forma parte de la Gira por la Vida, exige la localización de los desaparecidos y denuncia la violencia contra quienes buscan a sus familiares",
+      "url": "https://elpais.com/mexico/2026-12-20/la-marcha-de-los-zapatistas-y-familias-buscadoras-en-ciudad-de-mexico-en-imagenes.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/ZZA6UCVR3BBEVBEITMM6ZXBGDU.jpg?auth=8eeea809ec2ad501e33d6f1693769d055feb2b54882a4709639b190d56dcf74b",
+        "alt": "MEXICO - MARCHA EZLN - MADRES BUSCADORAS",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-20/la-marcha-de-los-zapatistas-y-familias-buscadoras-en-ciudad-de-mexico-en-imagenes.html",
+            "titulo": "La marcha de los zapatistas y familias buscadoras en Ciudad de México, en imágenes",
+            "extracto": "La movilización, que forma parte de la Gira por la Vida, exige la localización de los desaparecidos y denuncia la violencia contra quienes buscan a sus familiares"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "PAN y PRI registran alianza rumbo a 2027: irán juntos en 163 distritos para diputados",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T01:57:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "PAN y PRI registraron la coalición México Merece Más para competir en 163 distritos federales (84 PAN y 79 PRI) rumbo a las elecciones de 2027.",
+      "url": "https://www.excelsior.com.mx/politica/pan-pri-registran-coalicion-mexico-merece-mas-ine-diputaciones-2027",
+      "tambien_en": [
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/19/pri-y-pan-van-juntos-en-diputaciones-federales-forman-alianza-mexico-merece-mas-en-elecciones-2027"
+        },
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/mexico/pan-y-pri-se-registran-en-coalicion-para-diputaciones-federales-33671920"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b2735c66e243.jpeg",
+        "alt": "Imagen de la nota: PAN y PRI registran alianza rumbo a 2027: irán juntos en 163 distritos para diputados",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/politica/pan-pri-registran-coalicion-mexico-merece-mas-ine-diputaciones-2027",
+            "titulo": "PAN y PRI registran alianza rumbo a 2027: irán juntos en 163 distritos para diputados",
+            "extracto": "PAN y PRI registraron la coalición México Merece Más para competir en 163 distritos federales (84 PAN y 79 PRI) rumbo a las elecciones de 2027."
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/19/pri-y-pan-van-juntos-en-diputaciones-federales-forman-alianza-mexico-merece-mas-en-elecciones-2027",
+            "titulo": "PRI y PAN van juntos en diputaciones federales: Forman alianza ‘México merece más’ para elecciones 2027",
+            "extracto": "La coalición del PRI y el PAN se realizará y competirán junto con el PAN por los 163 distritos de las diputaciones federales."
+          },
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/pan-y-pri-se-registran-en-coalicion-para-diputaciones-federales-33671920",
+            "titulo": "PAN y PRI se registran en coalición para diputaciones federales",
+            "extracto": "Bajo la alianza “México Merece Más”, los partidos buscan obtener la mayoría en el Congreso de la Unión"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"No es un hecho aislado, ¡las desapariciones son crímenes de Estado\"; marcha de madres buscadoras y zapatistas en vivo",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-19T22:40:21.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La marcha partió de la estación Zapata del Metro de la Ciudad de México a la Casa de los Pueblos y Comunidades Indígenas \"Samir Flores Soberanes\"",
+      "url": "https://www.eluniversal.com.mx/nacion/madres-buscadoras-y-ejercito-zapatista-de-liberacion-nacional-marchan-en-cdmx-sigue-el-minuto-a-minuto",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/MXFA6F5SVZFC5FQPNKY5LJ7UMY.jpg?auth=9e6130be1f654433770de59bb6dce158bc79efc3545552550140b3fe98d4b98b&smart=true&width=500",
+        "alt": "Aspectos de la marcha de madres buscadoras e integrantes del Ejército Zapatista de Liberación Nacional (EZLN), de la estación Zapata de las Líneas 3 y 12 del Metro de la Ciudad de México (CDMX) a la…",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/madres-buscadoras-y-ejercito-zapatista-de-liberacion-nacional-marchan-en-cdmx-sigue-el-minuto-a-minuto",
+            "titulo": "\"No es un hecho aislado, ¡las desapariciones son crímenes de Estado\"; marcha de madres buscadoras y zapatistas en vivo",
+            "extracto": "La marcha partió de la estación Zapata del Metro de la Ciudad de México a la Casa de los Pueblos y Comunidades Indígenas \"Samir Flores Soberanes\""
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Marchan madres buscadoras, EZLN y CNTE por crisis de desaparecidos en México",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-19T21:02:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Ejército zapatista informó que hasta el momento mil 558 familias han buscado un diálogo con la brigada que se encuentra en CDMX en la Gira por la vida",
+      "url": "https://oem.com.mx/elsoldemexico/metropoli/marchan-madres-buscadoras-ezln-y-cnte-por-crisis-de-desaparecidos-en-mexico-33673229",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/metropoli/marchan-madres-buscadoras-ezln-y-cnte-por-crisis-de-desaparecidos-en-mexico-33673229",
+            "titulo": "Marchan madres buscadoras, EZLN y CNTE por crisis de desaparecidos en México",
+            "extracto": "El Ejército zapatista informó que hasta el momento mil 558 familias han buscado un diálogo con la brigada que se encuentra en CDMX en la Gira por la vida"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "INM reporta 446 mil trámites migratorios en 2026; registra más de 44 millones de entradas a México",
       "fuente": "El Universal (Nación)",
       "fecha": "2026-12-19T20:07:04.000Z",
@@ -440,6 +575,331 @@
       }
     },
     {
+      "titulo": "Explosión por fuga de gas en una estación de Lagos, Nigeria, deja más de 40 vehículos calcinados",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T04:36:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Una fuga en un surtidor derivó en incendios que se extendieron a un lote contiguo",
+      "url": "https://www.excelsior.com.mx/internacional/explosion-por-fuga-gas-estacion-lagos-nigeria-deja-mas-40-vehiculos-calcinados",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b275aa1347a0.jpeg",
+        "alt": "Imagen de la nota: Explosión por fuga de gas en una estación de Lagos, Nigeria, deja más de 40 vehículos calcinados",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/explosion-por-fuga-gas-estacion-lagos-nigeria-deja-mas-40-vehiculos-calcinados",
+            "titulo": "Explosión por fuga de gas en una estación de Lagos, Nigeria, deja más de 40 vehículos calcinados",
+            "extracto": "Una fuga en un surtidor derivó en incendios que se extendieron a un lote contiguo"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Realizan velada en CDMX en memoria de Olin Hernando Vargas",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T04:30:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El estudiante de la UNAM desapareció en noviembre de 2024 y hasta el momento hay tres personas detenidas por este caso",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/olin-hernando-recordado-velada",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b275973a6a41.jpeg",
+        "alt": "Imagen de la nota: Realizan velada en CDMX en memoria de Olin Hernando Vargas",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/olin-hernando-recordado-velada",
+            "titulo": "Realizan velada en CDMX en memoria de Olin Hernando Vargas",
+            "extracto": "El estudiante de la UNAM desapareció en noviembre de 2024 y hasta el momento hay tres personas detenidas por este caso"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Nueve personas ejecutadas en Jordania por cargos de terrorismo",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T04:13:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Se trata de la mayor ejecución masiva en Jordania desde marzo de 2017, cuando el reino ejecutó a 15 \"terroristas y delincuentes\".",
+      "url": "https://www.dw.com/es/nueve-personas-ejecutadas-en-jordania-por-cargos-de-terrorismo/a-80267285",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/nueve-personas-ejecutadas-en-jordania-por-cargos-de-terrorismo/a-80267285",
+            "titulo": "Nueve personas ejecutadas en Jordania por cargos de terrorismo",
+            "extracto": "Se trata de la mayor ejecución masiva en Jordania desde marzo de 2017, cuando el reino ejecutó a 15 \"terroristas y delincuentes\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Proteger los hábitats naturales para garantizar la supervivencia de las especies: Partido Verde",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T04:12:47.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Reforma avalada en el Senado vincula conservación de ecosistemas con turismo de naturaleza y productividad rural",
+      "url": "https://www.excelsior.com.mx/politica/proteger-habitats-naturales-para-garantizar-supervivencia-especies-partido-verde",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/19/6b2755518c7ad.jpeg",
+        "alt": "Imagen de la nota: Proteger los hábitats naturales para garantizar la supervivencia de las especies: Partido Verde",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/politica/proteger-habitats-naturales-para-garantizar-supervivencia-especies-partido-verde",
+            "titulo": "Proteger los hábitats naturales para garantizar la supervivencia de las especies: Partido Verde",
+            "extracto": "Reforma avalada en el Senado vincula conservación de ecosistemas con turismo de naturaleza y productividad rural"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EE.UU. atacó otra lancha en el Pacífico y tres personas sobrevivieron",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T02:24:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Comando Sur aseguró que la embarcación tenía \"participación activa\" en el narcotráfico y que sus tres ocupantes eran \"narcoterroristas\".",
+      "url": "https://www.dw.com/es/ee-uu-atac%C3%B3-otra-lancha-en-el-pac%C3%ADfico-y-tres-personas-sobrevivieron/a-80267235",
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261220-qu%C3%A9-se-sabe-sobre-el-ataque-estadounidense-contra-una-lancha-en-el-pac%C3%ADfico-que-dej%C3%B3-tres-sobrevivientes"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/23f67d1c-b0e5-11f0-98f8-005056a97e36/w:1024/p:16x9/WhatsApp-Image-2025-10-24-at-16-22-05.jpeg",
+        "alt": "Imagen de la nota: ¿Qué se sabe sobre el ataque estadounidense contra una lancha en el Pacífico que dejó tres sobrevivientes?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ee-uu-atac%C3%B3-otra-lancha-en-el-pac%C3%ADfico-y-tres-personas-sobrevivieron/a-80267235",
+            "titulo": "EE.UU. atacó otra lancha en el Pacífico y tres personas sobrevivieron",
+            "extracto": "El Comando Sur aseguró que la embarcación tenía \"participación activa\" en el narcotráfico y que sus tres ocupantes eran \"narcoterroristas\"."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261220-qu%C3%A9-se-sabe-sobre-el-ataque-estadounidense-contra-una-lancha-en-el-pac%C3%ADfico-que-dej%C3%B3-tres-sobrevivientes",
+            "titulo": "¿Qué se sabe sobre el ataque estadounidense contra una lancha en el Pacífico que dejó tres sobrevivientes?",
+            "extracto": "En septiembre de 2025, un polémico bombardeo de fuerzas del Comando Sur incluyó un ataque secundario contra una supuesta narcolancha en el Caribe, el cual acabó con la vida de hombres que se aferraban a los restos del naufragio. Quince meses después, la llamada Operación Lanza…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Entre cánticos racistas, Netanyahu amenaza con más protestas en Israel, hasta tumbar a Eisenkot",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T01:23:41.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cientos de personas atendieron al llamado del ex primer ministro y ahora líder de la oposición, Benjamin Netanyahu. Con consignas racistas y algunos actos violentos, seguidores de la derecha, la extrema derecha y colonos israelíes de Cisjordania ocupada salieron a las calles de…",
+      "url": "https://www.france24.com/es/video/20261220-entre-c%C3%A1nticos-racistas-netanyahu-amenaza-con-m%C3%A1s-protestas-en-israel-hasta-tumbar-a-eisenkot",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/8aa7a4a0-fc11-11f1-b383-216aed18483f/w:1024/p:16x9/ES-20261219-163144-163342-CS.jpg",
+        "alt": "Imagen de la nota: Entre cánticos racistas, Netanyahu amenaza con más protestas en Israel, hasta tumbar a Eisenkot",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-entre-c%C3%A1nticos-racistas-netanyahu-amenaza-con-m%C3%A1s-protestas-en-israel-hasta-tumbar-a-eisenkot",
+            "titulo": "Entre cánticos racistas, Netanyahu amenaza con más protestas en Israel, hasta tumbar a Eisenkot",
+            "extracto": "Cientos de personas atendieron al llamado del ex primer ministro y ahora líder de la oposición, Benjamin Netanyahu. Con consignas racistas y algunos actos violentos, seguidores de la derecha, la extrema derecha y colonos israelíes de Cisjordania ocupada salieron a las calles de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "ONU firma acuerdo que establece parámetros para la retirada de los cascos azules en Líbano",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T01:22:44.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El 18 de diciembre, el Consejo de Seguridad de la ONU aprobó una resolución que pone fin a las operaciones de los cascos azules en Líbano desde el 31 de diciembre, pero con permisos para seguir cumpliendo algunas de sus funciones durante 2027 mientras se fijan los parámetros…",
+      "url": "https://www.france24.com/es/video/20261220-onu-firma-acuerdo-que-establece-par%C3%A1metros-para-la-retirada-de-los-cascos-azules-en-l%C3%ADbano",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/c24d71b2-fc0e-11f1-b0fd-c96e65c7c051/w:1024/p:16x9/ES-20261219-153927-154109-CS.jpg",
+        "alt": "Imagen de la nota: ONU firma acuerdo que establece parámetros para la retirada de los cascos azules en Líbano",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-onu-firma-acuerdo-que-establece-par%C3%A1metros-para-la-retirada-de-los-cascos-azules-en-l%C3%ADbano",
+            "titulo": "ONU firma acuerdo que establece parámetros para la retirada de los cascos azules en Líbano",
+            "extracto": "El 18 de diciembre, el Consejo de Seguridad de la ONU aprobó una resolución que pone fin a las operaciones de los cascos azules en Líbano desde el 31 de diciembre, pero con permisos para seguir cumpliendo algunas de sus funciones durante 2027 mientras se fijan los parámetros…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Enfrentamientos en marcha pro-Netanyahu dejan 29 policías heridos",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T00:58:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El ex primer ministro israelí advirtió que seguirá luchando \"en la Knéset (Parlamento), en las calles y en todas partes\".",
+      "url": "https://www.dw.com/es/enfrentamientos-en-marcha-pro-netanyahu-dejan-29-polic%C3%ADas-heridos/a-80267211",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80210900_6.jpg",
+        "alt": "Benjamin Netanyahu ha convocado a manifestaciones en todo el país contra Eisenkot. (Archivo)",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/enfrentamientos-en-marcha-pro-netanyahu-dejan-29-polic%C3%ADas-heridos/a-80267211",
+            "titulo": "Enfrentamientos en marcha pro-Netanyahu dejan 29 policías heridos",
+            "extracto": "El ex primer ministro israelí advirtió que seguirá luchando \"en la Knéset (Parlamento), en las calles y en todas partes\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Un enjambre de horrores cotidianos\": esta pulsera con IA escuchó mis conversaciones privadas durante semanas",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-20T00:42:12.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Mira a tu alrededor. ¿Alguien lleva puesto un Apple Watch? Podrían estar grabándote. Los dispositivos con inteligencia artificial que siempre están escuchando se están extendiendo, y no estamos preparados para las consecuencias.",
+      "url": "https://www.bbc.com/mundo/articles/cwg7l7k9x73mo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f190/live/c2feee90-fc01-11f1-83aa-1be806eb3ef7.jpg",
+        "alt": "Imagen de la nota: \"Un enjambre de horrores cotidianos\": esta pulsera con IA escuchó mis conversaciones privadas durante semanas",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cwg7l7k9x73mo",
+            "titulo": "\"Un enjambre de horrores cotidianos\": esta pulsera con IA escuchó mis conversaciones privadas durante semanas",
+            "extracto": "Mira a tu alrededor. ¿Alguien lleva puesto un Apple Watch? Podrían estar grabándote. Los dispositivos con inteligencia artificial que siempre están escuchando se están extendiendo, y no estamos preparados para las consecuencias."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Medios: EE.UU. apunta a agentes rusos por explosiones en Serbia",
+      "fuente": "DW Español",
+      "fecha": "2026-12-19T22:32:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Se desconocen las causas del incidente en una fábrica de explosivos que arrasó la localidad de Baric. Los investigadores no descartan ninguna hipótesis, incluido el sabotaje.",
+      "url": "https://www.dw.com/es/medios-ee-uu-apunta-a-agentes-rusos-por-explosiones-en-serbia/a-80267163",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/medios-ee-uu-apunta-a-agentes-rusos-por-explosiones-en-serbia/a-80267163",
+            "titulo": "Medios: EE.UU. apunta a agentes rusos por explosiones en Serbia",
+            "extracto": "Se desconocen las causas del incidente en una fábrica de explosivos que arrasó la localidad de Baric. Los investigadores no descartan ninguna hipótesis, incluido el sabotaje."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Francia: autoridades cifran en 73.000 los participantes en protesta",
+      "fuente": "DW Español",
+      "fecha": "2026-12-19T21:33:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La última manifestación convocada en el país galo se desarrollo con incidentes aislados y con una concurrencia mucho menor a la que se vio desde que comenzaron las concentraciones.",
+      "url": "https://www.dw.com/es/francia-autoridades-cifran-en-73-000-los-participantes-en-protesta/a-80267056",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/francia-autoridades-cifran-en-73-000-los-participantes-en-protesta/a-80267056",
+            "titulo": "Francia: autoridades cifran en 73.000 los participantes en protesta",
+            "extracto": "La última manifestación convocada en el país galo se desarrollo con incidentes aislados y con una concurrencia mucho menor a la que se vio desde que comenzaron las concentraciones."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Desmantelan narcolaboratorio en Durango; estiman golpe económico de 244 mdp",
       "fuente": "Excélsior",
       "fecha": "2026-12-19T21:04:47.000Z",
@@ -685,7 +1145,12 @@
       "categoria": "mexico-mundo",
       "resumen": "Un grupo de mujeres latinoamericanas se prepara para combatir en las filas del Ejército ucraniano. Entre ellas hay colombianas que llegaron al país por motivos económicos o con la intención de apoyar a Ucrania frente a la invasión rusa. Las reclutas reciben entrenamiento en…",
       "url": "https://www.france24.com/es/video/20261219-de-colombia-a-ucrania-mujeres-se-entrenan-para-combatir-en-ucrania",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/crjwjjzg9479o"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.france24.com/media/display/f8ab8e3c-fbc4-11f1-afa3-216aed18483f/w:1024/p:16x9/ES-20261219-100257-100454-CS.jpg",
@@ -693,7 +1158,6 @@
         "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -704,6 +1168,12 @@
             "url": "https://www.france24.com/es/video/20261219-de-colombia-a-ucrania-mujeres-se-entrenan-para-combatir-en-ucrania",
             "titulo": "De Colombia a Ucrania: mujeres se entrenan para combatir contra Rusia",
             "extracto": "Un grupo de mujeres latinoamericanas se prepara para combatir en las filas del Ejército ucraniano. Entre ellas hay colombianas que llegaron al país por motivos económicos o con la intención de apoyar a Ucrania frente a la invasión rusa. Las reclutas reciben entrenamiento en…"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/crjwjjzg9479o",
+            "titulo": "Las adolescentes vulnerables captadas por Rusia para envenenar a soldados en Ucrania",
+            "extracto": "Unos 60 soldados ucranianos han sido víctimas de esta táctica y varias de las sospechosas eran menores de edad, según la policía."
           }
         ]
       }
@@ -883,6 +1353,10 @@
         {
           "fuente": "DW Español",
           "url": "https://www.dw.com/es/rumania-derriba-dron-que-viol%C3%B3-su-espacio-a%C3%A9reo-sobre-el-mar-negro/a-80266988"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/c6pw4wezp1zjo"
         }
       ],
       "relevancia": 5,
@@ -908,6 +1382,12 @@
             "url": "https://www.dw.com/es/rumania-derriba-dron-que-viol%C3%B3-su-espacio-a%C3%A9reo-sobre-el-mar-negro/a-80266988",
             "titulo": "Rumania derriba dron que violó su espacio aéreo sobre el mar Negro",
             "extracto": "F-16 rumanos y turcos fueron movilizados para neutralizar amenazas de aeronaves no tripuladas cerca de la frontera con Ucrania."
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c6pw4wezp1zjo",
+            "titulo": "Rumania acusa a Rusia de atacar tres buques de carga en aguas territoriales de ese país miembro de la OTAN",
+            "extracto": "En Europa ha crecido la preocupación por las medidas rusas contra los países que apoyan a Ucrania."
           }
         ]
       }
@@ -1003,15 +1483,19 @@
       "categoria": "mexico-mundo",
       "resumen": "Francia desplegó este sábado a 70.000 policías por miedo a actos violentos en los centros urbanos durante las manifestaciones del último fin de semana de compras antes de Navidad.",
       "url": "https://www.rfi.fr/es/francia/20261219-la-polic%C3%ADa-se-moviliza-en-francia-por-las-nuevas-protestas-en-v%C3%ADsperas-de-navidad",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261220-nueva-jornada-de-protestas-en-francia-con-fuerte-presencia-policial"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.rfi.fr/media/display/b8dfe08a-fbad-11f1-aa9b-216aed18483f/w:1024/p:16x9/AFP-20261219-E2ZL9A4-v1-MidRes-FranceSocialDemo.jpg",
-        "alt": "Imagen de la nota: La policía se moviliza en Francia por las nuevas protestas en vísperas de Navidad",
-        "credito": "RFI Español"
+        "url": "https://s.france24.com/media/display/b56b0a1c-fc14-11f1-b923-216aed18483f/w:1024/p:16x9/ES-20261219-183654-183838-CS.jpg",
+        "alt": "Imagen de la nota: Nueva jornada de protestas en Francia con fuerte presencia policial",
+        "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1022,6 +1506,12 @@
             "url": "https://www.rfi.fr/es/francia/20261219-la-polic%C3%ADa-se-moviliza-en-francia-por-las-nuevas-protestas-en-v%C3%ADsperas-de-navidad",
             "titulo": "La policía se moviliza en Francia por las nuevas protestas en vísperas de Navidad",
             "extracto": "Francia desplegó este sábado a 70.000 policías por miedo a actos violentos en los centros urbanos durante las manifestaciones del último fin de semana de compras antes de Navidad."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-nueva-jornada-de-protestas-en-francia-con-fuerte-presencia-policial",
+            "titulo": "Nueva jornada de protestas en Francia con fuerte presencia policial",
+            "extracto": "La policía francesa detuvo a 370 personas y lanzó gases lacrimógenos este sábado 19 de diciembre para dispersar concentraciones prohibidas en varias ciudades del país, en una nueva jornada de protestas por el costo de vida que coincidió con el último fin de semana de compras…"
           }
         ]
       }
@@ -1802,6 +2292,31 @@
             "url": "https://www.france24.com/es/video/20261219-informe-desde-berl%C3%ADn-bundesrat-aprueba-investigar-prohibici%C3%B3n-al-partido-afd",
             "titulo": "Informe desde Berlín: Bundesrat aprueba investigar prohibición al partido AfD",
             "extracto": "La Cámara Alta del Parlamento alemán (Bundesrat) aprobó este viernes 18 de diciembre una iniciativa no vinculante de diez estados federados para crear, junto al Gobierno federal, un grupo de trabajo de expertos que estudie las posibilidades de iniciar un procedimiento para…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "1Password to stop using Linux devices after fake job interview led to breach",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-19T15:15:45.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662 Comments URL: https://news.ycombinator.com/item?id=50965782 Points: 314 # Comments: 282",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+            "titulo": "1Password to stop using Linux devices after fake job interview led to breach",
+            "extracto": "Article URL: https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662 Comments URL: https://news.ycombinator.com/item?id=50965782 Points: 314 # Comments: 282"
           }
         ]
       }
