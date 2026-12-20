@@ -1,6 +1,191 @@
 {
   "noticias": [
     {
+      "titulo": "Gobierno de México refuerza búsqueda de desaparecidos",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T15:54:36.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Gobierno de México reforzó las acciones de búsqueda de personas desaparecidas y no localizadas, así como las estrategias de prevención de las violencias...",
+      "url": "https://www.excelsior.com.mx/nacional/gobierno-mexico-refuerza-busqueda-desaparecidos",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/17/6b2499dd47bae.jpeg",
+        "alt": "Imagen de la nota: Gobierno de México refuerza búsqueda de desaparecidos",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/gobierno-mexico-refuerza-busqueda-desaparecidos",
+            "titulo": "Gobierno de México refuerza búsqueda de desaparecidos",
+            "extracto": "El Gobierno de México reforzó las acciones de búsqueda de personas desaparecidas y no localizadas, así como las estrategias de prevención de las violencias..."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El negocio del chantaje íntimo: Así operan las redes de sextorsión en México",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-20T14:40:44.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Conoce cómo operan las redes de sextorsión en México, cuáles son sus principales víctimas, qué cifras reportan las autoridades y cómo denunciar el chantaje íntimo.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/el-negocio-del-chantaje-intimo-asi-operan-las-redes-de-sextorsion-en-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/_pvmuVdFf-NkP2eDqVkwKPkIopM=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/FP4W5MBKJRBI5JJ7WJXXBVGB4M.jpeg",
+        "alt": "Uno de los principales obstáculos para combatir la sextorsión es el miedo de las víctimas a que sus fotografías o videos lleguen a manos de familiares.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/el-negocio-del-chantaje-intimo-asi-operan-las-redes-de-sextorsion-en-mexico",
+            "titulo": "El negocio del chantaje íntimo: Así operan las redes de sextorsión en México",
+            "extracto": "Conoce cómo operan las redes de sextorsión en México, cuáles son sus principales víctimas, qué cifras reportan las autoridades y cómo denunciar el chantaje íntimo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tres alcaldías concentran un tercio de casas abandonadas en la CDMX",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-20T10:18:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En la Ciudad de México se tienen ubicadas más de 204 mil viviendas deshabitadas, según datos del Instituto Nacional de Estadística y Geografía (Inegi), de las cuales 34 por ciento se concentran en las alcaldías Iztapalapa, Gustavo A. Madero y Cuauhtémoc.",
+      "url": "https://www.jornada.com.mx/2026/12/20/capital/023n1cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/20/capital/023n1cap?partner=rss",
+            "titulo": "Tres alcaldías concentran un tercio de casas abandonadas en la CDMX",
+            "extracto": "En la Ciudad de México se tienen ubicadas más de 204 mil viviendas deshabitadas, según datos del Instituto Nacional de Estadística y Geografía (Inegi), de las cuales 34 por ciento se concentran en las alcaldías Iztapalapa, Gustavo A. Madero y Cuauhtémoc."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Predio de Iztapalapa es albergue, basurero y hasta horno de llantas",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-20T10:18:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Habitantes de la colonia La Planta, en Iztapalapa, ubicada en los límites con Tláhuac, urgieron al Gobierno de la Ciudad de México a que elabore un proyecto con el fin de aprovechar un predio de la calle Rosalía, donde fueron demolidas viviendas dañadas por el sismo de 2017…",
+      "url": "https://www.jornada.com.mx/2026/12/20/capital/024n1cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/20/capital/024n1cap?partner=rss",
+            "titulo": "Predio de Iztapalapa es albergue, basurero y hasta horno de llantas",
+            "extracto": "Habitantes de la colonia La Planta, en Iztapalapa, ubicada en los límites con Tláhuac, urgieron al Gobierno de la Ciudad de México a que elabore un proyecto con el fin de aprovechar un predio de la calle Rosalía, donde fueron demolidas viviendas dañadas por el sismo de 2017…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Jamaica, con el mercado como distintivo, fue una estación del ferrocarril",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-20T10:18:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La colonia Jamaica, en la alcaldía Venustiano Carranza, invita a vivir un viaje al pasado. Recorrer calles y pasillos del mercado del mismo nombre trae a la mente el paso de decenas de trajineras cargadas con distintas especies de flores de colores brillantes, frutas y…",
+      "url": "https://www.jornada.com.mx/2026/12/20/capital/025n1cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/20/capital/025n1cap?partner=rss",
+            "titulo": "Jamaica, con el mercado como distintivo, fue una estación del ferrocarril",
+            "extracto": "La colonia Jamaica, en la alcaldía Venustiano Carranza, invita a vivir un viaje al pasado. Recorrer calles y pasillos del mercado del mismo nombre trae a la mente el paso de decenas de trajineras cargadas con distintas especies de flores de colores brillantes, frutas y…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ingresos récord de empresas telefónicas",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-20T10:18:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Durante el cuarto trimestre los ingresos por servicios de telefonía móvil en México podrían alcanzar un récord de 74 mil 749 millones de pesos, un crecimiento anual de 3.7 por ciento, informó la consultora de telecomunicaciones The Competitive Intelligence Unit (The CIU).",
+      "url": "https://www.jornada.com.mx/2026/12/20/economia/014n2eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/20/economia/014n2eco?partner=rss",
+            "titulo": "Ingresos récord de empresas telefónicas",
+            "extracto": "Durante el cuarto trimestre los ingresos por servicios de telefonía móvil en México podrían alcanzar un récord de 74 mil 749 millones de pesos, un crecimiento anual de 3.7 por ciento, informó la consultora de telecomunicaciones The Competitive Intelligence Unit (The CIU)."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México, rezagado frente a otros países de AL en pagos digitales",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-20T10:18:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La transición hacia una economía digital en México es una realidad. El gobierno y las autoridades buscan que, en la medida de lo posible, la población deje de utilizar dinero en efectivo y realice la mayoría de sus transacciones cotidianas con tarjetas bancarias o desde el…",
+      "url": "https://www.jornada.com.mx/2026/12/20/economia/015n1eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/20/economia/015n1eco?partner=rss",
+            "titulo": "México, rezagado frente a otros países de AL en pagos digitales",
+            "extracto": "La transición hacia una economía digital en México es una realidad. El gobierno y las autoridades buscan que, en la medida de lo posible, la población deje de utilizar dinero en efectivo y realice la mayoría de sus transacciones cotidianas con tarjetas bancarias o desde el…"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "El último campamento migrante en Ciudad de México: “Por más que te cubras, siempre pasa el frío”",
       "fuente": "El País México",
       "fecha": "2026-12-20T09:30:00.000Z",
@@ -146,6 +331,311 @@
             "url": "https://www.excelsior.com.mx/nacional/mexicana-marco-tercer-aniversario-recibe-aeronave-numero-11",
             "titulo": "Mexicana en el marco de su tercer aniversario recibe la aeronave número 11",
             "extracto": "Bajo el lema \"Conectar a México con México\", Mexicana celebra tres años y recibe el Embraer XA-MXL"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Líbano: Hezbolá convocó en Beirut su mayor protesta contra el Gobierno de las últimas tres semanas",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T17:03:28.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Más de 150.000 simpatizantes de Hezbolá se manifestaron este domingo en el centro de la capital libanesa, cerca de la oficina del primer ministro, afirmó una fuente de seguridad libanesa, tras casi tres semanas de protestas y bloqueos de carreteras. El grupo armado, respaldado…",
+      "url": "https://www.france24.com/es/medio-oriente/20261220-l%C3%ADbano-hezbol%C3%A1-convoca-en-beirut-su-mayor-protesta-contra-el-gobierno-en-tres-semanas",
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/oriente-medio/20261220-l%C3%ADder-de-hezbol%C3%A1-en-l%C3%ADbano-afirma-que-su-movimiento-de-protesta-contra-el-desarme-no-tiene-l%C3%ADmites"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/587bb28a-fc5e-11f1-a8bc-dda51d11c6f2/w:1024/p:16x9/2026-12-20T083929Z-1688839212-RC2KBPAW5PMG-RTRMADP-3-LEBANON-SECURITY-HEZBOLLAH.jpg",
+        "alt": "Imagen de la nota: Líbano: Hezbolá convocó en Beirut su mayor protesta contra el Gobierno de las últimas tres semanas",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/medio-oriente/20261220-l%C3%ADbano-hezbol%C3%A1-convoca-en-beirut-su-mayor-protesta-contra-el-gobierno-en-tres-semanas",
+            "titulo": "Líbano: Hezbolá convocó en Beirut su mayor protesta contra el Gobierno de las últimas tres semanas",
+            "extracto": "Más de 150.000 simpatizantes de Hezbolá se manifestaron este domingo en el centro de la capital libanesa, cerca de la oficina del primer ministro, afirmó una fuente de seguridad libanesa, tras casi tres semanas de protestas y bloqueos de carreteras. El grupo armado, respaldado…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261220-l%C3%ADder-de-hezbol%C3%A1-en-l%C3%ADbano-afirma-que-su-movimiento-de-protesta-contra-el-desarme-no-tiene-l%C3%ADmites",
+            "titulo": "Líder de Hezbolá en Líbano afirma que su movimiento de protesta contra el desarme \"no tiene límites\"",
+            "extracto": "El líder de Hezbolá, Naim Qassem, afirmó que el movimiento de protesta que desde hace semanas se desarrolla en Líbano contra los esfuerzos del Gobierno por desarmar a su grupo \"no tiene límites\", en un discurso transmitido por pantalla ante decenas de miles de simpatizantes en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Aseguran juguetes y pilas \"piratas\" en Michoacán; decomiso suma más de 71 mil piezas",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-20T16:44:41.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Entre la mercancía decomisada se encuentran más de 69 mil pilas y dos mil juguetes procedentes de China y Hong Kong.",
+      "url": "https://www.excelsior.com.mx/nacional/aseguran-juguetes-y-pilas-piratas-michoacan-decomiso-suma-mas-71-mil-piezas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/20/6b2804a57500a.r_d.605-470-0.jpeg",
+        "alt": "Imagen de la nota: Aseguran juguetes y pilas \"piratas\" en Michoacán; decomiso suma más de 71 mil piezas",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/aseguran-juguetes-y-pilas-piratas-michoacan-decomiso-suma-mas-71-mil-piezas",
+            "titulo": "Aseguran juguetes y pilas \"piratas\" en Michoacán; decomiso suma más de 71 mil piezas",
+            "extracto": "Entre la mercancía decomisada se encuentran más de 69 mil pilas y dos mil juguetes procedentes de China y Hong Kong."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La inteligencia estadounidense acusa a Rusia de las explosiones en Serbia informa el New York Times",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-20T16:37:30.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La inteligencia estadounidense estima que los servicios secretos rusos están detrás de las explosiones que causaron al menos 16 muertos en Serbia la semana pasada, informó el sábado el New York Times, citando a funcionarios cercanos al caso.",
+      "url": "https://www.rfi.fr/es/europa/20261220-la-inteligencia-estadounidense-se%C3%B1ala-a-rusia-detras-de-las-explosiones-de-serbia",
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261220-inteligencia-de-ee-uu-apunta-a-rusia-como-responsable-de-explosi%C3%B3n-en-f%C3%A1brica-de-serbia"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/aece35be-fc80-11f1-a57f-216aed18483f/w:1024/p:16x9/ES-20261220-080504-080654-CS.jpg",
+        "alt": "Imagen de la nota: Inteligencia de EE. UU. apunta a Rusia por la explosión en una fábrica de Serbia, según el NYT",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261220-la-inteligencia-estadounidense-se%C3%B1ala-a-rusia-detras-de-las-explosiones-de-serbia",
+            "titulo": "La inteligencia estadounidense acusa a Rusia de las explosiones en Serbia informa el New York Times",
+            "extracto": "La inteligencia estadounidense estima que los servicios secretos rusos están detrás de las explosiones que causaron al menos 16 muertos en Serbia la semana pasada, informó el sábado el New York Times, citando a funcionarios cercanos al caso."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-inteligencia-de-ee-uu-apunta-a-rusia-como-responsable-de-explosi%C3%B3n-en-f%C3%A1brica-de-serbia",
+            "titulo": "Inteligencia de EE. UU. apunta a Rusia por la explosión en una fábrica de Serbia, según el NYT",
+            "extracto": "El sábado 12 de diciembre, al menos 13 personas murieron tras una serie de explosiones en una fábrica de explosivos en Serbia. Mientras vecinos, voluntarios y autoridades trabajan para atender a los afectados por la catástrofe, los servicios de inteligencia estadounidenses…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tensión en manifestaciones en Francia en vísperas de Navidad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-20T16:24:33.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las fuerzas de seguridad utilizaron gases lacrimógenos este sábado contra manifestantes en Francia, donde se desplegó masivamente a la policía y se recurrió a los tribunales para evitar disturbios durante el último fin de semana de compras para Navidad.",
+      "url": "https://www.eleconomista.com.mx/videos/tension-manifestaciones-francia-visperas-navidad-20261220-849916.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/20/6b2800f110d97.jpeg",
+        "alt": "Imagen de la nota: Tensión en manifestaciones en Francia en vísperas de Navidad",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/videos/tension-manifestaciones-francia-visperas-navidad-20261220-849916.html",
+            "titulo": "Tensión en manifestaciones en Francia en vísperas de Navidad",
+            "extracto": "Las fuerzas de seguridad utilizaron gases lacrimógenos este sábado contra manifestantes en Francia, donde se desplegó masivamente a la policía y se recurrió a los tribunales para evitar disturbios durante el último fin de semana de compras para Navidad."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sudafricanos refugiados en EE.UU.: esperanza y arrepentimiento",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T15:32:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Programa de Admisión de Refugiados de Estados Unidos generó gran controversia debido a su decisión de recibir a afrikáneres procedentes de Sudáfrica. Las experiencias de estos han sido disímiles.",
+      "url": "https://www.dw.com/es/sudafricanos-refugiados-en-ee-uu-esperanza-y-arrepentimiento/a-80267826",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/sudafricanos-refugiados-en-ee-uu-esperanza-y-arrepentimiento/a-80267826",
+            "titulo": "Sudafricanos refugiados en EE.UU.: esperanza y arrepentimiento",
+            "extracto": "El Programa de Admisión de Refugiados de Estados Unidos generó gran controversia debido a su decisión de recibir a afrikáneres procedentes de Sudáfrica. Las experiencias de estos han sido disímiles."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Veinticinco años después del 'Argentinazo': movilizaciones contra las políticas económicas de Milei",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-20T15:19:59.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El 1 de diciembre de 2001, el Gobierno de Argentina ordenó restringir la extracción del dinero de los bancos en un evento conocido posteriormente como 'corralito'. El 19 y 20 de diciembre ocurrió el ' Argentinazo', una movilización masiva de manifestantes que salió a las calles…",
+      "url": "https://www.france24.com/es/video/20261220-25-a%C3%B1os-despu%C3%A9s-del-argentinazo-movilizaciones-contra-las-pol%C3%ADticas-econ%C3%B3micas-de-milei",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/98006ca2-fc86-11f1-8d55-93f4f5b28d02/w:1024/p:16x9/ES-20261220-073739-073941-CS.jpg",
+        "alt": "Imagen de la nota: Veinticinco años después del 'Argentinazo': movilizaciones contra las políticas económicas de Milei",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-25-a%C3%B1os-despu%C3%A9s-del-argentinazo-movilizaciones-contra-las-pol%C3%ADticas-econ%C3%B3micas-de-milei",
+            "titulo": "Veinticinco años después del 'Argentinazo': movilizaciones contra las políticas económicas de Milei",
+            "extracto": "El 1 de diciembre de 2001, el Gobierno de Argentina ordenó restringir la extracción del dinero de los bancos en un evento conocido posteriormente como 'corralito'. El 19 y 20 de diciembre ocurrió el ' Argentinazo', una movilización masiva de manifestantes que salió a las calles…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "OpenAI se enfrenta a exigencias más estrictas de los prestamistas, reporta Financial Times",
+      "fuente": "El Economista",
+      "fecha": "2026-12-20T15:15:43.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "OpenAI, al igual que otros desarrolladores líderes en IA, está gastando fuertemente en talento, así como en la potencia de cálculo.",
+      "url": "https://www.eleconomista.com.mx/empresas/openai-enfrenta-exigencias-estrictas-prestamistas-reporta-financial-times-20261220-849912.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/07/31/6a6d71c921def.webp",
+        "alt": "Imagen de la nota: OpenAI se enfrenta a exigencias más estrictas de los prestamistas, reporta Financial Times",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/empresas/openai-enfrenta-exigencias-estrictas-prestamistas-reporta-financial-times-20261220-849912.html",
+            "titulo": "OpenAI se enfrenta a exigencias más estrictas de los prestamistas, reporta Financial Times",
+            "extracto": "OpenAI, al igual que otros desarrolladores líderes en IA, está gastando fuertemente en talento, así como en la potencia de cálculo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Explosión de vehículo deja dos muertos en las afueras de Teherán",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T14:45:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En la acción perdieron la vida el director de una empresa no identificada y su chofer. Fuentes aseguraron que el incidente fue un asesinato con implicaciones en la seguridad del país.",
+      "url": "https://www.dw.com/es/explosi%C3%B3n-de-veh%C3%ADculo-deja-dos-muertos-en-las-afueras-de-teher%C3%A1n/a-80268096",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/explosi%C3%B3n-de-veh%C3%ADculo-deja-dos-muertos-en-las-afueras-de-teher%C3%A1n/a-80268096",
+            "titulo": "Explosión de vehículo deja dos muertos en las afueras de Teherán",
+            "extracto": "En la acción perdieron la vida el director de una empresa no identificada y su chofer. Fuentes aseguraron que el incidente fue un asesinato con implicaciones en la seguridad del país."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "JP Morgan, el magnate que encerró toda una noche a los banqueros más poderosos de Nueva York para salvar a Wall Street",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-20T14:04:08.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La crisis financiera de 1907, principal antecedente de lo que ocurriría luego en 1929, cambió para siempre el mundo de las finanzas de EE.UU.",
+      "url": "https://www.bbc.com/mundo/articles/c99d475nmvko",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5de8/live/bcf01390-cc7b-11f1-bed8-c51b95c602ec.jpg",
+        "alt": "Imagen de la nota: JP Morgan, el magnate que encerró toda una noche a los banqueros más poderosos de Nueva York para salvar a Wall Street",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c99d475nmvko",
+            "titulo": "JP Morgan, el magnate que encerró toda una noche a los banqueros más poderosos de Nueva York para salvar a Wall Street",
+            "extracto": "La crisis financiera de 1907, principal antecedente de lo que ocurriría luego en 1929, cambió para siempre el mundo de las finanzas de EE.UU."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Papa acoge con “esperanza” las treguas acordadas por Ucrania y Rusia",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T12:57:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Robert Prevost dijo esperar que el acuerdo sea respetado, y deseó que abra la puerta a un “alto al fuego definitivo y a un diálogo que conduzca a una paz justa”.",
+      "url": "https://www.dw.com/es/papa-acoge-con-esperanza-las-treguas-acordadas-por-ucrania-y-rusia/a-80267914",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/papa-acoge-con-esperanza-las-treguas-acordadas-por-ucrania-y-rusia/a-80267914",
+            "titulo": "Papa acoge con “esperanza” las treguas acordadas por Ucrania y Rusia",
+            "extracto": "Robert Prevost dijo esperar que el acuerdo sea respetado, y deseó que abra la puerta a un “alto al fuego definitivo y a un diálogo que conduzca a una paz justa”."
           }
         ]
       }
@@ -340,7 +830,7 @@
       "tambien_en": [],
       "relevancia": 5,
       "imagen": {
-        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0337/live/1c51a910-fc6b-11f1-833b-81c7d06cc3f7.jpg",
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/ca66/live/09870170-fc72-11f1-a601-dfcf3c550564.jpg",
         "alt": "Imagen de la nota: \"Nunca había visto nada igual en mis 25 años informando sobre ciberseguridad\": qué es Artex, la herramienta de IA que está potenciando hackeos masivos",
         "credito": "BBC News Mundo"
       },
@@ -367,15 +857,23 @@
       "categoria": "mexico-mundo",
       "resumen": "El primer ministro israelí Gadi Eisenkot aseveró este domingo que no cederá, al día siguiente de las manifestaciones jaleadas por su predecesor y rival Benjamin Netanyahu, que terminaron en una noche de caos y violencia.",
       "url": "https://www.rfi.fr/es/oriente-medio/20261220-eisenkot-responde-a-los-disturbios-en-israel-no-cederemos",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261220-eisenkot-condena-violencia-de-protestas-en-su-contra-convocadas-por-netanyahu"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/ck1ll542jv61o"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.rfi.fr/media/display/b3e2415e-fa63-11f1-96b6-93f4f5b28d02/w:1024/p:16x9/2026-12-14T135018Z-322864552-RC2P7PA9HLW1-RTRMADP-3-ISRAEL-POLITICS.jpg",
-        "alt": "Imagen de la nota: Eisenkot responde a los disturbios en Israel: \"no cederemos\"",
-        "credito": "RFI Español"
+        "url": "https://s.france24.com/media/display/4ca5d04c-fc7e-11f1-a535-dda51d11c6f2/w:1024/p:16x9/ES-20261220-080145-080320-CS.jpg",
+        "alt": "Imagen de la nota: Eisenkot condena violencia de protestas en su contra convocadas por Netanyahu",
+        "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -386,6 +884,18 @@
             "url": "https://www.rfi.fr/es/oriente-medio/20261220-eisenkot-responde-a-los-disturbios-en-israel-no-cederemos",
             "titulo": "Eisenkot responde a los disturbios en Israel: \"no cederemos\"",
             "extracto": "El primer ministro israelí Gadi Eisenkot aseveró este domingo que no cederá, al día siguiente de las manifestaciones jaleadas por su predecesor y rival Benjamin Netanyahu, que terminaron en una noche de caos y violencia."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261220-eisenkot-condena-violencia-de-protestas-en-su-contra-convocadas-por-netanyahu",
+            "titulo": "Eisenkot condena violencia de protestas en su contra convocadas por Netanyahu",
+            "extracto": "Las violentas protestas en Tel Aviv se extendieron durante la noche y desencadenaron en fuertes respuestas de las Fuerzas del Orden. El ex primer ministro Benjamin Netanyahu se dirigió a sus seguidores en un mensaje grabado, luego de haber prometido a los manifestantes que…"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/ck1ll542jv61o",
+            "titulo": "Violencia y decenas de heridos en protestas contra el nuevo gobierno en Israel convocadas por Netanyahu",
+            "extracto": "Las protestas han sido lideradas por el ex primer ministro Benjamin Netanyahu, quien pide el fin de la actual coalición."
           }
         ]
       }
