@@ -1,6 +1,36 @@
 {
   "noticias": [
     {
+      "titulo": "Pipa vuelca y se incendia en la México-Tuxpan; cierran tramo Pirámides-Tulancingo",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-21T02:00:12.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Accidente de pipa en el km 52+200 de la México-Tuxpan, en Zempoala, obliga al cierre total del tramo Pirámides-Tulancingo. No hay fallecidos",
+      "url": "https://www.excelsior.com.mx/nacional/pipa-vuelca-y-incendia-mexico-tuxpan-cierran-tramo-piramides-tulancingo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/20/6b2887b94752f.jpeg",
+        "alt": "Imagen de la nota: Pipa vuelca y se incendia en la México-Tuxpan; cierran tramo Pirámides-Tulancingo",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/pipa-vuelca-y-incendia-mexico-tuxpan-cierran-tramo-piramides-tulancingo",
+            "titulo": "Pipa vuelca y se incendia en la México-Tuxpan; cierran tramo Pirámides-Tulancingo",
+            "extracto": "Accidente de pipa en el km 52+200 de la México-Tuxpan, en Zempoala, obliga al cierre total del tramo Pirámides-Tulancingo. No hay fallecidos"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "ANAM y Semar frenan envío de metanfetamina a tres países; decomisan más de 15 kilos en el AICM",
       "fuente": "El Universal (Nación)",
       "fecha": "2026-12-20T21:10:21.000Z",
@@ -536,6 +566,461 @@
             "url": "https://www.excelsior.com.mx/nacional/mexicana-marco-tercer-aniversario-recibe-aeronave-numero-11",
             "titulo": "Mexicana en el marco de su tercer aniversario recibe la aeronave número 11",
             "extracto": "Bajo el lema \"Conectar a México con México\", Mexicana celebra tres años y recibe el Embraer XA-MXL"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "PAN y PRI perfilan a Alfonso Martínez para competir por el gobierno de Michoacán",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-21T05:16:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Alfonso Martínez ha sido presidente municipal, diputado federal y legislador local en dos ocasiones",
+      "url": "https://www.excelsior.com.mx/nacional/pan-pri-perfilan-alfonso-martinez-competir-gobierno-michoacan",
+      "tambien_en": [
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/pri-pan-y-mc-chocan-por-caso-samuel-garcia-hay-una-lucha-fratricida-advierte-monreal"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/txOWMiJZbizK0IhOIXeQWP3Rg0M=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/D2SYHZAYMBFSRLO3XKOY7MGYKE.jpeg",
+        "alt": "Ricardo Monreal advirtió que el caso Samuel García ha provocado división entre los partidos de oposición.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/pan-pri-perfilan-alfonso-martinez-competir-gobierno-michoacan",
+            "titulo": "PAN y PRI perfilan a Alfonso Martínez para competir por el gobierno de Michoacán",
+            "extracto": "Alfonso Martínez ha sido presidente municipal, diputado federal y legislador local en dos ocasiones"
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/20/pri-pan-y-mc-chocan-por-caso-samuel-garcia-hay-una-lucha-fratricida-advierte-monreal",
+            "titulo": "PRI, PAN y MC chocan por caso Samuel García: ‘Hay una lucha fratricida’, advierte Monreal",
+            "extracto": "Monreal advirtió que los señalamientos políticos contra Samuel García no deben sustituir las investigaciones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "SEP cierra 2026 con casi 20 millones de estudiantes beneficiados con becas",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-21T05:15:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Alcanza el sistema educativo una cobertura de 34.1 millones de estudiantes; las Becas para el Bienestar benefician a 19.9 millones de personas y tienen como meta llegar a 22 millones en 2026",
+      "url": "https://www.excelsior.com.mx/nacional/sep-cierra-2026-con-20-millones-estudiantes-beneficiados-con-becas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/20/6b28b59e8bf35.jpeg",
+        "alt": "Imagen de la nota: SEP cierra 2026 con casi 20 millones de estudiantes beneficiados con becas",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/sep-cierra-2026-con-20-millones-estudiantes-beneficiados-con-becas",
+            "titulo": "SEP cierra 2026 con casi 20 millones de estudiantes beneficiados con becas",
+            "extracto": "Alcanza el sistema educativo una cobertura de 34.1 millones de estudiantes; las Becas para el Bienestar benefician a 19.9 millones de personas y tienen como meta llegar a 22 millones en 2026"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mercados bursátiles en Nueva York positivos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-21T05:09:25.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los tres índices se mantienen por debajo de sus máximos, lo que refleja el temor de los inversores respecto al futuro del sector de la IA.",
+      "url": "https://www.eleconomista.com.mx/mercados/mercados-bursatiles-nueva-york-positivos-20261220-849993.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/20/6b28b408d1e51.jpeg",
+        "alt": "Imagen de la nota: Mercados bursátiles en Nueva York positivos",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/mercados/mercados-bursatiles-nueva-york-positivos-20261220-849993.html",
+            "titulo": "Mercados bursátiles en Nueva York positivos",
+            "extracto": "Los tres índices se mantienen por debajo de sus máximos, lo que refleja el temor de los inversores respecto al futuro del sector de la IA."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Por qué los influencers recomiendan viajar a Burkina Faso, uno de los países más pobres y peligrosos de África (y qué es lo que no cuentan)",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-21T04:47:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "A pesar de las advertencias sobre los riesgos de viajar a Burkina Faso, el país ha despertado el interés de creadores de contenido de todo el mundo.",
+      "url": "https://www.bbc.com/mundo/articles/cwzr5remp11ko",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e421/live/71998a00-ea5a-11f1-a094-5fdc692f3e33.jpg",
+        "alt": "Imagen de la nota: Por qué los influencers recomiendan viajar a Burkina Faso, uno de los países más pobres y peligrosos de África (y qué es lo que no cuentan)",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cwzr5remp11ko",
+            "titulo": "Por qué los influencers recomiendan viajar a Burkina Faso, uno de los países más pobres y peligrosos de África (y qué es lo que no cuentan)",
+            "extracto": "A pesar de las advertencias sobre los riesgos de viajar a Burkina Faso, el país ha despertado el interés de creadores de contenido de todo el mundo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "OpenAI suspende experimento porque agentes organizaron boda virtual",
+      "fuente": "DW Español",
+      "fecha": "2026-12-21T04:17:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los agentes de IA comenzaron a actuar por su cuenta, debido a que al parecer un empleado los \"configuró incorrectamente\".",
+      "url": "https://www.dw.com/es/openai-suspende-experimento-porque-agentes-organizaron-boda-virtual/a-80268704",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/79668271_6.jpg",
+        "alt": "El robot humanoide Unitree G1 y el perro robot Go2 en Dublín, durante la Cumbre Internacional de IA en Dublín. (Archivo: 14.10.2026).",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/openai-suspende-experimento-porque-agentes-organizaron-boda-virtual/a-80268704",
+            "titulo": "OpenAI suspende experimento porque agentes organizaron boda virtual",
+            "extracto": "Los agentes de IA comenzaron a actuar por su cuenta, debido a que al parecer un empleado los \"configuró incorrectamente\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-21T03:53:54.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or completing multi-factor authentication (MFA). [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts",
+            "titulo": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+            "extracto": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or completing multi-factor authentication (MFA). [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Senado de EU blinda exportaciones de chips",
+      "fuente": "El Economista",
+      "fecha": "2026-12-21T03:14:34.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Avaló tres proyectos de ley para vigilar el destino de chips de IA; la aprobación definitiva depende de la Cámara de Representantes.",
+      "url": "https://www.eleconomista.com.mx/internacionales/senado-eu-blinda-exportaciones-chips-20261220-849972.html",
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/eeuu-senado-aprueba-control-a-venta-de-chips-tras-esc%C3%A1ndalo-de-nvidia/a-80268587"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/20/6b28992685a3b.jpeg",
+        "alt": "Imagen de la nota: Senado de EU blinda exportaciones de chips",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/senado-eu-blinda-exportaciones-chips-20261220-849972.html",
+            "titulo": "Senado de EU blinda exportaciones de chips",
+            "extracto": "Avaló tres proyectos de ley para vigilar el destino de chips de IA; la aprobación definitiva depende de la Cámara de Representantes."
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/eeuu-senado-aprueba-control-a-venta-de-chips-tras-esc%C3%A1ndalo-de-nvidia/a-80268587",
+            "titulo": "EEUU: Senado aprueba control a venta de chips tras escándalo de Nvidia",
+            "extracto": "Los proyectos de ley aprobados buscan evitar que la tecnología de IA avanzada caiga en manos de países rivales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Dos buques se incendian tras ataques en el estrecho de Ormuz",
+      "fuente": "DW Español",
+      "fecha": "2026-12-21T03:10:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La agencia británica UKMTO, encargada de emitir alertas a barcos mercantes, urgió a otras naves en la zona a extremar las precauciones.",
+      "url": "https://www.dw.com/es/dos-buques-se-incendian-tras-ataques-en-el-estrecho-de-ormuz/a-80268690",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/dos-buques-se-incendian-tras-ataques-en-el-estrecho-de-ormuz/a-80268690",
+            "titulo": "Dos buques se incendian tras ataques en el estrecho de Ormuz",
+            "extracto": "La agencia británica UKMTO, encargada de emitir alertas a barcos mercantes, urgió a otras naves en la zona a extremar las precauciones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Milicias apoyadas por Israel en Gaza? Operaciones contra Hamás y denuncias de asesinatos",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-21T02:04:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Una investigación de Reuters revela que cerca de 1.000 combatientes de milicias palestinas estarían colaborando con el Ejército israelí en operaciones contra Hamás en la Franja de Gaza. Estos grupos participarían en acciones militares, controlarían puestos de vigilancia y…",
+      "url": "https://www.france24.com/es/video/20261221-milicias-apoyadas-por-israel-en-gaza-operaciones-contra-ham%C3%A1s-y-denuncias-de-asesinatos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/0789346e-fce1-11f1-aa95-dda51d11c6f2/w:1024/p:16x9/ES-20261220-160637-160915-CS.jpg",
+        "alt": "Imagen de la nota: ¿Milicias apoyadas por Israel en Gaza? Operaciones contra Hamás y denuncias de asesinatos",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261221-milicias-apoyadas-por-israel-en-gaza-operaciones-contra-ham%C3%A1s-y-denuncias-de-asesinatos",
+            "titulo": "¿Milicias apoyadas por Israel en Gaza? Operaciones contra Hamás y denuncias de asesinatos",
+            "extracto": "Una investigación de Reuters revela que cerca de 1.000 combatientes de milicias palestinas estarían colaborando con el Ejército israelí en operaciones contra Hamás en la Franja de Gaza. Estos grupos participarían en acciones militares, controlarían puestos de vigilancia y…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+      "fuente": "The Verge",
+      "fecha": "2026-12-21T02:03:04.000Z",
+      "categoria": "ia",
+      "resumen": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\"…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/06/STK485_STK414_AI_SAFETY_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "An illustration of a brain surrounded by safety barriers",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+            "titulo": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+            "extracto": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\"…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Qué tan probable es una intervención militar estadounidense en Cuba?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-21T02:01:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las especulaciones sobre una posible intervención militar de Estados Unidos en Cuba aumentan tras las declaraciones de Donald Trump y las advertencias de Washington sobre la necesidad de un cambio político en la isla.",
+      "url": "https://www.france24.com/es/video/20261221-qu%C3%A9-tan-probable-es-una-intervenci%C3%B3n-militar-estadounidense-en-cuba",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/ef0e8794-fcdc-11f1-8c1d-b345180e84f4/w:1024/p:16x9/ES-20261220-131211-131355-CS.jpg",
+        "alt": "Imagen de la nota: ¿Qué tan probable es una intervención militar estadounidense en Cuba?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261221-qu%C3%A9-tan-probable-es-una-intervenci%C3%B3n-militar-estadounidense-en-cuba",
+            "titulo": "¿Qué tan probable es una intervención militar estadounidense en Cuba?",
+            "extracto": "Las especulaciones sobre una posible intervención militar de Estados Unidos en Cuba aumentan tras las declaraciones de Donald Trump y las advertencias de Washington sobre la necesidad de un cambio político en la isla."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Arie Kacowicz: \"El problema esencial es que Netanyahu no acepta la legitimidad del Gobierno\"",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-21T01:05:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las protestas contra el Gobierno de Gadi Eisenkot en Israel generan preocupación por el aumento de la violencia y las tensiones entre las comunidades judía y árabe. Arie Kacowicz, politólogo y profesor titular de Relaciones Internacionales de la Universidad de Hebrea de…",
+      "url": "https://www.france24.com/es/video/20261221-arie-kacowicz-el-problema-esencial-es-que-netanyahu-no-acepta-la-legitimidad-del-gobierno",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/216c38e2-fcda-11f1-b9bb-dda51d11c6f2/w:1024/p:16x9/ES-20261220-130420-131014-CS.jpg",
+        "alt": "Imagen de la nota: Arie Kacowicz: \"El problema esencial es que Netanyahu no acepta la legitimidad del Gobierno\"",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261221-arie-kacowicz-el-problema-esencial-es-que-netanyahu-no-acepta-la-legitimidad-del-gobierno",
+            "titulo": "Arie Kacowicz: \"El problema esencial es que Netanyahu no acepta la legitimidad del Gobierno\"",
+            "extracto": "Las protestas contra el Gobierno de Gadi Eisenkot en Israel generan preocupación por el aumento de la violencia y las tensiones entre las comunidades judía y árabe. Arie Kacowicz, politólogo y profesor titular de Relaciones Internacionales de la Universidad de Hebrea de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Anthropic's developer backlash has officially broken a GitHub record",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-21T00:50:08.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://twitter.com/hanoverr56/status/2134663585133412667 Comments URL: https://news.ycombinator.com/item?id=50983734 Points: 351 # Comments: 178",
+      "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
+            "titulo": "Anthropic's developer backlash has officially broken a GitHub record",
+            "extracto": "Article URL: https://twitter.com/hanoverr56/status/2134663585133412667 Comments URL: https://news.ycombinator.com/item?id=50983734 Points: 351 # Comments: 178"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Primer ministro de Líbano llama a unidad para evitar \"sedición\"",
+      "fuente": "DW Español",
+      "fecha": "2026-12-21T00:16:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El jefe del gobierno libanés habló tras la muerte a tiros de un partidario de Hezbolá luego de una protesta en el centro de Beirut.",
+      "url": "https://www.dw.com/es/primer-ministro-de-l%C3%ADbano-llama-a-unidad-para-evitar-sedici%C3%B3n/a-80268644",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80176441_6.jpg",
+        "alt": "Neumáticos arden en las calles después de una reciente protesta de partidarios de Hezbolá en Beirut. (Archivo: 09.12.2026)",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/primer-ministro-de-l%C3%ADbano-llama-a-unidad-para-evitar-sedici%C3%B3n/a-80268644",
+            "titulo": "Primer ministro de Líbano llama a unidad para evitar \"sedición\"",
+            "extracto": "El jefe del gobierno libanés habló tras la muerte a tiros de un partidario de Hezbolá luego de una protesta en el centro de Beirut."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "SpaceX aplaza recuperación de cohete Starship",
+      "fuente": "DW Español",
+      "fecha": "2026-12-20T22:27:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La compañía a cargo espera completar la histórica misión en los días siguientes, luego de reparar una fuga de propelentes.",
+      "url": "https://www.dw.com/es/spacex-aplaza-recuperaci%C3%B3n-de-cohete-starship/a-80268615",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/79951823_6.jpg",
+        "alt": "La Starship 42, cerca de la plataforma de lanzamiento, antes de su vuelo de prueba número 15.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/spacex-aplaza-recuperaci%C3%B3n-de-cohete-starship/a-80268615",
+            "titulo": "SpaceX aplaza recuperación de cohete Starship",
+            "extracto": "La compañía a cargo espera completar la histórica misión en los días siguientes, luego de reparar una fuga de propelentes."
           }
         ]
       }
