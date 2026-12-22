@@ -1,6 +1,511 @@
 {
   "noticias": [
     {
+      "titulo": "Delfina Gómez cierra 2026 con 67.5% de aprobación ciudadana en el Edoméx",
+      "fuente": "El Economista",
+      "fecha": "2026-12-22T21:43:18.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La gobernadora del Estado de México, Delfina Gómez Álvarez, cierra 2026 con una aprobación ciudadana del 67.5%, de acuerdo con la más reciente encuesta de FactoMétrica, empresa que evalúa el desempeño de las gobernadoras y los gobernadores del país en áreas como bienestar…",
+      "url": "https://www.eleconomista.com.mx/politica/delfina-gomez-cierra-2026-67-5-aprobacion-ciudadana-edomex-20261222-850302.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2aeee8cdcaa.jpeg",
+        "alt": "Imagen de la nota: Delfina Gómez cierra 2026 con 67.5% de aprobación ciudadana en el Edoméx",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/politica/delfina-gomez-cierra-2026-67-5-aprobacion-ciudadana-edomex-20261222-850302.html",
+            "titulo": "Delfina Gómez cierra 2026 con 67.5% de aprobación ciudadana en el Edoméx",
+            "extracto": "La gobernadora del Estado de México, Delfina Gómez Álvarez, cierra 2026 con una aprobación ciudadana del 67.5%, de acuerdo con la más reciente encuesta de FactoMétrica, empresa que evalúa el desempeño de las gobernadoras y los gobernadores del país en áreas como bienestar…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Arribaron a México 83.3 millones de visitantes extranjeros en 10 meses",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-22T21:06:42.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México recibió 83.3 millones de viajeros internacionales de enero a octubre de 2026, un alza de 5.1%; revisa cifras de cruceros, turismo nacional y aeropuertos.",
+      "url": "https://www.excelsior.com.mx/nacional/mexico-record-83-3-millones-viajeros-internacionales-2026",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2ae65c11682.jpeg",
+        "alt": "Imagen de la nota: Arribaron a México 83.3 millones de visitantes extranjeros en 10 meses",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/mexico-record-83-3-millones-viajeros-internacionales-2026",
+            "titulo": "Arribaron a México 83.3 millones de visitantes extranjeros en 10 meses",
+            "extracto": "México recibió 83.3 millones de viajeros internacionales de enero a octubre de 2026, un alza de 5.1%; revisa cifras de cruceros, turismo nacional y aeropuertos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Licencia permanente en Ciudad de México: cuándo es el último plazo y en qué consiste la prórroga",
+      "fuente": "El País México",
+      "fecha": "2026-12-22T20:56:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Aunque el programa concluye el último día del año, las personas que todavía no han obtenido el documento tendrán una oportunidad adicional para completar el procedimiento durante los primeros meses de 2027",
+      "url": "https://elpais.com/mexico/2026-12-22/licencia-permanente-en-ciudad-de-mexico-cuando-es-el-ultimo-plazo-y-en-que-consiste-la-prorroga.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/CURMW4ASCJDZDMEXN57PQZM3TI.jpg?auth=c46118a963cfbfd16031a69240311d29b864835604d3f9a90eed433766316a11",
+        "alt": "LICENCIA PERMANENTE",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-22/licencia-permanente-en-ciudad-de-mexico-cuando-es-el-ultimo-plazo-y-en-que-consiste-la-prorroga.html",
+            "titulo": "Licencia permanente en Ciudad de México: cuándo es el último plazo y en qué consiste la prórroga",
+            "extracto": "Aunque el programa concluye el último día del año, las personas que todavía no han obtenido el documento tendrán una oportunidad adicional para completar el procedimiento durante los primeros meses de 2027"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Del origen a la aduana: cómo QIMA y NYCE blindan las importaciones hacia México",
+      "fuente": "Expansión",
+      "fecha": "2026-12-22T20:33:27.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La alianza entre QIMA y NYCE integra servicios de inspección, pruebas y certificación para acompañar a las empresas en el cumplimiento con las regulaciones del mercado mexicano.",
+      "url": "https://expansion.mx/empresas/2026/12/22/qima-y-nyce-blindan-las-importaciones-hacia-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/0ec1bed/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F8e%2F4c%2Fbaa444c04a58902de419720e858f%2Fqima-y-nyce.jpg",
+        "alt": "Imagen de la nota: Del origen a la aduana: cómo QIMA y NYCE blindan las importaciones hacia México",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/empresas/2026/12/22/qima-y-nyce-blindan-las-importaciones-hacia-mexico",
+            "titulo": "Del origen a la aduana: cómo QIMA y NYCE blindan las importaciones hacia México",
+            "extracto": "La alianza entre QIMA y NYCE integra servicios de inspección, pruebas y certificación para acompañar a las empresas en el cumplimiento con las regulaciones del mercado mexicano."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Honda CR-V Hybrid 2027 a prueba en México, una fórmula con buen consumo, mucho espacio y seguridad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-22T20:26:02.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Probamos la versión Sport Touring HEV para conocer sus fortalezas en consumo, espacio y manejo, así como los aspectos que Honda debería mejorar en su próxima generación.",
+      "url": "https://www.eleconomista.com.mx/autos/honda-cr-v-hybrid-2027-prueba-mexico-formula-buen-consumo-espacio-seguridad-20261222-850284.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2adb7ce22d4.jpeg",
+        "alt": "Imagen de la nota: Honda CR-V Hybrid 2027 a prueba en México, una fórmula con buen consumo, mucho espacio y seguridad",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/autos/honda-cr-v-hybrid-2027-prueba-mexico-formula-buen-consumo-espacio-seguridad-20261222-850284.html",
+            "titulo": "Honda CR-V Hybrid 2027 a prueba en México, una fórmula con buen consumo, mucho espacio y seguridad",
+            "extracto": "Probamos la versión Sport Touring HEV para conocer sus fortalezas en consumo, espacio y manejo, así como los aspectos que Honda debería mejorar en su próxima generación."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México registra menos crédito bancario por habitante que Guatemala y Colombia",
+      "fuente": "Expansión",
+      "fecha": "2026-12-22T20:00:02.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En una década, el saldo de crédito bancario aumentó 87.3%, al pasar de 1,834 dólares en 2015 a 3,435 dólares por persona en 2025. Sin embargo, otras economías de AL registraron un mayor dinamismo.",
+      "url": "https://expansion.mx/economia/2026/12/22/mexico-registra-menos-credito-bancario-por-habitante-que-guatemala-y-colombia",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/7505e04/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fd2%2F6f%2F2293948942869ba0ab8f19c2d9e9%2Femilio-romano-abm.jpeg",
+        "alt": "Imagen de la nota: México registra menos crédito bancario por habitante que Guatemala y Colombia",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/22/mexico-registra-menos-credito-bancario-por-habitante-que-guatemala-y-colombia",
+            "titulo": "México registra menos crédito bancario por habitante que Guatemala y Colombia",
+            "extracto": "En una década, el saldo de crédito bancario aumentó 87.3%, al pasar de 1,834 dólares en 2015 a 3,435 dólares por persona en 2025. Sin embargo, otras economías de AL registraron un mayor dinamismo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Monitoreo continuo, los nuevos sensores buscan llevar la salud del consultorio a la vida diaria",
+      "fuente": "El Economista",
+      "fecha": "2026-12-22T18:22:21.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los nuevos sensores de monitoreo continuo apuestan por llevar la medicina preventiva del consultorio a la vida diaria mediante lecturas en el dedo, inteligencia artificial contextual y enfoque en salud femenina. Mientras en México los datos ya reflejan una paradoja —buen…",
+      "url": "https://www.eleconomista.com.mx/arteseideas/monitoreo-continuo-nuevos-sensores-buscan-llevar-salud-consultorio-vida-diaria-20261222-850273.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2abfd0d72b4.jpeg",
+        "alt": "Imagen de la nota: Monitoreo continuo, los nuevos sensores buscan llevar la salud del consultorio a la vida diaria",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/arteseideas/monitoreo-continuo-nuevos-sensores-buscan-llevar-salud-consultorio-vida-diaria-20261222-850273.html",
+            "titulo": "Monitoreo continuo, los nuevos sensores buscan llevar la salud del consultorio a la vida diaria",
+            "extracto": "Los nuevos sensores de monitoreo continuo apuestan por llevar la medicina preventiva del consultorio a la vida diaria mediante lecturas en el dedo, inteligencia artificial contextual y enfoque en salud femenina. Mientras en México los datos ya reflejan una paradoja —buen…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Morena se mofa de acuerdo entre PRI y PAN rumbo a elecciones del 2027; \"juraban no ir en alianza\", ironiza",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-22T18:20:10.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El partido guinda consideró que la alianza \"México merece más\" se trata de la \"nueva obra del PRIAN\"",
+      "url": "https://www.eluniversal.com.mx/nacion/morena-se-mofa-de-acuerdo-entre-pri-y-pan-rumbo-a-elecciones-del-2027-juraban-no-ir-en-alianza-ironiza",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/6XYYK6QJ7BFXZAHYN6QU3FUMAQ.jpg?auth=3781f0b8128facca4a601ca9c6aee62e4ed7bbd2cf54ac6f6be0e1bc0b3bd454&smart=true&width=500",
+        "alt": "Morena se mofa de acuerdo del PRI y PAN rumbo a elecciones del 2027 (22/12/2026). Foto: Tomada de X (@PartidoMorenaMx)",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/morena-se-mofa-de-acuerdo-entre-pri-y-pan-rumbo-a-elecciones-del-2027-juraban-no-ir-en-alianza-ironiza",
+            "titulo": "Morena se mofa de acuerdo entre PRI y PAN rumbo a elecciones del 2027; \"juraban no ir en alianza\", ironiza",
+            "extracto": "El partido guinda consideró que la alianza \"México merece más\" se trata de la \"nueva obra del PRIAN\""
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Economía mexicana 2026: México alcanza el lugar 14 en ranking de ‘The Economist’",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-22T17:59:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Conoce los datos de PIB, inflación y oportunidades de inversión en inteligencia artificial.",
+      "url": "https://www.excelsior.com.mx/finanzas/economia-mexicana-2026-mexico-alcanza-lugar-14-ranking-the-economist",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2aba5e1a85f.jpeg",
+        "alt": "Imagen de la nota: Economía mexicana 2026: México alcanza el lugar 14 en ranking de ‘The Economist’",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/finanzas/economia-mexicana-2026-mexico-alcanza-lugar-14-ranking-the-economist",
+            "titulo": "Economía mexicana 2026: México alcanza el lugar 14 en ranking de ‘The Economist’",
+            "extracto": "Conoce los datos de PIB, inflación y oportunidades de inversión en inteligencia artificial."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Detención de Rubén Rocha sería en México si hay pruebas, afirma Sheinbaum; asegura que sigue la investigación",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-22T17:57:42.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Presidenta indicó que la FGR mantiene abiertas las carpetas de investigación contra el gobernador con licencia de Sinaloa",
+      "url": "https://www.eluniversal.com.mx/nacion/detencion-de-ruben-rocha-seria-en-mexico-si-hay-pruebas-afirma-sheinbaum-asegura-que-sigue-la-investigacion",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/E73CRIHOJVDGTBBM7L2I3OSSYM.jpg?auth=574a0130df07a1aab5542aa005f23d6631b30e13b055497224143e171407dd21&smart=true&width=500",
+        "alt": "Rubén Rocha Moya, gobernador de Sinaloa con licencia. Foto: AFP",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/detencion-de-ruben-rocha-seria-en-mexico-si-hay-pruebas-afirma-sheinbaum-asegura-que-sigue-la-investigacion",
+            "titulo": "Detención de Rubén Rocha sería en México si hay pruebas, afirma Sheinbaum; asegura que sigue la investigación",
+            "extracto": "La Presidenta indicó que la FGR mantiene abiertas las carpetas de investigación contra el gobernador con licencia de Sinaloa"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Turismo reporta flujo de más de 120 millones de turistas y viajeros internacionales en México; derrama supera los 28 mil mdd",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-22T17:50:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La secretaria Josefina Rodríguez explicó que los viajeros internacionales registraron un incremento del 5.1%",
+      "url": "https://www.eluniversal.com.mx/nacion/turismo-reporta-flujo-de-mas-de-120-millones-de-turistas-y-viajeros-internacionales-en-mexico-derrama-supera-los-28-mil-mdd",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/HJSU7YRMSBBPJLBGCVCFMFWXTU.jpg?auth=e340922e08c7b512a2556568a95ef12dc9e929e12767b9416c10678ea9e66c85&smart=true&width=500",
+        "alt": "Josefina Rodríguez Zamora, secretaria de Turismo, durante la conferencia de prensa de la presidenta Claudia Sheinbaum desde Palacio Nacional este 22 de diciembre del 2026. Foto: Presidencia",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/turismo-reporta-flujo-de-mas-de-120-millones-de-turistas-y-viajeros-internacionales-en-mexico-derrama-supera-los-28-mil-mdd",
+            "titulo": "Turismo reporta flujo de más de 120 millones de turistas y viajeros internacionales en México; derrama supera los 28 mil mdd",
+            "extracto": "La secretaria Josefina Rodríguez explicó que los viajeros internacionales registraron un incremento del 5.1%"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿México seguirá exportando insumos para IA a Estados Unidos?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-22T17:35:24.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Estados Unidos fue el destino de casi 94 de cada 100 dólares que México exportó en servidores entre julio de 2025 y junio de 2026. ¿Qué parte del próximo pedido para un centro de datos de inteligencia artificial se quedará en México si el comprador también puede encargar parte…",
+      "url": "https://www.eleconomista.com.mx/podcasts/mexico-seguira-exportando-insumos-ia-estados-unidos-20261222-850268.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/11/03/6aea7c6d614ae.webp",
+        "alt": "Imagen de la nota: ¿México seguirá exportando insumos para IA a Estados Unidos?",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/podcasts/mexico-seguira-exportando-insumos-ia-estados-unidos-20261222-850268.html",
+            "titulo": "¿México seguirá exportando insumos para IA a Estados Unidos?",
+            "extracto": "Estados Unidos fue el destino de casi 94 de cada 100 dólares que México exportó en servidores entre julio de 2025 y junio de 2026. ¿Qué parte del próximo pedido para un centro de datos de inteligencia artificial se quedará en México si el comprador también puede encargar parte…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Lo que los panaderos extranjeros aprendieron del pan en México, el país del maíz",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-22T15:01:59.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En el país del maíz, el pan es cosa seria: es un ritual colectivo y un símbolo nacional. Tres panaderos extranjeros lo aprendieron, uno de ellos por las malas. Hablamos con ellos, mientras masaban sus recetas navideñas.",
+      "url": "https://www.bbc.com/mundo/articles/cmdx1xv8v7dyo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a6ec/live/25c007b0-fe1b-11f1-83aa-1be806eb3ef7.jpg",
+        "alt": "Imagen de la nota: Lo que los panaderos extranjeros aprendieron del pan en México, el país del maíz",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cmdx1xv8v7dyo",
+            "titulo": "Lo que los panaderos extranjeros aprendieron del pan en México, el país del maíz",
+            "extracto": "En el país del maíz, el pan es cosa seria: es un ritual colectivo y un símbolo nacional. Tres panaderos extranjeros lo aprendieron, uno de ellos por las malas. Hablamos con ellos, mientras masaban sus recetas navideñas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Centros de datos en México evalúan generar su propia electricidad con celdas de combustible",
+      "fuente": "El Economista",
+      "fecha": "2026-12-22T14:53:32.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Instalar un megawatt de capacidad con esta tecnología cuesta alrededor de 5 millones de dólares, 150% más que con sistemas convencionales de generación eléctrica.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/centros-datos-mexico-evaluan-generar-propia-electricidad-celdas-combustible-20261222-850249.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/05/6b14994be5a2a.jpeg",
+        "alt": "Imagen de la nota: Centros de datos en México evalúan generar su propia electricidad con celdas de combustible",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/centros-datos-mexico-evaluan-generar-propia-electricidad-celdas-combustible-20261222-850249.html",
+            "titulo": "Centros de datos en México evalúan generar su propia electricidad con celdas de combustible",
+            "extracto": "Instalar un megawatt de capacidad con esta tecnología cuesta alrededor de 5 millones de dólares, 150% más que con sistemas convencionales de generación eléctrica."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Pilotos advierten pérdida de empleos por fusión de Viva y Volaris",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-22T14:43:15.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La principal preocupación del Colegio de Pilotos Aviadores de México es la pérdida de puestos de trabajo derivada de la fusión",
+      "url": "https://oem.com.mx/elsoldemexico/finanzas/pilotos-advierten-perdida-de-empleos-por-fusion-de-viva-y-volaris-33701514",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/finanzas/pilotos-advierten-perdida-de-empleos-por-fusion-de-viva-y-volaris-33701514",
+            "titulo": "Pilotos advierten pérdida de empleos por fusión de Viva y Volaris",
+            "extracto": "La principal preocupación del Colegio de Pilotos Aviadores de México es la pérdida de puestos de trabajo derivada de la fusión"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "INM brinda más de 613 mil atenciones a connacionales que visitan México; garantiza atención y seguridad",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-22T14:30:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El titular del INM, Sergio Salomón Céspedes, presentó los resultados del Programa Heroínas y Héroes Paisanos implementado durante el invierno",
+      "url": "https://www.eluniversal.com.mx/nacion/inm-brinda-mas-de-613-mil-atenciones-a-connacionales-que-visitan-mexico-garantiza-atencion-y-seguridad",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/DBADORWCYNF6XDTUJJTYLQKNXM.jpg?auth=ce00d53dbb2fc4b042f5a9d1a7fec5117ac5bf3c916223dd3b3c0dda2af79f30&smart=true&width=500",
+        "alt": "Sergio Salomón Céspedes, titular del Instituto Nacional de Migración (INM) durante la conferencia de prensa de la presidenta Claudia Sheinbaum desde Palacio Nacional este 22 de diciembre del 2026.…",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/inm-brinda-mas-de-613-mil-atenciones-a-connacionales-que-visitan-mexico-garantiza-atencion-y-seguridad",
+            "titulo": "INM brinda más de 613 mil atenciones a connacionales que visitan México; garantiza atención y seguridad",
+            "extracto": "El titular del INM, Sergio Salomón Céspedes, presentó los resultados del Programa Heroínas y Héroes Paisanos implementado durante el invierno"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Multiva fomenta la colaboración intersectorial para el desarrollo de México",
+      "fuente": "Expansión",
+      "fecha": "2026-12-22T14:20:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Desde la perspectiva de la institución, la coordinación entre las autoridades, empresas y la banca será determinante para llevar a cabo los proyectos para el progreso en el país.",
+      "url": "https://expansion.mx/economia/2026/12/22/multiva-fomenta-la-colaboracion-intersectorial-para-el-desarrollo-de-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/e8fcc79/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fad%2F7d%2Fb226ef154d9cbf7fcdae668a2cbe%2F2-juan-gabriel-sanchez-alvarez-luis-de-la-fuente-joaquin-diaz-mena-jorge-ermilo-barrera-novelo-esteban-roche-rivero-1.jpg",
+        "alt": "Imagen de la nota: Multiva fomenta la colaboración intersectorial para el desarrollo de México",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/22/multiva-fomenta-la-colaboracion-intersectorial-para-el-desarrollo-de-mexico",
+            "titulo": "Multiva fomenta la colaboración intersectorial para el desarrollo de México",
+            "extracto": "Desde la perspectiva de la institución, la coordinación entre las autoridades, empresas y la banca será determinante para llevar a cabo los proyectos para el progreso en el país."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "La mañanera de Sheinbaum, 22 de diciembre, minuto a minuto",
       "fuente": "El Universal (Nación)",
       "fecha": "2026-12-22T13:30:29.000Z",
@@ -19,9 +524,9 @@
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2a7d1f4fdd8.jpeg",
-        "alt": "Imagen de la nota: La 'Mañanera' de Sheinbaum EN VIVO: Temas de la conferencia hoy 22 de diciembre de 2026",
-        "credito": "Excélsior"
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/x9RZQwxkKWgmzV93CydFvO4ljZk=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/DXS7BIR4ZRGLNP6UNPVQOSTYHU.jpg",
+        "alt": "La presidenta Claudia Sheinbaum dijo que son 19 los mexicanos que han muerto en centros de detención del ICE o durante aprehensiones.",
+        "credito": "El Financiero (Nacional)"
       },
       "contraste": {
         "se_sabe": [],
@@ -38,7 +543,7 @@
           {
             "fuente": "El Financiero (Nacional)",
             "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/conferencia-claudia-sheinbaum-ultimas-noticias-en-vivo-hoy-22-de-diciembre",
-            "titulo": "Conferencia ‘mañanera’ de Claudia Sheinbaum de este 22 de diciembre: Últimas noticias EN VIVO",
+            "titulo": "‘Levantamos la voz por nuestros compatriotas’: Sheinbaum exige explicaciones a EU por muerte de migrante",
             "extracto": "La presidenta Claudia Sheinbaum solo dará conferencias de prensa hasta el miércoles 23 de diciembre, esto por la pausa de las vacaciones decembrinas."
           },
           {
@@ -46,6 +551,61 @@
             "url": "https://www.excelsior.com.mx/nacional/mananera-sheinbaum-hoy-temas-conferencia-22-diciembre-2026",
             "titulo": "La 'Mañanera' de Sheinbaum EN VIVO: Temas de la conferencia hoy 22 de diciembre de 2026",
             "extracto": "Conoce los temas clave de la conferencia matutina de Claudia Sheinbaum de este 22 de diciembre. Resumen, anuncios principales y preguntas de la prensa."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Warner reduce su oferta en televisión de paga y apuesta por concentrar contenidos en streaming",
+      "fuente": "Expansión",
+      "fecha": "2026-12-22T11:55:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Warner retirará cuatro señales de México a partir de enero de 2027, una decisión que acentúa la reducción de contenidos lineales para la TV de paga frente al crecimiento del streaming.",
+      "url": "https://expansion.mx/empresas/2026/12/22/fusion-paramount-warner-apaga-canales-tv-paga-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/33606b9/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fb2%2Fb7%2Ff42e9fd646f5a49f690ff60b7bcc%2Fwarner-bros-historia.jpg",
+        "alt": "Imagen de la nota: Warner reduce su oferta en televisión de paga y apuesta por concentrar contenidos en streaming",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/empresas/2026/12/22/fusion-paramount-warner-apaga-canales-tv-paga-mexico",
+            "titulo": "Warner reduce su oferta en televisión de paga y apuesta por concentrar contenidos en streaming",
+            "extracto": "Warner retirará cuatro señales de México a partir de enero de 2027, una decisión que acentúa la reducción de contenidos lineales para la TV de paga frente al crecimiento del streaming."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México ampliará conectividad aérea con 23 nuevas rutas en 2027: Sectur",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-22T11:42:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las nuevas conexiones, que comenzarán a operar entre enero y mayo, permitirán recuperar cerca de 90 mil asientos y fortalecer la conectividad con Estados Unidos, Europa y América Latina",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-ampliara-conectividad-aerea-con-23-nuevas-rutas-en-2027-sectur-33699825",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-ampliara-conectividad-aerea-con-23-nuevas-rutas-en-2027-sectur-33699825",
+            "titulo": "México ampliará conectividad aérea con 23 nuevas rutas en 2027: Sectur",
+            "extracto": "Las nuevas conexiones, que comenzarán a operar entre enero y mayo, permitirán recuperar cerca de 90 mil asientos y fortalecer la conectividad con Estados Unidos, Europa y América Latina"
           }
         ]
       }
@@ -86,13 +646,17 @@
         {
           "fuente": "El Universal (Nación)",
           "url": "https://www.eluniversal.com.mx/nacion/fgr-entrega-a-erika-n-a-la-fiscalia-de-cdmx-la-requieren-por-feminicidio-de-carolina-flores-exreina-de-belleza"
+        },
+        {
+          "fuente": "Excélsior",
+          "url": "https://www.excelsior.com.mx/ciudad-de-mexico/erika-maria-n-feminicidio-carolina-flores"
         }
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://www.eluniversal.com.mx/resizer/v2/Z3CL776YFZEA3GWFNFIQ5TVWLY.jpg?auth=641742f5ab8fb2e03229ceb010a2de0117f084aa6d44102d745726be2edc6753&smart=true&width=500",
-        "alt": "FGR entrega a la Fiscalía de CDMX a Erika María Guadalupe Herrera Coriand (21/12/2026). Foto: FGR",
-        "credito": "El Universal (Nación)"
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2afb5ec325a.jpeg",
+        "alt": "Imagen de la nota: A proceso, Erika María 'N', por feminicidio de Carolina Flores en Polanco",
+        "credito": "Excélsior"
       },
       "contraste": {
         "se_sabe": [],
@@ -111,6 +675,12 @@
             "url": "https://www.eluniversal.com.mx/nacion/fgr-entrega-a-erika-n-a-la-fiscalia-de-cdmx-la-requieren-por-feminicidio-de-carolina-flores-exreina-de-belleza",
             "titulo": "FGR entrega a Erika \"N\" a la Fiscalía de CDMX; la requieren por feminicidio de Carolina Flores, exreina de belleza",
             "extracto": "La entrega se realizó en el hangar de la FGR, luego de que la mujer arribara a la Ciudad de México en un vuelo procedente de Venezuela"
+          },
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/erika-maria-n-feminicidio-carolina-flores",
+            "titulo": "A proceso, Erika María 'N', por feminicidio de Carolina Flores en Polanco",
+            "extracto": "Vinculan a proceso a Erika María N por el feminicidio de Carolina Flores en Polanco; permanecerá en prisión preventiva y se fijaron tres meses de investigación."
           }
         ]
       }
@@ -427,7 +997,12 @@
       "categoria": "mexico-mundo",
       "resumen": "La Fiscalía de Jalisco investiga por apología del delito a Sergio-Jesús Rodríguez por, “al parecer”, provocar que otro hombre tratara de recrear escenas de su libro ‘Expediente Is 34:14′, publicado en 2013",
       "url": "https://elpais.com/mexico/2026-12-22/detenido-en-mexico-el-autor-de-una-novela-de-vampiros-porque-un-hombre-mato-a-una-mujer-tras-leer-su-libro.html",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/sheinbaum-cuestiona-detencion-de-escritor-sergio-jesus-rodriguez"
+        }
+      ],
       "relevancia": 15,
       "imagen": {
         "url": "https://imagenes.elpais.com/resizer/v2/A7QIVV6HRFGOXAXYBFHQ53TGTA.jpg?auth=d92e1db179805c367c3cf7f796d139c6af140c3f070b538fee54873c573ae05f",
@@ -435,7 +1010,6 @@
         "credito": "El País México"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -446,6 +1020,12 @@
             "url": "https://elpais.com/mexico/2026-12-22/detenido-en-mexico-el-autor-de-una-novela-de-vampiros-porque-un-hombre-mato-a-una-mujer-tras-leer-su-libro.html",
             "titulo": "Detenido en México el autor de una novela de vampiros porque un hombre mató a una mujer tras leer su libro",
             "extracto": "La Fiscalía de Jalisco investiga por apología del delito a Sergio-Jesús Rodríguez por, “al parecer”, provocar que otro hombre tratara de recrear escenas de su libro ‘Expediente Is 34:14′, publicado en 2013"
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/sheinbaum-cuestiona-detencion-de-escritor-sergio-jesus-rodriguez",
+            "titulo": "Sheinbaum cuestiona detención de autor de novela de vampiros: ‘Libertad de expresión, por encima de todo’",
+            "extracto": "Sheinbaum defendió la libertad de expresión tras la detención del autor de ‘Expediente Is34:14’, acusado de presunta apología del delito en Jalisco."
           }
         ]
       }
@@ -501,6 +1081,641 @@
       }
     },
     {
+      "titulo": "Adrián de la Garza se registra como precandidato del PRI a gubernatura de NL",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-22T22:58:10.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El alcalde con licencia de Monterrey formalizó su registro rumbo a las elecciones de 2027, acompañado por dirigentes nacionales y estatales del PRI.",
+      "url": "https://www.excelsior.com.mx/nacional/adrian-garza-precandidato-pri-nuevo-leon",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/10/01/6abdf97ccd8d7.jpeg",
+        "alt": "Imagen de la nota: Adrián de la Garza se registra como precandidato del PRI a gubernatura de NL",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/adrian-garza-precandidato-pri-nuevo-leon",
+            "titulo": "Adrián de la Garza se registra como precandidato del PRI a gubernatura de NL",
+            "extracto": "El alcalde con licencia de Monterrey formalizó su registro rumbo a las elecciones de 2027, acompañado por dirigentes nacionales y estatales del PRI."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+      "fuente": "The Verge",
+      "fecha": "2026-12-22T22:54:35.000Z",
+      "categoria": "ia",
+      "resumen": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477,0,80.754244139046,100",
+        "alt": "A screenshot of a draft Verge post in Google Docs with an AI-generated Grammarly comment using Nilay Patel’s name",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+            "titulo": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+            "extracto": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mujer resulta lesionada por caída de material en Plaza Mundo E",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-22T22:40:57.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Elementos de Protección Civil atendieron a la mujer, quien presentó lesiones menores y fue trasladada a un hospital de la zona de Satélite.",
+      "url": "https://www.excelsior.com.mx/nacional/mujer-lesionada-plaza-mundo-e-tlalnepantla",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2afb8c333b0.jpeg",
+        "alt": "Imagen de la nota: Mujer resulta lesionada por caída de material en Plaza Mundo E",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/mujer-lesionada-plaza-mundo-e-tlalnepantla",
+            "titulo": "Mujer resulta lesionada por caída de material en Plaza Mundo E",
+            "extracto": "Elementos de Protección Civil atendieron a la mujer, quien presentó lesiones menores y fue trasladada a un hospital de la zona de Satélite."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-22T22:32:06.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records",
+            "titulo": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+            "extracto": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El Niño castiga a Perú: un nuevo alud causa 23 muertos, entre ellos cinco niños",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-22T22:12:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las autoridades advierten de que \"es posible que haya más víctimas mortales\" a medida que avanzan las labores de rescate. Se trata del segundo gran deslizamiento de tierra en dos semanas en Perú, que ha sido castigada por el fenómeno meteorológico de El Niño.",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261222-el-ni%C3%B1o-castiga-a-per%C3%BA-un-nuevo-alud-causa-23-muertos-entre-ellos-cinco-ni%C3%B1os",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/e3909246-fe43-11f1-b1cb-93f4f5b28d02/w:1024/p:16x9/7e9c558d40fbb3be10b865f8f0640ed4a1fdcf59.jpg",
+        "alt": "Imagen de la nota: El Niño castiga a Perú: un nuevo alud causa 23 muertos, entre ellos cinco niños",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261222-el-ni%C3%B1o-castiga-a-per%C3%BA-un-nuevo-alud-causa-23-muertos-entre-ellos-cinco-ni%C3%B1os",
+            "titulo": "El Niño castiga a Perú: un nuevo alud causa 23 muertos, entre ellos cinco niños",
+            "extracto": "Las autoridades advierten de que \"es posible que haya más víctimas mortales\" a medida que avanzan las labores de rescate. Se trata del segundo gran deslizamiento de tierra en dos semanas en Perú, que ha sido castigada por el fenómeno meteorológico de El Niño."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "FGR obtiene penas de hasta 384 años para Los Petriciolet, banda que secuestró a Fernando Martí",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-22T22:08:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La FGR obtuvo sentencias de hasta 384 años de prisión contra tres integrantes de Los Petriciolet, banda acusada del secuestro y asesinato de Fernando Martí, hijo del empresario Alejandro Martí, en 2008.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/fgr-obtiene-penas-de-hasta-384-anos-para-los-petriciolet-banda-que-secuestro-a-fernando-marti",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/5C9e-yH8-WyUd6TZkyr5G8k7FpU=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/5DE3PQ6PYVFW5ANISLVILX3QEM.jpg",
+        "alt": "Abel 'N', identificado como líder de Los Petriciolet, recibió una condena de 384 años, tres meses y 15 días de prisión.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/fgr-obtiene-penas-de-hasta-384-anos-para-los-petriciolet-banda-que-secuestro-a-fernando-marti",
+            "titulo": "FGR obtiene penas de hasta 384 años para Los Petriciolet, banda que secuestró a Fernando Martí",
+            "extracto": "La FGR obtuvo sentencias de hasta 384 años de prisión contra tres integrantes de Los Petriciolet, banda acusada del secuestro y asesinato de Fernando Martí, hijo del empresario Alejandro Martí, en 2008."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Al menos 48 muertos por dos deslizamientos de tierra en menos de una semana tras fuertes lluvias en Perú",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-22T21:29:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Solo hubo cinco días de diferencia entre los dos desplazamientos y el país se encuentra en estado de emergencia.",
+      "url": "https://www.bbc.com/mundo/articles/c9e88vzlk72go",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d3d2/live/ee85bb30-fe26-11f1-857b-116d6e26972c.jpg",
+        "alt": "Imagen de la nota: Al menos 48 muertos por dos deslizamientos de tierra en menos de una semana tras fuertes lluvias en Perú",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c9e88vzlk72go",
+            "titulo": "Al menos 48 muertos por dos deslizamientos de tierra en menos de una semana tras fuertes lluvias en Perú",
+            "extracto": "Solo hubo cinco días de diferencia entre los dos desplazamientos y el país se encuentra en estado de emergencia."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-22T21:25:12.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data",
+            "titulo": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+            "extracto": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los indicios de una escalada de sabotajes rusos en Europa",
+      "fuente": "DW Español",
+      "fecha": "2026-12-22T20:49:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los servicios de inteligencia rusos recurrirían cada vez más al sabotaje en Europa, con incendios provocados y explosivos. ¿Quién ejecuta los atentados y qué busca Moscú?",
+      "url": "https://www.dw.com/es/los-indicios-de-una-escalada-de-sabotajes-rusos-en-europa/a-80282022",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80216918_6.jpg",
+        "alt": "Fábrica de municiones en Serbia, destruida por explosiones",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/los-indicios-de-una-escalada-de-sabotajes-rusos-en-europa/a-80282022",
+            "titulo": "Los indicios de una escalada de sabotajes rusos en Europa",
+            "extracto": "Los servicios de inteligencia rusos recurrirían cada vez más al sabotaje en Europa, con incendios provocados y explosivos. ¿Quién ejecuta los atentados y qué busca Moscú?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La deuda externa de Argentina alcanza un récord de 330.147 millones",
+      "fuente": "DW Español",
+      "fecha": "2026-12-22T20:39:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los datos económicos del tercer trimestre publicados por Indec, no obstante, presentan una evolución positiva de la balanza comercial y otras rúbricas.",
+      "url": "https://www.dw.com/es/la-deuda-externa-de-argentina-alcanza-un-r%C3%A9cord-de-330-147-millones/a-80282382",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/la-deuda-externa-de-argentina-alcanza-un-r%C3%A9cord-de-330-147-millones/a-80282382",
+            "titulo": "La deuda externa de Argentina alcanza un récord de 330.147 millones",
+            "extracto": "Los datos económicos del tercer trimestre publicados por Indec, no obstante, presentan una evolución positiva de la balanza comercial y otras rúbricas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Informe desde Roma: aumentan las llegadas de migrantes a Italia por la ruta del Mediterráneo",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-22T20:38:39.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Más de 900 migrantes han llegado a Italia por la ruta del Mediterráneo central desde el 17 de diciembre, según cifras oficiales. El aumento coincide con un incremento de las salidas desde Libia, donde se producen importantes movimientos políticos y militares. Mientras continúan…",
+      "url": "https://www.france24.com/es/video/20261222-informe-desde-roma-aumentan-las-llegadas-de-migrantes-a-italia-por-la-ruta-del-mediterr%C3%A1neo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/3ad306a0-fe45-11f1-be1b-216aed18483f/w:1024/p:16x9/ES-20261222-131250-131423-CS.jpg",
+        "alt": "Imagen de la nota: Informe desde Roma: aumentan las llegadas de migrantes a Italia por la ruta del Mediterráneo",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261222-informe-desde-roma-aumentan-las-llegadas-de-migrantes-a-italia-por-la-ruta-del-mediterr%C3%A1neo",
+            "titulo": "Informe desde Roma: aumentan las llegadas de migrantes a Italia por la ruta del Mediterráneo",
+            "extracto": "Más de 900 migrantes han llegado a Italia por la ruta del Mediterráneo central desde el 17 de diciembre, según cifras oficiales. El aumento coincide con un incremento de las salidas desde Libia, donde se producen importantes movimientos políticos y militares. Mientras continúan…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ucrania celebra la Navidad entre alertas aéreas y amenazas de ataques rusos",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-22T20:24:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Ucrania se prepara para celebrar la Navidad en medio de los ataques rusos. En Zaporiyia, un árbol navideño fue protegido con una red antidrones, mientras que en Kiev los habitantes intentan mantener las tradiciones pese a las constantes alertas aéreas. Las decoraciones y…",
+      "url": "https://www.france24.com/es/video/20261222-ucrania-celebra-la-navidad-entre-alertas-a%C3%A9reas-y-amenazas-de-ataques-rusos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/0d66207c-fe44-11f1-98e5-216aed18483f/w:1024/p:16x9/ES-20261222-130731-130914-CS.jpg",
+        "alt": "Imagen de la nota: Ucrania celebra la Navidad entre alertas aéreas y amenazas de ataques rusos",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261222-ucrania-celebra-la-navidad-entre-alertas-a%C3%A9reas-y-amenazas-de-ataques-rusos",
+            "titulo": "Ucrania celebra la Navidad entre alertas aéreas y amenazas de ataques rusos",
+            "extracto": "Ucrania se prepara para celebrar la Navidad en medio de los ataques rusos. En Zaporiyia, un árbol navideño fue protegido con una red antidrones, mientras que en Kiev los habitantes intentan mantener las tradiciones pese a las constantes alertas aéreas. Las decoraciones y…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Macron visita el Líbano y reafirma su apoyo a Beirut en medio de tensiones con Israel",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-22T20:21:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Emmanuel Macron visitó el Líbano y se reunió con el presidente Joseph Aoun para reafirmar el apoyo de Francia al Gobierno libanés en medio de las tensiones con Israel y Hezbolá. El mandatario francés abordó el futuro de la misión de la ONU en el país, respaldó el…",
+      "url": "https://www.france24.com/es/video/20261222-macron-visita-el-l%C3%ADbano-y-reafirma-su-apoyo-a-beirut-en-medio-de-tensiones-con-israel",
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/oriente-medio/20261222-macron-viaja-a-l%C3%ADbano-para-intentar-frenar-una-nueva-escalada-militar"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/628342ae-fd51-11f1-8ee1-216aed18483f/w:1024/p:16x9/AP26355538949597.jpg",
+        "alt": "Imagen de la nota: Macron viaja a Líbano para intentar frenar una nueva escalada militar",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261222-macron-visita-el-l%C3%ADbano-y-reafirma-su-apoyo-a-beirut-en-medio-de-tensiones-con-israel",
+            "titulo": "Macron visita el Líbano y reafirma su apoyo a Beirut en medio de tensiones con Israel",
+            "extracto": "Emmanuel Macron visitó el Líbano y se reunió con el presidente Joseph Aoun para reafirmar el apoyo de Francia al Gobierno libanés en medio de las tensiones con Israel y Hezbolá. El mandatario francés abordó el futuro de la misión de la ONU en el país, respaldó el…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261222-macron-viaja-a-l%C3%ADbano-para-intentar-frenar-una-nueva-escalada-militar",
+            "titulo": "Macron viaja a Líbano para intentar frenar una nueva escalada militar",
+            "extracto": "Tras un mes de manifestaciones y bloqueos, Hezbolá ha trasladado a las calles su pulso con el Gobierno libanés por el desarme de la organización. Macron quierereforzar la posición de Aoun, un presidente sometido a una creciente presión interna. Hezbolá rechaza entregar sus…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El auge de hackers norcoreanos y lo que se puede hacer en su contra",
+      "fuente": "DW Español",
+      "fecha": "2026-12-22T19:56:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Pyongyang impulsa su campaña de robo de criptomonedas con hackers altamente calificados, afirman expertos estadounidenses. Estas acciones, respaldadas por el Estado, permiten obtener miles de millones de dólares al año.",
+      "url": "https://www.dw.com/es/el-auge-de-hackers-norcoreanos-y-lo-que-se-puede-hacer-en-su-contra/a-80281800",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/61206961_6.jpg",
+        "alt": "Imagen referencial: las manos de un hombre escriben sobre un teclado. En la pantalla se ve código de programación.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/el-auge-de-hackers-norcoreanos-y-lo-que-se-puede-hacer-en-su-contra/a-80281800",
+            "titulo": "El auge de hackers norcoreanos y lo que se puede hacer en su contra",
+            "extracto": "Pyongyang impulsa su campaña de robo de criptomonedas con hackers altamente calificados, afirman expertos estadounidenses. Estas acciones, respaldadas por el Estado, permiten obtener miles de millones de dólares al año."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La IA pone en aprietos a la ciberseguridad y a la banca digital",
+      "fuente": "DW Español",
+      "fecha": "2026-12-22T19:24:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El rápido avance de la inteligencia artificial está dejando en evidencia las vulnerabilidades en la banca en línea y las criptomonedas, lo que genera preocupación sobre la seguridad de los sistemas financieros.",
+      "url": "https://www.dw.com/es/la-ia-pone-en-aprietos-a-la-ciberseguridad-y-a-la-banca-digital/a-80281332",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/70144979_6.jpg",
+        "alt": "Imagen de código de programación en una pantalla. Junto al código, un diagrama neuronal.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/la-ia-pone-en-aprietos-a-la-ciberseguridad-y-a-la-banca-digital/a-80281332",
+            "titulo": "La IA pone en aprietos a la ciberseguridad y a la banca digital",
+            "extracto": "El rápido avance de la inteligencia artificial está dejando en evidencia las vulnerabilidades en la banca en línea y las criptomonedas, lo que genera preocupación sobre la seguridad de los sistemas financieros."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Alemania: ¿hay límites para los planes de \"remigración\" de AfD?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-22T18:57:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El partido de ultraderecha AfD quiere crear una oficina de \"remigración\" en Sajonia-Anhalt. Aunque no todos sus planes son viables, los afectados podrían tener dificultades para defender sus derechos.",
+      "url": "https://www.dw.com/es/alemania-%C2%BFhay-l%C3%ADmites-para-los-planes-de-remigraci%C3%B3n-de-afd/a-80280048",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/alemania-%C2%BFhay-l%C3%ADmites-para-los-planes-de-remigraci%C3%B3n-de-afd/a-80280048",
+            "titulo": "Alemania: ¿hay límites para los planes de \"remigración\" de AfD?",
+            "extracto": "El partido de ultraderecha AfD quiere crear una oficina de \"remigración\" en Sajonia-Anhalt. Aunque no todos sus planes son viables, los afectados podrían tener dificultades para defender sus derechos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "German police investigate teen behind AI-built Prime Market drug platform",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-22T18:50:58.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents. [...]",
+      "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform",
+            "titulo": "German police investigate teen behind AI-built Prime Market drug platform",
+            "extracto": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-22T16:32:08.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials",
+            "titulo": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+            "extracto": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Juicio Maradona: diez, nueve y ocho años de prisión para los tres principales acusados",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-22T16:28:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El neurocirujano Leopoldo Luque, de 45 años, que en aquel momento era el médico de confianza de Maradona, ha sido condenado a diez años de prisión e inhabilitación. La psiquiatra Agustina Cosachov, de 41 años, a nueve años de prisión e inhabilitación, y la coordinadora médica…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261222-juicio-maradona-diez-nueve-y-ocho-a%C3%B1os-de-prisi%C3%B3n-para-los-principales-acusados",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/5bc48f80-fe1f-11f1-927f-c96e65c7c051/w:1024/p:16x9/2026-12-22T154057Z-78687951-UP1EMCM17K7MJ-RTRMADP-3-ARGENTINA-MARADONA-COURT.jpg",
+        "alt": "Imagen de la nota: Juicio Maradona: diez, nueve y ocho años de prisión para los tres principales acusados",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261222-juicio-maradona-diez-nueve-y-ocho-a%C3%B1os-de-prisi%C3%B3n-para-los-principales-acusados",
+            "titulo": "Juicio Maradona: diez, nueve y ocho años de prisión para los tres principales acusados",
+            "extracto": "El neurocirujano Leopoldo Luque, de 45 años, que en aquel momento era el médico de confianza de Maradona, ha sido condenado a diez años de prisión e inhabilitación. La psiquiatra Agustina Cosachov, de 41 años, a nueve años de prisión e inhabilitación, y la coordinadora médica…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Condenan a hasta 10 años de prisión a 6 miembros del equipo médico de Maradona por la muerte del astro argentino",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-22T16:01:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El excapitán de la selección argentina falleció a causa de un infarto y un edema pulmonar mientras se recuperaba de una intervención quirúrgica para extraerle un coágulo sanguíneo del cerebro.",
+      "url": "https://www.bbc.com/mundo/articles/cwzdd10431qdo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b888/live/49bc1420-fe1f-11f1-8a12-ff4890b186c7.jpg",
+        "alt": "Imagen de la nota: Condenan a hasta 10 años de prisión a 6 miembros del equipo médico de Maradona por la muerte del astro argentino",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cwzdd10431qdo",
+            "titulo": "Condenan a hasta 10 años de prisión a 6 miembros del equipo médico de Maradona por la muerte del astro argentino",
+            "extracto": "El excapitán de la selección argentina falleció a causa de un infarto y un edema pulmonar mientras se recuperaba de una intervención quirúrgica para extraerle un coágulo sanguíneo del cerebro."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-22T15:58:09.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://mistral.ai/news/mistral-discovery/ Comments URL: https://news.ycombinator.com/item?id=51008586 Points: 1154 # Comments: 234",
+      "url": "https://mistral.ai/news/mistral-discovery",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://mistral.ai/news/mistral-discovery",
+            "titulo": "Mistral Discovery: Frontier AI in the hands of scientists",
+            "extracto": "Article URL: https://mistral.ai/news/mistral-discovery/ Comments URL: https://news.ycombinator.com/item?id=51008586 Points: 1154 # Comments: 234"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La Lotería de Navidad vuelve a España con sus premios y supersticiones",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-22T15:21:33.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Este 22 de diciembre de 2026 se repartieron por España cantidad de premios por la tradicional Lotería de Navidad, por un total de 2.870 millones de euros. ¿De qué se trata esta tradición?",
+      "url": "https://www.rfi.fr/es/sociedad/20261222-la-loter%C3%ADa-de-navidad-vuelve-a-espa%C3%B1a-con-sus-premios-y-supersticiones",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/4c6fbf68-fe1b-11f1-be51-b345180e84f4/w:1024/p:16x9/2026-12-22T113933Z-1721689696-RC2VCPABDYVC-RTRMADP-3-CHRISTMAS-SEASON-SPAIN-LOTTERY.jpg",
+        "alt": "Imagen de la nota: La Lotería de Navidad vuelve a España con sus premios y supersticiones",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/sociedad/20261222-la-loter%C3%ADa-de-navidad-vuelve-a-espa%C3%B1a-con-sus-premios-y-supersticiones",
+            "titulo": "La Lotería de Navidad vuelve a España con sus premios y supersticiones",
+            "extracto": "Este 22 de diciembre de 2026 se repartieron por España cantidad de premios por la tradicional Lotería de Navidad, por un total de 2.870 millones de euros. ¿De qué se trata esta tradición?"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Trump y el primer ministro israelí hablarán de Gaza y la guerra de Irán en su reunión en Florida",
       "fuente": "El País México",
       "fecha": "2026-12-22T13:52:46.000Z",
@@ -511,13 +1726,17 @@
         {
           "fuente": "RFI Español",
           "url": "https://www.rfi.fr/es/oriente-medio/20261222-israel-eeuu-primer-encuentro-eisenkot-trump-con-la-situaci%C3%B3n-en-ir%C3%A1n-y-gaza-de-fondo"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261222-en-directo-gadi-eisenkot-vive-su-primer-cara-a-cara-con-donald-trump-ir%C3%A1n-ser%C3%A1-el-tema-central"
         }
       ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.rfi.fr/media/display/8cd39cfe-fde5-11f1-b65f-dda51d11c6f2/w:1024/p:16x9/AP26354287865350.jpg",
-        "alt": "Imagen de la nota: Israel-EEUU: Primer encuentro Eisenkot-Trump, con la situación en Irán y Gaza de fondo",
-        "credito": "RFI Español"
+        "url": "https://s.france24.com/media/display/ecc987e4-fe59-11f1-9ece-93f4f5b28d02/w:1024/p:16x9/AP26356796414515.jpg",
+        "alt": "Imagen de la nota: En directo: Gadi Eisenkot vive su primer cara a cara con Donald Trump; Irán será el tema central",
+        "credito": "France 24 Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -536,6 +1755,12 @@
             "url": "https://www.rfi.fr/es/oriente-medio/20261222-israel-eeuu-primer-encuentro-eisenkot-trump-con-la-situaci%C3%B3n-en-ir%C3%A1n-y-gaza-de-fondo",
             "titulo": "Israel-EEUU: Primer encuentro Eisenkot-Trump, con la situación en Irán y Gaza de fondo",
             "extracto": "El nuevo primer ministro israelí Gadi Eisenkot será recibido este martes por Donald Trump, no en la Casa Blanca sino en su mansión de Florida, en Mar-a-Lago. Eisenkot ya dejó en claro que su gobierno seguirá lo acordado con Estados Unidos en su guerra contra Irán y en la Franja…"
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261222-en-directo-gadi-eisenkot-vive-su-primer-cara-a-cara-con-donald-trump-ir%C3%A1n-ser%C3%A1-el-tema-central",
+            "titulo": "En directo: Gadi Eisenkot vive su primer cara a cara con Donald Trump; Irán será el tema central",
+            "extracto": "El exjefe militar es el único primer ministro israelí diferente a Benjamin Netanyahu con el que se Trump se ha reunido a lo largo de sus dos mandatos, luego de una larga relación que ha incluido dos operaciones militares conjuntas contra Irán llevadas a cabo, una de ellas…"
           }
         ]
       }
@@ -866,6 +2091,31 @@
       }
     },
     {
+      "titulo": "An update on OpenAI’s approach to safety cases",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-22T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "OpenAI News",
+            "url": "https://openai.com/index/openai-safety-cases-update",
+            "titulo": "An update on OpenAI’s approach to safety cases",
+            "extracto": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "The smart home in 2026 was all talk",
       "fuente": "The Verge",
       "fecha": "2026-12-22T12:00:00.000Z",
@@ -951,6 +2201,31 @@
             "url": "https://www.bbc.com/mundo/articles/c6lyyl574845o",
             "titulo": "La polémica en la prestigiosa Universidad de Stanford por el alumno acusado de violación al que se le permitió regresar al campus",
             "extracto": "Un alumno acusado de violar a una compañera en 2022 y que debe enfrentarse a un juicio por un delito grave de violación ha podido regresar al campus este semestre."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bosch launches official heat pump APIs for local and remote access",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-22T11:36:06.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://developer.bosch-homecomfortgroup.com/ Comments URL: https://news.ycombinator.com/item?id=51005157 Points: 441 # Comments: 236",
+      "url": "https://developer.bosch-homecomfortgroup.com/",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://developer.bosch-homecomfortgroup.com/",
+            "titulo": "Bosch launches official heat pump APIs for local and remote access",
+            "extracto": "Article URL: https://developer.bosch-homecomfortgroup.com/ Comments URL: https://news.ycombinator.com/item?id=51005157 Points: 441 # Comments: 236"
           }
         ]
       }
@@ -1077,7 +2352,12 @@
       "categoria": "mexico-mundo",
       "resumen": "En Santiago de Chile, cientos de manifestantes se reunieron este lunes para protestar en contra de la filial chilena de Anglo American, a raíz de la contaminación en las aguas del río Mapocho. El presidente de Chile, José Antonio Kast, exigió \"sanciones ejemplares\" contra la…",
       "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261222-chile-anglo-american-se-ha-convertido-en-un-asesino-de-la-vida-denuncian-manifestantes-en-santiago",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cm7556r1p36qo"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.rfi.fr/media/display/75b7e84e-fdeb-11f1-9577-216aed18483f/w:1024/p:16x9/AP26355558391493.jpg",
@@ -1085,7 +2365,6 @@
         "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1096,6 +2375,12 @@
             "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261222-chile-anglo-american-se-ha-convertido-en-un-asesino-de-la-vida-denuncian-manifestantes-en-santiago",
             "titulo": "Chile: “Anglo American se ha convertido en un asesino de la vida”, denuncian manifestantes en Santiago",
             "extracto": "En Santiago de Chile, cientos de manifestantes se reunieron este lunes para protestar en contra de la filial chilena de Anglo American, a raíz de la contaminación en las aguas del río Mapocho. El presidente de Chile, José Antonio Kast, exigió \"sanciones ejemplares\" contra la…"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm7556r1p36qo",
+            "titulo": "Anglo American: dónde opera en América Latina la minera que contaminó el principal río de Santiago de Chile y cuál es su historial de accidentes",
+            "extracto": "De los 20 yacimientos que explota en todo el mundo, en los que trabajan unas 35.500 personas, nueve están ubicados en América Latina."
           }
         ]
       }
@@ -1470,6 +2755,31 @@
       }
     },
     {
+      "titulo": "Opening an OpenAI Office in Canada",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-22T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "OpenAI News",
+            "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+            "titulo": "Opening an OpenAI Office in Canada",
+            "extracto": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "\"I can't give you that tokenizer\"",
       "fuente": "Hacker News (más de 300 puntos)",
       "fecha": "2026-12-21T23:34:20.000Z",
@@ -1660,36 +2970,6 @@
             "url": "https://expansion.mx/tecnologia/2026/12/20/resena-aspiradora-shark-powerpro-flex-reveal-precio",
             "titulo": "Probé la Shark PowerPro Flex Reveal, una aspiradora que iguala la potencia de una Dyson V11 sin pagar de más",
             "extracto": "A pesar de no contar con pantalla LCD ni el peso ultraligero de la firma británica, la propuesta de Shark democratiza herramientas de gama alta para los hogares."
-          }
-        ]
-      }
-    },
-    {
-      "titulo": "Bancos advierten mayores costos para empresas ante aumento de salario y depreciación del peso en 2027",
-      "fuente": "Expansión",
-      "fecha": "2026-12-19T20:46:56.000Z",
-      "categoria": "mexico-mundo",
-      "resumen": "BBVA, Santander, Banorte y HSBC coincidieron en que los aumentos al salario mínimo tienen que moderarse para aliviar la carga laboral",
-      "url": "https://expansion.mx/economia/2026/12/19/bancos-advierten-mayores-costos-para-empresas-ante-aumento-de-salario-y-depreciacion-del-peso-en-2027",
-      "tambien_en": [],
-      "relevancia": 0,
-      "imagen": {
-        "url": "https://cdn-3.expansion.mx/dims4/default/5688614/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F60%2F88%2F90a829e441e99b2dadc7b501e800%2Fsalario-minimo.jpeg",
-        "alt": "Imagen de la nota: Bancos advierten mayores costos para empresas ante aumento de salario y depreciación del peso en 2027",
-        "credito": "Expansión"
-      },
-      "contraste": {
-        "estado": "una sola fuente",
-        "se_sabe": [],
-        "difieren": [],
-        "sin_confirmar": [],
-        "para_pensar": [],
-        "como_lo_cuenta": [
-          {
-            "fuente": "Expansión",
-            "url": "https://expansion.mx/economia/2026/12/19/bancos-advierten-mayores-costos-para-empresas-ante-aumento-de-salario-y-depreciacion-del-peso-en-2027",
-            "titulo": "Bancos advierten mayores costos para empresas ante aumento de salario y depreciación del peso en 2027",
-            "extracto": "BBVA, Santander, Banorte y HSBC coincidieron en que los aumentos al salario mínimo tienen que moderarse para aliviar la carga laboral"
           }
         ]
       }
