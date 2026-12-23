@@ -1,6 +1,361 @@
 {
   "noticias": [
     {
+      "titulo": "Metro, Metrobús y bancos: horarios para el 24 y 25 de diciembre en Ciudad de México",
+      "fuente": "El País México",
+      "fecha": "2026-12-23T22:10:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El transporte público reducirá su servicio durante la víspera navideña, mientras las instituciones financieras cerrarán sus puertas el día festivo",
+      "url": "https://elpais.com/mexico/2026-12-23/metro-metrobus-y-bancos-horarios-para-el-24-y-25-de-diciembre-en-ciudad-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/J3RXCMYFQJG6BFXV23IHCNJKNA.jpg?auth=e1686eb6cec52c565a462e54659d41a482c5ea70a6b7a1aafbff878541b5a193",
+        "alt": "METRO CIUDAD DE MEXICO",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-23/metro-metrobus-y-bancos-horarios-para-el-24-y-25-de-diciembre-en-ciudad-de-mexico.html",
+            "titulo": "Metro, Metrobús y bancos: horarios para el 24 y 25 de diciembre en Ciudad de México",
+            "extracto": "El transporte público reducirá su servicio durante la víspera navideña, mientras las instituciones financieras cerrarán sus puertas el día festivo"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum entrega Viviendas para el Bienestar en GAM; \"misión cumplida\", dice sobre regularización de predios",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-23T21:59:24.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Además, en el Deportivo Hermanos Galeana, la presidenta de México afirmó que \"vamos a mejorar todos los hospitales de la Ciudad de México\"",
+      "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-entrega-viviendas-para-el-bienestar-en-gam-mision-cumplida-dice-sobre-regularizacion-de-predios",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/7LXS5DQL6JATHFSZQZGHT4S7WQ.jpg?auth=2580f548f40567dee3c805e3d9251a249c6ba56eabb5a1dade95651125a1bede&smart=true&width=500",
+        "alt": "Entrega del programa Vivienda para el Bienestar en el Deportivo Hermanos Galeana, localizado en la alcaldía Gustavo A. Madero, Ciudad de México (CDMX), el 23 de diciembre de 2026. Foto: Fernanda…",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-entrega-viviendas-para-el-bienestar-en-gam-mision-cumplida-dice-sobre-regularizacion-de-predios",
+            "titulo": "Sheinbaum entrega Viviendas para el Bienestar en GAM; \"misión cumplida\", dice sobre regularización de predios",
+            "extracto": "Además, en el Deportivo Hermanos Galeana, la presidenta de México afirmó que \"vamos a mejorar todos los hospitales de la Ciudad de México\""
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tacos, el manjar mexicano que une la riqueza alimentaria de cada región; se venden en más de 145 mil lugares del país: Inegi",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-23T19:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Estado de México concentra el mayor número de taquerías, seguido de Veracruz y Jalisco",
+      "url": "https://www.eluniversal.com.mx/nacion/tacos-el-manjar-mexicano-que-une-la-riqueza-alimentaria-de-cada-region-se-venden-en-mas-de-145-mil-lugares-del-pais-inegi",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/PCAYSE7XBRGWJGIB57A2TX47T4.jpg?auth=9a8b7e48eb4505db7fce90eea1dc9d4656440629d39fc71fd90962eb81ad1139&smart=true&width=500",
+        "alt": "Tacos en México. Foto: UNAM",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/tacos-el-manjar-mexicano-que-une-la-riqueza-alimentaria-de-cada-region-se-venden-en-mas-de-145-mil-lugares-del-pais-inegi",
+            "titulo": "Tacos, el manjar mexicano que une la riqueza alimentaria de cada región; se venden en más de 145 mil lugares del país: Inegi",
+            "extracto": "El Estado de México concentra el mayor número de taquerías, seguido de Veracruz y Jalisco"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Convocan en México a solidarizarse con Cuba con banderas en casas y autos; instalan campamento en el Zócalo",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-23T19:08:30.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La convocatoria llama a todas las personas en México, organizaciones, sindicatos y movimientos a sumarse",
+      "url": "https://www.eluniversal.com.mx/nacion/convocan-en-mexico-a-solidarizarse-con-cuba-con-banderas-en-casas-y-autos-instalan-campamento-en-el-zocalo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/QS3JNL5DJZACRDB3TZJQ4TVGZA.png?auth=56860d10b08a38d0c299315f56cf8fc310faf3a74e0bd671105b76244985d395&smart=true&width=500",
+        "alt": "Movimiento de Solidaridad con Cuba instaló en el Zócalo de la Ciudad de México un campamento hasta el 4 de enero. Foto: captura de pantalla",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/convocan-en-mexico-a-solidarizarse-con-cuba-con-banderas-en-casas-y-autos-instalan-campamento-en-el-zocalo",
+            "titulo": "Convocan en México a solidarizarse con Cuba con banderas en casas y autos; instalan campamento en el Zócalo",
+            "extracto": "La convocatoria llama a todas las personas en México, organizaciones, sindicatos y movimientos a sumarse"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "PISA: En México, prohibir celulares en escuelas deja 25% menos de distracción; impacta en desempeño académico",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-23T17:57:55.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El programa indica que en el país 37% de los alumnos ve que sus compañeros se distraen durante la mayoría de las clases",
+      "url": "https://www.eluniversal.com.mx/nacion/pisa-en-mexico-prohibir-celulares-en-escuelas-deja-25-menos-de-distraccion-impacta-en-desempeno-academico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/CWSMN5HFEBAULEAYLWJBTPFFVY.jpg?auth=f78d605a7dbad42e5d3d75cb00e509a769b5b3e8a67834eb8cadf06255145f10&smart=true&width=500",
+        "alt": "Uso de celulares en clases. Foto: Archivo / EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/pisa-en-mexico-prohibir-celulares-en-escuelas-deja-25-menos-de-distraccion-impacta-en-desempeno-academico",
+            "titulo": "PISA: En México, prohibir celulares en escuelas deja 25% menos de distracción; impacta en desempeño académico",
+            "extracto": "El programa indica que en el país 37% de los alumnos ve que sus compañeros se distraen durante la mayoría de las clases"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Cuándo fue la última vez que visitaste a tus abuelos?; UNAM alerta sobre riesgos de la soledad en adultos mayores",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-23T17:43:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En México, 2.5 millones de personas de 60 años y más viven solas y cuatro de cada 10 no tienen quien las cuide cuando enferman",
+      "url": "https://www.eluniversal.com.mx/nacion/cuando-fue-la-ultima-vez-que-visitaste-a-tus-abuelos-unam-alerta-sobre-riesgos-de-la-soledad-en-adultos-mayores",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/PBL4YFXSFRFMBBWWHDU7BWPXWU.jpg?auth=c2819a6a86861c3d4481557632cb72068aba1e29da6952aac11fc09e091c1286&smart=true&width=500",
+        "alt": "¡Atención abuelitos! Pensión IMSS e ISSSTE tendrán un aumento en febrero 2023",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/cuando-fue-la-ultima-vez-que-visitaste-a-tus-abuelos-unam-alerta-sobre-riesgos-de-la-soledad-en-adultos-mayores",
+            "titulo": "¿Cuándo fue la última vez que visitaste a tus abuelos?; UNAM alerta sobre riesgos de la soledad en adultos mayores",
+            "extracto": "En México, 2.5 millones de personas de 60 años y más viven solas y cuatro de cada 10 no tienen quien las cuide cuando enferman"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Pausa navideña en Palacio Nacional: ¿Cuándo regresa la ‘mañanera’ de Sheinbaum?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-23T17:37:54.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta de México informó que pasará las fiestas de Nochebuena y Navidad en compañía de su familia en la Ciudad de México.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/23/pausa-navidena-en-palacio-nacional-cuando-regresa-la-mananera-de-sheinbaum",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/N7zgCQ-_JoLN6xF6WVTT3G6sNQI=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/VPDQD2N2IZBJLE2XFHTMTCR72I.png",
+        "alt": "La presidenta Claudia Sheinbaum informó que pasará la Nochebuena y Navidad con su familia en Ciudad de México.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/23/pausa-navidena-en-palacio-nacional-cuando-regresa-la-mananera-de-sheinbaum",
+            "titulo": "Pausa navideña en Palacio Nacional: ¿Cuándo regresa la ‘mañanera’ de Sheinbaum?",
+            "extracto": "La presidenta de México informó que pasará las fiestas de Nochebuena y Navidad en compañía de su familia en la Ciudad de México."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "See the data behind our investigation of deaths at the border",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-23T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that data accessible for others to analyze and build upon. We…",
+      "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AP22270725694999.jpg?resize=1200,600",
+        "alt": "Imagen de la nota: See the data behind our investigation of deaths at the border",
+        "credito": "MIT Technology Review (IA)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "MIT Technology Review (IA)",
+            "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border",
+            "titulo": "See the data behind our investigation of deaths at the border",
+            "extracto": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that data accessible for others to analyze and build upon. We…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-23T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy. Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022,…",
+      "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/9-15-26_Border_170.jpg?resize=1200,600",
+        "alt": "Imagen de la nota: Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+        "credito": "MIT Technology Review (IA)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "MIT Technology Review (IA)",
+            "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out",
+            "titulo": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+            "extracto": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy. Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Peso se deprecia previo a evaluación de la inflación; precio del dólar hoy 23 de diciembre de 2026",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T16:44:15.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El tipo de cambio interbancario opera entre 19.94 y 20.03 pesos por dólar este miércoles 23 de diciembre, a la espera de indicadores de inflación en México y EU; revisa cotizaciones por banco.",
+      "url": "https://www.excelsior.com.mx/finanzas/precio-dolar-hoy-tipo-cambio-bancos-mexico-23-diciembre-2026",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b255c6e81662.jpeg",
+        "alt": "Imagen de la nota: Peso se deprecia previo a evaluación de la inflación; precio del dólar hoy 23 de diciembre de 2026",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/finanzas/precio-dolar-hoy-tipo-cambio-bancos-mexico-23-diciembre-2026",
+            "titulo": "Peso se deprecia previo a evaluación de la inflación; precio del dólar hoy 23 de diciembre de 2026",
+            "extracto": "El tipo de cambio interbancario opera entre 19.94 y 20.03 pesos por dólar este miércoles 23 de diciembre, a la espera de indicadores de inflación en México y EU; revisa cotizaciones por banco."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Semar aumenta 25% patrullajes marítimos para frenar tráfico de drogas y personas",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-23T16:27:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De acuerdo con datos de la Secretaría de Marina, hasta noviembre pasado se realizaron más de tres mil 500 intervenciones en el golfo de México y el océano Pacífico",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/semar-aumenta-25-patrullajes-maritimos-para-frenar-trafico-de-drogas-y-personas-33713997",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/semar-aumenta-25-patrullajes-maritimos-para-frenar-trafico-de-drogas-y-personas-33713997",
+            "titulo": "Semar aumenta 25% patrullajes marítimos para frenar tráfico de drogas y personas",
+            "extracto": "De acuerdo con datos de la Secretaría de Marina, hasta noviembre pasado se realizaron más de tres mil 500 intervenciones en el golfo de México y el océano Pacífico"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La inflación en México se dispara a 4,68% por el alza de los productos del campo",
+      "fuente": "El País México",
+      "fecha": "2026-12-23T15:42:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Es el salto más profundo del indicador de precios en una quincena desde 1988",
+      "url": "https://elpais.com/mexico/economia/2026-12-23/la-inflacion-en-mexico-se-dispara-a-468-por-el-alza-de-los-productos-del-campo.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/4DNPFKGNXBCSFCAUDNGSFG27GU.jpg?auth=854e9b9486d63ba72acedc1e57884ddbaeaac80eb330e2ac7e2b217caf557231",
+        "alt": "A Corn Harvest As Imports Expected To Dip While Government Boosts Local Crop",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/economia/2026-12-23/la-inflacion-en-mexico-se-dispara-a-468-por-el-alza-de-los-productos-del-campo.html",
+            "titulo": "La inflación en México se dispara a 4,68% por el alza de los productos del campo",
+            "extracto": "Es el salto más profundo del indicador de precios en una quincena desde 1988"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "La mañanera de Sheinbaum, 23 de diciembre, minuto a minuto",
       "fuente": "El Universal (Nación)",
       "fecha": "2026-12-23T13:24:53.000Z",
@@ -96,6 +451,56 @@
             "url": "https://expansion.mx/economia/2026/12/23/contratar-seguro-gastos-medicos-seguira-caro-2027-dolar",
             "titulo": "Los seguros de gastos médicos seguirán elevados por IVA y tipo de cambio en 2027",
             "extracto": "La inflación médica en México supera el doble dígito desde 2023 y seguirá así el próximo año, de acuerdo con la firma WTW; pese a la reforma a gastos médicos mayores, las pólizas en el país se mantendrán altas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México tiene su mayor superávit comercial desde pandemia",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-23T11:44:25.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las exportaciones del país registraron en noviembre su mayor crecimiento en más de cinco años, de acuerdo con datos del Inegi, impulsadas por los equipos de cómputo ante el auge de la IA",
+      "url": "https://oem.com.mx/elsoldemexico/finanzas/mexico-tiene-su-mayor-superavit-comercial-desde-pandemia-33711284",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/finanzas/mexico-tiene-su-mayor-superavit-comercial-desde-pandemia-33711284",
+            "titulo": "México tiene su mayor superávit comercial desde pandemia",
+            "extracto": "Las exportaciones del país registraron en noviembre su mayor crecimiento en más de cinco años, de acuerdo con datos del Inegi, impulsadas por los equipos de cómputo ante el auge de la IA"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La construcción de seis nuevas cárceles en México iniciará en febrero",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-23T11:33:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta informó que los procesos comenzarán de manera simultánea en Sonora, Veracruz, Chiapas, Estado de México, Nayarit y Sinaloa",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/construccion-de-seis-nuevas-carceles-en-mexico-iniciara-en-febrero-33711224",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/construccion-de-seis-nuevas-carceles-en-mexico-iniciara-en-febrero-33711224",
+            "titulo": "La construcción de seis nuevas cárceles en México iniciará en febrero",
+            "extracto": "La presidenta informó que los procesos comenzarán de manera simultánea en Sonora, Veracruz, Chiapas, Estado de México, Nayarit y Sinaloa"
           }
         ]
       }
@@ -237,10 +642,19 @@
       "categoria": "mexico-mundo",
       "resumen": "A 10 años del movimiento #MiPrimerAcoso que visibilizó en México la violencia sexual contra las mujeres, y a siete del auge del #MeToo, las denuncias públicas de las cineastas Katina Medina Mora y Abril Schmucler Íñiguez, y la actriz Lucía Contreras Leyba contra el ex director…",
       "url": "https://www.jornada.com.mx/2026/12/23/cultura/a03n1cul?partner=rss",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/23/conferencia-claudia-sheinbaum-23-de-diciembre-de-2026-ultimas-noticias-en-vivo"
+        }
+      ],
       "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/gyeg2HXnkB0qKyjSTaWS_Ck7vMU=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/HPHKET6PZZG6BA42BAY4CBVRFM.png",
+        "alt": "Manelick de la Parra fue acusado por tres mujeres quienes aseguran que fueron abusadas por el escritor cuando eran niñas.",
+        "credito": "El Financiero (Nacional)"
+      },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -251,6 +665,12 @@
             "url": "https://www.jornada.com.mx/2026/12/23/cultura/a03n1cul?partner=rss",
             "titulo": "Mujeres de la industria cultural alzan la voz contra el abuso sexual",
             "extracto": "A 10 años del movimiento #MiPrimerAcoso que visibilizó en México la violencia sexual contra las mujeres, y a siete del auge del #MeToo, las denuncias públicas de las cineastas Katina Medina Mora y Abril Schmucler Íñiguez, y la actriz Lucía Contreras Leyba contra el ex director…"
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/23/conferencia-claudia-sheinbaum-23-de-diciembre-de-2026-ultimas-noticias-en-vivo",
+            "titulo": "‘Abuso infantil es deleznable’: Sheinbaum reacciona a acusaciones contra el escritor Manelick de la Parra",
+            "extracto": "Sheinbaum reconoció la valentía de Alondra de la Parra por respaldar a las mujeres que denunciaron presuntos abusos sexuales por parte de su padre."
           }
         ]
       }
@@ -681,7 +1101,12 @@
       "categoria": "mexico-mundo",
       "resumen": "Como parte de su informe \"12 logros que marcan la diferencia\", agregó que se cooperó en operaciones contra seis criminales de los más buscados por el FBI",
       "url": "https://www.eluniversal.com.mx/nacion/embajador-johnson-presume-188-extradiciones-de-mexico-a-eu-es-un-ejemplo-de-lo-que-podemos-lograr-trabajando-juntos",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "Excélsior",
+          "url": "https://www.excelsior.com.mx/nacional/ronald-johnson-188-extradiciones-mexico-eu-balance-seguridad"
+        }
+      ],
       "relevancia": 14,
       "imagen": {
         "url": "https://www.eluniversal.com.mx/resizer/v2/A3VXIASCKVF4PE42J3EPY543WA.jpg?auth=936f366f493d72fa974c38fbad7925e9be7485e677f361ecf8c9e1ea1fe6224f&smart=true&width=500",
@@ -689,7 +1114,6 @@
         "credito": "El Universal (Nación)"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -700,22 +1124,128 @@
             "url": "https://www.eluniversal.com.mx/nacion/embajador-johnson-presume-188-extradiciones-de-mexico-a-eu-es-un-ejemplo-de-lo-que-podemos-lograr-trabajando-juntos",
             "titulo": "Embajador Johnson presume 188 extradiciones de México a EU; \"es un ejemplo de lo que podemos lograr trabajando juntos\"",
             "extracto": "Como parte de su informe \"12 logros que marcan la diferencia\", agregó que se cooperó en operaciones contra seis criminales de los más buscados por el FBI"
+          },
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/ronald-johnson-188-extradiciones-mexico-eu-balance-seguridad",
+            "titulo": "Embajador Ronald Johnson destaca 188 extradiciones y traslados de México a EU en 2026",
+            "extracto": "El embajador Ronald Johnson destacó 188 extradiciones y traslados desde México, cooperación en casos del FBI y cifras sobre fentanilo y armas."
           }
         ]
       }
     },
     {
-      "titulo": "En directo: Zelenski arremete contra la \"estúpida maldad\" de Rusia tras una oleada de ataques previa al alto el fuego",
-      "fuente": "France 24 Español",
-      "fecha": "2026-12-23T13:30:04.000Z",
+      "titulo": "Catherine Pollard, primera mujer en encabezar la ONU de forma interina",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T22:47:40.000Z",
       "categoria": "mexico-mundo",
-      "resumen": "El presidente ucraniano, Volodímir Zelenski, arremetió el miércoles contra Rusia tras el lanzamiento de cerca de 30 misiles balísticos en un ataque que se prolongó durante horas dos días antes del inicio previsto de una serie de treguas por las festividades. Siga nuestra web en…",
-      "url": "https://www.france24.com/es/europa/20261223-en-directo-zelenski-arremete-contra-la-est%C3%BApida-maldad-de-rusia-tras-una-oleada-de-ataques-previa-al-alto-el-fuego",
+      "resumen": "La Asamblea General de las Naciones Unidas aprobó por aclamación el nombramiento de la diplomática guyanesa, quien asumirá el cargo durante dos meses.",
+      "url": "https://www.excelsior.com.mx/internacional/catherine-pollard-primera-mujer-secretaria-general-onu",
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/catherine-pollard-ratificada-como-secretaria-general-interina-de-onu/a-80290208"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/23/6b2c4dc59507e.jpeg",
+        "alt": "Imagen de la nota: Catherine Pollard, primera mujer en encabezar la ONU de forma interina",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/catherine-pollard-primera-mujer-secretaria-general-onu",
+            "titulo": "Catherine Pollard, primera mujer en encabezar la ONU de forma interina",
+            "extracto": "La Asamblea General de las Naciones Unidas aprobó por aclamación el nombramiento de la diplomática guyanesa, quien asumirá el cargo durante dos meses."
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/catherine-pollard-ratificada-como-secretaria-general-interina-de-onu/a-80290208",
+            "titulo": "Catherine Pollard, ratificada como secretaria general interina de ONU",
+            "extracto": "La guyanesa se comprometió a garantizar la estabilidad y el funcionamiento de la organización durante los dos meses de su mandato interino y aseguró que ejercerá sus responsabilidades con \"prudencia y moderación\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ejército rescata a ciudadano estadunidense privado de la libertad en Zacatecas",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T22:29:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Durante un operativo militar en el municipio de Tabasco, elementos del Ejército Mexicano liberaron a un ciudadano estadounidense y aseguraron armamento, equipo táctico y un vehículo.",
+      "url": "https://www.excelsior.com.mx/nacional/ejercito-rescata-estadounidense-zacatecas-detiene-cjng",
       "tambien_en": [],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.france24.com/media/display/7dd5c19e-feaf-11f1-a97e-c96e65c7c051/w:1024/p:16x9/AFP-20261223-HL-DYOVKOV-3427901-v1-HighRes-UkraineKyivRussianMissileAttack23122.jpg",
-        "alt": "Imagen de la nota: En directo: Zelenski arremete contra la \"estúpida maldad\" de Rusia tras una oleada de ataques previa al alto el fuego",
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/23/6b2c4a2e27249.jpeg",
+        "alt": "Imagen de la nota: Ejército rescata a ciudadano estadunidense privado de la libertad en Zacatecas",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/ejercito-rescata-estadounidense-zacatecas-detiene-cjng",
+            "titulo": "Ejército rescata a ciudadano estadunidense privado de la libertad en Zacatecas",
+            "extracto": "Durante un operativo militar en el municipio de Tabasco, elementos del Ejército Mexicano liberaron a un ciudadano estadounidense y aseguraron armamento, equipo táctico y un vehículo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rosa Icela Rodríguez reporta 3,069 preliberaciones en 2026 por delitos no graves",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T22:21:08.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Segob reporta 3,069 libertades anticipadas del 15 de agosto al 15 de noviembre y 30 cambios de medida cautelar por delitos no graves",
+      "url": "https://www.excelsior.com.mx/nacional/rosa-icela-rodriguez-reporta-3-069-preliberaciones-2026-por-delitos-no-graves",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/23/6b2c48e7db709.jpeg",
+        "alt": "Imagen de la nota: Rosa Icela Rodríguez reporta 3,069 preliberaciones en 2026 por delitos no graves",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/rosa-icela-rodriguez-reporta-3-069-preliberaciones-2026-por-delitos-no-graves",
+            "titulo": "Rosa Icela Rodríguez reporta 3,069 preliberaciones en 2026 por delitos no graves",
+            "extracto": "Segob reporta 3,069 libertades anticipadas del 15 de agosto al 15 de noviembre y 30 cambios de medida cautelar por delitos no graves"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tragedia por un alud en Perú deja ya más de 50 muertos y 60 desaparecidos",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-23T22:18:15.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un devastador deslizamiento de tierra en el sur de Perú deja ya al menos 54 muertos y 60 desaparecidos, informaron el miércoles 23 de diciembre las autoridades regionales. El país andino lucha contra los efectos de las fuertes lluvias provocadas por el que podría ser el…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261223-tragedia-por-un-alud-en-per%C3%BA-deja-ya-m%C3%A1s-de-50-muertos-y-60-desaparecidos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/669abbc4-ff1d-11f1-9e9a-b345180e84f4/w:1024/p:16x9/2026-12-23T203718Z-1573123158-RC2LDPALYHNF-RTRMADP-3-PERU-WEATHER.jpg",
+        "alt": "Imagen de la nota: Tragedia por un alud en Perú deja ya más de 50 muertos y 60 desaparecidos",
         "credito": "France 24 Español"
       },
       "contraste": {
@@ -727,9 +1257,783 @@
         "como_lo_cuenta": [
           {
             "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261223-tragedia-por-un-alud-en-per%C3%BA-deja-ya-m%C3%A1s-de-50-muertos-y-60-desaparecidos",
+            "titulo": "Tragedia por un alud en Perú deja ya más de 50 muertos y 60 desaparecidos",
+            "extracto": "Un devastador deslizamiento de tierra en el sur de Perú deja ya al menos 54 muertos y 60 desaparecidos, informaron el miércoles 23 de diciembre las autoridades regionales. El país andino lucha contra los efectos de las fuertes lluvias provocadas por el que podría ser el…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Un bombardeo ruso incendia sede de la Cruz Roja en Kiev",
+      "fuente": "DW Español",
+      "fecha": "2026-12-23T21:11:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Zelenski advierte de consecuencias si Rusia rompe la tregua, en un día con al menos 17 muertos en los bombardeos sobre Ucrania.",
+      "url": "https://www.dw.com/es/un-bombardeo-ruso-incendia-sede-de-la-cruz-roja-en-kiev/a-80290170",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80289912_6.jpg",
+        "alt": "El fuego y el humo salen por el tejado destruido del edificio, con las ventanas del segundo piso iluminadas por las llamas y, a la izquierda, detrás, los ventanales del edificio principal del…",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/un-bombardeo-ruso-incendia-sede-de-la-cruz-roja-en-kiev/a-80290170",
+            "titulo": "Un bombardeo ruso incendia sede de la Cruz Roja en Kiev",
+            "extracto": "Zelenski advierte de consecuencias si Rusia rompe la tregua, en un día con al menos 17 muertos en los bombardeos sobre Ucrania."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-23T20:56:29.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records",
+            "titulo": "Casio says Yotpo breach exposed 1.35 million customer records",
+            "extracto": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Qué implica el nombramiento de Cayetana Álvarez de Toledo como presidenta del Congreso de España?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-23T20:47:09.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "España constituyó un nuevo Congreso de los Diputados y Senado en medio de las negociaciones entre el Partido Popular y Vox para consolidar un nuevo Gobierno. Uno de los nombramientos más destacados fue el de Cayetana Álvarez de Toledo, del Partido Popular (PP), como presidenta…",
+      "url": "https://www.france24.com/es/video/20261223-qu%C3%A9-implica-el-nombramiento-de-cayetana-%C3%A1lvarez-de-toledo-como-presidenta-del-congreso-de-espa%C3%B1a",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/d6a0351a-ff0f-11f1-aed7-c96e65c7c051/w:1024/p:16x9/ES-20261223-100155-100647-CS.jpg",
+        "alt": "Imagen de la nota: ¿Qué implica el nombramiento de Cayetana Álvarez de Toledo como presidenta del Congreso de España?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261223-qu%C3%A9-implica-el-nombramiento-de-cayetana-%C3%A1lvarez-de-toledo-como-presidenta-del-congreso-de-espa%C3%B1a",
+            "titulo": "¿Qué implica el nombramiento de Cayetana Álvarez de Toledo como presidenta del Congreso de España?",
+            "extracto": "España constituyó un nuevo Congreso de los Diputados y Senado en medio de las negociaciones entre el Partido Popular y Vox para consolidar un nuevo Gobierno. Uno de los nombramientos más destacados fue el de Cayetana Álvarez de Toledo, del Partido Popular (PP), como presidenta…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Chile ordena cerrar mina Los Bronces de Anglo American por derrames tóxicos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-23T20:31:43.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El ministro de Minería, Daniel Mas, dijo que se dictó \"una medida provisional\" de \"cierre de la faena hasta que se solucionen los cuatro puntos\" de seguridad ambiental impuestos.",
+      "url": "https://www.eleconomista.com.mx/internacionales/chile-ordena-cerrar-mina-bronces-anglo-american-derrames-toxicos-20261223-850480.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/23/6b2c2dc65e35c.jpeg",
+        "alt": "Imagen de la nota: Chile ordena cerrar mina Los Bronces de Anglo American por derrames tóxicos",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/chile-ordena-cerrar-mina-bronces-anglo-american-derrames-toxicos-20261223-850480.html",
+            "titulo": "Chile ordena cerrar mina Los Bronces de Anglo American por derrames tóxicos",
+            "extracto": "El ministro de Minería, Daniel Mas, dijo que se dictó \"una medida provisional\" de \"cierre de la faena hasta que se solucionen los cuatro puntos\" de seguridad ambiental impuestos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Australian agencies pause online services over holidays to thwart hackers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-23T20:19:22.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers",
+            "titulo": "Australian agencies pause online services over holidays to thwart hackers",
+            "extracto": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "A casi un año del descarrilamiento del Tren Interoceánico: ¿Cuándo reabrirá y qué cambios se harán?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-23T20:13:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta Claudia Sheinbaum adelantó cuándo volverá a operar el Tren Interoceánico y explicó qué modificaciones realizarán en las vías tras el accidente en Oaxaca.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/23/tren-interoceanico-cuando-volvera-a-funcionar-y-que-cambios-se-haran-tras-el-descarrilamiento-en-oaxaca",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/qLUX8d4212XJq1V7PrACSTHnLRs=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/L5ZEO3QK3VCL3PBUPC2K32AQPM.jpg",
+        "alt": "El Tren Interoceánico conecta los puertos de Salina Cruz, Oaxaca, y Coatzacoalcos, Veracruz, a través de la Línea Z.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/23/tren-interoceanico-cuando-volvera-a-funcionar-y-que-cambios-se-haran-tras-el-descarrilamiento-en-oaxaca",
+            "titulo": "A casi un año del descarrilamiento del Tren Interoceánico: ¿Cuándo reabrirá y qué cambios se harán?",
+            "extracto": "La presidenta Claudia Sheinbaum adelantó cuándo volverá a operar el Tren Interoceánico y explicó qué modificaciones realizarán en las vías tras el accidente en Oaxaca."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "W3C resets all account passwords after hackers breach its systems",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-23T18:33:14.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems",
+            "titulo": "W3C resets all account passwords after hackers breach its systems",
+            "extracto": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-23T18:30:32.000Z",
+      "categoria": "ia",
+      "resumen": "Without good prompts, AI writes too many words too quickly.",
+      "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2307262680-500x500-1798048689.jpg",
+        "alt": "Imagen de la nota: \"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts",
+            "titulo": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+            "extracto": "Without good prompts, AI writes too many words too quickly."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Futuro del trabajo: La mitad de los mexicanos necesitará más capacitación",
+      "fuente": "El Economista",
+      "fecha": "2026-12-23T18:04:21.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Ante la falta de talento, las empresas apuestan por capacitar a su personal; el reto es combinar el dominio de la IA con habilidades humanas.",
+      "url": "https://www.eleconomista.com.mx/capital-humano/futuro-trabajo-mitad-mexicanos-necesitara-capacitacion-20261223-850458.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/15/6b21e6a677d7d.png",
+        "alt": "Imagen de la nota: Futuro del trabajo: La mitad de los mexicanos necesitará más capacitación",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/capital-humano/futuro-trabajo-mitad-mexicanos-necesitara-capacitacion-20261223-850458.html",
+            "titulo": "Futuro del trabajo: La mitad de los mexicanos necesitará más capacitación",
+            "extracto": "Ante la falta de talento, las empresas apuestan por capacitar a su personal; el reto es combinar el dominio de la IA con habilidades humanas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Asilo y ciudadanía: cómo ha cambiado Europa para los migrantes",
+      "fuente": "DW Español",
+      "fecha": "2026-12-23T17:59:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las normas de asilo, retorno y acceso a la ciudadanía se endurecen en varios países europeos. DW analiza qué perspectivas tienen hoy los migrantes en los distintos países de la UE.",
+      "url": "https://www.dw.com/es/asilo-y-ciudadan%C3%ADa-c%C3%B3mo-ha-cambiado-europa-para-los-migrantes/a-80288764",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80091749_6.jpg",
+        "alt": "Operación de rescate frente a las costas de Canarias: barcaza con migrantes, de noche, junto a embarcación de salvamento.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/asilo-y-ciudadan%C3%ADa-c%C3%B3mo-ha-cambiado-europa-para-los-migrantes/a-80288764",
+            "titulo": "Asilo y ciudadanía: cómo ha cambiado Europa para los migrantes",
+            "extracto": "Las normas de asilo, retorno y acceso a la ciudadanía se endurecen en varios países europeos. DW analiza qué perspectivas tienen hoy los migrantes en los distintos países de la UE."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-23T17:40:49.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards",
+            "titulo": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+            "extracto": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Francia adelanta una semana las elecciones para evitar el 1º de Mayo",
+      "fuente": "DW Español",
+      "fecha": "2026-12-23T17:39:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las presidenciales tendrán lugar el 11 de abril la primera vuelta y el 25 del mismo mes el balotaje, en lugar de los previstos 18 de abril y 2 de mayo, con el que se pretendía fomentar la participación por el feriado.",
+      "url": "https://www.dw.com/es/francia-adelanta-una-semana-las-elecciones-para-evitar-el-1%C2%BA-de-mayo/a-80289693",
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/europa/20261223-francia-adelanta-la-celebraci%C3%B3n-de-sus-elecciones-presidenciales-de-2027"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/6ed65b7a-fee3-11f1-b0fb-dda51d11c6f2/w:1024/p:16x9/AP24190350373842-1.jpg",
+        "alt": "Imagen de la nota: Francia adelanta la celebración de sus elecciones presidenciales de 2027",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/francia-adelanta-una-semana-las-elecciones-para-evitar-el-1%C2%BA-de-mayo/a-80289693",
+            "titulo": "Francia adelanta una semana las elecciones para evitar el 1º de Mayo",
+            "extracto": "Las presidenciales tendrán lugar el 11 de abril la primera vuelta y el 25 del mismo mes el balotaje, en lugar de los previstos 18 de abril y 2 de mayo, con el que se pretendía fomentar la participación por el feriado."
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261223-francia-adelanta-la-celebraci%C3%B3n-de-sus-elecciones-presidenciales-de-2027",
+            "titulo": "Francia adelanta la celebración de sus elecciones presidenciales de 2027",
+            "extracto": "La primera vuelta de las elecciones presidenciales en Francia se adelanta al 11 de abril; la segunda vuelta, al 25 de abril, según informo Presidencia. Previamente, se había dictaminado que los franceses acudiesen a las urnas el 18 de abril de 2027, con una segunda vuelta el 2…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-23T17:22:03.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Feared China crackdown on rare earths could slow chip production globally.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2170149237-500x500-1798041046.jpg",
+        "alt": "Imagen de la nota: Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war",
+            "titulo": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+            "extracto": "Feared China crackdown on rare earths could slow chip production globally."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+      "fuente": "The Verge",
+      "fecha": "2026-12-23T16:07:21.000Z",
+      "categoria": "ia",
+      "resumen": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "Anthropic logo on an orange and grey background.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+            "titulo": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+            "extracto": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "US AI regulations, from principles to (a lack of) actions",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-23T16:01:07.000Z",
+      "categoria": "ia",
+      "resumen": "Dr. Alondra Nelson talks about how the US might handle AI regulation.",
+      "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1296738401-500x500.jpg",
+        "alt": "Imagen de la nota: US AI regulations, from principles to (a lack of) actions",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action",
+            "titulo": "US AI regulations, from principles to (a lack of) actions",
+            "extracto": "Dr. Alondra Nelson talks about how the US might handle AI regulation."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La nueva represa para salvar el Canal de Panamá que desplazará a cientos de familias",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-23T16:00:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las sequías amenazan las operaciones del Canal de Panamá, clave para el comercio mundial. Un megaproyecto busca solucionar el problema, pero podría cambiar para siempre la vida de miles de personas que ya enfrentan dificultades económicas.",
+      "url": "https://www.bbc.com/mundo/watch/crd66qd5xp35o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/413a/live/e6a35d50-fef3-11f1-857b-116d6e26972c.png",
+        "alt": "Imagen de la nota: La nueva represa para salvar el Canal de Panamá que desplazará a cientos de familias",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/watch/crd66qd5xp35o",
+            "titulo": "La nueva represa para salvar el Canal de Panamá que desplazará a cientos de familias",
+            "extracto": "Las sequías amenazan las operaciones del Canal de Panamá, clave para el comercio mundial. Un megaproyecto busca solucionar el problema, pero podría cambiar para siempre la vida de miles de personas que ya enfrentan dificultades económicas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Corea del Norte reacciona con amenazas al plan de rearme japonés",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-23T15:38:20.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Corea del Norte amenaza con atacar Japón, país que fortalece sus capacidades militares al este del continente asiático. Pyongyang asegura que las acciones de Tokio son imprudentes y por lo cual desplegarán armas de largo alcance en zonas estratégicas que apuntarán a Japón.…",
+      "url": "https://www.rfi.fr/es/asia-pacifico/20261223-corea-del-norte-reacciona-con-amenazas-al-plan-de-rearme-japon%C3%A9s",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/85d50224-fee6-11f1-ae23-93f4f5b28d02/w:1024/p:16x9/2026-11-30T015831Z-530611735-RC20YOAVUHDL-RTRMADP-3-NORTHKOREA-MISSILE.jpg",
+        "alt": "Imagen de la nota: Corea del Norte reacciona con amenazas al plan de rearme japonés",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/asia-pacifico/20261223-corea-del-norte-reacciona-con-amenazas-al-plan-de-rearme-japon%C3%A9s",
+            "titulo": "Corea del Norte reacciona con amenazas al plan de rearme japonés",
+            "extracto": "Corea del Norte amenaza con atacar Japón, país que fortalece sus capacidades militares al este del continente asiático. Pyongyang asegura que las acciones de Tokio son imprudentes y por lo cual desplegarán armas de largo alcance en zonas estratégicas que apuntarán a Japón.…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "We found the crypto wallets used to funnel hundreds of millions to Trump and his sons",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-23T15:30:14.000Z",
+      "categoria": "ia",
+      "resumen": "Artificial intelligence detected patterns across tens of thousands of transactions between dozens of accounts.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/we-found-the-crypto-wallets-used-to-funnel-hundreds-of-millions-to-trump-and-his-sons",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1415215556-500x500.jpg",
+        "alt": "Imagen de la nota: We found the crypto wallets used to funnel hundreds of millions to Trump and his sons",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/tech-policy/2026/12/we-found-the-crypto-wallets-used-to-funnel-hundreds-of-millions-to-trump-and-his-sons",
+            "titulo": "We found the crypto wallets used to funnel hundreds of millions to Trump and his sons",
+            "extracto": "Artificial intelligence detected patterns across tens of thousands of transactions between dozens of accounts."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Gracias a tu apoyo, seguimos creciendo: acá te cuento nuestro impacto 2026",
+      "fuente": "Chequeado",
+      "fecha": "2026-12-23T15:25:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Gracias a tu apoyo, seguimos creciendo: acá te cuento nuestro impacto 2026",
+      "url": "https://chequeado.com/gracias-a-tu-apoyo-seguimos-creciendo-aca-te-cuento-nuestro-impacto-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Chequeado",
+            "url": "https://chequeado.com/gracias-a-tu-apoyo-seguimos-creciendo-aca-te-cuento-nuestro-impacto-2026",
+            "titulo": "Gracias a tu apoyo, seguimos creciendo: acá te cuento nuestro impacto 2026"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Claude is refusing to do a ton of math now",
+      "fuente": "The Verge",
+      "fecha": "2026-12-23T15:13:22.000Z",
+      "categoria": "ia",
+      "resumen": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throttle them. Anthropic has blocked Claude from helping…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "STKS537_AI_MATH_7",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+            "titulo": "Claude is refusing to do a ton of math now",
+            "extracto": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throttle them. Anthropic has blocked Claude from helping…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Cómo puedes hacer crecer tu dinero desde tu celular sin ser un experto financiero?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-23T15:02:04.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La tecnología ha transformado la manera en que las personas gestionan su dinero, facilitando el acceso a distintas alternativas de ahorro e inversión. Hoy existen más herramientas y oportunidades para tomar decisiones financieras informadas y administrar mejor sus recursos.",
+      "url": "https://www.eleconomista.com.mx/empresas/puedes-crecer-dinero-celular-experto-financiero-20261223-848424.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/10/6b1b3b8f66104.jpeg",
+        "alt": "Imagen de la nota: ¿Cómo puedes hacer crecer tu dinero desde tu celular sin ser un experto financiero?",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/empresas/puedes-crecer-dinero-celular-experto-financiero-20261223-848424.html",
+            "titulo": "¿Cómo puedes hacer crecer tu dinero desde tu celular sin ser un experto financiero?",
+            "extracto": "La tecnología ha transformado la manera en que las personas gestionan su dinero, facilitando el acceso a distintas alternativas de ahorro e inversión. Hoy existen más herramientas y oportunidades para tomar decisiones financieras informadas y administrar mejor sus recursos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Argentina prohíbe juguetes chinos por riesgos para la salud infantil",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-23T14:58:44.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "A pocos días de Navidad, las familias aceleran la compra de regalos. En Argentina, muchos serán juguetes importados, cuya llegada creció exponencialmente tras la apertura comercial del presidente Javier Milei. Pero no todos son seguros, en octubre, las autoridades prohibieron…",
+      "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261223-argentina-prohibe-juguetes-chinos-por-riesgos-para-la-salud-infantil",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/526b59d8-fe2d-11f1-aa72-c96e65c7c051/w:1024/p:16x9/IMG-0859-1.jpeg",
+        "alt": "Imagen de la nota: Argentina prohíbe juguetes chinos por riesgos para la salud infantil",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261223-argentina-prohibe-juguetes-chinos-por-riesgos-para-la-salud-infantil",
+            "titulo": "Argentina prohíbe juguetes chinos por riesgos para la salud infantil",
+            "extracto": "A pocos días de Navidad, las familias aceleran la compra de regalos. En Argentina, muchos serán juguetes importados, cuya llegada creció exponencialmente tras la apertura comercial del presidente Javier Milei. Pero no todos son seguros, en octubre, las autoridades prohibieron…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rafael Correa a RFI: “Cuando se derrumbe este mamotreto, regresaré al país y podría ser asambleísta o vicepresidente\"",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-23T14:53:54.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El expresidente de Ecuador Rafael Correa, quien se encuentra autoexiliado en Bélgica, no descarta volver a su país para ocupar un puesto político. Así lo dijo en entrevista exclusiva con RFI, asegurando que \"podría ser asambleísta, vicepresidente y desde ahí dirigir la…",
+      "url": "https://www.rfi.fr/es/programas/programa-especial/20261223-rafael-correa-a-rfi-cuando-se-derrumbe-este-mamotreto-regresar%C3%A9-al-pa%C3%ADs-y-podr%C3%ADa-ser-asamble%C3%ADsta-o-vicepresidente",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/f52f8880-fedf-11f1-b00e-b345180e84f4/w:1024/p:16x9/PARA-MANU-VIGNETTE.jpg",
+        "alt": "Imagen de la nota: Rafael Correa a RFI: “Cuando se derrumbe este mamotreto, regresaré al país y podría ser asambleísta o vicepresidente\"",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/programa-especial/20261223-rafael-correa-a-rfi-cuando-se-derrumbe-este-mamotreto-regresar%C3%A9-al-pa%C3%ADs-y-podr%C3%ADa-ser-asamble%C3%ADsta-o-vicepresidente",
+            "titulo": "Rafael Correa a RFI: “Cuando se derrumbe este mamotreto, regresaré al país y podría ser asambleísta o vicepresidente\"",
+            "extracto": "El expresidente de Ecuador Rafael Correa, quien se encuentra autoexiliado en Bélgica, no descarta volver a su país para ocupar un puesto político. Así lo dijo en entrevista exclusiva con RFI, asegurando que \"podría ser asambleísta, vicepresidente y desde ahí dirigir la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Friend’s AI pendant is now $999 per month",
+      "fuente": "The Verge",
+      "fecha": "2026-12-23T14:03:21.000Z",
+      "categoria": "ia",
+      "resumen": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI companionship pendant - is setting a new bar for expensive devices. Friend has now been…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Friend-AI-pendant.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "A woman wearing the Friend AI pendant",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+            "titulo": "Friend’s AI pendant is now $999 per month",
+            "extracto": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI companionship pendant - is setting a new bar for expensive devices. Friend has now been…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bill Gates recomienda 5 libros para leer durante las vacaciones de fin de año",
+      "fuente": "El Economista",
+      "fecha": "2026-12-23T14:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El fundador de Microsoft compartió su selección de lecturas para cerrar 2026, con títulos de historia, ciencia, tecnología y ficción.",
+      "url": "https://www.eleconomista.com.mx/el-empresario/bill-gates-recomienda-5-libros-leer-vacaciones-ano-20261223-849812.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2023/12/21/66e815cc788d5.jpeg",
+        "alt": "Imagen de la nota: Bill Gates recomienda 5 libros para leer durante las vacaciones de fin de año",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/el-empresario/bill-gates-recomienda-5-libros-leer-vacaciones-ano-20261223-849812.html",
+            "titulo": "Bill Gates recomienda 5 libros para leer durante las vacaciones de fin de año",
+            "extracto": "El fundador de Microsoft compartió su selección de lecturas para cerrar 2026, con títulos de historia, ciencia, tecnología y ficción."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "En directo: Zelenski arremete contra la \"estúpida maldad\" de Rusia tras una oleada de ataques previa al alto el fuego",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-23T13:30:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente ucraniano, Volodímir Zelenski, arremetió el miércoles contra Rusia tras el lanzamiento de cerca de 30 misiles balísticos en un ataque que se prolongó durante horas dos días antes del inicio previsto de una serie de treguas por las festividades. Siga nuestra web en…",
+      "url": "https://www.france24.com/es/europa/20261223-en-directo-zelenski-arremete-contra-la-est%C3%BApida-maldad-de-rusia-tras-una-oleada-de-ataques-previa-al-alto-el-fuego",
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/tregua-de-navidad-en-ucrania-un-respiro-breve-con-expectativas-bajas/a-80289718"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/7dd5c19e-feaf-11f1-a97e-c96e65c7c051/w:1024/p:16x9/AFP-20261223-HL-DYOVKOV-3427901-v1-HighRes-UkraineKyivRussianMissileAttack23122.jpg",
+        "alt": "Imagen de la nota: En directo: Zelenski arremete contra la \"estúpida maldad\" de Rusia tras una oleada de ataques previa al alto el fuego",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
             "url": "https://www.france24.com/es/europa/20261223-en-directo-zelenski-arremete-contra-la-est%C3%BApida-maldad-de-rusia-tras-una-oleada-de-ataques-previa-al-alto-el-fuego",
             "titulo": "En directo: Zelenski arremete contra la \"estúpida maldad\" de Rusia tras una oleada de ataques previa al alto el fuego",
             "extracto": "El presidente ucraniano, Volodímir Zelenski, arremetió el miércoles contra Rusia tras el lanzamiento de cerca de 30 misiles balísticos en un ataque que se prolongó durante horas dos días antes del inicio previsto de una serie de treguas por las festividades. Siga nuestra web en…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/tregua-de-navidad-en-ucrania-un-respiro-breve-con-expectativas-bajas/a-80289718",
+            "titulo": "Tregua de Navidad en Ucrania: un respiro breve con expectativas bajas",
+            "extracto": "Un alto al fuego entre Rusia y Ucrania durante Navidad, Año Nuevo y la Natividad ortodoxa supondría tres breves pausas en los combates. Expertos explicaron a DW por qué ambos bandos necesitan este receso."
           }
         ]
       }
@@ -1236,15 +2540,23 @@
       "categoria": "mexico-mundo",
       "resumen": "De Harry el Sucio en las calles de San Francisco a El Hombre sin Nombre en el lejano Oeste o el entrenador de boxeo Frankie Dunn de Million Dollar Baby, el cine mundial pierde a uno de sus últimos grandes mitos, Clint Eastwood. El actor de mirada implacable que conquistó…",
       "url": "https://www.rfi.fr/es/cultura/20261223-muere-clint-eastwood-uno-de-los-%C3%BAltimos-grandes-mitos-del-cine-mundial",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261223-adi%C3%B3s-a-una-de-las-leyendas-de-hollywood-falleci%C3%B3-clint-eastwood-a-los-96-a%C3%B1os"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cqwyy90ddew4o"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.rfi.fr/media/display/20437130-fea4-11f1-bbb4-b345180e84f4/w:1024/p:16x9/2026-12-23T045545Z-1147562721-RC2GDPAUTGLM-RTRMADP-3-PEOPLE-CLINT-EASTWOOD.jpg",
-        "alt": "Imagen de la nota: Muere Clint Eastwood, uno de los últimos grandes mitos del cine mundial",
-        "credito": "RFI Español"
+        "url": "https://s.france24.com/media/display/bf6144d8-ff10-11f1-80dd-216aed18483f/w:1024/p:16x9/ES-20261223-101244-101503-CS.jpg",
+        "alt": "Imagen de la nota: Adiós a una de las leyendas de Hollywood: falleció Clint Eastwood a los 96 años",
+        "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1255,6 +2567,68 @@
             "url": "https://www.rfi.fr/es/cultura/20261223-muere-clint-eastwood-uno-de-los-%C3%BAltimos-grandes-mitos-del-cine-mundial",
             "titulo": "Muere Clint Eastwood, uno de los últimos grandes mitos del cine mundial",
             "extracto": "De Harry el Sucio en las calles de San Francisco a El Hombre sin Nombre en el lejano Oeste o el entrenador de boxeo Frankie Dunn de Million Dollar Baby, el cine mundial pierde a uno de sus últimos grandes mitos, Clint Eastwood. El actor de mirada implacable que conquistó…"
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261223-adi%C3%B3s-a-una-de-las-leyendas-de-hollywood-falleci%C3%B3-clint-eastwood-a-los-96-a%C3%B1os",
+            "titulo": "Adiós a una de las leyendas de Hollywood: falleció Clint Eastwood a los 96 años",
+            "extracto": "El actor y director estadounidense Clint Eastwood, ganador de cuatro premios Oscar de la Academia como realizador, murió el 22 de diciembre a los 96 años, según confirmó al diario estadounidense 'New York Times' la vocera de su familia, Susie Arons. Hacemos un repaso de su…"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqwyy90ddew4o",
+            "titulo": "\"Million Dollar Baby\" y otras 5 películas emblemáticas de Clint Eastwood",
+            "extracto": "La desaparecida estrella no solo demostró ser un actor polifacético y versátil, sino también un director singular."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Moonshot Kimi 3.2 Flash",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-23T06:27:34.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart Comments URL: https://news.ycombinator.com/item?id=51019176 Points: 457 # Comments: 148",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+            "titulo": "Moonshot Kimi 3.2 Flash",
+            "extracto": "Article URL: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart Comments URL: https://news.ycombinator.com/item?id=51019176 Points: 457 # Comments: 148"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Animating worlds",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-23T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "url": "https://openai.com/index/animating-worlds",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "OpenAI News",
+            "url": "https://openai.com/index/animating-worlds",
+            "titulo": "Animating worlds",
+            "extracto": "A deeper preview of how artists can use AI to create and refine fully editable animations."
           }
         ]
       }
