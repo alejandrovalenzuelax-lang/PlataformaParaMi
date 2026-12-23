@@ -1,6 +1,215 @@
 {
   "noticias": [
     {
+      "titulo": "El amor (y las deudas) de Clint Eastwood con México",
+      "fuente": "El País México",
+      "fecha": "2026-12-23T05:06:27.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El arquetipo de antihéroe con el que cimentó su carrera, tanto de actor como de director, siempre fue más parecido a un bandolero como Pancho Villa que a un santurrón como Gary Cooper",
+      "url": "https://elpais.com/mexico/2026-12-23/el-amor-y-las-deudas-de-clint-eastwood-con-mexico.html",
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/el-gigante-de-hollywood-clint-eastwood-muere-a-los-96-a%C3%B1os/a-80282741"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/cultura/20261223-casi-un-siglo-de-cine-el-actor-y-director-clint-eastwood-muere-a-los-96-a%C3%B1os-informa-el-new-york-times"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cmvggd29wee7o"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/1d88bda0-fe73-11f1-81e9-93f4f5b28d02/w:1024/p:16x9/AP20149804255157.jpg",
+        "alt": "Imagen de la nota: Casi un siglo de cine: el actor y director Clint Eastwood muere a los 96 años",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-23/el-amor-y-las-deudas-de-clint-eastwood-con-mexico.html",
+            "titulo": "El amor (y las deudas) de Clint Eastwood con México",
+            "extracto": "El arquetipo de antihéroe con el que cimentó su carrera, tanto de actor como de director, siempre fue más parecido a un bandolero como Pancho Villa que a un santurrón como Gary Cooper"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/el-gigante-de-hollywood-clint-eastwood-muere-a-los-96-a%C3%B1os/a-80282741",
+            "titulo": "El gigante de Hollywood, Clint Eastwood, muere a los 96 años",
+            "extracto": "El ganador de cuatro premios Oscar, recordado por cientos de películas, murió en su residencia en California."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/cultura/20261223-casi-un-siglo-de-cine-el-actor-y-director-clint-eastwood-muere-a-los-96-a%C3%B1os-informa-el-new-york-times",
+            "titulo": "Casi un siglo de cine: el actor y director Clint Eastwood muere a los 96 años",
+            "extracto": "Fuentes familiares confirmaron el deceso del intérprete de películas como 'Harry el Sucio' y estrella de los llamados 'western spaghetti' de los años 60, quien ganó el Oscar de la Academia como realizador por 'Lo Imperdonable' y 'Million-Dollar Baby'. Eastwood pasará a la…"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cmvggd29wee7o",
+            "titulo": "Muere a los 96 años el icónico actor y director Clint Eastwood, legendario \"hombre duro\" de Hollywood",
+            "extracto": "La trayectoria de Eastwood abarcó siete décadas, desde su primer papel acreditado en 1955 hasta su labor como director e intérprete en películas realizadas ya pasados los 90 años."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Autoridades detienen a 27 por presunta extorsión y halconeo",
+      "fuente": "El Economista",
+      "fecha": "2026-12-23T05:02:58.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Secretaría de Seguridad del Estado de México informó que incendio no dejó personas lesionadas ni registró enfrentamiento armado.",
+      "url": "https://www.eleconomista.com.mx/politica/autoridades-detienen-27-presunta-extorsion-halconeo-20261222-850374.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2b559fd7fff.jpeg",
+        "alt": "Imagen de la nota: Autoridades detienen a 27 por presunta extorsión y halconeo",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/politica/autoridades-detienen-27-presunta-extorsion-halconeo-20261222-850374.html",
+            "titulo": "Autoridades detienen a 27 por presunta extorsión y halconeo",
+            "extracto": "Secretaría de Seguridad del Estado de México informó que incendio no dejó personas lesionadas ni registró enfrentamiento armado."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El Niño pone a prueba la seguridad hídrica, alimentaria y energética de AL",
+      "fuente": "El Economista",
+      "fecha": "2026-12-23T04:46:38.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las alteraciones en los patrones de precipitación amenazan la producción agrícola, la generación hidroeléctrica y el abastecimiento de agua. En México, organismos científicos advierten sobre mayores riesgos de sequía, incendios y calor extremo durante la primavera de 2027.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/nino-pone-prueba-seguridad-hidrica-alimentaria-energetica-20261222-850369.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/07/23/68808163ede5a.jpeg",
+        "alt": "Imagen de la nota: El Niño pone a prueba la seguridad hídrica, alimentaria y energética de AL",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/arteseideas/nino-pone-prueba-seguridad-hidrica-alimentaria-energetica-20261222-850369.html",
+            "titulo": "El Niño pone a prueba la seguridad hídrica, alimentaria y energética de AL",
+            "extracto": "Las alteraciones en los patrones de precipitación amenazan la producción agrícola, la generación hidroeléctrica y el abastecimiento de agua. En México, organismos científicos advierten sobre mayores riesgos de sequía, incendios y calor extremo durante la primavera de 2027."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Centro Cultural de España destaca por su actividad artística y cultural durante 2026",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T03:24:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El CCEMx fortaleció la cooperación cultural entre España y México a través de una programación que impulsó la creación artística contemporánea.",
+      "url": "https://www.excelsior.com.mx/cultura/centro-cultural-espana-destaca-por-actividad-artistica-y-cultural-2026",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2b3d695e92e.jpeg",
+        "alt": "Imagen de la nota: Centro Cultural de España destaca por su actividad artística y cultural durante 2026",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/cultura/centro-cultural-espana-destaca-por-actividad-artistica-y-cultural-2026",
+            "titulo": "Centro Cultural de España destaca por su actividad artística y cultural durante 2026",
+            "extracto": "El CCEMx fortaleció la cooperación cultural entre España y México a través de una programación que impulsó la creación artística contemporánea."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México se congela antes de Nochebuena: ¿Qué estados tendrán temperaturas de hasta a -15 grados?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-23T02:03:41.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Conagua prevé temperaturas de hasta -15 grados en zonas serranas de cuatro estados durante la madrugada del 24 de diciembre.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/mexico-se-congela-antes-de-nochebuena-que-estados-tendran-temperaturas-de-hasta-a-15-grados",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/3GyZN-6bWyXNvEJzO1_rHBq-81U=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/TQGU6NO63NGHLKYJKCCX24HT3A.jpg",
+        "alt": "La masa de aire polar asociada al frente frío provocará un ambiente gélido en distintas regiones de México.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/mexico-se-congela-antes-de-nochebuena-que-estados-tendran-temperaturas-de-hasta-a-15-grados",
+            "titulo": "México se congela antes de Nochebuena: ¿Qué estados tendrán temperaturas de hasta a -15 grados?",
+            "extracto": "Conagua prevé temperaturas de hasta -15 grados en zonas serranas de cuatro estados durante la madrugada del 24 de diciembre."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México y EU colaboraron en 20 investigaciones y 80 operativos; Seguridad destaca caída del Chapo Isidro, Ryan Wedding y líder de la Mara",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-23T02:00:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México y EU colaboraron en 20 investigaciones y 80 operativos; Seguridad destaca caída del Chapo Isidro, Ryan Wedding y líder de la Mara",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-y-eu-colaboraron-en-20-investigaciones-y-80-operativos-seguridad-destaca-caida-del-chapo-isidro-ryan-wedding-y-lider-de-la-mara",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/ATFCZCFF3NCSBKCUJ6GSTPIW3I.jpg?auth=91375627f106ab2357174a13fc2d76147cfb5279b8a455dfe734e93b404bc9f6&smart=true&width=500",
+        "alt": "Traslado del \"Chapo Isidro\" a CDMX tras su detención en Sinaloa. Foto: Defensa",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-y-eu-colaboraron-en-20-investigaciones-y-80-operativos-seguridad-destaca-caida-del-chapo-isidro-ryan-wedding-y-lider-de-la-mara",
+            "titulo": "México y EU colaboraron en 20 investigaciones y 80 operativos; Seguridad destaca caída del Chapo Isidro, Ryan Wedding y líder de la Mara"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Delfina Gómez cierra 2026 con 67.5% de aprobación ciudadana en el Edoméx",
       "fuente": "El Economista",
       "fecha": "2026-12-22T21:43:18.000Z",
@@ -654,9 +863,9 @@
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2afb5ec325a.jpeg",
-        "alt": "Imagen de la nota: A proceso, Erika María 'N', por feminicidio de Carolina Flores en Polanco",
-        "credito": "Excélsior"
+        "url": "https://imagenes.elpais.com/resizer/v2/JFGY5ONSX5B53BSHLMZXBEEPTA.jpeg?auth=7780204274e1c0d972f82455e7eb0f8f7e5ce3ac626eab8224e46da63b1e034b",
+        "alt": "Érika Herrera",
+        "credito": "El País México"
       },
       "contraste": {
         "se_sabe": [],
@@ -1081,6 +1290,271 @@
       }
     },
     {
+      "titulo": "Afganistán denuncia muerte de ocho personas en ataques de Pakistán",
+      "fuente": "DW Español",
+      "fecha": "2026-12-23T05:08:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Según el gobierno talibán, en los ataques registrados en la provincia de Paktika unos 20 civiles resultaron heridos.",
+      "url": "https://www.dw.com/es/afganist%C3%A1n-denuncia-muerte-de-ocho-personas-en-ataques-de-pakist%C3%A1n/a-80283044",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/78275200_6.jpg",
+        "alt": "Un miembro de las fuerzas de seguridad afganas inspecciona el lugar donde explotó un auto bomba en el distrito de Shinwar, en la provincia de Nangarhar, Afganistán. (Archivo)",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/afganist%C3%A1n-denuncia-muerte-de-ocho-personas-en-ataques-de-pakist%C3%A1n/a-80283044",
+            "titulo": "Afganistán denuncia muerte de ocho personas en ataques de Pakistán",
+            "extracto": "Según el gobierno talibán, en los ataques registrados en la provincia de Paktika unos 20 civiles resultaron heridos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tribunal electoral frena reglas del IECM sobre diputación migrante y candidaturas",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T04:41:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El TECM ordenó modificar lineamientos del IECM sobre origen partidario, candidaturas comunes y diputación migrante rumbo al proceso electoral 2027.",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/tecm-revoca-lineamientos-iecm-proceso-electoral-2027-cdmx",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2b50f2ab014.jpeg",
+        "alt": "Imagen de la nota: Tribunal electoral frena reglas del IECM sobre diputación migrante y candidaturas",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/tecm-revoca-lineamientos-iecm-proceso-electoral-2027-cdmx",
+            "titulo": "Tribunal electoral frena reglas del IECM sobre diputación migrante y candidaturas",
+            "extracto": "El TECM ordenó modificar lineamientos del IECM sobre origen partidario, candidaturas comunes y diputación migrante rumbo al proceso electoral 2027."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Greg Bovino plantea deportar a 100 millones de personas de EU, incluidos naturalizados",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T04:31:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Audios revelados por The New Republic muestran a Gregg Bovino hablando de 100 millones de deportaciones y 80 millones de indocumentados sin sustento oficial.",
+      "url": "https://www.excelsior.com.mx/internacional/gregg-bovino-100-millones-deportaciones-new-republic-eu",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/01/29/697b07c5a9580.jpeg",
+        "alt": "Imagen de la nota: Greg Bovino plantea deportar a 100 millones de personas de EU, incluidos naturalizados",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/gregg-bovino-100-millones-deportaciones-new-republic-eu",
+            "titulo": "Greg Bovino plantea deportar a 100 millones de personas de EU, incluidos naturalizados",
+            "extracto": "Audios revelados por The New Republic muestran a Gregg Bovino hablando de 100 millones de deportaciones y 80 millones de indocumentados sin sustento oficial."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "San Quintín contará con Medicina y más de mil 650 mdp en obras a partir de 2027",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-23T04:28:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Formarán médicos locales en San Quintín para atender a su comunidad",
+      "url": "https://www.excelsior.com.mx/nacional/san-quintin-contara-con-medicina-y-mas-mil-650-mdp-obras-partir-2027",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2b4d8320dfc.jpeg",
+        "alt": "Imagen de la nota: San Quintín contará con Medicina y más de mil 650 mdp en obras a partir de 2027",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/san-quintin-contara-con-medicina-y-mas-mil-650-mdp-obras-partir-2027",
+            "titulo": "San Quintín contará con Medicina y más de mil 650 mdp en obras a partir de 2027",
+            "extracto": "Formarán médicos locales en San Quintín para atender a su comunidad"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Inflación, IA y deuda, retos para bancos centrales",
+      "fuente": "El Economista",
+      "fecha": "2026-12-23T04:02:11.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Se estima que el gasto de las mayores empresas tecnológicas alcanzará 3.3% del PIB de Estados Unidos en el 2027.",
+      "url": "https://www.eleconomista.com.mx/economia/inflacion-ia-deuda-retos-bancos-centrales-20261222-850349.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/13/6b1f7b067d017.jpeg",
+        "alt": "Imagen de la nota: Inflación, IA y deuda, retos para bancos centrales",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/economia/inflacion-ia-deuda-retos-bancos-centrales-20261222-850349.html",
+            "titulo": "Inflación, IA y deuda, retos para bancos centrales",
+            "extracto": "Se estima que el gasto de las mayores empresas tecnológicas alcanzará 3.3% del PIB de Estados Unidos en el 2027."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Haití: más de 30.000 personas huyen de Carrefour por la violencia de las pandillas",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-23T02:43:42.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Miles de familias huyen de Carrefour, a las afueras de Puerto Príncipe, ante los violentos enfrentamientos entre pandillas y fuerzas de seguridad en Haití. Según la ONU, más de 30.000 personas han abandonado la zona por mar o por caminos de montaña. La escalada de violencia, en…",
+      "url": "https://www.france24.com/es/video/20261223-hait%C3%AD-m%C3%A1s-de-30-000-personas-huyen-de-carrefour-por-la-violencia-de-las-pandillas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/344ee30c-fe78-11f1-8609-216aed18483f/w:1024/p:16x9/ES-20261222-180602-180734-CS.jpg",
+        "alt": "Imagen de la nota: Haití: más de 30.000 personas huyen de Carrefour por la violencia de las pandillas",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261223-hait%C3%AD-m%C3%A1s-de-30-000-personas-huyen-de-carrefour-por-la-violencia-de-las-pandillas",
+            "titulo": "Haití: más de 30.000 personas huyen de Carrefour por la violencia de las pandillas",
+            "extracto": "Miles de familias huyen de Carrefour, a las afueras de Puerto Príncipe, ante los violentos enfrentamientos entre pandillas y fuerzas de seguridad en Haití. Según la ONU, más de 30.000 personas han abandonado la zona por mar o por caminos de montaña. La escalada de violencia, en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rusia ataca Kiev con misiles balísticos y bombardea Zaporiyia",
+      "fuente": "DW Español",
+      "fecha": "2026-12-23T01:14:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente Volodímir Zelenski denunció que el Kremlin quiere destruir todos los puentes y \"dividir Zaporiyia en dos\".",
+      "url": "https://www.dw.com/es/rusia-ataca-kiev-con-misiles-bal%C3%ADsticos-y-bombardea-zaporiyia/a-80282699",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80199889_6.jpg",
+        "alt": "En esta foto proporcionada por el Servicio de Emergencias de Ucrania, los bomberos trabajan entre los escombros de una casa dañada por un ataque aéreo ruso en la región de Kiev, Ucrania. (Archivo:…",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/rusia-ataca-kiev-con-misiles-bal%C3%ADsticos-y-bombardea-zaporiyia/a-80282699",
+            "titulo": "Rusia ataca Kiev con misiles balísticos y bombardea Zaporiyia",
+            "extracto": "El presidente Volodímir Zelenski denunció que el Kremlin quiere destruir todos los puentes y \"dividir Zaporiyia en dos\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-23T00:28:03.000Z",
+      "categoria": "ia",
+      "resumen": "On December 8, the page said: > What sets us apart is we do not train large language models (LLMs) ourselves, so customers never need to worry that their data is used to train LLMs. https://web.archive.org/web/20261208220914/https://www.cloud... By December 15 (the next…",
+      "url": "https://news.ycombinator.com/item?id=51016411",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://news.ycombinator.com/item?id=51016411",
+            "titulo": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+            "extracto": "On December 8, the page said: > What sets us apart is we do not train large language models (LLMs) ourselves, so customers never need to worry that their data is used to train LLMs. https://web.archive.org/web/20261208220914/https://www.cloud... By December 15 (the next…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "4 claves para entender la creciente tensión entre EE.UU. y Cuba mientras Washington realiza ejercicios militares cerca de la isla",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-22T23:49:28.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las reiteradas amenazas de Trump hacia el gobierno de Díaz-Canel en la isla vuelven a captar la atención mundial. ¿Cómo se explica la escalada de tensión entre los países vecinos?",
+      "url": "https://www.bbc.com/mundo/articles/cm0llw9yl1zyo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/46ce/live/5dd45750-fe4d-11f1-a920-f130f17cd0c3.jpg",
+        "alt": "Imagen de la nota: 4 claves para entender la creciente tensión entre EE.UU. y Cuba mientras Washington realiza ejercicios militares cerca de la isla",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm0llw9yl1zyo",
+            "titulo": "4 claves para entender la creciente tensión entre EE.UU. y Cuba mientras Washington realiza ejercicios militares cerca de la isla",
+            "extracto": "Las reiteradas amenazas de Trump hacia el gobierno de Díaz-Canel en la isla vuelven a captar la atención mundial. ¿Cómo se explica la escalada de tensión entre los países vecinos?"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Adrián de la Garza se registra como precandidato del PRI a gubernatura de NL",
       "fuente": "Excélsior",
       "fecha": "2026-12-22T22:58:10.000Z",
@@ -1202,7 +1676,12 @@
       "categoria": "mexico-mundo",
       "resumen": "Las autoridades advierten de que \"es posible que haya más víctimas mortales\" a medida que avanzan las labores de rescate. Se trata del segundo gran deslizamiento de tierra en dos semanas en Perú, que ha sido castigada por el fenómeno meteorológico de El Niño.",
       "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261222-el-ni%C3%B1o-castiga-a-per%C3%BA-un-nuevo-alud-causa-23-muertos-entre-ellos-cinco-ni%C3%B1os",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/c9e88vzlk72go"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.france24.com/media/display/e3909246-fe43-11f1-b1cb-93f4f5b28d02/w:1024/p:16x9/7e9c558d40fbb3be10b865f8f0640ed4a1fdcf59.jpg",
@@ -1210,7 +1689,6 @@
         "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1221,6 +1699,12 @@
             "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261222-el-ni%C3%B1o-castiga-a-per%C3%BA-un-nuevo-alud-causa-23-muertos-entre-ellos-cinco-ni%C3%B1os",
             "titulo": "El Niño castiga a Perú: un nuevo alud causa 23 muertos, entre ellos cinco niños",
             "extracto": "Las autoridades advierten de que \"es posible que haya más víctimas mortales\" a medida que avanzan las labores de rescate. Se trata del segundo gran deslizamiento de tierra en dos semanas en Perú, que ha sido castigada por el fenómeno meteorológico de El Niño."
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c9e88vzlk72go",
+            "titulo": "Al menos 48 muertos en Perú por dos deslizamientos de tierra en 5 días tras fuertes lluvias vinculadas con El Niño",
+            "extracto": "Solo hubo cinco días de diferencia entre los dos desplazamientos y el país se encuentra en estado de emergencia."
           }
         ]
       }
@@ -1249,7 +1733,7 @@
           {
             "fuente": "El Financiero (Nacional)",
             "url": "https://www.elfinanciero.com.mx/nacional/2026/12/22/fgr-obtiene-penas-de-hasta-384-anos-para-los-petriciolet-banda-que-secuestro-a-fernando-marti",
-            "titulo": "FGR obtiene penas de hasta 384 años para Los Petriciolet, banda que secuestró a Fernando Martí",
+            "titulo": "FGR obtiene penas de hasta 384 años para Los Petriciolet, la banda detrás del secuestro de Fernando Martí",
             "extracto": "La FGR obtuvo sentencias de hasta 384 años de prisión contra tres integrantes de Los Petriciolet, banda acusada del secuestro y asesinato de Fernando Martí, hijo del empresario Alejandro Martí, en 2008."
           }
         ]
@@ -1266,7 +1750,7 @@
       "relevancia": 5,
       "imagen": {
         "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d3d2/live/ee85bb30-fe26-11f1-857b-116d6e26972c.jpg",
-        "alt": "Imagen de la nota: Al menos 48 muertos por dos deslizamientos de tierra en menos de una semana tras fuertes lluvias en Perú",
+        "alt": "Imagen de la nota: Al menos 48 muertos en Perú por dos deslizamientos de tierra en 5 días tras fuertes lluvias vinculadas con El Niño",
         "credito": "BBC News Mundo"
       },
       "contraste": {
@@ -1279,7 +1763,7 @@
           {
             "fuente": "BBC News Mundo",
             "url": "https://www.bbc.com/mundo/articles/c9e88vzlk72go",
-            "titulo": "Al menos 48 muertos por dos deslizamientos de tierra en menos de una semana tras fuertes lluvias en Perú",
+            "titulo": "Al menos 48 muertos en Perú por dos deslizamientos de tierra en 5 días tras fuertes lluvias vinculadas con El Niño",
             "extracto": "Solo hubo cinco días de diferencia entre los dos desplazamientos y el país se encuentra en estado de emergencia."
           }
         ]
@@ -1391,6 +1875,31 @@
             "url": "https://www.france24.com/es/video/20261222-informe-desde-roma-aumentan-las-llegadas-de-migrantes-a-italia-por-la-ruta-del-mediterr%C3%A1neo",
             "titulo": "Informe desde Roma: aumentan las llegadas de migrantes a Italia por la ruta del Mediterráneo",
             "extracto": "Más de 900 migrantes han llegado a Italia por la ruta del Mediterráneo central desde el 17 de diciembre, según cifras oficiales. El aumento coincide con un incremento de las salidas desde Libia, donde se producen importantes movimientos políticos y militares. Mientras continúan…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "OpenRouter Introduces \"Verified ZDR\"",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-22T20:33:31.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://openrouter.ai/blog/announcements/verified-zdr/ Comments URL: https://news.ycombinator.com/item?id=51012951 Points: 422 # Comments: 190",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://openrouter.ai/blog/announcements/verified-zdr",
+            "titulo": "OpenRouter Introduces \"Verified ZDR\"",
+            "extracto": "Article URL: https://openrouter.ai/blog/announcements/verified-zdr/ Comments URL: https://news.ycombinator.com/item?id=51012951 Points: 422 # Comments: 190"
           }
         ]
       }
@@ -1607,7 +2116,12 @@
       "categoria": "mexico-mundo",
       "resumen": "El neurocirujano Leopoldo Luque, de 45 años, que en aquel momento era el médico de confianza de Maradona, ha sido condenado a diez años de prisión e inhabilitación. La psiquiatra Agustina Cosachov, de 41 años, a nueve años de prisión e inhabilitación, y la coordinadora médica…",
       "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261222-juicio-maradona-diez-nueve-y-ocho-a%C3%B1os-de-prisi%C3%B3n-para-los-principales-acusados",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261223-condenan-a-seis-miembros-del-equipo-m%C3%A9dico-de-maradona-a-penas-de-entre-3-y-10-a%C3%B1os-de-prisi%C3%B3n"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.rfi.fr/media/display/5bc48f80-fe1f-11f1-927f-c96e65c7c051/w:1024/p:16x9/2026-12-22T154057Z-78687951-UP1EMCM17K7MJ-RTRMADP-3-ARGENTINA-MARADONA-COURT.jpg",
@@ -1615,7 +2129,6 @@
         "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1626,6 +2139,12 @@
             "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261222-juicio-maradona-diez-nueve-y-ocho-a%C3%B1os-de-prisi%C3%B3n-para-los-principales-acusados",
             "titulo": "Juicio Maradona: diez, nueve y ocho años de prisión para los tres principales acusados",
             "extracto": "El neurocirujano Leopoldo Luque, de 45 años, que en aquel momento era el médico de confianza de Maradona, ha sido condenado a diez años de prisión e inhabilitación. La psiquiatra Agustina Cosachov, de 41 años, a nueve años de prisión e inhabilitación, y la coordinadora médica…"
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261223-condenan-a-seis-miembros-del-equipo-m%C3%A9dico-de-maradona-a-penas-de-entre-3-y-10-a%C3%B1os-de-prisi%C3%B3n",
+            "titulo": "Condenan a seis miembros del equipo médico de Maradona a penas de entre 3 y 10 años de prisión",
+            "extracto": "Seis integrantes del equipo médico que atendió a Diego Maradona antes de su muerte fueron condenados a penas de entre 3 y 10 años de prisión. El neurocirujano Leopoldo Luque recibió la sentencia más severa. Aunque los aficionados celebraron el fallo, algunos consideran…"
           }
         ]
       }
@@ -1680,7 +2199,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://mistral.ai/news/mistral-discovery",
             "titulo": "Mistral Discovery: Frontier AI in the hands of scientists",
-            "extracto": "Article URL: https://mistral.ai/news/mistral-discovery/ Comments URL: https://news.ycombinator.com/item?id=51008586 Points: 1154 # Comments: 234"
+            "extracto": "Article URL: https://mistral.ai/news/mistral-discovery/ Comments URL: https://news.ycombinator.com/item?id=51008586 Points: 1415 # Comments: 275"
           }
         ]
       }
@@ -1730,13 +2249,17 @@
         {
           "fuente": "France 24 Español",
           "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261222-en-directo-gadi-eisenkot-vive-su-primer-cara-a-cara-con-donald-trump-ir%C3%A1n-ser%C3%A1-el-tema-central"
+        },
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/dem%C3%B3cratas-convocan-a-hegseth-para-responder-sobre-guerra-contra-ir%C3%A1n/a-80282973"
         }
       ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.france24.com/media/display/ecc987e4-fe59-11f1-9ece-93f4f5b28d02/w:1024/p:16x9/AP26356796414515.jpg",
-        "alt": "Imagen de la nota: En directo: Gadi Eisenkot vive su primer cara a cara con Donald Trump; Irán será el tema central",
-        "credito": "France 24 Español"
+        "url": "https://static.dw.com/image/80276234_6.jpg",
+        "alt": "El presidente Donald Trump (izq.) habla, mientras el secretario Pete Hegseth lo observa seriamente, (Archivo: 11.09.2026)",
+        "credito": "DW Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -1761,6 +2284,12 @@
             "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261222-en-directo-gadi-eisenkot-vive-su-primer-cara-a-cara-con-donald-trump-ir%C3%A1n-ser%C3%A1-el-tema-central",
             "titulo": "En directo: Gadi Eisenkot vive su primer cara a cara con Donald Trump; Irán será el tema central",
             "extracto": "El exjefe militar es el único primer ministro israelí diferente a Benjamin Netanyahu con el que se Trump se ha reunido a lo largo de sus dos mandatos, luego de una larga relación que ha incluido dos operaciones militares conjuntas contra Irán llevadas a cabo, una de ellas…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/dem%C3%B3cratas-convocan-a-hegseth-para-responder-sobre-guerra-contra-ir%C3%A1n/a-80282973",
+            "titulo": "Demócratas convocan a Hegseth para responder sobre guerra contra Irán",
+            "extracto": "\"La administración Trump debe ofrecer respuestas al Congreso y al pueblo estadounidense sobre la costosa guerra contra Irán\", dijo Jack Reed."
           }
         ]
       }
@@ -2356,13 +2885,17 @@
         {
           "fuente": "BBC News Mundo",
           "url": "https://www.bbc.com/mundo/articles/cm7556r1p36qo"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261223-informe-desde-santiago-fiscal%C3%ADa-cita-a-anglo-american-por-contaminaci%C3%B3n-en-el-r%C3%ADo-mapocho"
         }
       ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.rfi.fr/media/display/75b7e84e-fdeb-11f1-9577-216aed18483f/w:1024/p:16x9/AP26355558391493.jpg",
-        "alt": "Imagen de la nota: Chile: “Anglo American se ha convertido en un asesino de la vida”, denuncian manifestantes en Santiago",
-        "credito": "RFI Español"
+        "url": "https://s.france24.com/media/display/46a9d8d4-fe7a-11f1-a25e-c96e65c7c051/w:1024/p:16x9/ES-20261222-191010-191200-CS.jpg",
+        "alt": "Imagen de la nota: Informe desde Santiago: Fiscalía cita a Anglo American por contaminación en el Río Mapocho",
+        "credito": "France 24 Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -2381,6 +2914,12 @@
             "url": "https://www.bbc.com/mundo/articles/cm7556r1p36qo",
             "titulo": "Anglo American: dónde opera en América Latina la minera que contaminó el principal río de Santiago de Chile y cuál es su historial de accidentes",
             "extracto": "De los 20 yacimientos que explota en todo el mundo, en los que trabajan unas 35.500 personas, nueve están ubicados en América Latina."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261223-informe-desde-santiago-fiscal%C3%ADa-cita-a-anglo-american-por-contaminaci%C3%B3n-en-el-r%C3%ADo-mapocho",
+            "titulo": "Informe desde Santiago: Fiscalía cita a Anglo American por contaminación en el Río Mapocho",
+            "extracto": "La minera británica Anglo American enfrenta acciones legales en Chile por presuntos vertidos contaminantes desde su operación Los Bronces hacia cauces que desembocan en el río Mapocho, en Santiago. Las autoridades investigan la presencia de sustancias como hierro, manganeso y…"
           }
         ]
       }
