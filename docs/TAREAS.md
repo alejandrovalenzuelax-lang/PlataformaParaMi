@@ -306,7 +306,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado por materia:**
   - `FP26`: en revisión (gemini)
   - `FP27`: en revisión (gemini)
-  - `FP25`: pendiente
+  - `FP25`: en revisión (gemini)
   - `FO19`: pendiente
   - `FA05`: pendiente
   - `FO18`: pendiente

@@ -2,7 +2,7 @@
 titulo: "Pruebas de software: Vitest, Playwright y TDD"
 materia: FP25
 orden: 6
-duracion_min: 22
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -63,6 +63,121 @@ Por ejemplo, antes de implementar el cálculo de progreso de opciones exploradas
   Una prueba E2E que solo comprueba «la página devolvió HTTP 200» apenas valida la superficie. Las pruebas valiosas verifican comportamientos reales: que el editor web ejecute código dentro del `iframe` aislado y que `parent.document` lance error de seguridad.
 </Cuidado>
 
+## Técnicas sistemáticas para diseñar casos de prueba
+
+En la lección 5 cerraste el flujo de construcción con Git y PRs; ahora necesitas que cada PR demuestre con evidencia que no rompió nada. Escribir pruebas "al azar" deja huecos justo donde ocurren los bugs reales. Dos técnicas clásicas de **caja negra** te garantizan buena cobertura con pocos casos:
+
+- **Partición de equivalencia:** divide las entradas posibles en grupos que deberían comportarse igual (por ejemplo, para una calificación `0..100`: negativos inválidos `< 0`, válidos `0..100`, y mayores inválidos `> 100`). Basta probar un representante de cada grupo.
+- **Análisis de valores límite (*Boundary Value Analysis*):** la gran mayoría de los errores de programación (`<` en vez de `<=`, índices fuera de rango) ocurren justo en las fronteras. Para el rango `0..100`, los casos obligatorios son `-1`, `0`, `1`, `99`, `100` y `101`.
+
+### Estructura AAA y pruebas deterministas
+
+Toda buena prueba unitaria sigue tres bloques limpios llamados **AAA**:
+1. **Arrange (Preparar):** creas los datos de entrada.
+2. **Act (Actuar):** llamas a la función bajo prueba.
+3. **Assert (Afirmar):** compruebas el resultado exacto esperado.
+
+Además, una prueba debe ser **determinista**: si falla hoy, debe fallar siempre; si depende de la fecha actual (`new Date()`), de `Math.random()` o de una API externa en vivo, se vuelve intermitente (*flaky*) y el equipo deja de confiar en la suite.
+
+### Errores comunes al escribir pruebas
+
+- **Probar detalles internos de implementación en vez del comportamiento:** si tu prueba revisa el nombre de una variable privada en lugar de la salida observable, cada refactor limpio rompe pruebas sin que exista ningún bug.
+- **Dejar aserciones vacías o demasiado laxas:** `expect(resultado).toBeDefined()` pasa incluso si la función devolvió `NaN` o un objeto vacío `{}`.
+- **Abusar de pruebas E2E lentas para lógica matemática:** si pruebas 30 combinaciones de una calculadora levantando Chromium 30 veces, la CI tarda minutos en vez de 50 milisegundos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: aplicar valores límite y AAA en Vitest
+
+Queremos probar una función `porcentajeAvance(completadas: number, total: number): number` que devuelve un entero entre `0` y `100` (y `0` si `total <= 0`):
+
+1. **Identificamos particiones y fronteras:** `total = 0` (evitar división por cero), `completadas = 0` (0%), valor intermedio (`3 de 4` = 75%), `completadas = total` (100%), y desbordes (`completadas > total` acotado a 100, `completadas < 0` acotado a 0).
+2. **Escribimos las pruebas con AAA:**
+   ```ts
+   import { describe, it, expect } from 'vitest';
+
+   describe('porcentajeAvance', () => {
+     it('devuelve 0 cuando total es 0 sin producir NaN', () => {
+       expect(porcentajeAvance(0, 0)).toBe(0);
+     });
+     it('calcula 75% para 3 de 4 lecciones', () => {
+       expect(porcentajeAvance(3, 4)).toBe(75);
+     });
+     it('acota resultados fuera de rango entre 0 y 100', () => {
+       expect(porcentajeAvance(-2, 5)).toBe(0);
+       expect(porcentajeAvance(8, 5)).toBe(100);
+     });
+   });
+   ```
+
+### Ejemplo 2: ciclo completo TDD (Rojo → Verde → Refactor)
+
+Necesitamos una función `esContrasenaFuerte(clave: string): boolean` que exija al menos 12 caracteres y al menos un dígito:
+
+1. **Rojo:** escribimos primero la prueba esperando `esContrasenaFuerte('abc123') === false` y `esContrasenaFuerte('cuaderno2026!') === true`. Corremos `vitest` y falla porque la función aún no existe.
+2. **Verde:** implementamos la versión mínima:
+   ```ts
+   export function esContrasenaFuerte(clave: string): boolean {
+     return clave.length >= 12 && /\d/.test(clave);
+   }
+   ```
+   Corremos `vitest`: pasa en verde.
+3. **Refactor:** añadimos casos límite (cadena vacía `""`, exactamente 11 caracteres con dígito, exactamente 12 caracteres sin dígito, exactamente 12 caracteres con dígito) y confirmamos que todas las pruebas siguen verdes.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Diseña casos de valores límite para un rango de edad"
+  pista="Incluye justo debajo del mínimo, el mínimo exacto, un valor interior, el máximo exacto y justo encima del máximo."
+  solucion="Valores límite obligatorios para [18, 65]: 17 (inválido), 18 (válido), 19 (válido), 64 (válido), 65 (válido), 66 (inválido), más casos especiales como 0 o negativos (-1)."
+>
+  Un formulario acepta edades enteras de `18` a `65` años (ambos inclusive). Lista el conjunto mínimo de valores límite que debes probar para detectar errores de `<` frente a `<=`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ubica cada prueba en la pirámide"
+  pista="Pregunta: ¿prueba una función pura (unitaria), contratos/compilación (integración) o el navegador real (E2E)?"
+  solucion="a) Unitaria (Vitest). b) E2E (Playwright). c) Integración/contratos (astro check + Zod). d) E2E (Playwright + axe-core)."
+>
+  Clasifica cada verificación de `PlataformaParaMi` como **unitaria**, **integración/contrato** o **E2E**: a) `src/lib/anclas.test.ts`, b) `pruebas/e2e/csp.spec.ts`, c) validación Zod de frontmatter en `astro check`, d) auditoría `@axe-core/playwright` en claro y oscuro.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corrige una prueba intermitente (flaky)"
+  pista="Si una prueba llama a `new Date()` internamente, su resultado cambiará según el día en que corra la CI."
+  solucion="Inyecta la fecha actual como parámetro opcional `cursosPorVencer(cursos, hoy = new Date())`. En la prueba pasas una fecha fija (por ejemplo `new Date('2026-06-01')`), haciendo el resultado 100 % determinista hoy y dentro de cinco años."
+>
+  Una prueba de `cursosPorVencer(cursos)` falla de repente el próximo mes porque las fechas límite de los cursos de prueba ya expiraron respecto a `new Date()`. ¿Cómo rediseñas la función y su prueba para que sean deterministas para siempre?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Por qué 100 % de cobertura de líneas puede ocultar un bug"
+  pista="Piensa en una función `dividir(a, b) { return a / b; }` probada solo con `dividir(10, 2)`."
+  solucion="Probar `dividir(10, 2) === 5` ejecuta el 100 % de las líneas (1 de 1), pero nunca probó `b = 0` (que devuelve `Infinity`), ni números negativos, ni `NaN`. La cobertura mide qué líneas se ejecutaron, NO si pensaste en todos los casos límite ni si escribiste buenas aserciones."
+>
+  Construye un ejemplo concreto de una función de 1 a 3 líneas que alcance **100 % de cobertura de líneas** con una sola prueba y, aun así, contenga un defecto grave no detectado.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** ejecutar y leer pruebas reales de los tres niveles de la pirámide en `PlataformaParaMi`.
+
+1. Corre las pruebas unitarias de lógica pura: `npx vitest run src/lib/anclas.test.ts src/lib/repaso.test.ts` y observa el tiempo total en milisegundos.
+2. Abre `src/lib/respaldo.test.ts` e identifica qué casos límite (archivo vacío, JSON inválido, versión incorrecta) están probados con AAA.
+3. Abre `pruebas/e2e/csp.spec.ts` y comprueba cómo verifica el comportamiento real de seguridad en el navegador compilado.
+
+**Cómo comprobar tu resultado:** `vitest` debe terminar en menos de 2 segundos con todas las pruebas en verde, y debes poder señalar en `respaldo.test.ts` al menos una prueba de caso válido y una de rechazo de entrada inválida.
+
+## Videos de apoyo
+
+<Video youtube="r9HdJ8P6GQI" inicio="0:00" fin="12:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
+
+<Video youtube="zuKbR4Q428o" inicio="0:00" fin="12:00" titulo="JavaScript Unit Testing Tutorial for Beginners" canal="Programming with Mosh (inglés)" />
+
 ## Practica
 
 <Pregunta
@@ -111,6 +226,70 @@ Por ejemplo, antes de implementar el cálculo de progreso de opciones exploradas
   ]}
 >
   ¿Cuál es la secuencia correcta del ciclo TDD (*Test-Driven Development*)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '0, 1, 14, 15 (además de negativos como -1).',
+    'Solo 7 y 8.',
+    'Solo 100.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el análisis de valores límite se concentra en las fronteras exactas (0, 14) y sus vecinos inmediatos (-1, 1, 15) donde suelen fallar las desigualdades < y <=.',
+    '7 y 8 son valores interiores que no detectan si se usó < 14 en vez de <= 14.',
+    '100 solo prueba la partición de cursos lejanos.',
+  ]}
+>
+  Una regla muestra el aviso «Vence pronto» cuando faltan entre `0` y `14` días inclusive para `fecha_limite`. ¿Qué conjunto de valores aplica correctamente el **análisis de valores límite**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que falla de forma intermitente sin cambios en el código (por ejemplo, por depender del reloj real o de una red externa).',
+    'Que corre demasiado rápido en Vitest.',
+    'Que usa TypeScript estricto.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: las pruebas intermitentes (flaky) destruyen la confianza en la CI; se evitan inyectando fechas fijas y fixtures locales.',
+    'La rapidez es una cualidad deseable, no un defecto.',
+    'TypeScript estricto ayuda a prevenir errores en compilación.',
+  ]}
+>
+  ¿Qué significa que una prueba automatizada sea **intermitente (*flaky*)**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Arrange (preparar datos), Act (ejecutar la función), Assert (verificar el resultado).',
+    'Add, Alter, Archive.',
+    'Auth, Audit, Alert.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el patrón AAA hace que cada prueba sea legible, directa y fácil de mantener.',
+    'Esos términos no corresponden a la estructura de pruebas unitarias.',
+    'Esos términos pertenecen a seguridad, no al patrón AAA de testing.',
+  ]}
+>
+  ¿Qué significan las siglas **AAA** al estructurar una prueba unitaria en Vitest?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque si pruebas detalles internos privados, cualquier refactorización válida romperá tus pruebas aunque el resultado para el usuario siga siendo correcto.',
+    'Porque Vitest no puede leer archivos de más de 50 líneas.',
+    'Porque probar salidas observables es más lento.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: las pruebas deben validar el contrato observable para actuar como red de seguridad durante refactorizaciones, no como ancla que impide limpiar código.',
+    'Vitest no tiene esa limitación.',
+    'Probar entradas y salidas de funciones puras es igual de rápido y mucho más estable.',
+  ]}
+>
+  ¿Por qué conviene que las pruebas verifiquen el **comportamiento observable** en lugar de detalles internos de implementación?
 </Pregunta>
 
 ## Tarjetas de repaso

@@ -2,7 +2,7 @@
 titulo: "Requisitos: funcionales, no funcionales y criterios de aceptación"
 materia: FP25
 orden: 2
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -65,6 +65,113 @@ Cuando un flujo involucra varios pasos y excepciones (como exportar/importar un 
   Olvidar los flujos alternos (red caída, lista vacía, entrada inválida) es el error clásico en requisitos. Especificar qué ocurre cuando algo falla evita pantallas en blanco en producción.
 </Cuidado>
 
+## Cómo evaluar si una historia de usuario está bien escrita: INVEST
+
+En la lección 1 viste que la fase de especificación define el rumbo de todo el ciclo de vida. En equipos ágiles se usa el criterio **INVEST** para revisar si una historia está lista para construirse:
+
+- **I — Independiente:** se puede implementar y probar sin bloquearse con otras cinco historias.
+- **N — Negociable:** describe el *qué* y el *por qué*, dejando espacio para negociar el *cómo* técnico.
+- **V — Valiosa:** entrega un beneficio claro para el usuario o el producto.
+- **E — Estimable:** es lo bastante concreta como para saber si toma horas o semanas.
+- **S — Pequeña (*Small*):** cabe en una entrega corta (en este repo, un solo PR revisable).
+- **T — Comprobable (*Testable*):** tiene criterios de aceptación medibles que permiten escribir una prueba automática.
+
+### Formato Dado / Cuando / Entonces (Gherkin)
+
+Cuando un criterio de aceptación puede interpretarse de dos maneras, escribirlo con la estructura **Dado / Cuando / Entonces** (*Given / When / Then*) elimina toda ambigüedad:
+
+```text
+Dado que Howard tiene 3 apuntes guardados en FP25
+Cuando presiona "Exportar a Markdown" en /apuntes
+Entonces el navegador descarga un archivo .md válido que contiene los 3 apuntes ordenados por lección.
+```
+
+### Errores comunes al redactar requisitos
+
+- **Mezclar solución técnica con necesidad del usuario:** escribir "Como usuario quiero un `useState` con Redux" ata al equipo a una herramienta en vez de explicar el problema ("quiero conservar mis filtros al volver atrás").
+- **Dejar requisitos no funcionales sin métrica:** "el buscador debe ser rápido" no sirve para pruebas; "devolver resultados en menos de 100 ms sobre el índice local" sí.
+- **Ignorar restricciones de dominio:** olvidar costo (\$0), privacidad (sin rastreadores) o soporte móvil (320 px) obliga a rediseñar pantallas enteras al final.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: transformar un requisito ambiguo en criterios verificables
+
+Requisito inicial del cliente: *"Quiero que la página de cursos gratis funcione bien y avise si un curso ya casi vence"*.
+
+1. **Detectamos las ambigüedades:** ¿qué significa "funcione bien"? ¿Qué significa "ya casi vence" (2 días, 14 días, 1 mes)? ¿Qué pasa si no hay cursos que coincidan con el filtro?
+2. **Separamos requisitos funcionales y no funcionales:**
+   - *Funcional:* filtrar por materia, tema e idioma; mostrar una insignia visible en los cursos cuya `fecha_limite` esté a `≤ 14 días` de la fecha actual.
+   - *No funcional:* cero violaciones `serious`/`critical` en `axe-core` en claro/oscuro a 320 px; enlaces verificados sin 404.
+3. **Escribimos criterios de aceptación (Dado / Cuando / Entonces):**
+   - *Dado* un curso con `fecha_limite` en 10 días, *cuando* se renderiza `/cursos`, *entonces* aparece el aviso "Vence pronto".
+   - *Dado* un filtro sin coincidencias, *cuando* el usuario selecciona esa combinación, *entonces* se muestra un estado vacío claro con botón para limpiar filtros.
+
+### Ejemplo 2: caso de uso completo para importar un respaldo JSON en `/ajustes`
+
+- **Actor principal:** estudiante (Howard).
+- **Precondición:** el usuario está en `/ajustes` y posee un archivo `.json` exportado previamente.
+- **Flujo normal:**
+  1. Selecciona el archivo `.json`.
+  2. El sistema valida la estructura con el esquema Zod de `src/lib/respaldo.ts` (versión, notas, progreso, tarjetas).
+  3. Muestra un resumen de registros por restaurar y guarda en IndexedDB.
+  4. Muestra confirmación: "Respaldo restaurado".
+- **Flujos alternos (excepciones):**
+  - *A1 — JSON corrupto o mal formado:* el sistema rechaza la importación **sin borrar los datos actuales** y muestra un mensaje de error claro.
+  - *A2 — Esquema incompatible o campos faltantes:* Zod reporta el fallo, no modifica IndexedDB y sugiere verificar el archivo.
+- **Poscondición:** los datos locales quedan consistentes (o completamente restaurados o intactos si hubo error).
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasifica cinco requisitos de una tienda ficticia"
+  pista="Pregúntate: ¿describe QUÉ acción hace el usuario (funcional) o CÓMO se comporta / qué límite técnico cumple el sistema (no funcional)?"
+  solucion="Funcionales: a (agregar al carrito), c (filtrar por categoría). No funcionales: b (rendimiento: < 2 s), d (accesibilidad: contraste 4.5:1), e (seguridad: HTTPS obligatorio)."
+>
+  Clasifica cada enunciado como **funcional** o **no funcional**: a) El cliente puede agregar y quitar productos del carrito. b) La página de catálogo carga en menos de 2 segundos en 4G. c) El usuario puede filtrar productos por categoría. d) Todos los textos cumplen contraste AA de 4.5:1. e) El tráfico viaja cifrado con HTTPS.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Corrige una historia de usuario mal redactada"
+  pista="Aplica la plantilla Como [rol], quiero [capacidad], para [beneficio] sin imponer detalles de implementación interna."
+  solucion="Ejemplo corregido: 'Como estudiante, quiero marcar lecciones como completadas y ver mi porcentaje por materia, para saber exactamente qué tema me toca estudiar hoy.' (Quitamos 'guardar en localStorage con un JSON' porque es decisión técnica, no necesidad del usuario.)"
+>
+  Reescribe esta historia defectuosa: *"Como programador quiero guardar en localStorage un JSON con un booleano para cada página"*.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Redacta tres criterios Dado / Cuando / Entonces"
+  pista="Cubre al menos: el caso feliz (atajo '/'), un caso de búsqueda con resultados y un flujo alterno sin resultados."
+  solucion="1) Dado que estoy en cualquier página fuera de un campo de texto, cuando presiono '/', entonces el buscador se abre y recibe el foco. 2) Dado que escribo 'complemento a dos', cuando se muestran resultados, entonces cada resultado indica el título de la lección y su clave de materia (FP27). 3) Dado que escribo una palabra inexistente 'xyz123', cuando termina la búsqueda, entonces se muestra un mensaje claro indicando que no hubo coincidencias."
+>
+  Para la función de búsqueda global (`P-05`), redacta 3 criterios de aceptación en formato **Dado / Cuando / Entonces** incluyendo un flujo alterno.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Detecta requisitos ocultos (flujos alternos y límites)"
+  pista="Piensa en: sin conexión, archivo demasiado grande, caracteres especiales en notas, y doble clic accidental."
+  solucion="Al menos 4 casos límite que suelen olvidarse: 1) Nota vacía o solo espacios (no debe guardar basura). 2) Nota con etiquetas HTML como <script> (debe renderizarse como texto plano, nunca ejecutarse). 3) Texto subrayado que aparece repetido dos veces en el mismo párrafo (el ancla debe guardar contexto/índice para restaurar la ocurrencia correcta). 4) Almacenamiento lleno o modo incógnito restringido (mostrar aviso sin colgar la página)."
+>
+  Imagina que especificas la función "Subrayar y agregar nota en una lección". Enumera **4 flujos alternos o casos límite** que no aparecen en el caso feliz y que provocarían bugs reales si se omiten.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** contrastar los requisitos escritos en `docs/TAREAS.md` contra las pruebas reales que los verifican en el repositorio.
+
+1. Abre `docs/TAREAS.md` y lee los criterios `"Hecho cuando"` de `P-11 · Ajustes y respaldo` y `P-16 · Presupuesto de rendimiento en la CI`.
+2. Abre `src/lib/respaldo.test.ts` y `src/lib/presupuesto-js.test.ts` (o corre `npx vitest run src/lib/respaldo.test.ts src/lib/presupuesto-js.test.ts`).
+3. Mapea cada criterio `"Hecho cuando"` con la prueba específica que lo comprueba y detecta si algún flujo alterno (como un JSON inválido) ya está cubierto por una prueba.
+
+**Cómo comprobar tu resultado:** al correr `npx vitest run src/lib/respaldo.test.ts src/lib/presupuesto-js.test.ts`, todas las pruebas deben pasar en verde y debes poder señalar al menos una prueba de caso válido y una prueba de entrada inválida/límite.
+
+## Video de apoyo
+
+<Video youtube="apOvF9NVguA" inicio="0:00" fin="10:00" titulo="Agile User Stories" canal="Mark Shead (inglés)" />
+
 ## Practica
 
 <Pregunta
@@ -113,6 +220,70 @@ Cuando un flujo involucra varios pasos y excepciones (como exportar/importar un 
   ]}
 >
   ¿Por qué `docs/VISION.md` incluye una sección explícita de «Fuera de alcance (por ahora)»?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Falta el atributo Comprobable (Testable) y el de Pequeña (Small), porque no define qué medir ni cabe en un incremento.',
+    'Cumple completamente con los seis criterios de INVEST.',
+    'Solo falla porque no menciona el lenguaje de programación.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: «hacer toda la app más inteligente y rápida» es demasiado grande y carece de criterios medibles para probar si terminó.',
+    'No cumple Small ni Testable ni Estimable.',
+    'Las historias de usuario no deben imponer el lenguaje o librería, sino la necesidad y criterios medibles.',
+  ]}
+>
+  Evalúa con el criterio INVEST la historia: *"Como usuario quiero que toda la plataforma sea más inteligente y rápida"*. ¿Cuál es su defecto principal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'No borrar los datos locales actuales y mostrar un mensaje de error explicando que el archivo no es válido.',
+    'Borrar primero IndexedDB y luego avisar que el archivo falló.',
+    'Ignorar el error en silencio sin mostrar nada en pantalla.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: validar antes de escribir protege los datos de Howard en el flujo alterno de archivo corrupto.',
+    'Borrar antes de validar destruiría meses de apuntes y progreso del estudiante.',
+    'Fallar en silencio confunde al usuario, quien cree que su respaldo sí se restauró.',
+  ]}
+>
+  En el caso de uso de importar un respaldo JSON en `/ajustes`, ¿qué debe especificar el **flujo alterno** cuando el archivo está corrupto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Requisito funcional, porque describe una pantalla nueva.',
+    'Requisito no funcional de disponibilidad/confiabilidad.',
+    'Una regla de estilo CSS.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'No describe una nueva acción de negocio, sino la condición operativa bajo la cual las lecciones siguen funcionando.',
+    'Correcto: operar sin conexión a internet (PWA) es un requisito no funcional de disponibilidad y resiliencia.',
+    'El modo sin conexión se implementa con Service Worker y caché, no con CSS.',
+  ]}
+>
+  *"Las lecciones ya abiertas y sus imágenes deben poder leerse sin conexión a internet."* ¿Cómo se clasifica este requisito?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque fija precondición (Dado), acción concreta (Cuando) y resultado observable (Entonces), traduciéndose casi directo a una prueba.',
+    'Porque obliga a usar el lenguaje Python.',
+    'Porque elimina la necesidad de hablar con el usuario.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la estructura Dado/Cuando/Entonces elimina subjetividad y coincide con el patrón Arrange-Act-Assert de las pruebas automatizadas.',
+    'Es independiente del lenguaje; se aplica igual en TypeScript, Vitest o Playwright.',
+    'Al contrario, facilita conversar con el usuario usando ejemplos concretos.',
+  ]}
+>
+  ¿Por qué el formato **Dado / Cuando / Entonces** mejora los criterios de aceptación frente a un párrafo libre?
 </Pregunta>
 
 ## Tarjetas de repaso

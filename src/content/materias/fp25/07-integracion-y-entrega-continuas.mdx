@@ -2,7 +2,7 @@
 titulo: "Integración y entrega continuas (CI/CD)"
 materia: FP25
 orden: 7
-duracion_min: 20
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -61,6 +61,101 @@ El workflow arranca con cero permisos por defecto y solo concede lectura del có
   Desactivar temporalmente una compuerta de la CI «para poder pasar este PR» casi siempre termina dejando el problema olvidado para siempre. Si la CI sale roja, se lee el registro, se corrige la causa raíz en la misma rama y se vuelve a esperar verde.
 </Cuidado>
 
+## Por qué el orden de los pasos en CI importa (*fail fast*)
+
+En la lección 6 armaste la pirámide de pruebas; ahora la conectas en una cadena automática dentro de `.github/workflows/ci.yml`. Un buen pipeline aplica el principio ***fail fast*** (fallar rápido): coloca primero las comprobaciones más baratas y rápidas (`astro check` ~3 s, `vitest` ~2 s) y deja al final las más costosas (`astro build`, Playwright, Lighthouse CI, lychee). Si olvidaste cerrar una etiqueta o rompiste un tipo, te enteras en 10 segundos en vez de esperar 4 minutos.
+
+También conviene distinguir dos conceptos que a menudo se mezclan:
+- **Entrega Continua (*Continuous Delivery*):** cada cambio en `main` está siempre verificado y listo para desplegarse con un clic o aprobación.
+- **Despliegue Continuo (*Continuous Deployment*):** cada cambio que pasa todas las compuertas en `main` se publica automáticamente a producción sin intervención manual (como hace Cloudflare Pages al hacer merge en `PlataformaParaMi`).
+
+### Separación de privilegios en workflows (`A-06`)
+
+Un riesgo clásico en GitHub Actions es darle permiso `contents: write` al mismo job que instala paquetes de terceros o procesa feeds RSS externos. En `PlataformaParaMi` (`A-06`), el workflow de noticias separa el trabajo en dos jobs:
+1. **`recolectar`:** corre con `contents: read`, descarga los feeds, usa `GEMINI_API_KEY` y sube el lote JSON como artefacto.
+2. **`publicar`:** corre sin `npm` ni secretos externos, valida que el artefacto solo contenga archivos `src/content/noticias/AAAA-MM-DD.json` válidos y recién ahí usa `contents: write` para hacer commit.
+
+### Errores comunes en pipelines de CI/CD
+
+- **Fijar acciones de terceros a ramas flotantes (`@main` o `@master`):** si la acción externa se compromete mañana, tu pipeline ejecutará código malicioso automáticamente. Usar versiones fijadas (idealmente por SHA de commit) protege la cadena de suministro.
+- **Imprimir secretos en los logs:** aunque GitHub oculta variables declaradas en `secrets.*`, transformarlas o pasarlas mal en comandos de depuración puede exponerlas.
+- **Ignorar la reproducibilidad local:** si el comando de CI (`npm run check`) no existe o es distinto al que corres en tu máquina, los desarrolladores descubren los fallos solo después de subir el PR.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: diagnosticar una CI roja leyendo el paso exacto
+
+Subes un PR con dos lecciones nuevas y la CI falla en el job `Compilación, pruebas y enlaces`. ¿Cómo actúas paso a paso?
+
+1. **Inspeccionas qué paso falló** (`gh pr checks <n>` o en la pestaña *Checks*): `tipos` verde, `test` verde, `build` verde, `lychee` rojo.
+2. **Lees únicamente el registro del paso fallido (`lychee`):** ves `404 Not Found` en una URL de `<Recurso>` dentro de `dist/materias/fp25/02-requisitos/index.html`.
+3. **Verificas la causa raíz:** compruebas la URL oficial en el navegador o con `curl -I`, corriges el enlace roto en el `.mdx` (nunca borras `lychee` ni lo silencias sin justificación).
+4. **Corres `npm run check` en local, haces commit en la misma rama y vuelves a esperar la CI en verde.**
+
+### Ejemplo 2: diseñar un workflow mínimo seguro para un proyecto nuevo
+
+Supón que creas una librería TypeScript y quieres CI desde el día uno:
+
+1. **Disparadores:** `on: [push, pull_request]` sobre `main`.
+2. **Permisos mínimos globales:** `permissions: {}` y `contents: read` en el job.
+3. **Checkout seguro:** `actions/checkout` con `persist-credentials: false`.
+4. **Pasos ordenados (*fail fast*):** `npm ci` → `npm run typecheck` → `npm test` → `npm run build`.
+5. **Reproducibilidad:** defines en `package.json` el script `"check": "npm run typecheck && npm test && npm run build"` para que el desarrollador y la CI corran exactamente lo mismo.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ordena los pasos de un pipeline según fail fast"
+  pista="Coloca primero lo que tarda segundos y detecta errores obvios; al final lo que levanta navegadores o consulta internet."
+  solucion="Orden óptimo: 1) npm ci (entorno reproducible), 2) astro check (tipos, ~3 s), 3) vitest run (unitarias, ~2 s), 4) astro build (compilación), 5) playwright + axe-core + Lighthouse (navegador real), 6) lychee (enlaces externos)."
+>
+  Ordena estos pasos de `ci.yml` aplicando *fail fast*: `lychee`, `astro build`, `vitest run`, `npm ci`, `playwright + Lighthouse`, `astro check`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿Qué diferencia a npm ci de npm install si editas package.json sin actualizar package-lock.json?"
+  pista="Recuerda que npm ci prioriza la reproducibilidad estricta sobre actualizar dependencias."
+  solucion="`npm ci` falla inmediatamente reportando que `package.json` y `package-lock.json` no coinciden, obligando a sincronizar el lockfile. `npm install` modificaría silenciosamente `package-lock.json` en la máquina de CI, rompiendo la reproducibilidad."
+>
+  Si un desarrollador agrega una dependencia a `package.json` pero olvida hacer commit de `package-lock.json`, ¿qué hace `npm ci` en GitHub Actions y por qué es mejor que `npm install`?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Audita permisos de un workflow de GitHub Actions"
+  pista="Revisa si un job de pruebas que solo lee código necesita permisos de escritura o acceso a secretos de producción."
+  solucion="Dos fallos graves: 1) `permissions: write-all` viola el mínimo privilegio; un job de pruebas solo necesita `contents: read` (con `permissions: {}` arriba). 2) Pasar `DEPLOY_TOKEN` a un job que ejecuta código de un Pull Request de terceros permitiría que un PR malicioso exfiltre el secreto."
+>
+  Revisas un workflow de CI de un repositorio abierto que tiene `permissions: write-all` y pasa `env: DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}` al job que corre `npm test` en cada Pull Request. Señala los **2 riesgos de seguridad** y cómo corregirlos.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Separa un workflow con secretos y escritura en dos jobs"
+  pista="Inspírate en la arquitectura de A-06 (recolectar + publicar) en PlataformaParaMi."
+  solucion="Job 1 (recolectar): `contents: read`, `persist-credentials: false`, recibe `GEMINI_API_KEY`, genera el archivo JSON y lo sube como artefacto de GitHub Actions. Job 2 (publicar, `needs: recolectar`): sin `npm` ni `GEMINI_API_KEY`, `contents: write`, descarga el artefacto, valida nombre de archivo y esquema JSON estrictamente, y solo entonces hace commit y push."
+>
+  Diseña la separación en dos jobs de un workflow programado que consulta una API externa con una llave secreta y guarda un archivo `.json` en el repositorio. Especifica los permisos y secretos de cada job.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** inspeccionar los workflows reales de `PlataformaParaMi` y comprobar las pruebas automáticas que auditan su seguridad.
+
+1. Abre `.github/workflows/ci.yml` y verifica dónde se declaran `permissions: {}`, `persist-credentials: false`, `npm ci`, `presupuesto:js`, `lhci` y `lychee`.
+2. Abre `scripts/seguridad/workflows.test.ts` y corre `npx vitest run scripts/seguridad/workflows.test.ts`.
+3. Observa qué reglas de seguridad se comprueban automáticamente sobre los propios archivos YAML del repositorio.
+
+**Cómo comprobar tu resultado:** `workflows.test.ts` debe pasar `15 tests` en verde, demostrando que incluso la configuración de CI/CD tiene sus propias pruebas automáticas de seguridad.
+
+## Videos de apoyo
+
+<Video youtube="scEDHsr3APg" inicio="0:00" fin="2:00" titulo="DevOps CI/CD Explained in 100 Seconds" canal="Fireship (inglés)" />
+
+<Video youtube="R8_veQiYBjI" inicio="0:00" fin="14:00" titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker" canal="TechWorld with Nana (inglés)" />
+
 ## Practica
 
 <Pregunta
@@ -109,6 +204,70 @@ El workflow arranca con cero permisos por defecto y solo concede lectura del có
   ]}
 >
   ¿Por qué `ci.yml` declara `permissions: {}` al principio y solo `contents: read` en el job `verificar`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ejecutar primero las verificaciones más rápidas (tipos y pruebas unitarias) para detectar fallos en segundos antes de compilar y correr navegador.',
+    'Dejar todas las pruebas para el último día del mes.',
+    'Ignorar los errores de TypeScript para llegar a Playwright.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: fallar rápido (fail fast) ahorra minutos de cómputo y devuelve retroalimentación inmediata al desarrollador.',
+    'Aplazar pruebas acumula defectos y destruye la integración continua.',
+    'Ignorar errores de tipos produce builds rotos o fallos en tiempo de ejecución.',
+  ]}
+>
+  ¿Qué significa diseñar un pipeline de CI aplicando el principio ***fail fast***?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el job que procesa datos externos y usa la llave de API solo tiene permiso de lectura, y el job que hace commit no ejecuta npm ni toca la red externa.',
+    'Que el sitio se publica dos veces al mismo tiempo.',
+    'Que las noticias se escriben a mano en main.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: separar recolección (lectura + secreto de API) y publicación (escritura + validación estricta del artefacto) limita el radio de impacto ante un fallo.',
+    'Ambos jobs forman una sola cadena secuencial (publicar depende de recolectar).',
+    'El flujo es automático y auditado, no manual en main.',
+  ]}
+>
+  ¿Qué beneficio de seguridad aporta separar el workflow de noticias (`A-06`) en dos jobs (`recolectar` y `publicar`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Entrega Continua deja cada cambio listo para publicar con aprobación manual; Despliegue Continuo publica automáticamente cada cambio verde en main.',
+    'Son exactamente lo mismo y ninguno usa pruebas automáticas.',
+    'Despliegue Continuo prohíbe usar ramas en Git.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: ambos automatizan compilación y pruebas, pero difieren en si el paso final a producción requiere un botón humano o es automático.',
+    'Ambos dependen de una CI sólida para ser seguros.',
+    'Los dos trabajan perfectamente con ramas cortas y Pull Requests.',
+  ]}
+>
+  ¿Cuál es la diferencia entre **Entrega Continua (*Continuous Delivery*)** y **Despliegue Continuo (*Continuous Deployment*)**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Leer el registro del paso fallido, corregir el problema en la misma rama, verificar localmente y volver a subir.',
+    'Comentar el paso de presupuesto de JS en ci.yml para que el PR salga verde.',
+    'Hacer merge ignorando la luz roja.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: las compuertas existen para proteger el producto; se corrige la causa raíz en la misma rama.',
+    'Desactivar compuertas abre la puerta a degradaciones permanentes de rendimiento.',
+    'Integrar con CI roja rompe la rama main para todo el equipo.',
+  ]}
+>
+  Tu PR falla en la compuerta `npm run presupuesto:js` porque una lección pasó de 150 KB gzip. ¿Cuál es la respuesta profesional correcta?
 </Pregunta>
 
 ## Tarjetas de repaso
