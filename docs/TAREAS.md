@@ -305,7 +305,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 ### G-48 · Profundizar las 6 materias actuales
 - **Estado por materia:**
   - `FP26`: en revisión (gemini)
-  - `FP27`: pendiente
+  - `FP27`: en revisión (gemini)
   - `FP25`: pendiente
   - `FO19`: pendiente
   - `FA05`: pendiente
