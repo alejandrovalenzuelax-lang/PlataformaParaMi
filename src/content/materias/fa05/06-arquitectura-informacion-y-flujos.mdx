@@ -2,7 +2,7 @@
 titulo: "Arquitectura de información, flujos de usuario y baja fidelidad"
 materia: FA05
 orden: 6
-duracion_min: 22
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -52,6 +52,96 @@ Un error típico al diseñar flujos es dibujar solo el «camino feliz» donde to
   Evita menús principales con 10 o 12 enlaces de primer nivel. Agrupar en 5 o 6 destinos claros (como Inicio, Materias, Ruta, Noticias, Cursos, Apuntes) reduce la carga cognitiva en pantallas móviles.
 </Cuidado>
 
+## Ley de Hick, *card sorting* abierto frente a cerrado y jerarquía de navegación
+
+En la lección 5 elegiste la idea ganadora; ahora diseñas su estructura y navegación. La **Ley de Hick** explica por qué los menús interminables paralizan al usuario: el tiempo que tarda una persona en tomar una decisión crece logarítmicamente con el número de opciones visibles (`T = a + b · log2(n + 1)`). Pasar de 5 destinos claros a 16 enlaces planos en la barra superior no da «más libertad»: vuelve más lento encontrar cualquier sección y obliga a comprimir botones en móvil.
+
+Al validar tu arquitectura de información con ***card sorting*** existen dos variantes:
+- **Abierto (*open card sorting*):** los participantes crean sus propios grupos y les ponen nombre. Sirve al inicio cuando aún no sabes qué categorías tienen sentido para el usuario.
+- **Cerrado (*closed card sorting*):** tú das las categorías fijas (por ejemplo, *Estudiar*, *Practicar*, *Mi cuenta*) y los participantes colocan cada tarjeta en la categoría donde esperarían encontrarla. Sirve para verificar si un menú ya propuesto se entiende sin ambigüedad.
+
+### Los cinco estados completos de una pantalla (Scott Hurff)
+
+Un flujo profesional no solo dibuja la pantalla ideal; contempla cinco estados para cada vista principal:
+1. **Estado ideal:** datos completos y bien formateados.
+2. **Estado vacío (*empty state*):** primer día sin apuntes o búsqueda sin resultados, con una guía breve sobre qué hacer.
+3. **Estado parcial:** solo 1 elemento (¿se ve roto un grid de 3 columnas con 1 sola tarjeta?).
+4. **Estado cargando:** retroalimentación discreta mientras llegan datos.
+5. **Estado de error:** mensaje claro, foco accesible y conservación de lo que el usuario ya escribió.
+
+### Errores comunes en arquitectura de información y flujos
+
+- **Reflejar el organigrama técnico en el menú:** poner enlaces llamados «IndexedDB», «Módulos CRUD» o «Servicio de reportes» en vez de lo que busca la persona («Mis apuntes», «Progreso», «Respaldo»).
+- **Dejar rutas de error sin recuperación:** cuando falla la validación o la red, el usuario queda atrapado sin botón de reintentar ni volver atrás.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: reorganizar un menú móvil sobrecargado con *card sorting*
+
+Una plataforma educativa tiene 9 enlaces en la barra superior móvil: `Inicio`, `Materias`, `Ruta`, `Repasar`, `Practicar`, `Progreso`, `Noticias`, `Cursos`, `Ajustes`. En `360 px` se vuelven 9 botones diminutos.
+
+1. **Corremos un *card sorting* abierto con 5 estudiantes:**
+   - 5 de 5 agrupan `Materias`, `Ruta` y `Cursos` como **Estudiar**.
+   - 4 de 5 agrupan `Repasar`, `Practicar` y `Progreso` como **Practicar / Avance**.
+   - 5 de 5 dejan `Inicio`, `Apuntes` y `Ajustes` como accesos claros.
+2. **Resultado en móvil (`360 px`):** barra inferior o navegación principal con **4–5 destinos claros** de `≥ 44 × 44 px` y menú «Más» para secciones secundarias, reduciendo la carga visual a la mitad.
+
+### Ejemplo 2: trazar el flujo completo (feliz + error + vacío) de «Importar respaldo»
+
+1. **Entrada:** Usuario abre `/ajustes` → sección «Respaldo».
+2. **Acción:** Selecciona archivo `.json`.
+3. **Decisión (rombo):** ¿Es JSON válido según el esquema?
+   - **Sí (ruta feliz):** muestra resumen («12 apuntes, 4 lecciones completadas») → botón «Confirmar restauración» → mensaje de éxito «Respaldo restaurado».
+   - **No (ruta de error):** mantiene intactos los datos actuales, muestra alerta clara («El archivo no tiene el formato de respaldo válido») y ofrece botón «Elegir otro archivo».
+   - **Cancelar (control y libertad):** cierra la confirmación sin tocar nada.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elige card sorting abierto o cerrado"
+  pista="Abierto = descubrir categorías y nombres desde cero; cerrado = comprobar si las categorías que ya elegiste funcionan."
+  solucion="a) Card sorting abierto (necesitas descubrir cómo nombra y agrupa el usuario las funciones desde cero). b) Card sorting cerrado (ya tienes 4 categorías fijas en el menú y quieres comprobar si los usuarios colocan cada función donde tú esperas)."
+>
+  Indica si usarías ***card sorting* abierto** o **cerrado** en cada caso: a) Estás diseñando desde cero la navegación de una app nueva de finanzas personales. b) Ya tienes 4 secciones fijas en tu barra móvil y quieres confirmar si los usuarios encuentran dónde vive «Cambiar tamaño de letra».
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Redacta un estado vacío útil para `/apuntes`"
+  pista="Un buen estado vacío explica por qué está vacío y ofrece el siguiente paso concreto (botón o enlace)."
+  solucion="Ejemplo: Título 'Todavía no guardas apuntes'. Cuerpo: 'Mientras lees cualquier lección, selecciona una frase importante para subrayarla y agregar una nota.' Acción principal: botón/enlace 'Ir a mis materias'."
+>
+  Escribe el texto completo (título, explicación breve y acción sugerida) para el **estado vacío** de `/apuntes` cuando un estudiante entra por primera vez.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detecta 3 callejones sin salida en un flujo de compra ficticia"
+  pista="Revisa si el usuario puede editar cantidades, regresar sin perder datos o recuperarse de un error de dirección."
+  solucion="Callejones sin salida detectados: 1) No hay botón 'Volver al carrito' para cambiar cantidades antes de confirmar. 2) Si falta el código postal, el sistema borra todo el formulario en vez de conservar lo escrito y llevar el foco al campo faltante. 3) En la pantalla de confirmación no hay opción 'Seguir comprando' ni 'Ver resumen del pedido'."
+>
+  Un flujo de tienda ficticia solo tiene tres pantallas lineales: `Carrito → Formulario dirección → Confirmado`, sin botón de volver, borrando todo el formulario si falta un campo y sin botones de salida al final. Señala los **3 defectos estructurales** del flujo.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Aplica la Ley de Hick para simplificar un menú de 12 opciones"
+  pista="Compara log2(12 + 1) frente a log2(4 + 1) y agrupa las 12 funciones en 4 categorías claras."
+  solucion="log2(13) ≈ 3.70 bits de decisión frente a log2(5) ≈ 2.32 bits (reducción de ~37 % en complejidad de elección en el primer nivel). Agrupación propuesta en 4 destinos: 1) Estudiar (Materias, Ruta, Glosario), 2) Practicar (Repasar, Practicar, Progreso), 3) Explorar (Noticias, Cursos, Buscar), 4) Mi espacio (Apuntes, Respaldo, Ajustes)."
+>
+  Compara `log2(n + 1)` para un menú plano de `12` enlaces frente a `4` categorías principales, y agrupa estas 12 secciones en 4 categorías coherentes: *Materias, Ruta, Glosario, Repasar, Practicar, Progreso, Noticias, Cursos, Buscar, Apuntes, Respaldo, Ajustes*.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** validar la complejidad de navegación con la Ley de Hick en Node.js y trazar un flujo completo con los 5 estados.
+
+1. Abre `node` y calcula `Math.log2(n + 1)` para `n = 4, 6, 9, 12` para ver cómo crece el tiempo de decisión al sobrecargar un menú.
+2. Elige un flujo real (por ejemplo, «Crear y exportar un apunte» o «Hacer un pedido en tienda ficticia») y dibuja en papel los rectángulos de baja fidelidad en proporción móvil (`320 px`) incluyendo: **estado vacío**, **ruta feliz**, **ruta de error** y **botón de cancelar/volver**.
+
+**Cómo comprobar tu resultado:** Node debe imprimir `2.32`, `2.81`, `3.32` y `3.70` para `n = 4, 6, 9, 12`, y en tu flujo dibujado ninguna pantalla debe quedar sin salida clara ni sin ruta de recuperación ante error.
+
 ## Practica
 
 <Pregunta
@@ -100,6 +190,70 @@ Un error típico al diseñar flujos es dibujar solo el «camino feliz» donde to
   ]}
 >
   ¿Qué debes verificar en los últimos minutos al terminar un boceto de flujo en baja fidelidad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Card sorting abierto, para que los usuarios creen sus propios grupos y nombres sin imponer categorías previas.',
+    'Card sorting cerrado, porque ya sabes el nombre exacto de todas las secciones.',
+    'Elegir los nombres según los archivos internos de TypeScript.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el card sorting abierto descubre el modelo mental y el vocabulario natural de los usuarios cuando aún no hay estructura definida.',
+    'El cerrado se usa después, para validar categorías ya propuestas.',
+    'Los nombres internos del código rara vez coinciden con el vocabulario del usuario.',
+  ]}
+>
+  Estás diseñando desde cero una app nueva y quieres descubrir cómo agruparían los usuarios 18 funciones distintas. ¿Qué variante de *card sorting* conviene usar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el tiempo para tomar una decisión aumenta logarítmicamente al aumentar el número de opciones visibles (Ley de Hick).',
+    'Que las pantallas móviles no pueden mostrar texto en español.',
+    'Que un menú nunca puede tener enlaces.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: agrupar en 4 a 6 destinos claros reduce la carga cognitiva y acelera la navegación frente a una barra saturada de 12 enlaces.',
+    'El idioma no impide mostrar menús.',
+    'Los menús sí llevan enlaces, pero organizados en grupos claros.',
+  ]}
+>
+  ¿Qué principio de usabilidad explica por qué agrupar 12 enlaces en 4 o 5 categorías claras acelera la navegación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Explicar brevemente por qué aún no hay contenido y ofrecer una acción directa para crear o descubrir el primer elemento.',
+    'Dejar toda la pantalla completamente en blanco sin texto.',
+    'Mostrar una alerta roja de error fatal.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un buen estado vacío orienta al usuario nuevo y lo invita a dar el primer paso.',
+    'Una pantalla en blanco hace pensar que la app se rompió.',
+    'No tener apuntes todavía no es un error del sistema.',
+  ]}
+>
+  ¿Cómo debe diseñarse un **estado vacío (*empty state*)** cuando un estudiante entra por primera vez a `/apuntes`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ideal, vacío, parcial (pocos elementos), cargando y error.',
+    'Solo ideal y error.',
+    'Únicamente modo claro y modo oscuro.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: contemplar los cinco estados garantiza que la interfaz se comporte bien el primer día, con 1 dato, cargando y ante fallos.',
+    'Faltan vacío, parcial y cargando, que aparecen todo el tiempo en productos reales.',
+    'Claro y oscuro son temas visuales, no los estados funcionales de datos de una pantalla.',
+  ]}
+>
+  ¿Cuáles son los cinco estados funcionales de datos que conviene revisar en cada vista principal antes de pasar a código?
 </Pregunta>
 
 ## Tarjetas de repaso

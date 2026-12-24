@@ -308,7 +308,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `FP27`: en revisión (gemini)
   - `FP25`: en revisión (gemini)
   - `FO19`: en revisión (gemini)
-  - `FA05`: pendiente
+  - `FA05`: en revisión (gemini)
   - `FO18`: pendiente
 - **Hecho cuando:** cada lección de las 6 materias del bloque actual cuenta con explicación profunda (por qué, errores comunes y conexión con unidades previas), al menos 2 ejemplos resueltos paso a paso, 4 a 6 ejercicios graduados con pista y solución plegables (`<Ejercicio>`), 6 a 8 `<Pregunta>` de aplicación/análisis, una práctica comprobable de 20 a 40 min, `duracion_min` realista y soluciones verificadas; además videos comprobados con oEmbed en FP25 y FO18. Todo conservando `id`, rutas, preguntas y párrafos existentes para no romper avance ni subrayados de Howard.
 

@@ -2,7 +2,7 @@
 titulo: "Diseño centrado en el usuario e investigación"
 materia: FA05
 orden: 1
-duracion_min: 20
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -43,6 +43,94 @@ Cuando entrevistas a un usuario real, evita preguntar "¿te gustaría tener un b
 
 Una vez que observas dónde falla el flujo actual, genera varias opciones rápidas (por ejemplo, 8 bocetos en 8 minutos con *Crazy 8s*) y prioriza usando una matriz simple de **impacto para el usuario frente a esfuerzo de construcción**.
 
+### La regla de *The Mom Test* para entrevistas que revelan la verdad
+
+Rob Fitzpatrick resumió en tres reglas prácticas cómo evitar el sesgo de cortesía en entrevistas de usuario:
+1. **Habla de la vida del entrevistado, no de tu idea:** en cuanto presentas tu app con entusiasmo, la otra persona intenta no herir tus sentimientos.
+2. **Pregunta por hechos concretos del pasado, no por promesas futuras:** «¿Usarías una app para llevar tus pedidos?» casi siempre recibe un «sí» vacío; «Muéstrame cómo anotaste los 3 últimos pedidos de hoy» revela el cuaderno manchado, los audios de WhatsApp y el dolor real.
+3. **Habla menos y escucha más:** si el entrevistador habla más del 30 % del tiempo, está vendiendo en vez de investigar.
+
+### Errores comunes al empezar diseño centrado en el usuario
+
+- **Confundir «usuario promedio» con contexto real de uso:** diseñar una app para un repartidor o dueño de negocio en un monitor de 27 pulgadas con Wi-Fi rápido, cuando la usará en un celular de gama media con una sola mano y bajo el sol.
+- **Preguntar soluciones en lugar de problemas:** si un usuario pide «ponme un botón para exportar a Excel», pregunta **para qué** necesita ese Excel; tal vez solo quiere sumar ventas del día y un resumen directo le ahorra 5 pasos.
+
+### Cómo se conecta con el resto de FA05
+
+Esta primera lección presenta el ciclo completo (**entender → definir → idear → prototipar → probar**). En las lecciones 2 y 3 verás niveles de fidelidad y heurísticas de Nielsen; en la 4 profundizarás en personas y *journey maps*; en la 5 en ideación y priorización; en la 6 en arquitectura de información y flujos; en la 7 en sistemas de componentes en Figma; y en la 8 cerrarás con pruebas, v2 y *handoff* hacia `FP26`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: reescribir una guía de entrevista sesgada para un negocio local
+
+Un estudiante prepara una entrevista para una fonda que recibe pedidos para llevar. Su borrador tiene tres preguntas malas:
+- ❌ *«¿Te gustaría una app moderna con carrito de compras?»*
+- ❌ *«¿Verdad que WhatsApp es muy desordenado?»*
+- ❌ *«¿Pagarías $300 al mes por nuestra plataforma?»*
+
+Las reescribimos aplicando investigación centrada en hechos:
+1. ✅ *«Cuéntame cómo recibiste y preparaste los últimos tres pedidos para llevar de hoy.»* (Hecho reciente y observable.)
+2. ✅ *«¿Cuál fue la última vez que se confundió o retrasó un pedido? ¿Qué pasó exactamente?»* (Revela fricción y costo real.)
+3. ✅ *«¿Qué herramientas o libretas usas hoy para llevar esa cuenta y qué es lo que más tiempo te quita?»* (Revela alternativas actuales y presupuesto implícito.)
+
+### Ejemplo 2: trazar un mini *Journey Map* y detectar la mayor oportunidad
+
+Al observar a una estudiante usando una plataforma de estudio en su celular durante el camión:
+1. **Paso 1 — Abrir la lección del día:** entra bien, pero tarda 40 s en recordar dónde se quedó (fricción media).
+2. **Paso 2 — Leer la explicación:** la letra es cómoda, sin problema (alivio).
+3. **Paso 3 — Guardar una duda rápida:** tiene que abrir otra app de notas, pierde el párrafo y a veces ya no regresa (**fricción alta**, mayor dolor).
+4. **Paso 4 — Repasar antes del examen:** no encuentra sus notas dispersas entre fotos y chats (**fricción alta**).
+
+**Decisión derivada de la evidencia:** priorizar subrayado y notas integradas dentro de la propia lección antes de diseñar perfiles o insignias decorativas.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Convierte tres preguntas sesgadas en preguntas sobre hechos pasados"
+  pista="Elimina '¿te gustaría...?', '¿verdad que...?' y '¿usarías...?' y pregunta por la última vez que la persona vivió el problema."
+  solucion="a) '¿Cómo organizaste tus apuntes para tu último examen parcial?' b) 'Muéstrame la última vez que buscaste un curso gratis en línea: ¿qué pasos seguiste y dónde te atoraste?' c) '¿Cuándo fue la última vez que olvidaste repasar un tema y qué método usabas para recordarlo?'"
+>
+  Reescribe estas tres preguntas sesgadas para una entrevista real: a) «¿Te gustaría una app para organizar apuntes?», b) «¿Verdad que buscar cursos gratis en Google es frustrante?», c) «¿Usarías notificaciones diarias para repasar?».
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elige el paso correcto del ciclo centrado en el usuario"
+  pista="Asocia cada actividad con: Entender, Definir, Idear, Prototipar o Probar."
+  solucion="a) Entender (investigación contextual). b) Probar (usabilidad). c) Idear (Crazy 8s). d) Prototipar (wireframe)."
+>
+  Ubica cada actividad en el ciclo **Entender → Definir → Idear → Prototipar → Probar**: a) Observar a un cajero atender 5 clientes en hora pico. b) Pedir a 5 personas completar un pedido en tu maqueta sin dar pistas. c) Dibujar 8 bocetos rápidos en 8 minutos. d) Armar un wireframe navegable en escala de grises.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Descubre la necesidad real detrás de una petición de solución"
+  pista="Aplica la técnica de preguntar 'para qué' o 'muéstrame qué haces después' para separar el problema raíz de la solución propuesta."
+  solucion="Preguntas para indagar: 'Cuando exportes a PDF, ¿quién lo va a leer y qué hará con ese archivo?' y '¿Cómo compartes hoy ese reporte?'. Si resulta que solo necesita enviar el resumen diario por WhatsApp a su socio, un botón 'Copiar resumen del día' resuelve el problema real en 1 clic sin construir un generador complejo de PDFs."
+>
+  El dueño de una ferretería ficticia te dice en entrevista: *«Necesito que el sistema exporte un PDF con gráficas cada noche»*. ¿Qué dos preguntas harías para descubrir la necesidad real antes de programar un exportador de PDF?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calcula el ahorro de prototipar antes de programar"
+  pista="Compara horas invertidas en corregir un error de flujo en papel frente a reescribir frontend + API + base de datos."
+  solucion="Sin prototipo: 40 h de desarrollo inicial + 24 h de retrabajo = 64 horas totales (60 % más esfuerzo). Con prototipo y prueba: 4 h de prototipo/pruebas + 40 h de desarrollo correcto a la primera = 44 horas totales. Ahorro directo: 20 horas (31.25 % menos tiempo) y un producto mejor validado."
+>
+  Un equipo tarda `40 horas` en programar una pantalla de pedidos y `24 horas` extra si debe rehacer el flujo tras lanzarla. Un prototipo en papel + 5 pruebas toma `4 horas` y detecta el fallo antes de programar. Calcula el total de horas en ambos caminos y el porcentaje de tiempo ahorrado.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** diseñar un guion de entrevista de 5 preguntas sin sesgo y un mini *Journey Map* de 4 pasos para un problema real que conozcas.
+
+1. Elige un flujo cotidiano que uses tú o un negocio local (por ejemplo, pedir comida para recoger o registrar gastos semanales).
+2. Redacta en tus Apuntes **5 preguntas abiertas** enfocadas en hechos pasados (cero preguntas de «¿te gustaría…?»).
+3. Trazando tu propia experiencia reciente, escribe los **4 pasos** del recorrido actual indicando en cada paso: *Qué hace*, *Qué piensa/siente* y el **punto de mayor fricción**.
+
+**Cómo comprobar tu resultado:** revisa tus 5 preguntas: ninguna debe empezar con «¿Te gustaría…», «¿Verdad que…» ni mencionar tu posible app; y tu recorrido debe señalar exactamente 1 paso prioritario donde concentrar el primer boceto.
+
 ## Video de apoyo
 
 <Video youtube="c9Wg6Cb_YlU" inicio="0:00" fin="12:00" titulo="UI / UX Design Tutorial: fundamentos y flujo centrado en la persona usuaria" canal="freeCodeCamp.org (inglés)" />
@@ -79,6 +167,70 @@ Una vez que observas dónde falla el flujo actual, genera varias opciones rápid
   ]}
 >
   ¿Qué práctica evita desperdiciar semanas construyendo funciones poco útiles?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque al presentar tu idea con entusiasmo, el entrevistado suele decir «sí» por cortesía aunque nunca la usaría en la práctica",
+    "Porque está prohibido hablar con usuarios antes de programar",
+    "Porque las entrevistas siempre deben durar menos de 1 minuto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: preguntar por promesas futuras dispara el sesgo de cortesía; en cambio preguntar por comportamientos pasados revela evidencia real.",
+    "Hablar con usuarios antes de programar es la base del diseño centrado en el usuario.",
+    "Una entrevista contextual útil suele durar entre 15 y 30 minutos escuchando casos concretos.",
+  ]}
+>
+  ¿Por qué preguntas hipotéticas como *«¿Usarías una app para llevar tus pedidos?»* suelen producir datos poco confiables?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Preguntarle para qué usará ese archivo y cómo resuelve hoy esa tarea, para descubrir el problema raíz",
+    "Programar de inmediato el exportador sin preguntar nada más",
+    "Decirle que está equivocado y terminar la entrevista",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: los usuarios suelen pedir soluciones concretas, pero indagar el «para qué» destapa soluciones más simples y efectivas.",
+    "Construir a ciegas puede desperdiciar días en una función que nadie usa realmente.",
+    "Descartar al usuario sin entender su necesidad rompe la investigación.",
+  ]}
+>
+  Un usuario entrevistado te pide una función técnica muy específica (*«agrega un botón que genere un archivo XML»*). ¿Cuál es la mejor reacción del diseñador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El contexto real de uso: una sola mano, pantalla pequeña, brillo exterior y conexión móvil intermitente",
+    "Que el monitor del programador sea 4K",
+    "Que el logotipo tenga al menos tres degradados",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las restricciones físicas y ambientales del usuario determinan tamaño de botones, contraste y flujo.",
+    "El monitor del desarrollador no refleja el entorno del usuario final.",
+    "Los degradados decorativos no resuelven el uso con una mano ni la legibilidad bajo el sol.",
+  ]}
+>
+  Si diseñas una pantalla de registro de pedidos para el dueño de un local que la usará de pie mientras atiende en mostrador, ¿qué factor debes priorizar desde el primer boceto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que resume patrones repetidos en entrevistas reales (objetivos, restricciones y citas), en vez de datos inventados en el escritorio",
+    "Que incluye fotografía de stock y un pasatiempo inventado",
+    "Que tiene más de cinco páginas de biografía",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una persona basada en evidencia guía decisiones reales de diseño y alcance.",
+    "Los detalles inventados solo disfrazan prejuicios del equipo.",
+    "Una buena ficha de persona es concisa (1 página) y accionable.",
+  ]}
+>
+  ¿Qué distingue una *persona* útil de una *persona* inventada que estorba al proyecto?
 </Pregunta>
 
 <Tarjetas items={[
