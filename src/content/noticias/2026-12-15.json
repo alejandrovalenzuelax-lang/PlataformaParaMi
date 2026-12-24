@@ -1,0 +1,234 @@
+{
+  "noticias": [
+    {
+      "titulo": "Hackers automate NemesIIS exploitation with self-spreading malware",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-15T08:55:30.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Investigar para evitar accidentes",
+      "fuente": "El Economista",
+      "fecha": "2026-12-15T06:27:04.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Uno de los pilares sobre los que se ha construido la seguridad del transporte aéreo en el mundo es la capacidad de aprender de los errores. Buena parte de los avances tecnológicos, las modificaciones a los procedimientos operacionales y los cambios en la normatividad…",
+      "url": "https://www.eleconomista.com.mx/opinion/investigar-evitar-accidentes-20261215-849016.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-14T19:32:22.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "El papa León urge a acuerdos globales para limitar el uso bélico de la IA",
+      "fuente": "El Economista",
+      "fecha": "2026-12-15T13:03:04.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El papa León condenó el uso de sistemas automáticos de selección de objetivos asistidos por inteligencia artificial en la guerra, afirmando que podrían provocar violaciones flagrantes del derecho internacional e instando a los líderes mundiales a crear un marco normativo para…",
+      "url": "https://www.eleconomista.com.mx/internacionales/papa-leon-urge-acuerdos-globales-limitar-belico-ia-20261215-849062.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Reino Unido ordena a Meta permitir que agentes rivales de IA operen en WhatsApp",
+      "fuente": "El Economista",
+      "fecha": "2026-12-15T12:37:36.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El organismo regulador de la competencia de Reino Unido dijo el lunes que había dictado una orden provisional por la que se exige a Meta que permita que los agentes rivales de inteligencia artificial sigan operando en WhatsApp.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/reino-unido-ordena-meta-permitir-agentes-rivales-ia-operen-whatsapp-20261215-849056.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "In 2026, AI entertainment was still too sloppy for its own good",
+      "fuente": "The Verge",
+      "fecha": "2026-12-15T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Last year, there was far more discussion about how generative AI could transform Hollywood than there were actual films or series created with the technology. But in 2026, a number of different studios and tech companies released projects that showcased what present-day AI is…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1049455/2026-ai-films-movies-david-fincher-interpositive-ash-koosha-darren-aronofsky",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Insta360’s Toast is a pocket-sized color E Ink photo frame",
+      "fuente": "The Verge",
+      "fecha": "2026-12-15T12:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Previously only available to consumers on pricey tablets and big digital posters, E Ink's Spectra 6 display technology, which is better at reproducing colors than the screens used in e-readers like the Amazon Kindle Colorsoft, is finally becoming more accessible. Insta360's new…",
+      "url": "https://www.theverge.com/tech/1046993/insta360-toast-color-e-ink-spectra-6-digital-photo-frame",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Fujifilm issues warning as vibe-coded firmware goes viral",
+      "fuente": "The Verge",
+      "fecha": "2026-12-15T11:30:59.000Z",
+      "categoria": "ia",
+      "resumen": "Custom camera firmware has exploded in popularity with the advent of accessible AI coding tools, but Fujifilm is dissuading photographers from jumping on the trend. In a statement released on Monday, Fujifilm warns that users who modify specifications or install anything other…",
+      "url": "https://www.theverge.com/gadgets/1056214/fujifilm-warning-vibe-code-camera-software",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Woolworths reports $180 million sales loss after cyberattacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-15T11:14:19.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Descifrando el universo con la física cuántica y la IA",
+      "fuente": "El Economista",
+      "fecha": "2026-12-15T08:33:25.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Hace unos meses tuve la oportunidad de visitar China en un viaje de estudio con varios colegas de COMEXI. En Shenzhen visitamos el Museo de Ciencias y Tecnología, un espacio impresionante que documenta los avances científicos chinos explicados didácticamente. Obviamente no soy…",
+      "url": "https://www.eleconomista.com.mx/opinion/descifrando-universo-fisica-cuantica-ia-20261215-849043.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "AI taught robots to think. Now they need to learn to move.",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-15T08:24:23.000Z",
+      "categoria": "ia",
+      "resumen": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will watching a person. Each job has to be practiced on the…",
+      "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "El futuro de la seguridad alimentaria y su imprescindible vínculo con la conservación de la diversidad genética vegetal",
+      "fuente": "El Economista",
+      "fecha": "2026-12-15T06:25:33.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Es una verdad reconocida que en el origen mismo de la civilización está la agricultura, cuyo desarrollo hubiera sido imposible sin el conocimiento y manejo del patrimonio genético vegetal, a lo que denominamos recursos fitogenéticos y que ha sido la base de la alimentación…",
+      "url": "https://www.eleconomista.com.mx/opinion/futuro-seguridad-alimentaria-imprescindible-vinculo-conservacion-diversidad-genetica-vegetal-20261215-849015.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Kodiak launches daily driverless freight runs in Texas",
+      "fuente": "The Verge",
+      "fecha": "2026-12-14T22:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Kodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways, launching daily driverless freight operations for Ikea between Dallas and Houston. The inaugural run took place December 5th, capping four years of supervised testing…",
+      "url": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-14T21:49:44.000Z",
+      "categoria": "ia",
+      "resumen": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-14T20:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "I got hacked and now treat local security with more care",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-14T19:14:50.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://mrlokans.work/posts/towards-a-more-secure-local-environment/ Comments URL: https://news.ycombinator.com/item?id=50895210 Points: 353 # Comments: 146",
+      "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Apple’s iOS 27.3 update expands Siri AI",
+      "fuente": "The Verge",
+      "fecha": "2026-12-14T18:32:19.000Z",
+      "categoria": "ia",
+      "resumen": "Apple has just released iOS 27.3, introducing expanded capabilities for Siri AI alongside additional updates to the Safari, Health, and Apple TV apps on iPhones. It's another big software update since Apple launched its long-awaited Siri AI overhaul with iOS 27 in September,…",
+      "url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "We might be easier to clone than we think",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-14T18:07:49.000Z",
+      "categoria": "ia",
+      "resumen": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor who works on…",
+      "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Is insurance the answer?",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-14T18:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Meet Skydive",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-14T18:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+      "url": "https://openai.com/index/meet-skydive",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Preserving human understanding in the age of superintelligence",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-14T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "tambien_en": [],
+      "relevancia": 3
+    },
+    {
+      "titulo": "G7 Cybersecurity Working Group Statement on Strengthening Small and Medium-Sized Enterprises’ Cybersecurity Capabilities",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-14T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "This joint statement from the Cybersecurity and Infrastructure Security Agency (CISA) and Group of Seven (G7) Cybersecurity Working Group partners recognizes the important role small and medium enterprises (SMEs) play in national economies, employment, and global supply chains.…",
+      "url": "https://www.cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises",
+      "tambien_en": [],
+      "relevancia": 3
+    },
+    {
+      "titulo": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-14T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "tambien_en": [],
+      "relevancia": 2
+    }
+  ]
+}

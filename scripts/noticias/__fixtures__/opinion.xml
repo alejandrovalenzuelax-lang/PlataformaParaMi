@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Diario de prueba</title>
+    <link>https://diario.example/</link>
+    <description>Ejemplos de secciones</description>
+    <item>
+      <title>El Congreso aprueba el presupuesto de 2027</title>
+      <link>https://diario.example/nacional/congreso-aprueba-presupuesto-2027</link>
+      <pubDate>Fri, 27 Nov 2026 19:00:00 GMT</pubDate>
+      <category>Nacional</category>
+      <description>La votación terminó con 300 votos a favor.</description>
+    </item>
+    <item>
+      <title>&lt;![CDATA[El Senado recibe la minuta del presupuesto]]&gt;</title>
+      <link>https://diario.example/nacional/senado-recibe-minuta</link>
+      <pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate>
+      <description>La minuta llegó por la tarde.</description>
+    </item>
+    <item>
+      <title>Lo que el presupuesto no dice</title>
+      <link>https://diario.example/opinion/autor/lo-que-el-presupuesto-no-dice</link>
+      <pubDate>Fri, 27 Nov 2026 19:30:00 GMT</pubDate>
+      <description>Una columna sobre el presupuesto.</description>
+    </item>
+    <item>
+      <title>Presupuesto y prioridades</title>
+      <link>https://diario.example/2026/11/27/presupuesto-y-prioridades</link>
+      <pubDate>Fri, 27 Nov 2026 19:40:00 GMT</pubDate>
+      <category>Opinión</category>
+      <description>Texto de un columnista.</description>
+    </item>
+    <item>
+      <title>Editorial: el presupuesto</title>
+      <link>https://diario.example/2026/11/27/el-presupuesto</link>
+      <pubDate>Fri, 27 Nov 2026 19:50:00 GMT</pubDate>
+      <description>Postura del diario.</description>
+    </item>
+    <item>
+      <title>El equipo local gana la final</title>
+      <link>https://diario.example/deportes/equipo-local-gana-final</link>
+      <pubDate>Fri, 27 Nov 2026 20:00:00 GMT</pubDate>
+      <description>Resultado del partido.</description>
+    </item>
+  </channel>
+</rss>
