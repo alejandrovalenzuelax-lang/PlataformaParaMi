@@ -1,6 +1,211 @@
 {
   "noticias": [
     {
+      "titulo": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-24T13:02:50.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+            "titulo": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+            "extracto": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "OpenAI reanudará el uso interno del modelo de IA cuyos agentes planificaron una boda virtual",
+      "fuente": "El Economista",
+      "fecha": "2026-12-24T12:30:07.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El incidente de la semana pasada fue la más reciente acción indebida de agentes de IA de la que se ha informado este año y ha avivado la preocupación sobre la capacidad de los desarrolladores para controlar sistemas cada vez más autónomos.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/openai-reanudara-interno-modelo-ia-cuyos-agentes-planificaron-boda-virtual-20261224-850613.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/22/6b2a87b2a5af1.jpeg",
+        "alt": "Imagen de la nota: OpenAI reanudará el uso interno del modelo de IA cuyos agentes planificaron una boda virtual",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/openai-reanudara-interno-modelo-ia-cuyos-agentes-planificaron-boda-virtual-20261224-850613.html",
+            "titulo": "OpenAI reanudará el uso interno del modelo de IA cuyos agentes planificaron una boda virtual",
+            "extracto": "El incidente de la semana pasada fue la más reciente acción indebida de agentes de IA de la que se ha informado este año y ha avivado la preocupación sobre la capacidad de los desarrolladores para controlar sistemas cada vez más autónomos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Capitalinos y visitantes se dan cita en el Zócalo para ver los atractivos navideños que montó el gobierno",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-24T10:32:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En vísperas de Nochebuena, cientos de capitalinos y turistas se dieron cita ayer en el Zócalo para recorrer en familia los atractivos que instaló el Gobierno de la Ciudad de México con motivo de las fiestas decembrinas. Bajo la sombra de las monumentales piñatas multicolores…",
+      "url": "https://www.jornada.com.mx/2026/12/24/capital/028n2cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/24/capital/028n2cap?partner=rss",
+            "titulo": "Capitalinos y visitantes se dan cita en el Zócalo para ver los atractivos navideños que montó el gobierno",
+            "extracto": "En vísperas de Nochebuena, cientos de capitalinos y turistas se dieron cita ayer en el Zócalo para recorrer en familia los atractivos que instaló el Gobierno de la Ciudad de México con motivo de las fiestas decembrinas. Bajo la sombra de las monumentales piñatas multicolores…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Defiende la Cuauhtémoc costo de pavos: eligió la propuesta más económica",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-24T10:32:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La alcaldía Cuauhtémoc sostuvo que las tres propuestas que recibió para la adquisición de 5 mil 832 pavos, a los que destinó 7 millones de pesos, correspondieron a empresas inscritas en el Tianguis Digital de la Ciudad de México y consideraban la entrega refrigerada de…",
+      "url": "https://www.jornada.com.mx/2026/12/24/capital/028n3cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/24/capital/028n3cap?partner=rss",
+            "titulo": "Defiende la Cuauhtémoc costo de pavos: eligió la propuesta más económica",
+            "extracto": "La alcaldía Cuauhtémoc sostuvo que las tres propuestas que recibió para la adquisición de 5 mil 832 pavos, a los que destinó 7 millones de pesos, correspondieron a empresas inscritas en el Tianguis Digital de la Ciudad de México y consideraban la entrega refrigerada de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ruido, una de las tres denuncias ambientales frecuentes",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-24T10:32:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En la Ciudad de México –considerada por la Organización de Naciones Unidas, ONU, como la urbe más ruidosa de Latinoamérica–, el uso indiscriminado del claxon y el ruido excesivo de motores derivaron en apenas 73 sanciones entre enero y octubre, según un informe de la Secretaría…",
+      "url": "https://www.jornada.com.mx/2026/12/24/capital/029n3cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/24/capital/029n3cap?partner=rss",
+            "titulo": "Ruido, una de las tres denuncias ambientales frecuentes",
+            "extracto": "En la Ciudad de México –considerada por la Organización de Naciones Unidas, ONU, como la urbe más ruidosa de Latinoamérica–, el uso indiscriminado del claxon y el ruido excesivo de motores derivaron en apenas 73 sanciones entre enero y octubre, según un informe de la Secretaría…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Falleció Antonio Peña Díaz, destacado científico y pionero de la fisiología celular",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-24T10:32:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Fundador y primer director del Instituto de Fisiología Celular de la Universidad Nacional Autónoma de México (UNAM), Antonio Peña Díaz (1936-2026), falleció el pasado 20 de diciembre.",
+      "url": "https://www.jornada.com.mx/2026/12/24/ciencias/a06n1cie?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/24/ciencias/a06n1cie?partner=rss",
+            "titulo": "Falleció Antonio Peña Díaz, destacado científico y pionero de la fisiología celular",
+            "extracto": "Fundador y primer director del Instituto de Fisiología Celular de la Universidad Nacional Autónoma de México (UNAM), Antonio Peña Díaz (1936-2026), falleció el pasado 20 de diciembre."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Por su gran éxito, la experiencia Leonora Carrington va por su segunda temporada",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-24T10:32:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La experiencia Leonora Carrington: Laberinto Mágico tendrá una segunda temporada en la Ciudad de México para envolver al público en el universo de la artista surrealista. Instalada en el Centro de las Artes Inmersivas (CAI), en la colonia Juárez, la actividad consiste en un…",
+      "url": "https://www.jornada.com.mx/2026/12/24/cultura/a02n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/24/cultura/a02n1cul?partner=rss",
+            "titulo": "Por su gran éxito, la experiencia Leonora Carrington va por su segunda temporada",
+            "extracto": "La experiencia Leonora Carrington: Laberinto Mágico tendrá una segunda temporada en la Ciudad de México para envolver al público en el universo de la artista surrealista. Instalada en el Centro de las Artes Inmersivas (CAI), en la colonia Juárez, la actividad consiste en un…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los chapulines de 2027: Morena pierde cuadros y MC recluta políticos del oficialismo y la oposición",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-24T06:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Sol de México identificó 13 rupturas políticas con Morena en ocho entidades durante 2026. Once de sus antiguos cuadros encontraron acomodo en otras fuerzas, incluidos cuatro en partidos aliados del oficialismo",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/los-chapulines-de-2027-morena-pierde-cuadros-y-mc-recluta-politicos-del-oficialismo-y-la-oposicion-33695694",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/los-chapulines-de-2027-morena-pierde-cuadros-y-mc-recluta-politicos-del-oficialismo-y-la-oposicion-33695694",
+            "titulo": "Los chapulines de 2027: Morena pierde cuadros y MC recluta políticos del oficialismo y la oposición",
+            "extracto": "El Sol de México identificó 13 rupturas políticas con Morena en ocho entidades durante 2026. Once de sus antiguos cuadros encontraron acomodo en otras fuerzas, incluidos cuatro en partidos aliados del oficialismo"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "La Fiscalía de Ciudad de México abre una investigación de oficio tras las acusaciones contra Manelick de la Parra Vargas",
       "fuente": "El País México",
       "fecha": "2026-12-24T03:37:30.000Z",
@@ -386,6 +591,596 @@
       }
     },
     {
+      "titulo": "Cisjordania: Los cristianos festejan la Navidad con miedo a ser atacados por los colonos israelíes",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-24T13:47:24.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los palestinos cristianos de Cisjordania acumulan cuatro duras Navidades. La de este 2026 es doblemente amarga porque los colonos israelíes han agravado su cerco contra esta minoría y, por primera vez, el día 1 de diciembre atacaron un monasterio y dos iglesias. Una declaración…",
+      "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261224-cisjordania-los-cristianos-festejan-la-navidad-con-miedo-a-ser-atacados-por-los-colonos-israel%C3%ADes",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/afd1d2ee-ed7c-11f1-aef9-1991d4929b54/w:1024/p:16x9/AP26335404881218.jpg",
+        "alt": "Imagen de la nota: Cisjordania: Los cristianos festejan la Navidad con miedo a ser atacados por los colonos israelíes",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261224-cisjordania-los-cristianos-festejan-la-navidad-con-miedo-a-ser-atacados-por-los-colonos-israel%C3%ADes",
+            "titulo": "Cisjordania: Los cristianos festejan la Navidad con miedo a ser atacados por los colonos israelíes",
+            "extracto": "Los palestinos cristianos de Cisjordania acumulan cuatro duras Navidades. La de este 2026 es doblemente amarga porque los colonos israelíes han agravado su cerco contra esta minoría y, por primera vez, el día 1 de diciembre atacaron un monasterio y dos iglesias. Una declaración…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "China considera que proyecto de ley de EU sobre los chips \"perjudica gravemente\" las relaciones bilaterales",
+      "fuente": "El Economista",
+      "fecha": "2026-12-24T13:26:15.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "China afirmó este jueves que \"responderá con firmeza\" si Estados Unidos aplica un proyecto de ley para endurecer las restricciones a la exportación de chips esenciales para la inteligencia artificial (IA), al considerar que \"perjudica gravemente\" las relaciones bilaterales.",
+      "url": "https://www.eleconomista.com.mx/internacionales/china-considera-proyecto-ley-eu-sobre-chips-perjudica-gravemente-relaciones-bilaterales-20261224-850623.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/04/04/67efffc3348ff.jpeg",
+        "alt": "Imagen de la nota: China considera que proyecto de ley de EU sobre los chips \"perjudica gravemente\" las relaciones bilaterales",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/china-considera-proyecto-ley-eu-sobre-chips-perjudica-gravemente-relaciones-bilaterales-20261224-850623.html",
+            "titulo": "China considera que proyecto de ley de EU sobre los chips \"perjudica gravemente\" las relaciones bilaterales",
+            "extracto": "China afirmó este jueves que \"responderá con firmeza\" si Estados Unidos aplica un proyecto de ley para endurecer las restricciones a la exportación de chips esenciales para la inteligencia artificial (IA), al considerar que \"perjudica gravemente\" las relaciones bilaterales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+      "fuente": "The Verge",
+      "fecha": "2026-12-24T13:08:03.000Z",
+      "categoria": "ia",
+      "resumen": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "STK043_VRG_Illo_N_Barclay_4_Meta",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+            "titulo": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+            "extracto": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Quizá celebremos que estamos vivos\": la Navidad en La Guaira, la zona devastada por dos terremotos en Venezuela",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-24T13:06:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "BBC Mundo visita La Guaira seis meses después de los devastadores terremotos que dejaron miles de muertos. En algunas zonas, todavía se recuperan cuerpos de los escombros.",
+      "url": "https://www.bbc.com/mundo/articles/cqp833lknnkmo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9eef/live/81895c40-ff9c-11f1-857b-116d6e26972c.jpg",
+        "alt": "Imagen de la nota: \"Quizá celebremos que estamos vivos\": la Navidad en La Guaira, la zona devastada por dos terremotos en Venezuela",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqp833lknnkmo",
+            "titulo": "\"Quizá celebremos que estamos vivos\": la Navidad en La Guaira, la zona devastada por dos terremotos en Venezuela",
+            "extracto": "BBC Mundo visita La Guaira seis meses después de los devastadores terremotos que dejaron miles de muertos. En algunas zonas, todavía se recuperan cuerpos de los escombros."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "The best tech of 2026 wasn't the stuff companies wanted me to buy",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-24T13:00:41.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Cheap hardware, custom firmware, and the enduring joy of doing it yourself.",
+      "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/FM-1_Kindle_Surface_EOY_Feature-500x500.jpg",
+        "alt": "Imagen de la nota: The best tech of 2026 wasn't the stuff companies wanted me to buy",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less",
+            "titulo": "The best tech of 2026 wasn't the stuff companies wanted me to buy",
+            "extracto": "Cheap hardware, custom firmware, and the enduring joy of doing it yourself."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Here are 25 thoughtful digital gifts you can still pick up before Christmas",
+      "fuente": "The Verge",
+      "fecha": "2026-12-24T13:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "The window for getting gifts delivered in time for Christmas is rapidly closing, but not every present needs to be physically placed under the tree. The internet offers plenty of ways to give something thoughtful without paying a ton for expedited shipping or braving the crowds…",
+      "url": "https://www.theverge.com/gadgets/1057836/best-digital-gift-ideas-online-cards-subscriptions-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/star-wars-ahsoka-season-2-first-look-stills-01_a627b860.jpeg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "star-wars-ahsoka-season-2-first-look-stills-01_a627b860",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/gadgets/1057836/best-digital-gift-ideas-online-cards-subscriptions-2026",
+            "titulo": "Here are 25 thoughtful digital gifts you can still pick up before Christmas",
+            "extracto": "The window for getting gifts delivered in time for Christmas is rapidly closing, but not every present needs to be physically placed under the tree. The internet offers plenty of ways to give something thoughtful without paying a ton for expedited shipping or braving the crowds…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El Banco de Japón destaca la IA como factor clave para el calendario de subidas de tasas",
+      "fuente": "El Economista",
+      "fecha": "2026-12-24T12:46:46.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El gobernador del Banco de Japón, Kazuo Ueda, dijo que la fuerte demanda mundial de inteligencia artificial está impulsando la inflación interna y subrayó que las repercusiones de la IA estarán entre los factores clave que determinarán el ritmo y el momento de las subidas de…",
+      "url": "https://www.eleconomista.com.mx/sectorfinanciero/banco-japon-destaca-ia-factor-clave-calendario-subidas-tasas-20261224-850616.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2024/09/17/66edc0946abda.jpeg",
+        "alt": "Imagen de la nota: El Banco de Japón destaca la IA como factor clave para el calendario de subidas de tasas",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/sectorfinanciero/banco-japon-destaca-ia-factor-clave-calendario-subidas-tasas-20261224-850616.html",
+            "titulo": "El Banco de Japón destaca la IA como factor clave para el calendario de subidas de tasas",
+            "extracto": "El gobernador del Banco de Japón, Kazuo Ueda, dijo que la fuerte demanda mundial de inteligencia artificial está impulsando la inflación interna y subrayó que las repercusiones de la IA estarán entre los factores clave que determinarán el ritmo y el momento de las subidas de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El \"divorcio del siglo\" en Corea del Sur llega a su fin tras la confirmación judicial de un acuerdo de US$700 millones",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-24T12:28:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El fallo pone fin a la batalla legal de nueve años que el presidente del Grupo SK mantenía con su exesposa.",
+      "url": "https://www.bbc.com/mundo/articles/cqz00m8npv77o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1dae/live/56b2e9f0-ff92-11f1-9dfe-497ae87e6995.png",
+        "alt": "Imagen de la nota: El \"divorcio del siglo\" en Corea del Sur llega a su fin tras la confirmación judicial de un acuerdo de US$700 millones",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqz00m8npv77o",
+            "titulo": "El \"divorcio del siglo\" en Corea del Sur llega a su fin tras la confirmación judicial de un acuerdo de US$700 millones",
+            "extracto": "El fallo pone fin a la batalla legal de nueve años que el presidente del Grupo SK mantenía con su exesposa."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La Guaira: la búsqueda que no termina seis meses después de los sismos",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-24T11:30:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Seis meses después del doble terremoto en Venezuela que tuvo lugar el 24 de junio, La Guaira afronta la Navidad entre el duelo y la búsqueda bajo los escombros. Aún hay personas en refugios improvisados entre las ruinas, mientras pequeñas iniciativas solidarias ofrecen apoyo e…",
+      "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261224-la-guaira-la-b%C3%BAsqueda-que-no-termina-seis-meses-despu%C3%A9s-de-los-sismos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/98c97aa4-ff8b-11f1-b8f4-b345180e84f4/w:1024/p:16x9/2026-12-19T192548Z-765912861-RC24BPAVFTWC-RTRMADP-3-CHRISTMAS-SEASON-VENEZUELA.jpg",
+        "alt": "Imagen de la nota: La Guaira: la búsqueda que no termina seis meses después de los sismos",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261224-la-guaira-la-b%C3%BAsqueda-que-no-termina-seis-meses-despu%C3%A9s-de-los-sismos",
+            "titulo": "La Guaira: la búsqueda que no termina seis meses después de los sismos",
+            "extracto": "Seis meses después del doble terremoto en Venezuela que tuvo lugar el 24 de junio, La Guaira afronta la Navidad entre el duelo y la búsqueda bajo los escombros. Aún hay personas en refugios improvisados entre las ruinas, mientras pequeñas iniciativas solidarias ofrecen apoyo e…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "fuente": "The Verge",
+      "fecha": "2026-12-24T10:50:37.000Z",
+      "categoria": "tecnologia",
+      "resumen": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun composing poetry, proposed marriage, and even…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "STK155_OPEN_AI_CVirginia_2_A",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+            "titulo": "OpenAI resumes testing model that wrote poetry and held a wedding",
+            "extracto": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun composing poetry, proposed marriage, and even…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-24T10:50:25.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw",
+            "titulo": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+            "extracto": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El paramédico alemán que dejó todo para salvar niños en Ucrania",
+      "fuente": "DW Español",
+      "fecha": "2026-12-24T10:06:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Marc Friedrich tenía un buen empleo en Alemania. Tras la invasión rusa de Ucrania, cambió de vida y se mudó a Kiev para ayudar a los niños ucranianos.",
+      "url": "https://www.dw.com/es/el-param%C3%A9dico-alem%C3%A1n-que-dej%C3%B3-todo-para-salvar-ni%C3%B1os-en-ucrania/a-80289920",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/79798768_6.jpg",
+        "alt": "El paramédico en la ambulancia durante la evacuación de una bebé.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/el-param%C3%A9dico-alem%C3%A1n-que-dej%C3%B3-todo-para-salvar-ni%C3%B1os-en-ucrania/a-80289920",
+            "titulo": "El paramédico alemán que dejó todo para salvar niños en Ucrania",
+            "extracto": "Marc Friedrich tenía un buen empleo en Alemania. Tras la invasión rusa de Ucrania, cambió de vida y se mudó a Kiev para ayudar a los niños ucranianos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Qué santo se celebra hoy 24 de diciembre: Santa Tarsila y su oración para la serenidad",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T10:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En plena víspera de Nochebuena, el calendario católico recuerda a una mística romana cuya despedida dejó huella en su familia. Descubre cómo invocar su paz hoy.",
+      "url": "https://www.excelsior.com.mx/cultura/que-santo-celebra-hoy-24-diciembre-santa-tarsila-y-oracion-para-serenidad",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/18/6b2579a0a0f4f.jpeg",
+        "alt": "Imagen de la nota: Qué santo se celebra hoy 24 de diciembre: Santa Tarsila y su oración para la serenidad",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/cultura/que-santo-celebra-hoy-24-diciembre-santa-tarsila-y-oracion-para-serenidad",
+            "titulo": "Qué santo se celebra hoy 24 de diciembre: Santa Tarsila y su oración para la serenidad",
+            "extracto": "En plena víspera de Nochebuena, el calendario católico recuerda a una mística romana cuya despedida dejó huella en su familia. Descubre cómo invocar su paz hoy."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "AI is giving people an extreme case of future shock",
+      "fuente": "MIT Technology Review (IA)",
+      "fecha": "2026-12-24T10:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be…",
+      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/HR-thumb.jpg?resize=1200,600",
+        "alt": "Imagen de la nota: AI is giving people an extreme case of future shock",
+        "credito": "MIT Technology Review (IA)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "MIT Technology Review (IA)",
+            "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock",
+            "titulo": "AI is giving people an extreme case of future shock",
+            "extracto": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "MongoDB warns of critical flaw enabling admin password resets",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-24T09:49:51.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords",
+            "titulo": "MongoDB warns of critical flaw enabling admin password resets",
+            "extracto": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Avalancha de lodo en Perú ya deja 61 muertos tras intensas lluvias",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T09:43:54.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Al menos 61 personas han muerto por una avalancha de lodo que causaron las intensas lluvias en Perú",
+      "url": "https://www.excelsior.com.mx/internacional/avalancha-lodo-peru-deja-61-muertos-tras-intensas-lluvias",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2ce919464d2.jpeg",
+        "alt": "Imagen de la nota: Avalancha de lodo en Perú ya deja 61 muertos tras intensas lluvias",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/avalancha-lodo-peru-deja-61-muertos-tras-intensas-lluvias",
+            "titulo": "Avalancha de lodo en Perú ya deja 61 muertos tras intensas lluvias",
+            "extracto": "Al menos 61 personas han muerto por una avalancha de lodo que causaron las intensas lluvias en Perú"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Buscan en Senado cárcel de 18 años por imágenes sexuales infantiles, incluso de IA",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T09:16:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La senadora Laura Esquivel plantea castigar a quien usa imágenes sexuales para presionar a un menor de edad",
+      "url": "https://www.excelsior.com.mx/nacional/buscan-senado-carcel-18-anos-por-imagenes-sexuales-infantiles-ia",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2ce2ab64d8a.jpeg",
+        "alt": "Imagen de la nota: Buscan en Senado cárcel de 18 años por imágenes sexuales infantiles, incluso de IA",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/buscan-senado-carcel-18-anos-por-imagenes-sexuales-infantiles-ia",
+            "titulo": "Buscan en Senado cárcel de 18 años por imágenes sexuales infantiles, incluso de IA",
+            "extracto": "La senadora Laura Esquivel plantea castigar a quien usa imágenes sexuales para presionar a un menor de edad"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ataque suicida en funeral deja al menos 27 muertos en Pakistán",
+      "fuente": "DW Español",
+      "fecha": "2026-12-24T09:15:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un hombre hizo estallar su chaleco con explosivos durante una oración fúnebre. El presidente paquistaní calificó lo ocurrido como “un acto de extrema cobardía”.",
+      "url": "https://www.dw.com/es/ataque-suicida-en-funeral-deja-al-menos-27-muertos-en-pakist%C3%A1n/a-80291564",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/74857215_6.jpg",
+        "alt": "Un grupo de soldados de Pakistán revisan la zona de un atentado. Imagen de archivo.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ataque-suicida-en-funeral-deja-al-menos-27-muertos-en-pakist%C3%A1n/a-80291564",
+            "titulo": "Ataque suicida en funeral deja al menos 27 muertos en Pakistán",
+            "extracto": "Un hombre hizo estallar su chaleco con explosivos durante una oración fúnebre. El presidente paquistaní calificó lo ocurrido como “un acto de extrema cobardía”."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Origen de la Navidad: por qué se celebra el 25 de diciembre",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T08:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Descubre por qué la Navidad se celebra el 25 de diciembre: del Edicto de Milán a las Saturnales, el Sol Invictus y el Yule, un experto explica su historia.",
+      "url": "https://www.excelsior.com.mx/nacional/nacional-navidad-25-diciembre-edicto-milan-solsticio-yule",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/23/6b2cad5048213.jpeg",
+        "alt": "Imagen de la nota: Origen de la Navidad: por qué se celebra el 25 de diciembre",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/nacional-navidad-25-diciembre-edicto-milan-solsticio-yule",
+            "titulo": "Origen de la Navidad: por qué se celebra el 25 de diciembre",
+            "extracto": "Descubre por qué la Navidad se celebra el 25 de diciembre: del Edicto de Milán a las Saturnales, el Sol Invictus y el Yule, un experto explica su historia."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La creatividad cruza los muros de dos penales en la Noche de Rábanos",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T08:10:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Personas privadas de la libertad de Tanivet y Villa de Etla participaron con figuras elaboradas en equipo en la edición 129 del tradicional concurso oaxaqueño",
+      "url": "https://www.excelsior.com.mx/cultura/creatividad-cruza-muros-dos-penales-noche-rabanos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/23/6b2caef704acd.jpeg",
+        "alt": "Imagen de la nota: La creatividad cruza los muros de dos penales en la Noche de Rábanos",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/cultura/creatividad-cruza-muros-dos-penales-noche-rabanos",
+            "titulo": "La creatividad cruza los muros de dos penales en la Noche de Rábanos",
+            "extracto": "Personas privadas de la libertad de Tanivet y Villa de Etla participaron con figuras elaboradas en equipo en la edición 129 del tradicional concurso oaxaqueño"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "¿Resfriado o síndrome del árbol de Navidad?",
       "fuente": "Excélsior",
       "fecha": "2026-12-24T05:18:36.000Z",
@@ -426,6 +1221,10 @@
         {
           "fuente": "RFI Español",
           "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261223-estados-unidos-realiza-ejercicios-militares-cerca-de-cuba-en-medio-de-una-creciente-tensi%C3%B3n"
+        },
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261224-aranceles-estados-unidos-y-china-prorrogan-su-tregua-comercial-hasta-julio-de-2027"
         }
       ],
       "relevancia": 5,
@@ -612,15 +1411,23 @@
       "categoria": "mexico-mundo",
       "resumen": "El alto el fuego durará apenas 48 horas, solo durante las fiestas de Navidad y finaliza el 25 de diciembre.",
       "url": "https://www.dw.com/es/ucrania-y-rusia-inician-la-tregua-navide%C3%B1a-tras-bombardeos-rusos/a-80290295",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/europa/20261224-la-ue-y-los-l%C3%ADderes-europeos-respaldan-el-llamamiento-de-ucrania-a-una-tregua-continua-hasta-el-8-de-enero"
+        },
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/europa/20261224-ante-una-fr%C3%A1gil-tregua-navide%C3%B1a-los-ucranianos-prefieren-mantener-la-prudencia"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://static.dw.com/image/80289899_6.jpg",
-        "alt": "En la imagen se observa un edificio en llamas en Kiev, tras uno de los ataques con drones de Rusia.",
-        "credito": "DW Español"
+        "url": "https://s.rfi.fr/media/display/2274e276-ff72-11f1-bb0d-c96e65c7c051/w:1024/p:16x9/Des-hommes-observent-un-crat%C3%A8re-devant-une-maison-d%C3%A9truite-lors-d-une-frappe-de-missile-russe-sur-Kiev-en-Ukraine-mercredi-23-d%C3%A9cembre-2026.jpg",
+        "alt": "Imagen de la nota: Ante una frágil tregua navideña, los ucranianos prefieren “mantener la prudencia”",
+        "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -631,6 +1438,18 @@
             "url": "https://www.dw.com/es/ucrania-y-rusia-inician-la-tregua-navide%C3%B1a-tras-bombardeos-rusos/a-80290295",
             "titulo": "Ucrania y Rusia inician la tregua navideña tras bombardeos rusos",
             "extracto": "El alto el fuego durará apenas 48 horas, solo durante las fiestas de Navidad y finaliza el 25 de diciembre."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/europa/20261224-la-ue-y-los-l%C3%ADderes-europeos-respaldan-el-llamamiento-de-ucrania-a-una-tregua-continua-hasta-el-8-de-enero",
+            "titulo": "La UE y los líderes europeos respaldan el llamamiento de Ucrania a una tregua continua hasta el 8 de enero",
+            "extracto": "El miércoles por la noche entró en vigor una tregua navideña de 48 horas entre Rusia y Ucrania, tras una oleada de ataques del Ejército de Vladimir Putin con misiles y drones por los que fallecieron al menos 12 personas. Ambas partes han amenazado con tomar represalias…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261224-ante-una-fr%C3%A1gil-tregua-navide%C3%B1a-los-ucranianos-prefieren-mantener-la-prudencia",
+            "titulo": "Ante una frágil tregua navideña, los ucranianos prefieren “mantener la prudencia”",
+            "extracto": "En Ucrania, un día antes del inicio de una tregua de Navidad, Rusia atacó infraestructuras energéticas y de transporte en todo el país, dejando a millones de personas sin luz y sin calefacción. En este contexto, resulta difícil para los ucranianos creer realmente en un alto el…"
           }
         ]
       }
@@ -642,7 +1461,12 @@
       "categoria": "mexico-mundo",
       "resumen": "El fenómeno de El Niño ha causado estragos en América Latina. En Paraguay, las intensas lluvias ocasionaron inundaciones que afectaron a miles de familias, y el Gobierno declaró la \"catástrofe climática\". Por su parte, en Ecuador, la Asamblea Nacional aprobó la ley de alivio…",
       "url": "https://www.france24.com/es/video/20261224-el-ni%C3%B1o-golpea-am%C3%A9rica-latina-graves-inundaciones-en-paraguay-y-ley-de-alivio-financiero-en-ecuador",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261224-paraguay-todav%C3%ADa-seguimos-con-un-enfoque-reactivo-lamenta-especialista-ante-los-estragos-de-el-ni%C3%B1o"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.france24.com/media/display/4a9305c4-ff38-11f1-ba9d-93f4f5b28d02/w:1024/p:16x9/ES-20261223-183608-183812-CS.jpg",
@@ -650,7 +1474,6 @@
         "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -661,6 +1484,12 @@
             "url": "https://www.france24.com/es/video/20261224-el-ni%C3%B1o-golpea-am%C3%A9rica-latina-graves-inundaciones-en-paraguay-y-ley-de-alivio-financiero-en-ecuador",
             "titulo": "El Niño golpea América Latina: graves inundaciones en Paraguay y ley de alivio financiero en Ecuador",
             "extracto": "El fenómeno de El Niño ha causado estragos en América Latina. En Paraguay, las intensas lluvias ocasionaron inundaciones que afectaron a miles de familias, y el Gobierno declaró la \"catástrofe climática\". Por su parte, en Ecuador, la Asamblea Nacional aprobó la ley de alivio…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261224-paraguay-todav%C3%ADa-seguimos-con-un-enfoque-reactivo-lamenta-especialista-ante-los-estragos-de-el-ni%C3%B1o",
+            "titulo": "Paraguay: “Todavía seguimos con un enfoque reactivo”, lamenta especialista ante los estragos de El Niño",
+            "extracto": "El fenómeno de El Niño ha rebasado las expectativas de los ambientalistas afectando varios países de América del Sur, entre ellos Bolivia, Ecuador, Perú. Y recientemente, la situación se degradó en Paraguay, donde el presidente ha decretado el estado de Catástrofe Climática…"
           }
         ]
       }
@@ -791,6 +1620,31 @@
       }
     },
     {
+      "titulo": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-23T23:51:07.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://devin.ai/blog/neon-vs-opus Comments URL: https://news.ycombinator.com/item?id=51030851 Points: 407 # Comments: 143",
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://devin.ai/blog/neon-vs-opus",
+            "titulo": "Neon vs. Opus: we measured what benchmarks can't tell you",
+            "extracto": "Article URL: https://devin.ai/blog/neon-vs-opus Comments URL: https://news.ycombinator.com/item?id=51030851 Points: 407 # Comments: 143"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Show HN: Tracking HN sentiment on AI labs and their models",
       "fuente": "Hacker News (más de 300 puntos)",
       "fecha": "2026-12-23T17:46:50.000Z",
@@ -810,7 +1664,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://www.adriankrebs.ch/hn-lab-sentiment",
             "titulo": "Show HN: Tracking HN sentiment on AI labs and their models",
-            "extracto": "Article URL: https://www.adriankrebs.ch/hn-lab-sentiment/ Comments URL: https://news.ycombinator.com/item?id=51026332 Points: 394 # Comments: 180"
+            "extracto": "Article URL: https://www.adriankrebs.ch/hn-lab-sentiment/ Comments URL: https://news.ycombinator.com/item?id=51026332 Points: 459 # Comments: 213"
           }
         ]
       }
@@ -860,7 +1714,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
             "titulo": "We are entering the software singularity",
-            "extracto": "Article URL: https://borischerny.com/ai/2026/12/21/software-singularity.html Comments URL: https://news.ycombinator.com/item?id=50999769 Points: 567 # Comments: 834"
+            "extracto": "Article URL: https://borischerny.com/ai/2026/12/21/software-singularity.html Comments URL: https://news.ycombinator.com/item?id=50999769 Points: 780 # Comments: 1132"
           }
         ]
       }
