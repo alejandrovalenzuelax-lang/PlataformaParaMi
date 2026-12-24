@@ -312,6 +312,18 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `FO18`: en revisión (gemini)
 - **Hecho cuando:** cada lección de las 6 materias del bloque actual cuenta con explicación profunda (por qué, errores comunes y conexión con unidades previas), al menos 2 ejemplos resueltos paso a paso, 4 a 6 ejercicios graduados con pista y solución plegables (`<Ejercicio>`), 6 a 8 `<Pregunta>` de aplicación/análisis, una práctica comprobable de 20 a 40 min, `duracion_min` realista y soluciones verificadas; además videos comprobados con oEmbed en FP25 y FO18. Todo conservando `id`, rutas, preguntas y párrafos existentes para no romper avance ni subrayados de Howard.
 
+### G-49 · Profundizar la ruta de fundamentos y el bloque 2
+- **Estado por bloque:**
+  - `fundamentos-1` (ruta/fundamentos 01 a 07): en revisión (gemini)
+  - `fundamentos-2` (ruta/fundamentos 08 a 14): pendiente
+  - `FP30` (Sistemas operativos): pendiente
+  - `FP31` (Frameworks de programación web): pendiente
+  - `FP32` (Modelado y simulación de bases de datos): pendiente
+  - `FP28` (Seguridad informática e ingeniería social): pendiente
+  - `FP29` (Administración de proyectos de software): pendiente
+  - `FA06` (Testing): pendiente
+- **Hecho cuando:** cada lección de `ruta/fundamentos` y de las 6 materias del bloque 2 cuenta con explicación completa, al menos 2 ejemplos resueltos paso a paso, 4 a 6 `<Ejercicio>` con `slot="solucion"` estructurado cuando hay varios pasos o código, 6 a 8 `<Pregunta>` con `correcta` bien distribuida y opciones de largo parecido, práctica comprobable de 20 a 40 min, `duracion_min` realista, 1 o 2 videos comprobados con oEmbed donde falten, soluciones verificadas ejecutando código/cálculos y conservación intacta de `id`, rutas, preguntas y párrafos existentes.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |
