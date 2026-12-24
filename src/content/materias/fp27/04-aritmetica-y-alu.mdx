@@ -110,7 +110,7 @@ La ALU ejecuta `A + (~B) + 1`:
   nivel="intermedio"
   titulo="Suma de dos números negativos en 4 bits"
   pista="En complemento a dos de 4 bits, -5 es 1011 y -4 es 1100. Calcula los acarreos C3 y C4 para evaluar V = C3 XOR C4."
-  solucion="1011 + 1100 = 1 0111. Resultado de 4 bits: 0111 (+7). Acarreos: C1=0, C2=0, C3=1, C4=1? Revisemos: bit0: 1+0=1(C1=0); bit1: 1+0=1(C2=0); bit2: 0+1=1(C3=0); bit3: 1+1=0(C4=1). Entonces resultado = 0111 (+7), C=1, Z=0, N=0, V = C3 XOR C4 = 0 XOR 1 = 1. Hay desbordamiento con signo porque -5 + (-4) = -9 no cabe en [-8, +7]."
+  solucion="1011 + 1100 = 1 0111. Acarreos: C1=0, C2=0, C3=0, C4=1 (bit 0: 1+0=1; bit 1: 1+0=1; bit 2: 0+1=1; bit 3: 1+1=0 con acarreo 1). Resultado de 4 bits: 0111 (+7), con C=1, Z=0, N=0 y V = C3 XOR C4 = 0 XOR 1 = 1. Hay desbordamiento con signo porque -5 + (-4) = -9 no cabe en [-8, +7]."
 >
   Suma `-5 + (-4)` (`1011 + 1100`) en una ALU de 4 bits. ¿Qué resultado de 4 bits aparece y qué banderas (`Z, N, C, V`) se encienden?
 </Ejercicio>
