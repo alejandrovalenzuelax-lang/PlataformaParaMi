@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Diario A</title>
+    <link>https://diario-a.example/</link>
+    <description>Fixture de contraste</description>
+    <item>
+      <title>Banxico recorta la tasa de interés a 7% en su última reunión del año</title>
+      <link>https://diario-a.example/economia/banxico-recorta-tasa</link>
+      <pubDate>Fri, 27 Nov 2026 19:00:00 GMT</pubDate>
+      <description>La Junta de Gobierno de Banxico redujo la tasa objetivo en 25 puntos base, a 7%, con cuatro votos a favor y uno en contra.</description>
+      <media:content url="https://cdn.diario-a.example/banxico.jpg" type="image/jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Sismo de magnitud 6.1 sacude Oaxaca; Protección Civil reporta saldo blanco</title>
+      <link>https://diario-a.example/nacional/sismo-oaxaca</link>
+      <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
+      <description>El Servicio Sismológico Nacional informó un sismo de magnitud 6.1 con epicentro cerca de Juchitán, Oaxaca. Protección Civil dijo que no hay daños.</description>
+    </item>
+    <item>
+      <title>La UNAM abre la convocatoria de becas para estudiantes de ingeniería</title>
+      <link>https://diario-a.example/sociedad/unam-becas-ingenieria</link>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <description>La convocatoria cierra el 15 de diciembre y ofrece 500 becas.</description>
+    </item>
+  </channel>
+</rss>

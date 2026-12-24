@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "estado": "coinciden",
+    "se_sabe": [
+      { "texto": "Banxico redujo la tasa objetivo en 25 puntos base, a 7%.", "fuentes": ["Diario A", "Diario B"] },
+      { "texto": "La Junta de Gobierno votó cuatro a uno.", "fuentes": ["Diario A", "Diario B"] }
+    ],
+    "difieren": [],
+    "sin_confirmar": [
+      { "texto": "Quien votó en contra pidió mantener la tasa.", "fuente": "Diario B" }
+    ],
+    "para_pensar": ["¿Qué dato sobre la inflación ayudaría a entender el voto en contra?"]
+  },
+  {
+    "id": 1,
+    "estado": "se contradicen",
+    "se_sabe": [
+      { "texto": "Hubo un sismo en Oaxaca con epicentro cerca de Juchitán.", "fuentes": ["Diario A", "Diario B"] }
+    ],
+    "difieren": [
+      {
+        "tema": "Magnitud y daños",
+        "versiones": [
+          { "fuente": "Diario A", "dice": "Magnitud 6.1; Protección Civil dijo que no hay daños." },
+          { "fuente": "Diario B", "dice": "Magnitud 5.8; vecinos reportaron grietas en 12 viviendas." }
+        ]
+      }
+    ],
+    "sin_confirmar": [
+      { "texto": "Grietas en al menos 12 viviendas de Juchitán.", "fuente": "Diario B" }
+    ],
+    "para_pensar": [
+      "¿Qué fuente oficial permitiría comparar las dos magnitudes reportadas?",
+      "¿Cómo cambia la lectura del hecho si los daños se confirman?"
+    ]
+  }
+]
