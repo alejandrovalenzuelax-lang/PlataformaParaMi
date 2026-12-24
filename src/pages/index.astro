@@ -44,7 +44,7 @@ const conCierre = (await getCollection('recursos'))
 ---
 
 <Base titulo="Inicio">
-  <div class="grid max-w-contenido gap-8" data-inicio data-catalogo={JSON.stringify(catalogo)}>
+  <div class="grid max-w-contenido grid-cols-1 gap-8" data-inicio data-catalogo={JSON.stringify(catalogo)}>
     <section
       aria-labelledby="hoy"
       class="rounded-lg border border-borde border-s-4 border-s-acento bg-superficie p-5 sm:p-6"
@@ -100,7 +100,7 @@ const conCierre = (await getCollection('recursos'))
       )}
     </section>
 
-    <div class="grid gap-6 lg:grid-cols-3 lg:items-start">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
       <section aria-labelledby="noticias-hoy" class="tarjeta lg:col-span-2">
         <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde pb-3">
           <h2 id="noticias-hoy" class="text-xl font-semibold text-texto">Noticias del día</h2>
@@ -109,7 +109,7 @@ const conCierre = (await getCollection('recursos'))
           </a>
         </div>
         {noticias.length > 0 ? (
-          <ol class="mt-1 divide-y divide-borde">
+          <ol class="mt-1 divide-y divide-borde wrap-anywhere">
             {noticias.map(({ titulo, fuente, fecha, resumen, url }) => (
               <li class="py-3.5">
                 <a href={url} rel="noopener noreferrer" class="enlace font-medium">{titulo}</a>
@@ -127,7 +127,7 @@ const conCierre = (await getCollection('recursos'))
         <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde pb-3">
           <h2 id="cierres" class="text-xl font-semibold text-texto">Cursos que cierran pronto</h2>
         </div>
-        <ul class="mt-1 divide-y divide-borde">
+        <ul class="mt-1 divide-y divide-borde wrap-anywhere">
           {conCierre.map(({ id, titulo, proveedor, fecha_limite }) => (
             <li data-cierre={fecha_limite} hidden class="py-3">
               <a href={`/cursos/#recurso-${id}`} class="enlace font-medium">{titulo}</a>
