@@ -1,0 +1,114 @@
+---
+titulo: "Tableros de producto y analítica web responsable"
+materia: FA08
+orden: 5
+duracion_min: 18
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Diseñar un tablero de producto en una sola pantalla orientado a decisiones semanales."
+  - "Instrumentar eventos mínimos y limpios respetando la privacidad de los usuarios."
+  - "Evitar sesgos visuales y sobrecarga de gráficas al presentar métricas."
+fuentes:
+  - titulo: "SEO Starter Guide — Analítica y búsqueda"
+    autor: "Google Search Central"
+    url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+  - titulo: "Startup Library — Product Analytics"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+## Un tablero bueno se entiende en menos de un minuto
+
+Un error frecuente es llenar un tablero con 25 gráficas que nadie vuelve a abrir. Un buen **tablero de producto** cabe en una sola vista y responde cuatro preguntas cada semana:
+
+1. **¿Estamos entregando valor?** (Métrica norte + tendencia de las últimas 8 semanas).
+2. **¿Dónde se atoran los usuarios?** (Embudo AARRR con tasas paso a paso).
+3. **¿El negocio es sano?** (CAC, LTV, churn y margen).
+4. **¿Algo se rompió?** (Contramétricas: errores `5xx`, latencia p95, tickets).
+
+## Analítica web respetuosa con la privacidad
+
+Recoger *todo* sobre el usuario no mejora tus decisiones y aumenta tu riesgo legal (LFPDPPP y GDPR). La analítica moderna minimiza datos:
+- Mide eventos agregados y anónimos sin rastrear personas entre sitios de terceros.
+- Define un **plan de seguimiento** corto (10 a 15 eventos clave con nombres claros como `cotizacion_enviada`) en lugar de grabar cada movimiento del ratón.
+- Avisa de forma transparente en el aviso de privacidad qué se mide y para qué.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "Incluir 40 gráficas distintas en 6 pestañas para mostrar todo lo que tiene la base de datos",
+    "Concentrar en una vista clara la métrica norte, el embudo, la unidad económica y las contramétricas con contexto temporal",
+    "Mostrar solo números aislados sin compararlos contra la semana o meta anterior",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El exceso de gráficas paraliza la lectura y nadie usa el tablero.",
+    "Correcto: un tablero enfocado habilita decisiones rápidas cada semana.",
+    "Un número sin referencia temporal ni meta no dice si vas mejorando o empeorando.",
+  ]}
+>
+  ¿Qué caracteriza a un tablero de producto bien diseñado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Minimización: medir solo los eventos necesarios para mejorar el producto, de forma agregada y transparente en el aviso de privacidad",
+    "Guardar contraseñas y correos en eventos de analítica de terceros",
+    "Instalar seis scripts de rastreo publicitario sin avisar al usuario",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: reduce peso de JavaScript, mejora rendimiento y respeta la privacidad y la ley.",
+    "Nunca deben enviarse datos sensibles ni credenciales a herramientas de analítica.",
+    "Rastrear sin transparencia viola confianza y normativa de datos personales.",
+  ]}
+>
+  ¿Qué principio guía la analítica web responsable en un sitio moderno?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un documento breve que define los 10–15 eventos clave, sus nombres consistentes, cuándo se disparan y qué decisión informan",
+    "Una lista de contraseñas de administradores",
+    "Un archivo CSS para dar color a las gráficas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un plan de seguimiento evita eventos duplicados, nombres caóticos y datos basura.",
+    "No guarda credenciales.",
+    "No es un archivo de estilos.",
+  ]}
+>
+  ¿Qué es un plan de seguimiento (tracking plan) en analítica de producto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Truncar el eje Y para exagerar un cambio de 1 %",
+    "Usar escalas honestas, etiquetas claras con unidades y mostrar la tendencia junto a la meta o periodo previo",
+    "Usar gráficas de pastel 3D con 18 categorías",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Truncar ejes engaña a quien toma decisiones.",
+    "Correcto: las escalas honestas y comparaciones claras revelan la realidad sin distorsiones.",
+    "Las gráficas 3D con muchas categorías dificultan comparar proporciones.",
+  ]}
+>
+  ¿Qué práctica garantiza honestidad visual al presentar métricas en un tablero?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Qué cuatro bloques debería tener un tablero de producto?", reverso: "Métrica norte, embudo AARRR, unidad económica y contramétricas de calidad." },
+  { frente: "¿Qué es un plan de seguimiento (tracking plan)?", reverso: "Catálogo corto y consistente de eventos clave que se miden y qué pregunta responde cada uno." },
+  { frente: "¿Qué nunca debe enviarse a eventos de analítica?", reverso: "Contraseñas, tokens, tarjetas o datos personales identificables innecesarios." },
+  { frente: "¿Por qué un número sin referencia no sirve?", reverso: "Siempre necesita comparación (semana previa, meta o cohorte) para saber si es buena o mala señal." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Google Search Central" gratis certificado="sin certificado" duracion="Guía oficial" idioma="inglés" url="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">
+  Guía de inicio de SEO y medición orgánica (Google Search Central)
+</Recurso>

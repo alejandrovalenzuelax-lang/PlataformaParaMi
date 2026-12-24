@@ -1,0 +1,13 @@
+# Reglas por defecto de Gitleaks y una sola excepción, acotada.
+[extend]
+useDefault = true
+
+# Las imágenes de El País pasan por un redimensionador público que firma cada URL con
+# `?auth=<hex>`. Es parte del enlace a la imagen (sin ella no carga), no una credencial,
+# y llega en los lotes de noticias que escribe el recolector.
+[[allowlists]]
+description = "Firma pública del redimensionador de imágenes de El País en los lotes de noticias"
+condition = "AND"
+paths = ['''^src/content/noticias/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$''']
+regexTarget = "line"
+regexes = ['''"url": "https://imagenes\.elpais\.com/resizer/v2/[A-Z0-9]+\.(?:jpg|jpeg|png|webp)\?auth=[0-9a-f]{64}(?:&[a-z]+=[0-9a-z]+)*"''']
