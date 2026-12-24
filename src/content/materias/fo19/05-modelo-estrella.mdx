@@ -2,7 +2,7 @@
 titulo: "Modelar el censo con un esquema estrella"
 materia: FO19
 orden: 5
-duracion_min: 30
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -46,6 +46,99 @@ Una corrección ortográfica puede sobrescribirse (**tipo 1**). Si la pregunta e
 
 <Clave>Suma los hechos aditivos al grano correcto. Calcula de nuevo las razones después de agregar los conteos.</Clave>
 
+## Por qué el modelado dimensional separa hechos de dimensiones
+
+En la lección 4 viste cómo un `JOIN` con claves repetidas duplica totales. En una base de datos transaccional (**OLTP**, diseñada para registrar ventas rápidas una por una) las tablas se normalizan mucho para evitar redundancia. Pero en analítica (**OLAP**, diseñada para leer millones de filas y agrupar por año, región o categoría), hacer 12 `JOIN` encadenados vuelve las consultas lentas y confusas.
+
+El **esquema estrella** de Ralph Kimball resuelve ese problema organizando el modelo alrededor de dos tipos de tablas:
+- **Tabla de hechos (*fact table*):** estrecha y larga; guarda únicamente **claves foráneas** hacia las dimensiones y **medidas numéricas** al grano declarado (por ejemplo, `poblacion` y `viviendas_habitadas`).
+- **Tablas de dimensiones (*dimension tables*):** más cortas y anchas; guardan los atributos descriptivos por los que filtras, agrupas y etiquetas gráficas (`nombre`, `entidad`, `region`, `anio`, `trimestre`).
+
+### Hechos aditivos, semiaditivos y no aditivos
+
+No todos los números en una tabla de hechos se pueden sumar igual:
+- **Aditivos:** se pueden sumar a lo largo de **todas** las dimensiones (por ejemplo, `poblacion` en un mismo corte censal entre municipios, o `monto_venta` entre productos y días).
+- **Semiaditivos:** se pueden sumar entre algunas dimensiones pero **no** a lo largo del tiempo (por ejemplo, `saldo_en_inventario` o `poblacion` sumada entre los censos de 2010 y 2020: sumar la población de 2010 + 2020 duplicaría a los mismos habitantes).
+- **No aditivos:** razones, porcentajes o precios unitarios (`habitantes_por_vivienda`). Nunca se suman ni se promedian directamente; se recalculan dividiendo las sumas de sus componentes aditivos (`SUM(poblacion) / SUM(viviendas_habitadas)`).
+
+### Errores comunes al diseñar un esquema estrella
+
+- **Mezclar dos granos en la misma tabla de hechos:** guardar en la misma tabla filas de «municipio» junto con filas de «total estatal» obliga a poner filtros manuales en cada gráfica y garantiza conteos dobles tarde o temprano.
+- **Guardar razones precalculadas y luego promediarlas:** promediar `habitantes_por_vivienda` de 11 municipios da el mismo peso a un municipio de 10,000 habitantes que a uno de 948,990.
+- **Usar claves naturales mutables en dimensiones tipo 2:** si una entidad cambia de nombre o región con el tiempo, necesitas una **clave sustituta (*surrogate key*)** entera (p. ej. `id_municipio_sk`) para distinguir cada versión histórica.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: por qué NO debes promediar razones precalculadas
+
+Compara dos municipios ficticios:
+- **Municipio A:** `100,000` habitantes y `25,000` viviendas → razón = `4.00` hab/viv.
+- **Municipio B:** `1,000` habitantes y `500` viviendas → razón = `2.00` hab/viv.
+
+1. **Promedio simple erróneo de las dos razones:** `(4.00 + 2.00) / 2 = 3.00` hab/viv.
+2. **Cálculo correcto agregando hechos aditivos primero:**
+   - Población total: `100,000 + 1,000 = 101,000`.
+   - Viviendas totales: `25,000 + 500 = 25,500`.
+   - Razón real del conjunto: `101,000 / 25,500 = 3.96` hab/viv.
+3. **Diferencia:** el promedio simple erró por casi `1` persona completa por vivienda porque trató un municipio 50× más pequeño como si pesara lo mismo.
+
+### Ejemplo 2: manejar un cambio histórico con SCD Tipo 1 frente a SCD Tipo 2
+
+Supón que un municipio aparecía en 2010 en la región `"Norte"` y en 2020 pasó a la región `"Metropolitana"`:
+- **SCD Tipo 1 (sobrescribir):** actualizas la única fila de `dim_municipio` a `"Metropolitana"`. Al consultar 2010 y 2020, ambos años aparecen bajo `"Metropolitana"` (útil si solo corriges un error tipográfico o solo interesa la clasificación actual).
+- **SCD Tipo 2 (conservar historial):** mantienes dos filas con clave sustituta distinta:
+  - `(sk=101, clave='01005', region='Norte', desde='2010-01-01', hasta='2019-12-31', vigente=false)`
+  - `(sk=205, clave='01005', region='Metropolitana', desde='2020-01-01', hasta=NULL, vigente=true)`
+  Los hechos de 2010 apuntan a `sk=101` y los de 2020 apuntan a `sk=205`. Así preservas la historia exacta de cada corte.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasifica cuatro medidas en aditiva, semiaditiva o no aditiva"
+  pista="Pregúntate: ¿tiene sentido sumar esta cifra entre sucursales? ¿Y sumarla entre lunes, martes y miércoles?"
+  solucion="a) Aditiva (sumable por tienda y por día). b) Semiaditiva (sumable entre tiendas en un mismo día, pero NO sumable entre lunes + martes + miércoles). c) No aditiva (razón: debe recalcularse como SUM(ganancia) / SUM(ventas)). d) Aditiva (unidades físicas vendidas)."
+>
+  Clasifica cada medida de una tabla de hechos como **aditiva**, **semiaditiva** o **no aditiva**: a) `monto_ventas_mxn`, b) `unidades_en_inventario_al_cierre`, c) `margen_porcentual`, d) `cantidad_paquetes_vendidos`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿Hecho o dimensión?"
+  pista="Los hechos son conteos o cantidades numéricas del evento; las dimensiones son atributos descriptivos para filtrar y agrupar."
+  solucion="Hechos: poblacion, viviendas_habitadas. Dimensiones: nombre_municipio, entidad, anio_censal (y la clave primaria compuesta en hechos usa las claves foráneas clave_municipio y id_anio)."
+>
+  Ubica cada campo en la **tabla de hechos** o en una **tabla de dimensión**: `nombre_municipio`, `poblacion`, `entidad`, `viviendas_habitadas`, `anio_censal`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcula la razón agregada correcta frente al promedio simple"
+  pista="Suma numeradores por un lado, denominadores por otro, y divide al final."
+  solucion="Promedio simple erróneo: (5.0 + 3.0) / 2 = 4.0 % de defectos. Tasa real agregada: defectos totales = 50 + 3 = 53; piezas totales = 1000 + 100 = 1100; tasa real = 53 / 1100 = 4.82 %. La diferencia es casi 1 punto porcentual."
+>
+  La Planta A produjo `1,000` piezas con `50` defectuosas (`5.0 %`) y la Planta B produjo `100` piezas con `3` defectuosas (`3.0 %`). Calcula la tasa real de defectos combinada y compárala contra el promedio simple de ambos porcentajes.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Define la restricción de integridad del grano en SQL"
+  pista="Si el grano es 'una fila por municipio y año censal', ¿qué combinación de columnas no puede repetirse nunca en hechos_censo?"
+  solucion="Se declara `PRIMARY KEY (clave_municipio, anio)` (o `UNIQUE (clave_municipio, anio)`) sobre `hechos_censo`, más claves foráneas `FOREIGN KEY (clave_municipio) REFERENCES dim_municipio(clave)` y `FOREIGN KEY (anio) REFERENCES dim_anio(anio)`. Así el propio motor de base de datos rechaza cualquier intento de insertar un duplicado del mismo municipio y año."
+>
+  Escribe las restricciones SQL (`PRIMARY KEY` y `FOREIGN KEY`) que garantizan físicamente en `hechos_censo` que nunca puedan existir dos filas para el mismo municipio y año censal.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** verificar numéricamente la diferencia entre agregar hechos aditivos y promediar razones usando los datos reales de Aguascalientes.
+
+1. Abre `node` y reproduce el Ejemplo 1 (`(100000+1000)/(25000+500)` frente a `(4+2)/2`) y el Ejercicio intermedio (`53/1100` frente a `(0.05+0.03)/2`).
+2. Dibuja en tus Apuntes el esquema estrella de `FO19` marcando `1` en el lado de las dimensiones (`dim_municipio`, `dim_anio`) y `*` en el lado de `hechos_censo`.
+3. Añade una nota explicando qué cambiaría en `dim_municipio` si en el futuro incorporas el Censo 2010 y un municipio hubiera cambiado de nombre oficial (SCD Tipo 2).
+
+**Cómo comprobar tu resultado:** Node debe imprimir `3.9607...` frente a `3` en el Ejemplo 1, y `0.04818...` (`4.82 %`) frente a `0.04` (`4.0 %`) en el Ejercicio intermedio.
+
 En el proyecto, dibuja las dos relaciones uno a muchos. Señala el lado único de cada relación y escribe qué restricción evita dos filas de hechos para el mismo municipio y año. El JSON del sitio es una copia plana para mostrar un solo corte. El modelo documentado permite pensar cómo extenderlo.
 
 ## Video de apoyo
@@ -68,6 +161,26 @@ En el proyecto, dibuja las dos relaciones uno a muchos. Señala el lado único d
 <Pregunta opciones={["Solo el valor más reciente","Copias idénticas sin fechas","Versiones distinguibles para mantener el contexto histórico"]} correcta={2}
           explicacion={["Sobrescribir corresponde al tipo 1.","Sin clave ni vigencia no puedes seleccionar la versión correcta.","Cada hecho puede referenciar la versión que le corresponde."]}>
   ¿Qué conserva una dimensión tipo 2?
+</Pregunta>
+
+<Pregunta opciones={["Semiaditiva, porque puede sumarse entre municipios en un mismo año pero no sumarse entre 2010 y 2020","Aditiva en todas las dimensiones incluido el tiempo","No aditiva en ningún contexto"]} correcta={0}
+          explicacion={["Correcto: sumar la población de 2010 más la de 2020 contaría dos veces a las mismas personas; en cambio sí puedes sumar municipios dentro de un mismo censo.","Sumar población entre distintos años censales carece de sentido físico.","Dentro del mismo corte censal sí se puede sumar entre municipios."]}>
+  Si tu tabla de hechos guarda la población municipal de los censos `2010` y `2020`, ¿qué tipo de aditividad tiene la columna `poblacion`?
+</Pregunta>
+
+<Pregunta opciones={["SCD Tipo 1 (sobrescribir), porque un error tipográfico no representa un cambio histórico real del territorio","SCD Tipo 2 con dos versiones históricas del error","Eliminar el municipio del modelo"]} correcta={0}
+          explicacion={["Correcto: corregir un acento faltante en el nombre de un municipio corresponde a Tipo 1.","Conservar un error tipográfico como versión histórica ensuciaría los filtros.","Eliminar el municipio rompería los totales estatales."]}>
+  Detectas que el nombre de un municipio se capturó sin acento («Jesus Maria» en vez de «Jesús María»). ¿Qué tratamiento de dimensión conviene aplicar?
+</Pregunta>
+
+<Pregunta opciones={["PRIMARY KEY (clave_municipio, anio) en la tabla de hechos","ORDER BY poblacion DESC","Guardar la razón habitantes_por_vivienda en lugar de los conteos"]} correcta={0}
+          explicacion={["Correcto: una clave primaria compuesta por (clave_municipio, anio) impide físicamente que se inserten filas duplicadas al mismo grano.","ORDER BY solo cambia el orden de lectura, no garantiza unicidad.","Guardar solo la razón impediría recalcular totales estatales correctos."]}>
+  ¿Qué restricción de base de datos garantiza que el grano «una fila por municipio y año censal» nunca se viole en `hechos_censo`?
+</Pregunta>
+
+<Pregunta opciones={["Reduce la cantidad de JOIN encadenados, simplifica las consultas analíticas y suele ser más rápido de consultar en BI","Ocupa menos espacio en disco que cualquier otro esquema siempre","Prohíbe usar claves foráneas"]} correcta={0}
+          explicacion={["Correcto: mantener los atributos descriptivos directamente en cada dimensión (desnormalización controlada) hace que el esquema estrella sea claro y veloz en herramientas de BI.","El copo de nieve ahorra algo de espacio al normalizar dimensiones, a costa de más JOIN.","El esquema estrella usa claves foráneas entre hechos y dimensiones."]}>
+  ¿Por qué suele preferirse un **esquema estrella** frente a un **copo de nieve** en tableros de BI como Power BI?
 </Pregunta>
 
 ## Tarjetas de repaso

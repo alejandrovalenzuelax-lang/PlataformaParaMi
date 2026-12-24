@@ -2,7 +2,7 @@
 titulo: "Elegir indicadores que guíen una acción"
 materia: FO19
 orden: 2
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -44,6 +44,103 @@ Con respecto a la falta de leche, la cobertura es un indicador **adelantado**: a
 
 <Clave>Antes de publicar una cifra, escribe qué decisión cambia cuando se rebasa su umbral.</Clave>
 
+## Por qué los indicadores mal elegidos dañan el negocio
+
+En la lección 1 definiste preguntas medibles conectadas con decisiones. El siguiente paso es convertir esas preguntas en **KPIs** que no se puedan manipular ni malinterpretar. En analítica hay dos trampas muy comunes:
+
+1. **Métricas de vanidad (*vanity metrics*):** números que casi siempre suben y se ven bien en una presentación (como «visitas acumuladas desde 2024» o «descargas totales»), pero no te dicen si el negocio mejora hoy ni qué acción tomar. Un KPI útil se expresa como **tasa, proporción o mediana por periodo comparable** (por ejemplo, porcentaje de clientes que repiten compra en 30 días).
+2. **Optimizar un solo KPI sin indicador contrapeso (*guardrail*):** si solo premias «reducir el tiempo de espera en barra a menos de 2 minutos», el personal podría preparar bebidas apresuradas y disparar los reclamos o la merma. Por eso en la tabla de la cafetería aparecen juntos **turnos con faltante**, **cobertura proyectada** y **merma**: se equilibran mutuamente.
+
+### Media frente a mediana en KPIs de tiempo
+
+Observa que en la tabla de la cafetería el KPI de espera usa la **mediana** (y no el promedio) de los minutos entre pago y entrega. ¿Por qué? Si nueve clientes esperan `3` minutos y un décimo cliente espera `33` minutos por un pedido especial de 12 cafés, el promedio sube a `6.0` minutos (dando una falsa alarma general), mientras que la mediana sigue en `3.0` minutos y puedes medir los casos extremos por separado (por ejemplo, percentil 90).
+
+### Errores comunes al definir KPIs
+
+- **Cambiar el denominador sin avisar:** si el mes pasado mediste «faltantes / turnos abiertos» y este mes mides «faltantes / días del mes», la gráfica mostrará un salto artificial aunque la operación no haya cambiado nada.
+- **Confundir porcentaje con puntos porcentuales:** bajar la tasa de faltantes de `12 %` a `6 %` es una reducción de **6 puntos porcentuales**, pero representa una reducción relativa del **50 %** (`(12 - 6) / 12 = 0.50`). Aclarar siempre cuál de los dos reportas evita malentendidos graves.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: calcular los cinco KPIs de la cafetería en una semana real
+
+Datos de la semana en la Cafetería de ejemplo A:
+- Turnos abiertos: `14` (2 por día). Turnos con faltante de leche: `2`.
+- Al cierre del domingo quedan `24` litros de leche y el consumo diario previsto es de `16` litros/día.
+- Recepciones programadas del proveedor: `5`; recepciones puntuales: `4`.
+- Litros recibidos en la semana: `120`; litros descartados por caducidad: `4.8`.
+- Tiempos de espera en una muestra de 7 pedidos (minutos): `2, 3, 3, 4, 4, 5, 19`.
+
+Calculamos cada KPI y comparamos contra su meta:
+1. **Turnos con faltante:** `2 / 14 = 14.29 %` (meta `≤ 6 %` → **fuera de meta**, alerta).
+2. **Cobertura proyectada:** `24 / 16 = 1.5 días` (meta `≥ 2 días` → **adelantado en alerta**, hay que reforzar el pedido de mañana).
+3. **Entregas a tiempo:** `4 / 5 = 80 %` (meta `≥ 95 %` → **causa probable** del faltante).
+4. **Merma:** `4.8 / 120 = 4.0 %` (meta `≤ 3 %` → **fuera de meta**).
+5. **Espera típica (mediana):** ordenados los 7 valores, el 4.º elemento es **`4 minutos`** (meta `≤ 5 min` → **en meta**; fíjate que el promedio habría sido `(2+3+3+4+4+5+19)/7 = 40/7 = 5.71 min` por un solo caso atípico de 19 min).
+
+### Ejemplo 2: detectar una métrica engañosa y proponer su contrapeso
+
+Un equipo de soporte técnico fija como único KPI: *"Cerrar al menos 40 tickets por agente al día"*. Al mes siguiente los cierres suben de 28 a 45, pero las quejas de clientes se duplican.
+
+1. **Diagnóstico:** los agentes cierran tickets sin resolver el problema para cumplir la cuota; el mismo cliente abre otro ticket al día siguiente.
+2. **KPI principal mejorado:** *Tasa de resolución en el primer contacto* = `tickets resueltos sin reapertura en 7 días / total de tickets cerrados`.
+3. **Indicador contrapeso (*guardrail*):** *Mediana de tiempo hasta primera respuesta* `≤ 4 horas` para asegurar que la calidad no vuelva eternas las respuestas.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distingue puntos porcentuales de variación relativa"
+  pista="Puntos porcentuales = valor_final - valor_inicial. Variación relativa = (valor_final - valor_inicial) / valor_inicial × 100."
+  solucion="Diferencia en puntos porcentuales: 10% - 8% = +2 puntos porcentuales. Variación relativa: (10 - 8) / 8 = 2 / 8 = +25% (la tasa de cancelación creció una cuarta parte respecto a su nivel previo)."
+>
+  La tasa de cancelación de una tienda ficticia pasó de `8 %` en enero a `10 %` en febrero. Expresa el cambio tanto en **puntos porcentuales** como en **variación porcentual relativa**.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasifica indicadores adelantados y rezagados"
+  pista="Adelantado = predice o alerta antes de que ocurra el resultado final; rezagado = mide el resultado una vez cerrado."
+  solucion="Adelantados: a (minutos estudiados esta semana), c (cobertura de inventario antes del fin de semana). Rezagados: b (calificación final del examen ya presentado), d (ingresos totales del mes cerrado)."
+>
+  Clasifica cada indicador como **adelantado** o **rezagado**: a) Minutos estudiados por día en la semana previa al examen. b) Calificación obtenida en el examen final. c) Días de cobertura de inventario el jueves por la tarde. d) Ingresos totales del mes pasado.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcula media, mediana y evalúa un umbral"
+  pista="Ordena los 8 números de menor a mayor; como N=8 es par, la mediana es el promedio de los elementos en las posiciones 4 y 5."
+  solucion="Ordenados: 18, 20, 21, 22, 24, 25, 26, 84. Media = (18+20+21+22+24+25+26+84) / 8 = 240 / 8 = 30.0 min (supera el umbral de 25 min por el caso extremo de 84). Mediana = (22 + 24) / 2 = 23.0 min (dentro de la meta ≤ 25 min). Conviene reportar mediana + conteo de entregas > 45 min."
+>
+  Una pizzería ficticia registra 8 tiempos de entrega (minutos): `22, 84, 20, 25, 18, 24, 26, 21`. Su meta es entregar en `≤ 25` minutos. Calcula la **media** y la **mediana** y explica cuál describe mejor la operación típica.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseña un par de KPIs con contrapeso para una app de estudio"
+  pista="Define: 1) KPI principal con fórmula exacta y denominador, 2) KPI contrapeso que evite hacer trampa, 3) meta SMART y 4) acción si cae fuera de umbral."
+  solucion="KPI principal: Tasa de retención de tarjetas FSRS = (repasos calificados 'Bien' o 'Fácil' / total de repasos programados de la semana), meta ≥ 85 % en 4 semanas. Contrapeso: Porcentaje de días con al menos 15 min de estudio activo (meta ≥ 5 de 7 días), para evitar que la retención parezca alta solo por dejar de estudiar tarjetas nuevas. Acción: si la retención cae bajo 80 %, reducir tarjetas nuevas diarias a la mitad durante 7 días."
+>
+  Propón un KPI principal y un indicador contrapeso (*guardrail*) para tu avance en `PlataformaParaMi`, incluyendo fórmula exacta, denominador, meta SMART a 4 semanas y decisión que se toma si baja del umbral.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** verificar con Node.js los cálculos de media, mediana y KPIs del Ejemplo 1 y el Ejercicio intermedio, y detectar cómo un valor atípico distorsiona la media.
+
+1. Abre `node` y ejecuta:
+   ```js
+   const tiempos = [22, 84, 20, 25, 18, 24, 26, 21];
+   const ord = [...tiempos].sort((a, b) => a - b);
+   const media = tiempos.reduce((s, x) => s + x, 0) / tiempos.length;
+   const mediana = (ord[3] + ord[4]) / 2;
+   console.log({ media, mediana });
+   ```
+2. Cambia el valor atípico `84` por `180` y observa cuánto se mueve la `media` frente a la `mediana`.
+3. Redacta en tus Apuntes las 5 fichas de KPI (fórmula, denominador, meta SMART, responsable y acción) para un negocio local que conozcas.
+
+**Cómo comprobar tu resultado:** con `84` el script debe imprimir `{ media: 30, mediana: 23 }`; al cambiar `84` por `180`, la `media` salta a `42` mientras la `mediana` permanece intacta en `23`.
+
 Elige un negocio real que conozcas y redacta cinco fichas propias. Distingue metas acordadas de metas hipotéticas y explica quién puede actuar sobre cada medida.
 
 
@@ -66,6 +163,26 @@ Elige un negocio real que conozcas y redacta cinco fichas propias. Distingue met
 <Pregunta opciones={["Todos los turnos abiertos del periodo","Solo los turnos con faltantes","La cantidad de bebidas vendidas"]} correcta={0}
           explicacion={["La base incluye las oportunidades de observar el faltante.","Usar solo los afectados daría siempre 100 % si hubo algún caso.","Contar bebidas cambia la unidad de observación."]}>
   ¿Cuál es el denominador de turnos con faltante?
+</Pregunta>
+
+<Pregunta opciones={["Número total acumulado de visitas a la web desde que se creó hace dos años","Tasa de pedidos entregados a tiempo durante la semana actual","Días de cobertura proyectada de inventario al cierre"]} correcta={0}
+          explicacion={["Correcto: un acumulado histórico siempre sube aunque el negocio esté perdiendo clientes hoy; no orienta ninguna acción concreta.","Es una proporción comparable por periodo ligada a una acción operativa.","Es un indicador adelantado que dispara el pedido al proveedor."]}>
+  ¿Cuál de estas medidas es una **métrica de vanidad** que rara vez sirve como KPI operativo?
+</Pregunta>
+
+<Pregunta opciones={["Reducción de 3 puntos porcentuales y de 25 % relativo","Reducción de 3 % relativo y 25 puntos porcentuales","Reducción de 9 puntos porcentuales"]} correcta={0}
+          explicacion={["Correcto: 12 - 9 = 3 puntos porcentuales; y 3 / 12 = 0.25 = 25 % de reducción relativa.","Invierte los conceptos de puntos porcentuales y variación relativa.","9 % es el valor final, no la reducción."]}>
+  La tasa de merma de una cocina bajó de `12 %` a `9 %`. ¿Cómo se describe con precisión ese cambio?
+</Pregunta>
+
+<Pregunta opciones={["Agregar un indicador contrapeso (guardrail), como tasa de entregas sin reclamos por daño o error","Eliminar el denominador del KPI de velocidad","Cambiar la unidad de minutos a segundos"]} correcta={0}
+          explicacion={["Correcto: un indicador contrapeso evita que optimizar velocidad destruya la calidad del servicio.","Quitar el denominador vuelve inoperable el KPI.","Cambiar la unidad no evita los incentivos perversos."]}>
+  Si premias únicamente «bajar el tiempo de despacho de pedidos», el equipo podría enviar pedidos incompletos por correr. ¿Cómo previene el diseño de KPIs este efecto?
+</Pregunta>
+
+<Pregunta opciones={["4 minutos (la mediana), porque un solo pedido excepcional de 19 minutos infló la media a 5.71 minutos","5.71 minutos (la media), porque ignora los valores extremos","19 minutos (el máximo), porque representa al cliente típico"]} correcta={0}
+          explicacion={["Correcto: la mediana es resistente a valores extremos y refleja mejor la espera típica; el caso de 19 min se monitorea aparte.","La media es precisamente la medida sensible a valores extremos.","El máximo describe el peor caso, no el típico."]}>
+  En una muestra de 7 tiempos de espera (`2, 3, 3, 4, 4, 5, 19` minutos), ¿qué indicador describe mejor la espera típica de un cliente y por qué?
 </Pregunta>
 
 ## Tarjetas de repaso
