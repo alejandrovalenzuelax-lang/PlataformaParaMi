@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Diario B</title>
+    <link>https://diario-b.example/</link>
+    <description>Fixture de contraste</description>
+    <item>
+      <title>Banxico baja su tasa de interés a 7%; la decisión no fue unánime</title>
+      <link>https://diario-b.example/finanzas/banxico-baja-tasa</link>
+      <pubDate>Fri, 27 Nov 2026 19:30:00 GMT</pubDate>
+      <description>Banxico anunció un recorte de 25 puntos base. La Junta de Gobierno votó cuatro a uno; la subgobernadora que votó en contra pidió mantener la tasa.</description>
+      <media:content url="https://cdn.diario-b.example/banxico-junta.jpg" type="image/jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Sismo de magnitud 5.8 en Oaxaca deja daños en viviendas de Juchitán</title>
+      <link>https://diario-b.example/estados/sismo-oaxaca-juchitan</link>
+      <pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate>
+      <description>Según el Servicio Sismológico Nacional, el sismo fue de magnitud 5.8. Vecinos de Juchitán reportaron grietas en al menos 12 viviendas.</description>
+    </item>
+  </channel>
+</rss>
