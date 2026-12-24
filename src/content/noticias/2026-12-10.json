@@ -1,0 +1,334 @@
+{
+  "noticias": [
+    {
+      "titulo": "Critical Vulnerability Impacting ASP.NET and .NET Framework Requires Immediate Patching",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-10T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "PURPOSE CISA strongly urges organizations to patch a critical vulnerability affecting ASP.NET on Microsoft .NET Framework hosted on Internet Information Services (IIS). CVE-2026-142748, known as “NemesIIS,” is a code-injection vulnerability that can allow unauthenticated remote…",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
+      "tambien_en": [],
+      "relevancia": 25
+    },
+    {
+      "titulo": "El costo de internet respecto al ingreso es 93% mayor en Chiapas que en CDMX",
+      "fuente": "El Economista",
+      "fecha": "2026-12-10T20:34:32.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Contratar internet representa 15.22% del ingreso mensual del 20% de menores ingresos en Chiapas, frente a 5.81% en la Ciudad de México, según el Índice de Desarrollo Digital Estatal 2026 de Centro México Digital, que propone fondos estatales para apoyar el acceso a la conexión.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/costo-internet-respecto-ingreso-93-mayor-chiapas-cdmx-20261210-848389.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-10T20:18:19.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Microsoft has released emergency out-of-band security updates to patch a new critical Internet Information Services (IIS) vulnerability that attackers exploited in zero-day attacks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Fortinet warns of critical FortiManager flaw exploited in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-10T17:14:11.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Fortinet is warning customers that hackers are exploiting a critical authentication bypass vulnerability (CVE-2026-147577) in FortiManager and FortiAnalyzer. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Seedance es el modelo de IA favorito para generar vídeo de los profesionales del cine",
+      "fuente": "El Economista",
+      "fecha": "2026-12-10T17:13:42.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los profesionales del vídeo consumen 2.8 veces más créditos de inteligencia artificial por mes que los usuarios de otros campos.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/seedance-modelo-ia-favorito-generar-video-profesionales-cine-20261210-848356.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Asociación de Internet MX alista una propuesta de transición poscuántica para México",
+      "fuente": "El Economista",
+      "fecha": "2026-12-10T16:37:18.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La AIMX prepara principios y una guía técnica para actualizar la protección de facturas electrónicas y pagos en México mediante criptografía poscuántica, con una propuesta de política pública que también contemple las necesidades de las pequeñas y medianas empresas.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/asociacion-internet-mx-alista-propuesta-transicion-poscuantica-mexico-20261210-848351.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Enfermedad renal crónica: innovación y tecnología para fortalecer la atención",
+      "fuente": "El Economista",
+      "fecha": "2026-12-10T14:45:54.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La atención renal va más allá del tratamiento. Fresenius Medical Care contribuye a fortalecerla mediante innovación, tecnología e infraestructura en México.",
+      "url": "https://www.eleconomista.com.mx/empresas/enfermedad-renal-cronica-innovacion-tecnologia-fortalecer-atencion-20261210-848187.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-10T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition. The following versions of Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition are affected: * AWS Injector (Kinesis /…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "CyberPower Systems PowerPanel Business Edition (PPBE)",
+      "fuente": "CISA Cybersecurity Advisories",
+      "fecha": "2026-12-10T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "View CSAF SUMMARY Successful exploitation of these vulnerabilities could allow an attacker to upload and execute arbitrary code. The following versions of CyberPower Systems PowerPanel Business Edition (PPBE) are affected: * PowerPanel Business 4.12.4 (CVE-2026-120992,…",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-02",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-10T09:44:22.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Cisco warned customers to patch an actively exploited AsyncOS zero-day flaw that lets attackers gain root-level command execution on Secure Email Gateways. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "Microsoft confirms Bluetooth issues after December Windows updates",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-10T08:40:20.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices. [...]",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates",
+      "tambien_en": [],
+      "relevancia": 14
+    },
+    {
+      "titulo": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-10T22:37:40.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The Odyssey 4K Blu-ray is supposed to look that way",
+      "fuente": "The Verge",
+      "fecha": "2026-12-10T22:01:48.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Christopher Nolan isn't a stranger to criticism when it comes to the choices made for the disc releases of his films. Even some theatrical decisions have sent the internet into rage: Tenet's dialogue was criticized for being low in the mix, and I remember missing most of what…",
+      "url": "https://www.theverge.com/tech/1053988/odyssey-4k-blu-ray-look-is-deliberate-choice",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
+      "fuente": "The Verge",
+      "fecha": "2026-12-10T21:59:56.000Z",
+      "categoria": "ia",
+      "resumen": "Apple now lets HomeView users talk with third-party AI chatbots like ChatGPT, Gemini, and Claude thanks to HomeView Software Version 27.3, which launched today as the first major software update for the recently-released smart display, as reported by 9to5Mac. As part of the…",
+      "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+      "fuente": "The Verge",
+      "fecha": "2026-12-10T21:28:16.000Z",
+      "categoria": "ia",
+      "resumen": "Nvidia CEO Jensen Huang says the company will adopt a new compliance policy in response to concerns about chip smuggling. In remarks prepared for a closed-door hearing before the US House Intelligence Committee, Huang says Nvidia will \"retain ownership\" of the computer systems…",
+      "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Amazon will release mobile AI gadgets in 2027. Customers “want it,” Panay says.",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-10T19:48:22.000Z",
+      "categoria": "ia",
+      "resumen": "Panos Panay hints at smart glasses and various form factors.",
+      "url": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Google’s new Gemini transcription models are built right into the app",
+      "fuente": "The Verge",
+      "fecha": "2026-12-10T19:29:32.000Z",
+      "categoria": "ia",
+      "resumen": "Google is launching two new AI models for audio transcription, and they'll be available to use inside the Gemini app, the company says. The models, Gemini Transcribe Live 1 and Gemini Transcribe 1, \"deliver higher accuracy\" and let users add as many as 1,000 custom terms,…",
+      "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "The Open Data Behind Nemotron Models",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-10T19:15:09.000Z",
+      "categoria": "ia",
+      "resumen": "The Open Data Behind Nemotron Models",
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Cryptography for normies",
+      "fuente": "The Verge",
+      "fecha": "2026-12-10T17:37:01.000Z",
+      "categoria": "ia",
+      "resumen": "Last week, the federal government said that AI companies had found weaknesses in some of the cryptography that protects the internet. Details have been spotty. With a seemingly never-ending slew of government announcements, press releases, news stories, and social media rumors…",
+      "url": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Gemini Transcribe 1",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-10T17:17:34.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/ Comments URL: https://news.ycombinator.com/item?id=50841026 Points: 336 # Comments: 197",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "New updates to SynthID Detector",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-10T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Playground is expanding to more countries and languages around the world.",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-10T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Search Live adds new visual responses for your voice conversations.",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-10T17:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Google Search Live now delivers visual responses to support voice conversations. Get the details.",
+      "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Our work with the Farm Bureau to support U.S. farmers",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-10T16:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "A barn in a grass field",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Training the next Olmo with Google Cloud TPUs",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-10T15:05:52.000Z",
+      "categoria": "ia",
+      "resumen": "Training the next Olmo with Google Cloud TPUs",
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Investing in San Francisco",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-10T15:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Honoring human rights defenders",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-10T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
+      "url": "https://openai.com/index/honoring-human-rights-defenders",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "La IA abre una \"nueva era\" de la guerra, afirma Macron",
+      "fuente": "El Economista",
+      "fecha": "2026-12-10T13:20:19.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La irrupción de la inteligencia artificial en los sistemas de armamento y en las formas de combate abre una \"nueva era\" de la guerra, estimó este jueves el presidente francés, Emmanuel Macron.",
+      "url": "https://www.eleconomista.com.mx/internacionales/ia-abre-nueva-guerra-afirma-macron-20261210-848325.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Additional privacy information for Australian users",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-10T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-10T09:18:08.000Z",
+      "categoria": "ia",
+      "resumen": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+      "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Reconstructing molecular structures with AI",
+      "fuente": "OpenAI News",
+      "fecha": "2026-12-10T08:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Accelerating Color’s beta development with open models",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-10T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Accelerating Color’s beta development with open models",
+      "url": "https://huggingface.co/blog/color-speech",
+      "tambien_en": [],
+      "relevancia": 4
+    },
+    {
+      "titulo": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-10T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+      "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+      "tambien_en": [],
+      "relevancia": 4
+    }
+  ]
+}
