@@ -1,6 +1,531 @@
 {
   "noticias": [
     {
+      "titulo": "Embajador de EU destaca decomiso de más de 600 toneladas de drogas en México; resalta cooperación contra el narcotráfico",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-24T22:45:09.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Johnson afirmó que los decomisos son resultado de la colaboración entre autoridades de ambos países para combatir a las organizaciones criminales",
+      "url": "https://www.eluniversal.com.mx/nacion/embajador-de-eu-destaca-decomiso-de-mas-de-600-toneladas-de-drogas-en-mexico-resalta-cooperacion-contra-el-narcotrafico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/5ZOQIXVLRRGPBN3U4GGL4VVOTE.jpg?auth=a9f9db0bbe4a31c3fa5fd8f3a783eabae69bc080f7c8cc3153b6ed2b725484e3&smart=true&width=500",
+        "alt": "Ronald Johnson, embajador de Estados Unidos en México (26/06/25). Foto: Galo Cañas/ Cuartoscuro",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/embajador-de-eu-destaca-decomiso-de-mas-de-600-toneladas-de-drogas-en-mexico-resalta-cooperacion-contra-el-narcotrafico",
+            "titulo": "Embajador de EU destaca decomiso de más de 600 toneladas de drogas en México; resalta cooperación contra el narcotráfico",
+            "extracto": "Johnson afirmó que los decomisos son resultado de la colaboración entre autoridades de ambos países para combatir a las organizaciones criminales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Extraditan de España a Francisco González, sacerdote de los Legionarios de Cristo; es acusado de abuso sexual infantil en Jalisco",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-24T22:35:19.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El sacerdote fue detenido en España en marzo pasado, tras una notificación roja de Interpol México",
+      "url": "https://www.eluniversal.com.mx/nacion/extraditan-de-espana-a-sacerdote-de-los-legionarios-de-cristo-es-acusado-de-abuso-sexual-infantil-en-jalisco",
+      "tambien_en": [
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/mexico/extraditan-a-mexico-a-sacerdote-de-los-legionarios-de-cristo-acusado-de-abuso-sexual-infantil-agravado-33723187"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/JLLJWAOQRZGWHKGD6BKQPAGOQU.png?auth=46989560b741cfb535b62a04b5a3ed303dae0be957f4eda534a3acf22087cbe6&smart=true&width=500",
+        "alt": "Entregan a México a Francisco Javier González Bustillo por presunto abuso sexual infantil agravado (24/12/2026). Foto: X @FGRMexico",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/extraditan-de-espana-a-sacerdote-de-los-legionarios-de-cristo-es-acusado-de-abuso-sexual-infantil-en-jalisco",
+            "titulo": "Extraditan de España a Francisco González, sacerdote de los Legionarios de Cristo; es acusado de abuso sexual infantil en Jalisco",
+            "extracto": "El sacerdote fue detenido en España en marzo pasado, tras una notificación roja de Interpol México"
+          },
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/extraditan-a-mexico-a-sacerdote-de-los-legionarios-de-cristo-acusado-de-abuso-sexual-infantil-agravado-33723187",
+            "titulo": "Extraditan a México a sacerdote de Los Legionarios de Cristo acusado de abuso sexual infantil agravado",
+            "extracto": "La defensa del sacerdote aseguró que no se encontraba en el colegio de Jalisco durante las fechas señaladas por la denuncia de abuso sexual infantil agravado."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Inflación en México es moderada, dice Hacienda; acuerda con supermercados vender jitomate a precio de productor",
+      "fuente": "Expansión",
+      "fecha": "2026-12-24T22:23:02.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La dependencia aseguró hay acuerdos con productores y cadenas comerciales; los supermercados se comprometieron a vender el jitomate sin margen de ganancia durante las próximas tres semanas",
+      "url": "https://expansion.mx/economia/2026/12/24/inflacion-en-mexico-es-moderada-dice-hacienda-acuerda-con-supermercados-vender-jitomate-a-precio-de-productor",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/49fca22/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F8e%2F46%2F507101e34d12974fb778197bb274%2Fprecio-jitomate-inflacion.jpg",
+        "alt": "Imagen de la nota: Inflación en México es moderada, dice Hacienda; acuerda con supermercados vender jitomate a precio de productor",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/24/inflacion-en-mexico-es-moderada-dice-hacienda-acuerda-con-supermercados-vender-jitomate-a-precio-de-productor",
+            "titulo": "Inflación en México es moderada, dice Hacienda; acuerda con supermercados vender jitomate a precio de productor",
+            "extracto": "La dependencia aseguró hay acuerdos con productores y cadenas comerciales; los supermercados se comprometieron a vender el jitomate sin margen de ganancia durante las próximas tres semanas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Claudia Sheinbaum proclama en Nochebuena el “amor a la familia, al prójimo y a México”",
+      "fuente": "El País México",
+      "fecha": "2026-12-24T22:13:19.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta desea felices fiestas a los mexicanos, incluidos los migrantes, en un mensaje en compañía de su esposo, Jesús María Tarriba",
+      "url": "https://elpais.com/mexico/2026-12-24/claudia-sheinbaum-proclama-en-nochebuena-el-amor-a-la-familia-al-projimo-y-a-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/2CTHBOSLCVB3JJHYZAYQZ3I6E4.jpg?auth=4b15d28b0499cc0c04a7b041713dfa57d3a676e21f359912ef1c36ba045a8f15",
+        "alt": "CS NAVIDAD",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-24/claudia-sheinbaum-proclama-en-nochebuena-el-amor-a-la-familia-al-projimo-y-a-mexico.html",
+            "titulo": "Claudia Sheinbaum proclama en Nochebuena el “amor a la familia, al prójimo y a México”",
+            "extracto": "La presidenta desea felices fiestas a los mexicanos, incluidos los migrantes, en un mensaje en compañía de su esposo, Jesús María Tarriba"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México detiene a un sacerdote extraditado por España y acusado de abusar de un menor",
+      "fuente": "El País México",
+      "fecha": "2026-12-24T21:45:42.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El sacerdote fue capturado en el país europeo el pasado febrero. Los investigadores aseguran que abusó de un niño entre 2022 y 2025",
+      "url": "https://elpais.com/mexico/2026-12-24/mexico-detiene-a-un-sacerdote-extraditado-por-espana-y-acusado-de-abusar-de-un-menor.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/KJTBCMGTQ5HY7IENDMOJNR7FOY.jpg?auth=10a726cba3acefa4b3ccb886a24e5ad65b16c3eadc5bf6082623b0329769aa28",
+        "alt": "FDR",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-24/mexico-detiene-a-un-sacerdote-extraditado-por-espana-y-acusado-de-abusar-de-un-menor.html",
+            "titulo": "México detiene a un sacerdote extraditado por España y acusado de abusar de un menor",
+            "extracto": "El sacerdote fue capturado en el país europeo el pasado febrero. Los investigadores aseguran que abusó de un niño entre 2022 y 2025"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México recupera 142 tortugas de agua dulce con apoyo de EU; recibirán atención antes de volver a su hábitat",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-24T21:12:09.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los ejemplares fueron trasladados a un centro de conservación de la Semarnat, donde permanecerán en cuarentena antes de ser evaluados para su reintegración",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-recupera-142-tortugas-de-agua-dulce-con-apoyo-de-eu-recibiran-atencion-antes-de-volver-a-su-habitat",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/LFRQD3CPSVFERKVUSYYP3N2VXE.jpg?auth=75ccf8df08ec677f023ff96c740030ee9b0ce97cb635388649d4c486cca0c1d0&smart=true&width=500",
+        "alt": "Repatrían 142 tortugas decomisadas por tráfico ilegal (24/12/2026). Foto: Profepa",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-recupera-142-tortugas-de-agua-dulce-con-apoyo-de-eu-recibiran-atencion-antes-de-volver-a-su-habitat",
+            "titulo": "México recupera 142 tortugas de agua dulce con apoyo de EU; recibirán atención antes de volver a su hábitat",
+            "extracto": "Los ejemplares fueron trasladados a un centro de conservación de la Semarnat, donde permanecerán en cuarentena antes de ser evaluados para su reintegración"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México alcanza máximo histórico de 61 millones de personas ocupadas; las mujeres impulsan crecimiento: STPS",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-24T20:44:33.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Este resultado supera en 111 mil personas el máximo anterior, registrado en octubre de 2025",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-alcanza-maximo-historico-de-61-millones-de-personas-ocupadas-las-mujeres-impulsan-crecimiento-stps",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/6D7SUJVM45AIBHHOT5MTIZ3STM.jpg?auth=5269fd5ebb22003ed2f65c90321e94feac4304fc84de216107fb9a9ebf6722e4&smart=true&width=500",
+        "alt": "La población ocupada en México alcanzó 61 millones de personas, la cifra más alta desde el inicio de la serie mensual en 2005. Foto: Archivo EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-alcanza-maximo-historico-de-61-millones-de-personas-ocupadas-las-mujeres-impulsan-crecimiento-stps",
+            "titulo": "México alcanza máximo histórico de 61 millones de personas ocupadas; las mujeres impulsan crecimiento: STPS",
+            "extracto": "Este resultado supera en 111 mil personas el máximo anterior, registrado en octubre de 2025"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La reforma a los seguros de gastos médicos: las claves de las nuevas disposiciones en México",
+      "fuente": "El País México",
+      "fecha": "2026-12-24T20:26:50.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Con este cambio se obliga a las aseguradoras a responder en plazos fijos en urgencias, busca transparentar las condiciones de contratación, y fija el derecho a cambiar de compañía de seguros",
+      "url": "https://elpais.com/mexico/2026-12-24/la-reforma-a-los-seguros-de-gastos-medicos-las-claves-de-las-nuevas-disposiciones-en-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/VAT2CHUAHVBJRE7LATRC6XAVBQ.jpg?auth=7841081e5739488e18a97e388e99b8750bc77776fcec7e7f6c164e46aa3c1db9",
+        "alt": "MEXICO",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-24/la-reforma-a-los-seguros-de-gastos-medicos-las-claves-de-las-nuevas-disposiciones-en-mexico.html",
+            "titulo": "La reforma a los seguros de gastos médicos: las claves de las nuevas disposiciones en México",
+            "extracto": "Con este cambio se obliga a las aseguradoras a responder en plazos fijos en urgencias, busca transparentar las condiciones de contratación, y fija el derecho a cambiar de compañía de seguros"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "“Reconocen que fue un absurdo”: el escritor mexicano cuya novela fue vinculada con un feminicidio",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-24T20:25:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Fiscalía de Jalisco solicitó este miércoles 23 de diciembre poner fin al proceso penal contra Sergio Jesús Rodríguez, un escritor mexicano acusado de apología del delito porque una novela de terror que publicó en 2013 supuestamente habría inspirado un feminicidio. La…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-reconocen-que-fue-un-absurdo-el-escritor-mexicano-cuya-novela-fue-vinculada-con-un-feminicidio",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/63c47f1c-ff44-11f1-88e1-dda51d11c6f2/w:1024/p:16x9/escritor-con-libro-en-M%C3%A9xico.jpg",
+        "alt": "Imagen de la nota: “Reconocen que fue un absurdo”: el escritor mexicano cuya novela fue vinculada con un feminicidio",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-reconocen-que-fue-un-absurdo-el-escritor-mexicano-cuya-novela-fue-vinculada-con-un-feminicidio",
+            "titulo": "“Reconocen que fue un absurdo”: el escritor mexicano cuya novela fue vinculada con un feminicidio",
+            "extracto": "La Fiscalía de Jalisco solicitó este miércoles 23 de diciembre poner fin al proceso penal contra Sergio Jesús Rodríguez, un escritor mexicano acusado de apología del delito porque una novela de terror que publicó en 2013 supuestamente habría inspirado un feminicidio. La…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mueren dos mexicanos en derrumbe de construcción en Texas; consulado brinda asistencia",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-24T19:19:10.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El consulado de México en Laredo expresó sus condolencias a las familias de las personas fallecidas",
+      "url": "https://www.eluniversal.com.mx/nacion/mueren-dos-mexicanos-en-derrumbe-de-construccion-en-texas-consulado-brinda-asistencia",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/E6EYZN2CLVGANK3BL5DCMFQNDE.jpg?auth=dd5155ddba098d8d2c98be024074ceb5f6b463d1c5958a63ef129b2448f222f1&smart=true&width=500",
+        "alt": "En esta imagen extraída de un video proporcionado por KGNS, se ven los escombros de un almacén que se encontraba en construcción y colapsó el miércoles 23 de diciembre de 2026, cerca de Laredo,…",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mueren-dos-mexicanos-en-derrumbe-de-construccion-en-texas-consulado-brinda-asistencia",
+            "titulo": "Mueren dos mexicanos en derrumbe de construcción en Texas; consulado brinda asistencia",
+            "extracto": "El consulado de México en Laredo expresó sus condolencias a las familias de las personas fallecidas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Última oportunidad para registrar la línea telefónica; así puedes conservar tu número antes de la fecha límite",
+      "fuente": "Expansión",
+      "fecha": "2026-12-24T18:27:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México suma más de 113 millones de líneas vinculadas, pero el último grupo tiene hasta el 31 de diciembre para completar el proceso y evitar restricciones en su servicio.",
+      "url": "https://expansion.mx/empresas/2026/12/24/ultima-oportunidad-registrar-linea-telefonica-fecha-limite",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/431125c/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fae%2F86%2Ff952287f4078867c18241dcdcca5%2Fregistro-telefonico-la-ultima-fecha-de-2026-y-que-pasara-con-quienes-no-lo-realizaron.jpg",
+        "alt": "Imagen de la nota: Última oportunidad para registrar la línea telefónica; así puedes conservar tu número antes de la fecha límite",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/empresas/2026/12/24/ultima-oportunidad-registrar-linea-telefonica-fecha-limite",
+            "titulo": "Última oportunidad para registrar la línea telefónica; así puedes conservar tu número antes de la fecha límite",
+            "extracto": "México suma más de 113 millones de líneas vinculadas, pero el último grupo tiene hasta el 31 de diciembre para completar el proceso y evitar restricciones en su servicio."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Maneja con cuidado a la cena de Navidad: ¿En qué carreteras y autopistas de México hay tráfico HOY?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-24T18:23:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Conoce cuál es el estado de las carreteras del país si sales este 24 de diciembre, previo a la cena de Navidad.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/trafico-en-tiempo-real-hoy-24-de-diciembre-cierres-de-carreteras-en-nochebuena-por-accidentes-en-vivo",
+      "tambien_en": [
+        {
+          "fuente": "Excélsior",
+          "url": "https://www.excelsior.com.mx/finanzas/precio-dolar-hoy-tipo-cambio-bancos-mexico-24-diciembre-2026"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2d35cf08b79.jpeg",
+        "alt": "Imagen de la nota: Peso cae en víspera de Navidad; precio de dólar hoy 24 de diciembre de 2026",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/trafico-en-tiempo-real-hoy-24-de-diciembre-cierres-de-carreteras-en-nochebuena-por-accidentes-en-vivo",
+            "titulo": "Maneja con cuidado a la cena de Navidad: ¿En qué carreteras y autopistas de México hay tráfico HOY?",
+            "extracto": "Conoce cuál es el estado de las carreteras del país si sales este 24 de diciembre, previo a la cena de Navidad."
+          },
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/finanzas/precio-dolar-hoy-tipo-cambio-bancos-mexico-24-diciembre-2026",
+            "titulo": "Peso cae en víspera de Navidad; precio de dólar hoy 24 de diciembre de 2026",
+            "extracto": "El peso mexicano se deprecia a 19.9316 unidades por dólar (-0.20%) tras tres alzas, ante datos de inflación en México y EU y baja liquidez navideña."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Abren los bancos el 31 de diciembre y 1 de enero? Así operarán durante la semana de Año Nuevo en México",
+      "fuente": "Expansión",
+      "fecha": "2026-12-24T17:38:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las personas siguen con sus gastos durante el fin de año e inicios de 2027, por lo que vale la pena recordar los días en los que los bancos no abren sus sucursales.",
+      "url": "https://expansion.mx/finanzas-personales/2026/12/24/abren-bancos-31-de-diciembre-1-enero-semana-ano-nuevo-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/b715a3d/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F11%2Fe6%2Ffa09cefa4fa59fe90f7a04ac573c%2Fbanco-bienestar-hd.png",
+        "alt": "Imagen de la nota: ¿Abren los bancos el 31 de diciembre y 1 de enero? Así operarán durante la semana de Año Nuevo en México",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/finanzas-personales/2026/12/24/abren-bancos-31-de-diciembre-1-enero-semana-ano-nuevo-mexico",
+            "titulo": "¿Abren los bancos el 31 de diciembre y 1 de enero? Así operarán durante la semana de Año Nuevo en México",
+            "extracto": "Las personas siguen con sus gastos durante el fin de año e inicios de 2027, por lo que vale la pena recordar los días en los que los bancos no abren sus sucursales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Decathlon rompe con la fórmula de vender lo mismo en todas sus tiendas de México",
+      "fuente": "Expansión",
+      "fecha": "2026-12-24T17:30:50.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La cadena francesa combina una oferta de más de 65 disciplinas con marcas propias y formatos de tienda de distintos tamaños.",
+      "url": "https://expansion.mx/empresas/2026/12/24/decathlon-adapta-tiendas-deportes-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/b439cf4/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F04%2F6e%2Ffc7aa8a441e088ca5d6478836d58%2Fdecathon-tienda.jpg",
+        "alt": "Imagen de la nota: Decathlon rompe con la fórmula de vender lo mismo en todas sus tiendas de México",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/empresas/2026/12/24/decathlon-adapta-tiendas-deportes-mexico",
+            "titulo": "Decathlon rompe con la fórmula de vender lo mismo en todas sus tiendas de México",
+            "extracto": "La cadena francesa combina una oferta de más de 65 disciplinas con marcas propias y formatos de tienda de distintos tamaños."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México entrega 12 contratos mixtos para producir energías renovables",
+      "fuente": "El País México",
+      "fecha": "2026-12-24T17:10:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Secretaría de Energía suma 46 proyectos en 2026 donde el Estado comparte la generación con 17 empresas privadas",
+      "url": "https://elpais.com/mexico/economia/2026-12-24/mexico-entrega-12-contratos-mixtos-para-producir-energias-renovables.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/XOZMOQCIVJES7JCHNT4XKHH64Y.jpg?auth=7ef1eeb28eb4b792ece50e697f04e7de0f7d00855a7caf82191ccc8262daf0c7",
+        "alt": "MEXICO-EOLICOS-TAMAULIPAS",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/economia/2026-12-24/mexico-entrega-12-contratos-mixtos-para-producir-energias-renovables.html",
+            "titulo": "México entrega 12 contratos mixtos para producir energías renovables",
+            "extracto": "La Secretaría de Energía suma 46 proyectos en 2026 donde el Estado comparte la generación con 17 empresas privadas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las marcas pagan a influencers, pero el consejo de un amigo pesa más a la hora de comprar",
+      "fuente": "Expansión",
+      "fecha": "2026-12-24T16:00:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El marketing de boca a boca continúa vigente. En México, el 29% de quienes siguen a creadores dijo haber hablado de una marca con sus amigos gracias a los perfiles que siguen.",
+      "url": "https://expansion.mx/mercadotecnia/2026/12/24/boca-a-boca-recomendacion-entre-amigas",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/94c9cfb/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fcd%2F63%2Faec278754ec59a61f3b2d1892640%2Fboca-a-boca-recomendacion-entre-amigas.jpg",
+        "alt": "Imagen de la nota: Las marcas pagan a influencers, pero el consejo de un amigo pesa más a la hora de comprar",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/mercadotecnia/2026/12/24/boca-a-boca-recomendacion-entre-amigas",
+            "titulo": "Las marcas pagan a influencers, pero el consejo de un amigo pesa más a la hora de comprar",
+            "extracto": "El marketing de boca a boca continúa vigente. En México, el 29% de quienes siguen a creadores dijo haber hablado de una marca con sus amigos gracias a los perfiles que siguen."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Santa Claus tendrá que usar otro abrigo: así será el clima de Noche Buena y Navidad en la CDMX",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-24T15:12:27.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Seis alcaldías de la Ciudad de México tienen activa la alerta amarilla por bajas temperaturas",
+      "url": "https://oem.com.mx/elsoldemexico/metropoli/clima-de-noche-buena-y-navidad-2026-al-ano-nuevo-2027-en-la-cdmx-33713694",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/metropoli/clima-de-noche-buena-y-navidad-2026-al-ano-nuevo-2027-en-la-cdmx-33713694",
+            "titulo": "Santa Claus tendrá que usar otro abrigo: así será el clima de Noche Buena y Navidad en la CDMX",
+            "extracto": "Seis alcaldías de la Ciudad de México tienen activa la alerta amarilla por bajas temperaturas"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
       "fuente": "BleepingComputer",
       "fecha": "2026-12-24T13:02:50.000Z",
@@ -51,6 +576,61 @@
             "url": "https://www.eleconomista.com.mx/tecnologia/openai-reanudara-interno-modelo-ia-cuyos-agentes-planificaron-boda-virtual-20261224-850613.html",
             "titulo": "OpenAI reanudará el uso interno del modelo de IA cuyos agentes planificaron una boda virtual",
             "extracto": "El incidente de la semana pasada fue la más reciente acción indebida de agentes de IA de la que se ha informado este año y ha avivado la preocupación sobre la capacidad de los desarrolladores para controlar sistemas cada vez más autónomos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mexico’s battle to seize a slice of the Jalisco cartel’s fortune",
+      "fuente": "El País México",
+      "fecha": "2026-12-24T11:58:20.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Federal prosecutors are fighting in court for authorization to seize more than 2.3 billion pesos from companies and frontmen working for the cartel’s now-deceased leader, Nemesio ‘El Mencho’ Oseguera",
+      "url": "https://english.elpais.com/international/2026-12-24/mexicos-battle-to-seize-a-slice-of-the-jalisco-cartels-fortune.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://images.english.elpais.com/resizer/v2/PPT5DHLD2RHJ3LPB3K6B7SY7TQ.jpg?auth=180c80f1bc02155adf0d910034aefecddeb5455265186d40f7fb4b9a290c407e",
+        "alt": "MÉXICO - TAPALPA JALISCO - MENCHO",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://english.elpais.com/international/2026-12-24/mexicos-battle-to-seize-a-slice-of-the-jalisco-cartels-fortune.html",
+            "titulo": "Mexico’s battle to seize a slice of the Jalisco cartel’s fortune",
+            "extracto": "Federal prosecutors are fighting in court for authorization to seize more than 2.3 billion pesos from companies and frontmen working for the cartel’s now-deceased leader, Nemesio ‘El Mencho’ Oseguera"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México llega a 61 millones de personas con empleo, su cifra más alta",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-24T11:10:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El sector laboral ha sido impulsado en el último año por el sector terciario, en particular los restaurantes y servicios de alojamiento, como los hoteles",
+      "url": "https://oem.com.mx/elsoldemexico/finanzas/mexico-llega-a-61-millones-de-personas-con-empleo-su-cifra-mas-alta-33721237",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/finanzas/mexico-llega-a-61-millones-de-personas-con-empleo-su-cifra-mas-alta-33721237",
+            "titulo": "México llega a 61 millones de personas con empleo, su cifra más alta",
+            "extracto": "El sector laboral ha sido impulsado en el último año por el sector terciario, en particular los restaurantes y servicios de alojamiento, como los hoteles"
           }
         ]
       }
@@ -561,6 +1141,36 @@
       }
     },
     {
+      "titulo": "Ya viene Santa Claus; así puedes seguir su recorrido en tiempo real",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T00:42:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sigue el recorrido de Santa Claus en vivo este 24 de diciembre de 2026 gratis desde México con Google Santa Tracker, NORAD y YouTube",
+      "url": "https://www.excelsior.com.mx/redes-sociales/viene-santa-claus-puedes-seguir-recorrido-tiempo-real",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/23/6b2c699c405ad.r_d.530-314-0.jpeg",
+        "alt": "Imagen de la nota: Ya viene Santa Claus; así puedes seguir su recorrido en tiempo real",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/redes-sociales/viene-santa-claus-puedes-seguir-recorrido-tiempo-real",
+            "titulo": "Ya viene Santa Claus; así puedes seguir su recorrido en tiempo real",
+            "extracto": "Sigue el recorrido de Santa Claus en vivo este 24 de diciembre de 2026 gratis desde México con Google Santa Tracker, NORAD y YouTube"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Mexico in uproar after author arrested over vampire novel that allegedly inspired a murder",
       "fuente": "El País México",
       "fecha": "2026-12-23T14:29:53.000Z",
@@ -586,6 +1196,701 @@
             "url": "https://english.elpais.com/international/2026-12-23/mexico-in-uproar-after-author-arrested-over-vampire-novel-that-allegedly-inspired-a-murder.html",
             "titulo": "Mexico in uproar after author arrested over vampire novel that allegedly inspired a murder",
             "extracto": "Jalisco prosecutors are investigating Sergio-Jesús Rodríguez for reportedly inciting another man to recreate scenes from his 2013 book, ‘Expediente Is 34:14′"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Open-source AI backers are organizing for a Washington fight",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-23T19:17:45.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight Comments URL: https://news.ycombinator.com/item?id=51027595 Points: 727 # Comments: 275",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "tambien_en": [],
+      "relevancia": 13,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+            "titulo": "Open-source AI backers are organizing for a Washington fight",
+            "extracto": "Article URL: https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight Comments URL: https://news.ycombinator.com/item?id=51027595 Points: 727 # Comments: 275"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "PRI y PAN impugnarán Plan General de Desarrollo y Ley de Rentas Justas en CDMX",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T22:36:15.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Diputados Tania Larios y Diego Garrido señalan que el PGD y la Ley de Rentas Justas se aprobaron tras las 12 de la noche del 15 de diciembre y alistan impugnaciones.",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/pri-pan-impugnan-pgd-ley-rentas-justas-congreso-cdmx",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/16/6b235b3fb4de6.jpeg",
+        "alt": "Imagen de la nota: PRI y PAN impugnarán Plan General de Desarrollo y Ley de Rentas Justas en CDMX",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/pri-pan-impugnan-pgd-ley-rentas-justas-congreso-cdmx",
+            "titulo": "PRI y PAN impugnarán Plan General de Desarrollo y Ley de Rentas Justas en CDMX",
+            "extracto": "Diputados Tania Larios y Diego Garrido señalan que el PGD y la Ley de Rentas Justas se aprobaron tras las 12 de la noche del 15 de diciembre y alistan impugnaciones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Madres Buscadoras de Sonora regalan alegría a hijos de desaparecidos",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T22:34:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Por séptimo año consecutivo, el colectivo organizó una posada en Hermosillo para brindar momentos de felicidad y esperanza a niñas y niños que enfrentan la ausencia de sus padres.",
+      "url": "https://www.excelsior.com.mx/nacional/madres-buscadoras-sonora-posada-navidad",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2d9cd6231ff.jpeg",
+        "alt": "Imagen de la nota: Madres Buscadoras de Sonora regalan alegría a hijos de desaparecidos",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/madres-buscadoras-sonora-posada-navidad",
+            "titulo": "Madres Buscadoras de Sonora regalan alegría a hijos de desaparecidos",
+            "extracto": "Por séptimo año consecutivo, el colectivo organizó una posada en Hermosillo para brindar momentos de felicidad y esperanza a niñas y niños que enfrentan la ausencia de sus padres."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sistema Cutzamala entra a la última semana del año con 96.78% de llenado",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T22:13:44.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Con 757.31 millones de metros cúbicos, el Sistema Cutzamala registra su mayor nivel navideño en ocho años; Valle de Bravo llega a 99.3%.",
+      "url": "https://www.excelsior.com.mx/nacional/sistema-cutzamala-navidad-2026-nivel-historico-presas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2d687c0e738.jpeg",
+        "alt": "Imagen de la nota: Sistema Cutzamala entra a la última semana del año con 96.78% de llenado",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/sistema-cutzamala-navidad-2026-nivel-historico-presas",
+            "titulo": "Sistema Cutzamala entra a la última semana del año con 96.78% de llenado",
+            "extracto": "Con 757.31 millones de metros cúbicos, el Sistema Cutzamala registra su mayor nivel navideño en ocho años; Valle de Bravo llega a 99.3%."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum lanza mensaje de Navidad a los mexicanos: ‘Recuerden que lo más importante es el amor al prójimo’",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-24T22:09:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sheinbaum llegó a la presidencia el 1 de diciembre de 2024.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/sheinbaum-lanza-un-mensaje-de-navidad-a-los-mexicanos-recuerden-que-lo-mas-importante-es-el-amor-al-projimo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/kZsQG0POtNKkIqgHF6278WBa450=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/TSUSG4V36RH3HMOD6M6HKCDIFM.png",
+        "alt": "Claudia Sheinbaum compartió su mensaje de Navidad de 2026 (Foto: X| @Claudiashein)",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/sheinbaum-lanza-un-mensaje-de-navidad-a-los-mexicanos-recuerden-que-lo-mas-importante-es-el-amor-al-projimo",
+            "titulo": "Sheinbaum lanza mensaje de Navidad a los mexicanos: ‘Recuerden que lo más importante es el amor al prójimo’",
+            "extracto": "Sheinbaum llegó a la presidencia el 1 de diciembre de 2024."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Asciende a 64 el número de muertos por una avalancha de lodo en Perú; 60 personas siguen desaparecidas",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-24T21:59:12.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Al menos 64 personas han muerto por una avalancha de lodo que causaron las intensas lluvias en Perú, según un nuevo balance suministrado el miércoles por autoridades, que asociaron las fuertes precipitaciones al fenómeno climático El Niño. El número de desaparecidos se mantiene…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-asciende-a-64-el-n%C3%BAmero-de-muertos-por-una-avalancha-de-lodo-en-per%C3%BA-60-personas-siguen-desaparecidas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/d527279a-ffe4-11f1-a434-93f4f5b28d02/w:1024/p:16x9/2026-12-23T143800Z-1228813883-RC2UCPAJVKKJ-RTRMADP-3-PERU-WEATHER.jpg",
+        "alt": "Imagen de la nota: Asciende a 64 el número de muertos por una avalancha de lodo en Perú; 60 personas siguen desaparecidas",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-asciende-a-64-el-n%C3%BAmero-de-muertos-por-una-avalancha-de-lodo-en-per%C3%BA-60-personas-siguen-desaparecidas",
+            "titulo": "Asciende a 64 el número de muertos por una avalancha de lodo en Perú; 60 personas siguen desaparecidas",
+            "extracto": "Al menos 64 personas han muerto por una avalancha de lodo que causaron las intensas lluvias en Perú, según un nuevo balance suministrado el miércoles por autoridades, que asociaron las fuertes precipitaciones al fenómeno climático El Niño. El número de desaparecidos se mantiene…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Belén celebra la Navidad con la esperanza de días mejores",
+      "fuente": "DW Español",
+      "fecha": "2026-12-24T21:40:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Entre celebraciones religiosas y una menor afluencia de turistas, los cristianos palestinos conmemoran la Navidad en Cisjordania, marcada por la violencia, la ocupación y la incertidumbre sobre el futuro.",
+      "url": "https://www.dw.com/es/bel%C3%A9n-celebra-la-navidad-con-la-esperanza-de-d%C3%ADas-mejores/a-80293510",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80292647_6.jpg",
+        "alt": "El patriarca latino de Jerusalén, Pierbattista Pizzaballa, rodeado de autoridades religiosas y fieles.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/bel%C3%A9n-celebra-la-navidad-con-la-esperanza-de-d%C3%ADas-mejores/a-80293510",
+            "titulo": "Belén celebra la Navidad con la esperanza de días mejores",
+            "extracto": "Entre celebraciones religiosas y una menor afluencia de turistas, los cristianos palestinos conmemoran la Navidad en Cisjordania, marcada por la violencia, la ocupación y la incertidumbre sobre el futuro."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La NASA comparte una exclusiva imagen del cúmulo estelar \"Árbol de Navidad\" en vísperas de las fiestas",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-24T21:30:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Observatorio Chandra detectó las estrellas, que parecían adornos centelleantes de colores, brillando a través de una nube de gas y polvo.",
+      "url": "https://www.bbc.com/mundo/articles/cm9337e67dy1o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/8da9/live/e0bcb2c0-ff9c-11f1-ac92-95e673322aa2.jpg",
+        "alt": "Imagen de la nota: La NASA comparte una exclusiva imagen del cúmulo estelar \"Árbol de Navidad\" en vísperas de las fiestas",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm9337e67dy1o",
+            "titulo": "La NASA comparte una exclusiva imagen del cúmulo estelar \"Árbol de Navidad\" en vísperas de las fiestas",
+            "extracto": "El Observatorio Chandra detectó las estrellas, que parecían adornos centelleantes de colores, brillando a través de una nube de gas y polvo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bolivia confirma el rescate de 26 mineros de un yacimiento de oro inundado a raíz de El Niño",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-24T21:28:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Luego de estar durante más de dos días atrapados por una inundación en un yacimiento de extracción de oro en el departamento de la Paz, en el occidente de Bolivia, 26 mineros fueron rescatados con vida por los servicios de emergencia. El Gobierno del presidente Rodrigo Paz…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-bolivia-confirma-el-rescate-de-26-mineros-de-un-yacimiento-de-oro-inundado-a-ra%C3%ADz-de-el-ni%C3%B1o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/9223c268-ffe0-11f1-93bc-93f4f5b28d02/w:1024/p:16x9/73b2c2cfc61fb373525235d081fbffa0962773d8.jpg",
+        "alt": "Imagen de la nota: Bolivia confirma el rescate de 26 mineros de un yacimiento de oro inundado a raíz de El Niño",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-bolivia-confirma-el-rescate-de-26-mineros-de-un-yacimiento-de-oro-inundado-a-ra%C3%ADz-de-el-ni%C3%B1o",
+            "titulo": "Bolivia confirma el rescate de 26 mineros de un yacimiento de oro inundado a raíz de El Niño",
+            "extracto": "Luego de estar durante más de dos días atrapados por una inundación en un yacimiento de extracción de oro en el departamento de la Paz, en el occidente de Bolivia, 26 mineros fueron rescatados con vida por los servicios de emergencia. El Gobierno del presidente Rodrigo Paz…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Singapore healthcare data breach impacts 1.1 million people",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-24T20:35:45.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people",
+            "titulo": "Singapore healthcare data breach impacts 1.1 million people",
+            "extracto": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El Gran Bazar de Teherán vuelve a llenarse un año después, pero los bolsillos siguen muy golpeados",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-24T20:22:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las calles del Gran Bazar de Teherán vuelven a llenarse, en contraste con finales de 2025, cuando el país se paralizó por las protestas contra la inflación y el desplome de la moneda local. La actividad económica se ha reactivado en Irán, pero, tras un año de crisis, los…",
+      "url": "https://www.france24.com/es/video/20261224-el-gran-bazar-de-teher%C3%A1n-vuelve-a-llenarse-un-a%C3%B1o-despu%C3%A9s-pero-los-bolsillos-siguen-muy-golpeados",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/e9c2845c-ffd4-11f1-a478-b345180e84f4/w:1024/p:16x9/ES-20261224-123427-123553-CS.jpg",
+        "alt": "Imagen de la nota: El Gran Bazar de Teherán vuelve a llenarse un año después, pero los bolsillos siguen muy golpeados",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261224-el-gran-bazar-de-teher%C3%A1n-vuelve-a-llenarse-un-a%C3%B1o-despu%C3%A9s-pero-los-bolsillos-siguen-muy-golpeados",
+            "titulo": "El Gran Bazar de Teherán vuelve a llenarse un año después, pero los bolsillos siguen muy golpeados",
+            "extracto": "Las calles del Gran Bazar de Teherán vuelven a llenarse, en contraste con finales de 2025, cuando el país se paralizó por las protestas contra la inflación y el desplome de la moneda local. La actividad económica se ha reactivado en Irán, pero, tras un año de crisis, los…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Regalo de Navidad para asegurados: ¿En qué te beneficiará la nueva Ley de seguros médicos?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-24T20:13:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La nueva Ley de Seguros contempla mayor protección para las personas de 60 años o más.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/regalo-de-navidad-para-asegurados-en-que-te-beneficiara-la-nueva-ley-de-seguros-medicos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/zD2HFjoeJJJb1y0p3BkthZhsGh8=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/LN4NHGFXJBEINBATK6NH3D26M4.jpg",
+        "alt": "(Foto: JOSÉ BETANZOS/CUARTOSCURO)",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/regalo-de-navidad-para-asegurados-en-que-te-beneficiara-la-nueva-ley-de-seguros-medicos",
+            "titulo": "Regalo de Navidad para asegurados: ¿En qué te beneficiará la nueva Ley de seguros médicos?",
+            "extracto": "La nueva Ley de Seguros contempla mayor protección para las personas de 60 años o más."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "fuente": "The Verge",
+      "fecha": "2026-12-24T18:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic operating system\" - arrives on the R1 having previously launched on macOS, Windows,…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "A photo of the Rabbit R1.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+            "titulo": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+            "extracto": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic operating system\" - arrives on the R1 having previously launched on macOS, Windows,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las espectaculares imágenes de la última superluna de 2026 que iluminó el cielo nocturno en todo el mundo",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-24T17:52:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La superluna de diciembre, conocida como la Luna Fría, fue la más grande del año y la mayor desde 2018.",
+      "url": "https://www.bbc.com/mundo/articles/cke88yg2ld7yo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f229/live/dbc7a030-fefd-11f1-9fa6-cf13276c3d88.jpg",
+        "alt": "Imagen de la nota: Las espectaculares imágenes de la última superluna de 2026 que iluminó el cielo nocturno en todo el mundo",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cke88yg2ld7yo",
+            "titulo": "Las espectaculares imágenes de la última superluna de 2026 que iluminó el cielo nocturno en todo el mundo",
+            "extracto": "La superluna de diciembre, conocida como la Luna Fría, fue la más grande del año y la mayor desde 2018."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Países Bajos prohíbe la venta de los lentes inteligentes de Meta",
+      "fuente": "DW Español",
+      "fecha": "2026-12-24T17:31:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La justicia neerlandesa cuestionó el diseño discreto de los lentes inteligentes de Meta y su indicador luminoso, al considerar que facilitan grabaciones ocultas y ponen en riesgo la privacidad.",
+      "url": "https://www.dw.com/es/pa%C3%ADses-bajos-proh%C3%ADbe-la-venta-de-los-lentes-inteligentes-de-meta/a-80293184",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80292858_6.jpg",
+        "alt": "Mark Zuckerberg probando los lentes de Meta.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/pa%C3%ADses-bajos-proh%C3%ADbe-la-venta-de-los-lentes-inteligentes-de-meta/a-80293184",
+            "titulo": "Países Bajos prohíbe la venta de los lentes inteligentes de Meta",
+            "extracto": "La justicia neerlandesa cuestionó el diseño discreto de los lentes inteligentes de Meta y su indicador luminoso, al considerar que facilitan grabaciones ocultas y ponen en riesgo la privacidad."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sindicatos mexicanos negociarán en contratos colectivos el impacto de la IA ante vacío legal",
+      "fuente": "El Economista",
+      "fecha": "2026-12-24T16:58:26.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Ante la falta de legislación que regule el uso de la inteligencia artificial en los centros de trabajo, la negociación de estas herramientas con las empresas se llevará a cabo mediante la contratación colectiva y el diálogo social, planteó el Observatorio para la Igualdad…",
+      "url": "https://www.eleconomista.com.mx/empresas/sindicatos-negociaran-contratos-colectivos-impacto-ia-vacio-legal-20261224-850647.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/09/15/6aaa030682f65.jpeg",
+        "alt": "Imagen de la nota: Sindicatos mexicanos negociarán en contratos colectivos el impacto de la IA ante vacío legal",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/empresas/sindicatos-negociaran-contratos-colectivos-impacto-ia-vacio-legal-20261224-850647.html",
+            "titulo": "Sindicatos mexicanos negociarán en contratos colectivos el impacto de la IA ante vacío legal",
+            "extracto": "Ante la falta de legislación que regule el uso de la inteligencia artificial en los centros de trabajo, la negociación de estas herramientas con las empresas se llevará a cabo mediante la contratación colectiva y el diálogo social, planteó el Observatorio para la Igualdad…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mukbang: ¿por qué nos gusta ver comer a desconocidos?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-24T16:10:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De la compañía y el placer sensorial a la excitación sexual: repasamos lo que dice la ciencia sobre uno de los fenómenos gastronómicos más populares de internet.",
+      "url": "https://www.dw.com/es/mukbang-%C2%BFpor-qu%C3%A9-nos-gusta-ver-comer-a-desconocidos/a-80282392",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/mukbang-%C2%BFpor-qu%C3%A9-nos-gusta-ver-comer-a-desconocidos/a-80282392",
+            "titulo": "Mukbang: ¿por qué nos gusta ver comer a desconocidos?",
+            "extracto": "De la compañía y el placer sensorial a la excitación sexual: repasamos lo que dice la ciencia sobre uno de los fenómenos gastronómicos más populares de internet."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tell HN: Merry Christmas",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-24T15:58:26.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Virtual UM66T -- melody ROM dump (reconstruction) Source: Ken Shirriff, 'Reverse-engineering a tiny 1980s chip that plays Christmas tunes' Word = 6 bits: 4-bit pitch code + 2-bit duration (00=8th, 01=quarter, 10=half) w00: 000100 START/loop code w01: 011100 E5 eighth Jingle…",
+      "url": "https://news.ycombinator.com/item?id=51039205",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://news.ycombinator.com/item?id=51039205",
+            "titulo": "Tell HN: Merry Christmas",
+            "extracto": "Virtual UM66T -- melody ROM dump (reconstruction) Source: Ken Shirriff, 'Reverse-engineering a tiny 1980s chip that plays Christmas tunes' Word = 6 bits: 4-bit pitch code + 2-bit duration (00=8th, 01=quarter, 10=half) w00: 000100 START/loop code w01: 011100 E5 eighth Jingle…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El \"detective\" Dumbledore y lugares nunca antes vistos de Hogwarts: qué sorpresas trae la nueva serie de Harry Potter",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-24T15:43:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los dos primeros capítulos de la nueva versión de la saga se estrenarán el día de Navidad.",
+      "url": "https://www.bbc.com/mundo/articles/c615ejvw1x05o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e99b/live/c909f320-f21a-11f1-99a1-253766e7ad8b.jpg",
+        "alt": "Imagen de la nota: El \"detective\" Dumbledore y lugares nunca antes vistos de Hogwarts: qué sorpresas trae la nueva serie de Harry Potter",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c615ejvw1x05o",
+            "titulo": "El \"detective\" Dumbledore y lugares nunca antes vistos de Hogwarts: qué sorpresas trae la nueva serie de Harry Potter",
+            "extracto": "Los dos primeros capítulos de la nueva versión de la saga se estrenarán el día de Navidad."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "China: En Yiwu, la capital mundial de los adornos navideños, las fiestas se preparan todo el año",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-24T15:27:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Mientras gran parte del mundo se prepara para la Nochebuena, las decoraciones que se usan para las fiestas proceden en su mayoría de una misma ciudad: Yiwu, la capital mundial de los adornos navideños. Situada en el este de China, esta localidad es responsable de la fabricación…",
+      "url": "https://www.rfi.fr/es/asia-pacifico/20261224-china-en-yiwu-la-capital-mundial-de-los-adornos-navide%C3%B1os-las-fiestas-se-preparan-todo-el-a%C3%B1o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/06c467e0-ff86-11f1-a75d-93f4f5b28d02/w:1024/p:16x9/AP25100500174018.jpg",
+        "alt": "Imagen de la nota: China: En Yiwu, la capital mundial de los adornos navideños, las fiestas se preparan todo el año",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/asia-pacifico/20261224-china-en-yiwu-la-capital-mundial-de-los-adornos-navide%C3%B1os-las-fiestas-se-preparan-todo-el-a%C3%B1o",
+            "titulo": "China: En Yiwu, la capital mundial de los adornos navideños, las fiestas se preparan todo el año",
+            "extracto": "Mientras gran parte del mundo se prepara para la Nochebuena, las decoraciones que se usan para las fiestas proceden en su mayoría de una misma ciudad: Yiwu, la capital mundial de los adornos navideños. Situada en el este de China, esta localidad es responsable de la fabricación…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Steinmeier: democracia alemana, \"más fuerte de lo que algunos piensan\"",
+      "fuente": "DW Español",
+      "fecha": "2026-12-24T14:38:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente de Alemania dio su último discurso navideño antes de dejar el cargo en marzo. Reconoció que hay razones para preocuparse, pero también ocasiones para agradecer lo que se tiene.",
+      "url": "https://www.dw.com/es/steinmeier-democracia-alemana-m%C3%A1s-fuerte-de-lo-que-algunos-piensan/a-80292818",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80287758_6.jpg",
+        "alt": "Frank-Walter Steinmeier.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/steinmeier-democracia-alemana-m%C3%A1s-fuerte-de-lo-que-algunos-piensan/a-80292818",
+            "titulo": "Steinmeier: democracia alemana, \"más fuerte de lo que algunos piensan\"",
+            "extracto": "El presidente de Alemania dio su último discurso navideño antes de dejar el cargo en marzo. Reconoció que hay razones para preocuparse, pero también ocasiones para agradecer lo que se tiene."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los principales acontecimientos que han marcado el 2026",
+      "fuente": "El Economista",
+      "fecha": "2026-12-24T14:20:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Desde la captura del presidente venezolano Nicolás Maduro por el ejército estadounidense hasta la guerra en Oriente Medio o los avisos apocalípticos sobre la inteligencia artificial, estas son las noticias que marcaron 2026.",
+      "url": "https://www.eleconomista.com.mx/internacionales/principales-acontecimientos-han-marcado-20261224-849810.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/image_1200_600/uploads/2026/12/18/6b25bd5fe4b7a.jpeg",
+        "alt": "Imagen de la nota: Los principales acontecimientos que han marcado el 2026",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/principales-acontecimientos-han-marcado-20261224-849810.html",
+            "titulo": "Los principales acontecimientos que han marcado el 2026",
+            "extracto": "Desde la captura del presidente venezolano Nicolás Maduro por el ejército estadounidense hasta la guerra en Oriente Medio o los avisos apocalípticos sobre la inteligencia artificial, estas son las noticias que marcaron 2026."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Líbano: Hezbolá intensifica los bloqueos en Beirut y promete continuar la movilización",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-24T14:13:19.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En Beirut y sus suburbios, las tensiones persisten tras otro día de protestas de simpatizantes de Hezbolá, marcado por actos de vandalismo y violencia. Durante horas, bloquearon este miércoles las carreteras de la capital libanesa. Los manifestantes prometen continuar su…",
+      "url": "https://www.rfi.fr/es/oriente-medio/20261224-l%C3%ADbano-hezbol%C3%A1-intensifica-los-bloqueos-en-beirut-y-promete-continuar-la-movilizaci%C3%B3n",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/3379e6fe-ff5c-11f1-9939-216aed18483f/w:1024/p:16x9/AP26357448402178.jpg",
+        "alt": "Imagen de la nota: Líbano: Hezbolá intensifica los bloqueos en Beirut y promete continuar la movilización",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261224-l%C3%ADbano-hezbol%C3%A1-intensifica-los-bloqueos-en-beirut-y-promete-continuar-la-movilizaci%C3%B3n",
+            "titulo": "Líbano: Hezbolá intensifica los bloqueos en Beirut y promete continuar la movilización",
+            "extracto": "En Beirut y sus suburbios, las tensiones persisten tras otro día de protestas de simpatizantes de Hezbolá, marcado por actos de vandalismo y violencia. Durante horas, bloquearon este miércoles las carreteras de la capital libanesa. Los manifestantes prometen continuar su…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-24T14:00:43.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers",
+            "titulo": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+            "extracto": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]"
           }
         ]
       }
@@ -826,6 +2131,31 @@
             "url": "https://www.bbc.com/mundo/articles/cqz00m8npv77o",
             "titulo": "El \"divorcio del siglo\" en Corea del Sur llega a su fin tras la confirmación judicial de un acuerdo de US$700 millones",
             "extracto": "El fallo pone fin a la batalla legal de nueve años que el presidente del Grupo SK mantenía con su exesposa."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-24T11:33:09.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda Comments URL: https://news.ycombinator.com/item?id=51036170 Points: 1021 # Comments: 627",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+            "titulo": "Jensen Huang says Nvidia will now be a frontier AI model company",
+            "extracto": "Article URL: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda Comments URL: https://news.ycombinator.com/item?id=51036170 Points: 1021 # Comments: 627"
           }
         ]
       }
@@ -1097,15 +2427,19 @@
       "categoria": "mexico-mundo",
       "resumen": "Un hombre hizo estallar su chaleco con explosivos durante una oración fúnebre. El presidente paquistaní calificó lo ocurrido como “un acto de extrema cobardía”.",
       "url": "https://www.dw.com/es/ataque-suicida-en-funeral-deja-al-menos-27-muertos-en-pakist%C3%A1n/a-80291564",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/oriente-medio/20261224-pakist%C3%A1n-un-atentado-suicida-se-cobra-m%C3%A1s-de-20-v%C3%ADctimas-mortales"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://static.dw.com/image/74857215_6.jpg",
-        "alt": "Un grupo de soldados de Pakistán revisan la zona de un atentado. Imagen de archivo.",
-        "credito": "DW Español"
+        "url": "https://s.rfi.fr/media/display/c9bb7532-ffa8-11f1-9a88-b345180e84f4/w:1024/p:16x9/2026-12-24T122643Z-947628355-RC2CEPAD6ATD-RTRMADP-3-PAKISTAN-ATTACK.jpg",
+        "alt": "Imagen de la nota: Pakistán: Un atentado suicida en un funeral deja al menos 27 víctimas mortales",
+        "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1116,6 +2450,12 @@
             "url": "https://www.dw.com/es/ataque-suicida-en-funeral-deja-al-menos-27-muertos-en-pakist%C3%A1n/a-80291564",
             "titulo": "Ataque suicida en funeral deja al menos 27 muertos en Pakistán",
             "extracto": "Un hombre hizo estallar su chaleco con explosivos durante una oración fúnebre. El presidente paquistaní calificó lo ocurrido como “un acto de extrema cobardía”."
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261224-pakist%C3%A1n-un-atentado-suicida-se-cobra-m%C3%A1s-de-20-v%C3%ADctimas-mortales",
+            "titulo": "Pakistán: Un atentado suicida en un funeral deja al menos 27 víctimas mortales",
+            "extracto": "Un atentado suicida perpetrado el jueves 24 de diciembre durante un funeral en la provincia de Jiber Pajtunjua, en el noroeste de Pakistán, se ha cobrado al menos 27 víctimas mortales y ha dejado 37 heridos."
           }
         ]
       }
@@ -1225,13 +2565,21 @@
         {
           "fuente": "RFI Español",
           "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261224-aranceles-estados-unidos-y-china-prorrogan-su-tregua-comercial-hasta-julio-de-2027"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261224-estados-unidos-y-china-prorrogan-su-tregua-arancelaria-hasta-julio-de-2027"
+        },
+        {
+          "fuente": "El Economista",
+          "url": "https://www.eleconomista.com.mx/tecnologia/sam-altman-pide-estados-unidos-crear-agencia-vele-seguridad-ia-20261224-850639.html"
         }
       ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.rfi.fr/media/display/3a56df62-d9d8-11f1-a535-a575454bc579/w:1024/p:16x9/AP26005604823902-1.jpg",
-        "alt": "Imagen de la nota: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de una creciente tensión",
-        "credito": "RFI Español"
+        "url": "https://s.france24.com/media/display/49f8956c-ffd7-11f1-8915-b345180e84f4/w:1024/p:16x9/ES-20261224-130711-130845-CS.jpg",
+        "alt": "Imagen de la nota: Estados Unidos y China prorrogan su tregua arancelaria hasta julio de 2027",
+        "credito": "France 24 Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -1250,6 +2598,18 @@
             "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261223-estados-unidos-realiza-ejercicios-militares-cerca-de-cuba-en-medio-de-una-creciente-tensi%C3%B3n",
             "titulo": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de una creciente tensión",
             "extracto": "Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, informó el martes el ejército de Estados Unidos, mientras Washington intensifica la presión sobre La Habana para que sus gobernantes abandonen el poder."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261224-estados-unidos-y-china-prorrogan-su-tregua-arancelaria-hasta-julio-de-2027",
+            "titulo": "Estados Unidos y China prorrogan su tregua arancelaria hasta julio de 2027",
+            "extracto": "Estados Unidos y China acordaron prorrogar por seis meses, hasta el 10 de julio de 2027, la congelación de los aranceles surgidos de la guerra comercial iniciada por Donald Trump. Este acuerdo va de la mano del fortalecimiento de las relaciones entre los dos países, según…"
+          },
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/sam-altman-pide-estados-unidos-crear-agencia-vele-seguridad-ia-20261224-850639.html",
+            "titulo": "Sam Altman pide a Estados Unidos crear una agencia que vele por la seguridad de la IA",
+            "extracto": "Asegura que la compañía ha frenado el ritmo de mejora de capacidades para centrarse en la seguridad y la protección."
           }
         ]
       }
@@ -1501,7 +2861,12 @@
       "categoria": "mexico-mundo",
       "resumen": "Donald Trump asegura que Cuba es “un Estado absolutamente fallido” y advierte que algo “dramático y positivo” ocurrirá en la isla, apuntando a un cambio de régimen. Sus funcionarios se han hecho eco de este discurso en los últimos días, en medio de una escalada retórica que ha…",
       "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-trump-amenaza-a-cuba-por-ser-un-estado-fallido-realmente-lo-es",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/trump-rebaja-las-expectativas-sobre-una-intervenci%C3%B3n-en-cuba/a-80293237"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.france24.com/media/display/b877f766-ff38-11f1-8277-93f4f5b28d02/w:1024/p:16x9/4e30ceef481fe2d1a2e381e93df18f24bee712aew.jpg",
@@ -1509,7 +2874,6 @@
         "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1520,6 +2884,12 @@
             "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-trump-amenaza-a-cuba-por-ser-un-estado-fallido-realmente-lo-es",
             "titulo": "Trump amenaza a Cuba por ser un “Estado fallido”: ¿realmente lo es?",
             "extracto": "Donald Trump asegura que Cuba es “un Estado absolutamente fallido” y advierte que algo “dramático y positivo” ocurrirá en la isla, apuntando a un cambio de régimen. Sus funcionarios se han hecho eco de este discurso en los últimos días, en medio de una escalada retórica que ha…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/trump-rebaja-las-expectativas-sobre-una-intervenci%C3%B3n-en-cuba/a-80293237",
+            "titulo": "Trump rebaja las expectativas sobre una intervención en Cuba",
+            "extracto": "Aunque ha aumentado la tensión entre Washington y La Habana, el mandatario estadounidense dijo que aún no ha decidido si recurrirá a la fuerza militar y que la presión podría provocar la caída del Gobierno cubano."
           }
         ]
       }

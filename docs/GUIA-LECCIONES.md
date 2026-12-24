@@ -53,7 +53,7 @@ Elige un `id` único para cada tarjeta dentro de la lección y consérvalo si co
 - Preferir español; si el mejor es en inglés, se dice en la tarjeta.
 
 ## Enlaces y recursos
-- Cada enlace se abre y se comprueba antes de escribirlo. La CI revisa con lychee que ninguno esté roto.
+- Cada enlace se abre y se comprueba antes de escribirlo. La CI revisa los enlaces internos en cada PR; los externos salen en el informe semanal de recursos, así que quien revisa el PR abre los nuevos.
 - Para cada curso: proveedor, si es gratis, si el certificado cuesta, duración e idioma.
 
 ## Precisión
