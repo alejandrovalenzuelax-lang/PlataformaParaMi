@@ -108,7 +108,7 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
 
         <section class="tarjeta mt-6">
           <h2 class="text-sm font-semibold uppercase tracking-wide text-secundario">Objetivos de esta lección</h2>
-          <ul class="mt-3 grid gap-2 text-[1.0625rem] leading-[1.68] text-texto sm:text-[1.125rem] sm:leading-[1.72] list-disc ps-5">
+          <ul class="mt-3 grid grid-cols-1 gap-2 wrap-anywhere text-[1.0625rem] leading-[1.68] text-texto sm:text-[1.125rem] sm:leading-[1.72] list-disc ps-5">
             {data.objetivos.map((objetivo) => (
               <li class="ps-1">{objetivo}</li>
             ))}
