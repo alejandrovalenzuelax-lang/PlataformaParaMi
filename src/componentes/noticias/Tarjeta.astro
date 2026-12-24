@@ -1,10 +1,11 @@
 ---
 // Plantilla de una tarjeta de noticia (G-46). La llena src/scripts/pagina-noticias.ts con
 // textContent: el texto de los feeds y del modelo nunca se interpreta como HTML.
+// content-visibility deja sin maquetar las tarjetas fuera de pantalla hasta que se acercan.
 // El estado del contraste usa el mismo estilo neutro para todos los valores: describe, no califica.
 ---
 <template data-tarjeta-noticia>
-  <li class="min-w-0 overflow-hidden rounded-lg border border-borde bg-superficie">
+  <li class="min-w-0 overflow-hidden [contain-intrinsic-size:auto_30rem] [content-visibility:auto] rounded-lg border border-borde bg-superficie">
     <figure data-figura-noticia hidden>
       <img data-imagen-noticia loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360" alt="" class="aspect-video w-full bg-superficie-alt object-cover" />
       <figcaption class="px-4 pt-2 text-xs text-texto-tenue sm:px-5">Imagen: <span data-credito-noticia></span></figcaption>
