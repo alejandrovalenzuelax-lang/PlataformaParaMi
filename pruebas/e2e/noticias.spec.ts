@@ -94,7 +94,8 @@ test('muestra la imagen de la fuente enlazada a su origen, diferida y con crédi
   await expect(foto).toHaveAttribute('referrerpolicy', 'no-referrer');
   await expect(page.getByText('Imagen: Diario A')).toBeVisible();
   const rota = page.getByRole('img', { name: 'Imagen rota' });
-  await rota.scrollIntoViewIfNeeded().catch(() => {});
+  // Puede haberse quitado ya: sin límite, la espera agotaría el tiempo de toda la prueba.
+  await rota.scrollIntoViewIfNeeded({ timeout: 1_000 }).catch(() => {});
   await expect(rota).toHaveCount(0);
   const abajo = page.getByRole('img', { name: 'Plaza principal' });
   await expect(abajo).toHaveAttribute('loading', 'lazy');
