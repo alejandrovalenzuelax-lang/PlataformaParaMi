@@ -31,20 +31,16 @@ jobs:
         run: npm run presupuesto:js
       - name: Lighthouse móvil
         run: npm exec --yes --package=@lhci/cli@0.16.1 -- lhci autorun
-      # Las notas de /noticias y del inicio enlazan a medios externos que cambian varias
-      # veces al día y a menudo rechazan a los robots (403); revisarlas rompería la CI
-      # sin que el sitio tenga un error. Sus enlaces internos están en todas las demás páginas.
-      - name: Revisar enlaces
+      # Solo los enlaces internos (--offline): un sitio ajeno caído no debe detener un PR.
+      # Los externos se revisan cada semana en recursos.yml y salen en su informe.
+      - name: Revisar enlaces internos
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
-            --config lychee.toml
+            --config lychee.toml --offline
             --no-progress --root-dir "${{ github.workspace }}/dist"
             --index-files index.html 'dist/**/*.html'
             'README.md' 'AGENTS.md' 'docs/**/*.md'
-            --exclude-path 'docs/FUENTES-NOTICIAS.md'
-            --exclude-path 'dist/index.html'
-            --exclude-path 'dist/noticias/'
           fail: true
 
   secretos:

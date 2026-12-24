@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { clasificarFechasRecursos, comprobarEnlaceRecurso, informeMantenimientoRecursos } from './mantenimiento-recursos';
+import { clasificarFechasRecursos, comprobarEnlaceRecurso, enlacesCaidos, informeEnlacesExternos, informeMantenimientoRecursos } from './mantenimiento-recursos';
 
 const ahora = new Date('2026-12-01T02:00:00Z');
 const base = { id: 'curso', titulo: 'Curso [intro]', url: 'https://example.com/curso' };
@@ -37,4 +37,31 @@ it('distingue una respuesta válida, un estado HTTP y un error de transporte', a
     headers: { 'user-agent': 'Mozilla/5.0' },
     signal: expect.any(AbortSignal),
   });
+});
+
+it('agrupa por URL los enlaces externos caídos y omite los internos', () => {
+  const fallo = (url: string, text: string) => ({ url, status: { text } });
+  const caidos = enlacesCaidos({
+    total: 4,
+    error_map: {
+      '/home/runner/work/dist/ruta/seguridad/01/index.html': [
+        fallo('https://caido.example/', 'Connection failed'),
+        fallo('file:///dist/no-existe', 'Cannot find file'),
+      ],
+      'docs/RUTA.md': [fallo('https://caido.example/', 'Connection failed')],
+    },
+    timeout_map: { 'dist/materias/fp26/01/index.html': [fallo('https://lento.example/a', 'Timeout')] },
+  });
+  expect(caidos).toEqual([
+    { url: 'https://caido.example/', motivo: 'Connection failed', paginas: ['/ruta/seguridad/01/', 'docs/RUTA.md'] },
+    { url: 'https://lento.example/a', motivo: 'Timeout', paginas: ['/materias/fp26/01/'] },
+  ]);
+  expect(informeEnlacesExternos(caidos)).toContain('documentos (2)');
+  expect(informeEnlacesExternos(caidos, 1)).toContain('Y 1 enlaces más.');
+});
+
+it('no confunde una revisión fallida con una sin hallazgos', () => {
+  expect(informeEnlacesExternos([])).toContain('Sin hallazgos.');
+  expect(informeEnlacesExternos(undefined)).toContain('No se pudieron revisar');
+  expect(() => enlacesCaidos('texto')).toThrow();
 });
