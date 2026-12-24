@@ -2,12 +2,13 @@
 [extend]
 useDefault = true
 
-# Las imágenes de El País pasan por un redimensionador público que firma cada URL con
-# `?auth=<hex>`. Es parte del enlace a la imagen (sin ella no carga), no una credencial,
-# y llega en los lotes de noticias que escribe el recolector.
+# Varios medios (El País y su edición en inglés, El Universal) sirven sus imágenes con el
+# mismo redimensionador público, que firma cada URL con `?auth=<hex>`. Es parte del enlace
+# a la imagen (sin ella no carga), no una credencial, y llega en los lotes de noticias que
+# escribe el recolector. La excepción pide la forma exacta de esa URL y solo en esos archivos.
 [[allowlists]]
-description = "Firma pública del redimensionador de imágenes de El País en los lotes de noticias"
+description = "Firma pública del redimensionador de imágenes en los lotes de noticias"
 condition = "AND"
 paths = ['''^src/content/noticias/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$''']
 regexTarget = "line"
-regexes = ['''"url": "https://imagenes\.elpais\.com/resizer/v2/[A-Z0-9]+\.(?:jpg|jpeg|png|webp)\?auth=[0-9a-f]{64}(?:&[a-z]+=[0-9a-z]+)*"''']
+regexes = ['''"url": "https://[a-z0-9.-]+/resizer/v2/[A-Z0-9]+\.(?i:jpg|jpeg|png|webp)\?auth=[0-9a-f]{64}(?:&[a-z]+=[0-9a-z]+)*"''']

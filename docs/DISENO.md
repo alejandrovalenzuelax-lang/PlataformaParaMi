@@ -128,6 +128,7 @@ Cuatro marcadores suaves diseñados para que `--color-texto` mantenga contraste 
 | **Código, bits, datos y atajos** | **IBM Plex Mono** | SIL OFL 1.1 (gratis) | `400`, `500`, `600` | `ui-monospace, "Cascadia Mono", Consolas, monospace` |
 
 - **Por qué estas dos:** ambas cubren acentos y puntuación del español (`á é í ó ú ñ ü ¿ ¡`), distinguen claramente `I`, `l`, `1`, `0` y `O`, incluyen números tabulares (`font-variant-numeric: tabular-nums` para contadores, bits, fechas y tiempos) y se pueden autoalojar vía `@fontsource/ibm-plex-sans` y `@fontsource/ibm-plex-mono` sin depender de CDNs externos (clave para el modo sin conexión PWA de P-06 y la CSP estricta de `public/_headers`).
+- **Cómo se cargan:** desde `src/estilos/fuentes.css`, con `unicode-range` por subconjunto. No importes los archivos sueltos de `@fontsource` (`latin-400.css`): no traen `unicode-range` y el navegador descarga `latin` y `latin-ext` en todas las páginas.
 - **Carga:** `font-display: swap` y subconjunto `latin` + `latin-ext` únicamente.
 
 ### 4.2 Escala tipográfica
