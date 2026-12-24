@@ -1,0 +1,107 @@
+---
+titulo: "Unidad económica: CAC, LTV, churn y margen bruto"
+materia: FA08
+orden: 3
+duracion_min: 20
+nivel: intermedio
+estado: borrador
+objetivos:
+  - "Calcular CAC, LTV (ajustado por margen bruto), relación LTV/CAC y meses de recuperación."
+  - "Explicar por qué un cambio pequeño en el churn mensual transforma drásticamente el LTV."
+  - "Evaluar si un modelo de negocio es sostenible antes de invertir en crecer."
+fuentes:
+  - titulo: "Startup Library — Unit Economics"
+    autor: "Y Combinator"
+    url: "https://www.ycombinator.com/library"
+---
+
+## Las matemáticas detrás de cada cliente
+
+La **unidad económica** responde una pregunta brutalmente honesta: **¿ganas más dinero con un cliente a lo largo de su relación contigo de lo que te costó conseguirlo y atenderlo?**
+
+- **CAC (Costo de Adquisición de Cliente):** `Gasto total en marketing y ventas / Clientes nuevos pagadores`.
+- **Margen bruto:** porcentaje del ingreso que queda después de pagar costos directos de entregar el servicio (servidores, comisiones de pago, soporte directo).
+- **Churn mensual:** porcentaje de clientes activos que cancelan en un mes. Un churn de 5 % implica una vida promedio de `1 / 0.05 = 20 meses`; un churn de 20 % reduce la vida promedio a apenas `5 meses`.
+- **LTV (Valor de Vida del Cliente):** `(ARPU mensual × Margen bruto) / Churn mensual`.
+- **Meses de recuperación (*CAC Payback*):** `CAC / (ARPU mensual × Margen bruto)`.
+
+Como regla práctica sana en suscripciones, suele buscarse **LTV / CAC ≥ 3** y una recuperación del CAC en **≤ 12 meses**.
+
+## Practica lo aprendido
+
+<Pregunta
+  opciones={[
+    "LTV = 5 000 MXN",
+    "LTV = 8 000 MXN",
+    "LTV = 400 MXN",
+  ]}
+  correcta={1}
+  explicacion={[
+    "5 000 omitiría el ajuste de margen o usaría otro churn.",
+    "Correcto: ingreso neto mensual = 500 × 0.80 = 400 MXN; dividido entre 0.05 (5 % churn) = 8 000 MXN.",
+    "400 MXN es solo el margen mensual de un mes, no la vida completa del cliente.",
+  ]}
+>
+  Un servicio ficticio cobra ARPU = 500 MXN/mes, tiene margen bruto de 80 % y churn mensual de 5 %. ¿Cuál es su LTV aproximado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el negocio pierde dinero con cada cliente nuevo que adquiere si no corrige precios, margen, churn o costo de adquisición",
+    "Que el negocio está listo para multiplicar por diez su gasto en anuncios",
+    "Que el churn es igual a cero",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: si LTV < CAC, crecer más rápido solo acelera las pérdidas.",
+    "Escalar con LTV/CAC < 1 empeora el flujo de efectivo.",
+    "LTV/CAC bajo suele señalar CAC demasiado alto o churn elevado.",
+  ]}
+>
+  ¿Qué indica una relación LTV / CAC menor a 1.0?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Se duplica (pasa de ~10 meses a ~20 meses de vida promedio)",
+    "Se reduce a la mitad",
+    "No cambia en absoluto",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: como LTV es inversamente proporcional al churn, bajar churn de 10 % a 5 % duplica el LTV.",
+    "Reducir cancelaciones aumenta, no disminuye, el valor del cliente.",
+    "El churn es uno de los factores más sensibles de la unidad económica.",
+  ]}
+>
+  Si un negocio logra reducir su churn mensual del 10 % al 5 % manteniendo constantes ARPU y margen, ¿qué le ocurre al LTV?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque dos negocios con el mismo precio pueden tener costos directos muy distintos (por ejemplo, software puro frente a servicios con alto soporte manual)",
+    "Porque el margen bruto siempre es 100 % en tecnología",
+    "Porque sirve para aumentar artificialmente el LTV",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: multiplicar por el margen bruto refleja la ganancia real disponible para recuperar el CAC y operar.",
+    "Incluso en software existen costos de nube, pasarelas de pago y soporte.",
+    "Incluir el margen hace la estimación más conservadora y realista, no más inflada.",
+  ]}
+>
+  ¿Por qué se incluye el margen bruto al calcular el LTV y los meses de recuperación del CAC?
+</Pregunta>
+
+<Tarjetas items={[
+  { frente: "¿Fórmula del CAC?", reverso: "Gasto total en marketing y ventas del periodo dividido entre los nuevos clientes de pago conseguidos." },
+  { frente: "¿Fórmula práctica del LTV?", reverso: "(ARPU mensual × Margen bruto) / Churn mensual." },
+  { frente: "¿Qué es el CAC Payback?", reverso: "Número de meses necesarios para recuperar el costo de adquirir un cliente con su margen bruto mensual." },
+  { frente: "¿Qué referencia sana suele usarse para LTV/CAC?", reverso: "LTV/CAC ≥ 3 y recuperación del CAC en 12 meses o menos." },
+]} />
+
+## Para ir más lejos
+
+<Recurso tipo="modulo" proveedor="Y Combinator" gratis certificado="sin certificado" duracion="Guía abierta" idioma="inglés" url="https://www.ycombinator.com/library">
+  Guías de unidad económica y métricas financieras en Y Combinator Library
+</Recurso>

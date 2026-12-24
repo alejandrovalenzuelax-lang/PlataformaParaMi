@@ -1,0 +1,64 @@
+{
+  "noticias": [
+    {
+      "titulo": "G20 2026: aranceles, inversiones y comercio, ¿qué está en juego para México?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-13T15:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La cumbre de líderes en Miami estará centrada en el crecimiento económico, la seguridad energética y la innovación tecnológica, mientras México busca mejorar sus condiciones comerciales con Estados Unidos.",
+      "url": "https://www.eleconomista.com.mx/politica/g20-2026-aranceles-inversiones-comercio-juego-mexico-20261213-848601.html",
+      "tambien_en": [],
+      "relevancia": 15
+    },
+    {
+      "titulo": "Grooming, sextorsión y abuso sexual infantil: los riesgos que busca prevenir la SEP en escuelas de CDMX",
+      "fuente": "El Economista",
+      "fecha": "2026-12-13T21:08:36.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La violencia sexual en internet, la exposición a contenidos inapropiados y los riesgos asociados al uso de la inteligencia artificial forman parte de los temas abordados en la capacitación de docentes.",
+      "url": "https://www.eleconomista.com.mx/politica/grooming-sextorsion-abuso-sexual-infantil-riesgos-busca-prevenir-sep-escuelas-cdmx-20261213-848735.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Kashkari no ve indicios de que el sector de la Inteligencia Artificial sea una burbuja",
+      "fuente": "El Economista",
+      "fecha": "2026-12-13T16:45:57.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El presidente de la FED de Minneapolis participó en el programa \"Face the Nation.",
+      "url": "https://www.eleconomista.com.mx/economia/kashkari-ve-indicios-sector-inteligencia-artificial-sea-burbuja-20261213-848718.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Las 5 tendencias tecnológicas que marcarán el 2027",
+      "fuente": "El Economista",
+      "fecha": "2026-12-13T16:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La IA avanzará hacia sistemas capaces de actuar de manera autónoma, lo que transformará las operaciones empresariales, la ciberseguridad, la investigación y el comercio.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/5-tendencias-tecnologicas-marcaran-20261213-848605.html",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-13T15:26:13.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2",
+      "tambien_en": [],
+      "relevancia": 5
+    },
+    {
+      "titulo": "Boox’s Picco takes the tiny e-reader crown",
+      "fuente": "The Verge",
+      "fecha": "2026-12-13T15:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper. The Picco is Boox’s attempt to compete with Xteink’s e-readers by trading Android for simplified…",
+      "url": "https://www.theverge.com/tech/1051683/boox-picco-e-ink-reader-crosspoint-reader-epub-ebook-hands-on",
+      "tambien_en": [],
+      "relevancia": 5
+    }
+  ]
+}
