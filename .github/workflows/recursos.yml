@@ -7,6 +7,9 @@ on:
 
 permissions: {}
 
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
 concurrency:
   group: mantenimiento-recursos
   cancel-in-progress: false
@@ -27,9 +30,28 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-      - run: npm ci --ignore-scripts
+      - run: npm ci
+      - run: npm run build
+      # Sin el inicio ni /noticias: sus notas cambian varias veces al día y muchos medios
+      # rechazan a los robots (403).
+      - name: Revisar enlaces externos
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --config lychee.toml
+            --no-progress --root-dir "${{ github.workspace }}/dist"
+            --index-files index.html 'dist/**/*.html'
+            'README.md' 'AGENTS.md' 'docs/**/*.md'
+            --exclude-path 'docs/FUENTES-NOTICIAS.md'
+            --exclude-path 'dist/index.html'
+            --exclude-path 'dist/noticias/'
+          format: json
+          output: enlaces.json
+          fail: false
       - id: catalogo
         run: npm run recursos
+        env:
+          ENLACES_JSON: enlaces.json
 
   informar:
     name: Publicar informe en un Issue
