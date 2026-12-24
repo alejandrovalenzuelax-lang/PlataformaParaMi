@@ -1,0 +1,59 @@
+---
+interface Props {
+  nivel: 'basico' | 'intermedio' | 'reto';
+  titulo: string;
+  pista?: string;
+  solucion?: string;
+}
+
+const { nivel, titulo, pista, solucion } = Astro.props;
+
+const etiquetas: Record<Props['nivel'], { texto: string; clase: string }> = {
+  basico: { texto: 'Básico', clase: 'bg-exito-suave text-exito' },
+  intermedio: { texto: 'Intermedio', clase: 'bg-seleccion text-acento' },
+  reto: { texto: 'Reto', clase: 'bg-aviso-suave text-aviso' },
+};
+
+const { texto, clase } = etiquetas[nivel];
+const tienePista = Boolean(pista) || Astro.slots.has('pista');
+const tieneSolucion = Boolean(solucion) || Astro.slots.has('solucion');
+---
+
+<section class="my-5 min-w-0 rounded-control border border-borde bg-superficie p-4 sm:p-5">
+  <header class="flex flex-wrap items-center gap-2">
+    <span class:list={['inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-semibold', clase]}>
+      {texto}
+    </span>
+    <h4 class="m-0 text-base font-semibold text-texto">{titulo}</h4>
+  </header>
+
+  <div class="mt-3 min-w-0 text-sm leading-relaxed text-texto">
+    <slot />
+  </div>
+
+  {(tienePista || tieneSolucion) && (
+    <div class="mt-4 grid gap-2 border-t border-borde pt-3">
+      {tienePista && (
+        <details class="min-w-0 rounded-control border border-borde bg-fondo px-3 py-1">
+          <summary class="flex min-h-toque cursor-pointer items-center font-medium text-sm text-acento">
+            Ver pista
+          </summary>
+          <div class="border-t border-borde py-2.5 text-sm leading-relaxed text-secundario">
+            {pista ? <p class="m-0">{pista}</p> : <slot name="pista" />}
+          </div>
+        </details>
+      )}
+
+      {tieneSolucion && (
+        <details class="min-w-0 rounded-control border border-borde bg-fondo px-3 py-1">
+          <summary class="flex min-h-toque cursor-pointer items-center font-medium text-sm text-texto">
+            Ver solución
+          </summary>
+          <div class="border-t border-borde py-2.5 text-sm leading-relaxed text-texto">
+            {solucion ? <p class="m-0">{solucion}</p> : <slot name="solucion" />}
+          </div>
+        </details>
+      )}
+    </div>
+  )}
+</section>

@@ -2,13 +2,13 @@
 titulo: "CSS: modelo de cajas y maquetación adaptable"
 materia: FP26
 orden: 3
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
   - Predecir el ancho real de un elemento en content-box frente a border-box.
-  - Explicar la diferencia entre padding, border y margin.
-  - Diseñar maquetaciones desde celular (320 px) con Flexbox y Grid.
+  - Explicar la diferencia entre padding, border y margin, así como la cascada y especificidad.
+  - Elegir unidades relativas (rem, em, ch, %) y diseñar maquetaciones desde celular (320 px) con Flexbox y Grid.
 fuentes:
   - titulo: "Learn CSS"
     autor: "web.dev"
@@ -29,6 +29,37 @@ Por defecto (`content-box`), CSS suma `padding` y `border` **por fuera** del `wi
 
 <Clave>Activar `box-sizing: border-box` evita desbordamientos sorpresa cuando cambias padding o bordes.</Clave>
 
+### Las cuatro capas de cada caja y el colapso de márgenes
+
+En la lección 2 estructuraste el documento con etiquetas semánticas (`<article>`, `<section>`, `<p>`). Para CSS, **cada uno de esos elementos es un rectángulo** compuesto por cuatro capas concéntricas:
+
+1. **Contenido (*content*):** donde vive el texto o la imagen.
+2. **Relleno (*padding*):** espacio interior entre el contenido y el borde; hereda el color de fondo del elemento y aumenta el área clicable de botones y enlaces.
+3. **Borde (*border*):** línea perimetral que envuelve al relleno.
+4. **Margen (*margin*):** espacio exterior transparente que separa una caja de sus vecinas.
+
+Un comportamiento que sorprende al principio es el **colapso de márgenes verticales (*margin collapse*)**: si un párrafo tiene `margin-bottom: 24px` y el siguiente elemento tiene `margin-top: 16px`, en flujo de bloque normal la separación entre ambos **no es `40px`**, sino el mayor de los dos: **`24px`**. En contenedores `display: flex` o `display: grid`, los márgenes de sus hijos **no colapsan**, y por eso se prefiere controlar la separación con `gap`.
+
+### Cascada, herencia y especificidad
+
+Cuando dos reglas CSS declaran la misma propiedad sobre un elemento, el navegador decide en este orden:
+
+1. **Origen e importancia:** estilos del autor frente a estilos del navegador (`!important` rompe la cascada normal y debe evitarse salvo excepciones muy concretas).
+2. **Especificidad:** se compara como una terna `(A, B, C)`:
+   - **`A`** = cantidad de selectores de ID (`#encabezado`).
+   - **`B`** = clases (`.tarjeta`), atributos (`[aria-pressed="true"]`) y pseudoclases (`:hover`, `:focus-visible`).
+   - **`C`** = etiquetas (`p`, `a`, `ul`) y pseudoelementos (`::before`).
+3. **Orden de aparición:** si dos reglas empatan en especificidad, gana la última escrita.
+
+Por ejemplo, `.tarjeta p` tiene especificidad `(0, 1, 1)` y gana sobre `article p` `(0, 0, 2)`, aunque `article p` aparezca después en el archivo. Mantener la especificidad baja (una clase clara como `.btn-primario`) hace que tus estilos sean predecibles y fáciles de mantener.
+
+### Unidades: por qué `rem` y `ch` superan a `px`
+
+- **`px`:** útil para bordes finos (`1px`) o trazos exactos, pero **no escala** si el usuario cambia el tamaño base de fuente en Ajustes o en su navegador.
+- **`rem`:** relativo al `font-size` del elemento raíz (`<html>`, normalmente `16px`). Así, `1.5rem = 24px` en tamaño normal, y `30px` automáticamente cuando Howard elige **Muy grande (125 %)**.
+- **`em`:** relativo al `font-size` del propio elemento (o su padre). Muy útil para que el `padding` de un botón o el `margin-top` de un subtítulo crezca proporcionalmente a su propio texto.
+- **`ch`:** ancho aproximado del carácter `0` en la fuente actual. En esta plataforma, la columna de lectura mide `68ch` (`--medida-lectura`) para mantener renglones cómodos sin importar si la letra está en Normal o Muy grande.
+
 ## Maquetación desde el celular (320 px primero)
 
 1. Empieza con una sola columna legible desde `320 px`.
@@ -36,6 +67,125 @@ Por defecto (`content-box`), CSS suma `padding` y `border` **por fuera** del `wi
 3. Agrega columnas solo cuando el ancho lo permita con `@media (min-width: ...)`, nunca dejando scroll horizontal accidental.
 
 <Cuidado>Evita anchos fijos grandes (`width: 600px`) en tarjetas; prefiere `width: 100%` con `max-width`.</Cuidado>
+
+### Errores comunes con cajas y especificidad
+
+1. **Usar `#id` para dar estilos visuales:** un selector `#menu a` tiene especificidad `(1, 0, 1)` y después ninguna clase (`.activo`, `(0, 1, 0)`) logra sobrescribirlo, tentando al programador a usar `!important`. Reserva los `id` para anclas HTML y `<label for>`.
+2. **Olvidar `min-width: 0` en hijos de Grid o Flexbox:** por defecto un hijo de Grid tiene `min-width: auto`; si contiene una tabla ancha o una URL larga, puede ensanchar la columna y provocar scroll horizontal en móvil.
+3. **Confundir `padding` con `margin` en enlaces y botones:** si pones `margin: 12px` alrededor de un botón pequeño, el área alrededor **no** es clicable; con `padding: 12px`, sí lo es y cumples el área táctil mínima de `44 × 44 px`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): comparar ancho total en `content-box` frente a `border-box`
+
+Tienes una tarjeta con:
+```css
+.tarjeta {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid var(--color-borde);
+  margin: 16px;
+}
+```
+
+1. **Con `box-sizing: content-box` (por defecto):**
+   - Contenido = `300 px`
+   - Ancho visible de la caja = `300 + (20 × 2) + (2 × 2) = 300 + 40 + 4 = 344 px`
+   - Espacio horizontal total ocupado (con márgenes) = `344 + (16 × 2) = 376 px` → **¡se desborda en una pantalla de `360 px`!**
+2. **Con `box-sizing: border-box`:**
+   - Ancho visible de la caja = **`300 px`** exactos
+   - Contenido útil disponible = `300 - (20 × 2) - (2 × 2) = 256 px`
+   - Espacio horizontal total con márgenes = `300 + 32 = 332 px` → cabe limpiamente en `360 px`.
+
+### Ejemplo 2 (intermedio): resolver un conflicto de especificidad sin `!important`
+
+Observa estas tres reglas aplicadas a `<a class="enlace destacado" id="cta" href="/cursos/">Cursos</a>` dentro de `<nav class="barra">`:
+
+```css
+/* Regla 1 */
+nav.barra a { color: #454c58; }
+
+/* Regla 2 */
+.enlace.destacado { color: #1d4fb5; }
+
+/* Regla 3 */
+nav a.enlace { color: #156e3e; }
+```
+
+**Cálculo de especificidad `(ID, clase/atributo/pseudoclase, etiqueta)`:**
+- **Regla 1** (`nav.barra a`): 0 ID, 1 clase (`.barra`), 2 etiquetas (`nav`, `a`) → `(0, 1, 2)`.
+- **Regla 2** (`.enlace.destacado`): 0 ID, 2 clases, 0 etiquetas → **`(0, 2, 0)`**.
+- **Regla 3** (`nav a.enlace`): 0 ID, 1 clase (`.enlace`), 2 etiquetas (`nav`, `a`) → `(0, 1, 2)`.
+
+**Resultado:** gana la **Regla 2** (`#1d4fb5`), porque en el componente `B` (clases) `2 > 1`, aunque aparezca antes que la Regla 3 y aunque la Regla 3 tenga más etiquetas.
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Calcula el ancho interior en border-box" pista="En border-box, el padding y el border se restan del width declarado para obtener el ancho libre del contenido.">
+  Un botón tiene `box-sizing: border-box`, `width: 240px`, `padding-inline: 18px` y `border: 2px solid`.
+  1. ¿Cuánto mide el botón visible en pantalla?
+  2. ¿Cuánto espacio horizontal queda libre para el texto interno?
+  <div slot="solucion">
+    1. Ancho visible en pantalla: **`240 px`** (en `border-box`, `width` ya incluye relleno y borde).
+    2. Espacio libre para el texto: `240 - (18 × 2) - (2 × 2) = 240 - 36 - 4 =` **`200 px`**.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Predice la separación con colapso de márgenes" pista="Dos márgenes verticales adyacentes en flujo normal no se suman: prevalece el mayor.">
+  En un artículo con flujo de bloque normal, un `<h2>` tiene `margin-bottom: 12px` y el `<p>` inmediatamente debajo tiene `margin-top: 20px`. ¿Cuál es la distancia vertical real entre el borde inferior del `<h2>` y el borde superior del `<p>`?
+  <div slot="solucion">
+    **`20 px`** (no `32 px`), porque en flujo de bloque normal los márgenes verticales adyacentes colapsan al valor mayor (`max(12, 20) = 20 px`).
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Compara especificidad entre tres selectores" pista="Cuenta (ID, clases/pseudoclases/atributos, etiquetas) y compara de izquierda a derecha.">
+  Ordena estos selectores de **mayor a menor** especificidad:
+  - **A.** `main section ul li a`
+  - **B.** `.tarjeta a:hover`
+  - **C.** `#contenido .enlace`
+  - **D.** `a[href^="https"]`
+  <div slot="solucion">
+    - **C** (`#contenido .enlace`): `(1, 1, 0)` — mayor.
+    - **B** (`.tarjeta a:hover`): `(0, 2, 1)` (`.tarjeta` + `:hover`, y `a`).
+    - **D** (`a[href^="https"]`): `(0, 1, 1)` (`[href^="https"]` cuenta como atributo, igual que una clase).
+    - **A** (`main section ul li a`): `(0, 0, 5)` — menor (ninguna cantidad de etiquetas supera a una sola clase).
+
+    Orden final: **C > B > D > A**.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Convierte tamaños a rem para escalar con Ajustes" pista="Divide los píxeles entre 16 px (base por defecto) y luego multiplica por 1.25 para comprobar cuánto mide en Muy grande.">
+  Un diseño especifica texto de `18 px`, espacio entre tarjetas de `24 px` y altura mínima táctil de `44 px`.
+  1. Escribe esos tres valores en `rem` (con base `16 px`).
+  2. ¿Cuántos píxeles medirán automáticamente si el usuario activa **Muy grande** (`125 %`, es decir `20 px` base)?
+  <div slot="solucion">
+    1. En `rem`: `18 / 16 = 1.125rem`, `24 / 16 = 1.5rem`, `44 / 16 = 2.75rem`.
+    2. Con base `20 px` (`125 %`): `1.125 × 20 = 22.5 px`, `1.5 × 20 = 30 px`, `2.75 × 20 = 55 px`. Toda la interfaz escala de manera armónica sin tocar una sola línea de CSS.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Diagnostica por qué dos columnas de 50 % se rompen" pista="Suma dos cajas de 50 % + padding + border en content-box, o dos columnas de 50 % + gap sin calc() o Grid.">
+  Un alumno escribe:
+  ```css
+  .contenedor { display: flex; gap: 16px; }
+  .columna { width: 50%; padding: 16px; box-sizing: border-box; }
+  ```
+  Con `flex-wrap: wrap`, la segunda columna cae debajo de la primera incluso con `border-box`. ¿Por qué ocurre y cuál es la corrección más limpia en Flexbox o CSS Grid?
+  <div slot="solucion">
+    Aunque `border-box` ya incluye el `padding` dentro del `50%`, el `gap: 16px` se suma **entre** las dos columnas: `50% + 50% + 16px = 100% + 16px > 100%`, por lo que la segunda columna no cabe en la misma fila.
+
+    **Correcciones limpias:**
+    - En **CSS Grid**: `display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;` (`1fr` reparte el espacio **después** de descontar el `gap`).
+    - En **Flexbox**: `flex: 1 1 0;` (o `width: calc(50% - 8px);`).
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): experimenta el modelo de cajas en DevTools
+
+1. Abre el interactivo `<ModeloCajas />` de arriba y prueba el mismo ancho (`220 px`, `padding: 16 px`, `border: 4 px`) alternando entre `content-box` y `border-box`. Comprueba que los cálculos coinciden con `260 px` frente a `220 px`.
+2. Abre DevTools (`F12`) en cualquier página de esta plataforma, selecciona una tarjeta con el inspector y abre la pestaña **Computed** (Calculado): ubica el diagrama visual de `margin`, `border`, `padding` y `content`.
+3. Cambia el ancho del navegador a `320 px` (icono de dispositivo móvil en DevTools) y ve a **Ajustes** → **Muy grande**. Vuelve a una lección y comprueba que no aparezca barra de desplazamiento horizontal.
+4. **Cómo comprobar que lo lograste:** en la consola de DevTools ejecuta `document.documentElement.scrollWidth <= window.innerWidth` a `320 px`; debe devolver `true`.
 
 ## Video de apoyo
 
@@ -91,10 +241,61 @@ Por defecto (`content-box`), CSS suma `padding` y `border` **por fuera** del `wi
   ¿Qué enfoque de maquetación conviene elegir para una galería de tarjetas que debe adaptarse de móvil a escritorio?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    "48 px, porque los márgenes verticales siempre se suman",
+    "32 px, porque los márgenes verticales adyacentes en flujo normal colapsan al mayor",
+    "16 px, porque siempre prevalece el margen del primer elemento",
+  ]}
+  correcta={1}
+  explicacion={[
+    "En flujo de bloque normal los márgenes verticales adyacentes no se suman; colapsan.",
+    "Correcto: max(16 px, 32 px) = 32 px.",
+    "Prevalece el valor mayor, no el primero.",
+  ]}
+>
+  En flujo normal de bloque, un párrafo tiene `margin-bottom: 16px` y el bloque siguiente tiene `margin-top: 32px`. ¿Cuál es la separación vertical real entre ambos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Agregar margin: 16px al botón para ampliar su zona táctil",
+    "Usar padding interno y min-height: 2.75rem (44 px) para que toda el área responda al toque",
+    "Reducir el tamaño de letra a 10 px para que quepa más espacio alrededor",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El margin es espacio exterior y no recibe eventos de clic ni toque.",
+    "Correcto: el padding y el tamaño de caja forman parte del área interactiva y escalan bien con rem.",
+    "Texto de 10 px perjudica la legibilidad en celular y no amplía el área táctil.",
+  ]}
+>
+  Un botón en móvil resulta difícil de tocar con el pulgar. ¿Qué propiedad CSS amplía de verdad su área interactiva?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "ul li a span (0, 0, 4)",
+    ".nav-enlace (0, 1, 0)",
+    "Son iguales y gana el que tenga más palabras",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Cuatro selectores de etiqueta dan (0, 0, 4), que siempre pierde ante una sola clase.",
+    "Correcto: una clase (0, 1, 0) supera cualquier cantidad de selectores de etiqueta.",
+    "La especificidad se compara por niveles (ID, clase, etiqueta), no por longitud del selector.",
+  ]}
+>
+  Entre `ul li a span` y `.nav-enlace` apuntando al mismo `<span>`, ¿cuál selector gana por especificidad?
+</Pregunta>
+
 <Tarjetas items={[
   { frente: "¿Qué incluye width cuando box-sizing es border-box?", reverso: "Contenido + padding + border (el margin siempre queda fuera)." },
   { frente: "¿Cuándo preferir Flexbox frente a CSS Grid?", reverso: "Flexbox para una sola dirección (fila o columna); Grid para rejillas bidimensionales." },
   { frente: "¿Qué significa diseñar 'celular primero'?", reverso: "Escribir los estilos base para pantallas angostas (320 px) y expandir con min-width." },
+  { id: "fp26-03-colapso", frente: "¿Qué es el colapso de márgenes verticales?", reverso: "En flujo normal de bloque, dos márgenes verticales adyacentes no se suman sino que se funden en el valor mayor." },
+  { id: "fp26-03-especificidad", frente: "¿Cómo se calcula la especificidad CSS (A, B, C)?", reverso: "A = IDs, B = clases/atributos/pseudoclases, C = etiquetas/pseudoelementos; se compara de izquierda a derecha." },
+  { id: "fp26-03-rem", frente: "¿Por qué conviene usar rem en lugar de px para tamaños y espacios?", reverso: "Porque rem depende del tamaño raíz de letra y escala automáticamente si el usuario agranda la fuente en Ajustes." },
 ]} />
 
 ## Para ir más lejos

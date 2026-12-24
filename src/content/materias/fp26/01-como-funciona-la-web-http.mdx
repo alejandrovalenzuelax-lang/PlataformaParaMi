@@ -2,13 +2,13 @@
 titulo: "Cómo funciona la web y el protocolo HTTP"
 materia: FP26
 orden: 1
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
   - Explicar qué ocurre desde que escribes una URL hasta que el navegador pinta la página.
-  - Distinguir métodos HTTP (GET, POST) y familias de códigos de estado (2xx, 4xx, 5xx).
-  - Interpretar encabezados básicos de petición y respuesta.
+  - Distinguir métodos HTTP (GET, POST, PUT, PATCH, DELETE) y familias de códigos de estado (2xx, 3xx, 4xx, 5xx).
+  - Interpretar encabezados básicos de petición y respuesta para depurar fallos reales de red.
 fuentes:
   - titulo: "RFC 9110: HTTP Semantics"
     autor: "IETF HTTP Working Group"
@@ -34,9 +34,205 @@ Antes de recibir HTML o JSON, ocurren cuatro pasos clave: el navegador consulta 
 
 <PeticionHttp client:visible />
 
+### Por qué HTTP está diseñado como «sin estado» (*stateless*)
+
+Una decisión fundamental del diseño de HTTP (RFC 9110) es que **cada petición es independiente**: el servidor no está obligado a recordar quién hizo la petición anterior solo por mantener un cable abierto. ¿Por qué conviene así? Porque un sitio con millones de visitas puede repartir peticiones entre decenas de servidores sin que todos compartan memoria en vivo.
+
+Cuando sí necesitas recordar al usuario (por ejemplo, una sesión iniciada o un carrito), esa información viaja **explícitamente en cada petición** mediante encabezados como `Cookie` o `Authorization: Bearer ...`. Entender esto te ahorra horas cuando una API te responde `401 Unauthorized` aunque «hace un minuto sí funcionaba»: casi siempre olvidaste adjuntar el encabezado o la cookie expiró.
+
+### Anatomía de una URL y qué parte viaja al servidor
+
+Toma esta dirección de ejemplo de una tienda local ficticia:
+
+```text
+https://tienda-ejemplo.test:443/catalogo/bebidas?orden=precio&limite=10#ofertas
+```
+
+- **`https`**: esquema. Le indica al navegador que debe envolver HTTP dentro de **TLS** (cifrado + verificación de certificado).
+- **`tienda-ejemplo.test`**: nombre de dominio (*host*) que DNS traduce a una IP (por ejemplo, `203.0.113.10`).
+- **`:443`**: puerto TCP estándar de HTTPS (80 para HTTP sin cifrar; suele omitirse porque el navegador lo asume).
+- **`/catalogo/bebidas`**: ruta del recurso dentro del servidor.
+- **`?orden=precio&limite=10`**: cadena de consulta (*query string*), útil para filtros, búsquedas y paginación.
+- **`#ofertas`**: fragmento (*hash*). **Nunca se envía al servidor**: solo le dice al navegador a qué elemento con `id="ofertas"` desplazarse al pintar la página.
+
+### Métodos HTTP: seguridad e idempotencia
+
+No todos los métodos hacen lo mismo ni pueden reintentarse sin riesgo:
+
+| Método | Propósito | ¿Seguro? (no altera datos) | ¿Idempotente? (repetirlo deja el mismo estado) |
+|---|---|---|---|
+| `GET` | Leer un recurso | Sí | Sí |
+| `HEAD` | Igual que `GET`, pero sin cuerpo (solo encabezados) | Sí | Sí |
+| `POST` | Crear un recurso o disparar un proceso | No | No (dos `POST` pueden crear dos pedidos) |
+| `PUT` | Reemplazar por completo un recurso existente | No | Sí |
+| `PATCH` | Modificar parcialmente un recurso | No | Depende de la operación |
+| `DELETE` | Eliminar un recurso | No | Sí (borrar dos veces el mismo ID deja el recurso borrado) |
+
+Saber si un método es **idempotente** explica por qué tu navegador te pregunta «¿Confirmar reenvío de formulario?» al recargar después de un `POST`, pero nunca te pregunta al recargar un `GET`.
+
+### Familias de códigos de estado y encabezados esenciales
+
+Además de `2xx` (éxito), `4xx` (error del cliente) y `5xx` (error del servidor), existe `3xx` (**redirección**):
+
+- **`301 Moved Permanently`** / **`308 Permanent Redirect`**: el recurso cambió de URL de forma definitiva (por ejemplo, de `http://` a `https://`). El navegador y los buscadores guardan la nueva ruta.
+- **`304 Not Modified`**: el navegador envió `If-None-Match` con el `ETag` de su caché y el servidor confirmó que el archivo no cambió; ahorra ancho de banda porque no reenvía el cuerpo.
+- **`400 Bad Request`**: el JSON o los parámetros están mal formados.
+- **`401 Unauthorized`**: faltan credenciales válidas (no estás autenticado).
+- **`403 Forbidden`**: el servidor sí sabe quién eres, pero no tienes permiso para ese recurso.
+- **`404 Not Found`**: la ruta no existe (o el servidor oculta el recurso).
+- **`429 Too Many Requests`**: excediste el límite de peticiones por minuto (*rate limit*).
+- **`502 Bad Gateway`** / **`503 Service Unavailable`**: el servidor intermedio no obtuvo respuesta válida o el servicio está saturado temporalmente.
+
+En los **encabezados**, cuatro son imprescindibles al depurar:
+- `Content-Type` (ej. `application/json; charset=utf-8`): avisa en qué formato viene el cuerpo.
+- `Accept`: le dice al servidor qué formato prefiere el cliente.
+- `Cache-Control` (ej. `public, max-age=3600`): controla cuánto tiempo puede reutilizar una respuesta el navegador sin volver a pedirla.
+- `Content-Length`: tamaño exacto en bytes del cuerpo transmitido.
+
+### Errores comunes al empezar con HTTP
+
+1. **Confundir `401` con `403`:** si devuelves `401` cuando un usuario autenticado sin rol de administrador intenta borrar algo, el cliente pensará que su sesión caducó y lo mandará al login en bucle. El código correcto es `403 Forbidden`.
+2. **Enviar un cuerpo JSON sin `Content-Type: application/json`:** muchos servidores leen el cuerpo como texto plano o vacío y responden `400 Bad Request` aunque el JSON sea válido.
+3. **Poner datos sensibles en la URL (`?token=secreto123`):** las URLs quedan guardadas en el historial del navegador, en logs de proxies y en el encabezado `Referer`. Las credenciales siempre van en encabezados sobre HTTPS.
+4. **Usar `200 OK` para todo, incluso cuando algo falló:** responder `200 OK` con `{ "error": "no encontrado" }` rompe el caché HTTP, dificulta el monitoreo y obliga a cada cliente a inventar reglas propias.
+
 <Clave>Un código 2xx significa éxito, 4xx señala un problema en la petición del cliente (como 401 o 404) y 5xx indica un fallo interno del servidor.</Clave>
 
 <Cuidado>Nunca uses GET para borrar o crear datos importantes: GET debe ser seguro y solo leer información.</Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): leer una petición real de carga de página
+
+Supón que abres `https://ejemplo-local.test/menu` desde tu celular y en la pestaña **Network** de DevTools ves:
+
+```http
+GET /menu HTTP/2
+Host: ejemplo-local.test
+Accept: text/html,application/xhtml+xml
+Accept-Language: es-MX,es;q=0.9
+```
+
+Y el servidor devuelve:
+
+```http
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=300
+ETag: "v4-menu-91a"
+Content-Length: 4280
+```
+
+**Análisis paso a paso:**
+1. **Método y ruta:** `GET /menu` pide solo lectura del documento HTML.
+2. **Negociación de idioma y formato:** el navegador indica con `Accept` que espera HTML y con `Accept-Language: es-MX` que prefiere español de México.
+3. **Código `200 OK`:** la respuesta fue exitosa y trae 4 280 bytes de HTML codificado en UTF-8 (si faltara `charset=utf-8`, acentos como «menú» podrían verse rotos).
+4. **Caché:** durante `300` segundos (5 minutos), el navegador puede reutilizar esa copia. Al vencer los 5 minutos, enviará `If-None-Match: "v4-menu-91a"`; si el menú no cambió, el servidor responderá `304 Not Modified` con 0 bytes de cuerpo.
+
+### Ejemplo 2 (intermedio): diagnosticar un fallo en el envío de un formulario a una API
+
+Un sitio para una cafetería local envía una reserva de mesa con `POST /api/reservas`, pero el servidor responde `400 Bad Request`. Al inspeccionar la pestaña **Network**, encuentras:
+
+```http
+POST /api/reservas HTTP/2
+Host: cafeteria-ejemplo.test
+Content-Type: text/plain;charset=UTF-8
+
+{"nombre":"Ana","personas":4,"hora":"19:30"}
+```
+
+Respuesta:
+
+```http
+HTTP/2 400 Bad Request
+Content-Type: application/json; charset=utf-8
+
+{"error":"Cuerpo JSON vacío o tipo de contenido no soportado"}
+```
+
+**Diagnóstico paso a paso:**
+1. **Descartar red y DNS:** hubo respuesta `400`, así que DNS, TCP y TLS funcionaron correctamente.
+2. **Revisar familia del código:** `4xx` apunta a un error en la petición enviada por el cliente, no a una caída del servidor.
+3. **Comparar encabezados con el cuerpo:** el cuerpo sí es JSON válido, pero el encabezado dice `Content-Type: text/plain;charset=UTF-8` porque el código `fetch()` olvidó declarar `headers: { 'Content-Type': 'application/json' }`.
+4. **Corrección y resultado esperado:** al agregar `Content-Type: application/json`, el servidor interpreta el objeto y responde `201 Created` junto con `Location: /api/reservas/84`.
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Descompón una URL completa" pista="Recuerda que el símbolo ? inicia los parámetros de consulta y # inicia el fragmento que solo interpreta el navegador.">
+  Dada la URL `https://biblioteca-ejemplo.test/libros/buscar?tema=redes&pagina=2#resultados`:
+  1. Identifica el esquema, el host, la ruta, la cadena de consulta y el fragmento.
+  2. ¿Qué parte exacta **no** viaja en la petición HTTP al servidor?
+  <div slot="solucion">
+    - **Esquema:** `https` (puerto implícito `443`).
+    - **Host:** `biblioteca-ejemplo.test`.
+    - **Ruta:** `/libros/buscar`.
+    - **Cadena de consulta:** `tema=redes&pagina=2`.
+    - **Fragmento:** `#resultados`.
+    - **No viaja al servidor:** `#resultados`. El navegador solo lo usa localmente para desplazar la vista al elemento con `id="resultados"`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Elige el código de estado correcto" pista="Distingue entre falta de identidad (401), falta de permisos (403), recurso inexistente (404) y creación exitosa (201).">
+  Asigna el código HTTP más preciso a cada escenario:
+  - **A.** Un usuario sin iniciar sesión pide `GET /api/mis-pedidos`.
+  - **B.** Un usuario autenticado con rol `cliente` intenta `DELETE /api/productos/7` (reservado a administradores).
+  - **C.** Un formulario `POST /api/citas` registra correctamente una cita nueva.
+  - **D.** El cliente pide `GET /api/citas/9999` y ese identificador no existe.
+  <div slot="solucion">
+    - **A:** `401 Unauthorized` (requiere autenticación).
+    - **B:** `403 Forbidden` (está autenticado, pero no autorizado para esa acción).
+    - **C:** `201 Created` (recurso creado con éxito).
+    - **D:** `404 Not Found` (el recurso solicitado no existe).
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Calcula el ahorro de tráfico con caché y 304" pista="Multiplica el tamaño de la respuesta por el número de visitas que descargan cuerpo completo frente a las que reciben 304.">
+  Una página de catálogo pesa `120 KB` de HTML y tiene `Cache-Control: public, max-age=600` con `ETag`. Durante una hora, un usuario visita la página 10 veces:
+  - En las visitas 1 y 7 vence el tiempo de caché; en la visita 7 el servidor responde `304 Not Modified` (solo `0.4 KB` de encabezados).
+  - En las otras 8 visitas el navegador sirve la página desde caché local (`0 KB` de red).
+
+  ¿Cuántos KB se transfirieron por red en total y cuántos KB se ahorraron frente a no tener caché (`10 × 120 KB`)?
+  <div slot="solucion">
+    - **Sin caché:** `10 × 120 KB = 1 200 KB`.
+    - **Con caché y ETag:** `120 KB` (visita 1) + `0.4 KB` (visita 7, respuesta `304`) + `0 KB` (8 visitas locales) = **`120.4 KB`**.
+    - **Ahorro total:** `1 200 - 120.4 = 1 079.6 KB` (~**89.97 %** menos tráfico de red).
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Corrige el diseño de endpoints HTTP" pista="En HTTP los métodos expresan la acción y las rutas nombran el recurso; evita verbos peligrosos en GET.">
+  Un compañero diseñó estas rutas para un gestor de tareas:
+  - `GET /borrarTarea?id=12`
+  - `POST /obtenerTareas`
+  - `GET /crearTarea?titulo=Estudiar`
+
+  Explica qué problema tiene cada una y reescríbelas siguiendo la semántica estándar de HTTP.
+  <div slot="solucion">
+    - `GET /borrarTarea?id=12` → usa `GET` para borrar datos (un precargador del navegador o un buscador podría borrar tareas accidentalmente). **Corrección:** `DELETE /api/tareas/12` (responde `204 No Content` o `200 OK`).
+    - `POST /obtenerTareas` → impide aprovechar el caché HTTP y oculta que es solo lectura. **Corrección:** `GET /api/tareas` (responde `200 OK`).
+    - `GET /crearTarea?titulo=Estudiar` → crea estado con un método seguro y expone datos en la URL. **Corrección:** `POST /api/tareas` con cuerpo JSON `{"titulo":"Estudiar"}` y encabezado `Content-Type: application/json` (responde `201 Created`).
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Depura una cadena de redirecciones y latencia" pista="Cuenta cuántos viajes de ida y vuelta (RTT) extra introduce redirigir de http:// a https:// y luego de sin-www a www.">
+  Un negocio local configuró su dominio así:
+  1. `http://negocio-ejemplo.test/` → `301` a `https://negocio-ejemplo.test/`
+  2. `https://negocio-ejemplo.test/` → `301` a `https://www.negocio-ejemplo.test/`
+  3. `https://www.negocio-ejemplo.test/` → `200 OK`
+
+  Si cada salto completo de petición/respuesta tarda `180 ms` en red móvil 4G, ¿cuánto tiempo desperdicia un visitante que entra por el enlace `http://negocio-ejemplo.test/` antes de empezar a recibir el HTML, y cómo lo reduces a un solo salto?
+  <div slot="solucion">
+    - **Tiempo antes de empezar el HTML:** 2 redirecciones × `180 ms` = **`360 ms`** perdidos antes siquiera de pedir el recurso final (y `540 ms` contando la respuesta `200 OK`).
+    - **Cómo reducirlo:** redirigir directamente desde `http://negocio-ejemplo.test/` con un único `301` hacia la URL canónica final `https://www.negocio-ejemplo.test/` (ahorra `180 ms` en la primera visita) y activar el encabezado `Strict-Transport-Security` (HSTS) para que en visitas posteriores el navegador use HTTPS directamente sin pasar por HTTP.
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): inspecciona HTTP en vivo con DevTools
+
+1. Abre esta misma plataforma en Chrome o Firefox y presiona `F12` → pestaña **Network** (Red). Activa la casilla **Disable cache** solo para la primera carga.
+2. Recarga la página (`Ctrl + R`) y haz clic en la primera fila (el documento HTML principal).
+3. Anota en tu cuaderno: método HTTP, versión (`h2` o `h3`), código de estado, dirección IP remota, `Content-Type` y el valor completo de `Content-Security-Policy`.
+4. Desactiva **Disable cache**, recarga otra vez y compara el código de estado y la columna **Size** (observa si aparece `304`, `disk cache` o `ServiceWorker`).
+5. **Cómo comprobar que lo lograste:** debes poder responder sin buscar: (a) qué código devolvió el documento principal, (b) qué encabezado confirma que el HTML viene en UTF-8 y (c) cuántos milisegundos tardó el primer byte (**TTFB** en la pestaña *Timing*).
 
 ## Videos de apoyo
 
@@ -78,10 +274,77 @@ Antes de recibir HTML o JSON, ocurren cuatro pasos clave: el navegador consulta 
   ¿Qué función cumple el sistema DNS al inicio de una conexión web?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    "401 Unauthorized, para que el cliente sepa que debe volver a iniciar sesión",
+    "403 Forbidden, porque el usuario ya está autenticado pero no tiene permisos para esa operación",
+    "500 Internal Server Error, porque falló la validación de rol",
+  ]}
+  correcta={1}
+  explicacion={[
+    "401 indica falta de credenciales válidas; usarlo aquí provoca bucles de inicio de sesión innecesarios.",
+    "Correcto: 403 comunica que el servidor reconoció la identidad del cliente pero deniega el acceso al recurso.",
+    "500 se reserva para errores inesperados del servidor, no para reglas de autorización.",
+  ]}
+>
+  Un usuario ya inició sesión con una cookie válida, pero intenta acceder al panel de administración reservado a otro rol. ¿Qué código HTTP debe devolver el servidor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El fragmento #seccion-2 se envía al servidor en un encabezado especial",
+    "El fragmento #seccion-2 nunca viaja al servidor; solo el navegador lo usa para desplazarse al elemento",
+    "El servidor recorta el HTML y solo devuelve la sección 2",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Por especificación (RFC 9110 / RFC 3986), el fragmento se elimina antes de construir la petición HTTP.",
+    "Correcto: el fragmento es exclusivamente del lado cliente para navegar a un ancla o estado local.",
+    "El servidor recibe únicamente la ruta y la cadena de consulta, nunca el fragmento.",
+  ]}
+>
+  Un usuario abre `https://sitio-ejemplo.test/guia?nivel=1#seccion-2`. ¿Cómo trata el protocolo HTTP la parte `#seccion-2`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "POST, porque siempre es seguro repetirlo automáticamente si se corta la señal",
+    "PUT o DELETE sobre un recurso específico, porque son idempotentes y repetirlos deja el mismo estado final",
+    "Ningún método HTTP es idempotente cuando usa HTTPS",
+  ]}
+  correcta={1}
+  explicacion={[
+    "POST no es idempotente: reintentarlo puede duplicar un pedido o un cobro.",
+    "Correcto: reemplazar un recurso con PUT o borrar un ID concreto con DELETE produce el mismo estado si se ejecuta una o varias veces.",
+    "HTTPS cifra el transporte, pero no cambia la semántica de seguridad ni de idempotencia de los métodos HTTP.",
+  ]}
+>
+  En una conexión móvil inestable, ¿qué métodos pueden reintentarse con menor riesgo de duplicar registros en el servidor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El archivo cambió y el servidor envió una copia comprimida",
+    "El recurso no cambió respecto al ETag enviado por el navegador, así que puede reutilizar su copia en caché sin descargar el cuerpo",
+    "El recurso fue borrado permanentemente del servidor",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Si hubiera cambiado, el servidor respondería 200 OK con el nuevo contenido y un nuevo ETag.",
+    "Correcto: 304 Not Modified ahorra ancho de banda confirmando que la copia local sigue vigente.",
+    "Un recurso borrado permanentemente usa 404 Not Found o 410 Gone.",
+  ]}
+>
+  Al recargar una hoja de estilos, DevTools muestra una respuesta `304 Not Modified`. ¿Qué ocurrió exactamente?
+</Pregunta>
+
 <Tarjetas items={[
   { frente: "¿Qué significa HTTP 401?", reverso: "Unauthorized: la petición requiere credenciales válidas de autenticación." },
   { frente: "¿Qué significa HTTP 404?", reverso: "Not Found: el servidor no encontró el recurso solicitado en esa ruta." },
   { frente: "¿Qué diferencia a HTTPS de HTTP?", reverso: "HTTPS añade cifrado y verificación de identidad mediante TLS sobre la conexión." },
+  { id: "fp26-01-403", frente: "¿Qué diferencia a 401 de 403?", reverso: "401 indica que faltan credenciales válidas (no autenticado); 403 indica que sí está autenticado pero no tiene permiso." },
+  { id: "fp26-01-idempotencia", frente: "¿Qué significa que un método HTTP sea idempotente?", reverso: "Ejecutar la misma petición una o varias veces deja al servidor en el mismo estado (GET, PUT, DELETE son idempotentes; POST no)." },
+  { id: "fp26-01-304", frente: "¿Para qué sirve HTTP 304 Not Modified?", reverso: "Confirma que la copia en caché del navegador coincide con el ETag actual y evita volver a descargar el cuerpo." },
 ]} />
 
 ## Para ir más lejos

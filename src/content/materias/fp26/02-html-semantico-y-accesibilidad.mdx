@@ -2,13 +2,13 @@
 titulo: "HTML semántico y accesibilidad desde el inicio"
 materia: FP26
 orden: 2
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
   - Elegir etiquetas semánticas (header, nav, main, article, button) en lugar de divs genéricos.
   - Asociar etiquetas label con controles de formulario y textos alt descriptivos en imágenes.
-  - Probar cambios de HTML, CSS y JavaScript en un entorno aislado.
+  - Probar cambios de HTML, CSS y JavaScript en un entorno aislado y verificar navegación por teclado.
 fuentes:
   - titulo: "HTML: Lenguaje de etiquetas de hipertexto"
     autor: "MDN Web Docs"
@@ -29,9 +29,114 @@ Un `<button>` ya trae soporte de foco con `Tab`, activación con `Enter` y `Espa
 - Respeta la jerarquía de encabezados (`<h1>` único por página, seguido de `<h2>`, `<h3>` sin saltos).
 - Toda entrada de formulario lleva su `<label>` vinculado y toda imagen informativa lleva `alt`.
 
+### Cómo conecta con HTTP y cómo construye el navegador el árbol de accesibilidad
+
+En la lección 1 viste que el servidor entrega un documento HTML con `Content-Type: text/html; charset=utf-8`. En cuanto llegan los primeros bytes, el navegador construye **dos árboles en paralelo**:
+
+1. **El DOM (*Document Object Model*):** representa cada etiqueta para CSS y JavaScript.
+2. **El Árbol de Accesibilidad:** extrae de cada etiqueta su **rol** (botón, navegación, encabezado nivel 2), su **nombre accesible** (el texto del botón, el `<label>` de un `<input>`, el `alt` de una imagen) y su **estado** (`disabled`, `aria-expanded`, `aria-current="page"`).
+
+Cuando usas `<div>` y `<span>` para todo, el árbol de accesibilidad queda vacío de significado: una persona que usa NVDA, VoiceOver o TalkBack escucha una lista interminable de texto plano sin poder saltar al `<main>`, sin saber cuántos enlaces hay en `<nav>` y sin poder pulsar controles con el teclado.
+
+### Regiones (*landmarks*) y cuándo usar `<section>` frente a `<article>`
+
+- **`<header>` y `<footer>`**: cabecera y pie de la página (o de un artículo).
+- **`<nav aria-label="...">`**: bloque principal de navegación. Si hay más de un `<nav>` en la misma página (por ejemplo, menú principal e índice de la lección), **nómbralos con `aria-label`** para que el lector de pantalla los distinga.
+- **`<main>`**: contenido único y central de la página. Solo debe existir un `<main>` visible por documento, y conviene enlazarse desde un enlace «Saltar al contenido» al inicio.
+- **`<article>`**: contenido independiente que tendría sentido incluso publicado por sí solo (una noticia, una tarjeta de producto completa, un comentario o una lección).
+- **`<section>`**: agrupación temática dentro de una página, idealmente con su propio encabezado (`<h2>` o `<h3>`). Si solo necesitas un contenedor para CSS, usa `<div>`.
+
+### Imágenes, tablas y formularios bien hechos
+
+- **Imágenes informativas:** llevan `alt` conciso que comunique la información, no la palabra «imagen de…». Ejemplo: `alt="Gráfica de ventas mensuales: marzo sube 18 % frente a febrero"`.
+- **Imágenes puramente decorativas:** llevan `alt=""` (atributo presente pero vacío). Si omites `alt` por completo, algunos lectores leen el nombre del archivo (`decoracion-04.svg`).
+- **Tablas de datos:** usa `<caption>` para el título de la tabla, `<thead>` con `<th scope="col">` para encabezados de columna y `<tbody>` para filas de datos. Nunca uses tablas para maquetar el diseño general de una página.
+- **Formularios:** además de `<label for="...">`, agrupa opciones relacionadas (como radios o checkboxes) dentro de `<fieldset>` con `<legend>`, y elige el `type` adecuado (`email`, `tel`, `number`, `search`) para que el celular muestre el teclado correcto.
+
+### Errores comunes que rompen la accesibilidad
+
+1. **Usar `<a>` sin `href` o con `href="#"` para acciones JavaScript:** un `<a>` sin `href` ni siquiera recibe foco con `Tab`; y con `href="#"` salta al inicio de la página si olvidas `preventDefault()`. Si ejecuta una acción, usa `<button type="button">`.
+2. **Olvidar `type="button"` dentro de un `<form>`:** el valor por defecto de `<button>` dentro de un formulario es `type="submit"`. Un botón de «Cancelar» o «Agregar fila» sin `type="button"` enviará el formulario por accidente.
+3. **Abusar de ARIA cuando existe HTML nativo:** la primera regla de ARIA es *no usar ARIA si una etiqueta nativa ya hace el trabajo*. Un `<button>` siempre vence a `<div role="button" tabindex="0">`.
+4. **Quitar el contorno de foco con `outline: none` sin reemplazo:** deja completamente a ciegas a quien navega con teclado. Usa `:focus-visible` con un anillo de alto contraste.
+
 ## Video de apoyo
 
 <Video youtube="pQN-pnXPaVg" inicio="0:00" fin="15:00" titulo="HTML Full Course: estructura semántica de un documento web" canal="freeCodeCamp.org (inglés)" />
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): convertir un bloque de `<div>` en una tarjeta semántica
+
+**Antes (sopa de `<div>`):**
+
+```html
+<div class="card">
+  <div class="titulo">Taller de bicicletas Ejemplo A</div>
+  <img src="/imagenes/taller.webp" />
+  <div class="desc">Ajuste de frenos y cambios el mismo día.</div>
+  <div class="boton" onclick="abrirCita()">Agendar revisión</div>
+</div>
+```
+
+**Problemas detectados:** falta jerarquía de encabezado, la imagen no tiene `alt`, el botón es un `<div>` inaccesible por teclado y `onclick` viola CSP estricta.
+
+**Después (HTML semántico y accesible):**
+
+```html
+<article class="tarjeta">
+  <h2>Taller de bicicletas Ejemplo A</h2>
+  <img
+    src="/imagenes/taller.webp"
+    alt="Mecánico ajustando el freno trasero de una bicicleta en soporte"
+    width="640"
+    height="400"
+  />
+  <p>Ajuste de frenos y cambios el mismo día.</p>
+  <button type="button" data-accion="agendar">Agendar revisión</button>
+</article>
+```
+
+**Por qué mejora:** `<article>` agrupa una unidad independiente, `<h2>` respeta la jerarquía del documento, `alt` describe la escena, `width`/`height` evita saltos de diseño y `<button type="button">` funciona con ratón, tacto y teclado (`Tab`, `Enter`, `Espacio`).
+
+### Ejemplo 2 (intermedio): formulario de cotización accesible para un negocio local
+
+```html
+<form aria-labelledby="titulo-cotizacion">
+  <h2 id="titulo-cotizacion">Solicitar cotización</h2>
+
+  <div>
+    <label for="cliente-nombre">Nombre completo</label>
+    <input id="cliente-nombre" name="nombre" type="text" required autocomplete="name" />
+  </div>
+
+  <div>
+    <label for="cliente-correo">Correo electrónico</label>
+    <input
+      id="cliente-correo"
+      name="correo"
+      type="email"
+      required
+      autocomplete="email"
+      aria-describedby="ayuda-correo"
+    />
+    <p id="ayuda-correo">Solo lo usamos para enviarte el presupuesto.</p>
+  </div>
+
+  <fieldset>
+    <legend>Tipo de servicio</legend>
+    <label><input type="radio" name="servicio" value="landing" required /> Sitio informativo</label>
+    <label><input type="radio" name="servicio" value="catalogo" /> Catálogo con pedidos</label>
+  </fieldset>
+
+  <button type="submit">Enviar solicitud</button>
+</form>
+```
+
+**Claves del ejemplo:**
+1. Cada campo tiene su `<label for>` emparejado con `id` y `autocomplete` para facilitar el llenado en celular.
+2. `aria-describedby="ayuda-correo"` vincula el texto de ayuda para que el lector de pantalla lo lea justo después del nombre del campo.
+3. `<fieldset>` + `<legend>` da contexto a los botones de radio: al enfocarse en «Sitio informativo», el lector anuncia *«Tipo de servicio, Sitio informativo, botón de opción 1 de 2»*.
 
 ## Practica en el editor aislado
 
@@ -42,6 +147,108 @@ Prueba modificar las etiquetas HTML, los estilos CSS o el evento en JavaScript. 
 <Clave>Si un elemento ejecuta una acción en la página usa `<button>`; si lleva a otra URL usa `<a href>`.</Clave>
 
 <Cuidado>No uses encabezados (`<h1>`–`<h4>`) solo para hacer texto más grande; usa CSS para el tamaño y HTML para la jerarquía.</Cuidado>
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Audita el atributo alt en tres imágenes" pista="Piensa si quitar la imagen hace perder información al lector. Si no pierde nada, el alt debe ir vacío (alt=&quot;&quot;).">
+  Escribe el atributo `alt` correcto para cada caso:
+  1. Un ícono de lupa dentro de un botón que ya dice `<button>Buscar</button>`.
+  2. Una fotografía de un menú impreso con los precios de 3 cafés en una cafetería.
+  3. Una línea ondulada SVG usada solo como adorno entre dos secciones.
+  <div slot="solucion">
+    1. `alt=""` (o `aria-hidden="true"` si es SVG inline), porque el texto «Buscar» ya comunica la acción; repetirlo haría que el lector diga «Buscar Buscar».
+    2. `alt="Menú de cafés: americano $45, capuchino $60 y latte $65"` (o mejor aún, escribir los precios como texto HTML real y dejar una descripción breve en `alt`).
+    3. `alt=""` (decorativa; nunca omitas el atributo).
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Corrige los botones dentro de un formulario" pista="Recuerda el atributo type por defecto de <button> dentro de <form>.">
+  En el siguiente formulario, al hacer clic en «Limpiar campos» se envía el formulario al servidor. ¿Por qué ocurre y cómo lo corriges?
+
+  ```html
+  <form action="/contacto" method="post">
+    <label for="msg">Mensaje</label>
+    <textarea id="msg" name="mensaje" required></textarea>
+    <button>Limpiar campos</button>
+    <button>Enviar</button>
+  </form>
+  ```
+  <div slot="solucion">
+    Dentro de un `<form>`, cualquier `<button>` sin atributo `type` se comporta como `type="submit"`. La corrección es cambiar el primero a `<button type="reset">` (o `type="button"` si se limpia con JS) y dejar explícito `<button type="submit">Enviar</button>`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Construye una tabla accesible de horarios" pista="Incluye <caption>, <thead> con <th scope='col'> y <tbody> con <th scope='row'> para cada día.">
+  Escribe el HTML semántico de una tabla para «Horarios de atención — Clínica Ejemplo A» con columnas `Día`, `Mañana` y `Tarde`, para `Lunes a viernes` (`08:00–13:00`, `16:00–20:00`) y `Sábado` (`09:00–14:00`, `Cerrado`).
+  <div slot="solucion">
+    ```html
+    <table>
+      <caption>Horarios de atención — Clínica Ejemplo A</caption>
+      <thead>
+        <tr>
+          <th scope="col">Día</th>
+          <th scope="col">Mañana</th>
+          <th scope="col">Tarde</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Lunes a viernes</th>
+          <td>08:00–13:00</td>
+          <td>16:00–20:00</td>
+        </tr>
+        <tr>
+          <th scope="row">Sábado</th>
+          <td>09:00–14:00</td>
+          <td>Cerrado</td>
+        </tr>
+      </tbody>
+    </table>
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Repara una jerarquía de encabezados rota" pista="Solo un <h1> por página y sin saltar niveles (de <h2> sigue <h3>, no <h4>).">
+  Un sitio tiene este esquema de encabezados:
+  - `<h1>Panadería Ejemplo B</h1>`
+  - `<h4>Especialidades del día</h4>`
+  - `<h2>Conchas de vainilla</h2>`
+  - `<h1>Ubicación y pedidos</h1>`
+
+  Reescribe la jerarquía correcta suponiendo que «Especialidades del día» y «Ubicación y pedidos» son secciones principales, y «Conchas de vainilla» es un producto dentro de especialidades.
+  <div slot="solucion">
+    - `<h1>Panadería Ejemplo B</h1>`
+    - `<h2>Especialidades del día</h2>`
+    - `<h3>Conchas de vainilla</h3>`
+    - `<h2>Ubicación y pedidos</h2>`
+
+    Si quieres que «Especialidades del día» se vea más pequeña o en mayúsculas, aplica una clase CSS en lugar de usar `<h4>`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Identifica tres fallos de accesibilidad en una navegación" pista="Revisa landmarks duplicados, enlace actual (aria-current) y qué pasa si solo hay un ícono sin texto.">
+  Analiza este fragmento y señala 3 mejoras semánticas concretas:
+
+  ```html
+  <div class="menu">
+    <a href="/"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11H3z"/></svg></a>
+    <a href="/menu" class="activo">Menú</a>
+    <span onclick="irContacto()">Contacto</span>
+  </div>
+  ```
+  <div slot="solucion">
+    1. Envolver el menú en `<nav aria-label="Principal">` (y `<ul><li>`) en lugar de `<div class="menu">`.
+    2. El primer `<a>` solo contiene un `<svg>` sin nombre accesible: agregar `<span class="sr-only">Inicio</span>` y `aria-hidden="true"` en el `<svg>`.
+    3. Marcar la página actual con `aria-current="page"` en el enlace activo (no solo con una clase CSS visual) y cambiar `<span onclick="irContacto()">` por `<a href="/contacto">Contacto</a>`.
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): maqueta semántica sin CSS y prueba solo con teclado
+
+1. Crea un archivo `index.html` local (o usa el `<EditorWeb />` de arriba) para un negocio ficticio (**Café Ejemplo A**) que incluya: `<header>` con `<nav aria-label="Principal">`, `<main>` con `<h1>`, dos `<section>` con `<h2>`, una tabla de precios con `<caption>` y `scope`, un formulario de pedido con `<label>`, `<fieldset>`/`<legend>` y `<footer>`.
+2. Abre el archivo en Chrome o Firefox **sin tocar el ratón**: recorre toda la página usando únicamente `Tab`, `Shift + Tab`, `Enter` y `Espacio`.
+3. Abre DevTools → pestaña **Elements** → panel **Accessibility** y revisa que cada control tenga `Role` y `Name` correctos.
+4. **Cómo comprobar que lo lograste:** (a) todos los enlaces, campos y botones son alcanzables con `Tab` en orden lógico, (b) al hacer clic en el texto de cualquier `<label>` el cursor entra automáticamente a su `<input>`, y (c) el árbol de accesibilidad muestra un único `main` y una jerarquía `h1 → h2 → h3` sin saltos.
 
 ## Pruébalo
 
@@ -93,10 +300,61 @@ Prueba modificar las etiquetas HTML, los estilos CSS o el evento en JavaScript. 
   ¿Cómo debe estructurarse la jerarquía de encabezados en una página web semántica?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    "Omitir el atributo alt por completo para que el navegador la ignore",
+    "Colocar alt=\"\" (vacío) para indicar a los lectores de pantalla que es decorativa y pueden saltarla",
+    "Escribir alt=\"imagen decorativa bonita\" en todas ellas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Omitir alt hace que varios lectores de pantalla pronuncien el nombre o la ruta del archivo.",
+    "Correcto: un alt vacío señala explícitamente que la imagen no aporta información adicional.",
+    "Describir adornos satura de ruido innecesario a quien escucha la página.",
+  ]}
+>
+  ¿Cómo debes marcar una imagen puramente decorativa en HTML?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Envía el formulario porque el valor por defecto de <button> dentro de <form> es type=\"submit\"",
+    "No hace nada hasta que le agregues un addEventListener",
+    "Borra todos los campos del formulario automáticamente",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: si un botón dentro de <form> no debe enviar el formulario, debes declarar explícitamente type=\"button\".",
+    "Sin type, el navegador lo trata como submit de forma nativa.",
+    "Solo type=\"reset\" restablece los campos.",
+  ]}
+>
+  Dentro de un `<form>` colocas `<button>Mostrar pista</button>` sin atributo `type`. ¿Qué ocurre al hacer clic en él?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Envuelve los radios en un <div> con un <p> encima",
+    "Usa <fieldset> con <legend> para que cada opción anuncie la pregunta común en lectores de pantalla",
+    "Pone el mismo id en todos los <input type=\"radio\">",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un <div> con <p> no vincula semánticamente la pregunta con cada botón de opción.",
+    "Correcto: <fieldset> y <legend> asocian la etiqueta del grupo con cada control interno.",
+    "Los atributos id deben ser únicos en todo el documento; lo que comparten los radios es el atributo name.",
+  ]}
+>
+  Tienes un grupo de tres botones de radio («Normal», «Grande», «Muy grande») para elegir el tamaño de letra. ¿Cuál es la forma accesible de agruparlos?
+</Pregunta>
+
 <Tarjetas items={[
   { frente: "¿Cuándo usar <a> frente a <button>?", reverso: "<a> para navegar a otra dirección o ancla; <button> para ejecutar una acción en la interfaz." },
   { frente: "¿Qué logra asociar <label for='id'> con un <input>?", reverso: "Aumenta el área clicable y permite que lectores de pantalla anuncien qué pide el campo." },
   { frente: "¿Para qué sirve el atributo alt en <img>?", reverso: "Describe la imagen si no carga o cuando alguien usa un lector de pantalla." },
+  { id: "fp26-02-aria-current", frente: "¿Qué indica aria-current='page' en un enlace de navegación?", reverso: "Comunica a tecnologías de asistencia cuál enlace corresponde a la página actual sin depender solo del color." },
+  { id: "fp26-02-fieldset", frente: "¿Para qué sirven <fieldset> y <legend> en formularios?", reverso: "Agrupan controles relacionados (como radios o checkboxes) bajo una etiqueta común anunciada por lectores de pantalla." },
+  { id: "fp26-02-type-button", frente: "¿Por qué conviene escribir type='button' en botones que no envían un formulario?", reverso: "Porque dentro de un <form> el valor por defecto de <button> es submit y enviaría el formulario accidentalmente." },
 ]} />
 
 ## Para ir más lejos
