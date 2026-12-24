@@ -2,7 +2,7 @@
 titulo: "Privacidad, datos personales y derechos ARCO"
 materia: FO18
 orden: 4
-duracion_min: 22
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -55,6 +55,92 @@ A nivel internacional, el Reglamento General de Protección de Datos de la Unió
 <Cuidado>
   Un «dato anonimizado» de ubicación rara vez es realmente anónimo. Con solo cuatro puntos espacio-temporales (casa, escuela/trabajo y horarios habituales), es posible reidentificar a una persona específica con alta precisión.
 </Cuidado>
+
+## Privacidad desde el diseño (*Privacy by Design*) y datos personales sensibles
+
+En la lección 3 viste que proteger la privacidad es un principio explícito del Código de la ACM (`1.6`). La **LFPDPPP** en México hace además una distinción crucial entre **datos personales generales** (nombre, correo, teléfono) y **datos personales sensibles**: aquellos que afectan la esfera más íntima o cuya utilización indebida pueda dar origen a discriminación o riesgo grave (origen racial o étnico, estado de salud, información genética, creencias religiosas, opiniones políticas, preferencia sexual). Para datos sensibles la ley exige **consentimiento expreso y por escrito** (o firma electrónica equivalente) y medidas de seguridad reforzadas.
+
+### Los principios prácticos de *Privacy by Design* en código
+
+Al diseñar cualquier app o formulario (como en `FA05` y `FP26`), aplica cuatro controles concretos:
+1. **Privacidad por defecto:** si un usuario no toca nada en Ajustes, su privacidad ya está al máximo (cero casillas premarcadas de «acepto recibir publicidad o compartir mis datos con socios»).
+2. **Retención limitada (fecha de caducidad):** define desde el inicio cuánto tiempo se conserva cada registro y bórralo automáticamente cuando deje de ser necesario (como el workflow de noticias de este repo que borra archivos de más de 30 días).
+3. **Separación y minimización de SDKs de terceros:** cada librería externa de analítica o anuncios que incrustas puede recolectar IP, identificador de dispositivo y hábitos sin que tú controles qué hace con ellos después.
+4. **Flujo real para derechos ARCO:** si prometes en tu aviso de privacidad que el usuario puede acceder, corregir o borrar sus datos, tu arquitectura debe tener botones o procedimientos reales para cumplirlo (como «Exportar respaldo» y «Borrar datos» en `/ajustes` de `PlataformaParaMi`).
+
+### Errores comunes sobre privacidad en desarrollo web
+
+- **Confiar en que «nadie va a revisar los logs»:** registrar cuerpos de peticiones HTTP completos suele guardar contraseñas, tokens y correos en archivos de texto sin cifrar.
+- **Usar identificadores persistentes «anonimizados»:** sustituir el nombre por un UUID fijo no impide enlazar toda la actividad de la misma persona ni reidentificarla al cruzar con otra fuente.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: auditar un formulario de registro de una clínica ficticia (LFPDPPP)
+
+Una clínica local ficticia crea un formulario web para agendar citas pidiendo: nombre, teléfono, correo, CURP, religión, salario mensual, dirección exacta y motivo detallado de consulta, con una casilla premarcada «Acepto compartir mis datos con aseguradoras asociadas».
+
+1. **Aplicamos minimización:** para agendar una cita bastan nombre, medio de contacto (teléfono o correo) y especialidad/horario. CURP, religión y salario mensual sobran por completo.
+2. **Identificamos datos sensibles:** religión y motivo médico detallado son datos sensibles bajo la LFPDPPP; pedirlos sin necesidad y sin consentimiento expreso reforzado viola la ley.
+3. **Corregimos privacidad por defecto:** quitamos la casilla premarcada de terceros y colocamos el enlace visible al Aviso de Privacidad antes del botón «Enviar».
+
+### Ejemplo 2: comparar dos arquitecturas para una app de recordatorios médicos
+
+- **Arquitectura A (nube sin cifrado de extremo a extremo):** sube dosis y diagnósticos a un servidor compartido con un SDK de analítica gratuito. Alto riesgo de filtración, perfilamiento y obligación pesada de cumplimiento.
+- **Arquitectura B (local-first + respaldo cifrado opcional):** guarda los recordatorios localmente en el dispositivo del usuario (igual que `D-02` en `PlataformaParaMi`), sin SDKs de rastreo, y permite borrar todo con un botón (Cancelación ARCO inmediata). Misma utilidad con una fracción mínima del riesgo.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasifica cinco datos como generales o sensibles (LFPDPPP)"
+  pista="Datos sensibles: salud, genética, origen étnico, religión, opiniones políticas o preferencia sexual."
+  solucion="Generales: a (correo), d (ciudad de residencia). Sensibles: b (diagnóstico de diabetes), c (afiliación política), e (creencia religiosa). Los sensibles requieren consentimiento expreso y medidas de seguridad reforzadas."
+>
+  Clasifica cada dato según la LFPDPPP como **dato personal general** o **dato personal sensible**: a) correo electrónico, b) diagnóstico de diabetes, c) afiliación a un partido político, d) ciudad de residencia, e) creencia religiosa.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Aplica privacidad por defecto a un formulario de registro"
+  pista="Revisa casillas premarcadas, finalidad explícita y campos innecesarios."
+  solucion="Cambios: 1) Eliminar campos innecesarios (fecha de nacimiento completa y teléfono si solo es un boletín por correo). 2) Desmarcar por defecto la casilla de publicidad/terceros (opt-in explícito). 3) Mostrar un enlace claro al Aviso de Privacidad indicando para qué se usará el correo y cómo darse de baja en 1 clic."
+>
+  Un formulario para suscribirse a un boletín semanal pide nombre, correo, teléfono, fecha de nacimiento y trae premarcada la casilla «Compartir mi correo con socios comerciales». Propón **3 correcciones** aplicando privacidad desde el diseño.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Relaciona controles de `/ajustes` en PlataformaParaMi con derechos ARCO"
+  pista="Piensa qué hace 'Exportar respaldo', editar una nota, 'Borrar datos' y no incluir rastreadores."
+  solucion="Acceso y portabilidad → 'Exportar respaldo (JSON)' y '/apuntes'. Rectificación → editar o corregir cualquier nota guardada. Cancelación → 'Borrar datos' elimina localmente todo en IndexedDB. Oposición / Privacidad por defecto → la plataforma no incluye rastreadores ni perfiles publicitarios."
+>
+  Explica cómo las funciones reales de `PlataformaParaMi` (`/apuntes` y `/ajustes`) satisfacen los cuatro derechos **ARCO** sin necesidad de un departamento legal gigante.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Evalúa el costo de integrar un SDK «gratis» de monetización por GPS"
+  pista="Analiza privacidad por diseño, limitación de finalidad, reidentificación y cumplimiento legal (LFPDPPP/GDPR)."
+  solucion="Un SDK que vende coordenadas GPS en segundo plano: 1) Viola limitación de finalidad (el usuario pidió clima, no rastreo continuo). 2) Expone datos altamente reidentificables (4 puntos espacio-temporales bastan para ubicar casa y trabajo). 3) Incumple LFPDPPP/GDPR sin consentimiento informado libre y granular. 4) Daña la confianza y puede provocar expulsión de tiendas móviles. Alternativa ética: usar código postal aproximado y financiar la app con suscripción transparente o patrocinio sin rastreo."
+>
+  Un socio propone añadir un SDK «gratuito» que paga por cada coordenada GPS recolectada en segundo plano en tu app de clima. Redacta un dictamen de 4 puntos explicando por qué rechazarlo y qué modelo alternativo respeta la privacidad.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** explorar el escenario `<DecisionEtica escenarioId="ubicacion" />` y auditar los datos que guarda tu propia instancia de `PlataformaParaMi`.
+
+1. Recorre todas las alternativas del simulador `<DecisionEtica>` en esta lección y compara qué principio de privacidad o derecho ARCO afecta cada opción.
+2. Abre `/ajustes` en la plataforma (o inspecciona `src/lib/respaldo.ts`) y lista exactamente qué campos se almacenan en IndexedDB.
+3. Verifica en tus Apuntes: ¿hay algún dato personal innecesario? ¿Qué mecanismo permite ejercer Acceso y Cancelación?
+
+**Cómo comprobar tu resultado:** debes confirmar que el simulador marca todas las opciones exploradas y que `respaldo.ts` solo guarda datos estrictamente necesarios para estudiar (progreso, notas, tarjetas y preferencias), sin rastreadores ni envío a servidores externos.
+
+## Videos de apoyo
+
+<Video youtube="f_f5wNw-2c0" inicio="0:00" fin="7:00" titulo="Gary Kovacs: Tracking the trackers" canal="TED (inglés)" />
+
+<Video youtube="8ZtInClXe1Q" inicio="0:00" fin="8:30" titulo="How NOT to Store Passwords! - Computerphile" canal="Computerphile (inglés)" />
 
 ## Ponlo a prueba: la app que monetiza ubicaciones
 
@@ -112,6 +198,70 @@ Analiza el caso de una app del clima a la que quieren integrarle un SDK para ven
   ]}
 >
   ¿Qué lección ética y técnica dejó la filtración de Equifax (2017)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un historial de diagnósticos médicos y creencias religiosas, porque su mal uso puede causar discriminación o riesgo grave y exige consentimiento expreso reforzado.',
+    'El color de tema (claro/oscuro) elegido en la aplicación.',
+    'El tamaño de pantalla del teléfono.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la LFPDPPP clasifica salud, religión, origen étnico, genética y opinión política como datos personales sensibles con protección reforzada.',
+    'Una preferencia visual no identifica a la persona ni pertenece a su esfera íntima.',
+    'El tamaño de pantalla es un parámetro técnico del navegador.',
+  ]}
+>
+  Bajo la **LFPDPPP** en México, ¿cuál de los siguientes ejemplos constituye un **dato personal sensible**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que la configuración inicial ya proteja al usuario al máximo sin casillas premarcadas de rastreo ni compartición con terceros.',
+    'Que el usuario deba navegar 10 pantallas ocultas para desactivar la venta de sus datos.',
+    'Que la aplicación nunca pida ningún permiso.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: privacidad por defecto (Privacy by Default) garantiza que si el usuario no cambia ajustes, sus datos no se exponen ni se comparten.',
+    'Obligar a buscar opciones ocultas para desactivar rastreo es lo opuesto a privacidad por defecto.',
+    'Pedir un permiso justificado cuando hace falta es válido siempre que sea opcional, claro y mínimo.',
+  ]}
+>
+  ¿Qué significa aplicar **privacidad por defecto (*Privacy by Default*)** en una aplicación web o móvil?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Derecho de Oposición.',
+    'Derecho de Rectificación.',
+    'Derecho de Acceso.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el derecho de Oposición permite frenar un uso secundario específico (como perfilamiento o mercadotecnia) manteniendo la relación principal si se desea.',
+    'Rectificación sirve para corregir datos inexactos.',
+    'Acceso sirve para consultar qué datos tiene la empresa.',
+  ]}
+>
+  Un cliente desea mantener su cuenta bancaria activa, pero solicita que dejen de usar sus datos para perfilamiento publicitario y llamadas promocionales. ¿Qué derecho ARCO ejerce?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Establecer una política de retención limitada y borrar automáticamente los registros cuando cumplan su finalidad.',
+    'Conservar todos los logs y copias de clientes para siempre «por si algún día sirven».',
+    'Publicar los respaldos en un repositorio abierto para ahorrar almacenamiento.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: limitar el tiempo de retención reduce drásticamente el daño potencial de una filtración y cumple LFPDPPP/GDPR.',
+    'Guardar indefinidamente sin finalidad activa multiplica el riesgo y viola la minimización.',
+    'Publicar respaldos de clientes expondría gravemente datos personales.',
+  ]}
+>
+  ¿Qué práctica de ingeniería reduce el impacto de una futura brecha de seguridad respecto al ciclo de vida de los datos personales?
 </Pregunta>
 
 ## Tarjetas de repaso

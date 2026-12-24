@@ -2,7 +2,7 @@
 titulo: "Ética en ciberseguridad y divulgación responsable"
 materia: FO18
 orden: 6
-duracion_min: 20
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -61,6 +61,92 @@ Muchas organizaciones publican una **Política de Divulgación de Vulnerabilidad
   Un hallazgo accidental (como ver un parámetro sospechoso en una URL) no te autoriza a escalar privilegios ni a extraer información de otras cuentas. Detente de inmediato y reporta solo lo mínimo necesario para que el equipo responsable corrija el fallo.
 </Cuidado>
 
+## Los tres extremos de la divulgación y por qué CVD protege mejor al público
+
+En la lección 5 analizaste riesgos de sesgo en modelos; en ciberseguridad el dilema ético suele centrarse en **autorización y momento de divulgación**. Cuando alguien descubre una vulnerabilidad real existen tres caminos posibles:
+1. **Ocultarla para siempre (seguridad por oscuridad):** el proveedor nunca corrige o lo aplaza indefinidamente; tarde o temprano un actor malicioso la encuentra y la explota contra usuarios indefensos.
+2. **Divulgación completa inmediata (*full disclosure* sin aviso):** publicar un exploit funcional en redes el día 0 sin dar tiempo a parchear expone instantáneamente a todos los usuarios que aún no tienen corrección disponible.
+3. **Divulgación coordinada (CVD):** reporte privado con evidencia mínima + ventana acordada (típicamente 45 a 90 días) + publicación transparente del aviso (CVE) una vez que existe parche o mitigación.
+
+### Qué debe llevar un reporte responsable de vulnerabilidad (y qué NO)
+
+Un reporte ético y útil ayuda al equipo defensor a reproducir y cerrar el hueco en minutos:
+- **Sí incluir:** fecha/hora, URL o componente afectado, pasos mínimos de reproducción usando **tu propia cuenta de prueba**, impacto esperado y sugerencia general de mitigación.
+- **NO incluir:** datos reales de otros usuarios, descargas masivas de tablas, amenazas de publicación («páguenme o lo filtro») ni pruebas destructivas (DoS, borrado de registros).
+
+### El archivo `/.well-known/security.txt` (RFC 9116)
+
+Cada vez más organizaciones publican un archivo de texto plano en `https://ejemplo.org/.well-known/security.txt` que indica el correo de contacto de seguridad, la clave PGP para cifrar el reporte y el enlace a su política VDP. Buscar ese archivo es el primer paso profesional cuando necesitas reportar un fallo accidental.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: diferenciar una prueba autorizada de un acceso ilícito
+
+Dos escenarios con exactamente la misma técnica (cambiar `id=104` a `id=105` en una URL):
+- **Escenario A:** estás en un programa público de *bug bounty* que lista `app.ejemplo.com` dentro del alcance (*scope*), creas **dos cuentas propias** (`cuentaA` y `cuentaB`), verificas que `cuentaA` puede leer un perfil de prueba de `cuentaB`, tomas una captura mínima y envías el reporte privado. → **Ético y legal** (autorizado, dentro de alcance, sin tocar terceros).
+- **Escenario B:** ves el portal de una escuela sin VDP ni permiso escrito, cambias tu ID por el de otros compañeros, descargas 50 boletas de calificaciones y las publicas en un grupo de chat «para que arreglen el sistema». → **No ético y potencialmente ilegal** (sin autorización, accede a datos de terceros, divulgación irresponsable).
+
+### Ejemplo 2: redactar un reporte mínimo de divulgación coordinada (CVD)
+
+Si descubres de manera accidental que tu propia sesión devuelve datos de otro perfil en un servicio sin programa *bug bounty*:
+1. **Te detienes de inmediato** (no recorres más IDs ni guardas archivos de terceros).
+2. **Buscas `/.well-known/security.txt`** o el correo oficial de seguridad / mesa de ayuda institucional.
+3. **Envías un correo sobrio y privado** con: componente afectado, descripción técnica del fallo de autorización (IDOR), impacto potencial y disponibilidad para confirmar cuando apliquen el parche, sin exigir dinero ni amenazar con exposición pública.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Evalúa si tres conductas cumplen las reglas del hacking ético"
+  pista="Verifica los tres requisitos: autorización escrita/VDP, respeto al alcance y manejo mínimo sin tocar datos de terceros."
+  solucion="a) Cumple (autorizado dentro del scope, usa cuentas propias de prueba, reporte privado). b) Incumple (se salió del scope autorizado al probar el servidor de nómina). c) Incumple (no tenía autorización ni VDP y además accedió a datos reales de clientes)."
+>
+  Indica si cada acción cumple los criterios del **hacking ético**: a) En un *bug bounty* que incluye `tienda.ejemplo.com`, pruebas un IDOR usando dos cuentas creadas por ti y lo reportas por la plataforma. b) El mismo *bug bounty* excluye `nomina.ejemplo.com`, pero corres un escáner allí «por si acaso». c) Sin permiso ni VDP, pruebas inyección SQL en el sitio de una tienda local y extraes 10 correos de clientes como «prueba».
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ordena las cuatro etapas de la Divulgación Coordinada (CVD)"
+  pista="Recuerda el flujo de CISA: reporte privado → confirmación/evaluación → ventana de remediación → publicación con parche."
+  solucion="1) Reporte privado por canal oficial (security.txt / VDP / CERT). 2) Confirmación, reproducción y asignación de severidad por el proveedor. 3) Ventana acordada de remediación (45–90 días) para desarrollar y distribuir el parche. 4) Publicación transparente del aviso (CVE) y guía de actualización."
+>
+  Ordena correctamente estas cuatro etapas de **CVD**: (A) Publicar el aviso técnico (CVE) una vez listo el parche, (B) Esperar la ventana acordada de remediación mientras se desarrolla la corrección, (C) Enviar reporte privado por el canal oficial, (D) Confirmar y reproducir el fallo con el proveedor.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué un programa VDP incluye cláusula de «puerto seguro» (safe harbor)?"
+  pista="Piensa qué freno tienen los investigadores de buena fe cuando reportan un fallo real a una empresa."
+  solucion="Sin 'safe harbor', un investigador de buena fe teme que la empresa responda a su reporte con una demanda penal por acceso no autorizado. La cláusula de puerto seguro declara por escrito que la organización no emprenderá acciones legales contra quienes reporten fallos respetando el alcance y las reglas de la VDP, incentivando reportes tempranos que protegen a los usuarios."
+>
+  Explica con tus palabras qué promete la cláusula de **puerto seguro (*safe harbor*)** en una Política de Divulgación de Vulnerabilidades (VDP) y por qué mejora la seguridad real de una organización.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Redacta un correo de reporte CVD sobrio y profesional"
+  pista="Incluye asunto claro, componente, pasos mínimos sin datos ajenos, impacto y tono colaborativo (cero amenazas ni extorsión)."
+  solucion="Un reporte sólido contiene: Asunto: 'Reporte confidencial de vulnerabilidad de autorización en portal de constancias'. Cuerpo: 1) Descripción breve (al variar el parámetro id en /constancia?id=N se devuelve un registro ajeno sin validar sesión). 2) Alcance de mi prueba (me detuve al notar el comportamiento; no consulté ni almacené datos de terceros). 3) Riesgo (exposición de datos personales LFPDPPP). 4) Mitigación sugerida (verificar en backend que el id pertenezca al usuario autenticado). 5) Contacto para confirmar corrección."
+>
+  Redacta el esquema de un correo privado de reporte responsable para el escenario `<DecisionEtica escenarioId="vulnerabilidad" />` (fallo IDOR detectado por accidente en un portal universitario).
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** explorar el simulador `<DecisionEtica escenarioId="vulnerabilidad" />` y verificar cómo las organizaciones reales publican su canal oficial `security.txt`.
+
+1. Recorre todas las opciones de `<DecisionEtica>` en esta lección y compara los riesgos legales y éticos de cada ruta.
+2. Revisa en un navegador o con `curl` el archivo `/.well-known/security.txt` de alguna organización pública conocida (por ejemplo, `https://www.cloudflare.com/.well-known/security.txt` o `https://github.com/.well-known/security.txt`) y observa qué campos contiene (`Contact`, `Policy`, `Expires`).
+3. Anota en tus Apuntes los 3 criterios mínimos que siempre verificarás antes de realizar cualquier prueba de seguridad activa.
+
+**Cómo comprobar tu resultado:** el simulador debe marcar el 100 % de opciones exploradas y debes identificar al menos los campos `Contact` y `Policy` en un archivo `security.txt` real (RFC 9116).
+
+## Videos de apoyo
+
+<Video youtube="bPVaOlJ6ln0" inicio="0:00" fin="11:00" titulo="Cybersecurity: Crash Course Computer Science #31" canal="CrashCourse (inglés)" />
+
+<Video youtube="vliEtDxQWNc" inicio="0:00" fin="7:33" titulo="IDOR Explained: The Most Common Web App Vulnerability" canal="Aikido Security (inglés)" />
+
 ## Ponlo a prueba: falla en un portal universitario
 
 Decide cómo actuarías si detectas de forma accidental un fallo de control de acceso (IDOR) sin tener permiso escrito de pruebas de penetración.
@@ -115,6 +201,70 @@ Decide cómo actuarías si detectas de forma accidental un fallo de control de a
   ]}
 >
   Si detectas por accidente que una aplicación expone datos de otras cuentas al cambiar un número en la dirección web, ¿cuál es la conducta ética correcta?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Indicar el canal oficial de contacto, clave PGP y enlace a la política de divulgación (VDP) para reportar vulnerabilidades de forma segura.',
+    'Guardar las contraseñas de administrador del sitio.',
+    'Desactivar la política CSP del navegador.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: RFC 9116 estandariza /.well-known/security.txt para que investigadores sepan exactamente a quién y bajo qué reglas reportar un fallo.',
+    'Nunca se guardan contraseñas en archivos públicos.',
+    'security.txt no modifica la CSP.',
+  ]}
+>
+  ¿Para qué sirve el archivo estándar `/.well-known/security.txt` en un sitio web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Probar sistemas fuera del alcance explícito viola la autorización y convierte la actividad en acceso no autorizado (ACM 2.8).',
+    'Si una empresa tiene bug bounty en un subdominio, automáticamente puedes atacar toda su infraestructura.',
+    'El alcance solo es una sugerencia opcional.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: respetar estrictamente el scope (dominios y tipos de prueba autorizados) es indispensable para mantener la protección legal y ética.',
+    'Los programas de bug bounty delimitan exactamente qué activos entran y cuáles quedan excluidos.',
+    'Salirse del alcance anula el safe harbor y puede causar interrupciones graves.',
+  ]}
+>
+  En un programa de *bug bounty*, ¿qué ocurre si pruebas un servidor marcado explícitamente como *fuera de alcance (out of scope)*?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar únicamente dos cuentas de prueba creadas por ti dentro del alcance autorizado, sin tocar cuentas ni datos de otras personas.',
+    'Entrar a la cuenta de un cliente real para comprobar si sus datos son verdaderos.',
+    'Ejecutar un ataque de denegación de servicio para medir la resistencia.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: demostrar el fallo entre dos cuentas propias prueba la vulnerabilidad sin violar la privacidad de terceros.',
+    'Acceder a cuentas reales de terceros vulnera la privacidad y suele estar prohibido en toda VDP.',
+    'Las pruebas de denegación de servicio (DoS) casi siempre están prohibidas por afectar la disponibilidad del servicio.',
+  ]}
+>
+  Al demostrar un fallo de control de acceso (IDOR) dentro de un programa autorizado, ¿cómo debes construir tu prueba de concepto ética?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Publicar un exploit funcional sin aviso previo expone de inmediato a todos los usuarios antes de que exista un parche disponible.',
+    'La divulgación inmediata siempre es más segura que la coordinada.',
+    'La divulgación coordinada prohíbe publicar el fallo incluso después de que ya existe parche.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: dar una ventana razonable al proveedor para parchear antes de publicar detalles explotables reduce drásticamente el daño al público.',
+    'La exposición sin parche suele derivar en explotación masiva automatizada en horas, como evidenció Log4Shell.',
+    'Al contrario: CVD culmina con la publicación transparente del aviso una vez disponible la mitigación.',
+  ]}
+>
+  ¿Por qué CISA recomienda la divulgación coordinada (CVD) frente a la divulgación inmediata sin aviso (*full disclosure*)?
 </Pregunta>
 
 ## Tarjetas de repaso

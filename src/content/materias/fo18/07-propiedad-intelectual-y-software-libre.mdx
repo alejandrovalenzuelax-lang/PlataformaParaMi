@@ -2,7 +2,7 @@
 titulo: "Propiedad intelectual, licencias y software libre"
 materia: FO18
 orden: 7
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -60,6 +60,90 @@ Durante más de una década, Oracle demandó a Google por copiar unas 11 500 lí
   Copiar una solución de un sitio de preguntas, de un repositorio o de un compañero sin atribuirla ni verificar su licencia constituye plagio de código. En un trabajo profesional puede generar litigios; en la universidad, sanciones académicas graves.
 </Cuidado>
 
+## Cómo auditar dependencias y combinar licencias sin romper contratos
+
+En la lección 6 cuidaste la autorización y el respeto por sistemas ajenos; en esta lección aplicas ese mismo respeto al **trabajo creativo** (ACM 1.5). En un proyecto moderno de Node.js o Python, una sola instalación puede descargar decenas de librerías de terceros, cada una con su propia licencia.
+
+### Compatibilidad básica de licencias en un proyecto real
+
+- **Proyecto cerrado (propietario comercial):**
+  - Puede incorporar librerías **MIT, BSD o Apache-2.0** siempre que incluya sus avisos de copyright y texto de licencia (y archivo `NOTICE` en Apache-2.0).
+  - **No puede** copiar ni enlazar estáticamente código **GPLv3** sin abrir también el código fuente de la obra derivada bajo GPLv3 (y con **AGPLv3**, incluso ofrecerlo como servicio web por red obliga a publicar el código fuente).
+- **Proyecto abierto con licencia GPLv3:** puede incorporar librerías MIT y Apache-2.0 (compatibles en una dirección hacia GPLv3), distribuyendo el conjunto bajo GPLv3.
+- **Proyecto educativo / contenido (imágenes, textos, diagramas):** **nunca** uses una foto de Google Imágenes sin verificar su página de origen y su licencia exacta (`CC0`, `CC BY 4.0`, `CC BY-SA 4.0`). Y recuerda que **CC BY-NC** prohíbe uso comercial, mientras **CC BY-ND** prohíbe recortar o editar la obra (derivados).
+
+### Errores comunes sobre propiedad intelectual y software libre
+
+- **Confundir «software gratuito (*freeware*)» con «software libre / código abierto»:** una app puede costar \$0 y ser 100 % cerrada y propietaria; el software libre se define por las libertades de usar, estudiar, modificar y redistribuir según su licencia.
+- **Borrar el encabezado de licencia al copiar un archivo útil:** quitar el aviso de copyright y licencia de un archivo MIT o GPLv3 convierte un uso legal en una infracción directa de derechos de autor.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: elegir licencia para tres proyectos distintos
+
+1. **Librería pequeña de utilidades TypeScript que quieres que adopte todo el mundo (incluso empresas cerradas):** **MIT** (corta, permisiva, solo exige conservar el aviso de copyright).
+2. **Herramienta comunitaria de seguridad que quieres mantener siempre abierta para que ninguna empresa la cierre y venda mejoras privadas:** **GPLv3** (copyleft fuerte; o **AGPLv3** si corre como servicio web).
+3. **Diagrama SVG educativo creado por ti para `PlataformaParaMi`:** **CC0 1.0** (dominio público) o **CC BY 4.0** (libre uso con atribución), porque las licencias de código (MIT/GPL) están pensadas para software y Creative Commons para contenido visual/editorial.
+
+### Ejemplo 2: auditar un paquete sospechoso antes de agregarlo a `package.json`
+
+Tu equipo quiere instalar una librería de gráficos encontrada en GitHub:
+1. Revisas el archivo `LICENSE` en la raíz del repositorio: **no existe**.
+2. Aunque el repositorio sea público, **todos los derechos quedan reservados**.
+3. **Decisión profesional:** NO copiar ni instalar ese código; buscar una alternativa con licencia explícita compatible (MIT o Apache-2.0) o contactar al autor para que publique una licencia clara.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elige la licencia correcta para cuatro escenarios"
+  pista="MIT/Apache-2.0 = permisivas para software; GPLv3 = copyleft para software; CC BY 4.0 / CC0 = contenido no-código (imágenes, guías)."
+  solucion="a) MIT o Apache-2.0 (permisiva, fomenta adopción comercial y abierta). b) GPLv3 (copyleft fuerte). c) CC BY 4.0 (contenido educativo con atribución). d) Ninguna: sin archivo LICENSE no se puede copiar sin permiso escrito del autor."
+>
+  ¿Qué licencia corresponde a cada caso? a) Quieres publicar una librería JS permisiva que cualquier empresa pueda integrar dando crédito. b) Quieres publicar un editor abierto y asegurar que cualquier versión modificada distribuida también libere su código. c) Quieres publicar una guía ilustrada en PDF permitiendo reutilización con crédito. d) Encuentras código útil en un repositorio público sin archivo `LICENSE`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Interpreta las cuatro siglas de Creative Commons"
+  pista="BY = atribución, SA = compartir igual, NC = no comercial, ND = sin obras derivadas."
+  solucion="CC BY-NC-SA 4.0 permite usar y adaptar la obra SIEMPRE QUE: 1) des crédito al autor (BY), 2) NO la uses con fines comerciales (NC), y 3) compartas tus adaptaciones bajo la misma licencia (SA)."
+>
+  Una ilustración en internet está publicada bajo **CC BY-NC-SA 4.0**. ¿Qué tres condiciones exactas te impone esa licencia? ¿Podrías usarla en la portada de un curso de pago?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Resuelve una incompatibilidad GPLv3 en un producto cerrado"
+  pista="Recuerda qué exige GPLv3 al distribuir una obra derivada y qué alternativas legales existen."
+  solucion="Copiar archivos GPLv3 en un producto comercial cerrado (y más aún borrando sus encabezados) infringe la licencia y expone a la empresa a demandas y obligación de retirar el producto. Alternativas legales: 1) Reemplazar el módulo por una librería con licencia permisiva (MIT/Apache-2.0). 2) Escribir una implementación propia limpia. 3) Abrir el código del producto bajo GPLv3 si el modelo de negocio lo permite."
+>
+  En una revisión de PR descubres que alguien copió tres archivos `GPLv3` dentro de una app móvil comercial cerrada borrando los comentarios de licencia. Explica el riesgo legal/ético y da **3 salidas válidas**.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Distingue el caso Google v. Oracle de copiar código fuente"
+  pista="Contrasta declaraciones de interfaz (APIs para interoperabilidad) frente a implementación interna."
+  solucion="En Google v. Oracle (2021), Google copió únicamente las firmas/declaraciones de interfaz (APIs) para que los programadores de Java pudieran escribir apps en Android usando los mismos nombres de métodos, pero escribió desde cero toda la implementación interna. Eso fue considerado uso justo (fair use) por interoperabilidad. Copiar la implementación interna de una biblioteca propietaria o de otro desarrollador SIN permiso NO está cubierto por ese precedente y sigue siendo infracción."
+>
+  Un compañero argumenta: *«Como Google ganó Google v. Oracle, puedo copiar las funciones de una librería propietaria a mi proyecto»*. Explica por qué interpreta mal esa sentencia de 2021.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** auditar las licencias reales de las imágenes y dependencias de `PlataformaParaMi` y explorar `<DecisionEtica escenarioId="licencia" />`.
+
+1. Recorre todas las opciones de `<DecisionEtica>` en esta lección sobre código GPLv3 en un producto cerrado.
+2. Abre `public/imagenes/creditos.json` (o `package.json`) en el repositorio y revisa cómo se registran autor, fuente y licencia (`CC0 1.0`, `CC BY 4.0`, `CC BY-SA 4.0`) para cada recurso visual.
+3. Verifica en tus Apuntes al menos 3 licencias distintas presentes en `creditos.json` y explica qué exige cada una.
+
+**Cómo comprobar tu resultado:** el simulador debe mostrar el 100 % de opciones exploradas y debes comprobar en `creditos.json` que ninguna imagen carece de autor, origen o licencia verificada.
+
+## Video de apoyo
+
+<Video youtube="a8fHgx9mE5U" inicio="0:00" fin="4:00" titulo="What is Open Source explained in LEGO" canal="Socialsquare (inglés)" />
+
 ## Ponlo a prueba: código GPL en producto cerrado
 
 Revisa qué ocurre si en una revisión de código alguien propone copiar archivos GPLv3 sin sus encabezados dentro de una aplicación comercial cerrada.
@@ -114,6 +198,70 @@ Revisa qué ocurre si en una revisión de código alguien propone copiar archivo
   ]}
 >
   Descargas una fotografía de un microprocesador publicada bajo licencia CC BY 4.0 para una presentación técnica. ¿Qué debes hacer para usarla correctamente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'No, porque la cláusula NC (NonCommercial) prohíbe usos comerciales como un curso de pago.',
+    'Sí, porque todas las licencias Creative Commons permiten uso comercial.',
+    'Sí, siempre que borres el nombre del autor.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: NC restringe la obra exclusivamente a usos no comerciales salvo permiso adicional del autor.',
+    'Solo las licencias sin NC (como CC0, CC BY o CC BY-SA) permiten uso comercial.',
+    'Borrar el nombre del autor viola además la cláusula BY.',
+  ]}
+>
+  ¿Puedes incluir una fotografía con licencia **CC BY-NC 4.0** dentro de un curso comercial de pago sin pedir permiso adicional al autor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que además de permitir uso, modificación y redistribución como MIT, incluye una concesión explícita de derechos de patente y exige conservar el archivo NOTICE si existe.',
+    'Que prohíbe usar el código en productos comerciales.',
+    'Que es exclusiva para imágenes y fotografías.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: Apache-2.0 es una licencia permisiva muy usada en la industria precisamente por su cláusula explícita de patentes.',
+    'Apache-2.0 permite uso comercial y propietario.',
+    'Apache-2.0 es una licencia de software, no de fotografías.',
+  ]}
+>
+  ¿Qué agrega la licencia permisiva **Apache-2.0** respecto a la licencia **MIT**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'AGPLv3 cierra la brecha de la nube: incluso si no distribuyes el binario pero ofreces la app modificada como servicio por red, debes poner a disposición el código fuente.',
+    'AGPLv3 elimina el copyleft y equivale a dominio público.',
+    'AGPLv3 solo aplica a videojuegos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: AGPLv3 extiende el copyleft al software ejecutado como servicio web (SaaS).',
+    'Al contrario, es una de las licencias copyleft más estrictas.',
+    'Aplica a cualquier software, especialmente servicios web y bases de datos.',
+  ]}
+>
+  ¿En qué se diferencia **AGPLv3** de **GPLv3** para aplicaciones que corren en la nube como servicio web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que Google copió solo declaraciones de interfaz (APIs) para interoperabilidad escribiendo su propia implementación, no el código fuente interno de Oracle.',
+    'Que en Estados Unidos ya no existen los derechos de autor sobre el software.',
+    'Que cualquier empresa puede copiar código GPLv3 sin liberarlo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la sentencia acotó el uso justo (fair use) a esas declaraciones de interfaz para interoperabilidad y no autoriza copiar implementaciones ajenas.',
+    'El software sigue plenamente protegido por derechos de autor.',
+    'El fallo no invalida las licencias copyleft como GPLv3.',
+  ]}
+>
+  ¿Por qué el precedente *Google v. Oracle* (2021) **no** justifica copiar la implementación interna de una biblioteca propietaria?
 </Pregunta>
 
 ## Tarjetas de repaso
