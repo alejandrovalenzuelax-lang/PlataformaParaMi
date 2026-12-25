@@ -2,7 +2,7 @@
 titulo: "JavaScript moderno: módulos, DOM y asincronía"
 ruta: fullstack
 orden: 2
-duracion_min: 35
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -48,6 +48,146 @@ Cambia a la pestaña **JavaScript** (o carga el ejemplo **Contador en JS**) y mo
 <EditorWeb client:visible />
 
 <Cuidado>Evita `innerHTML` con texto que viene de un formulario o de una API externa: es la causa número uno de ataques XSS en la web.</Cuidado>
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 1** construimos el menú semántico y accesible de **Cafetería Ejemplo A**. Ahora en la **lección 2** añadimos lógica pura en módulos ES (filtrar bebidas, calcular el total del carrito y cargar el menú con `fetch`), preparando el terreno para agregar tipos estrictos en la **lección 3 (TypeScript)**.
+
+## Cuándo NO usar JavaScript en el cliente y errores comunes
+
+- **Cuándo NO escribir JS:** si algo se resuelve con HTML y CSS nativos (enlaces `<a href>`, `<details>/<summary>` plegables, validación básica `required`/`type="email"`), no agregues JavaScript innecesario.
+- **Error 1 — Olvidar `await` delante de una función `async`:** si escribes `const datos = obtenerCatalogo(url)` sin `await`, `datos` es una `Promise` pendiente y no el arreglo de bebidas.
+- **Error 2 — Mutar arreglos recibidos como parámetro con `.sort()` o `.push()`:** altera los datos originales del llamador provocando efectos colaterales difíciles de rastrear; usa `[...items].sort(...)` o `.toSorted(...)`.
+- **Error 3 — Usar `==` en lugar de `===`:** en JavaScript `"" == 0` y `"0" == false` son `true` por coerción implícita; usa siempre comparación estricta `===`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Módulo puro de totales y filtros para «Cafetería Ejemplo A»
+
+```js
+// menu-logica.js (lógica pura sin tocar el DOM)
+export function filtrarPorCategoria(productos, categoria) {
+  if (!categoria || categoria === 'todas') return [...productos];
+  return productos.filter((p) => p.categoria === categoria);
+}
+
+export function calcularTotalPedido(lineas) {
+  return lineas.reduce((suma, linea) => suma + linea.precio * linea.cantidad, 0);
+}
+```
+
+Con `lineas = [{ nombre: 'Americano', precio: 45, cantidad: 2 }, { nombre: 'Capuchino', precio: 58, cantidad: 1 }]`:
+1. Primera iteración: `0 + 45 × 2 = 90`.
+2. Segunda iteración: `90 + 58 × 1 = 148` → devuelve **`148`**.
+
+### Ejemplo 2: Cargar `menu.json` con `fetch`, `AbortController` y manejo real de errores
+
+```js
+export async function cargarMenu(url, limiteMs = 4000) {
+  const controlador = new AbortController();
+  const temporizador = setTimeout(() => controlador.abort(), limiteMs);
+  try {
+    const res = await fetch(url, { signal: controlador.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(temporizador);
+  }
+}
+```
+
+1. Si el servidor responde `404` o `500`, `if (!res.ok)` lanza un error claro en lugar de fallar al parsear HTML.
+2. Si la red se cuelga más de `4000 ms`, `AbortController` cancela la petición y `finally` limpia siempre el temporizador.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Trazar filter y reduce sobre un pedido"
+  pista="Aplica primero el filtro y luego acumula precio × cantidad sobre los elementos resultantes."
+>
+  Dado `items = [{ nombre: 'Americano', disponible: true, precio: 45 }, { nombre: 'Cold Brew', disponible: false, precio: 62 }, { nombre: 'Chai', disponible: true, precio: 55 }]`, ¿qué devuelve `items.filter(i => i.disponible).reduce((s, i) => s + i.precio, 0)`?
+<div slot="solucion">
+
+1. `filter(i => i.disponible)` conserva `Americano (45)` y `Chai (55)`, descartando `Cold Brew`.
+2. `reduce` suma `0 + 45 + 55 = 100`.
+3. Resultado final: **`100`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Ordenar precios sin mutar el catálogo original"
+  pista="Copia el arreglo con [...productos] antes de llamar a sort(), o usa toSorted()."
+>
+  Un compañero escribió `export function masBaratosPrimero(productos) { return productos.sort((a, b) => a.precio - b.precio); }` y notó que el orden original del menú se desordenó en toda la app. Explica por qué y corrígelo.
+<div slot="solucion">
+
+- `Array.prototype.sort()` **muta el arreglo original en su sitio** antes de devolverlo.
+- **Corrección inmutable:**
+
+```js
+export function masBaratosPrimero(productos) {
+  return [...productos].sort((a, b) => a.precio - b.precio);
+}
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Pintar una lista en el DOM sin innerHTML"
+  pista="Crea nodos con document.createElement('li'), asigna textContent y agrégalos con append()."
+>
+  Reescribe este fragmento inseguro para que sea inmune a XSS aunque `bebida.nombre` provenga de un usuario:
+
+  ```js
+  listaEl.innerHTML = bebidas.map((b) => `<li>${b.nombre} - $${b.precio}</li>`).join('');
+  ```
+<div slot="solucion">
+
+```js
+listaEl.replaceChildren();
+for (const b of bebidas) {
+  const li = document.createElement('li');
+  li.textContent = `${b.nombre} - $${b.precio}`;
+  listaEl.append(li);
+}
+```
+
+`textContent` inserta texto literal y nunca interpreta etiquetas HTML ni scripts.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Ejecutar dos peticiones independientes en paralelo con Promise.all"
+  pista="Hacer dos await consecutivos suma sus tiempos; Promise.all los lanza al mismo tiempo."
+>
+  Cargar `/api/menu.json` tarda `300 ms` y cargar `/api/horarios.json` tarda `250 ms` (son independientes). ¿Cuánto tarda hacer `await` secuencial frente a `await Promise.all([...])`? Escribe la versión paralela.
+<div slot="solucion">
+
+- **Secuencial:** `300 + 250 = 550 ms`.
+- **Con `Promise.all`:** `max(300, 250) = 300 ms` (ahorras `250 ms`).
+
+```js
+const [menu, horarios] = await Promise.all([
+  cargarMenu('/api/menu.json'),
+  cargarMenu('/api/horarios.json'),
+]);
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Crea un archivo `menu-logica.mjs` con `filtrarPorCategoria`, `calcularTotalPedido` y `masBaratosPrimero` (sin mutar el arreglo original).
+2. En el mismo archivo o en `probar-menu.mjs`, ejecuta al menos 4 `console.assert` con Node (`node probar-menu.mjs`) comprobando: total `148`, suma filtrada `100`, que el arreglo original no cambia tras ordenar y un carrito vacío que devuelve `0`.
+3. **Criterio de comprobación:** `node probar-menu.mjs` termina con código de salida `0` y sin mensajes de fallo de aserción.
 
 ## Video de apoyo
 
@@ -97,6 +237,70 @@ Cambia a la pestaña **JavaScript** (o carga el ejemplo **Contador en JS**) y mo
   ]}
 >
   ¿Qué propiedad debes usar para pintar en pantalla el nombre que escribió un usuario?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El arreglo original pasado como argumento también queda reordenado en memoria porque sort() muta in-place.',
+    'JavaScript lanza un error TypeError porque sort() solo acepta cadenas de texto y nunca números.',
+    'La función devuelve siempre un arreglo vacío cuando dos productos tienen el mismo precio.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: para mantener funciones puras debes copiar primero con [...arr].sort(...) o usar toSorted().',
+    'sort() acepta cualquier función comparadora (a, b) => a.precio - b.precio para ordenar números.',
+    'Los elementos con precio igual se conservan normalmente en el resultado.',
+  ]}
+>
+  ¿Qué efecto secundario provoca llamar directamente a `productos.sort((a, b) => a.precio - b.precio)` sobre un parámetro recibido?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '550 ms en ambos casos porque JavaScript es monohilo y no puede enviar dos fetch a la vez.',
+    '50 ms en paralelo porque Promise.all resta ambos tiempos de red.',
+    '300 ms con Promise.all frente a 550 ms secuencial, porque las dos peticiones de red viajan al mismo tiempo.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Aunque JS ejecute en un hilo, las operaciones de red son asíncronas y el navegador envía ambas peticiones en paralelo.',
+    'El tiempo paralelo es el máximo de las dos duraciones (max(300, 250) = 300 ms), no su resta.',
+    'Correcto: usar Promise.all en peticiones independientes evita cascadas innecesarias de latencia.',
+  ]}
+>
+  Dos peticiones `fetch` independientes tardan `300 ms` y `250 ms`. ¿Cuánto tardan en total con `Promise.all` frente a dos `await` secuenciales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La variable guarda una Promise pendiente en lugar de los datos resueltos, causando errores al leer propiedades.',
+    'El navegador pausa automáticamente la pestaña y espera el resultado aunque falte la palabra await.',
+    'La función asíncrona devuelve siempre el número cero cuando se invoca sin await.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: toda función async devuelve una Promise; sin await obtienes la promesa, no el valor interno.',
+    'Sin await, la ejecución continúa de inmediato sin esperar la resolución.',
+    'Nunca devuelve cero; siempre devuelve un objeto Promise.',
+  ]}
+>
+  ¿Qué ocurre si llamas a una función `async` como `const menu = cargarMenu(url);` olvidando escribir `await`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar == siempre porque convierte automáticamente tipos y evita escribir validaciones.',
+    'Evitar comparaciones de igualdad y convertir todos los valores a JSON antes de comparar.',
+    'Usar === para evitar coerciones implícitas sorprendentes como "" == 0 o "0" == false.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La coerción implícita de == produce errores muy sutiles en formularios donde llegan cadenas vacías.',
+    'Serializar a JSON para comparar valores simples es lento y fracasa con orden de llaves o undefined.',
+    'Correcto: la igualdad estricta === exige mismo tipo y mismo valor.',
+  ]}
+>
+  ¿Por qué las guías de JavaScript moderno recomiendan `===` en lugar de `==`?
 </Pregunta>
 
 <Tarjetas items={[

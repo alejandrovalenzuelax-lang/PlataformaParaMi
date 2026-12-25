@@ -2,7 +2,7 @@
 titulo: Pruebas
 ruta: fullstack
 orden: 10
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -54,6 +54,146 @@ describe('aplicarDescuento', () => {
 
 En pruebas de interfaz con Playwright, selecciona elementos por su rol y etiqueta accesible (`getByRole('button', { name: 'Guardar' })`, `getByLabel('Correo')`) en lugar de clases CSS internas. Así tus pruebas sobreviven rediseños visuales y además validan accesibilidad de paso.
 
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+Ya tenemos el menú React (**lección 5**), el modelo SQL (**lecciones 6–7**), la API REST (**lección 8**) y la autenticación (**lección 9**) de **Cafetería Ejemplo A**. En esta **lección 10** blindamos el proyecto con pruebas unitarias en **Vitest**, integración de API y E2E en **Playwright** antes de automatizarlas en **CI/CD (lección 11)**.
+
+## Cuándo NO escribir una prueba E2E y errores comunes
+
+- **Cuándo NO usar Playwright E2E:** para probar 30 combinaciones matemáticas de precios, cupones o validaciones de borde; eso corre en `5 ms` en **Vitest** sobre `logica.ts` y deja Playwright únicamente para los flujos críticos completos.
+- **Error 1 — Probar solo el «camino feliz»:** si pruebas `POST /api/pedidos` solo con datos válidos (`201`), nunca sabrás si tu validación Zod (`400`) o autorización (`401`/`403`) realmente bloquean peticiones indebidas.
+- **Error 2 — Usar `waitForTimeout(2000)` en lugar de aserciones *web-first*:** introduce lentitud innecesaria y fallos aleatorios (*flaky*) cuando el runner de GitHub Actions está ocupado.
+- **Error 3 — No aislar estado entre pruebas:** si la prueba 1 crea `'Americano'` en la misma BD y la prueba 2 asume la tabla vacía, el orden de ejecución rompe la suite.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Suite Vitest para `calcularTotalServidor` y `verificarAcceso` de «Cafetería Ejemplo A»
+
+```ts
+import { describe, expect, test } from 'vitest';
+import { calcularTotalServidor } from './pedidos-logica';
+import { verificarAcceso } from './auth-logica';
+
+describe('Cafetería Ejemplo A · lógica crítica', () => {
+  const catalogo = new Map([[1, 4500], [2, 5800]]);
+
+  test('calcula el total exacto en centavos en el servidor', () => {
+    const total = calcularTotalServidor(
+      [{ productoId: 1, cantidad: 2 }, { productoId: 2, cantidad: 1 }],
+      catalogo,
+    );
+    expect(total).toBe(14800);
+  });
+
+  test('devuelve null si un productoId no existe en el catálogo', () => {
+    expect(calcularTotalServidor([{ productoId: 999, cantidad: 1 }], catalogo)).toBeNull();
+  });
+
+  test('rechaza acceso a panel de dueño para cliente (403) y anónimo (401)', () => {
+    expect(verificarAcceso(null, 'dueno')).toMatchObject({ ok: false, status: 401 });
+    expect(verificarAcceso({ usuarioId: 5, rol: 'cliente' }, 'dueno')).toMatchObject({ ok: false, status: 403 });
+  });
+});
+```
+
+### Ejemplo 2: Flujo crítico E2E en Playwright para armar un pedido
+
+```ts
+import { expect, test } from '@playwright/test';
+
+test('un cliente puede agregar bebidas y ver el total actualizado', async ({ page }) => {
+  await page.goto('/menu');
+  await page.getByRole('button', { name: 'Agregar Americano' }).click();
+  await page.getByRole('button', { name: 'Agregar Americano' }).click();
+  await page.getByRole('button', { name: 'Agregar Capuchino' }).click();
+  await expect(page.getByText('$148.00 MXN')).toBeVisible();
+});
+```
+
+Selectores accesibles (`getByRole`) + espera automática (`await expect(...).toBeVisible()`): cero `waitForTimeout`, cero clases CSS frágiles.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Escribir pruebas de borde con test.each en Vitest"
+  pista="Cubre límites válidos (0 %, 100 %) y valores inválidos (-1 %, 101 %) que deben lanzar error."
+>
+  Para la función `aplicarDescuento(precio, porcentaje)` de esta lección, indica los `4` valores límite de `porcentaje` que debes probar (`-1`, `0`, `100`, `101`) y el resultado esperado con `precio = 500`.
+<div slot="solucion">
+
+- `aplicarDescuento(500, -1)` → lanza `Error('Porcentaje inválido')`.
+- `aplicarDescuento(500, 0)` → **`500`**.
+- `aplicarDescuento(500, 100)` → **`0`**.
+- `aplicarDescuento(500, 101)` → lanza `Error('Porcentaje inválido')`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Reemplazar selectores y esperas frágiles en Playwright"
+  pista="Usa getByLabel/getByRole y await expect(...).toBeVisible()."
+>
+  Reescribe estas 3 líneas frágiles para que sean accesibles y estables:
+
+  ```ts
+  await page.fill('input.campo-1', 'Ana');
+  await page.click('div.botones > button:nth-child(2)');
+  await page.waitForTimeout(2000);
+  ```
+<div slot="solucion">
+
+```ts
+await page.getByLabel('Nombre del cliente').fill('Ana');
+await page.getByRole('button', { name: 'Confirmar pedido' }).click();
+await expect(page.getByRole('status')).toHaveText('Pedido confirmado');
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir la capa de prueba correcta para 4 requisitos"
+  pista="Lógica pura = Vitest; contrato HTTP + BD = integración; flujo completo en navegador = Playwright E2E."
+>
+  Elige **Unitaria (Vitest)**, **Integración** o **E2E (Playwright)** para cada caso:
+  a) Verificar que `aplicarDescuento(500, 20)` devuelve `400`.
+  b) Comprobar que `POST /api/pedidos` rechaza `cantidad: -2` con `400` y no inserta filas en SQL.
+  c) Verificar que la página del menú no tiene violaciones `axe-core` en modo oscuro a `360 px`.
+  d) Comprobar que `verificarAcceso(null, 'dueno')` devuelve `{ status: 401 }`.
+<div slot="solucion">
+
+- a) **Unitaria (Vitest)**
+- b) **Integración**
+- c) **E2E (Playwright + axe-core)**
+- d) **Unitaria (Vitest)**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Prevenir una regresión tras corregir un bug real"
+  pista="Primero escribe la prueba que falla con el bug actual, luego corrige el código y confirma que pasa en verde."
+>
+  En Cafetería Ejemplo A reportan que `aplicarDescuento(199, 15)` devuelve `169.15` en vez de redondear a entero `169` cuando se olvidó `Math.round`. Describe los 3 pasos exactos para corregir el defecto dejando blindaje permanente contra regresiones.
+<div slot="solucion">
+
+1. **Escribir la prueba de regresión (Rojo):** `expect(aplicarDescuento(199, 15)).toBe(169);` y verificar que falla devolviendo `169.15`.
+2. **Corregir la función (Verde):** restaurar `Math.round(precio * (1 - porcentaje / 100))` y confirmar que toda la suite pasa.
+3. **Integrar en CI:** dejar la prueba en `logica.test.ts` para que ningún cambio futuro reintroduzca el bug.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Ejecuta `npm test` en tu copia local de PlataformaParaMi y revisa cuánto tardan en correr los archivos `*.test.ts` en Vitest.
+2. Abre `src/componentes/interactivos/carrito-tienda/logica.test.ts` para ver cómo se prueban totales, inventario y casos límite en un carrito real.
+3. **Criterio de comprobación:** toda la suite de Vitest pasa en verde en pocos segundos y puedes señalar el bloque Arrange, Act y Assert en al menos dos pruebas reales.
+
 <Video youtube="r9HdJ8P6GQI" inicio="0:00" fin="18:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
 
 ## Pruébalo
@@ -104,6 +244,70 @@ En pruebas de interfaz con Playwright, selecciona elementos por su rol y etiquet
   ]}
 >
   ¿Qué propiedad hace confiable a una prueba automatizada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Escribir primero una prueba que reproduzca el defecto (en rojo), luego corregir el código hasta ponerla en verde y conservarla en la suite.',
+    'Corregir el código en producción directamente y borrar las pruebas que fallen tras el cambio.',
+    'Anotar el fallo en un documento de texto sin agregar ninguna comprobación automatizada.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: una prueba de regresión garantiza que ese defecto específico nunca vuelva a aparecer sin ser detectado.',
+    'Borrar pruebas que fallan destruye la red de seguridad del proyecto.',
+    'Un documento de texto no ejecuta verificaciones automáticas en cada Pull Request.',
+  ]}
+>
+  Al corregir un bug reportado por un cliente, ¿qué práctica evita que el mismo error regrese en un futuro despliegue?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar Playwright para probar todas las combinaciones aritméticas de descuentos en un navegador real.',
+    'Usar waitForTimeout(3000) después de cada clic para dar tiempo al servidor.',
+    'Probar decenas de combinaciones y bordes de lógica pura en Vitest y reservar Playwright para flujos críticos E2E.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Levantar un navegador real para aritmética pura hace la suite lentísima sin aportar valor extra.',
+    'Las pausas fijas vuelven lenta e intermitente la suite.',
+    'Correcto: la pirámide de pruebas mantiene retroalimentación en milisegundos con Vitest y confianza real con Playwright.',
+  ]}
+>
+  ¿Cómo conviene repartir las pruebas de **Cafetería Ejemplo A** entre Vitest y Playwright?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Solo 0 % y 100 % son suficientes; nunca hace falta probar porcentajes negativos ni mayores a 100.',
+    'Probar los límites válidos (0, 100) y los límites inválidos inmediatos (-1, 101) para comprobar tanto cálculo como rechazo.',
+    'Probar únicamente 50 % porque está exactamente en medio del rango permitido.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Sin probar -1 y 101 no compruebas que el código realmente lanza error fuera de rango.',
+    'Correcto: cubrir ambos lados de cada frontera detecta errores entre < y <=.',
+    'Un solo valor central deja sin verificar ambos extremos y los casos inválidos.',
+  ]}
+>
+  Para `aplicarDescuento(precio, porcentaje)` que acepta de `0` a `100` inclusive, ¿qué conjunto de límites aporta mejor cobertura?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el código de producción tiene un error grave en la base de datos cada martes.',
+    'Que las pruebas comparten estado mutable (como la misma tabla o arreglo) y dependen del orden de ejecución.',
+    'Que Vitest no soporta probar funciones asíncronas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un fallo dependiente del orden de ejecución apunta a falta de aislamiento en las pruebas, no al día de la semana.',
+    'Correcto: cada prueba debe partir de un estado limpio e independiente para ser determinista.',
+    'Vitest soporta async/await de forma nativa.',
+  ]}
+>
+  Una prueba pasa cuando la ejecutas sola, pero falla cuando corres todo el archivo junto. ¿Cuál es la causa más probable?
 </Pregunta>
 
 ## Tarjetas para repasar

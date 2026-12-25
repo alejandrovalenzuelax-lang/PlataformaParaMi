@@ -2,7 +2,7 @@
 titulo: Despliegue y CI/CD
 ruta: fullstack
 orden: 11
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -48,6 +48,147 @@ Las claves de API, cadenas de conexión a bases de datos y tokens **nunca** van 
 ## Contenedores para entornos reproducibles
 
 Cuando un backend necesita una versión exacta de Node.js, Python y librerías del sistema, un **contenedor** (por ejemplo, con `Dockerfile`) empaqueta tu aplicación junto con sus dependencias del sistema operativo. Así el entorno de pruebas y el de producción se comportan de la misma manera.
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 10** escribimos pruebas unitarias, de integración y E2E para **Cafetería Ejemplo A**. En esta **lección 11** automatizamos esas pruebas en **GitHub Actions** para que ningún PR roto llegue a `main`, separamos secretos de variables públicas y preparamos el despliegue continuo; en la **lección 12** integraremos todo en un framework completo (**Astro + islas**).
+
+## Cuándo NO usar contenedores pesados y errores comunes en CI/CD
+
+- **Cuándo NO necesitas Docker/contenedores:** si tu proyecto es un sitio estático puro (como la portada de Cafetería Ejemplo A o PlataformaParaMi) desplegado en **Cloudflare Pages**, publicar `dist/` directo desde GitHub Actions es más simple, gratis y rápido que mantener imágenes Docker.
+- **Error 1 — Usar `actions/checkout` y permisos amplios por defecto (`write-all`):** en GitHub Actions declara siempre `permissions: contents: read` en workflows de CI para cumplir mínimo privilegio.
+- **Error 2 — Subir `.env` o secretos con prefijo `PUBLIC_` / `VITE_`:** cualquier variable pública se incrusta en el JavaScript del navegador; y un secreto subido a Git permanece en el historial aunque lo borres después (hay que revocarlo y rotarlo).
+- **Error 3 — Desplegar sin verificación de salud (*healthcheck*) ni plan de reversión (*rollback*):** si un despliegue nuevo introduce un error 500, necesitas poder volver a la versión anterior en segundos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Pipeline CI escalonado (*fail fast*) para «Cafetería Ejemplo A»
+
+```yaml
+name: CI Cafeteria Ejemplo A
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run tipos
+      - run: npm test
+      - run: npm run build
+```
+
+1. `permissions: contents: read` aplica mínimo privilegio.
+2. `npm ci` asegura dependencias exactas del lockfile.
+3. Corre primero lo más rápido (`tipos` y `test` en segundos) antes de compilar (`build`).
+
+### Ejemplo 2: `Dockerfile` multi-etapa ligero para el backend Node.js
+
+```dockerfile
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:22-alpine
+WORKDIR /app
+USER node
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/package*.json ./
+RUN npm ci --omit=dev
+EXPOSE 3000
+CMD ["node", "dist/servidor.js"]
+```
+
+1. **Multi-etapa (`AS build`):** la imagen final no lleva compilador de TypeScript ni `devDependencies` (pasa de ~600 MB a ~140 MB).
+2. **`USER node`:** evita correr el servidor como `root` dentro del contenedor.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasificar variables entre GitHub Secrets y PUBLIC_*"
+  pista="Si cualquier visitante puede verlo en DevTools sin riesgo, es pública; si da acceso o genera cobros, es secreto."
+>
+  Clasifica cada variable de Cafetería Ejemplo A como **Secreto privado** o **Variable pública (`PUBLIC_*`)**:
+  a) `DATABASE_URL` (conexión con contraseña a PostgreSQL).
+  b) `PUBLIC_URL_SITIO` (`https://cafeteria-ejemplo-a.pages.dev`).
+  c) `SESSION_SECRET` (clave para firmar sesiones).
+  d) `PUBLIC_TELEFONO_WHATSAPP` (número público de pedidos del local).
+<div slot="solucion">
+
+- a) **Secreto privado** (en GitHub Secrets / variables privadas del servidor).
+- b) **Pública (`PUBLIC_*`)**.
+- c) **Secreto privado**.
+- d) **Pública (`PUBLIC_*`)**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar tres malas prácticas en un Dockerfile"
+  pista="Revisa usuario root, caché de capas (COPY . . antes de npm ci) y dependencias de desarrollo."
+>
+  Señala los 3 problemas de seguridad y eficiencia en este `Dockerfile`:
+
+  ```dockerfile
+  FROM node:22
+  WORKDIR /app
+  COPY . .
+  RUN npm install
+  CMD ["node", "dist/servidor.js"]
+  ```
+<div slot="solucion">
+
+1. **Invalida la caché en cada cambio de código:** copiar todo (`COPY . .`) antes de instalar dependencias obliga a reinstalar `node_modules` cada vez que cambia una línea de código; copia primero `package*.json` y corre `npm ci`.
+2. **Usa `npm install` en vez de `npm ci --omit=dev`:** no garantiza reproducibilidad exacta e incluye dependencias de desarrollo innecesarias en producción.
+3. **Corre como `root`:** falta `USER node` para aplicar mínimo privilegio dentro del contenedor.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el ahorro de tiempo con fail fast en CI"
+  pista="Si el 40 % de los PRs fallan en tipos/unitarias (15 s) y el pipeline completo tarda 12 min (720 s), compara fallar al principio vs. al final."
+>
+  En un proyecto donde `tipos + Vitest` tarda `15 s` y `Playwright E2E` tarda `600 s` (`10 min`), un PR tiene un error de tipo en TypeScript. ¿Cuántos segundos ahorras por cada PR fallido al poner `tipos + Vitest` antes que `Playwright`?
+<div slot="solucion">
+
+- Si corres Playwright primero: tarda `600 + 15 = 615 s` en avisar del error de tipo.
+- Si corres `tipos + Vitest` primero (*fail fast*): falla en **`15 s`**, ahorrando **`600 segundos` (`10 minutos`)** en cada PR con error de tipo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una estrategia segura de rollback ante un despliegue fallido"
+  pista="Cloudflare Pages conserva compilaciones anteriores inmutables; en bases de datos las migraciones deben ser compatibles hacia atrás."
+>
+  Desplegaste la versión `v1.4` de Cafetería Ejemplo A y a los 5 minutos aparecen errores `500`. ¿Cómo vuelves a `v1.3` en menos de 1 minuto y por qué debes evitar migraciones SQL destructivas (como `DROP COLUMN`) en el mismo despliegue que cambia el código?
+<div slot="solucion">
+
+- **Rollback instantáneo:** en Cloudflare Pages (o contenedores versionados por SHA) seleccionas el despliegue previo inmutable `v1.3` y lo promueves como activo en segundos sin recompilar.
+- **Migraciones compatibles (*expand-and-contract*):** si `v1.4` ejecutó `DROP COLUMN`, al volver atrás el código de `v1.3` fallará buscando esa columna borrada. Primero agrega columnas nuevas, despliega el código que ya no usa la vieja y solo en un despliegue posterior elimina la columna obsoleta.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `.github/workflows/ci.yml` en este repositorio y verifica: (a) qué bloque `permissions:` tiene, (b) que usa `npm ci`, (c) el orden *fail fast* de sus pasos y (d) qué escáneres de seguridad corren en paralelo.
+2. Verifica en `.gitignore` que `.env` y `dist/` están excluidos del control de versiones.
+3. **Criterio de comprobación:** puedes señalar en `ci.yml` las 4 buenas prácticas reales (permisos mínimos, `npm ci`, *fail fast* y separación de secretos).
 
 <Video youtube="R8_veQiYBjI" inicio="0:00" fin="18:00" titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker" canal="TechWorld with Nana (inglés)" />
 
@@ -99,6 +240,70 @@ Cuando un backend necesita una versión exacta de Node.js, Python y librerías d
   ]}
 >
   ¿Cuál es el valor principal de ejecutar integración continua en cada Pull Request?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Reduce el tamaño de la imagen final al excluir compiladores y devDependencies, y corre el proceso como usuario sin privilegios.',
+    'Duplica el consumo de RAM del contenedor para acelerar las peticiones HTTP.',
+    'Permite subir el archivo .env con contraseñas dentro de la imagen pública sin riesgos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un build multi-etapa mantiene ligera la imagen de producción y USER node aplica mínimo privilegio.',
+    'Al contrario: una imagen más ligera ocupa menos disco y arranca más rápido sin aumentar RAM.',
+    'Nunca deben copiarse secretos ni archivos .env dentro de una imagen de contenedor.',
+  ]}
+>
+  ¿Qué dos beneficios aporta un `Dockerfile` **multi-etapa** con `USER node` para el backend de Cafetería Ejemplo A?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Copiar primero todo el proyecto con COPY . . y luego ejecutar npm install para no usar caché.',
+    'Correr el contenedor como root para evitar configurar permisos de puertos.',
+    'Copiar primero package*.json, ejecutar npm ci para aprovechar la caché de capas y después copiar el código fuente.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Copiar todo antes de instalar invalida la caché de dependencias en cada edición de código.',
+    'Correr como root amplía innecesariamente el riesgo si hay una vulnerabilidad en la aplicación.',
+    'Correcto: mientras package-lock.json no cambie, Docker reutiliza la capa de node_modules en segundos.',
+  ]}
+>
+  ¿Qué orden de instrucciones en un `Dockerfile` aprovecha correctamente la caché de capas de Docker?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque si haces rollback a la versión anterior del código, esa versión fallará al buscar la columna que ya fue eliminada.',
+    'Porque PostgreSQL prohíbe ejecutar ALTER TABLE en servidores con contenedores.',
+    'Porque Cloudflare Pages borra automáticamente la base de datos al detectar un DROP COLUMN.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el patrón expand-and-contract mantiene compatibilidad hacia atrás para permitir rollbacks seguros.',
+    'PostgreSQL soporta ALTER TABLE en cualquier entorno; el riesgo es operativo al revertir despliegues.',
+    'Cloudflare Pages no gestiona ni borra tablas de tu base de datos.',
+  ]}
+>
+  ¿Por qué conviene evitar un `DROP COLUMN` destructivo en el mismo despliegue donde cambias el código de la aplicación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Otorgar permissions: write-all para que cualquier paso pueda modificar ramas protegidas.',
+    'Eliminar package-lock.json del repositorio para que GitHub Actions descargue siempre versiones nuevas.',
+    'Declarar permissions: contents: read en el workflow de CI que solo compila y ejecuta pruebas.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'write-all otorga privilegios excesivos innecesarios para un flujo de pruebas.',
+    'Borrar el lockfile rompe la reproducibilidad e impide usar npm ci.',
+    'Correcto: limitar los permisos del GITHUB_TOKEN a solo lectura sigue el principio de mínimo privilegio.',
+  ]}
+>
+  ¿Qué configuración de permisos sigue las mejores prácticas de seguridad en un workflow de CI en GitHub Actions?
 </Pregunta>
 
 ## Tarjetas para repasar

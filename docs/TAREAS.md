@@ -324,6 +324,16 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `FA06` (Testing): en revisión (gemini)
 - **Hecho cuando:** cada lección de `ruta/fundamentos` y de las 6 materias del bloque 2 cuenta con explicación completa, al menos 2 ejemplos resueltos paso a paso, 4 a 6 `<Ejercicio>` con `slot="solucion"` estructurado cuando hay varios pasos o código, 6 a 8 `<Pregunta>` con `correcta` bien distribuida y opciones de largo parecido, práctica comprobable de 20 a 40 min, `duracion_min` realista, 1 o 2 videos comprobados con oEmbed donde falten, soluciones verificadas ejecutando código/cálculos y conservación intacta de `id`, rutas, preguntas y párrafos existentes.
 
+### G-50 · Profundizar la ruta (fullstack, ML) y los bloques 3 y 4 (95 lecciones)
+- **Estado por parte:**
+  - `fullstack` (ruta/fullstack, 13 lecciones): en revisión (gemini)
+  - `ml` (ruta/ml, 13 lecciones): pendiente
+  - `bloque3-tecnico` (FP33, FP34, FP35 — 19 lecciones): pendiente
+  - `bloque3-negocio` (FA07, FI39, FO20 — 17 lecciones): pendiente
+  - `bloque4-tecnico` (FP36, FP37, FI41 — 17 lecciones): pendiente
+  - `bloque4-etica-negocio` (FI40, FO21, FA08 — 16 lecciones): pendiente
+- **Hecho cuando:** las 95 lecciones cuentan con explicación completa (qué, por qué, cómo, cuándo NO usarlo y errores comunes), conexión con la lección anterior y siguiente, al menos 2 ejemplos paso a paso, 4 a 6 `<Ejercicio>` graduados con `slot="solucion"`, 6 a 8 `<Pregunta>` con `correcta` bien repartida y distractores realistas, práctica comprobable de 20 a 40 min, 4 a 10 tarjetas conservando las existentes, `duracion_min` realista, videos oEmbed comprobados donde falten, código y cálculos verificados en script y conservación intacta de `id`, rutas, preguntas y párrafos existentes.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |

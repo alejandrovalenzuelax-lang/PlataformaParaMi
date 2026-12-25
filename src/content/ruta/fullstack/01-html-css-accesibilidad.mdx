@@ -2,7 +2,7 @@
 titulo: "HTML, CSS y accesibilidad desde 320 px"
 ruta: fullstack
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -46,6 +46,131 @@ Prueba editar la tarjeta o la cuadrícula Flexbox en el editor aislado y ejecuta
 
 <Cuidado>No ocultes el anillo de foco (`outline: none`) sin ofrecer una alternativa visible de contraste AA: dejas ciego a quien navega con `Tab`.</Cuidado>
 
+## Proyecto hilo conductor: «Cafetería Ejemplo A»
+
+A lo largo de las 13 lecciones de esta ruta vamos a construir y hacer crecer un mismo proyecto real: el sitio web y panel de pedidos de **«Cafetería Ejemplo A»** (un negocio ficticio de café de especialidad). En esta lección armamos su portada y menú semántico desde `320 px`; en la **lección 2** le daremos interactividad con JavaScript moderno para filtrar bebidas y calcular el total del pedido.
+
+## Cuándo NO usar CSS complejo y errores comunes
+
+- **Cuándo NO usar CSS Grid para todo:** si solo alineas elementos en una fila o columna (como botones de navegación o precio junto al nombre de una bebida), **Flexbox** es más simple y directo; reserva **Grid** para rejillas bidimensionales de tarjetas.
+- **Error 1 — Usar `<div>` o `<span>` para botones y enlaces:** aunque les pongas `cursor: pointer`, no entran al foco con `Tab` ni se activan con `Enter`/`Espacio`.
+- **Error 2 — Medir anchos fijos en `px` (`width: 400px`):** en un celular de `360 px` provoca scroll horizontal inmediato; usa `max-width: 100%` y unidades relativas (`rem`, `%`, `ch`).
+- **Error 3 — Saltarse niveles de encabezado (`<h1>` → `<h4>`):** los usuarios de lectores de pantalla navegan por jerarquía de encabezados; nunca elijas una etiqueta `<h4>` solo porque se ve más chica (usa CSS para el tamaño).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Ancho real en `content-box` vs. `border-box` para una tarjeta del menú
+
+Una tarjeta de producto de **Cafetería Ejemplo A** tiene `width: 300px`, `padding: 16px` a cada lado y `border: 2px solid` a cada lado:
+
+1. **Con `box-sizing: content-box` (defecto histórico):** ancho total visible = `300 + 16×2 + 2×2 = 336 px`. Si el contenedor mide `320 px`, se desborda `16 px` por la derecha.
+2. **Con `box-sizing: border-box`:** ancho total visible = **`300 px` exactos**; el contenido interno se ajusta a `300 - 32 - 4 = 264 px` y nunca rompe el diseño a `320 px`.
+
+### Ejemplo 2: Tarjeta de menú semántica y accesible para «Cafetería Ejemplo A»
+
+```html
+<main>
+  <h1>Menú · Cafetería Ejemplo A</h1>
+  <section aria-labelledby="titulo-calientes">
+    <h2 id="titulo-calientes">Bebidas calientes</h2>
+    <article class="tarjeta-bebida">
+      <h3>Americano</h3>
+      <p>Espresso doble con agua filtrada caliente.</p>
+      <p><strong>$45 MXN</strong></p>
+      <button type="button">Agregar al pedido</button>
+    </article>
+  </section>
+</main>
+```
+
+1. Hay un solo `<h1>`, seguido de `<h2>` (categoría) y `<h3>` (producto) sin saltos de nivel.
+2. La acción usa `<button type="button">` nativo, enfocable con `Tab` y operable con `Enter` o `Espacio`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular el ancho real de dos cajas"
+  pista="Recuerda multiplicar padding y border por 2 (izquierda + derecha) cuando trabajas con content-box."
+>
+  Un botón tiene `width: 280px`, `padding: 12px` y `border: 3px`. Calcula su ancho total en pantalla bajo `content-box` y bajo `border-box`. ¿Cuál se desborda en un viewport de `300 px`?
+<div slot="solucion">
+
+- **Con `content-box`:** `280 + (12 × 2) + (3 × 2) = 280 + 24 + 6 = 310 px` → **se desborda `10 px`** en `300 px`.
+- **Con `border-box`:** **`280 px`** exactos (contenido interno `250 px`) → cabe con `20 px` de margen.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir HTML no semántico en una cabecera"
+  pista="Identifica qué elemento navega a otra página (<a>) y cuál ejecuta una acción en la misma pantalla (<button>)."
+>
+  Encuentra y corrige los 3 problemas de semántica y accesibilidad en este fragmento:
+
+  ```html
+  <div class="header">
+    <div onclick="irInicio()">Cafetería Ejemplo A</div>
+    <a onclick="abrirCarrito()">Ver pedido (2)</a>
+    <img src="/cafe.webp">
+  </div>
+  ```
+<div slot="solucion">
+
+1. Cambiar `<div class="header">` por `<header>` y envolver la navegación en `<nav>`.
+2. Ir al inicio es navegación → `<a href="/">Cafetería Ejemplo A</a>`. Abrir un panel en la misma página es una acción → `<button type="button">Ver pedido (2)</button>` (sin `onclick` en línea).
+3. Agregar atributo `alt` descriptivo a la imagen (`alt="Taza de café americano de Cafetería Ejemplo A"`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Maquetación celular primero con media query ascendente"
+  pista="En mobile-first, el estilo base (sin @media) es 1 columna y las columnas extra se agregan con min-width."
+>
+  Escribe el CSS mínimo para que `.rejilla-menu` muestre `1` columna desde `320 px`, `2` columnas desde `40rem` (`640 px`) y `3` columnas desde `64rem` (`1024 px`) con separación de `1rem`.
+<div slot="solucion">
+
+```css
+.rejilla-menu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 40rem) {
+  .rejilla-menu { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 64rem) {
+  .rejilla-menu { grid-template-columns: repeat(3, 1fr); }
+}
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Verificar contraste WCAG AA en modo claro y oscuro"
+  pista="Aplica (L_claro + 0.05) / (L_oscuro + 0.05) y compara contra 4.5 para texto normal."
+>
+  El texto de precios de Cafetería Ejemplo A usa en modo oscuro un color crema con luminancia `L1 = 0.55` sobre fondo marrón oscuro `L2 = 0.04`. Calcula la relación de contraste y determina si aprueba WCAG AA (`4.5:1`) y AAA (`7.0:1`).
+<div slot="solucion">
+
+- Contraste: `(0.55 + 0.05) / (0.04 + 0.05) = 0.60 / 0.09 = 6.67:1`.
+- **Aprueba WCAG AA** (`6.67 ≥ 4.5`), pero queda ligeramente por debajo de AAA (`7.0:1`).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Usa el `<EditorWeb />` de esta lección (o crea `menu.html` en tu computadora) para maquetar el menú inicial de **Cafetería Ejemplo A** con 3 bebidas (`Americano $45`, `Capuchino $58`, `Té chai $55`).
+2. Aplica `box-sizing: border-box`, una rejilla *mobile-first* de 1 columna a 3 columnas y un estilo `:focus-visible` de alto contraste.
+3. Abre la vista previa a `320 px` de ancho y recórrela usando únicamente la tecla `Tab`.
+4. **Criterio de comprobación:** no aparece barra de desplazamiento horizontal a `320 px`, los 3 botones muestran anillo de foco visible y el HTML tiene exactamente un `<h1>` y encabezados en orden sin saltos.
+
 ## Pruébalo
 
 <Pregunta
@@ -86,6 +211,70 @@ Prueba editar la tarjeta o la cuadrícula Flexbox en el editor aislado y ejecuta
   ]}
 >
   ¿Cuál es la relación mínima de contraste WCAG AA para texto normal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '310 px en content-box (se desborda 10 px) frente a 280 px exactos en border-box.',
+    '295 px en content-box porque el borde solo se suma del lado derecho.',
+    '280 px en ambos modos porque padding nunca cambia el ancho exterior de un botón.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 280 + 2×12 + 2×3 = 310 px en content-box, mientras border-box conserva exactamente 280 px.',
+    'Tanto padding como border se aplican a ambos lados (izquierdo y derecho), sumando 30 px en total.',
+    'En content-box el padding y el border sí se suman por fuera del width declarado.',
+  ]}
+>
+  Un botón tiene `width: 280px`, `padding: 12px` y `border: 3px` dentro de un contenedor de `300 px`. ¿Cuál es su ancho real en `content-box` frente a `border-box`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Escribir reglas con max-width partiendo de 1440 px y sobreescribiendo todo hacia abajo.',
+    'Fijar width: 320px en todas las tarjetas para que nunca crezcan en pantallas de escritorio.',
+    'Definir 1 columna como estilo base y añadir columnas progresivamente con @media (min-width: ...).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Partir de 1440 px con max-width obliga a deshacer estilos complejos en móvil y suele dejar desbordamientos.',
+    'Un ancho fijo de 320 px desperdicia el espacio de tabletas y escritorio.',
+    'Correcto: mobile-first mantiene CSS más corto y garantiza que pantallas pequeñas funcionen desde la base.',
+  ]}
+>
+  ¿Qué caracteriza a una maquetación **celular primero (*mobile-first*)** limpia?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque los usuarios de lectores de pantalla navegan por niveles de encabezado y saltar niveles rompe la jerarquía del documento.',
+    'Porque el navegador ignora cualquier regla CSS aplicada sobre un h4 cuando no existe un h2 antes.',
+    'Porque HTML5 prohíbe renderizar más de dos encabezados dentro de la misma etiqueta main.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la jerarquía h1 → h2 → h3 comunica la estructura del contenido; el tamaño visual se ajusta con CSS.',
+    'CSS funciona igual en h4; el problema es de accesibilidad y estructura semántica.',
+    'HTML5 permite todos los encabezados necesarios siempre que respeten jerarquía lógica.',
+  ]}
+>
+  ¿Por qué debes evitar pasar directamente de `<h1>` a `<h4>` solo porque el tamaño visual de `<h4>` te parece más adecuado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '6.0:1, por lo que falla WCAG AA para texto normal.',
+    '9.0:1, por lo que aprueba WCAG AAA con amplio margen.',
+    '6.67:1, por lo que aprueba WCAG AA (≥ 4.5:1) aunque no llega a AAA (7.0:1).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El cálculo (0.55 + 0.05) / (0.04 + 0.05) = 0.60 / 0.09 = 6.67:1, que sí supera 4.5:1.',
+    '9.0:1 requeriría una luminancia clara mayor o un fondo más oscuro.',
+    'Correcto: 0.60 / 0.09 = 6.67:1, suficiente para cumplir WCAG AA.',
+  ]}
+>
+  Con luminancia de texto `L1 = 0.55` y fondo `L2 = 0.04`, ¿qué relación de contraste WCAG resulta?
 </Pregunta>
 
 <Tarjetas items={[

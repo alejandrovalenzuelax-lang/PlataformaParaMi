@@ -2,7 +2,7 @@
 titulo: Un framework completo
 ruta: fullstack
 orden: 12
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -29,6 +29,120 @@ Cuando construyes solo con React en el cliente (SPA), el navegador descarga prim
 ## Enrutamiento por archivos y fronteras claras
 
 En un framework completo, la carpeta `src/pages/` define las URLs del sitio (rutas estáticas y rutas dinámicas como `[materia].astro`). Separar qué código corre en el servidor o en compilación (leer colecciones, consultar la base de datos) y qué código corre en el navegador (eventos, estado de interfaz) evita filtrar secretos al cliente y acelera la carga inicial.
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En las **lecciones 1 a 11** construimos por separado el sitio estático, la interfaz React, la base SQL, el backend Node.js y la CI de **Cafetería Ejemplo A**. En esta **lección 12** unificamos el frontend en un **framework completo (Astro + islas de React)** para entregar el menú en HTML estático ultrarrápido y cargar React únicamente en el `<ConstructorPedido client:visible />`; en la **lección 13 (última de fullstack)** lo convertiremos en una **PWA instalable** sin conexión.
+
+## Cuándo NO usar un framework estático con islas y errores comunes
+
+- **Cuándo NO elegir Astro SSG puro:** si tu aplicación es un tablero privado altamente interactivo donde el 95 % de la pantalla cambia en vivo por usuario (como un editor de diseño colaborativo o un CRM completo tras login); ahí una SPA o **Next.js con SSR** encajan mejor.
+- **Error 1 — Hidratar toda la página como una sola isla gigante:** envolver `<header>`, texto y `<ConstructorPedido>` dentro de un único `<App client:load />` anula el beneficio de Astro y vuelve a enviar todo como SPA.
+- **Error 2 — Importar código con secretos de servidor dentro de una isla `.tsx`:** todo lo que importa una isla marcada con `client:*` se empaqueta para el navegador; las credenciales y consultas directas a BD jamás cruzan a la isla.
+- **Error 3 — Olvidar `getStaticPaths()` en rutas dinámicas SSG (`[slug].astro`):** Astro necesita saber en tiempo de compilación qué páginas generar.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Arquitectura híbrida de «Cafetería Ejemplo A» en Astro
+
+```astro
+---
+// Corre SOLO en compilación (0 KB de JS enviados al navegador)
+import Base from '../disenos/Base.astro';
+import { ConstructorPedido } from '../componentes/ConstructorPedido';
+import menu from '../datos/menu.json';
+---
+<Base titulo="Menú · Cafetería Ejemplo A">
+  <h1>Nuestro menú</h1>
+  <p>Café de especialidad tostado cada semana.</p>
+  <!-- Solo esta isla descarga React cuando entra en pantalla -->
+  <ConstructorPedido client:visible menu={menu} />
+</Base>
+```
+
+1. El bloque entre `---` corre en build y genera HTML puro para `<h1>` y `<p>`.
+2. `ConstructorPedido` recibe `menu` (JSON serializable) y solo se hidrata cuando el visitante llega a él (`client:visible`).
+
+### Ejemplo 2: Comparar peso inicial de JS: SPA clásica vs. Astro con islas
+
+1. **SPA clásica en React:** bundle inicial `~140 KB` gzip (router + React + toda la app) antes de pintar el primer título.
+2. **Astro SSG + isla `client:visible`:** HTML + CSS inicial = **`0 KB` de JS bloqueante** para leer el menú y horarios; solo si el visitante interactúa con el calculador de pedido se descarga la isla (`~45 KB` gzip).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir SSG, SSR o Islas para tres pantallas de Cafetería Ejemplo A"
+  pista="Público que cambia poco = SSG; público con widget puntual = Islas; privado por usuario en vivo = SSR."
+>
+  Asigna `SSG puro`, `SSG + Isla` o `SSR autenticado` a cada página:
+  a) `/horarios-y-ubicacion/` (texto, horarios y mapa estático).
+  b) `/menu/` (lista de bebidas estática + calculador interactivo de pedido).
+  c) `/panel-dueno/pedidos/` (lista privada en vivo de pedidos recibidos hoy).
+<div slot="solucion">
+
+- a) **`SSG puro`** (`0 KB` de JS).
+- b) **`SSG + Isla`** (HTML estático para el catálogo + `<ConstructorPedido client:visible />`).
+- c) **`SSR autenticado`** (o CSR autenticado contra la API protegida de la lección 9).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una isla demasiado grande en Astro"
+  pista="Deja todo el contenido de lectura en .astro y encierra únicamente el componente con estado en la isla React."
+>
+  Un desarrollador metió toda la página `/menu` (encabezado, historia de la cafetería, 30 fotos y el botón de pedido) dentro de `<PaginaMenu client:load />`. Explica por qué eso empeora el rendimiento y cómo refactorizarlo.
+<div slot="solucion">
+
+- **Problema:** serializa e hidrata todo el contenido estático como React al instante (`client:load`), disparando el peso de JS y el tiempo de bloqueo en móvil.
+- **Refactorización:** mover el encabezado, la historia y las fotos al archivo `.astro` estático y dejar únicamente `<ConstructorPedido client:visible menu={menu} />` como isla React pequeña.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Definir getStaticPaths() para páginas de detalle de bebida"
+  pista="Devuelve un arreglo de objetos { params: { slug }, props: { bebida } }."
+>
+  Para la ruta `src/pages/menu/[slug].astro`, escribe la función `getStaticPaths()` que genera una página estática por cada bebida de `menu` (`[{ slug: 'americano', nombre: 'Americano' }, ...]`).
+<div slot="solucion">
+
+```ts
+export function getStaticPaths() {
+  return menu.map((bebida) => ({
+    params: { slug: bebida.slug },
+    props: { bebida },
+  }));
+}
+```
+
+Astro compila `/menu/americano/index.html`, `/menu/capuchino/index.html`, etc., en tiempo de build.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Proteger la frontera servidor vs. cliente en una página Astro"
+  pista="Todo dato que pases como prop a una isla client:* queda escrito en texto plano dentro del HTML."
+>
+  En el frontmatter de `.astro` lees usuarios de la BD (con `id`, `nombre`, `correo`, `hashContrasena`) y pasas `<PerfilUsuario client:load usuario={usuario} />`. ¿Qué riesgo crítico acabas de introducir y cómo lo corriges?
+<div slot="solucion">
+
+- **Riesgo crítico:** Astro serializa toda la prop `usuario` dentro del HTML para hidratar la isla, **exponiendo `hashContrasena` y datos privados** en el código fuente público de la página.
+- **Corrección:** proyectar explícitamente solo los campos públicos necesarios antes de pasarlos a la isla: `usuario={{ id: usuario.id, nombre: usuario.nombre }}`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `src/pages/materias/[materia]/index.astro` y `src/pages/ruta/[camino]/[...slug].astro` en este repositorio.
+2. Identifica cómo usan `getStaticPaths()`, cómo separan el código de build del HTML resultante y cómo los interactivos dentro de las lecciones se montan con `client:visible`.
+3. **Criterio de comprobación:** puedes señalar en el repositorio real la frontera exacta entre código de compilación (entre `---`) y código cliente (islas `.tsx`).
 
 <Video youtube="dsTXcSeAZq8" inicio="0:00" fin="2:30" titulo="Astro in 100 Seconds" canal="Fireship (inglés)" />
 
@@ -80,6 +194,70 @@ En un framework completo, la carpeta `src/pages/` define las URLs del sitio (rut
   ]}
 >
   ¿Por qué es importante respetar la frontera entre código de servidor y código de cliente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Todo el objeto —incluidos campos sensibles como hashContrasena— se serializa en el HTML público para hidratar la isla.',
+    'Astro elimina automáticamente cualquier propiedad que contenga la palabra contrasena antes de compilar.',
+    'El navegador cifra automáticamente las props de las islas antes de mostrar el HTML.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: siempre debes proyectar explícitamente solo los campos públicos seguros antes de pasar props a una isla.',
+    'Astro serializa exactamente el objeto que le pasas sin adivinar qué campos son sensibles.',
+    'Las props de hidratación viajan en claro dentro del documento HTML.',
+  ]}
+>
+  Si pasas directamente un registro completo de base de datos (`usuario`) como `prop` desde `.astro` hacia una isla React `client:load`, ¿qué ocurre?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Envolver toda la página completa dentro de una única isla React con client:load.',
+    'Desactivar el renderizado HTML de Astro para que todo se dibuje en el navegador.',
+    'Dejar el contenido estático en .astro y aislar solo el bloque interactivo en una isla con client:visible.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Envolver toda la página convierte el sitio en una SPA pesada y pierde la ventaja de las islas.',
+    'Desactivar HTML estático empeora el LCP y el SEO.',
+    'Correcto: mantiene 0 KB de JS en el contenido de lectura y carga la isla únicamente cuando entra en pantalla.',
+  ]}
+>
+  ¿Qué patrón aprovecha realmente la arquitectura de islas de Astro en la página `/menu/` de Cafetería Ejemplo A?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Una aplicación privada colaborativa en tiempo real donde casi toda la pantalla cambia continuamente por usuario.',
+    'Un catálogo público de bebidas con horarios y un calculador de pedido puntual.',
+    'Una plataforma de documentación técnica y lecciones de lectura larga.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: para apps muy dinámicas y privadas tras login, una SPA o Next.js con SSR suele encajar mejor que SSG puro.',
+    'Un catálogo público con un widget puntual es el caso ideal para Astro + islas.',
+    'Documentación y lecciones educativas brillan con SSG + islas.',
+  ]}
+>
+  ¿En cuál de estos proyectos **NO** conviene elegir SSG puro con islas frente a SSR o una SPA?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En tiempo de ejecución dentro del navegador del cliente cada vez que hace clic en un enlace.',
+    'En la base de datos PostgreSQL como un procedimiento almacenado.',
+    'En tiempo de compilación (build) para declarar qué URLs y props estáticas debe generar una ruta dinámica [slug].astro.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'getStaticPaths() nunca se envía ni corre en el navegador.',
+    'Es una función TypeScript del proceso de build de Astro, no SQL.',
+    'Correcto: genera un HTML estático optimizado por cada slug devuelto.',
+  ]}
+>
+  ¿Cuándo y para qué ejecuta Astro la función `getStaticPaths()` en un sitio estático?
 </Pregunta>
 
 ## Tarjetas para repasar

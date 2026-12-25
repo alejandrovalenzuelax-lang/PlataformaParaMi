@@ -2,7 +2,7 @@
 titulo: Móvil con web
 ruta: fullstack
 orden: 13
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -39,6 +39,136 @@ Diseñar para móvil no es solo «encoger el escritorio»:
 ## ¿PWA o React Native?
 
 Usa una **PWA** cuando tu app es informativa, educativa, de formularios, tableros o gestión y quieres llegar rápido a cualquier teléfono con un enlace. Elige **React Native** (o desarrollo nativo) cuando necesitas acceso profundo a hardware del teléfono (Bluetooth de bajo consumo en segundo plano, NFC avanzado, sensores continuos) o distribución obligatoria en App Store y Google Play.
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+Con esta **lección 13** cerramos la evolución completa de **Cafetería Ejemplo A** (desde HTML semántico en la lección 1 hasta Astro + islas en la lección 12): ahora convertimos el sitio en una **PWA instalable** para que clientes frecuentes abran el menú incluso sin señal en el local o en el transporte, y conectamos con las materias de **Aplicaciones móviles (`FP35`)** y **Lanzamiento (`FA07`)**.
+
+## Estrategias de caché del Service Worker y errores comunes
+
+Elegir la estrategia equivocada en el Service Worker puede dejar a tus usuarios atrapados viendo precios viejos durante meses:
+
+- **Cache-First (caché primero):** ideal para activos estáticos con hash en el nombre (`/_astro/app.a1b2.js`, fuentes, íconos) que nunca cambian bajo la misma URL.
+- **Network-First (red primero con respaldo en caché):** ideal para el menú actualizado o páginas HTML (`/menu/`): si hay señal muestra siempre los precios más recientes; si no hay señal, entrega la última copia guardada.
+- **Stale-While-Revalidate:** responde al instante desde caché mientras actualiza en segundo plano para la siguiente visita.
+
+Errores frecuentes al crear PWAs:
+
+- **Cachear respuestas de API privadas autenticadas en un caché compartido sin limpiar al cerrar sesión:** si otra persona usa el mismo dispositivo después de cerrar sesión, podría ver datos privados en caché.
+- **Olvidar versionar el nombre del caché (`CACHE = 'cafeteria-v2'`) y limpiar cachés viejos en el evento `activate`:** acumula megabytes obsoletos y sirve archivos viejos.
+- **Diseñar solo para Wi-Fi rápido sin probar el modo «Offline» ni «Slow 4G» en DevTools.**
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: `manifest.webmanifest` completo para «Cafetería Ejemplo A»
+
+```json
+{
+  "name": "Cafetería Ejemplo A · Menú y pedidos",
+  "short_name": "Cafetería A",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#2f5d50",
+  "icons": [
+    { "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
+```
+
+Con `display: "standalone"`, al instalarla en Android aparece con su propio icono y sin barra de direcciones del navegador.
+
+### Ejemplo 2: Elegir estrategia de caché por tipo de recurso
+
+| Recurso | Estrategia recomendada | Motivo |
+|---|---|---|
+| `/_astro/estilos.8f3a.css` | **Cache-First** | Inmutable por hash en el nombre |
+| `/menu/` (HTML) y `/api/productos` | **Network-First** | Muestra precios vigentes si hay red; funciona offline si no |
+| `/api/panel-dueno/pedidos` (privado) | **Network-Only** (no cachear en SW) | Datos privados en tiempo real |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asociar cada recurso con su estrategia de caché en el Service Worker"
+  pista="Inmutable con hash = Cache-First; datos frescos con fallback offline = Network-First; privado/sensible = Network-Only."
+>
+  Asigna `Cache-First`, `Network-First` o `Network-Only` a:
+  a) Fuente tipográfica `/fuentes/ibm-plex-sans.woff2`.
+  b) Página del menú diario `/menu/`.
+  c) Endpoint autenticado `POST /api/pedidos` y saldo privado del usuario.
+<div slot="solucion">
+
+- a) **`Cache-First`** (no cambia y ahorra datos móviles).
+- b) **`Network-First`** (prioriza precios vigentes y cae a caché si no hay señal).
+- c) **`Network-Only`** (nunca se cachean escrituras `POST` ni datos privados sensibles en el Service Worker).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Limpiar cachés antiguos en el evento activate del Service Worker"
+  pista="Itera caches.keys() y borra toda clave distinta a CACHE_ACTUAL."
+>
+  Tu Service Worker pasó de `cafeteria-v1` a `cafeteria-v2`. Explica qué ocurre si no borras `cafeteria-v1` en el evento `activate` y escribe el fragmento corto que limpia versiones viejas.
+<div slot="solucion">
+
+- Sin limpieza, el dispositivo acumula cachés obsoletos y puede responder archivos viejos si `caches.match()` encuentra primero la versión anterior.
+
+```js
+const CACHE_ACTUAL = 'cafeteria-v2';
+self.addEventListener('activate', (evento) => {
+  evento.waitUntil(
+    caches.keys().then((claves) =>
+      Promise.all(claves.filter((k) => k !== CACHE_ACTUAL).map((k) => caches.delete(k))),
+    ),
+  );
+});
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Verificar el tamaño mínimo táctil en rem"
+  pista="44 px dividido entre la base de 16 px da 2.75rem."
+>
+  En Cafetería Ejemplo A tienes una barra inferior con `4` botones de navegación en un celular de `360 px` de ancho y `8 px` de espacio entre ellos (`3 × 8 = 24 px`). ¿Cuánto ancho disponible tiene cada botón y qué altura mínima en `rem` debes darles para cumplir `44 × 44 px`?
+<div slot="solucion">
+
+- **Ancho disponible por botón:** `(360 - 24) / 4 = 336 / 4 = 84 px` (cumple sobrado el mínimo de `44 px`).
+- **Altura mínima en `rem`:** `44 / 16 = 2.75rem` (escala también si el usuario aumenta la fuente en Ajustes).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Decidir entre PWA y app nativa para tres proyectos reales"
+  pista="Evalúa acceso a hardware en segundo plano, necesidad de tiendas y costo de mantener varias bases de código."
+>
+  Recomienda **PWA** o **App nativa / React Native** y justifica en 1 línea para cada caso:
+  a) Menú y pedidos locales de Cafetería Ejemplo A.
+  b) App de monitoreo cardíaco continuo conectada a un sensor Bluetooth BLE con la pantalla apagada.
+  c) Plataforma de estudio personal sin conexión como PlataformaParaMi.
+<div slot="solucion">
+
+- a) **PWA:** se abre directo desde un código QR o enlace de WhatsApp sin obligar a descargar nada de tiendas.
+- b) **App nativa / React Native:** exige Bluetooth BLE continuo en segundo plano y permisos de sistema no disponibles en navegadores móviles.
+- c) **PWA:** una sola base web instalable, IndexedDB local y funcionamiento offline a costo cero.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre PlataformaParaMi en Chrome DevTools → pestaña **Application** (Aplicación) → revisa **Manifest** y **Service Workers** (o abre `public/manifest.webmanifest` y `public/sw.js` en el repositorio).
+2. Marca la casilla **Offline** en la pestaña Network/Service Workers y recarga una lección ya visitada para comprobar que sigue funcionando sin red.
+3. Cambia el viewport a `360 × 800 px` y verifica que todos los controles principales miden al menos `44 × 44 px`.
+4. **Criterio de comprobación:** confirmas el manifiesto válido, la carga sin conexión desde Service Worker y las dimensiones táctiles mínimas en pantalla móvil.
 
 <Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30" titulo="Progressive Web Apps in 100 Seconds // Build a PWA from Scratch" canal="Fireship (inglés)" />
 
@@ -90,6 +220,70 @@ Usa una **PWA** cuando tu app es informativa, educativa, de formularios, tablero
   ]}
 >
   ¿En cuál de estos casos tiene más sentido elegir React Native o desarrollo nativo en lugar de una PWA?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Network-First, para entregar siempre los precios más recientes cuando hay señal y usar la copia en caché si no hay conexión.',
+    'Cache-First permanente sin actualización, aunque el cliente vea precios de hace seis meses.',
+    'No usar Service Worker en ninguna página HTML y mostrar siempre el dinosaurio de sin conexión.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: Network-First equilibra frescura de precios con disponibilidad offline.',
+    'Cache-First sin actualización sirve precios obsoletos en páginas HTML dinámicas.',
+    'Dejar sin soporte offline desaprovecha la principal resiliencia de una PWA.',
+  ]}
+>
+  ¿Qué estrategia de Service Worker conviene usar para la página `/menu/` de Cafetería Ejemplo A?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cache-First para guardar en el teléfono todas las compras de otros usuarios que usaron ese navegador.',
+    'Stale-While-Revalidate para ejecutar automáticamente dos veces cada cobro.',
+    'Network-Only, evitando cachear peticiones POST o respuestas privadas sensibles en el Service Worker.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Cachear datos privados en un caché compartido expone información de sesiones previas.',
+    'Revalidar escrituras POST duplicaría pedidos.',
+    'Correcto: las operaciones privadas y escrituras deben ir siempre directo a la red.',
+  ]}
+>
+  ¿Qué política de caché debe aplicar un Service Worker sobre endpoints privados autenticados y peticiones `POST`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Eliminar cachés de versiones anteriores (como cafeteria-v1) para liberar espacio y evitar servir archivos obsoletos.',
+    'Compilar el código TypeScript dentro del teléfono del cliente.',
+    'Descargar todas las fotos de internet que el usuario aún no ha visitado.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: limpiar claves viejas en activate mantiene el almacenamiento limpio y evita conflictos de versiones.',
+    'El Service Worker ejecuta JavaScript ya compilado; no compila TypeScript.',
+    'Precachear recursos masivos no visitados desperdicia los datos móviles del usuario.',
+  ]}
+>
+  ¿Para qué sirve recorrer `caches.keys()` dentro del evento `activate` de un Service Worker?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '40 px de ancho por botón, insuficiente para cumplir el mínimo de 44 px.',
+    '90 px de ancho por botón porque los márgenes no restan espacio en 360 px.',
+    '84 px de ancho por botón ((360 - 24) / 4), cumpliendo con holgura el mínimo táctil de 44 px.',
+  ]}
+  correcta={2}
+  explicacion={[
+    '336 / 4 da 84 px, más del doble del mínimo de 44 px.',
+    'Los 3 espacios de 8 px restan 24 px al ancho total disponible.',
+    'Correcto: (360 - 24) / 4 = 84 px de ancho útil por botón.',
+  ]}
+>
+  En una pantalla móvil de `360 px` colocas `4` botones horizontales con `3` separaciones de `8 px` (`24 px`). ¿Cuánto ancho útil tiene cada botón?
 </Pregunta>
 
 ## Tarjetas para repasar

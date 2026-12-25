@@ -2,7 +2,7 @@
 titulo: "SQL: consultas, JOIN, agregación e índices"
 ruta: fullstack
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -53,6 +53,131 @@ Sin un **índice**, buscar `WHERE cliente_id = 42` obliga a la base de datos a l
 <Cuidado>
   Evita `SELECT *` en producción dentro de APIs: trae columnas que no necesitas, aumenta el tráfico de red y puede exponer accidentalmente campos sensibles (como hashes de contraseña) si alguien agrega columnas nuevas a la tabla.
 </Cuidado>
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 5** armamos el pedido de **Cafetería Ejemplo A** en memoria con React, pero al recargar la página se perdía. En esta **lección 6** escribimos consultas **SQL** reales para consultar ventas, unir clientes con pedidos y detectar bebidas más vendidas; en la **lección 7** diseñaremos el esquema ER y normalizado completo antes de conectarlo a Node.js.
+
+## Cuándo NO forzar SQL complejo y errores comunes
+
+- **Cuándo NO meter toda la lógica de presentación en SQL:** formatear cadenas HTML, monedas localizadas o reglas de interfaz corresponde al frontend/backend, no a consultas SQL gigantes difíciles de depurar.
+- **Error 1 — Usar `WHERE` para filtrar agregaciones (`WHERE SUM(total) > 200`):** falla con error de sintaxis porque `WHERE` corre antes de `GROUP BY`; para filtrar grupos siempre usa **`HAVING`**.
+- **Error 2 — Olvidar `LEFT JOIN` + `COUNT(p.id)` cuando quieres incluir clientes con `0` pedidos:** `INNER JOIN` excluye a los clientes sin pedidos, y `COUNT(*)` sobre un `LEFT JOIN` cuenta `1` en lugar de `0`.
+- **Error 3 — Actualizar o borrar sin `WHERE`:** ejecutar `UPDATE productos SET precio_centavos = 5000;` sin `WHERE id = $1` sobreescribe todo el menú entero; comprueba siempre primero tu filtro con un `SELECT`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Reporte de ventas por cliente en «Cafetería Ejemplo A»
+
+```sql
+SELECT
+  c.nombre,
+  COUNT(p.id) AS num_pedidos,
+  COALESCE(SUM(p.total_centavos), 0) AS total_centavos
+FROM clientes c
+LEFT JOIN pedidos p
+  ON p.cliente_id = c.id AND p.estado = 'pagado'
+GROUP BY c.id, c.nombre
+HAVING COALESCE(SUM(p.total_centavos), 0) >= 10000
+ORDER BY total_centavos DESC
+LIMIT 10;
+```
+
+1. `LEFT JOIN` con `p.estado = 'pagado'` dentro del `ON` conserva el conteo exacto de pedidos pagados por cliente.
+2. `HAVING` filtra únicamente clientes con al menos `$100.00 MXN` (`10 000` centavos) acumulados.
+
+### Ejemplo 2: Costo real de `Seq Scan` frente a índice B-Tree
+
+En una tabla `pedidos` con `200 000` filas (`2 000` páginas de disco de `100` filas):
+1. **Sin índice (`Seq Scan`):** lee las **`2 000` páginas** completas para localizar los `4` pedidos del cliente `42`.
+2. **Con índice B-Tree en `cliente_id` (altura `3`):** recorre `3` niveles del árbol + `4` páginas de datos = **`7` páginas** (**`~286×`** menos lecturas de disco).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Escribir una consulta con filtro, ordenamiento y límite"
+  pista="Recuerda el orden de escritura: SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT."
+>
+  De la tabla `productos(id, nombre, categoria, precio_centavos, disponible)` de Cafetería Ejemplo A, escribe el `SELECT` que devuelva solo `nombre` y `precio_centavos` de las `3` bebidas disponibles más baratas de la categoría `'caliente'`.
+<div slot="solucion">
+
+```sql
+SELECT nombre, precio_centavos
+FROM productos
+WHERE disponible = TRUE AND categoria = 'caliente'
+ORDER BY precio_centavos ASC
+LIMIT 3;
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir el error WHERE vs. HAVING en un reporte"
+  pista="WHERE filtra filas individuales (estado = 'pagado'); HAVING filtra el resumen del grupo (COUNT >= 3)."
+>
+  Esta consulta falla al ejecutarse. Corrige la cláusula errónea:
+
+  ```sql
+  SELECT cliente_id, COUNT(*) AS pedidos
+  FROM pedidos
+  WHERE estado = 'pagado' AND COUNT(*) >= 3
+  GROUP BY cliente_id;
+  ```
+<div slot="solucion">
+
+```sql
+SELECT cliente_id, COUNT(*) AS pedidos
+FROM pedidos
+WHERE estado = 'pagado'
+GROUP BY cliente_id
+HAVING COUNT(*) >= 3;
+```
+
+`COUNT(*)` solo existe después de `GROUP BY`, por lo que pertenece a `HAVING`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evitar el bug de COUNT(*) con LEFT JOIN"
+  pista="Si un cliente no tiene pedidos, p.id es NULL en la fila resultante del LEFT JOIN."
+>
+  Tienes `clientes` (Ana con 2 pedidos, Diego con 0 pedidos) y `pedidos`. Si usas `LEFT JOIN` y `COUNT(*)`, devuelve `Diego: 1`. Explica por qué y escribe la expresión correcta para obtener `Diego: 0`.
+<div slot="solucion">
+
+- `LEFT JOIN` siempre emite al menos `1` fila por cada cliente (rellenando las columnas de `pedidos` con `NULL`), y `COUNT(*)` cuenta filas completas sin ignorar `NULL`.
+- **Corrección:** usar **`COUNT(p.id)`**, que ignora `NULL` y devuelve **`Diego: 0`** y **`Ana: 2`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Elegir el índice compuesto correcto para el panel del dueño"
+  pista="Aplica la regla del prefijo izquierdo: la columna filtrada por igualdad va primero y la columna de rango/ordenamiento va después."
+>
+  El panel del dueño de Cafetería Ejemplo A ejecuta cada minuto: `SELECT id, total_centavos FROM pedidos WHERE estado = 'pendiente' ORDER BY creado_en DESC LIMIT 20;`. ¿Qué índice compuesto acelera tanto el `WHERE` como el `ORDER BY` sin ordenar en memoria?
+<div slot="solucion">
+
+```sql
+CREATE INDEX idx_pedidos_estado_creado
+ON pedidos (estado, creado_en DESC);
+```
+
+Primero filtra por igualdad (`estado = 'pendiente'`) y ya entrega las filas ordenadas por `creado_en DESC`, permitiendo detenerse al leer solo las primeras `20`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Usa el interactivo `<ConsultasSql />` de esta lección sobre los datos de *«Café de ejemplo A»*.
+2. Ejecuta tres consultas propias: (a) todos los pedidos con `INNER JOIN` a `clientes`, (b) total gastado por cliente con `GROUP BY` y `SUM`, y (c) filtra solo los clientes con más de `1` pedido usando `HAVING`.
+3. **Criterio de comprobación:** tus tres consultas ejecutan sin error de sintaxis y los totales manuales coinciden fila por fila con el resultado de `<ConsultasSql />`.
 
 ## Video de apoyo
 
@@ -106,6 +231,70 @@ Sin un **índice**, buscar `WHERE cliente_id = 42` obliga a la base de datos a l
   ]}
 >
   ¿Qué práctica protege a tu backend contra inyección SQL al ejecutar consultas con parámetros enviados por el usuario?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Mover COUNT(*) >= 3 a una cláusula HAVING después de GROUP BY, dejando estado = "pagado" en WHERE.',
+    'Quitar GROUP BY de la consulta para que WHERE pueda calcular el conteo global.',
+    'Reemplazar COUNT(*) por SELECT * dentro del mismo bloque WHERE.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: WHERE filtra filas individuales antes de agrupar y HAVING filtra grupos ya agregados.',
+    'Sin GROUP BY no obtendrías el conteo agrupado por cada cliente.',
+    'No se puede usar SELECT * dentro de una condición booleana WHERE.',
+  ]}
+>
+  Una consulta con `WHERE estado = 'pagado' AND COUNT(*) >= 3 GROUP BY cliente_id` lanza error de sintaxis. ¿Cómo se corrige?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'COUNT(*) devuelve 0 automáticamente cuando detecta que una tabla está a la derecha de LEFT JOIN.',
+    'COUNT(*) borra las filas donde p.id es NULL antes de mostrar el resultado.',
+    'COUNT(*) cuenta la fila con NULL generada por LEFT JOIN y devuelve 1; COUNT(p.id) ignora NULL y devuelve 0.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'COUNT(*) cuenta filas existentes sin inspeccionar si alguna columna es NULL.',
+    'COUNT nunca borra filas de ninguna tabla.',
+    'Correcto: contar la llave primaria de la tabla derecha entrega exactamente 0 cuando no hay pedidos.',
+  ]}
+>
+  Al listar todos los clientes con `LEFT JOIN pedidos p`, ¿por qué debes usar `COUNT(p.id)` en vez de `COUNT(*)`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'CREATE INDEX ON pedidos (estado, creado_en DESC), colocando primero el filtro de igualdad y luego el ordenamiento.',
+    'CREATE INDEX ON pedidos (creado_en, estado), porque las fechas siempre deben ir antes que cualquier filtro de igualdad.',
+    'Crear un índice separado sobre cada una de las diez columnas de la tabla para acelerar las escrituras.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: igualdad primero (estado) y ordenamiento después (creado_en DESC) evita ordenar en memoria.',
+    'Poner creado_en primero obliga a escanear fechas de otros estados antes de filtrar por estado = "pendiente".',
+    'Crear índices innecesarios ralentiza las escrituras y no optimiza el filtro+ordenamiento combinado.',
+  ]}
+>
+  Para optimizar `WHERE estado = 'pendiente' ORDER BY creado_en DESC LIMIT 20`, ¿qué índice B-Tree compuesto es más eficaz?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Exactamente el mismo número de páginas porque PostgreSQL siempre lee toda la tabla.',
+    'Cero páginas leídas porque un B-Tree guarda la tabla completa dentro del navegador.',
+    'Aproximadamente 286 veces menos páginas leídas (7 frente a 2000 páginas).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Con un filtro selectivo y un índice adecuado, el optimizador usa Index Scan y evita leer toda la tabla.',
+    'Los índices viven en el servidor de base de datos, no en el navegador.',
+    'Correcto: 2000 / 7 ≈ 285.7 veces menos lecturas de disco al localizar el registro por el árbol B.',
+  ]}
+>
+  En una tabla de `2000` páginas de disco, ¿cuánto reduce las lecturas pasar de `Seq Scan` (`2000` páginas) a un `Index Scan` (`7` páginas)?
 </Pregunta>
 
 ## Tarjetas de repaso

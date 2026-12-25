@@ -2,7 +2,7 @@
 titulo: "React: componentes, estado, efectos y formularios"
 ruta: fullstack
 orden: 5
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -73,6 +73,167 @@ Siempre devuelve una función de limpieza cuando registres un escuchador o tempo
   Evita `style={{ ... }}` en React cuando trabajes bajo una política CSP estricta como la de esta plataforma; usa clases CSS ligadas a tokens (`tokens.css`).
 </Cuidado>
 
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 4** publicamos el sitio estático inicial de **Cafetería Ejemplo A**. Ahora el negocio crece y quiere que los clientes filtren bebidas por categoría, armen su pedido interactivo y vean el total en vivo sin recargar la página. En esta **lección 5** construimos esa interfaz con **React + TypeScript**; en la **lección 6 (SQL)** guardaremos esos pedidos de forma persistente en una base de datos relacional.
+
+## Cuándo NO usar React y errores comunes
+
+- **Cuándo NO usar React:** en páginas puramente informativas (como la portada o el aviso de privacidad de Cafetería Ejemplo A) donde no hay estado interactivo; enviar ~40 KB de runtime de React para texto estático solo alenta celulares de gama media.
+- **Error 1 — Duplicar estado derivado (`useState` + `useEffect` para `total`):** cada vez que cambia `lineas`, el componente renderiza dos veces y corre riesgo de mostrar un total viejo por un cuadro; calcula `const total = totalCentavos(lineas)` directo en el render.
+- **Error 2 — Usar `index` como `key` en el carrito de pedidos:** si el cliente borra la primera bebida del pedido, la segunda hereda `key={0}` y puede conservar notas o cantidades de la bebida borrada; usa `key={linea.producto.id}`.
+- **Error 3 — Olvidar elevar el estado (*lifting state up*):** si `ListaMenu` y `ResumenPedido` necesitan ver las mismas `lineas`, el estado debe vivir en su componente padre común (`ConstructorPedido`), no duplicado en cada hijo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Componente tipado `ConstructorPedido` para «Cafetería Ejemplo A»
+
+```tsx
+import { useState } from 'react';
+import type { LineaPedido, ProductoMenu } from './cafeteria-tipos';
+import { totalCentavos } from './cafeteria-tipos';
+
+export function ConstructorPedido({ menu }: { menu: readonly ProductoMenu[] }) {
+  const [lineas, setLineas] = useState<LineaPedido[]>([]);
+  const [categoria, setCategoria] = useState<'todas' | ProductoMenu['categoria']>('todas');
+
+  const visibles = categoria === 'todas' ? menu : menu.filter((p) => p.categoria === categoria);
+  const total = totalCentavos(lineas);
+
+  function agregar(producto: ProductoMenu) {
+    setLineas((prev) => {
+      const existe = prev.find((l) => l.producto.id === producto.id);
+      if (existe) {
+        return prev.map((l) =>
+          l.producto.id === producto.id ? { ...l, cantidad: l.cantidad + 1 } : l,
+        );
+      }
+      return [...prev, { producto, cantidad: 1 }];
+    });
+  }
+
+  return (
+    <section aria-label="Pedido interactivo">
+      <p>Bebidas visibles: {visibles.length} · Total: ${(total / 100).toFixed(2)} MXN</p>
+      {visibles.map((p) => (
+        <button key={p.id} type="button" onClick={() => agregar(p)}>
+          Agregar {p.nombre}
+        </button>
+      ))}
+    </section>
+  );
+}
+```
+
+1. `visibles` y `total` son **estado derivado**: cero `useEffect`, cero desincronización.
+2. `agregar` usa actualización funcional inmutable (`prev.map` / `[...prev, ...]`) y `key={p.id}` estable.
+
+### Ejemplo 2: Limpiar una suscripción `AbortController` al buscar bebidas
+
+```tsx
+useEffect(() => {
+  if (!busqueda.trim()) return;
+  const ctrl = new AbortController();
+  fetch(`/api/productos?q=${encodeURIComponent(busqueda)}`, { signal: ctrl.signal })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then(setResultados)
+    .catch((err) => {
+      if (err.name !== 'AbortError') setError('No se pudo buscar en el menú.');
+    });
+  return () => ctrl.abort();
+}, [busqueda]);
+```
+
+Si el usuario teclea rápido `"am"` y luego `"ame"`, la limpieza aborta la petición vieja para evitar que pise los resultados más recientes.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Escribir el manejador inmutable para quitar una bebida del pedido"
+  pista="Si cantidad > 1, réstale 1 con map(); si cantidad === 1, elimínala con filter()."
+>
+  Completa la función `restarUnidad(productoId: string)` sobre `setLineas` para disminuir en `1` la cantidad de esa bebida y quitar la fila del arreglo si llega a `0`.
+<div slot="solucion">
+
+```tsx
+function restarUnidad(productoId: string) {
+  setLineas((prev) =>
+    prev
+      .map((l) => (l.producto.id === productoId ? { ...l, cantidad: l.cantidad - 1 } : l))
+      .filter((l) => l.cantidad > 0),
+  );
+}
+```
+
+Nunca muta `prev` ni ningún objeto `l` existente.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elevar el estado entre dos componentes hermanos"
+  pista="Cuando dos hermanos necesitan leer o modificar el mismo dato, sube el useState al padre más cercano y pasa props + callbacks."
+>
+  En Cafetería Ejemplo A tienes `<BarraFiltro />` (que elige categoría) y `<ListaBebidas />` (que muestra las bebidas filtradas). Actualmente cada uno tiene su propio `useState('todas')` y al cambiar el filtro la lista no se actualiza. Explica cómo refactorizarlo con *lifting state up*.
+<div slot="solucion">
+
+1. Quitar el `useState` duplicado de ambos hijos y crear un solo `const [categoria, setCategoria] = useState('todas')` en el padre `<MenuInteractivo />`.
+2. Pasar `categoria` y `alCambiarCategoria={setCategoria}` como props a `<BarraFiltro />`.
+3. Pasar las bebidas filtradas (calculadas en el padre) a `<ListaBebidas />`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar un bucle infinito en useEffect"
+  pista="Mira qué ocurre cuando una dependencia del efecto se recrea como objeto nuevo en cada renderizado y el efecto llama a setState."
+>
+  Un componente define `const opciones = { categoria };` en el cuerpo del render y luego `useEffect(() => { fetchMenu(opciones).then(setMenu); }, [opciones]);`. ¿Por qué dispara peticiones infinitas y cómo se corrige?
+<div slot="solucion">
+
+- En cada renderizado, `{ categoria }` crea una **referencia de objeto nueva** (`{} !== {}`), así que React cree que `opciones` cambió, vuelve a correr `useEffect`, llama `setMenu`, re-renderiza y repite infinitamente.
+- **Corrección:** depender directamente del valor primitivo **`[categoria]`** (y construir el objeto dentro del efecto).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Formulario controlado accesible con validación antes de enviar"
+  pista="Conecta <label htmlFor>, value, onChange y muestra el error en un elemento con role='alert'."
+>
+  Escribe el bloque esencial de un formulario controlado en React para capturar el nombre del cliente (`min 2 caracteres`) antes de confirmar el pedido en Cafetería Ejemplo A, mostrando un error accesible si está vacío.
+<div slot="solucion">
+
+```tsx
+const [cliente, setCliente] = useState('');
+const [error, setError] = useState<string | null>(null);
+
+function enviar(e: React.FormEvent) {
+  e.preventDefault();
+  if (cliente.trim().length < 2) {
+    setError('Escribe tu nombre (mínimo 2 caracteres).');
+    return;
+  }
+  setError(null);
+  confirmarPedido(cliente.trim());
+}
+```
+
+El `<input id="nombre-cliente" value={cliente} onChange={(e) => setCliente(e.target.value)} />` lleva su `<label htmlFor="nombre-cliente">` y el error se pinta en `{error && <p role="alert">{error}</p>}`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Crea un componente `ConstructorPedido.tsx` (en un proyecto Vite/Astro local o en el repositorio de prácticas) que importe `totalCentavos` de la lección 3 y permita agregar y restar unidades de 3 bebidas.
+2. Agrega `2` unidades de Americano (`$45`) y `1` de Capuchino (`$58`), comprueba que muestra `$148.00 MXN`, luego resta `1` Americano y verifica `$103.00 MXN`.
+3. **Criterio de comprobación:** cero `useEffect` para calcular totales, cero `style={{...}}`, y todos los botones funcionan con teclado.
+
 ## Videos de apoyo
 
 <Video youtube="Tn6-PIqc4UM" inicio="0:00" fin="2:30" titulo="React in 100 Seconds: componentes, JSX y estado declarativo" canal="Fireship (inglés)" />
@@ -127,6 +288,70 @@ Siempre devuelve una función de limpieza cuando registres un escuchador o tempo
   ]}
 >
   ¿Por qué debes devolver una función de limpieza en `useEffect` cuando suscribes un escuchador de `window` o un `AbortController`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El objeto opciones crea una referencia nueva en cada render, disparando el efecto y setState en bucle infinito.',
+    'React prohíbe pasar cualquier objeto literal dentro de un componente funcional de TypeScript.',
+    'El navegador cachea permanentemente la primera petición y bloquea las siguientes llamadas a fetch.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: {} !== {} en cada render; la solución es listar únicamente el primitivo [categoria] en el arreglo de dependencias.',
+    'Puedes crear objetos literales en un componente, pero no deben ponerse directamente como dependencia de useEffect sin memoizarlos.',
+    'El fallo es un bucle infinito de peticiones hacia el servidor, no un bloqueo de caché.',
+  ]}
+>
+  Si declaras `const opciones = { categoria };` en el render y luego `useEffect(() => { fetchMenu(opciones).then(setMenu); }, [opciones]);`, ¿qué problema ocurre?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Duplicar el estado en ambos hermanos y sincronizarlos usando localStorage cada cien milisegundos.',
+    'Guardar el filtro en una variable global de window para leerla desde cualquier archivo.',
+    'Elevar el estado (lifting state up) al padre común y pasar el valor y el callback por props.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Sincronizar por localStorage con intervalos rompe el modelo reactivo y añade complejidad innecesaria.',
+    'Las variables globales en window no disparan re-renderizados en React.',
+    'Correcto: elevar el estado al ancestro común mantiene una sola fuente de verdad y flujo unidireccional.',
+  ]}
+>
+  Dos componentes hermanos (`<BarraFiltro />` y `<ListaBebidas />`) necesitan compartir la categoría seleccionada. ¿Cuál es el patrón idiomático de React?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En páginas puramente estáticas de lectura sin estado interactivo, donde enviar el runtime de React solo añade peso innecesario.',
+    'En formularios complejos con múltiples filtros dinámicos y carrito de compras interactivo.',
+    'En simuladores educativos con estado en vivo y actualizaciones frecuentes de interfaz.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: para contenido estático basta HTML/CSS (o Astro sin hidratar islas), ahorrando JS al celular.',
+    'Los formularios complejos con filtros y carrito son justamente donde React aporta mayor valor.',
+    'Los simuladores interactivos aprovechan bien el modelo declarativo de React.',
+  ]}
+>
+  ¿En cuál de estos casos **NO** conviene cargar React en el navegador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Hacer prev[indice].cantidad -= 1 y pasar prev directamente a setLineas(prev).',
+    'Usar splice() sobre el arreglo original de lineas para borrar el elemento cuando llega a cero.',
+    'Encadenar prev.map(...) creando copias nuevas del objeto modificado y prev.filter(l => l.cantidad > 0).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Mutar prev[indice].cantidad mantiene la misma referencia y rompe la detección de cambios de React.',
+    'splice() muta el arreglo original en su sitio en lugar de crear una referencia nueva.',
+    'Correcto: map() + filter() mantienen inmutabilidad total y funcionan con la actualización funcional de useState.',
+  ]}
+>
+  ¿Cómo restas `1` unidad a una bebida en `useState<LineaPedido[]>` eliminándola si llega a `0`?
 </Pregunta>
 
 ## Tarjetas de repaso
