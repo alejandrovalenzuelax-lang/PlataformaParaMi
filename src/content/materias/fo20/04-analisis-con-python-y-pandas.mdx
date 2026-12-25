@@ -2,7 +2,7 @@
 titulo: "Análisis con Python: pandas, agregaciones y visualización"
 materia: FO20
 orden: 4
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -51,6 +51,137 @@ Cambia la columna de agrupación, la métrica, el filtro y la función de agrega
 
 <Cuidado>Al calcular tasas derivadas como "habitantes por vivienda" sobre un grupo, no siempre es igual promediar las tasas municipales que dividir la suma total de población entre la suma total de viviendas.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar `groupby` sin revisar nulos
+
+En la **unidad 3** aprendiste a diseñar lotes idempotentes y evitar shuffles innecesarios. Ahora ejecutas el análisis exploratorio y las agregaciones clave en **Python y pandas** sobre datos chicos y reales del INEGI, aplicando las mismas reglas que escalarán a «Comercializadora Ejemplo C».
+
+**Cuándo NO confiar en `groupby` por defecto sin revisar parámetros:** por defecto `df.groupby("col")` **descarta silenciosamente** todas las filas donde `col` es `NaN` (`dropna=True`). Si el `15 %` de tus tickets tiene `sucursal = NaN`, tus totales agrupados no cuadrarán con el gran total de la empresa. Usa `dropna=False` al auditar calidad para hacer visibles los faltantes.
+
+## Ejemplo 1 · Conciliación de concentración poblacional en Aguascalientes (INEGI 2020)
+
+Usando `public/datos/ml/censo-aguascalientes-2020.csv`:
+1. Población total estatal (11 municipios): **`1,425,607`** habitantes.
+2. Los dos municipios más grandes: Aguascalientes (`948,990`) + Jesús María (`129,929`) = **`1,078,919`** habitantes.
+3. Proporción concentrada en esos 2 municipios: `1,078,919 / 1,425,607 = 75.68 %` (`75.7 %`).
+4. En **pandas** verificas tanto conteo como suma y porcentaje de participación:
+
+```python
+import pandas as pd
+
+df = pd.read_csv("public/datos/ml/censo-aguascalientes-2020.csv", dtype={"clave": str})
+df["zona"] = df["poblacion"].apply(lambda p: "metropolitana_top2" if p >= 100000 else "resto")
+resumen = df.groupby("zona", dropna=False).agg(
+    municipios=("municipio", "count"),
+    habitantes=("poblacion", "sum"),
+    viviendas=("viviendas_habitadas", "sum"),
+)
+resumen["pct_pob"] = (resumen["habitantes"] / df["poblacion"].sum() * 100).round(1)
+resumen["hab_por_viv"] = (resumen["habitantes"] / resumen["viviendas"]).round(2)
+print(resumen)
+```
+
+## Ejemplo 2 · Promedio simple vs. tasa agregada real en grupos desiguales
+
+En «Comercializadora Ejemplo C», la Tienda 1 vendió `1,000` tickets por `200,000 MXN` (ticket `200 MXN`) y la Tienda 2 vendió `100` tickets por `50,000 MXN` (ticket `500 MXN`):
+- **Mal (`mean()` de los tickets por tienda):** `(200 + 500) / 2 = 350 MXN`.
+- **Bien (`sum(monto) / sum(tickets)`):** `250,000 / 1,100 = 227.27 MXN`.
+Siempre calcula tasas y razones agregadas dividiendo la **suma del numerador** entre la **suma del denominador**.
+
+## Errores comunes al analizar con `pandas`
+
+- **Olvidar conciliar el gran total después de un `groupby` o `merge`:** si al hacer un `merge` (unión) con una tabla de sucursales que tenía un ID repetido se duplican filas, tus ventas totales saltan artificialmente; verifica siempre `len(antes) == len(despues)` o la suma total.
+- **Usar bucles `for` fila por fila (`iterrows`) sobre millones de filas:** es decenas de veces más lento que operaciones vectorizadas (`df["a"] / df["b"]`).
+- **Presentar porcentajes sin el denominador (`count`):** decir «subió 100 %» cuando pasaste de `1` a `2` pedidos engaña a quien toma decisiones.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Conciliar el gran total después de agrupar"
+  pista="Verifica que la suma de la columna 'habitantes' en la tabla agrupada coincida exactamente con df['poblacion'].sum()."
+>
+  Si un compañero agrupa `censo-aguascalientes-2020.csv` por una columna `region` donde `2` municipios tenían valor `NaN` y usa `df.groupby("region")["poblacion"].sum()`, la suma de su resumen da `1,350,000` en vez de `1,425,607`. ¿Qué causó la pérdida y qué parámetro lo hace visible?
+
+<div slot="solucion">
+
+1. **Causa:** `groupby` usa `dropna=True` por defecto y excluyó en silencio los `2` municipios sin región asignada.
+2. **Corrección:** pasar `dropna=False` (`df.groupby("region", dropna=False)["poblacion"].sum()`) para ver un renglón explícito de `NaN` y conciliar exactamente `1,425,607`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar duplicación silenciosa en un merge de tablas"
+  pista="Compara el número de filas y la suma de ventas antes y después del merge; valida con validate='many_to_one'."
+>
+  Tienes `1,000` tickets (`ventas = 250,000 MXN`) y haces `tickets.merge(tiendas, on="tienda_id", how="left")`, pero en la tabla `tiendas` el `tienda_id = 7` aparece repetido dos veces. ¿Qué le pasa a `len(resultado)` y a `resultado["monto"].sum()`, y qué parámetro de `merge` previene este bug?
+
+<div slot="solucion">
+
+1. Cada ticket de la tienda `7` se **duplica**, inflando falsamente el conteo de filas y la suma total de ventas.
+2. **Prevención:** usar `tickets.merge(tiendas, on="tienda_id", how="left", validate="many_to_one")`, que lanza `MergeError` al instante si `tiendas` tiene claves duplicadas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular participación acumulada (regla 80/20) a mano"
+  pista="Ordena de mayor a menor, divide cada valor entre el total y ve sumando los porcentajes."
+>
+  Cuatro tiendas vendieron en la semana `[500, 300, 150, 50]` miles de MXN (total `1,000`). Calcula el porcentaje individual y el porcentaje acumulado de cada tienda. ¿Cuántas tiendas concentran el `80 %` de la venta?
+
+<div slot="solucion">
+
+1. Tienda 1: `500 / 1,000 = 50 %` (acumulado `50 %`).
+2. Tienda 2: `300 / 1,000 = 30 %` (acumulado **`80 %`**).
+3. Tienda 3: `150 / 1,000 = 15 %` (acumulado `95 %`).
+4. Tienda 4: `50 / 1,000 = 5 %` (acumulado `100 %`).
+5. Las **2 primeras tiendas** (`50 %` de las tiendas) concentran el `80 %` del ingreso.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Reproducir en Python el resumen del interactivo AgrupadorDatos"
+  pista="Crea una columna de rango ('grande' >= 50000, 'pequeno' < 50000), agrupa con agg() y verifica que la suma estatal cuadre."
+>
+  Escribe un script corto en Python con `pandas` que clasifique los 11 municipios de `censo-aguascalientes-2020.csv` en `grande` (`≥ 50,000`) y `pequeno` (`< 50,000`), calcule `count`, `sum` de población y `hab_por_vivienda` ponderado por grupo, y haga `assert` de que la suma de ambos grupos sea `1,425,607`.
+
+<div slot="solucion">
+
+```python
+import pandas as pd
+
+df = pd.read_csv("public/datos/ml/censo-aguascalientes-2020.csv", dtype={"clave": str})
+df["rango"] = df["poblacion"].apply(lambda p: "grande" if p >= 50000 else "pequeno")
+res = df.groupby("rango").agg(
+    n=("municipio", "count"),
+    pob=("poblacion", "sum"),
+    viv=("viviendas_habitadas", "sum"),
+)
+res["hab_viv"] = (res["pob"] / res["viv"]).round(2)
+assert int(res["pob"].sum()) == 1425607
+print(res)
+```
+
+Concilia exacto `1,425,607` habitantes (`6` grandes con `1,308,071` y `5` pequeños con `117,536`).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada con datos chicos (25 minutos)
+
+1. Prueba el interactivo `<AgrupadorDatos />` de esta página cambiando entre `sum`, `mean` y `count`, y observa el código `pandas` equivalente que muestra debajo.
+2. Ejecuta el script del ejercicio reto sobre `public/datos/ml/censo-aguascalientes-2020.csv` y comprueba la razón ponderada `hab_viv` de ambos rangos.
+3. **Cómo comprobar tu resultado:** la aserción `assert int(res["pob"].sum()) == 1425607` debe pasar sin errores y el grupo `grande` debe concentrar `91.8 %` de la población estatal.
+
+## Conexión con la siguiente lección
+
+Ya sabes agrupar, conciliar totales y evitar trampas de promedios con `pandas`. En la **unidad 5 (Casos de negocio)** convertirás estas tablas agrupadas en decisiones concretas de segmentación, recomendación y detección de fraude.
+
 ## Video de apoyo
 
 <Video youtube="vmEHCJofslg" inicio="0:00" fin="15:00"
@@ -76,6 +207,21 @@ Cambia la columna de agrupación, la métrica, el filtro y la función de agrega
 <Pregunta opciones={["sum","count","min"]} correcta={1}
           explicacion={["sum acumula valores numéricos.","count cuenta cuántos registros no nulos pertenecen a cada grupo.","min devuelve el valor más pequeño." ]}>
   ¿Qué agregación usarías para saber cuántos municipios caen en cada rango de población?
+</Pregunta>
+
+<Pregunta opciones={["Para acelerar el merge desactivando la verificación de tipos de columna","Para convertir automáticamente un merge en un gráfico de barras","Para detectar de inmediato claves duplicadas en la tabla de catálogo que inflarían los totales"]} correcta={2}
+          explicacion={["validate no desactiva verificación de tipos; comprueba cardinalidad de llaves.","merge solo une tablas de datos, no genera gráficos.","Correcto: validate='many_to_one' lanza un error explícito si la tabla derecha tiene IDs repetidos." ]}>
+  ¿Para qué sirve pasar `validate="many_to_one"` al unir tickets con una tabla de tiendas en `pandas`?
+</Pregunta>
+
+<Pregunta opciones={["Se agrupan automáticamente dentro del grupo con mayor población","Lanza un error fatal que detiene el script en todos los casos","Se excluyen silenciosamente del resultado salvo que indiques dropna=False"]} correcta={2}
+          explicacion={["No se mezclan con otro grupo; simplemente desaparecen del resumen.","No lanza error; los omite en silencio, lo que puede descuadrar totales.","Correcto: pasar dropna=False hace visibles las filas con grupo nulo para conciliar el gran total." ]}>
+  Por defecto en `pandas`, ¿qué sucede con las filas que tienen `NaN` en la columna usada dentro de `df.groupby("region")`?
+</Pregunta>
+
+<Pregunta opciones={["Iterar fila por fila con iterrows() para dividir cada par de columnas manualmente","Usar operaciones vectorizadas sobre columnas completas y sumar numeradores y denominadores por grupo","Redondear cada fila a cero antes de dividir para ahorrar memoria"]} correcta={1}
+          explicacion={["iterrows() es mucho más lento que el cálculo vectorizado en NumPy/pandas.","Correcto: la vectorización es rápida y dividir sumas agregadas produce la tasa ponderada real.","Redondear a cero destruye toda la información numérica." ]}>
+  ¿Qué enfoque es más rápido y exacto para calcular tasas por grupo en `pandas`?
 </Pregunta>
 
 ## Tarjetas de repaso

@@ -2,7 +2,7 @@
 titulo: "Pagos en modo de prueba y seguridad (PCI DSS)"
 materia: FI39
 orden: 3
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -45,6 +45,126 @@ Al usar una **página de pago hospedada** (como Stripe Checkout) o elementos emb
 
 <Cuidado>Jamás introduzcas números de tarjetas reales en entornos de desarrollo, ni subas llaves de prueba o producción (`sk_test_...`, `sk_live_...`) al repositorio Git.</Cuidado>
 
+## Conexión con la unidad anterior y finanzas del cobro
+
+En la **unidad 2** tu backend calculó el total exacto del pedido de **«Cooperativa Artesanal Ejemplo A»**: `1,790.40 MXN` (`179040` centavos). Ahora envías ese monto (y solo ese monto) a una pasarela en **modo de prueba** para cobrar sin tocar jamás datos de tarjeta.
+
+**Cuándo NO implementar tu propio formulario de tarjetas sin tokenización de pasarela:** nunca en un proyecto escolar, PyME o tienda social. Recibir el número de tarjeta en tu propio servidor multiplica drásticamente el alcance PCI DSS y el riesgo legal y técnico ante cualquier brecha. Usa siempre checkout hospedado o componentes oficiales servidos directamente desde la pasarela.
+
+## Ejemplo 1 · Impacto de la comisión de pasarela en el pedido de `1,790.40 MXN` (tarifa ficticia)
+
+Para planear precios con transparencia, supón una **tarifa ficticia** de pasarela de `3.6 % + 3.00 MXN` por transacción aprobada (consulta siempre las tarifas oficiales vigentes del proveedor real antes de operar):
+1. Monto cobrado al comprador: `1,790.40 MXN`.
+2. Comisión porcentual: `1,790.40 × 0.036 = 64.45 MXN`.
+3. Comisión fija: `3.00 MXN` → comisión total = `64.45 + 3.00 = 67.45 MXN`.
+4. **Monto neto depositado a la cooperativa:** `1,790.40 − 67.45 = 1,722.95 MXN`.
+Incluir la comisión en tu estructura de costos variables evita sorpresas al conciliar depósitos bancarios.
+
+## Ejemplo 2 · Flujo seguro de webhook firmado e idempotente (pseudocódigo Node.js)
+
+```javascript
+// POST /webhooks/pagos (recibe cuerpo crudo rawBody para verificar firma HMAC)
+export async function manejarWebhookPago(rawBody, firmaCabecera) {
+  const evento = verificarFirmaPasarela(rawBody, firmaCabecera, process.env.WEBHOOK_SECRET);
+  if (evento.tipo !== "pago.aprobado") return { ok: true };
+
+  // Idempotencia: guardar evento.id con restricción UNIQUE en base de datos
+  const yaProcesado = await db.eventoExiste(evento.id);
+  if (yaProcesado) return { ok: true, duplicado: true };
+
+  await db.marcarPedidoPagadoYRegistrarEvento(evento.pedidoId, evento.id);
+  return { ok: true };
+}
+```
+
+Si la pasarela reenvía el mismo webhook tres veces por un corte momentáneo de red, `eventoExiste(evento.id)` devuelve `true` y evita duplicar el pedido o enviar dos correos de confirmación.
+
+## Errores comunes al integrar pagos en modo de prueba
+
+- **Parsear el JSON antes de verificar la firma del webhook:** la firma HMAC se calcula sobre los **bytes crudos** de la petición; si un middleware modifica el cuerpo antes de validar, la firma siempre falla (o peor, alguien desactiva la verificación «para que funcione»).
+- **Mezclar llaves de prueba (`test`) con producción (`live`):** separa variables de entorno por ambiente y confirma visualmente que en desarrollo todo apunte al *sandbox*.
+- **Confiar en la redirección a `/gracias`:** un comprador puede cerrar el teléfono justo antes de regresar al sitio (pagó, pero nunca abrió `/gracias`), o un atacante puede escribir `/gracias?pedido=42` en la barra de direcciones sin haber pagado.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar qué puede y qué no puede vivir en el frontend"
+  pista="La llave pública identifica tu tienda en el navegador; la llave secreta y el secreto de webhook jamás salen del servidor."
+>
+  Clasifica cada elemento como **Puede ir al navegador** o **Solo en el servidor (variables de entorno)**:
+  1. Llave secreta de API de prueba de la pasarela.
+  2. Secreto para verificar la firma de webhooks.
+  3. URL pública de redirección de Stripe Checkout generada por tu backend.
+  4. Folio público del pedido del cliente autenticado.
+
+<div slot="solucion">
+
+1. **Solo en el servidor.**
+2. **Solo en el servidor.**
+3. **Puede ir al navegador** (es el enlace temporal al checkout hospedado).
+4. **Puede ir al navegador** (pertenece a la sesión del comprador).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el neto recibido con una tarifa ficticia de pasarela"
+  pista="Aplica primero el porcentaje sobre el total del pedido, suma la tarifa fija y réstalo del total."
+>
+  Con la **tarifa ficticia** de `3.6 % + 3.00 MXN`, un comprador adquiere el pedido del ejercicio anterior de `1,931.40 MXN`. Calcula la comisión total y el neto que recibe la cooperativa (redondeando a 2 decimales).
+
+<div slot="solucion">
+
+1. Comisión porcentual: `1,931.40 × 0.036 = 69.53 MXN`.
+2. Comisión total: `69.53 + 3.00 = 72.53 MXN`.
+3. **Neto depositado:** `1,931.40 − 72.53 = 1,858.87 MXN`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar por qué fallan pedidos pagados cuando no hay webhook"
+  pista="Piensa qué ocurre si el comprador aprueba el cobro en la pasarela y pierde señal antes de volver a tu página /gracias."
+>
+  Una tienda estudiantil marca los pedidos como `"pagado"` dentro de la ruta `GET /gracias?pedido=15`. Menciona dos fallos críticos (uno de seguridad y uno de experiencia del cliente) que causa este diseño.
+
+<div slot="solucion">
+
+1. **Fallo de seguridad:** cualquier persona puede abrir manualmente `/gracias?pedido=15` sin pagar y marcar el pedido como pagado gratis.
+2. **Fallo de experiencia:** si un comprador legítimo paga y cierra la pestaña o pierde señal antes de ser redirigido a `/gracias`, su pago se cobró pero el pedido nunca quedó marcado como pagado. El webhook firmado resuelve ambos problemas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una prueba unitaria de idempotencia de webhook"
+  pista="Envía el mismo evento `evt_test_001` dos veces seguidas a tu manejador y comprueba que el pedido solo se procesa una vez."
+>
+  Describe los pasos de una prueba automatizada en Vitest (sin red ni tarjetas reales) que verifique: (1) un webhook con firma inválida devuelve `401`, (2) un webhook válido marca el pedido como `pagado` y (3) enviar exactamente el mismo `evento.id` por segunda vez responde `200 OK` sin duplicar cambios ni descontar inventario dos veces.
+
+<div slot="solucion">
+
+1. **Caso firma inválida:** llamar al manejador con firma alterada → esperar rechazo `401` y estado del pedido en `"pendiente"`.
+2. **Caso primera entrega válida:** llamar con firma válida y `evento.id = "evt_1"` → esperar `200`, pedido en `"pagado"` y `eventosProcesados` contiene `"evt_1"`.
+3. **Caso reintento duplicado:** repetir exactamente la misma llamada con `"evt_1"` → esperar `200` (`duplicado: true`), sin incrementar contadores ni modificar inventario por segunda vez.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Consulta la documentación oficial de pruebas de tu pasarela (por ejemplo, `https://docs.stripe.com/testing`) y lee cómo funciona su entorno *sandbox* y la verificación de firmas de webhook (sin usar jamás tarjetas reales).
+2. Implementa en un archivo local `webhook_simulado.mjs` la verificación de firma HMAC con `node:crypto` y un `Set` de `eventosProcesados` para simular un reintento duplicado.
+3. **Cómo comprobar tu resultado:** al enviar un evento con firma falsa debe lanzar error, al enviarlo firmado la primera vez debe cambiar el estado del pedido a `"pagado"`, y la segunda vez debe devolver `{ ok: true, duplicado: true }`.
+
+## Conexión con la siguiente lección
+
+Ya procesas pagos en modo de prueba sin tocar tarjetas reales. Pero antes de que un comprador pulse «Pagar», necesita saber quién está detrás, qué haces con su dirección y cómo devolver un producto dañado: ese es el tema de la **unidad 4 (Confianza, privacidad y marco legal)**.
+
 ## Video de apoyo
 
 <Video youtube="1r-F3FIONl8" inicio="0:00" fin="14:00"
@@ -70,6 +190,21 @@ Al usar una **página de pago hospedada** (como Stripe Checkout) o elementos emb
 <Pregunta opciones={["Evitar procesar dos veces el mismo pedido si la pasarela reenvía el mismo webhook","Cifrar el HTML de la portada","Aumentar el precio del envío"]} correcta={0}
           explicacion={["Las pasarelas reintentan webhooks ante fallos de red; la idempotencia asegura no duplicar envíos ni descuentos de inventario.","No se refiere a cifrar HTML.","No modifica tarifas de envío." ]}>
   ¿Para qué sirve la idempotencia al recibir webhooks de pago?
+</Pregunta>
+
+<Pregunta opciones={["Convertir el cuerpo a JSON y reordenar sus llaves antes de calcular el HMAC","Desactivar la verificación de firma para evitar errores de formato en producción","Verificar la firma HMAC sobre los bytes crudos recibidos antes de parsear el JSON"]} correcta={2}
+          explicacion={["Alterar espacios o el orden de llaves cambia el hash y rompe la firma criptográfica.","Desactivar la verificación permite que cualquiera envíe webhooks falsos.","Correcto: la firma criptográfica siempre se verifica sobre el payload crudo exacto." ]}>
+  ¿Qué precaución técnica es obligatoria al verificar la firma de un webhook de pago?
+</Pregunta>
+
+<Pregunta opciones={["Subir la llave sk_test_ al repositorio público porque no mueve dinero real","Ocultar la llave secreta en el archivo JavaScript del navegador","Guardar incluso las llaves de prueba únicamente en variables de entorno del servidor"]} correcta={2}
+          explicacion={["Las llaves de prueba filtradas permiten abusar de tu cuenta sandbox y generan alertas de Gitleaks.","Ninguna llave secreta debe llegar jamás al navegador.","Correcto: tratar las llaves de prueba con la misma disciplina que las de producción evita fugas." ]}>
+  ¿Cómo debes resguardar las llaves secretas de prueba (`sk_test_...`) durante el desarrollo?
+</Pregunta>
+
+<Pregunta opciones={["Porque el comprador podría cerrar el navegador antes de volver o un tercero podría visitar /gracias sin pagar","Porque los navegadores bloquean todas las redirecciones después de un pago HTTPS","Porque las pasarelas de pago prohíben mostrar una pantalla de agradecimiento al usuario"]} correcta={0}
+          explicacion={["Correcto: la página /gracias solo es informativa; la confirmación real siempre llega servidor-a-servidor por webhook firmado.","Las redirecciones HTTPS funcionan normalmente, pero no son una garantía de entrega confiable.","Puedes mostrar /gracias al comprador, pero consultando el estado real del pedido en tu base." ]}>
+  ¿Por qué NO debes confiar en la visita del navegador a `/gracias` para marcar un pedido como pagado?
 </Pregunta>
 
 ## Tarjetas de repaso

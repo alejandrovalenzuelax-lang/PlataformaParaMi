@@ -2,7 +2,7 @@
 titulo: "Lanzamiento: plan, página de aterrizaje y primeros usuarios"
 materia: FA07
 orden: 4
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -47,6 +47,113 @@ Al principio conviene hacer cosas que **no escalan**:
 
 Antes de entregar el primer sitio, comprueba: carga rápida en datos móviles, enlaces de teléfono y mapa funcionando, textos sin faltas de ortografía y respaldo del código en un repositorio versionado.
 
+## Conexión con la unidad anterior y cuándo NO invertir en anuncios pagados
+
+En la **unidad 3** validaste tu MVP y definiste el cobro en dos partes (`50 %` anticipo / `50 %` contra entrega). Ahora diseñas el **lanzamiento** de «Sitios Locales Ejemplo A» con una página de aterrizaje clara y un embudo medible de primeros clientes.
+
+**Cuándo NO pagar anuncios en redes o buscadores:** mientras no hayas cerrado al menos tus primeros `5` clientes de forma directa y no sepas cuál es tu tasa de conversión ni tu margen real. Pagar clics hacia una oferta que aún no convierte en persona solo acelera la pérdida de dinero.
+
+## Ejemplo 1 · Embudo mensual numérico de «Sitios Locales Ejemplo A»
+
+Registramos la actividad de nuestro primer mes sobre los `40` negocios de la playa de desembarco:
+1. **Negocios visitados:** `40` (`100 %`).
+2. **Aceptan demo de 5 minutos en celular:** `12` (`12 / 40 = 30.0 %`).
+3. **Cierran pedido con anticipo (`3,500 MXN` total):** `5` (`5 / 12 = 41.7 %` de las demos; `5 / 40 = 12.5 %` de las visitas totales).
+4. **Ingreso mensual generado:** `5 × 3,500 = 17,500 MXN`.
+
+Si al mes siguiente la conversión de visitas a demo baja de `30 %` a `10 %`, sabes de inmediato que el problema está en el **primer acercamiento** (no en el precio ni en la entrega).
+
+## Ejemplo 2 · Plan operativo de 7 días por cada cliente cerrado
+
+- **Día 1:** firma de alcance en 1 página + cobro de `50 %` de anticipo (`1,750 MXN`) + recolección de fotos, horarios y menú.
+- **Días 2–4:** armado sobre plantilla base (HTML semántico, mapa, botón de llamada, optimización móvil `< 150 KB`).
+- **Día 5:** revisión en el celular del cliente y ajustes de texto.
+- **Día 7:** publicación con HTTPS, verificación de enlaces, cobro del `50 %` restante (`1,750 MXN`) y solicitud de 1 referencia a un negocio vecino.
+
+## Errores comunes durante el lanzamiento
+
+- **Creer que el lanzamiento ocurre un solo día:** en servicios y software temprano, lanzar es un proceso continuo de conversaciones, entregas y ajustes semanales.
+- **Dejar el alcance abierto («cambios ilimitados para siempre»):** sin especificar en 1 página qué incluye el paquete (`3,500 MXN`) y cuántas rondas de ajustes trae, un solo cliente puede consumirte todo el mes.
+- **No pedir testimonio ni referencia al entregar un trabajo bien hecho:** el momento de mayor satisfacción del cliente es justo cuando ve su sitio funcionando en su celular.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular las tasas de conversión de un embudo de lanzamiento"
+  pista="Divide cada etapa entre la etapa anterior (y entre el total inicial para la conversión global)."
+>
+  En tu lanzamiento visitas `30` negocios, `9` ven la demo y `3` contratan el servicio. Calcula: (1) tasa visita → demo, (2) tasa demo → cierre y (3) tasa global visita → cierre.
+
+<div slot="solucion">
+
+1. Visita → demo: `9 / 30 = 30.0 %`.
+2. Demo → cierre: `3 / 9 = 33.3 %`.
+3. Global visita → cierre: `3 / 30 = 10.0 %`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar en qué etapa del embudo intervenir primero"
+  pista="Compara el porcentaje de caída entre cada par de pasos; enfócate donde se pierde la mayor proporción de prospectos."
+>
+  Dos compañeros lanzan servicios similares:
+  - **Equipo A:** `50` visitas → `4` demos (`8 %`) → `2` cierres (`50 %` de demos).
+  - **Equipo B:** `50` visitas → `20` demos (`40 %`) → `1` cierre (`5 %` de demos).
+  ¿Qué debe mejorar el Equipo A y qué debe mejorar el Equipo B?
+
+<div slot="solucion">
+
+1. **Equipo A:** cierra muy bien cuando logra enseñar la demo (`50 %`), pero falla al abrir la conversación (`8 %`). Debe mejorar su saludo inicial y horario de visita.
+2. **Equipo B:** consigue muchas demos (`40 %`), pero casi nadie compra (`5 %`). Debe revisar su precio, confianza, demostración o forma de pago.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Definir un alcance claro de entrega en una página"
+  pista="Especifica entregables exactos, rondas de revisión incluidas, plazo y condiciones de pago."
+>
+  Un cliente de «Sitios Locales Ejemplo A» te pide 12 cambios adicionales después de haber aprobado el diseño inicial. Escribe cuatro cláusulas breves que incluirías en tu hoja de acuerdo inicial para evitar desbordamiento de alcance (*scope creep*).
+
+<div slot="solucion">
+
+1. **Entregables incluidos:** sitio de 1 página con horarios, mapa, servicios/precios y botón de contacto.
+2. **Revisiones:** hasta `2` rondas de ajustes de texto/fotos dentro de los 7 días de entrega.
+3. **Pago:** `50 %` (`1,750 MXN`) al iniciar y `50 %` (`1,750 MXN`) al publicar.
+4. **Cambios posteriores:** ajustes nuevos fuera del alcance se cotizan por separado con tarifa clara.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Planear cuántas visitas semanales exige tu meta de ingresos"
+  pista="Trabaja hacia atrás desde la meta de cierres usando tu tasa global de conversión (12.5 %)."
+>
+  Si tu tasa global visita → cierre es `12.5 %` (1 cierre por cada 8 visitas) y quieres lograr `6` cierres el próximo mes (`21,000 MXN` a `3,500 MXN` cada uno), ¿cuántas visitas totales necesitas en el mes y cuántas por semana (4 semanas)?
+
+<div slot="solucion">
+
+1. Visitas totales necesarias: `6 / 0.125 = 48` visitas en el mes.
+2. Visitas por semana: `48 / 4 = 12` visitas semanales (menos de 3 visitas por día laboral).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Redacta en un archivo local `landing-sitios-ejemplo.md` el contenido completo de tu página de aterrizaje en 4 bloques: titular, demo visual, qué incluye con precio transparente (`3,500 MXN`) y un solo CTA.
+2. Crea una tabla de seguimiento de embudo con las columnas `prospecto, fecha_visita, demo, propuesta, cierre, referencia`.
+3. **Cómo comprobar tu resultado:** lee tu página de aterrizaje en voz alta cronometrando el tiempo; debe tomar menos de `60 segundos` y tener exactamente un llamado a la acción principal.
+
+## Conexión con la siguiente lección
+
+Ya tienes un embudo capaz de generar `5` clientes al mes (`17,500 MXN`). Pero facturar `17,500 MXN` no significa ganar `17,500 MXN`: en la **unidad 5 (Finanzas básicas y punto de equilibrio)** cuadrarás costos fijos, costos variables y utilidad neta exacta de «Sitios Locales Ejemplo A».
+
 ## Video de apoyo
 
 <Video youtube="C27RVio2rOs" inicio="10:00" fin="18:00"
@@ -72,6 +179,21 @@ Antes de entregar el primer sitio, comprueba: carga rápida en datos móviles, e
 <Pregunta opciones={["Mostrar una demo real del resultado en el teléfono del prospecto","Mandar un documento técnico de 15 páginas sobre servidores","Prometer funciones que todavía no sabes construir"]} correcta={0}
           explicacion={["Ver el producto funcionando en celular elimina dudas en segundos.","Los detalles de servidor no responden cómo le ayudará al negocio.","Prometer de más destruye la confianza desde el primer cliente."]}>
   ¿Qué reduce más rápido la desconfianza en una visita presencial?
+</Pregunta>
+
+<Pregunta opciones={["Cambiar de inmediato el lenguaje de programación del sitio web","Duplicar la inversión en anuncios pagados antes de analizar el embudo","Revisar el precio, la oferta y la forma de cobro porque el cuello de botella está en el cierre"]} correcta={2}
+          explicacion={["La tecnología interna no explica por qué quienes ven la demo no compran.","Pagar más tráfico hacia un cierre roto multiplica el desperdicio.","Correcto: 40 % de demos muestra interés inicial, así que el freno está en la propuesta comercial o precio." ]}>
+  Tu embudo marca `50` visitas → `20` demos (`40 %`) → `1` cierre (`5 %`). ¿Dónde debes enfocar tu siguiente ajuste?
+</Pregunta>
+
+<Pregunta opciones={["Prometer cambios ilimitados sin costo para cerrar la venta más rápido","No entregar ningún documento de alcance para mantener la relación informal","Acordar por escrito entregables, rondas de revisión, plazo de 7 días y pago 50/50"]} correcta={2}
+          explicacion={["Cambios ilimitados destruyen tu margen y bloquean tu capacidad para atender nuevos clientes.","Sin acuerdo claro surgen malentendidos sobre qué estaba incluido.","Correcto: un acuerdo breve de 1 página previene el desbordamiento de alcance (scope creep)." ]}>
+  ¿Qué práctica protege tu tiempo y la relación con el cliente después de cerrar la venta?
+</Pregunta>
+
+<Pregunta opciones={["Al empezar a programar antes de que el cliente haya visto el resultado","Justo al entregar el sitio funcionando y ver la satisfacción del cliente","Un año después cuando el cliente ya olvidó quién construyó su página"]} correcta={1}
+          explicacion={["Antes de entregar valor no existe confianza suficiente para recomendar.","Correcto: pedir una referencia en el pico de satisfacción convierte clientes felices en tu mejor canal." ,"Esperar un año desperdicia el impulso inicial del lanzamiento." ]}>
+  ¿Cuál es el mejor momento para pedir un testimonio o una referencia a un negocio vecino?
 </Pregunta>
 
 ## Tarjetas de repaso

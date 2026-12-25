@@ -2,7 +2,7 @@
 titulo: "Confianza y marco legal: privacidad, términos y consumidor"
 materia: FI39
 orden: 4
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -34,6 +34,106 @@ Nadie compra en una tienda que oculta quién está detrás, cuánto cuesta el en
 
 <Cuidado>Esta lección es una guía técnica y educativa, no asesoría jurídica formal: antes de abrir una tienda real con cobros reales, revisa los documentos con la organización y asesoría legal correspondiente.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO recabar datos extra
+
+En la **unidad 3** protegiste los datos de pago delegándolos a la pasarela. Aquí proteges los **datos personales de envío** y la **confianza del comprador** de «Cooperativa Artesanal Ejemplo A» mediante transparencia antes de confirmar la compra.
+
+**Cuándo NO pedir creación de cuenta obligatoria:** en una tienda social de compras ocasionales, obligar a crear cuenta con contraseña y 10 campos antes de ver el costo de envío dispara el abandono del carrito. Permite compra como invitado pidiendo exclusivamente nombre, medio de contacto y dirección/punto de entrega.
+
+## Ejemplo 1 · Revisión de transparencia en el checkout de «Cooperativa Artesanal Ejemplo A»
+
+Antes del botón «Confirmar pedido», el comprador debe ver sin ambigüedad:
+- Desglose exacto en MXN: subtotal (`1,600.00`), descuento (`-160.00`), IVA (`230.40`), envío (`120.00`) y total final (`1,790.40 MXN`).
+- Tiempo estimado de entrega (por ejemplo, `3 a 5 días hábiles` en zona local) y enlace directo a **Política de cambios y devoluciones**.
+- Enlace visible al **Aviso de privacidad** donde se indica el responsable («Cooperativa Artesanal Ejemplo A»), los 3 datos recabados, la finalidad exclusiva de entregar el pedido y el correo para ejercer derechos ARCO.
+
+## Ejemplo 2 · Auditoría de minimización de datos en un formulario de entrega
+
+Compara dos formularios para vender una bolsa tejida con entrega local:
+- **Excesivo (mal):** nombre, fecha de nacimiento, CURP, teléfono fijo, celular, estado civil, ocupación, domicilio y correo.
+- **Minimizado (bien):** nombre de quien recibe, correo o teléfono para avisar la entrega y dirección/punto de entrega. Todo campo que no sea indispensable para surtir el pedido o facturar si el cliente lo pide sobra y aumenta tu responsabilidad legal.
+
+## Errores comunes de confianza y legalidad en e-commerce
+
+- **Ocultar el costo de envío hasta después de pedir la dirección y el correo:** es una de las causas principales de abandono y genera quejas ante protección al consumidor.
+- **Casillas premarcadas de boletines publicitarios (*dark patterns*):** el consentimiento para recibir publicidad debe ser separado, claro y opcional.
+- **No respetar el tiempo de retención de datos:** conservar indefinidamente domicilios de pedidos de hace 5 años sin necesidad operativa aumenta el impacto de cualquier incidente de seguridad.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar qué campo sobra por minimización de datos"
+  pista="Pregúntate si necesitas ese dato para entregar el paquete o atender un reclamo."
+>
+  Una tienda social de café tostado pide en su formulario: `nombre`, `dirección de entrega`, `teléfono de contacto`, `fecha de nacimiento` y `nombre de la escuela donde estudió`. ¿Cuáles dos campos debes eliminar y por qué?
+
+<div slot="solucion">
+
+1. Eliminar **`fecha de nacimiento`** y **`nombre de la escuela`**: no son necesarios para entregar un paquete de café ni para soporte.
+2. Conservar únicamente nombre, dirección/punto de entrega y contacto de entrega cumple la minimización de datos y aumenta la conversión.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Redactar un resumen claro de política de devoluciones"
+  pista="Responde: plazo para reportar daño, cómo contactar, quién cubre el envío en caso de defecto y cómo se reembolsa."
+>
+  Redacta en 4 viñetas claras la política de cambios y devoluciones para «Cooperativa Artesanal Ejemplo A» cubriendo el caso de una pieza recibida con defecto o daño en el transporte.
+
+<div slot="solucion">
+
+- **Plazo:** hasta `7 días naturales` desde la entrega para reportar piezas dañadas o incorrectas.
+- **Contacto:** escribir al correo oficial de la cooperativa indicando número de folio y foto del paquete.
+- **Costo de cambio:** si el producto llegó dañado o distinto al pedido, la cooperativa cubre el envío de reposición.
+- **Resolución:** reposición sin costo (si hay existencia) o reembolso íntegro al mismo método de pago en un plazo claro (por ejemplo, `5 días hábiles`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar patrones oscuros (dark patterns) en un flujo de compra"
+  pista="Busca cargos ocultos, consentimientos forzados o dificultad intencional para cancelar."
+>
+  Una tienda agrega automáticamente un «seguro de envío de 85 MXN» premarcado en el último paso y premarca «Acepto recibir publicidad diaria» dentro de la misma casilla que los términos de compra. Explica por qué ambos dañan al consumidor y cómo corregirlos.
+
+<div slot="solucion">
+
+1. **Cargo premarcado:** añade costos sorpresa sin consentimiento expreso; cualquier extra opcional debe venir **desmarcado** por defecto.
+2. **Publicidad mezclada con términos:** obliga a aceptar spam para poder comprar; separa una casilla opcional (desmarcada) para promociones y deja visible el enlace a términos y aviso de privacidad.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Esbozar la tabla de finalidades del Aviso de Privacidad"
+  pista="Distingue finalidades primarias (necesarias para cumplir la compra) de finalidades secundarias (opcionales, como promociones)."
+>
+  Elabora una tabla de 2 secciones (**Finalidades primarias** y **Finalidades secundarias opcionales**) para «Cooperativa Artesanal Ejemplo A», indicando los datos exactos usados en cada una y cómo puede una persona ejercer sus derechos ARCO.
+
+<div slot="solucion">
+
+- **Finalidades primarias (necesarias para el pedido):** procesar el pedido, coordinar entrega local y atender garantías/devoluciones. Datos: nombre, dirección/punto de entrega, teléfono o correo.
+- **Finalidades secundarias (opcionales, con casilla aparte):** enviar avisos de ferias y nuevos tejidos. Dato: correo electrónico.
+- **Derechos ARCO:** mediante solicitud al correo oficial de la cooperativa indicando nombre, folio y el derecho que desea ejercer (acceso, rectificación, cancelación u oposición), con respuesta en plazo claro. *(Nota: revisar con asesoría legal antes de operar comercialmente).*
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Crea un borrador educativo `politicas-cooperativa.md` con tres secciones breves: **Aviso de privacidad simplificado**, **Términos de envío y devoluciones** y **Datos de contacto de la organización**.
+2. Pide a un compañero que lea el borrador y encuentre en menos de 30 segundos cuánto cuesta el envío y cómo solicitar un cambio si una pieza llega dañada.
+3. **Cómo comprobar tu resultado:** confirma que tu documento declara explícitamente que es un borrador educativo (no asesoría legal) y coincide exactamente con los datos que pide el formulario del carrito.
+
+## Conexión con la siguiente lección
+
+Ya cerraste la operación técnica, de pagos en prueba y de confianza legal de «Cooperativa Artesanal Ejemplo A». En la **unidad 5 (Entrega, despliegue e impacto)** publicarás la tienda, medirás el embudo sin rastreadores invasivos y documentarás el traspaso operativo a la cooperativa.
+
 ## Video de apoyo
 
 <Video youtube="WlmKwIe9z1Q" inicio="12:00" fin="22:00"
@@ -59,6 +159,21 @@ Nadie compra en una tienda que oculta quién está detrás, cuánto cuesta el en
 <Pregunta opciones={["Pedir solo los datos necesarios para entregar el pedido y atender soporte","Pedir CURP, fecha de nacimiento y ocupación para vender una taza","Guardar copias de identificaciones sin cifrar"]} correcta={0}
           explicacion={["La minimización de datos reduce riesgos legales y protege al comprador.","Pedir datos desproporcionados ahuyenta compradores y aumenta el riesgo ante brechas.","Guardar identificaciones sin necesidad ni cifrado es una mala práctica grave." ]}>
   ¿Cómo se aplica la minimización de datos en el formulario de envío de una tienda?
+</Pregunta>
+
+<Pregunta opciones={["Premarcar un seguro opcional para aumentar el ticket promedio sin avisar","Mezclar la aceptación de publicidad diaria dentro de los términos obligatorios","Mostrar desglosados precios, impuestos y envío desde antes de confirmar y sin casillas premarcadas"]} correcta={2}
+          explicacion={["Los cargos premarcados son patrones oscuros que generan quejas y desconfianza.","El consentimiento publicitario debe ser separado y opcional.","Correcto: transparencia total en costos y opciones voluntarias protege al consumidor y mejora la conversión." ]}>
+  ¿Qué práctica evita patrones oscuros (*dark patterns*) durante el proceso de checkout?
+</Pregunta>
+
+<Pregunta opciones={["Guardar todos los domicilios de compradores para siempre aunque nunca vuelvan a comprar","Publicar en la portada el nombre y teléfono de los últimos diez compradores","Definir un plazo razonable de retención y borrar o anonimizar datos cuando ya no son necesarios"]} correcta={2}
+          explicacion={["Conservar datos personales sin límite agrava cualquier incidente de seguridad futuro.","Publicar datos personales de clientes viola su privacidad.","Correcto: limitar la retención protege a las personas y reduce la responsabilidad de la organización." ]}>
+  Además de minimizar los campos pedidos en el formulario, ¿qué hábito complementa la protección de datos personales?
+</Pregunta>
+
+<Pregunta opciones={["Impedir ver el costo de envío hasta que el visitante cree una contraseña y verifique su teléfono","Ocultar el enlace al aviso de privacidad dentro de una imagen sin texto alternativo","Permitir compra como invitado mostrando desde antes el costo de envío y las políticas claras"]} correcta={2}
+          explicacion={["Forzar registro antes de mostrar costos de envío dispara el abandono del carrito.","Ocultar el aviso de privacidad dificulta el ejercicio de derechos y rompe la accesibilidad.","Correcto: reducir fricción innecesaria y mostrar condiciones claras aumenta confianza y ventas." ]}>
+  ¿Qué mejora simultáneamente la confianza del comprador y la tasa de conversión en una tienda social?
 </Pregunta>
 
 ## Tarjetas de repaso

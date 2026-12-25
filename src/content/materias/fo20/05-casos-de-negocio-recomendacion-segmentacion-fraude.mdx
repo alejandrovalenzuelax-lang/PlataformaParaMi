@@ -2,7 +2,7 @@
 titulo: "Casos de negocio: segmentación, recomendación y detección de fraude"
 materia: FO20
 orden: 5
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -42,6 +42,131 @@ Agrupa los municipios por `Rango de población` o `Nivel de ocupación por vivie
 
 <Cuidado>En detección de fraude, los casos reales suelen ser menos del 1 % del total: un modelo que siempre predice "no fraude" tendría 99 % de exactitud y sería completamente inútil.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar modelos de caja negra
+
+En la **unidad 4** conciliaste totales y descubriste que el `75.7 %` de la población de Aguascalientes vive en 2 municipios. Aquí aplicas esas agrupaciones a los tres casos clásicos de negocio en **«Comercializadora Ejemplo C»**: **segmentación RFM**, **recomendación por coocurrencia** y **reglas auditables de fraude**.
+
+**Cuándo NO desplegar un recomendador complejo de aprendizaje profundo:** cuando tienes pocos cientos de productos o pocos clientes repetitivos. Una tabla sencilla de «comprados juntos con mayor frecuencia» (con un mínimo de soporte) entrega resultados excelentes en minutos, es 100 % explicable y cuesta una fracción en cómputo.
+
+## Ejemplo 1 · Segmentación RFM sencilla para «Comercializadora Ejemplo C»
+
+El modelo **RFM** clasifica clientes con tres métricas fáciles de calcular en `pandas`/SQL:
+- **R (Recencia):** días desde la última compra (menor es mejor).
+- **F (Frecuencia):** número de compras en los últimos 90 días.
+- **M (Monetario):** gasto total en MXN en los últimos 90 días.
+
+| Cliente ficticio | R (días) | F (compras) | M (MXN) | Segmento | Acción de negocio |
+|---|---|---|---|---|---|
+| Cliente 1 | `4` | `9` | `4,200` | **Leal** | Programa de recompensas |
+| Cliente 2 | `65` | `6` | `3,100` | **En riesgo** | Cupón de reactivación |
+| Cliente 3 | `10` | `1` | `280` | **Nuevo** | Bienvenida y segunda compra |
+
+## Ejemplo 2 · Recomendación por confianza (*lift* / coocurrencia) con números chicos
+
+En `1,000` tickets de «Comercializadora Ejemplo C»:
+- `200` tickets incluyen **Café** (`20 %`).
+- `100` tickets incluyen **Café y Galletas juntos**.
+- **Confianza (`P(Galletas | Café)`):** `100 / 200 = 50 %` (la mitad de quienes compran café también llevan galletas).
+Si las galletas aparecen en solo `10 %` de todos los tickets (`100 / 1,000`), el **Lift** es `0.50 / 0.10 = 5.0` —una señal fuerte y 100 % auditable para sugerir galletas junto al café.
+
+## Errores comunes en analítica de casos de negocio
+
+- **Evaluar fraude con exactitud global:** con `0.5 %` de fraude, no hacer nada logra `99.5 %` de exactitud y `0 %` de protección; mide precisión, *recall* y costo económico de falsos positivos (clientes legítimos bloqueados) vs. falsos negativos (fraude perdido).
+- **Recomendar productos agotados o con 1 sola compra casual:** exige siempre un **soporte mínimo** (por ejemplo, al menos `20` coocurrencias) y filtra `inventario > 0`.
+- **Segmentar en 15 grupos cuando el negocio solo puede ejecutar 3 campañas:** crea solo los segmentos que realmente recibirán una acción distinta.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asignar segmento RFM y acción a tres clientes"
+  pista="Alta recencia (muchos días sin volver) + alta frecuencia pasada indica un cliente valioso en riesgo de fuga."
+>
+  Con datos de los últimos 90 días, clasifica como **Leal**, **En riesgo** o **Nuevo**:
+  1. Última compra hace `3` días, `12` compras, `5,800 MXN`.
+  2. Última compra hace `78` días, `8` compras, `4,100 MXN`.
+  3. Última compra hace `5` días, `1` compra, `190 MXN`.
+
+<div slot="solucion">
+
+1. **Leal** (reciente, frecuente y alto gasto).
+2. **En riesgo** (era muy buen cliente, pero lleva 78 días sin volver; prioridad para reactivación).
+3. **Nuevo** (primera compra reciente; objetivo: lograr una segunda compra).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular confianza y lift para una recomendación de carrito"
+  pista="Confianza(A→B) = tickets(A y B) / tickets(A); Lift = Confianza / P(B)."
+>
+  Sobre `500` tickets de una tienda ficticia, `100` incluyen **Cuaderno**, `100` incluyen **Pluma** (`P(Pluma) = 20 %`) y `60` incluyen **ambos**. Calcula la confianza `P(Pluma | Cuaderno)` y el `Lift`. ¿Es una asociación más fuerte que el azar?
+
+<div slot="solucion">
+
+1. Confianza `P(Pluma | Cuaderno) = 60 / 100 = 0.60` (`60 %`).
+2. Probabilidad base `P(Pluma) = 100 / 500 = 0.20` (`20 %`).
+3. `Lift = 0.60 / 0.20 = 3.0`. Al ser `> 1` (`3` veces mayor que el azar), sí es una recomendación sólida.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el costo económico de falsos positivos y falsos negativos en fraude"
+  pista="Multiplica cada tipo de error por su costo unitario para comparar dos reglas de detección."
+>
+  En «Comercializadora Ejemplo C», dejar pasar un fraude (FN) cuesta `1,000 MXN` y bloquear por error a un cliente legítimo (FP) cuesta `100 MXN` en venta perdida y soporte. Compara:
+  - **Regla A:** `2` FN y `15` FP.
+  - **Regla B:** `5` FN y `2` FP.
+  ¿Cuál regla minimiza el costo total?
+
+<div slot="solucion">
+
+1. **Regla A:** `2 × 1,000 + 15 × 100 = 2,000 + 1,500 = 3,500 MXN`.
+2. **Regla B:** `5 × 1,000 + 2 × 100 = 5,000 + 200 = 5,200 MXN`.
+3. La **Regla A** ahorra `1,700 MXN` pese a tener más falsas alarmas porque cada fraude perdido cuesta 10 veces más.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calcular coocurrencias de productos en Python sobre tickets chicos"
+  pista="Cuenta apariciones individuales y pares ordenados por ticket; filtra los pares con soporte mínimo."
+>
+  Escribe un script corto en Python sobre `tickets = [["cafe", "galletas"], ["cafe", "galletas", "leche"], ["cafe", "pan"], ["pan", "leche"]]` que calcule cuántas veces aparece `"cafe"` y la confianza `P(galletas | cafe)`.
+
+<div slot="solucion">
+
+```python
+tickets = [
+    ["cafe", "galletas"],
+    ["cafe", "galletas", "leche"],
+    ["cafe", "pan"],
+    ["pan", "leche"],
+]
+con_cafe = sum(1 for t in tickets if "cafe" in t)
+ambos = sum(1 for t in tickets if "cafe" in t and "galletas" in t)
+print(f"cafe={con_cafe}, ambos={ambos}, confianza={ambos / con_cafe:.2%}")
+```
+
+Devuelve `cafe=3, ambos=2, confianza=66.67%`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada con datos chicos (25 minutos)
+
+1. Usa `<AgrupadorDatos />` arriba para segmentar los 11 municipios de Aguascalientes por `Rango de población` y anota cuántos municipios y qué porcentaje de viviendas habitadas cae en el segmento superior.
+2. Ejecuta el script de coocurrencias del ejercicio reto agregando `4` tickets ficticios más y comprueba cómo cambia la confianza y el *lift*.
+3. **Cómo comprobar tu resultado:** verifica que `Lift > 1` únicamente cuando la probabilidad condicional supera la probabilidad base del producto.
+
+## Conexión con la siguiente lección
+
+Ya sabes convertir datos en segmentación, recomendaciones y reglas de fraude. Pero si esos datos se recolectaron sin control de calidad, exponen identidades personales o arrastran sesgos históricos, el negocio asume riesgos graves: en la **unidad 6 (Gobierno, calidad, privacidad y ética)** cerrarás FO20 blindando todo el ciclo de datos.
+
 ## Video de apoyo
 
 <Video youtube="E91bGT9BjYk" inicio="0:00" fin="4:00"
@@ -67,6 +192,21 @@ Agrupa los municipios por `Rango de población` o `Nivel de ocupación por vivie
 <Pregunta opciones={["Partir de una regla simple auditable como línea base","Desplegar de inmediato una red profunda sin medir resultados","Ocultar cómo se toman las decisiones al equipo de negocio"]} correcta={0}
           explicacion={["Una línea base simple permite medir si un modelo más complejo realmente aporta valor.","Sin línea base no sabes si la complejidad extra compensa.","El negocio necesita entender y auditar las decisiones." ]}>
   ¿Qué conviene construir primero al abordar un caso de recomendación o fraude?
+</Pregunta>
+
+<Pregunta opciones={["Recencia = 1 día, Frecuencia = 1 compra y Monetario = 100 MXN","Cualquier cliente que haya visitado el sitio sin comprar nada","Recencia alta (muchos días sin volver) combinada con alta frecuencia y gasto histórico"]} correcta={2}
+          explicacion={["Ese perfil corresponde a un cliente nuevo, no en riesgo de fuga.","Quien nunca compró es un prospecto, no un cliente en riesgo.","Correcto: un cliente antes frecuente y valioso que lleva meses sin volver es prioridad de reactivación." ]}>
+  En una segmentación **RFM**, ¿qué perfil identifica a un cliente valioso **en riesgo de abandono**?
+</Pregunta>
+
+<Pregunta opciones={["Que ambos productos nunca se compran juntos en el mismo ticket","Que los dos productos aparecen exactamente igual que por puro azar","Que comprar el producto A aumenta 3 veces la probabilidad de comprar B frente al azar"]} correcta={2}
+          explicacion={["Eso correspondería a Lift = 0.","La independencia por azar corresponde a Lift = 1.0.","Correcto: un Lift > 1 mide cuánto supera la coocurrencia a la probabilidad base del producto B." ]}>
+  En un análisis de recomendación de carrito, ¿qué significa obtener `Lift(A → B) = 3.0`?
+</Pregunta>
+
+<Pregunta opciones={["Elegir siempre la regla con mayor exactitud global sin mirar los falsos positivos","Eliminar los límites de soporte mínimo para recomendar productos comprados una sola vez","Evaluar precisión, recall y el costo económico real de cada falso positivo y falso negativo"]} correcta={2}
+          explicacion={["En fraude desbalanceado la exactitud global engaña.","Recomendar con soporte = 1 solo amplifica coincidencias aleatorias.","Correcto: traducir FP y FN a impacto real del negocio guía el umbral óptimo." ]}>
+  ¿Cómo se comparan correctamente dos reglas candidatas de detección de fraude?
 </Pregunta>
 
 ## Tarjetas de repaso

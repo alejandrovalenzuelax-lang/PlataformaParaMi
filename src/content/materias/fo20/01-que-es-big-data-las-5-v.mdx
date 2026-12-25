@@ -2,7 +2,7 @@
 titulo: "Qué es big data: las 5 V"
 materia: FO20
 orden: 1
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -36,6 +36,124 @@ Un archivo CSV con los 11 municipios de Aguascalientes pesa menos de 1 kilobyte 
 
 <Cuidado>Muchos proyectos fallan por usar infraestructura compleja de big data cuando el verdadero cuello de botella era la veracidad: faltaban claves limpias y definiciones claras.</Cuidado>
 
+## Caso hilo conductor de toda la materia: «Comercializadora Ejemplo C»
+
+En las seis unidades de **FO20** seguirás un caso ficticio con números que cuadran de principio a fin: **«Comercializadora Ejemplo C»**, una cadena de `25` tiendas que registra `1,200` tickets por tienda cada día (`30,000` tickets/día) y desea crecer hacia analítica de catálogo, inventario y detección de fraudes, mientras practicas localmente con el CSV chico y real del INEGI (`censo-aguascalientes-2020.csv`).
+
+**Cuándo NO montar infraestructura de big data distribuida:** si tu volumen anual pesa pocos gigabytes (como `2.19 GB` de tickets al año en «Comercializadora Ejemplo C»), una sola computadora moderna con **DuckDB**, **Polars**, **PostgreSQL** o **pandas + Parquet** resuelve las consultas en segundos y sin el costo operativo de administrar un clúster Spark. Escala a distribuido solo cuando una máquina ya no alcance por volumen, velocidad o retención multianual.
+
+## Ejemplo 1 · Calcular el volumen real de datos paso a paso
+
+Antes de comprar servidores, estima los bytes reales de «Comercializadora Ejemplo C»:
+1. **Filas por día:** `25 tiendas × 1,200 tickets/tienda = 30,000` filas/día.
+2. **Filas por año:** `30,000 × 365 = 10,950,000` filas/año.
+3. **Tamaño aproximado en CSV sin comprimir (`200 bytes/fila`):**
+   `10,950,000 × 200 bytes = 2,190,000,000 bytes = 2.19 GB/año`.
+4. **Tamaño estimado en Parquet comprimido (`4×` menor):** `2.19 / 4 ≈ 0.55 GB/año`.
+Aun sumando 5 años (`~2.74 GB` en Parquet), cabe completo en la RAM de una laptop común.
+
+## Ejemplo 2 · Auditar la V de Veracidad antes de analizar
+
+Imagina que en «Comercializadora Ejemplo C» el `3 %` de los tickets de caja tiene `total <= 0` por devoluciones mal etiquetadas y el `2 %` aparece duplicado por reintentos de red. Si calculas ventas anuales sin limpiar:
+- Sobre `30,000` tickets/día, `600` tickets duplicados diarios inflan falsamente los ingresos un `2 %`.
+- Por eso cada pipeline empieza validando esquema, llaves únicas y rangos válidos antes de sumar.
+
+## Errores comunes al hablar de big data
+
+- **Confundir «muchas filas en Excel» con «big data»:** que Excel se trabe con `1,048,576` filas significa que superaste el límite de una hoja de cálculo, no que necesites un clúster de 10 servidores.
+- **Acumular datos sin pregunta de negocio («guarda todo por si acaso»):** dispara costos de almacenamiento y aumenta riesgos legales de privacidad sin generar valor.
+- **Despreciar los datos chicos abiertos para prototipar:** todo flujo analítico debe probarse primero en segundos sobre una muestra chica y verificable (como los 11 municipios del INEGI) antes de correr sobre millones de filas.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasificar cinco situaciones en las 5 V"
+  pista="Volumen = tamaño; Velocidad = latencia/ritmo; Variedad = tipos de formato; Veracidad = calidad; Valor = decisión útil."
+>
+  Asigna la V principal a cada situación:
+  1. Recibir `500` lecturas por segundo de sensores de temperatura en camiones refrigerados.
+  2. Encontrar que `4 %` de las sucursales tienen el código postal vacío o con letras.
+  3. Guardar simultáneamente tickets SQL, fotos de recibos JPG y reseñas en JSON.
+  4. Usar el análisis para reducir mermas de inventario en un `12 %`.
+
+<div slot="solucion">
+
+1. **Velocidad.**
+2. **Veracidad.**
+3. **Variedad.**
+4. **Valor.**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular volumen anual para decidir herramienta local vs. clúster"
+  pista="Multiplica eventos/día × 365 × bytes/evento y divide entre 10^9 para obtener GB decimales."
+>
+  Una app web genera `200,000` eventos JSON por día de `500 bytes` cada uno. Calcula cuántos gigabytes acumula en `1 año` (`365 días`) en texto crudo y cuánto ocuparía comprimido `5×` en Parquet. ¿Necesita un clúster distribuido hoy?
+
+<div slot="solucion">
+
+1. Eventos/año: `200,000 × 365 = 73,000,000` eventos.
+2. Bytes crudos: `73,000,000 × 500 = 36,500,000,000 bytes = 36.5 GB/año`.
+3. En Parquet (`5×` menor): `36.5 / 5 = 7.3 GB/año`.
+4. **Decisión:** `7.3 GB` al año se procesan cómodamente en una sola máquina moderna con DuckDB/Polars/SQLite particionado; aún no justifica el costo de un clúster distribuido.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar por qué falla un análisis de veracidad deficiente"
+  pista="Piensa qué ocurre con el ticket promedio si las devoluciones negativas se promedian junto con las ventas positivas."
+>
+  En una muestra de 5 tickets de caja tienes `[200, 300, 250, -250, 500]`, donde `-250` es una devolución. Calcula el ticket promedio si no filtras devoluciones frente al ticket promedio real de ventas (`> 0`).
+
+<div slot="solucion">
+
+1. Sin filtrar (`5` registros): `(200 + 300 + 250 - 250 + 500) / 5 = 1,000 / 5 = 200 MXN` (subestimado artificialmente).
+2. Solo ventas reales (`4` registros `> 0`): `(200 + 300 + 250 + 500) / 4 = 1,250 / 4 = 312.50 MXN`. Separar ventas de devoluciones evita decisiones equivocadas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Escribir un estimador de volumen y particiones en Python"
+  pista="Crea una función que reciba tiendas, tickets_dia, bytes_fila y factor_parquet y devuelva GB/año en CSV y Parquet."
+>
+  Escribe una función `estimar_volumen(tiendas, tickets_dia, bytes_fila=200, factor_parquet=4)` en Python y comprueba que para «Comercializadora Ejemplo C» (`25`, `1200`) imprime `2.19 GB` en CSV y `0.55 GB` en Parquet.
+
+<div slot="solucion">
+
+```python
+def estimar_volumen(tiendas, tickets_dia, bytes_fila=200, factor_parquet=4):
+    filas_anio = tiendas * tickets_dia * 365
+    gb_csv = (filas_anio * bytes_fila) / 1e9
+    gb_parquet = gb_csv / factor_parquet
+    return filas_anio, gb_csv, gb_parquet
+
+filas, csv_gb, pq_gb = estimar_volumen(25, 1200)
+print(f"filas={filas:,}, CSV={csv_gb:.2f} GB, Parquet={pq_gb:.2f} GB")
+```
+
+Produce `filas=10,950,000, CSV=2.19 GB, Parquet=0.55 GB`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada con datos chicos (20 minutos)
+
+1. Crea `volumen_fo20.py` con la función del ejercicio reto y prueba 3 tamaños de empresa: `5` tiendas, `25` tiendas («Comercializadora Ejemplo C») y `500` tiendas.
+2. Inspecciona el tamaño real en disco de `public/datos/ml/censo-aguascalientes-2020.csv` y verifica en Python cuántas filas y bytes tiene.
+3. **Cómo comprobar tu resultado:** para `500` tiendas a `1,200` tickets/día debes obtener `219,000,000` filas/año (`43.80 GB` CSV / `10.95 GB` Parquet).
+
+## Conexión con la siguiente lección
+
+Ya calculaste el volumen real de «Comercializadora Ejemplo C» (`2.19 GB` CSV vs. `0.55 GB` Parquet). En la **unidad 2 (Almacenamiento, particiones y formatos)** verás cómo particionar ese archivo por año/mes y usar Parquet reduce hasta `320×` los bytes leídos y el costo de consulta.
+
 ## Video de apoyo
 
 <Video youtube="r-uOLxNrNk8" inicio="0:00" fin="12:00"
@@ -61,6 +179,21 @@ Un archivo CSV con los 11 municipios de Aguascalientes pesa menos de 1 kilobyte 
 <Pregunta opciones={["Guardar todos los datos posibles aunque nadie los consulte","Responder una pregunta de negocio concreta con evidencia medible","Usar solo archivos de texto sin comprimir"]} correcta={1}
           explicacion={["Acumular sin propósito eleva costos y riesgos legales.","El valor aparece cuando el análisis guía una decisión concreta.","El formato sin compresión no define el valor del negocio." ]}>
   ¿Qué determina la V de Valor en un proyecto de datos?
+</Pregunta>
+
+<Pregunta opciones={["Porque Excel ya no abre más de un millón de filas y eso obliga a alquilar 20 servidores","Porque cualquier archivo mayor a 10 MB exige cómputo distribuido obligatorio","Porque primero debes calcular el volumen real y solo escalar si rebasa una máquina moderna"]} correcta={2}
+          explicacion={["Superar Excel solo indica que conviene pasar a Python, DuckDB o SQL, no a un clúster.","10 MB caben cientos de veces en la memoria RAM de cualquier computadora portátil.","Correcto: estimar filas y gigabytes evita sobreingeniería costosa cuando bastan herramientas locales." ]}>
+  ¿Qué regla práctica evita montar un clúster de big data innecesario?
+</Pregunta>
+
+<Pregunta opciones={["Más de 500 TB/año imposibles de almacenar en una sola computadora","Menos de 1 KB/año porque los tickets se borran al final del día","Aproximadamente 2.19 GB/año en CSV crudo y ~0.55 GB/año en Parquet comprimido 4×"]} correcta={2}
+          explicacion={["500 TB es más de 200,000 veces el tamaño real de este volumen.","10.95 millones de filas ocupan gigabytes, no 1 KB.","Correcto: 10,950,000 × 200 bytes = 2.19 GB en CSV y 0.55 GB en Parquet." ]}>
+  Para «Comercializadora Ejemplo C» (`10,950,000` filas/año a `200 bytes` por fila), ¿qué orden de magnitud tiene su volumen anual?
+</Pregunta>
+
+<Pregunta opciones={["Separar devoluciones negativas y eliminar duplicados antes de calcular el ticket promedio","Promediar todas las filas crudas sin filtrar porque así se aprovechan más datos","Borrar aleatoriamente la mitad de los tickets para acelerar la lectura"]} correcta={0}
+          explicacion={["Correcto: cuidar la veracidad evita que devoluciones o duplicados distorsionen los indicadores del negocio.","Promediar devoluciones negativas con ventas distorsiona gravemente el ticket promedio.","Borrar datos al azar destruye la validez estadística." ]}>
+  ¿Qué práctica protege la V de Veracidad al calcular el ticket promedio diario de una cadena de tiendas?
 </Pregunta>
 
 ## Tarjetas de repaso

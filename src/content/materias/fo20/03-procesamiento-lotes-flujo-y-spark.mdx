@@ -2,7 +2,7 @@
 titulo: "Procesamiento: lotes, flujo y Apache Spark"
 materia: FO20
 orden: 3
-duracion_min: 25
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -41,6 +41,122 @@ Una idea central de Spark es la **evaluación perezosa (*lazy evaluation*)**:
 
 <Cuidado>En cómputo distribuido, operaciones como `groupBy` o `join` requieren redistribuir datos por la red (*shuffle*), que suele ser la operación más costosa.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar Spark ni streaming
+
+En la **unidad 2** organizaste los tickets de «Comercializadora Ejemplo C» en particiones mensuales de Parquet (`45.6 MB/mes`). Aquí decides **cómo procesarlos**: en **lotes nocturnos (*batch*)** para el tablero de dirección o en **flujo (*streaming*)** para alertas de fraude en caja.
+
+**Cuándo NO usar Apache Spark:** si tu job diario procesa `45 MB` de Parquet, arrancar un clúster Spark tarda más en levantar la JVM y asignar ejecutores que lo que tarda Python o DuckDB en terminar el cálculo completo en `0.3 segundos`. Reserva Spark para decenas o cientos de gigabytes que ya no caben en una sola máquina.
+
+## Ejemplo 1 · Reducir el costo de *shuffle* filtrando antes de agrupar
+
+En un job distribuido sobre `10,950,000` tickets anuales (`2.19 GB` CSV / `547.5 MB` Parquet), quieres sumar ventas por tienda únicamente de la categoría `"perecederos"` (`10 %` de las filas):
+1. **Plan malo (agrupar primero, filtrar después):** envía los `10,950,000` registros por la red en el *shuffle* de `groupBy("tienda", "categoria")` y después descarta el `90 %`.
+2. **Plan bueno (filtrar antes del `groupBy`, *predicate pushdown*):** filtra primero `"perecederos"` localmente en cada partición (quedan `1,095,000` filas, `10×` menos) y solo entonces hace `groupBy("tienda")` con un *shuffle* diez veces más liviano.
+
+## Ejemplo 2 · Ventana de tiempo (*window*) en flujo para detectar anomalías
+
+En el flujo de pagos en vivo de «Comercializadora Ejemplo C», una regla de *streaming* cuenta intentos fallidos por tarjeta/cuenta en una **ventana deslizante de 5 minutos**:
+- Si un mismo cliente registra `≥ 4` intentos rechazados en `5 minutos`, dispara una alerta de revisión inmediata (latencia `< 2 segundos`), sin esperar al cierre nocturno de las 11:59 p. m.
+- Mientras tanto, el reporte mensual de utilidades por sucursal sigue corriendo por **lotes nocturnos** (más barato y reproducible).
+
+## Errores comunes en procesamiento de datos
+
+- **Llamar `.collect()` sobre un DataFrame gigante en Spark:** trae millones de filas al nodo *driver* y tumba el proceso con `OutOfMemoryError`; escribe los resultados agregados a disco o limita con `.show(20)`.
+- **Ignorar la idempotencia en trabajos por lotes:** si el lote nocturno de ayer falló a la mitad y al volver a correrlo hace `INSERT` sin limpiar la partición del día, duplicas las ventas de ayer. Diseña lotes idempotentes que reemplacen limpiamente su partición (`anio/mes/dia`).
+- **Usar procesamiento en flujo «por moda»:** mantener consumidores 24/7, colas de eventos y alertas de retraso cuesta mucho más que un lote programado de 2 minutos cada noche.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir lote (batch) o flujo (streaming) para cuatro procesos"
+  pista="Si una demora de horas no afecta la decisión, usa batch; si actuar tarde cuesta dinero o seguridad en segundos, usa streaming."
+>
+  Elige **lote (*batch*)** o **flujo (*streaming*)** para:
+  1. Detectar 5 intentos fallidos de cobro en 2 minutos sobre la misma cuenta.
+  2. Generar el resumen semanal de ventas por categoría cada lunes a las 7:00 a. m.
+  3. Alertar si un refrigerador de tienda supera `8 °C` durante más de 3 minutos.
+  4. Recalcular el catálogo de municipios del INEGI una vez al año.
+
+<div slot="solucion">
+
+1. **Flujo (*streaming*).**
+2. **Lote (*batch*).**
+3. **Flujo (*streaming*).**
+4. **Lote (*batch*).**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Distinguir transformaciones perezosas de acciones en un pipeline"
+  pista="filter, select y groupBy arman el plan sin ejecutarlo; count, show y write disparan el cálculo real."
+>
+  En esta secuencia estilo PySpark:
+  `df1 = df.filter("monto > 0")`
+  `df2 = df1.select("tienda", "monto")`
+  `df3 = df2.groupBy("tienda").sum("monto")`
+  `df3.write.parquet("oro/ventas_tienda")`
+  Indica cuáles líneas son **transformaciones perezosas** y cuál es la **acción** que dispara el cómputo. ¿Qué optimización hace el planificador antes de leer el disco?
+
+<div slot="solucion">
+
+1. **Transformaciones perezosas:** `filter`, `select` y `groupBy` (las tres primeras líneas).
+2. **Acción:** `df3.write.parquet(...)` (última línea).
+3. **Optimización:** el planificador empuja el filtro (`monto > 0`) y la selección de columnas (`tienda`, `monto`) hacia la lectura inicial de Parquet, evitando cargar columnas y filas innecesarias antes del `groupBy`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Hacer idempotente un proceso nocturno que falló a la mitad"
+  pista="Piensa qué ocurre si vuelves a ejecutar el script de ayer sobre la misma tabla sin borrar ni sobrescribir la partición de ayer."
+>
+  El lote nocturno del `2026-11-15` procesó `12` de las `25` tiendas de «Comercializadora Ejemplo C» y se detuvo por un corte de red. Al reiniciarlo al día siguiente con modo `append`, las primeras `12` tiendas quedaron duplicadas. ¿Cómo rediseñas la escritura para que reejecutar el lote siempre produzca el mismo resultado exacto?
+
+<div slot="solucion">
+
+1. Particionar la salida por `fecha=2026-11-15`.
+2. Escribir los resultados de la fecha en modo **sobrescritura atómica de esa partición** (`overwrite` de la partición del día, nunca `append` ciego).
+3. Así puedes reejecutar cualquier día fallido tantas veces como haga falta sin duplicar jamás un solo registro.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Simular evaluación perezosa con generadores en Python puro"
+  pista="Usa expresiones generadoras `(x for x in ...)` para filtrar y transformar sin cargar toda la lista en memoria, y consume solo al final con sum()."
+>
+  Escribe un fragmento en Python que simule una cadena perezosa de `filter` (monto `> 0`) y `map` (extraer `monto`) sobre una lista de tickets ficticios usando generadores, y muestre que nada se calcula hasta invocar la acción `sum(...)`.
+
+<div slot="solucion">
+
+```python
+tickets = [{"t": "A", "monto": 200}, {"t": "A", "monto": -50}, {"t": "B", "monto": 350}]
+validos = (r for r in tickets if r["monto"] > 0)       # transformación perezosa
+montos = (r["monto"] for r in validos)                 # transformación perezosa
+total = sum(montos)                                    # acción -> 550
+print("Total ventas válidas:", total)
+```
+
+Los generadores procesan un registro a la vez en `O(1)` de memoria extra hasta que `sum()` dispara la evaluación.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada con datos chicos (20 minutos)
+
+1. Crea `lote_idempotente.py` en Python que lea `public/datos/ml/censo-aguascalientes-2020.csv`, filtre `poblacion >= 50000`, calcule la suma total y escriba el resultado en `salida_lote.csv` sobrescribiendo limpiamente en cada ejecución.
+2. Ejecuta el script dos veces seguidas y comprueba que el conteo de filas y la suma total en `salida_lote.csv` son exactamente iguales en ambas corridas (idempotencia comprobada).
+3. **Cómo comprobar tu resultado:** deben aparecer exactamente `6` municipios con `poblacion >= 50000` (Aguascalientes, Asientos, Calvillo, Jesús María, Rincón de Romos y San Francisco de los Romo) sumando `1,308,071` habitantes.
+
+## Conexión con la siguiente lección
+
+Ya dominas cuándo procesar en lotes o en flujo y cómo evitar shuffles y duplicados. En la **unidad 4 (Análisis con Python y pandas)** pasarás a la práctica directa de `groupby`, agregaciones y tasas ponderadas sobre los datos reales del INEGI.
+
 ## Video de apoyo
 
 <Video youtube="r-uOLxNrNk8" inicio="12:00" fin="24:00"
@@ -66,6 +182,21 @@ Una idea central de Spark es la **evaluación perezosa (*lazy evaluation*)**:
 <Pregunta opciones={["Comprimir un archivo local","Redistribuir registros entre nodos por la red al hacer groupBy o join","Borrar columnas vacías"]} correcta={1}
           explicacion={["Comprimir ocurre dentro del nodo.","El shuffle mueve datos por red entre nodos y suele ser el principal cuello de botella.","Eliminar columnas reduce volumen sin exigir redistribución." ]}>
   ¿Por qué el shuffle es costoso en un clúster distribuido como Spark?
+</Pregunta>
+
+<Pregunta opciones={["Agregar siempre en modo append sin revisar si ya existían registros de esa fecha","Eliminar el respaldo del archivo crudo en cuanto termina el primer intento","Sobrescribir de forma atómica únicamente la partición de la fecha procesada"]} correcta={2}
+          explicacion={["Append ciego duplica registros cada vez que se reintenta un lote fallido.","Borrar los datos crudos impide reprocesar ante cualquier error.","Correcto: la sobrescritura por partición garantiza idempotencia al reejecutar lotes." ]}>
+  ¿Cómo garantizas que reejecutar un trabajo por lotes fallido no duplique ventas del día?
+</Pregunta>
+
+<Pregunta opciones={["Agrupar primero todas las filas de los 5 años y filtrar la categoría al final","Llamar collect() sobre todo el dataset antes de aplicar los filtros","Filtrar filas y seleccionar solo las columnas necesarias antes del groupBy"]} correcta={2}
+          explicacion={["Agrupar antes de filtrar mueve millones de filas innecesarias por la red.","collect() trae todo al driver y suele agotar su memoria RAM.","Correcto: reducir filas y columnas antes del shuffle disminuye drásticamente el tráfico de red." ]}>
+  ¿Qué orden de operaciones reduce al mínimo el costo de *shuffle* en una consulta distribuida?
+</Pregunta>
+
+<Pregunta opciones={["Comprime automáticamente el clúster para gastar la mitad de memoria","Guarda el resultado directamente en almacenamiento de objetos Parquet","Trae todos los registros al nodo driver y puede tumbar el proceso por falta de RAM"]} correcta={2}
+          explicacion={["collect() no comprime el clúster; concentra los datos en una sola máquina.","Para escribir a disco se usa write, no collect().","Correcto: en datasets grandes debes agregar o escribir a disco en lugar de recolectar todo en el driver." ]}>
+  ¿Qué riesgo existe al llamar `.collect()` sobre una tabla enorme sin agregar en Apache Spark?
 </Pregunta>
 
 ## Tarjetas de repaso

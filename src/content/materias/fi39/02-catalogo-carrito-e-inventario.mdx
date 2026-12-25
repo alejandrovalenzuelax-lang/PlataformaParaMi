@@ -2,7 +2,7 @@
 titulo: "Comercio electrónico: catálogo, carrito, pedidos e inventario"
 materia: FI39
 orden: 2
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -42,6 +42,140 @@ Explora el catálogo de la *Cooperativa Artesanal de ejemplo A*, prueba el lími
 
 <Cuidado>Guardar el precio unitario solo como referencia al catálogo actual provoca que, si subes el precio de un producto el próximo mes, los pedidos históricos cambien de monto. Congela siempre el precio unitario dentro de las líneas del pedido.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO reservar inventario en el carrito
+
+En la **unidad 1** levantaste el catálogo real de **«Cooperativa Artesanal Ejemplo A»**: Bolsa tejida (`400 MXN`, `12` piezas), Café tostado 500 g (`250 MXN`, `20` piezas) y Camino de mesa (`800 MXN`, `6` piezas). Ahora modelas cómo se calcula un pedido sin errores de redondeo ni sobreventa.
+
+**Cuándo NO descontar inventario al agregar al carrito:** si descuentas existencias apenas alguien pulsa «Agregar al carrito», un visitante que abandona la pestaña (o un bot malicioso) bloquea todas tus piezas artesanales sin comprar nada. El descuento atómico ocurre al **confirmar el pedido** (o con una reserva temporal corta de pocos minutos durante el pago).
+
+## Ejemplo 1 · Cálculo exacto de un pedido en el servidor (en centavos enteros)
+
+Un comprador pide `2` bolsas tejidas (`400 MXN` c/u) y `1` camino de mesa (`800 MXN`), aplicando el cupón `SOCIAL10` (`10 %` de descuento), IVA del `16 %` y regla explícita: *envío gratis si la base con descuento es `≥ 1,500 MXN`; en otro caso `120 MXN`*.
+
+**Cálculo paso a paso:**
+1. **Subtotal:** `2 × 400 + 1 × 800 = 800 + 800 = 1,600.00 MXN`.
+2. **Descuento `SOCIAL10` (`10 %`):** `1,600 × 0.10 = 160.00 MXN`.
+3. **Base gravable tras descuento:** `1,600 − 160 = 1,440.00 MXN`.
+4. **IVA (`16 %` sobre la base):** `1,440 × 0.16 = 230.40 MXN`.
+5. **Envío:** como `1,440 < 1,500`, corresponde envío de `120.00 MXN`.
+6. **Total definitivo calculado por el servidor:** `1,440.00 + 230.40 + 120.00 = 1,790.40 MXN`.
+
+*Nota técnica:* en código de servidor guarda precios en **centavos enteros** (`40000` en vez de `400.00`) para evitar errores binarios de punto flotante (`0.1 + 0.2 = 0.30000000000000004`).
+
+## Ejemplo 2 · Descuento atómico de inventario en SQL para evitar sobreventa
+
+```sql
+BEGIN;
+
+UPDATE productos
+SET inventario = inventario - 2
+WHERE sku = 'BOLSA-01' AND inventario >= 2;
+
+-- Si filas_afectadas === 0, hacer ROLLBACK y avisar "Sin existencias suficientes"
+-- Si filas_afectadas === 1, insertar pedido + lineas_pedido con precio congelado y hacer COMMIT
+COMMIT;
+```
+
+Al exigir `AND inventario >= 2` dentro de la misma sentencia `UPDATE`, aunque dos compradores confirmen en el mismo milisegundo, el motor de base de datos bloquea la fila y garantiza que el inventario jamás caiga por debajo de `0`.
+
+## Errores comunes en lógica de carrito y pedidos
+
+- **Recibir `precio` o `total` desde el JSON del cliente:** cualquier persona puede abrir DevTools y mandar `{ sku: "BOLSA-01", cantidad: 2, total: 1 }`; el backend solo debe aceptar `{ items: [{ sku, cantidad }], cupon }`.
+- **Usar `float` en dinero:** acumular IVA y descuentos con punto flotante produce descuadres de `0.01 MXN` que rompen la conciliación con la pasarela de pago.
+- **No validar cantidades negativas o decimales (`cantidad: -3` o `0.5`):** un comprador que envíe `cantidad: -2` podría restar saldo a su favor si el servidor no valida `entero positivo >= 1`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar un intento de manipulación de carrito en el backend"
+  pista="Revisa qué campos del cuerpo JSON jamás debe creer el servidor y qué validaciones faltan."
+>
+  El navegador envía `POST /api/pedidos` con `{ "items": [{ "sku": "BOLSA-01", "cantidad": -2, "precio": 10 }], "total": 20 }`. Indica los tres fallos que debe rechazar o ignorar tu backend.
+
+<div slot="solucion">
+
+1. **`cantidad: -2`:** rechazar con `400 Bad Request` porque la cantidad debe ser un entero `>= 1`.
+2. **`precio: 10`:** ignorar por completo; el precio oficial (`400 MXN`) se consulta en la base de datos por `sku`.
+3. **`total: 20`:** ignorar; el servidor recalcula subtotal, descuento, IVA y envío desde cero.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Recalcular el pedido si se agrega un café tostado"
+  pista="Al subir la base con descuento por encima de 1,500 MXN, el envío pasa a ser 0 MXN."
+>
+  Al pedido del Ejemplo 1 (`2` bolsas de `400` + `1` camino de `800`) el cliente agrega `1` café tostado de `250 MXN`, manteniendo `SOCIAL10` (`10 %`), IVA `16 %` y envío gratis si base con descuento `≥ 1,500 MXN`. Calcula el nuevo total paso a paso.
+
+<div slot="solucion">
+
+1. Subtotal: `1,600 + 250 = 1,850.00 MXN`.
+2. Descuento `10 %`: `185.00 MXN` → base = `1,665.00 MXN`.
+3. IVA `16 %`: `1,665 × 0.16 = 266.40 MXN`.
+4. Envío: como `1,665 ≥ 1,500`, envío = `0.00 MXN`.
+5. **Nuevo total:** `1,665.00 + 266.40 + 0 = 1,931.40 MXN`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Trazar una condición de carrera en inventario sin transacción"
+  pista="Muestra qué pasa si dos peticiones leen inventario = 1 antes de que cualquiera escriba la resta."
+>
+  Queda `1` camino de mesa (`inventario = 1`). Sin transacción atómica, la Petición A y la Petición B ejecutan `SELECT inventario` al mismo tiempo, ambas ven `1`, y ambas ejecutan `UPDATE inventario = 0` y confirman el pedido. Explica cómo lo corrige `UPDATE ... WHERE inventario >= 1`.
+
+<div slot="solucion">
+
+1. Sin bloqueo atómico, ambos pedidos se confirman y la cooperativa vendió `2` piezas teniendo solo `1`.
+2. Con `UPDATE productos SET inventario = inventario - 1 WHERE sku = 'CAMINO-01' AND inventario >= 1`, la base serializa la escritura: la primera petición modifica `1` fila (`inventario` queda en `0`) y la segunda modifica `0` filas, hace `ROLLBACK` y avisa «Agotado».
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar el calculador de totales en centavos enteros en JavaScript"
+  pista="Multiplica por 100 al trabajar en centavos, usa Math.round() para el descuento e IVA, y valida que cantidad sea entero positivo."
+>
+  Escribe una función `calcularTotalCentavos(items, catalogo, tieneCupon)` en JavaScript que reciba solo `{ sku, cantidad }` y devuelva `{ subtotal, descuento, iva, envio, total }` en centavos exactos, comprobando que el Ejemplo 1 devuelve `179040` centavos (`1,790.40 MXN`).
+
+<div slot="solucion">
+
+```javascript
+function calcularTotalCentavos(items, catalogo, tieneCupon = false) {
+  let subtotal = 0;
+  for (const { sku, cantidad } of items) {
+    if (!Number.isInteger(cantidad) || cantidad < 1) throw new Error("Cantidad inválida");
+    const prod = catalogo[sku];
+    if (!prod) throw new Error("SKU inexistente");
+    subtotal += prod.precioCentavos * cantidad;
+  }
+  const descuento = tieneCupon ? Math.round(subtotal * 0.10) : 0;
+  const base = subtotal - descuento;
+  const iva = Math.round(base * 0.16);
+  const envio = base >= 150000 ? 0 : 12000;
+  return { subtotal, descuento, iva, envio, total: base + iva + envio };
+}
+```
+
+Con `2` bolsas (`40000`) y `1` camino (`80000`) + cupón: `subtotal=160000, descuento=16000, iva=23040, envio=12000, total=179040` centavos exactos.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa el interactivo `<CarritoTienda />` de esta página: agrega artículos hasta alcanzar el límite de inventario, aplica `SOCIAL10` y confirma un pedido simulado.
+2. Ejecuta en Node.js la función `calcularTotalCentavos` del ejercicio reto y prueba los dos escenarios (Ejemplo 1 y Ejercicio intermedio).
+3. **Cómo comprobar tu resultado:** verifica que `<CarritoTienda />` impide superar las existencias y que tu función devuelve exactamente `179040` y `193140` centavos sin decimales sueltos.
+
+## Conexión con la siguiente lección
+
+Ya calculas totales exactos y proteges el inventario en tu servidor. En la **unidad 3 (Pagos en modo de prueba y PCI DSS)** conectarás ese total calculado en el servidor con una pasarela hospedada en **modo de prueba** sin tocar jamás números de tarjeta reales.
+
 ## Video de apoyo
 
 <Video youtube="iYM2zFP3Zn0" inicio="0:00" fin="12:00"
@@ -67,6 +201,21 @@ Explora el catálogo de la *Cooperativa Artesanal de ejemplo A*, prueba el lími
 <Pregunta opciones={["Un código único para identificar cada producto y variante en inventario","El número de tarjeta del cliente","La contraseña del administrador"]} correcta={0}
           explicacion={["SKU (Stock Keeping Unit) identifica sin ambigüedad cada artículo del catálogo.","Jamás se almacena ni relaciona con números de tarjeta.","No es una credencial de acceso." ]}>
   ¿Qué es un SKU en comercio electrónico?
+</Pregunta>
+
+<Pregunta opciones={["Para que el archivo de base de datos ocupe menos columnas que un entero","Porque JavaScript no permite multiplicar números decimales en el servidor","Para evitar errores de redondeo binario de punto flotante al sumar impuestos y descuentos"]} correcta={2}
+          explicacion={["El número de columnas es el mismo; el beneficio es exactitud numérica.","JavaScript sí multiplica flotantes, pero 0.1 + 0.2 produce imprecisiones binarias.","Correcto: operar en centavos enteros mantiene la conciliación exacta peso por peso." ]}>
+  ¿Por qué se recomienda almacenar y calcular precios en **centavos enteros** en el backend de una tienda?
+</Pregunta>
+
+<Pregunta opciones={["Porque el carrito es inmutable y nunca puede editarse después de abrirse","Porque las bases de datos SQL prohíben actualizar inventario desde el carrito","Porque carritos abandonados o bots agotarían el inventario real sin concretar ventas"]} correcta={2}
+          explicacion={["El carrito es precisamente temporal y editable.","SQL permite actualizar en cualquier momento; la razón es operativa y de negocio.","Correcto: descontar inventario al confirmar el pedido (o con reserva muy breve) evita bloqueos falsos." ]}>
+  ¿Por qué NO conviene descontar permanentemente el inventario en cuanto alguien agrega un artículo al carrito?
+</Pregunta>
+
+<Pregunta opciones={["Aceptar cantidades negativas para que funcionen como devoluciones automáticas","Validar que cada cantidad sea un entero positivo ≥ 1 e ignorar precios enviados por el cliente","Confiar en el total calculado por React para ahorrar una consulta SQL"]} correcta={1}
+          explicacion={["Las cantidades negativas permiten al atacante reducir el total a pagar o generar saldos a favor.","Correcto: validar enteros positivos y consultar precios oficiales en DB cierra manipulaciones del carrito.","El código de React corre en el navegador del comprador y puede alterarse libremente." ]}>
+  ¿Qué validación en el backend bloquea los ataques más comunes contra un endpoint `POST /api/pedidos`?
 </Pregunta>
 
 ## Tarjetas de repaso

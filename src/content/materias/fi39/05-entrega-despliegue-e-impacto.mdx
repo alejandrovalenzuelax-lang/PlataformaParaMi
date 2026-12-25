@@ -2,7 +2,7 @@
 titulo: "Entrega: despliegue, analítica respetuosa y medición del impacto"
 materia: FI39
 orden: 5
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -40,6 +40,113 @@ No necesitas rastreadores invasivos de terceros para entender tu tienda. Con mé
 
 <Cuidado>Antes de activar cualquier cambio de modo de prueba a producción con dinero real, la organización responsable debe ser la titular directa de la cuenta bancaria y de la pasarela, nunca una cuenta personal del estudiante.</Cuidado>
 
+## Conexión con la unidad anterior y cierre de «Cooperativa Artesanal Ejemplo A»
+
+En las unidades 1 a 4 diagnosticaste la cooperativa, modelaste el inventario en centavos, integraste pagos en modo de prueba y preparaste políticas transparentes. Aquí publicas la tienda con seguridad y accesibilidad comprobadas y mides si realmente se cumplió la meta de impacto (`+25 %`, `5,000 MXN/mes` adicionales).
+
+**Cuándo NO pasar a producción con dinero real todavía:** si no has completado al menos un simulacro de pedido de punta a punta junto con la cooperativa en modo de prueba, si faltan pruebas de inventario atómico, o si la cuenta de la pasarela y el dominio aún no están registrados formalmente a nombre de la organización.
+
+## Ejemplo 1 · Reporte de cierre del primer mes para «Cooperativa Artesanal Ejemplo A»
+
+Sin instalar ningún rastreador publicitario de terceros, usando solo conteos agregados propios y la tabla de pedidos confirmados:
+- **Embudo comercial:** `400` visitas al catálogo → `48` personas agregaron al carrito (`12.0 %`) → `16` pedidos confirmados (`4.0 %` de conversión global).
+- **Ticket promedio:** `5,600 MXN / 16` pedidos = `350 MXN` en ventas online del mes 1 (superando la meta inicial de `5,000 MXN/mes` en `+12 %` y llevando el total mensual de la cooperativa de `20,000` a `25,600 MXN`, es decir **`+28 %`**).
+- **Calidad operativa:** `0` pedidos cancelados por falta de inventario y `15` de `16` entregas realizadas dentro del plazo prometido (`93.8 %`).
+
+## Ejemplo 2 · Paquete mínimo de traspaso operativo (*handoff*)
+
+Para que la tienda no muera cuando acabe el semestre, entregas una carpeta clara con cuatro elementos:
+1. **Guía de 2 páginas con capturas:** cómo actualizar existencias, pausar un producto agotado y marcar un pedido como entregado desde celular.
+2. **Accesos propios de la organización:** dominio, repositorio, correo de soporte y panel de pasarela (con 2FA activo y al menos dos personas responsables).
+3. **Respaldo y recuperación:** cómo exportar el listado mensual de pedidos en CSV para su contabilidad.
+4. **Sesión práctica grabada o presencial de 30 minutos** donde un integrante de la cooperativa ejecuta un pedido de prueba completo sin que tú toques el teclado.
+
+## Errores comunes al cerrar un proyecto social de e-commerce
+
+- **Hacer el simulacro tú mismo en lugar de dejar operar a la cooperativa:** si tú mueves el mouse todo el tiempo, no descubres qué paso resulta confuso para quien operará la tienda sola la semana siguiente.
+- **No medir rendimiento en datos móviles lentos:** fotos sin comprimir de `4 MB` hacen que la tienda tarde 15 segundos en abrir en el teléfono del comprador.
+- **Confundir «terminé el código» con «entregué el proyecto»:** en FI39 la entrega termina cuando la organización puede operar con autonomía y conoce sus métricas.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular conversión del embudo y cumplimiento de meta de impacto"
+  pista="Divide pedidos entre visitas para conversión global, y (ventas_nuevas - base) / base para porcentaje de crecimiento."
+>
+  En el mes 2, la tienda de la cooperativa recibió `500` visitas, `60` carritos creados y `20` pedidos que sumaron `6,400 MXN` en línea (adicionales a `20,000 MXN` en ferias). Calcula: (1) conversión global visita → pedido, (2) ticket promedio y (3) porcentaje de aumento sobre las ventas base de `20,000 MXN`.
+
+<div slot="solucion">
+
+1. Conversión global: `20 / 500 = 4.0 %` (y `20 / 60 = 33.3 %` de carritos que completan compra).
+2. Ticket promedio: `6,400 / 20 = 320 MXN`.
+3. Crecimiento sobre ventas base: `6,400 / 20,000 = +32.0 %` (supera la meta del `25 %`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar una caída en el embudo sin usar cookies invasivas"
+  pista="Observa en qué transición exacta (visita → carrito o carrito → pedido) se perdió la mayoría de los visitantes."
+>
+  Comparas dos meses:
+  - Mes 1: `400` visitas → `48` carritos (`12 %`) → `16` pedidos (`33 %` de carritos).
+  - Mes 2: `400` visitas → `48` carritos (`12 %`) → `4` pedidos (`8.3 %` de carritos).
+  ¿Qué parte de la tienda se rompió o empeoró en el Mes 2 y qué revisarías primero?
+
+<div slot="solucion">
+
+1. La etapa de catálogo (`12 %` agrega al carrito) sigue intacta; el desplome ocurre entre **carrito y confirmación de pedido** (cayó de `33 %` a `8.3 %`).
+2. Revisar primero: cambios recientes en el costo de envío, fallos del botón de pago en móvil, errores del webhook o formulario de dirección demasiado largo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Verificar el paquete de traspaso antes de cerrar el curso"
+  pista="Asegúrate de cubrir titularidad de cuentas, respaldo de datos, capacitación práctica y plan ante pérdida de acceso."
+>
+  Enumera 4 riesgos que aparecen si entregas la tienda dejando el dominio en tu cuenta personal y capacitando solo a una persona de la cooperativa sin manual escrito.
+
+<div slot="solucion">
+
+1. Si se vence el dominio o cambias de correo, la cooperativa pierde su sitio web.
+2. Si la única persona capacitada se ausenta o sale de la cooperativa, nadie sabe actualizar existencias.
+3. Sin manual escrito, olvidar un paso sencillo detiene las ventas semanas después.
+4. Sin exportación de pedidos, la cooperativa no puede conciliar sus ingresos mensuales.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Armar la lista de verificación de lanzamiento (Go/No-Go) de FI39"
+  pista="Divide en 4 bloques: seguridad/pagos, móvil/accesibilidad, operación/inventario y legal/titularidad."
+>
+  Redacta una lista de verificación **Go/No-Go** de 8 puntos (2 por cada bloque) donde fallar un solo punto bloquea pasar de modo de prueba a producción.
+
+<div slot="solucion">
+
+- **Seguridad y pagos:** (1) HTTPS + CSP activos sin llaves en Git; (2) webhook firmado + idempotente probado en sandbox.
+- **Móvil y accesibilidad:** (3) sin desbordamiento a `320 px` y objetivos táctiles `≥ 44 px`; (4) fotos optimizadas (WebP) y rendimiento móvil `≥ 90`.
+- **Operación e inventario:** (5) descuento atómico probado contra sobreventa; (6) integrante de la cooperativa completó un pedido de prueba sin ayuda.
+- **Legal y titularidad:** (7) aviso de privacidad y política de devoluciones visibles; (8) dominio y cuenta de pasarela registrados a nombre de la cooperativa.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Redacta un reporte breve de entrega `reporte-entrega-fi39.md` con: la lista de verificación Go/No-Go, el esquema de 3 indicadores de impacto social de «Cooperativa Artesanal Ejemplo A» y un manual de 1 página de actualización de inventario.
+2. Revisa que todas las imágenes de tu tienda de práctica pesen menos de `150 KB` cada una.
+3. **Cómo comprobar tu resultado:** verifica que tu reporte no incluya ningún dato real de tarjetas ni llaves secretas y que cualquier persona ajena al código entienda el manual de 1 página.
+
+## Cierre de FI39
+
+Completaste un proyecto de comercio electrónico con sentido social desde el diagnóstico comunitario hasta el traspaso autónomo y la medición de impacto. En **FO20 (Big data para negocios)** darás el siguiente paso analítico: pasar de decenas de pedidos a millones de registros, calculando volúmenes, particiones y costos paso a paso.
+
 ## Video de apoyo
 
 <Video youtube="scEDHsr3APg" inicio="0:00" fin="2:30"
@@ -65,6 +172,21 @@ No necesitas rastreadores invasivos de terceros para entender tu tienda. Con mé
 <Pregunta opciones={["HTTPS, cabeceras seguras, accesibilidad en 320 px y secretos fuera de Git","Solo revisar que se vea bien en la laptop del programador","Subir el archivo .env para que sea fácil de encontrar"]} correcta={0}
           explicacion={["Cubre seguridad, rendimiento y accesibilidad reales para cualquier visitante.","La laptop del programador oculta fallos de móvil y red lenta.","Subir .env expone secretos críticos." ]}>
   ¿Qué combinación forma una buena lista de verificación técnica de entrega?
+</Pregunta>
+
+<Pregunta opciones={["Porque el catálogo tiene fotos demasiado pequeñas en escritorio","Porque el sitio no tiene suficientes rastreadores publicitarios de terceros","Porque el problema está entre el carrito y la confirmación (envío, formulario o fallo de pago)"]} correcta={2}
+          explicacion={["Si el porcentaje de carritos creados no cayó, el catálogo sigue atrayendo compradores.","Agregar rastreadores empeora la velocidad y la privacidad sin arreglar el checkout.","Correcto: aislar la caída entre carrito y pedido apunta directo al flujo de cierre." ]}>
+  Las visitas y carritos creados se mantienen iguales, pero la conversión de carrito a pedido cayó de `33 %` a `8 %`. ¿Qué indica ese patrón?
+</Pregunta>
+
+<Pregunta opciones={["Ejecutar toda la demostración tú mismo para terminar en cinco minutos","Entregar únicamente el enlace al repositorio de GitHub sin manual","Que un integrante de la cooperativa realice un pedido de prueba completo guiado por el manual"]} correcta={2}
+          explicacion={["Si solo operas tú, no descubres qué pasos resultan confusos para la organización.","Un repositorio sin manual ni práctica deja dependiente a la cooperativa.","Correcto: ver a la persona operar por sí misma valida que el traspaso realmente funcionó." ]}>
+  ¿Cuál es la mejor prueba de que el traspaso operativo (*handoff*) a la cooperativa fue exitoso?
+</Pregunta>
+
+<Pregunta opciones={["Activar cobros reales con tu cuenta personal mientras la cooperativa tramita la suya","Ignorar la lista de verificación móvil porque casi nadie compra desde celular","Bloquear el paso a producción hasta cumplir los criterios Go/No-Go de seguridad, operación y titularidad"]} correcta={2}
+          explicacion={["Nunca debe mezclarse dinero de una organización en cuentas personales del estudiante.","En comercio local, la mayoría de los compradores navega precisamente desde celular.","Correcto: una lista Go/No-Go protege tanto a la cooperativa como a los compradores." ]}>
+  Antes de cambiar una tienda de modo de prueba a cobros reales, ¿qué regla de decisión debes aplicar?
 </Pregunta>
 
 ## Tarjetas de repaso
