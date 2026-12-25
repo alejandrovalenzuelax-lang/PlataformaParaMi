@@ -57,18 +57,17 @@ export function Computadora3D() {
         controls.maxDistance = 12;
         controls.maxPolarAngle = Math.PI / 2.05;
 
-        const estilosRaiz = getComputedStyle(document.documentElement);
         const leerColorToken = (token: string) => {
-          const valor = estilosRaiz.getPropertyValue(token).trim();
+          const valor = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
           return new THREE.Color(valor || undefined);
         };
-        const colorResalte = leerColorToken('--color-acento');
+        let colorResalte = leerColorToken('--color-acento');
         const colorSinResalte = new THREE.Color(0, 0, 0);
 
         const luzDir = new THREE.DirectionalLight(new THREE.Color(1, 1, 1), 2.2);
         luzDir.position.set(5, 8, 6);
         scene.add(luzDir);
-        scene.add(new THREE.AmbientLight(new THREE.Color(1, 1, 1), 0.7));
+        scene.add(new THREE.AmbientLight(new THREE.Color(1, 1, 1), 0.75));
 
         const mallas = new Map<IdPartePc, import('three').Mesh>();
         const objetosRay: import('three').Object3D[] = [];
@@ -87,6 +86,24 @@ export function Computadora3D() {
           mallas.set(parte.id, mesh);
           objetosRay.push(mesh);
         }
+
+        const sincronizarTema = () => {
+          colorResalte = leerColorToken('--color-acento');
+          for (const parte of PARTES_COMPUTADORA) {
+            const mesh = mallas.get(parte.id);
+            if (!mesh) continue;
+            const mat = mesh.material as import('three').MeshStandardMaterial;
+            mat.color.copy(leerColorToken(parte.tokenColor));
+          }
+        };
+
+        const observadorTema = new MutationObserver(sincronizarTema);
+        observadorTema.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-tema'],
+        });
+        const mediaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+        mediaOscuro.addEventListener('change', sincronizarTema);
 
         const raycaster = new THREE.Raycaster();
         const puntero = new THREE.Vector2();
@@ -141,6 +158,8 @@ export function Computadora3D() {
         });
 
         limpiar = () => {
+          observadorTema.disconnect();
+          mediaOscuro.removeEventListener('change', sincronizarTema);
           renderer.setAnimationLoop(null);
           timer.dispose();
           controls.dispose();

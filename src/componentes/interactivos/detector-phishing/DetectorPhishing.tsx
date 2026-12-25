@@ -52,21 +52,44 @@ export function DetectorPhishing() {
         ))}
       </div>
 
-      <div className="grid gap-2 rounded-control border border-borde bg-fondo p-4">
+      <div className="grid gap-2.5 rounded-control border border-borde bg-fondo p-4">
         {caso.elementos.map((el) => {
           const seleccionado = marcados.includes(el.id);
+          const aciertoElemento = revisado && ((el.esSenal && seleccionado) || (!el.esSenal && !seleccionado));
+          const errorElemento = revisado && !aciertoElemento;
           return (
-            <div key={el.id} className="grid gap-1">
+            <div key={el.id} className="grid gap-1.5">
               <button
                 type="button"
                 aria-pressed={seleccionado}
                 onClick={() => alternarElemento(el.id)}
-                className="w-full min-h-toque rounded-control border border-borde px-3 py-2 text-start text-sm hover:border-acento aria-pressed:border-acento aria-pressed:bg-seleccion"
+                className={[
+                  'flex w-full min-h-toque items-start justify-between gap-3 rounded-control border px-3.5 py-2.5 text-start text-sm',
+                  errorElemento
+                    ? 'border-error bg-error-suave text-error'
+                    : aciertoElemento && seleccionado
+                      ? 'border-exito bg-exito-suave text-exito'
+                      : 'border-borde bg-superficie text-texto hover:border-borde-fuerte aria-pressed:border-acento aria-pressed:bg-seleccion aria-pressed:text-acento',
+                ].join(' ')}
               >
-                <span className="font-semibold">{el.zona}:</span> {el.texto}
+                <span>
+                  <span className="font-semibold">{el.zona}:</span> {el.texto}
+                </span>
+                {revisado && (
+                  <span className="shrink-0 font-semibold">
+                    {aciertoElemento ? '✓ Correcto' : '✕ Revisar'}
+                  </span>
+                )}
               </button>
               {revisado && (
-                <p className="ps-3 text-xs text-secundario">
+                <p
+                  className={[
+                    'rounded-control border-s-3 px-3 py-1.5 text-xs leading-relaxed',
+                    aciertoElemento
+                      ? 'border-s-exito bg-exito-suave/70 text-texto'
+                      : 'border-s-error bg-error-suave/70 text-texto',
+                  ].join(' ')}
+                >
                   <strong>{el.esSenal ? 'Señal de alerta:' : 'Sin señal de alerta:'}</strong> {el.explicacion}
                 </p>
               )}
@@ -79,7 +102,7 @@ export function DetectorPhishing() {
         <button
           type="button"
           onClick={() => setRevisado(true)}
-          className="min-h-toque rounded-control border border-acento bg-seleccion px-4 py-2 font-semibold text-acento"
+          className="btn btn-primario"
         >
           Comprobar análisis
         </button>
@@ -89,17 +112,27 @@ export function DetectorPhishing() {
             setMarcados([]);
             setRevisado(false);
           }}
-          className="min-h-toque rounded-control border border-borde px-4 py-2 text-sm"
+          className="btn btn-secundario"
         >
           Reiniciar marcas
         </button>
       </div>
 
-      <p role="status" className="text-sm text-secundario">
+      <p
+        role="status"
+        className={[
+          'rounded-control border px-3.5 py-2.5 text-sm leading-relaxed',
+          !revisado
+            ? 'border-borde bg-fondo text-secundario'
+            : evaluacion.perfecto
+              ? 'border-exito bg-exito-suave font-medium text-exito'
+              : 'border-error bg-error-suave font-medium text-error',
+        ].join(' ')}
+      >
         {revisado
           ? evaluacion.perfecto
-            ? `Análisis perfecto. ${caso.resumen}`
-            : `Identificaste ${evaluacion.aciertos} de ${evaluacion.totalSenales} señales reales (faltantes: ${evaluacion.faltantes}, falsos positivos: ${evaluacion.falsosPositivos}). ${caso.resumen}`
+            ? `✓ Análisis perfecto. ${caso.resumen}`
+            : `✕ Identificaste ${evaluacion.aciertos} de ${evaluacion.totalSenales} señales reales (faltantes: ${evaluacion.faltantes}, falsos positivos: ${evaluacion.falsosPositivos}). ${caso.resumen}`
           : `Elementos marcados: ${marcados.length}. Pulsa «Comprobar análisis» para ver la retroalimentación.`}
       </p>
     </section>
