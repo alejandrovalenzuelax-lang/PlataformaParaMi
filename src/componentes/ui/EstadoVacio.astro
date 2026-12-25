@@ -1,0 +1,18 @@
+---
+interface Props {
+  titulo: string;
+  descripcion: string;
+  accionTexto?: string;
+  accionUrl?: string;
+}
+
+const { titulo, descripcion, accionTexto, accionUrl } = Astro.props;
+---
+
+<section class="estado-vacio">
+  <h2 class="text-lg font-semibold text-texto">{titulo}</h2>
+  <p class="mx-auto mt-2 max-w-[48ch] text-sm text-secundario">{descripcion}</p>
+  {accionTexto && accionUrl && (
+    <a href={accionUrl} class="btn btn-primario mt-4">{accionTexto}</a>
+  )}
+</section>
