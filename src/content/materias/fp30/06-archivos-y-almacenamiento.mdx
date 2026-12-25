@@ -2,7 +2,7 @@
 titulo: "Sistemas de archivos, inodos y almacenamiento"
 materia: FP30
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -33,6 +33,102 @@ En sistemas tipo Unix (`ext4`):
 ## Consistencia y *journaling*
 
 Crear un archivo requiere actualizar varios lugares en disco (mapa de bloques, inodo y directorio). Si se va la luz a la mitad, el disco quedaría inconsistente. Los sistemas modernos usan ***journaling*** (registro previo en diario): primero anotan la transacción completa en el diario y luego aplican los cambios, pudiendo recuperar el estado limpio al reiniciar.
+
+## Cómo los apuntadores de un inodo soportan desde archivos de 10 bytes hasta terabytes
+
+La mayoría de los archivos de un sistema son pequeños (unos pocos kilobytes), pero algunos videos o bases de datos ocupan gigabytes. Para ser rápido en ambos casos, el inodo clásico de Unix combina **apuntadores directos** (por ejemplo `12` bloques de `4 KiB` = `48 KiB` sin indirección) con **apuntadores indirectos simples, dobles y triples** (bloques que contienen listas de direcciones de otros bloques), y en `ext4` moderno usa **extents** (rangos contiguos de bloques) para reducir metadatos.
+
+Errores frecuentes al trabajar con sistemas de archivos:
+
+- **Creer que `rm` libera disco al instante si un servidor sigue escribiendo en el archivo:** si un proceso mantiene un *file descriptor* abierto sobre un log gigante que borraste con `rm`, el espacio en disco **no se libera** hasta que reinicias o cierras ese proceso.
+- **Confundir quedarse sin espacio con quedarse sin inodos:** un disco con 50 % de espacio libre puede rechazar archivos nuevos (`No space left on device`) si millones de archivos diminutos agotaron toda la tabla de inodos (`df -i`).
+- **Pensar que `write()` siempre llega al disco al instante:** el SO almacena escrituras en la **caché de páginas** en RAM y las baja al disco después; bases de datos críticas llaman a `fsync()` para garantizar persistencia real antes de confirmar una transacción.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Capacidad máxima con apuntadores directos e indirecto simple
+
+Supón un sistema de archivos didáctico con bloques de **`4 KiB` (`4096` bytes)**, direcciones de bloque de **`4 bytes`** y un inodo con `12` apuntadores directos y `1` apuntador indirecto simple:
+
+1. **Bloques directos:** `12 × 4 KiB = 48 KiB`.
+2. **Apuntadores que caben en 1 bloque indirecto:** `4096 bytes / 4 bytes = 1024` apuntadores.
+3. **Capacidad del bloque indirecto simple:** `1024 × 4 KiB = 4096 KiB = 4 MiB`.
+4. **Total hasta indirección simple:** `48 KiB + 4096 KiB = 4144 KiB ≈ 4.05 MiB`.
+
+### Ejemplo 2: Qué ocurre al crear un archivo con *journaling* y sufrir un apagón
+
+Crear `datos.txt` modifica 3 estructuras: bitmap de bloques, inodo y directorio.
+
+1. **Fase 1 (Journal Write):** el SO escribe en el diario la entrada `TxBegin`, los 3 bloques nuevos y la marca `TxEnd` (confirmada con barrera de escritura).
+2. **Fase 2 (Checkpoint):** el SO copia esos 3 bloques a sus ubicaciones definitivas en el disco.
+3. **Si se corta la luz en Fase 1 (antes de `TxEnd`):** al reiniciar, el SO descarta la transacción incompleta; el disco queda intacto como antes de crear el archivo.
+4. **Si se corta la luz en Fase 2 (después de `TxEnd`):** al reiniciar, el SO reproduce (*replay*) el diario y completa la escritura sin corrupción ni escaneo lento (`fsck`) de todo el volumen.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Desperdicio por tamaño de bloque (fragmentación interna en disco)"
+  pista="Cada archivo ocupa un número entero de bloques de 4 KiB, aunque solo use unos pocos bytes del último bloque."
+>
+  En un sistema de archivos con bloques de `4 KiB` (`4096` bytes), guardas `1000` archivos de configuración de `500 bytes` cada uno. ¿Cuántos bytes reales de datos contienen y cuánto espacio físico ocupan en disco?
+<div slot="solucion">
+
+- **Datos útiles:** `1000 × 500 bytes = 500 000 bytes ≈ 488.3 KiB`.
+- **Espacio físico ocupado:** cada archivo ocupa `1` bloque completo de `4096` bytes → `1000 × 4096 = 4 096 000 bytes ≈ 3.91 MiB`.
+- **Desperdicio:** más del `87 %` (`3596 bytes` por archivo) se pierde por fragmentación interna en disco.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Capacidad con un apuntador indirecto doble"
+  pista="Un bloque indirecto doble apunta a 1024 bloques indirectos simples, y cada uno apunta a 1024 bloques de datos."
+>
+  Usando los mismos parámetros del Ejemplo 1 (bloques de `4 KiB`, direcciones de `4 bytes`, es decir `1024` apuntadores por bloque), ¿cuántos GiB de datos puede direccionar **un solo apuntador indirecto doble**?
+<div slot="solucion">
+
+- Bloques de datos direccionados: `1024 × 1024 = 1 048 576` bloques.
+- Capacidad total: `1 048 576 × 4 KiB = 4 194 304 KiB = 4096 MiB = 4 GiB`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar «No space left on device» con espacio libre"
+  pista="Recuerda que cada archivo necesita dos recursos: bloques de datos y un inodo libre."
+>
+  Ejecutas `df -h` en un servidor Linux y ves que el disco está solo al `40 %` de capacidad, pero cualquier programa falla al crear archivos nuevos con `No space left on device`. ¿Qué comando ejecutas para confirmar la causa y por qué ocurre?
+<div slot="solucion">
+
+- Ejecutas **`df -i`** para ver el porcentaje de **inodos** utilizados.
+- Si `IUse%` está al **`100 %`**, se agotaron los inodos disponibles (por ejemplo, por millones de archivos temporales o de sesión diminutos), por lo que el sistema no puede registrar archivos nuevos aunque sobren gigabytes de bloques de datos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="¿Por qué las bases de datos llaman a fsync()?"
+  pista="Considera qué pasa con los datos que están solo en la caché de páginas en RAM si ocurre un apagón."
+>
+  Una aplicación bancaria llama a `write(fd, transaccion, len)` y responde `"OK"` al cliente sin llamar a `fsync(fd)`. Dos segundos después se va la electricidad. ¿Por qué puede perderse la transacción confirmada?
+<div slot="solucion">
+
+- `write()` suele copiar los bytes a la **caché de páginas en RAM** del núcleo y devolver éxito inmediatamente para maximizar rendimiento; el SO baja esas páginas sucias al disco segundos después.
+- Al cortarse la luz, la RAM se borra y la transacción desaparece pese a haber respondido `"OK"`. Llamar a **`fsync(fd)`** obliga al núcleo a bajar datos y metadatos al almacenamiento no volátil antes de continuar.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. En Linux/WSL crea un directorio temporal, genera un archivo con `echo "hola" > a.txt` y comprueba su tamaño lógico frente a su tamaño en bloques con `stat a.txt` (observa `Size` vs. `Blocks` e `IO Block`).
+2. Crea un enlace duro `ln a.txt b.txt` y comprueba con `stat a.txt` que `Links` subió a `2`.
+3. Ejecuta `df -h` y `df -i` para ver tanto el uso de bloques como el uso de inodos de tu sistema.
+4. **Criterio de comprobación:** puedes señalar en la salida de `stat` el número de inodo idéntico de `a.txt` y `b.txt`, el contador de enlaces (`2`) y el tamaño de bloque del volumen (`4096` bytes en la mayoría de los sistemas).
 
 <Video youtube="TQCr9RV7twk" inicio="6:00" fin="12:00" titulo="Memory & Storage: Crash Course Computer Science #19" canal="CrashCourse (inglés)" />
 
@@ -84,6 +180,70 @@ Crear un archivo requiere actualizar varios lugares en disco (mapa de bloques, i
   ]}
 >
   ¿Por qué renombrar un archivo de 4 GB dentro del mismo disco ocurre casi al instante?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El disco físico todavía tenía 60 % libre, pero se agotó el 100 % de los inodos disponibles.',
+    'El sistema operativo bloqueó la partición porque superó el límite de 40 % de uso recomendado.',
+    'El journaling borró automáticamente la tabla de particiones al superar cien archivos en una carpeta.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: millones de archivos pequeños pueden agotar los inodos (visible con df -i) aun sobrando espacio en bloques.',
+    'Ningún sistema de archivos estándar bloquea escrituras al 40 % de uso.',
+    'El journaling protege la consistencia; nunca borra particiones por cantidad de archivos.',
+  ]}
+>
+  Un servidor muestra `40 %` de uso en `df -h`, pero devuelve `No space left on device` al intentar crear un archivo pequeño. ¿Cuál es la explicación más probable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque el archivo fue movido a la papelera de reciclaje y ocupa el doble de espacio temporalmente.',
+    'Porque el proceso de servidor aún mantiene abierto un descriptor de archivo sobre ese inodo borrado.',
+    'Porque ext4 nunca libera espacio en disco hasta que se formatea nuevamente toda la partición.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'rm en la terminal no usa papelera de reciclaje; desvincula directamente la entrada del directorio.',
+    'Correcto: los bloques solo se liberan cuando el contador de enlaces es 0 y ningún proceso mantiene el archivo abierto.',
+    'ext4 libera bloques automáticamente en cuanto ningún enlace ni descriptor referencia al inodo.',
+  ]}
+>
+  Borraste con `rm` un archivo de registro (`app.log`) de `10 GiB` mientras el servidor seguía ejecutándose, pero `df -h` sigue mostrando esos `10 GiB` ocupados. ¿Por qué?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '48 KiB, porque un apuntador indirecto doble solo agrega doce bloques extra al inodo.',
+    '4 MiB, porque cada bloque indirecto doble almacena únicamente mil veinticuatro bloques de datos.',
+    '4 GiB, porque 1024 × 1024 bloques de 4 KiB equivalen exactamente a 4 194 304 KiB.',
+  ]}
+  correcta={2}
+  explicacion={[
+    '48 KiB es la capacidad de 12 apuntadores directos, no de un indirecto doble.',
+    '4 MiB corresponde a un apuntador indirecto simple (1024 × 4 KiB).',
+    'Correcto: 1024 bloques indirectos × 1024 apuntadores × 4 KiB = 4 GiB.',
+  ]}
+>
+  Con bloques de `4 KiB` y direcciones de `4 bytes` (`1024` apuntadores por bloque), ¿cuánta capacidad direcciona un apuntador **indirecto doble**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cifrar el contenido del archivo con AES antes de enviarlo por la red hacia otro servidor.',
+    'Aumentar el contador de enlaces duros del inodo para impedir que otros usuarios lo borren.',
+    'Forzar que los datos y metadatos modificados en la caché de RAM se escriban al disco físico.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'fsync() garantiza durabilidad en almacenamiento local, no cifrado ni transmisión por red.',
+    'Los enlaces duros se gestionan con link(), no con fsync().',
+    'Correcto: garantiza que una transacción confirmada sobreviva a un corte repentino de energía.',
+  ]}
+>
+  ¿Qué garantiza la llamada al sistema `fsync(fd)` en una base de datos transaccional?
 </Pregunta>
 
 ## Tarjetas para repasar

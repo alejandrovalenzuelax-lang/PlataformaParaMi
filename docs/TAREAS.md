@@ -316,7 +316,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado por bloque:**
   - `fundamentos-1` (ruta/fundamentos 01 a 07): en revisión (gemini)
   - `fundamentos-2` (ruta/fundamentos 08 a 14): en revisión (gemini)
-  - `FP30` (Sistemas operativos): pendiente
+  - `FP30` (Sistemas operativos): en revisión (gemini)
   - `FP31` (Frameworks de programación web): pendiente
   - `FP32` (Modelado y simulación de bases de datos): pendiente
   - `FP28` (Seguridad informática e ingeniería social): pendiente
