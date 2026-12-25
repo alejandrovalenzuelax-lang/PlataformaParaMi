@@ -2,7 +2,7 @@
 titulo: "Conceptos fundamentales de seguridad informática"
 materia: FP28
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -32,6 +32,108 @@ Casi todo incidente de seguridad afecta al menos uno de estos tres pilares:
 - **Amenaza:** evento o actor capaz de aprovechar una vulnerabilidad (un fallo de disco, un correo engañoso, un error humano).
 - **Riesgo:** combinación de la probabilidad de que ocurra una amenaza y el impacto que causaría.
 - **Superficie de ataque:** suma de todos los puntos expuestos por donde un sistema recibe datos o conexiones. Reducir servicios y permisos innecesarios achica la superficie de ataque desde el diseño.
+
+## Defensa en profundidad y errores frecuentes al evaluar seguridad
+
+Ningún control individual es infalible. La **defensa en profundidad** (*defense in depth*) coloca varias capas independientes —por ejemplo, mínimo privilegio + MFA + cifrado en tránsito + respaldos fuera de línea— de modo que si una capa falla, las siguientes contienen el incidente.
+
+Errores frecuentes al empezar en ciberseguridad defensiva:
+
+- **Confundir «seguridad por oscuridad» con seguridad real:** ocultar la URL de un panel administrativo o renombrar un puerto no reemplaza a la autenticación fuerte ni a la autorización en servidor.
+- **Buscar «riesgo cero» en vez de gestionar riesgo residual:** el único equipo con riesgo cero está apagado y desconectado; la ingeniería de seguridad busca reducir el riesgo a un nivel aceptable de forma proporcional al valor del activo.
+- **Descuidar la disponibilidad y la integridad pensando solo en confidencialidad:** un sistema cuyos datos se corrompen o cuyo servicio cae en temporada alta sufre pérdidas igual de graves que una fuga de datos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Evaluar riesgo cuantitativo (ALE) para decidir una inversión defensiva
+
+Una tienda pequeña estima que un fallo de almacenamiento sin respaldos probados causaría una pérdida única (**SLE**) de `\$40 000` MXN y tiene una probabilidad anual (**ARO**) de `0.25` (una vez cada 4 años):
+
+1. **Pérdida anual esperada (**ALE = SLE × ARO**):** `40 000 × 0.25 = \$10 000` MXN/año.
+2. **Costo anual de un sistema de respaldos automáticos cifrados:** `\$2 400` MXN/año.
+3. **Decisión defensiva:** invertir `\$2 400` para evitar un riesgo anual esperado de `\$10 000` es claramente rentable (`4.17×` de relación beneficio/costo).
+
+### Ejemplo 2: Mapear tres incidentes reales a la tríada CIA y su control defensivo
+
+| Incidente | Pilar afectado | Control defensivo principal |
+|---|---|---|
+| Base de clientes expuesta en un bucket público | **Confidencialidad** | Control de acceso privado por defecto + cifrado |
+| Script erróneo altera precios a `\$0` sin validación | **Integridad** | Restricciones `CHECK`, revisión de cambios y logs |
+| Saturación de peticiones deja la tienda fuera de línea | **Disponibilidad** | *Rate limiting*, CDN y autoescalado |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasificar controles defensivos según la tríada CIA"
+  pista="Confidencialidad = quién lee; Integridad = evitar alteraciones; Disponibilidad = mantener operando."
+>
+  Indica qué pilar de la tríada CIA protege principalmente cada medida:
+  a) Verificar el hash SHA-256 de un instalador oficial antes de ejecutarlo.
+  b) Cifrar el disco de una laptop con BitLocker o LUKS.
+  c) Mantener dos servidores detrás de un balanceador de carga.
+<div slot="solucion">
+
+- a) **Integridad** (confirma que el archivo no fue alterado).
+- b) **Confidencialidad** (impide leer los datos si se roba o pierde la laptop).
+- c) **Disponibilidad** (si cae un servidor, el otro sigue atendiendo).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular ALE para priorizar dos controles"
+  pista="Calcula ALE = SLE × ARO para cada riesgo y compara cuál justifica la inversión."
+>
+  Una empresa evalúa dos riesgos:
+  - **Riesgo A:** pérdida única `SLE = \$80 000`, frecuencia `ARO = 0.2` (1 vez cada 5 años).
+  - **Riesgo B:** pérdida única `SLE = \$15 000`, frecuencia `ARO = 0.5` (1 vez cada 2 años).
+  Calcula el `ALE` de ambos y decide cuál atender primero con un presupuesto limitado.
+<div slot="solucion">
+
+- **Riesgo A:** `ALE = 80 000 × 0.2 = \$16 000`/año.
+- **Riesgo B:** `ALE = 15 000 × 0.5 = \$7 500`/año.
+- **Prioridad:** atender primero el **Riesgo A**, porque su exposición anual esperada es más del doble (`\$16 000` vs. `\$7 500`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Reducir la superficie de ataque en un servidor web"
+  pista="Aplica el principio de mínimo privilegio y cierra todo lo que no sea estrictamente necesario."
+>
+  Un servidor nuevo trae abiertos los puertos `22` (SSH con contraseña), `80` (HTTP), `443` (HTTPS), `3306` (base de datos expuesta a internet) y `8080` (panel de prueba sin usar). Propón 3 cambios concretos para reducir su superficie de ataque.
+<div slot="solucion">
+
+1. **Cerrar `3306` y `8080` al exterior:** la base de datos solo debe escuchar en `localhost` o red privada interna, y el panel sin usar debe desactivarse.
+2. **Endurecer `22` (SSH):** deshabilitar contraseñas, exigir llaves SSH y restringir acceso por IP o VPN.
+3. **Redirigir `80` a `443` (HTTPS):** servir únicamente tráfico cifrado con TLS vigente.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar tres capas de defensa en profundidad para una cuenta de administrador"
+  pista="Combina autenticación, autorización y detección/recuperación para que un solo fallo no entregue el sistema."
+>
+  Diseña 3 capas independientes de defensa en profundidad para proteger la cuenta de administración de un repositorio en la nube.
+<div slot="solucion">
+
+1. **Capa de acceso (prevención):** contraseña única generada en gestor + **MFA resistente a phishing** (Passkey/FIDO2).
+2. **Capa de privilegio (contención):** usar cuenta sin privilegios para tareas diarias y activar aprobación por revisión (PR) en la rama `main`.
+3. **Capa de auditoría (detección y recuperación):** alertas de inicio de sesión nuevo, registro inmutable de actividad y códigos de recuperación guardados fuera de línea.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Haz un inventario rápido en una tabla de 4 columnas (`Activo`, `Amenaza`, `Pilar CIA`, `Control defensivo actual`) para 5 activos digitales propios (por ejemplo: correo principal, cuenta de GitHub, teléfono, carpeta de proyectos y respaldos).
+2. Identifica cuál de los 5 tiene hoy la mayor brecha (por ejemplo, falta de MFA o respaldo no probado) y aplica una mejora defensiva concreta hoy mismo.
+3. **Criterio de comprobación:** tu tabla cubre los 3 pilares de la tríada CIA y define al menos una acción defensiva verificable por activo.
 
 <Video youtube="bPVaOlJ6ln0" inicio="0:00" fin="12:30" titulo="Cybersecurity: Crash Course Computer Science #31" canal="CrashCourse (inglés)" />
 
@@ -83,6 +185,70 @@ Casi todo incidente de seguridad afecta al menos uno de estos tres pilares:
   ]}
 >
   ¿Cómo se relacionan amenaza y vulnerabilidad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'ALE = \$16 000 al año, calculado multiplicando la pérdida única (\$80 000) por la probabilidad anual (0.2).',
+    'ALE = \$400 000 al año, calculado dividiendo la pérdida única entre la probabilidad anual de ocurrencia.',
+    'ALE = \$80 000 al año, porque la frecuencia de ocurrencia nunca modifica el impacto financiero estimado.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: ALE = SLE × ARO = 80 000 × 0.2 = 16 000 al año.',
+    'Dividir entre 0.2 infla el riesgo en lugar de ponderarlo por su frecuencia real.',
+    'Sin multiplicar por ARO se sobreestimarían eventos poco frecuentes frente a incidentes recurrentes.',
+  ]}
+>
+  Si un incidente tiene una pérdida única esperada (`SLE`) de `\$80 000` y una frecuencia anual (`ARO`) de `0.2`, ¿cuál es su pérdida anual esperada (`ALE`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Confiar únicamente en que nadie conoce la URL secreta del panel administrativo sin exigir contraseña.',
+    'Instalar tres antivirus distintos en el mismo equipo mientras se mantiene abierta la base de datos a internet.',
+    'Combinar capas independientes (mínimo privilegio, MFA, cifrado y respaldos) para que un solo fallo no sea total.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Confiar solo en una URL oculta es seguridad por oscuridad, no defensa en profundidad.',
+    'Duplicar herramientas del mismo tipo dejando servicios críticos expuestos no crea capas complementarias.',
+    'Correcto: la defensa en profundidad garantiza que si una barrera falla, las demás contienen el daño.',
+  ]}
+>
+  ¿Qué describe con mayor precisión el principio de **defensa en profundidad**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Integridad, porque el hash criptográfico confirma que el archivo descargado coincide bit a bit con el oficial.',
+    'Disponibilidad, porque calcular un hash acelera la descarga del instalador desde servidores remotos.',
+    'Confidencialidad, porque calcular SHA-256 cifra el instalador para que nadie pueda leer su contenido.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: cualquier modificación de un solo bit cambia completamente el resumen SHA-256.',
+    'El hash no modifica la velocidad de red ni la disponibilidad del servidor.',
+    'SHA-256 es una función resumen de verificación, no un algoritmo de cifrado.',
+  ]}
+>
+  Al comprobar el resumen `SHA-256` oficial de un programa antes de instalarlo, ¿qué pilar de la tríada CIA estás verificando?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el panel solo sea visible si el usuario activa el modo oscuro en su navegador.',
+    'Que el sistema alcanza riesgo cero absoluto simplemente cambiando el puerto de red estándar.',
+    'Que esconder un panel o puerto sin controles reales de autenticación falla en cuanto alguien lo descubre.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los temas visuales no tienen ninguna relación con el control de acceso.',
+    'Cambiar un puerto no sustituye a la autenticación ni ofrece riesgo cero.',
+    'Correcto: la seguridad real depende de controles verificables (autenticación, autorización, cifrado), no de esperar pasar desapercibido.',
+  ]}
+>
+  ¿Por qué se desaconseja depender de la llamada **seguridad por oscuridad** como única protección?
 </Pregunta>
 
 ## Tarjetas para repasar

@@ -2,7 +2,7 @@
 titulo: "Seguridad web y defensas OWASP"
 materia: FP28
 orden: 4
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -23,6 +23,118 @@ La mayoría de los fallos graves en aplicaciones web no vienen de errores exóti
 2. **Inyección (SQL, comandos):** ocurre cuando se concatenan cadenas de entrada de usuario dentro de una consulta o comando. **Defensa:** usar siempre **consultas parametrizadas** (*prepared statements*) y validación estricta de esquemas (por ejemplo con Zod) para separar datos de instrucciones.
 3. **XSS (Cross-Site Scripting):** ocurre cuando texto controlado por un usuario se inserta como HTML ejecutable (`innerHTML`, `dangerouslySetInnerHTML`). **Defensa:** usar `textContent` o escape automático del framework y reforzar con una **Content-Security-Policy (CSP)** estricta sin scripts ni estilos en línea inseguros.
 4. **Configuración insegura:** dejar modos de depuración activos en producción, encabezados ausentes, contraseñas por defecto o buckets públicos. **Defensa:** listas de verificación automatizadas en CI, encabezados de seguridad (`CSP`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`) y principio de mínimo privilegio.
+
+## Cómo aplica PlataformaParaMi defensas OWASP en código real
+
+Esta plataforma demuestra varias mitigaciones defensivas concretas que puedes inspeccionar hoy mismo en el repositorio:
+
+- **Contra XSS:** se prohíbe `set:html`, `dangerouslySetInnerHTML` e `innerHTML` con datos externos; además `public/_headers` aplica una **CSP estricta** sin `unsafe-inline`, y la vista previa del editor web corre aislada en un `<iframe sandbox="allow-scripts">` con su propia CSP restrictiva.
+- **Contra datos mal formados:** toda importación de respaldo JSON o colección de contenido pasa por esquemas **Zod** (`src/lib/esquemas.ts`, `src/lib/respaldo.ts`) que rechazan campos inesperados.
+- **Contra configuración insegura:** la prueba `csp.spec.ts` en Playwright recorre todas las páginas compiladas y falla la CI ante cualquier violación de CSP.
+
+Errores frecuentes al implementar defensas web:
+
+- **Validar únicamente en el navegador (HTML `required` o JavaScript cliente):** la validación en el cliente mejora la experiencia de usuario, pero **nunca** es una frontera de seguridad porque cualquiera puede enviar una petición HTTP directa a la API.
+- **Confiar en que «nadie adivinará el ID numérico» (IDOR):** si `GET /api/pedidos/42` no verifica que el pedido `42` pertenezca al usuario autenticado de la sesión, existe control de acceso roto.
+- **Intentar «limpiar» SQL quitando comillas a mano:** siempre hay casos borde; la defensa estándar y definitiva son **consultas parametrizadas**.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Corregir control de acceso roto (IDOR) en una ruta de API
+
+- **Vulnerable (solo verifica que haya sesión, no la propiedad del recurso):**
+  ```ts
+  const pedido = await db.query('SELECT * FROM pedidos WHERE id = $1', [req.params.id]);
+  ```
+- **Defensivo (verifica pertenencia al usuario autenticado en el servidor):**
+  ```ts
+  const pedido = await db.query(
+    'SELECT id, fecha, total FROM pedidos WHERE id = $1 AND usuario_id = $2',
+    [pedidoId, req.sesion.usuarioId]
+  );
+  if (!pedido) return res.status(404).json({ error: 'No encontrado' });
+  ```
+
+### Ejemplo 2: Separar código y datos con consultas parametrizadas y salida segura
+
+1. **En base de datos:** en lugar de concatenar cadenas, pasas marcadores (`$1`, `?`) y el arreglo de valores aparte (`[correo]`). El motor compila la estructura SQL primero y trata el parámetro estrictamente como dato literal.
+2. **En la interfaz:** renderizas el nombre del usuario como nodo de texto (`{usuario.nombre}` en React o `el.textContent = nombre`), nunca como HTML crudo (`innerHTML`).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asociar cada defensa técnica con el riesgo OWASP que mitiga"
+  pista="Consultas parametrizadas = inyección; textContent + CSP = XSS; verificar usuario_id en servidor = control de acceso."
+>
+  Relaciona cada control defensivo con el riesgo principal que previene:
+  a) Usar `db.query('SELECT * FROM usuarios WHERE correo = $1', [correo])`.
+  b) Comprobar `pedido.usuario_id === sesion.usuarioId` en el backend.
+  c) Usar `textContent` en lugar de `innerHTML` y activar `Content-Security-Policy`.
+<div slot="solucion">
+
+- a) **Inyección SQL.**
+- b) **Control de acceso roto (IDOR).**
+- c) **Cross-Site Scripting (XSS).**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Revisar una ruta de API para detectar validación faltante"
+  pista="Comprueba tanto el esquema de entrada (Zod) como la autorización del propietario."
+>
+  Una API recibe `PATCH /api/perfil` con `{ nombre, rol }` en el cuerpo JSON y actualiza directamente todas las columnas recibidas en la tabla `usuarios`. ¿Qué riesgo de seguridad existe y cómo lo corriges con Zod?
+<div slot="solucion">
+
+- **Riesgo (*Mass Assignment* / escalada de privilegios):** un cliente podría enviar `{ "nombre": "Ana", "rol": "admin" }` y elevar su propio rol si el backend actualiza todos los campos del cuerpo sin filtrar.
+- **Corrección defensiva:** definir una lista explícita de campos editables con Zod (`z.object({ nombre: z.string().min(1).max(80) })`) e ignorar cualquier campo privilegiado como `rol`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Interpretar tres encabezados HTTP defensivos de public/_headers"
+  pista="Recuerda: nosniff frena MIME sniffing, X-Frame-Options/frame-ancestors frena clickjacking, Referrer-Policy limita fuga de URLs."
+>
+  Explica brevemente qué protege cada encabezado de seguridad:
+  a) `X-Content-Type-Options: nosniff`
+  b) `frame-ancestors 'none'` (dentro de CSP)
+  c) `Referrer-Policy: strict-origin-when-cross-origin`
+<div slot="solucion">
+
+- a) Impide que el navegador adivine un tipo MIME ejecutable (por ejemplo tratar un archivo subido como script) ignorando el `Content-Type` del servidor.
+- b) Impide incrustar tu sitio dentro de un `<iframe>` externo malicioso (protección contra *clickjacking*).
+- c) Evita filtrar rutas completas o parámetros de consulta en el encabezado `Referer` al navegar hacia otros dominios.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Auditar una lista de verificación defensiva antes de desplegar una API"
+  pista="Cubre entrada, base de datos, autorización, encabezados y secretos."
+>
+  Antes de publicar una API nueva, redacta una lista de 5 comprobaciones verificables que puedas automatizar o revisar en cada Pull Request.
+<div slot="solucion">
+
+1. Todas las rutas privadas validan sesión y propiedad del recurso en el servidor (denegar por defecto).
+2. Todas las entradas (parámetros, cuerpo, encabezados) se validan con esquemas estrictos (por ejemplo Zod).
+3. Todas las consultas SQL usan parámetros enlazados (`$1`/`?`), cero concatenación de cadenas.
+4. La respuesta incluye encabezados defensivos (`CSP`, `nosniff`, `Referrer-Policy`) y cookies con `HttpOnly; Secure; SameSite`.
+5. No hay secretos en el código fuente (escaneo automático en CI y manejo por variables privadas).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `public/_headers` y `tests/csp.spec.ts` (o la prueba de CSP en `tests/`) en este repositorio.
+2. Verifica qué directivas exactas componen la `Content-Security-Policy` de PlataformaParaMi y cómo la prueba automatizada comprueba que ninguna página produce violaciones.
+3. Revisa `src/lib/respaldo.ts` para ver cómo la validación de esquemas rechaza entradas mal formadas antes de escribir en IndexedDB.
+4. **Criterio de comprobación:** puedes señalar al menos 3 defensas OWASP concretas ya implementadas y probadas automáticamente en este repositorio.
 
 <Video youtube="bPVaOlJ6ln0" inicio="5:00" fin="12:30" titulo="Cybersecurity: Crash Course Computer Science #31" canal="CrashCourse (inglés)" />
 
@@ -74,6 +186,70 @@ La mayoría de los fallos graves en aplicaciones web no vienen de errores exóti
   ]}
 >
   ¿Qué garantiza un control de acceso sólido en una API web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Filtrar los campos permitidos explícitamente con un esquema (como Zod) y jamás asignar directamente el cuerpo crudo a la tabla.',
+    'Confiar en que el formulario del navegador no incluye ningún campo visual llamado rol.',
+    'Cambiar el método HTTP de PATCH a POST para impedir que el cliente envíe propiedades adicionales.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: usar una lista blanca explícita de campos editables previene asignación masiva (Mass Assignment).',
+    'Un cliente puede construir cualquier cuerpo JSON directo a la API ignorando el formulario visual.',
+    'El método HTTP POST también acepta cualquier cuerpo JSON si el servidor no filtra campos.',
+  ]}
+>
+  ¿Cómo se previene que un usuario modifique su propio campo `rol` enviando propiedades adicionales en una petición `PATCH /api/perfil`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Comprimir las imágenes PNG del sitio para ahorrar ancho de banda en dispositivos móviles.',
+    'Acelerar las consultas SQL en el servidor reduciendo el tiempo de conexión TCP.',
+    'Impedir que otros sitios incrusten tu aplicación en un iframe oculto (defensa contra clickjacking).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Las directivas de CSP no comprimen imágenes.',
+    'CSP actúa exclusivamente en el navegador del cliente, no en la base de datos.',
+    'Correcto: restringir frame-ancestors bloquea ataques de clickjacking desde dominios externos.',
+  ]}
+>
+  ¿Qué protege la directiva `frame-ancestors 'none'` dentro de una `Content-Security-Policy`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Verificar en el servidor que el pedido pertenezca al usuario autenticado (WHERE id = $1 AND usuario_id = $2).',
+    'Ocultar el número de pedido en la interfaz usando texto de color igual al fondo.',
+    'Validar el número de pedido únicamente con un atributo min="1" dentro del HTML del navegador.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: comprobar la propiedad del recurso en el servidor elimina el riesgo de IDOR (control de acceso roto).',
+    'Ocultar visualmente el número no impide consultar otros IDs por red.',
+    'Un atributo HTML solo guía al formulario y no impide peticiones directas a la API.',
+  ]}
+>
+  ¿Cómo corrige el servidor una vulnerabilidad de referencia directa insegura a objeto (IDOR) en `GET /api/pedidos/:id`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Desactivar el cifrado HTTPS en el servidor para inspeccionar más rápido los encabezados.',
+    'Permitir que el navegador ejecute cualquier archivo subido como JavaScript si detecta etiquetas HTML.',
+    'Indicar al navegador que respete estrictamente el Content-Type declarado y no adivine tipos ejecutables.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'nosniff no tiene ninguna relación con desactivar HTTPS.',
+    'Es exactamente lo contrario: busca bloquear esa interpretación automática peligrosa.',
+    'Correcto: X-Content-Type-Options: nosniff evita que el navegador interprete archivos de texto o imágenes como scripts.',
+  ]}
+>
+  ¿Qué función defensiva cumple el encabezado HTTP `X-Content-Type-Options: nosniff`?
 </Pregunta>
 
 ## Tarjetas para repasar
