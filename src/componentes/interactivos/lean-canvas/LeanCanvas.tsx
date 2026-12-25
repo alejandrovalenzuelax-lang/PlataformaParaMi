@@ -68,7 +68,7 @@ export default function LeanCanvas() {
   return (
     <section
       aria-labelledby={idTitulo}
-      className="my-6 rounded-lg border border-borde bg-superficie p-5 text-texto"
+      className={`my-6 rounded-lg border border-borde bg-superficie p-5 text-texto ${reducirMovimiento ? '' : 'transition-opacity duration-150'}`}
     >
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-borde pb-3">
         <div>
@@ -79,15 +79,15 @@ export default function LeanCanvas() {
             Lean Canvas y punto de equilibrio
           </h3>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor={idPlantilla} className="text-xs font-medium text-secundario">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+          <label htmlFor={idPlantilla} className="etiqueta-campo text-xs">
             Caso base
           </label>
           <select
             id={idPlantilla}
             value={plantillaId}
             onChange={(e) => cargarPlantilla(e.target.value)}
-            className="min-h-toque rounded-md border border-borde-fuerte bg-superficie-alt px-3 py-1.5 text-sm text-texto"
+            className="campo w-full sm:w-auto"
           >
             {PLANTILLAS_CANVAS.map((p) => (
               <option key={p.id} value={p.id}>
@@ -98,10 +98,7 @@ export default function LeanCanvas() {
           <button
             type="button"
             onClick={() => cargarPlantilla(plantillaId)}
-            className={[
-              'min-h-toque rounded-md border border-borde bg-superficie-alt px-3 py-1.5 text-sm font-medium text-texto hover:border-borde-fuerte',
-              reducirMovimiento ? '' : 'transition-colors',
-            ].join(' ')}
+            className="btn btn-secundario"
           >
             Reiniciar
           </button>

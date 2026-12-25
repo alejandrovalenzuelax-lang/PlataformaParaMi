@@ -8,10 +8,10 @@ const { items } = Astro.props;
 
 <ul data-tarjetas class="my-6 grid gap-2.5">
   {items.map(({ id, frente, reverso }) => (
-    <li data-id-tarjeta={id} data-frente={frente} data-reverso={reverso}>
+    <li class="min-w-0" data-id-tarjeta={id} data-frente={frente} data-reverso={reverso}>
       <details class="group rounded-lg border border-borde bg-superficie px-4 py-1">
         <summary class="flex min-h-toque cursor-pointer list-none items-center justify-between gap-3 py-2 font-medium text-texto">
-          <span>{frente}</span>
+          <span class="min-w-0 break-words">{frente}</span>
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -25,7 +25,7 @@ const { items } = Astro.props;
             <path d="m6 9 6 6 6-6" />
           </svg>
         </summary>
-        <p class="border-t border-borde pb-3 pt-2.5 text-secundario">{reverso}</p>
+        <p class="break-words border-t border-borde pb-3 pt-2.5 text-secundario">{reverso}</p>
       </details>
     </li>
   ))}
