@@ -2,7 +2,7 @@
 titulo: "Aritmética digital y la Unidad Aritmético-Lógica (ALU)"
 materia: FP27
 orden: 4
-duracion_min: 30
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -26,6 +26,22 @@ Sumar dos números en binario funciona exactamente igual que en primaria: sumas 
 - **Medio sumador:** recibe `A` y `B`. La suma es `A XOR B` y el acarreo de salida es `A AND B`.
 - **Sumador completo:** además recibe el acarreo de la columna anterior (`Cin`). Al encadenar 4 sumadores completos en serie obtenemos un **sumador con propagación de acarreo** (*ripple-carry adder*).
 
+En la lección 3 viste cómo armar circuitos combinacionales con `XOR`, `AND` y `OR`, y en la lección 2 viste cómo el complemento a dos convierte una resta en una suma. Un sumador completo conecta esas dos ideas con exactamente dos expresiones:
+
+- `Suma = A XOR B XOR Cin`
+- `Cout = (A AND B) OR (Cin AND (A XOR B))`
+
+¿Por qué un sumador *ripple-carry* se vuelve lento al crecer a 64 bits? Porque el bit 63 no puede terminar de calcular su suma definitiva hasta que el acarreo haya "viajado" como fichas de dominó desde el bit 0 pasando por los 62 sumadores intermedios. Por eso los procesadores reales usan circuitos más avanzados como el **sumador con anticipación de acarreo** (*carry-lookahead adder*), que calcula los acarreos en paralelo a costa de usar más compuertas.
+
+### Cómo decide una ALU qué operación ejecutar
+
+Una **ALU** no calcula una sola cosa: en cada ciclo recibe dos operandos (`A` y `B`) y unas señales de control (por ejemplo, `op = suma, resta, AND, OR`). Internamente puede calcular varias salidas en paralelo y usar un **multiplexor** (de la lección 3) controlado por `op` para elegir qué resultado sale hacia el registro destino. Además, produce cuatro **banderas de estado** (*flags*):
+
+- **`Z` (Zero):** vale `1` si todos los bits del resultado son `0`.
+- **`N` (Negative):** copia el bit más significativo (MSB) del resultado (indica signo negativo en complemento a dos).
+- **`C` (Carry):** vale `1` si hubo acarreo saliendo del MSB (desbordamiento en aritmética **sin signo**).
+- **`V` (Overflow):** vale `1` si el acarreo que entra al MSB es distinto del acarreo que sale del MSB (`Cin_MSB XOR Cout_MSB`), lo que equivale a detectar que dos números del mismo signo produjeron un resultado del signo contrario (desbordamiento **con signo**).
+
 ## Explora la ALU y sus banderas
 
 Alterna los bits de `A` y `B`, cambia entre suma, resta (en complemento a dos) y operaciones lógicas, y observa cuándo se encienden las banderas `Z`, `C`, `N` y `V`.
@@ -35,6 +51,98 @@ Alterna los bits de `A` y `B`, cambia entre suma, resta (en complemento a dos) y
 <Clave>Las banderas `Z`, `C`, `N` y `V` permiten al CPU tomar decisiones (`if`, ciclos `while`) sin circuitos extra: basta restar dos números y revisar si `Z = 1` o `N = 1`.</Clave>
 
 <Cuidado>Confundir acarreo (`C`) con desbordamiento con signo (`V`) es un error clásico: en 4 bits, `5 + 3 = 8` (`1000`) no genera acarreo (`C = 0`), pero sí desbordamiento con signo (`V = 1`) porque dos positivos dieron un negativo (`-8`).</Cuidado>
+
+### Errores comunes al analizar banderas de la ALU
+
+- **Pensar que `C = 1` siempre significa error:** si sumas `(-1) + 1` en 4 bits (`1111 + 0001`), el resultado es `0000` con `C = 1`, pero en aritmética con signo `(-1) + 1 = 0` es completamente correcto y `V = 0`.
+- **Olvidar que la resta `A - B` pone `Cin = 1`:** el hardware calcula `A + (~B) + 1`. Por ejemplo, para `5 - 3` (`0101 - 0011`), invierte `0011` → `1100` y suma con `Cin = 1`: `0101 + 1100 + 1 = 1 0010` (resultado `0010` = `2`, con `C = 1`, `Z = 0`, `N = 0`, `V = 0`).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: suma de 4 bits `6 + 5` (`0110 + 0101`) columna por columna
+
+Partimos con `Cin0 = 0`:
+
+1. **Bit 0 (LSB):** `0 + 1 + 0` → `S0 = 1`, `C1 = 0`.
+2. **Bit 1:** `1 + 0 + 0` → `S1 = 1`, `C2 = 0`.
+3. **Bit 2:** `1 + 1 + 0` → `S2 = 0`, `C3 = 1`.
+4. **Bit 3 (MSB):** `0 + 0 + 1` → `S3 = 1`, `C4 = 0`.
+
+Resultado de 4 bits: `1011`.
+- **Interpretación sin signo (`uint4`):** `11` (correcto, `C = 0`).
+- **Interpretación con signo (`int4`):** `1011` vale `-8 + 2 + 1 = -5` (¡error de signo!).
+- **Banderas:** `Z = 0` (no es cero), `N = 1` (MSB es 1), `C = 0` (`C4 = 0`), `V = 1` (`C3 XOR C4 = 1 XOR 0 = 1`).
+
+### Ejemplo 2: resta de 4 bits `3 - 5` (`0011 - 0101`) en complemento a dos
+
+La ALU ejecuta `A + (~B) + 1`:
+
+1. **Invertimos `B = 0101`:** `~B = 1010`.
+2. **Sumamos `0011 + 1010` con `Cin0 = 1`:**
+   - **Bit 0:** `1 + 0 + 1` → `S0 = 0`, `C1 = 1`.
+   - **Bit 1:** `1 + 1 + 1` → `S1 = 1`, `C2 = 1`.
+   - **Bit 2:** `0 + 0 + 1` → `S2 = 1`, `C3 = 0`.
+   - **Bit 3 (MSB):** `0 + 1 + 0` → `S3 = 1`, `C4 = 0`.
+3. **Resultado:** `1110`, que en complemento a dos de 4 bits vale `-8 + 4 + 2 = -2`. Exacto (`3 - 5 = -2`).
+4. **Banderas:** `Z = 0`, `N = 1` (resultado negativo), `C = 0` (en resta indica que hubo préstamo sin signo), `V = 0` (`C3 XOR C4 = 0 XOR 0 = 0`, no hubo desbordamiento con signo).
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Traza un sumador completo"
+  pista="Suma los tres bits como enteros (0, 1, 2 o 3) y escríbelo en binario de 2 bits: el bit alto es Cout y el bit bajo es Suma."
+  solucion="a) 1 + 0 + 1 = 2 (10₂) → Suma = 0, Cout = 1. b) 0 + 0 + 1 = 1 (01₂) → Suma = 1, Cout = 0. c) 1 + 1 + 0 = 2 (10₂) → Suma = 0, Cout = 1."
+>
+  Determina `Suma` y `Cout` de un sumador completo para: a) `A=1, B=0, Cin=1`, b) `A=0, B=0, Cin=1`, c) `A=1, B=1, Cin=0`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Suma sin desbordamiento en 4 bits"
+  pista="Convierte 4 y 2 a 4 bits, suma columna por columna y verifica Z, N, C y V."
+  solucion="0100 + 0010 = 0110 (6). Acarreos internos: C1=0, C2=0, C3=0, C4=0. Banderas: Z=0, N=0, C=0, V=0."
+>
+  Calcula `4 + 2` (`0100 + 0010`) en una ALU de 4 bits e indica el resultado y las cuatro banderas (`Z, N, C, V`).
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Suma de dos números negativos en 4 bits"
+  pista="En complemento a dos de 4 bits, -5 es 1011 y -4 es 1100. Calcula los acarreos C3 y C4 para evaluar V = C3 XOR C4."
+  solucion="1011 + 1100 = 1 0111. Acarreos: C1=0, C2=0, C3=0, C4=1 (bit 0: 1+0=1; bit 1: 1+0=1; bit 2: 0+1=1; bit 3: 1+1=0 con acarreo 1). Resultado de 4 bits: 0111 (+7), con C=1, Z=0, N=0 y V = C3 XOR C4 = 0 XOR 1 = 1. Hay desbordamiento con signo porque -5 + (-4) = -9 no cabe en [-8, +7]."
+>
+  Suma `-5 + (-4)` (`1011 + 1100`) en una ALU de 4 bits. ¿Qué resultado de 4 bits aparece y qué banderas (`Z, N, C, V`) se encienden?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comparación con la ALU (`if (A == B)`)"
+  pista="¿Qué da A - B cuando A y B son iguales, y qué bandera detecta ese resultado en un solo paso?"
+  solucion="La ALU calcula A - B (0110 - 0110 = 0110 + 1001 + 1 = 1 0000). El resultado de 4 bits es 0000, así que Z = 1 (y C = 1, N = 0, V = 0). El procesador solo necesita consultar Z = 1 para saber que A == B."
+>
+  Si un programa ejecuta `if (A == B)` cuando `A = 6` (`0110`) y `B = 6` (`0110`), ¿qué operación ejecuta la ALU y qué bandera consulta la unidad de control?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Retardo de un sumador ripple-carry de 64 bits"
+  pista="En un ripple-carry de N bits, el acarreo debe cruzar secuencialmente todos los N sumadores completos en el peor caso."
+  solucion="Si cada sumador completo añade 2 niveles de compuerta para propagar el acarreo (AND + OR) y cada nivel tarda 50 ps, un sumador tarda 100 ps por bit. En 64 bits: 64 × 100 ps = 6,400 ps = 6.4 ns. Eso limitaría la frecuencia de reloj a 1 / 6.4 ns ≈ 156 MHz (muy lejos de los 3–5 GHz actuales), lo que demuestra por qué los CPUs modernos usan sumadores carry-lookahead o Kogge-Stone."
+>
+  Supón que propagar el acarreo a través de un sumador completo tarda `100 ps` (`0.1 ns`). En el peor caso (`0xFFFFFFFFFFFFFFFF + 1`), ¿cuánto tardaría un sumador *ripple-carry* de 64 bits y a qué frecuencia máxima podría correr el reloj?
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** construir un simulador mínimo de ALU de 4 bits en JavaScript (Node.js) y contrastarlo contra el componente interactivo de esta lección.
+
+1. Abre `node` (o crea `alu4.mjs`) y escribe una función `sumadorCompleto(a, b, cin)` que devuelva `{ s: a ^ b ^ cin, cout: (a & b) | (cin & (a ^ b)) }`.
+2. Encadena 4 llamadas a `sumadorCompleto` en una función `alu4(a, b, restar)` que reciba dos enteros `0..15` y un booleano `restar`. Cuando `restar` sea `true`, invierte los 4 bits de `b` (`b ^ 0b1111`) y pasa `cin = 1`.
+3. Calcula las banderas `Z = res === 0 ? 1 : 0`, `N = (res >> 3) & 1`, `C = c4` y `V = c3 ^ c4`.
+4. Ejecuta tu función sobre los cuatro casos de esta lección: `6 + 5`, `3 - 5`, `(-5) + (-4)` (`11 + 12` en 4 bits) y `15 + 1`.
+
+**Cómo comprobar tu resultado:** tu script debe coincidir en los 4 casos con el interactivo `<SumadorAlu>` arriba: `6 + 5` → `1011` (`Z=0, N=1, C=0, V=1`); `3 - 5` → `1110` (`Z=0, N=1, C=0, V=0`); `11 + 12` → `0111` (`Z=0, N=0, C=1, V=1`); y `15 + 1` → `0000` (`Z=1, N=0, C=1, V=0`).
 
 ## Video de apoyo
 
@@ -80,6 +188,70 @@ Alterna los bits de `A` y `B`, cambia entre suma, resta (en complemento a dos) y
   ]}
 >
   En una ALU de 4 bits, ¿qué banderas se activan al sumar `15 + 1` (`1111 + 0001`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "C = 0 y V = 1",
+    "C = 1 y V = 0",
+    "C = 1 y V = 1",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: 0110 + 0101 = 1011. No sale acarreo del MSB (C = 0), pero dos positivos produjeron un resultado con MSB = 1 (V = 1).",
+    "Eso ocurriría al sumar (-1) + 1 = 0000, no 6 + 5.",
+    "Para tener C = 1 y V = 1 se necesitaría desbordar sumando dos negativos, como (-5) + (-4).",
+  ]}
+>
+  Al sumar `6 + 5` (`0110 + 0101`) en una ALU de 4 bits, ¿qué valores toman las banderas `C` (acarreo) y `V` (desbordamiento con signo)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque en un sumador ripple-carry el acarreo debe propagarse secuencialmente bit a bit desde el bit 0 hasta el bit 63",
+    "Porque las compuertas XOR solo funcionan hasta 8 bits",
+    "Porque la ALU necesita leer de disco duro entre cada bit",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el camino crítico crece linealmente con el número de bits N, limitando la frecuencia máxima del reloj.",
+    "Las compuertas XOR funcionan en cualquier ancho de palabra.",
+    "La ALU opera completamente en silicio dentro del procesador, sin acceder al disco.",
+  ]}
+>
+  ¿Por qué un sumador *ripple-carry* de 64 bits no se usa tal cual en procesadores modernos de alta frecuencia?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Sumar dos números con signo distinto nunca puede causar desbordamiento con signo (V = 0)",
+    "Sumar un positivo y un negativo siempre enciende V = 1",
+    "Restar dos números iguales enciende V = 1",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el resultado siempre queda entre ambos operandos, dentro del rango representable, así que V = 0 siempre.",
+    "Al contrario: el desbordamiento con signo solo ocurre cuando ambos operandos tienen el mismo signo y el resultado cambia de signo.",
+    "Restar dos números iguales da 0 (Z = 1, V = 0).",
+  ]}
+>
+  ¿Qué afirmación es siempre verdadera sobre la bandera de desbordamiento con signo (`V`) al sumar dos enteros en complemento a dos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un multiplexor conectado a las salidas de los bloques internos (sumador, AND, OR, etc.)",
+    "Un decodificador de disco",
+    "Un condensador de arranque",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las señales de control de la operación seleccionan mediante un multiplexor cuál salida pasa al bus de resultado.",
+    "Los decodificadores de disco son externos al CPU.",
+    "Los condensadores regulan energía, no seleccionan operaciones lógicas.",
+  ]}
+>
+  ¿Qué bloque combinacional de la lección anterior permite a la ALU entregar el resultado de `AND`, `OR`, `SUMA` o `RESTA` según el código de operación?
 </Pregunta>
 
 <Tarjetas items={[

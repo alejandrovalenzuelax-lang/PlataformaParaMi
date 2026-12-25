@@ -2,7 +2,7 @@
 titulo: "ETL reproducible con Power Query y SQL"
 materia: FO19
 orden: 4
-duracion_min: 30
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -55,6 +55,113 @@ GROUP BY m.entidad;
 
 <Clave>Dos ejecuciones con el mismo archivo y las mismas reglas deben producir los mismos registros.</Clave>
 
+## Por qué el orden de evaluación en SQL y ETL cambia el resultado
+
+En la lección 3 comprobaste que mezclar granos o tipos arruina las cifras. Ahora automatizas esa limpieza en un flujo **ETL (Extraer, Transformar, Cargar)** para que nadie vuelva a editar un CSV a mano en Excel.
+
+Al escribir consultas analíticas en SQL, el orden en que *escribes* las cláusulas no es el orden en que el motor las *ejecuta*. Recordar el **orden lógico de ejecución** evita la mayoría de los errores en `GROUP BY`:
+
+1. **`FROM` y `JOIN`:** arma la tabla combinada de origen.
+2. **`WHERE`:** filtra **filas individuales** antes de agrupar (por ejemplo, `WHERE h.anio = 2020`).
+3. **`GROUP BY`:** agrupa las filas filtradas por una o más columnas.
+4. **`HAVING`:** filtra **grupos ya agregados** (por ejemplo, `HAVING SUM(h.poblacion) > 50000`).
+5. **`SELECT`:** calcula las columnas y alias de salida.
+6. **`ORDER BY` y `LIMIT`:** ordena y recorta el resultado final.
+
+### ETL frente a ELT y el peligro silencioso de un `JOIN` muchos a muchos
+
+En proyectos pequeños y locales (como generar el JSON del tablero censal) conviene **ETL**: transformas antes de cargar el resultado limpio. En almacenes en la nube modernos también existe **ELT** (*Extract, Load, Transform*), donde primero cargas los datos crudos al almacén y luego los transformas con SQL dentro de la base de datos.
+
+En ambos enfoques, el bug más peligroso se llama **explosión de filas (*fan-out*)**: si haces `JOIN` entre una tabla de hechos (1 fila por municipio) y una dimensión que por error tiene 2 filas con la misma clave municipal, cada fila de hechos se duplica y `SUM(poblacion)` entrega el **doble** de habitantes sin lanzar ningún mensaje de error.
+
+### Errores comunes en flujos ETL
+
+- **Convertir tipos antes de filtrar filas basura:** si conviertes `POBTOT` a entero antes de filtrar localidades con `*`, el paso falla o genera nulos silenciosos. Filtra primero, tipa después.
+- **Usar `WHERE` para filtrar una agregación (`WHERE SUM(ventas) > 1000`):** SQL lanza error porque `WHERE` corre antes de `GROUP BY`; para filtrar grupos se usa `HAVING`.
+- **Sobrescribir el archivo crudo original:** nunca modifiques el CSV/ZIP descargado del INEGI; trátalo como **inmutable** para poder reproducir o auditar cualquier paso meses después.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: detectar y corregir una explosión de filas (*fan-out*) en un `JOIN`
+
+Supón dos tablas pequeñas:
+- `hechos_censo`: `("01001", 2020, 948990)`, `("01005", 2020, 129929)`.
+- `dim_municipio` (con un duplicado accidental en `"01001"`): `("01001", "Aguascalientes")`, `("01001", "Aguascalientes ")`, `("01005", "Jesús María")`.
+
+1. **Al ejecutar `JOIN` sin verificar unicidad en `dim_municipio`:**
+   - `"01001"` hace match dos veces → genera 2 filas de `948,990` (`1,897,980`).
+   - `"01005"` hace match una vez → `129,929`.
+   - `SUM(poblacion)` devuelve **`2,027,909`** en vez de **`1,078,919`** (error de `+948,990` habitantes sin aviso de SQL).
+2. **Solución reproducible:** antes del `JOIN`, aplicar `TRIM()` a los nombres y deduplicar/verificar unicidad de la clave primaria en `dim_municipio` (`COUNT(*) = COUNT(DISTINCT clave)`).
+
+### Ejemplo 2: consulta SQL completa con `WHERE`, `GROUP BY`, `HAVING` y `ORDER BY`
+
+Queremos listar las entidades con más de `1,000,000` habitantes en el corte `2020`, ordenadas de mayor a menor población, incluyendo su razón habitantes por vivienda:
+
+```sql
+SELECT m.entidad,
+       SUM(h.poblacion) AS poblacion_total,
+       SUM(h.viviendas_habitadas) AS viviendas_total,
+       ROUND(1.0 * SUM(h.poblacion) / SUM(h.viviendas_habitadas), 2) AS hab_por_viv
+FROM hechos_censo AS h
+JOIN dim_municipio AS m ON m.clave = h.clave_municipio
+WHERE h.anio = 2020
+GROUP BY m.entidad
+HAVING SUM(h.poblacion) > 1000000
+ORDER BY poblacion_total DESC;
+```
+
+Observa dos detalles clave: `WHERE h.anio = 2020` filtra filas antes de agrupar; `HAVING SUM(h.poblacion) > 1000000` filtra grupos después de sumar; y `1.0 *` evita la división entera en motores como SQLite o PostgreSQL.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿WHERE o HAVING?"
+  pista="WHERE filtra filas individuales antes de GROUP BY; HAVING filtra grupos después de calcular SUM, COUNT o AVG."
+  solucion="a) WHERE anio = 2020 (es un atributo de cada fila antes de agrupar). b) HAVING COUNT(*) >= 5 (filtra grupos según un conteo agregado). c) WHERE entidad = 'Aguascalientes' (atributo de fila) y HAVING SUM(poblacion) > 100000 (condición sobre la suma del grupo)."
+>
+  Indica si cada condición va en `WHERE` o en `HAVING`: a) quedarte solo con el año `2020`, b) conservar solo entidades que tengan al menos `5` municipios, c) filtrar `entidad = 'Aguascalientes'` y luego mostrar solo regiones con población total mayor a `100,000`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ordena los pasos de transformación en Power Query / código"
+  pista="Recuerda: primero filtra el grano y limpia marcas de ausencia, luego convierte tipos, luego concilia contra el total."
+  solucion="Orden correcto: 1) Importar CSV forzando claves como texto y UTF-8. 2) Filtrar LOC === '0000' y MUN !== '000' (respaldando antes la fila estatal 000 para control). 3) Convertir POBTOT y TVIVHAB a enteros. 4) Conciliar suma municipal contra el total estatal antes de escribir el JSON."
+>
+  Ordena correctamente estos 4 pasos de transformación: (A) convertir `POBTOT` a entero, (B) importar CSV en UTF-8 con claves como texto, (C) conciliar la suma contra la fila estatal y exportar JSON, (D) filtrar únicamente filas municipales (`LOC = '0000'`, `MUN != '000'`).
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcula el error exacto de un JOIN con clave duplicada"
+  pista="Por cada fila en hechos que coincida con k filas en la dimensión, su valor se suma k veces."
+  solucion="Sin duplicado: 500 + 300 + 200 = 1,000. Si la clave del municipio de 300 aparece 3 veces en la dimensión, el JOIN genera 3 filas de 300 (900) más 500 más 200 = 1,600. El error es +600 (+60 % inflado)."
+>
+  Tres municipios tienen poblaciones `500`, `300` y `200`. Si el segundo municipio (`300`) aparece **3 veces** por error en `dim_municipio`, ¿qué total erróneo devolverá `SUM(h.poblacion)` después del `JOIN`?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Escribe la verificación de unicidad antes de cargar"
+  pista="En SQL, una clave es única si el número total de filas coincide con el número de claves distintas (o si GROUP BY clave HAVING COUNT(*) > 1 devuelve 0 filas)."
+  solucion="Consulta de auditoría: `SELECT clave, COUNT(*) AS repeticiones FROM dim_municipio GROUP BY clave HAVING COUNT(*) > 1;`. Si devuelve al menos 1 fila, el flujo ETL debe detenerse con error antes de ejecutar el JOIN y antes de sobrescribir el JSON publicado."
+>
+  Escribe la consulta SQL que detecta si `dim_municipio` tiene claves duplicadas antes de hacer el `JOIN` y explica qué debe hacer el pipeline ETL si esa consulta devuelve filas.
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** implementar y ejecutar en Node.js un mini-pipeline ETL reproducible con prueba de unicidad y conciliación.
+
+1. Abre `node` o crea un archivo temporal `mini-etl.mjs`.
+2. Define un arreglo crudo con 4 filas simulando ITER (1 estatal con `POBTOT = 1000`, 2 municipales de `600` y `400`, y 1 localidad de `600` con `LOC = "0001"`).
+3. Escribe tres funciones puras: `extraerControlEstatal(filas)`, `transformarMunicipios(filas)` (filtra `LOC === '0000' && MUN !== '000'`, convierte a enteros y verifica unicidad de clave con `Set`) y `conciliar(municipios, controlEstatal)` que lance error si la suma no coincide.
+4. Ejecuta primero con los datos limpios (debe pasar) y luego agrega un duplicado en un municipio para comprobar que tu conciliación detiene la carga con error.
+
+**Cómo comprobar tu resultado:** con los datos limpios el script debe devolver `2` municipios sumando `1000 === 1000`; al insertar un duplicado, debe lanzar una excepción antes de publicar el resultado.
+
 Escribe una receta con entrada, filtro, tipos, destino y totales de verificación. Después describe qué harías si faltara un municipio. La prueba de conciliación debe reportar el problema antes de reemplazar el JSON.
 
 ## Video de apoyo
@@ -77,6 +184,26 @@ Escribe una receta con entrada, filtro, tipos, destino y totales de verificació
 <Pregunta opciones={["Conciliar claves y totales con el control estatal","Comprobar que el archivo termina en .json","Ordenar nombres alfabéticamente"]} correcta={0}
           explicacion={["Revisa cobertura y consistencia de los conteos.","La extensión no informa qué registros hay.","Ordenar no detecta las filas ausentes."]}>
   ¿Qué prueba permite detectar que faltó un municipio?
+</Pregunta>
+
+<Pregunta opciones={["WHERE filtra filas individuales antes de agrupar; HAVING filtra grupos después de GROUP BY","Son sinónimos exactos en SQL","HAVING siempre corre antes de FROM"]} correcta={0}
+          explicacion={["Correcto: por ejemplo WHERE anio = 2020 filtra registros y HAVING SUM(poblacion) > 100000 filtra los resultados agregados.","No son sinónimos: usar una función agregada como SUM() dentro de WHERE produce error.","FROM y JOIN siempre se evalúan al inicio del plan lógico."]}>
+  ¿Cuál es la diferencia entre `WHERE` y `HAVING` en una consulta analítica con `GROUP BY`?
+</Pregunta>
+
+<Pregunta opciones={["Conservar intacto el archivo original descargado y documentar cada transformación paso a paso en código o Power Query","Editar las celdas manualmente en Excel y guardar encima del archivo original","Borrar el diccionario de datos una vez terminada la limpieza"]} correcta={0}
+          explicacion={["Correcto: mantener el origen inmutable y automatizar pasos garantiza que dos ejecuciones produzcan exactamente el mismo resultado.","Editar a mano encima del original destruye la trazabilidad y no es reproducible.","El diccionario es necesario para auditar unidades, claves y supresiones."]}>
+  ¿Qué práctica hace que un proceso ETL sea realmente **reproducible**?
+</Pregunta>
+
+<Pregunta opciones={["SELECT clave, COUNT(*) FROM dim_municipio GROUP BY clave HAVING COUNT(*) > 1","SELECT * FROM dim_municipio ORDER BY nombre","DELETE FROM dim_municipio"]} correcta={0}
+          explicacion={["Correcto: agrupa por clave y devuelve únicamente las claves repetidas para detener el ETL antes de inflar un JOIN.","Ordenar por nombre no detecta claves repetidas automáticamente.","Borrar la tabla destruiría la dimensión."]}>
+  ¿Qué consulta SQL comprueba si una tabla de dimensión tiene claves duplicadas antes de hacer un `JOIN`?
+</Pregunta>
+
+<Pregunta opciones={["Porque en ETL se limpia y transforma antes de cargar al destino final; en ELT se carga el dato crudo al almacén y se transforma allí con SQL","Porque ELT elimina por completo la etapa de transformación","Porque ETL no permite usar SQL"]} correcta={0}
+          explicacion={["Correcto: ambos incluyen extracción, transformación y carga, pero cambian el orden según la arquitectura de destino.","En ambos modelos el dato siempre se transforma antes de llegar al usuario final.","ETL puede usar SQL, Python o Power Query en su fase de transformación."]}>
+  ¿En qué se diferencia **ETL** de **ELT**?
 </Pregunta>
 
 ## Tarjetas de repaso

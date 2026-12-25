@@ -2,13 +2,13 @@
 titulo: "JavaScript en el navegador, APIs y seguridad web"
 materia: FP26
 orden: 4
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
   - Manipular el DOM y escuchar eventos sin inyectar HTML no confiable.
-  - Consumir datos asíncronos con async/await y fetch manejando errores.
-  - Explicar cómo prevenir XSS con textContent y una política CSP estricta.
+  - Consumir datos asíncronos con async/await y fetch manejando errores HTTP y de red.
+  - Explicar cómo prevenir XSS con textContent, createElement y una política CSP estricta.
 fuentes:
   - titulo: "Aprende desarrollo web"
     autor: "MDN Web Docs"
@@ -24,6 +24,20 @@ JavaScript convierte una página estática en una aplicación interactiva: valid
 
 Cuando insertas texto que proviene de un usuario o de un servicio externo (como un feed de noticias), usa siempre `elemento.textContent = dato`. Nunca concatenes texto externo dentro de `innerHTML`, porque cualquier etiqueta `<script>` o atributo `onerror` se ejecutaría en el navegador de la víctima (**XSS**).
 
+### Cómo conecta con las lecciones anteriores y cómo funciona el DOM por dentro
+
+En las lecciones 2 y 3 viste cómo HTML construye la estructura semántica y CSS pinta las cajas. Cuando el navegador analiza el HTML, crea en memoria una jerarquía de objetos JavaScript llamada **DOM (*Document Object Model*)**: cada etiqueta (`<article>`, `<button>`, `<p>`) se convierte en un nodo con propiedades y métodos (`querySelector`, `createElement`, `append`, `addEventListener`).
+
+Construir nodos con `document.createElement` + `textContent` es apenas unas líneas más largo que usar plantillas con `innerHTML`, pero tiene una garantía matemática: el navegador **nunca** vuelve a invocar el parser de HTML sobre los datos. Incluso si un atacante escribe `<img src=x onerror="alert(1)">` como nombre de usuario, el navegador lo muestra literalmente como texto inofensivo.
+
+### Defensa en profundidad: `textContent` + validación de URLs + CSP
+
+En seguridad web ninguna capa debe quedar sola:
+
+1. **Capa 1 — Construcción segura del DOM:** usar `textContent` para textos y `createElement` + `setAttribute` solo con atributos seguros.
+2. **Capa 2 — Validación de protocolos en enlaces:** incluso sin `innerHTML`, asignar `enlace.href = urlExterna` es peligroso si `urlExterna` empieza con `javascript:alert(1)`. Antes de asignar un `href` externo, comprueba con `new URL(url)` que `protocol` sea `'https:'` o `'http:'`.
+3. **Capa 3 — `Content-Security-Policy` (CSP):** encabezado HTTP enviado por el servidor (en este proyecto vive en `public/_headers`) que declara explícitamente desde qué orígenes puede cargarse un `<script>`, un estilo o una imagen, y bloquea scripts en línea (`unsafe-inline`). Aunque algún día se colara un error en el código, la CSP frena la ejecución.
+
 ## Asincronía con `fetch` y `async/await`
 
 ```js
@@ -38,9 +52,182 @@ async function cargarCursos(url) {
 
 Nota el `if (!respuesta.ok)`: `fetch` solo rechaza la promesa por fallos de red; un `404` o `500` sigue resolviendo la promesa y debes revisarlo explícitamente.
 
+### Por qué JavaScript es de un solo hilo y necesita asincronía
+
+El navegador ejecuta tu JavaScript, calcula estilos y pinta los 60 cuadros por segundo en el **mismo hilo principal**. Si una petición de red bloqueara ese hilo durante 400 ms esperando al servidor, la página se congelaría por completo: el usuario no podría ni desplazarse ni pulsar botones.
+
+Por eso `fetch()` devuelve una **Promesa (*Promise*)** de inmediato, delega la descarga al subsistema de red del navegador y libera el hilo principal. Con `async/await`, escribes el flujo paso a paso sin bloquear la interfaz y manejas tanto errores de red como códigos `4xx`/`5xx` dentro de un único bloque `try / catch`.
+
+### Errores comunes al mezclar DOM, `fetch` y seguridad
+
+1. **Confiar en `innerHTML` «porque los datos vienen de mi propia API»:** si esa API agrega noticias externas o reseñas de clientes, el atacante inyecta el payload en la fuente y tu sitio lo ejecuta.
+2. **Olvidar `try / catch` alrededor de `await fetch(...)`:** si el celular entra en un túnel sin señal, la promesa rechaza y deja el botón atorado en «Cargando…» para siempre.
+3. **Dejar `sandbox="allow-scripts allow-same-origin"` en un `iframe` con código de terceros:** al tener el mismo origen y permiso de scripts, el código dentro del `iframe` puede acceder a `window.frameElement`, quitarse el atributo `sandbox` y leer `localStorage` o IndexedDB de la página padre.
+
 <Clave>Combina `textContent` (tratar datos externos como texto plano) con una CSP estricta (`Content-Security-Policy`) para bloquear scripts no autorizados.</Clave>
 
 <Cuidado>Un `iframe` con `sandbox="allow-scripts allow-same-origin"` permite que el código dentro del iframe se quite su propio sandbox. Por eso el editor de esta plataforma omite `allow-same-origin`.</Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): renderizar una lista de comentarios sin XSS
+
+Supón que recibes este arreglo desde una API:
+
+```js
+const comentarios = [
+  { autor: 'Elena', texto: 'Muy útil el mapa de horarios.' },
+  { autor: 'Atacante', texto: '<img src=x onerror="alert(1)">' },
+];
+```
+
+**Implementación segura paso a paso:**
+
+```js
+function renderizarComentarios(contenedor, lista) {
+  const fragmento = document.createDocumentFragment();
+  for (const { autor, texto } of lista) {
+    const item = document.createElement('li');
+    const fuerte = document.createElement('strong');
+    fuerte.textContent = `${autor}: `;
+    const parrafo = document.createElement('span');
+    parrafo.textContent = texto;
+    item.append(fuerte, parrafo);
+    fragmento.append(item);
+  }
+  contenedor.replaceChildren(fragmento);
+}
+```
+
+1. `DocumentFragment` agrupa todos los `<li>` en memoria y los inserta en un solo paso (`replaceChildren`), evitando múltiples recálculos de diseño.
+2. `textContent` escapa automáticamente `<` y `>`, de modo que el segundo comentario se muestra como texto literal sin disparar ningún `onerror`.
+
+### Ejemplo 2 (intermedio): validar enlaces externos y manejar fallos de `fetch`
+
+```js
+export function esUrlSegura(cruda) {
+  try {
+    const parsed = new URL(cruda);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+export async function obtenerCatalogo(url, fetcher = fetch) {
+  const res = await fetcher(url);
+  if (!res.ok) {
+    throw new Error(`No se pudo cargar el catálogo (HTTP ${res.status}).`);
+  }
+  const datos = await res.json();
+  if (!Array.isArray(datos)) {
+    throw new Error('Formato inesperado: se esperaba una lista.');
+  }
+  return datos.filter((item) => typeof item.titulo === 'string' && esUrlSegura(item.url));
+}
+```
+
+**Qué resuelve este patrón:**
+- Filtra enlaces peligrosos como `javascript:alert(1)` o `data:text/html,...` antes de que toquen el DOM.
+- Comprueba `res.ok` y la forma básica de los datos (`Array.isArray`), protegiendo la interfaz frente a respuestas inesperadas del servidor.
+- Permite inyectar `fetcher` en pruebas unitarias sin depender de la red real.
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Reemplaza innerHTML por construcción segura del DOM" pista="Crea cada etiqueta con document.createElement y asigna el contenido con textContent.">
+  Reescribe la siguiente función vulnerable para que elimine por completo el riesgo de XSS:
+
+  ```js
+  function mostrarAviso(caja, usuario, mensaje) {
+    caja.innerHTML = `<p><strong>${usuario}</strong>: ${mensaje}</p>`;
+  }
+  ```
+  <div slot="solucion">
+    ```js
+    function mostrarAviso(caja, usuario, mensaje) {
+      const p = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = usuario;
+      p.append(strong, `: ${mensaje}`);
+      caja.replaceChildren(p);
+    }
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Identifica por qué un enlace puede ejecutar JavaScript" pista="Piensa en el protocolo javascript: dentro del atributo href.">
+  Un formulario pide a los usuarios el enlace a su portafolio y lo inserta así:
+  ```js
+  const a = document.createElement('a');
+  a.textContent = 'Ver portafolio';
+  a.href = datoUsuario;
+  ```
+  Aunque se usó `textContent` para el texto visible, ¿qué cadena podría escribir un atacante en `datoUsuario` para ejecutar código al hacer clic, y cómo lo impides?
+  <div slot="solucion">
+    El atacante puede escribir `javascript:alert(document.cookie)`. Aunque el texto diga «Ver portafolio», hacer clic en el enlace ejecuta ese código en el origen del sitio.
+
+    **Solución:** validar con `const u = new URL(datoUsuario)` que `u.protocol === 'https:' || u.protocol === 'http:'` antes de asignar `a.href = u.href`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Corrige el manejo de errores en fetch" pista="Recuerda que un 500 Internal Server Error NO hace que fetch lance excepción automáticamente.">
+  ¿Qué fallo lógico tiene este código cuando el servidor responde `500 Internal Server Error` con una página HTML de error?
+
+  ```js
+  async function cargarPerfil() {
+    try {
+      const res = await fetch('/api/perfil');
+      const perfil = await res.json();
+      return perfil.nombre;
+    } catch {
+      return 'Sin conexión';
+    }
+  }
+  ```
+  <div slot="solucion">
+    1. Como no revisa `if (!res.ok)`, intenta ejecutar `res.json()` sobre una página HTML `500`, lo que lanza un `SyntaxError`.
+    2. El `catch` oculta el código `500` y miente diciendo `'Sin conexión'` aunque sí hubo red.
+
+    **Corrección:** comprobar `if (!res.ok) throw new Error(\`HTTP \${res.status}\`);` antes de `res.json()`, y distinguir errores de servidor frente a falta de red en el mensaje al usuario.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Lee e interpreta una directiva CSP" pista="Fíjate en default-src, script-src y frame-ancestors.">
+  Un sitio publica este encabezado:
+  ```http
+  Content-Security-Policy: default-src 'self'; script-src 'self'; img-src 'self' https:; frame-ancestors 'none'
+  ```
+  Indica si el navegador **permite o bloquea** cada acción:
+  1. Cargar `/scripts/app.js` desde el mismo dominio.
+  2. Ejecutar `<button onclick="borrar()">Borrar</button>`.
+  3. Incrustar tu sitio dentro de un `<iframe>` en otro dominio (ataque *clickjacking*).
+  <div slot="solucion">
+    1. **Permite:** cumple `script-src 'self'`.
+    2. **Bloquea:** los manejadores inline `onclick="..."` están prohibidos porque no existe `'unsafe-inline'`.
+    3. **Bloquea:** `frame-ancestors 'none'` impide que cualquier página incruste tu sitio en un `<iframe>`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Encuentra los dos fallos de aislamiento en un visor HTML" pista="Revisa la combinación de flags en sandbox y cómo se comunica la página padre con el iframe.">
+  Un equipo crea un visor de plantillas de correo con:
+  ```html
+  <iframe src="/visor.html" sandbox="allow-scripts allow-same-origin"></iframe>
+  ```
+  Explica por qué esa combinación anula el sandbox y qué cambio exacto necesita el atributo `sandbox` para que el visor pueda ejecutar JavaScript sin acceder a `parent.document` ni a `localStorage` del sitio principal.
+  <div slot="solucion">
+    Al combinar `allow-scripts` y `allow-same-origin` en un iframe del mismo origen, el script interno tiene acceso a `window.frameElement` y puede ejecutar `window.frameElement.removeAttribute('sandbox')` o leer directamente `parent.localStorage`.
+
+    **Cambio exacto:** quitar `allow-same-origin` y dejar solo `sandbox="allow-scripts"`. Con eso el iframe recibe un origen opaco (`"null"`), puede ejecutar su propio JS aislado y cualquier acceso a `parent.document` lanza `SecurityError`.
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): prueba XSS bloqueado y `fetch` con errores controlados
+
+1. Abre el archivo `public/_headers` de este repositorio (o cualquier sitio estático que tengas en local) y revisa su `Content-Security-Policy`.
+2. En un archivo local `prueba-dom.html` + `prueba-dom.js`, construye una lista de notas donde un formulario agrega elementos usando **únicamente** `createElement` y `textContent`, más un enlace validado con `esUrlSegura()`.
+3. Intenta inyectar `<img src=x onerror="alert('XSS')">` como texto y `javascript:alert(1)` como URL.
+4. Agrega un botón que llame a `fetch('/ruta-que-no-existe.json')`, verifique `respuesta.ok` y muestre en un `<p role="status">` el mensaje exacto `Error HTTP 404` sin romper la consola.
+5. **Cómo comprobar que lo lograste:** (a) el payload `<img ...>` aparece impreso como texto inofensivo, (b) la URL `javascript:` es rechazada antes de crear el enlace, y (c) el `404` muestra un mensaje limpio para el usuario en lugar de un `SyntaxError` silencioso.
 
 ## Video de apoyo
 
@@ -80,10 +267,77 @@ Nota el `if (!respuesta.ok)`: `fetch` solo rechaza la promesa por fallos de red;
   ¿Qué hace `fetch()` cuando el servidor responde con `404 Not Found`?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    "Nada, porque textContent ya protegió todo el enlace",
+    "Si dato empieza con javascript:, hacer clic en el enlace ejecutará código arbitrario en tu origen",
+    "El navegador convierte automáticamente javascript: a https:",
+  ]}
+  correcta={1}
+  explicacion={[
+    "textContent solo protege el texto interno del enlace, no el atributo href.",
+    "Correcto: siempre debes validar con new URL() que el protocolo sea https: o http: antes de asignar href.",
+    "El navegador no reescribe javascript: a https:; lo ejecuta si CSP no lo frena.",
+  ]}
+>
+  Qué riesgo existe si asignas `enlace.href = urlExterna` sin validar su protocolo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permite que el script dentro del iframe se quite su propio sandbox y acceda al origen padre",
+    "Impide que el iframe cargue hojas de estilo CSS",
+    "Bloquea cualquier mensaje con postMessage",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: esa combinación permite escapar del aislamiento cuando el iframe sirve contenido del mismo origen.",
+    "Los estilos CSS del iframe no se bloquean por esa combinación.",
+    "postMessage funciona incluso sin allow-same-origin.",
+  ]}
+>
+  ¿Por qué es peligroso combinar `sandbox="allow-scripts allow-same-origin"` en un `iframe` del mismo dominio que ejecuta código no confiable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Agrupa todos los nodos nuevos en memoria y actualiza el DOM en una sola operación",
+    "Cifra los datos con TLS antes de mostrarlos en pantalla",
+    "Ejecuta las operaciones del DOM en un segundo hilo del procesador",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: insertar 50 filas en un DocumentFragment y luego adjuntarlo una sola vez reduce recálculos de diseño.",
+    "El cifrado TLS corresponde al transporte de red (HTTPS), no al DOM.",
+    "Toda manipulación del DOM ocurre en el hilo principal.",
+  ]}
+>
+  ¿Qué ventaja de rendimiento ofrece usar `document.createDocumentFragment()` al construir una lista larga de nodos en el DOM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Solo bloquea imágenes de otros dominios",
+    "Bloquea scripts inline y orígenes no autorizados, actuando como red de seguridad contra XSS",
+    "Sustituye la necesidad de validar entradas en el servidor",
+  ]}
+  correcta={1}
+  explicacion={[
+    "CSP puede restringir scripts, estilos, fuentes, marcos (frame-ancestors) y conexiones, no solo imágenes.",
+    "Correcto: CSP limita qué código puede ejecutarse en la página incluso si aparece un error de escape en el frontend.",
+    "CSP es una capa del navegador y nunca reemplaza la validación ni autorización en el backend.",
+  ]}
+>
+  ¿Qué papel cumple una `Content-Security-Policy` (CSP) estricta dentro de una estrategia de defensa en profundidad?
+</Pregunta>
+
 <Tarjetas items={[
   { frente: "¿Por qué evitar innerHTML con datos externos?", reverso: "Porque permite inyección de scripts (XSS); usa textContent." },
   { frente: "¿Cuándo rechaza la promesa fetch()?", reverso: "Solo ante errores de red o cancelación; los errores HTTP 4xx/5xx devuelven respuesta.ok === false." },
   { frente: "¿Qué protege una Content-Security-Policy (CSP)?", reverso: "Limita qué orígenes y scripts/estilos puede ejecutar el navegador, mitigando XSS." },
+  { id: "fp26-04-url", frente: "¿Cómo validas una URL externa antes de asignarla a enlace.href?", reverso: "Con new URL(cruda) verificando que protocol sea 'https:' o 'http:' para bloquear esquemas javascript:." },
+  { id: "fp26-04-sandbox", frente: "¿Por qué un iframe de código no confiable debe usar sandbox='allow-scripts' sin allow-same-origin?", reverso: "Para darle un origen opaco ('null') e impedir que escape del sandbox o acceda al DOM y almacenamiento del sitio padre." },
+  { id: "fp26-04-fragment", frente: "¿Para qué sirve document.createDocumentFragment()?", reverso: "Para armar varios nodos en memoria y montarlos en el DOM en una sola operación, evitando reflujos repetidos." },
 ]} />
 
 ## Para ir más lejos

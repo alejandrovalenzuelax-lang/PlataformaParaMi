@@ -2,7 +2,7 @@
 titulo: "Seguridad en redes: firewalls, segmentación y VPN"
 materia: FP28
 orden: 5
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -27,6 +27,105 @@ Una red plana donde la impresora, las laptops de invitados y la base de datos co
 
 - **Intermediario (MITM — Man-in-the-Middle):** alguien en la misma red intenta interceptar o alterar comunicaciones sin cifrar. **Defensa:** usar siempre HTTPS/TLS, verificar alertas de certificado del navegador y nunca ignorar advertencias de certificado inválido en redes públicas.
 - **Denegación de servicio (DoS / DDoS):** saturar un servicio con más tráfico del que puede atender para romper su **disponibilidad**. **Defensa:** límites de tasa (*rate limiting*), caché en borde (CDN), filtrado de tráfico anómalo y arquitectura escalable.
+
+## Arquitectura de red defensiva: DMZ, *Zero Trust* y errores comunes
+
+En redes corporativas tradicionales se confiaba ciegamente en todo lo que estaba «dentro» del perímetro. Hoy se aplica **segmentación por zonas** (por ejemplo, una **DMZ** o zona desmilitarizada para servidores web públicos separada de la subred privada de bases de datos) junto con el enfoque **Confianza Cero (*Zero Trust*)**: nunca confiar solo porque una conexión proviene de la red interna; autenticar, autorizar y cifrar cada salto.
+
+Errores frecuentes al proteger redes:
+
+- **Confundir firewall con cifrado:** un firewall decide qué puertos y direcciones pasan, pero no cifra el contenido que atraviesa un puerto abierto; necesitas **TLS** (HTTPS) o **VPN** para proteger confidencialidad e integridad en tránsito.
+- **Usar una VPN comercial pensando que te vuelve «invisible» o reemplaza a HTTPS:** una VPN solo mueve el punto de salida de tu tráfico hacia el proveedor de VPN; la seguridad real contra sitios falsos o contraseñas débiles sigue dependiendo de HTTPS, MFA y buenos hábitos.
+- **Dejar reglas de firewall ordenadas al revés:** los firewalls evalúan reglas en orden secuencial (*first-match*): si colocas una regla genérica `ALLOW ANY` arriba de un `DENY`, la regla de bloqueo nunca llega a ejecutarse.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Diseñar reglas de firewall para una aplicación web de 2 niveles
+
+Tenemos un servidor web en la **DMZ** (`10.0.1.10`) y una base de datos PostgreSQL en la **red privada** (`10.0.2.20`, puerto `5432`):
+
+1. **Regla 1 (Entrada desde internet → DMZ `10.0.1.10`):** `ALLOW TCP 443` (solo HTTPS).
+2. **Regla 2 (DMZ `10.0.1.10` → Privada `10.0.2.20`):** `ALLOW TCP 5432` (solo desde la IP del servidor web).
+3. **Regla 3 (Internet → Privada `10.0.2.20`):** `DENY ANY` (la base de datos jamás es alcanzable desde internet).
+4. **Regla 4 (Por defecto al final):** `DENY ANY` (denegar todo lo no permitido explícitamente).
+
+### Ejemplo 2: Reducir impacto de saturación con *rate limiting* y caché CDN
+
+Si una API sin caché soporta `200` peticiones/segundo y recibe un pico de `2000` peticiones/segundo en un recurso público:
+
+1. **Con CDN en el borde (95 % de aciertos en caché):** solo el `5 %` (`2000 × 0.05 = 100` peticiones/s) llega al servidor de origen — dentro de su capacidad de `200 req/s`.
+2. **Con límite de tasa (*rate limiting*) por IP (ej. 60 req/min):** contiene ráfagas abusivas antes de que agoten CPU o conexiones a base de datos.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar un error de orden en reglas de firewall"
+  pista="Los firewalls aplican la primera regla que coincide de arriba hacia abajo."
+>
+  Un administrador escribe estas dos reglas en orden:
+  1. `ALLOW TCP ANY → 10.0.2.20:5432`
+  2. `DENY TCP 0.0.0.0/0 → 10.0.2.20:5432`
+  ¿Queda bloqueado el acceso externo a PostgreSQL (`5432`)? ¿Cómo deben reescribirse?
+<div slot="solucion">
+
+- **No queda bloqueado:** la Regla 1 coincide primero con cualquier conexión y la permite, así que la Regla 2 jamás se evalúa.
+- **Corrección:** poner primero la regla específica (`ALLOW TCP 10.0.1.10 → 10.0.2.20:5432`) y después el bloqueo por defecto (`DENY ANY → 10.0.2.20:5432`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular la carga residual en origen con caché CDN"
+  pista="Multiplica el tráfico total por la fracción que NO acierta en caché (1 - tasa_aciertos)."
+>
+  Tu sitio estático recibe un pico de `5000` peticiones por segundo. Si el CDN absorbe el `96 %` desde el borde, ¿cuántas peticiones por segundo llegan realmente al servidor de origen?
+<div slot="solucion">
+
+- Porcentaje que llega al origen: `100 % - 96 % = 4 %` (`0.04`).
+- Peticiones al origen: `5000 × 0.04 = 200` peticiones/segundo (`25×` menos carga que sin CDN).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Separar tres redes con VLANs en una oficina pequeña"
+  pista="Separa visitantes externos, equipos de trabajo y servidores críticos para bloquear movimiento lateral."
+>
+  Una oficina tiene Wi-Fi para visitantes, 15 laptops de empleados y 2 servidores internos con respaldos. Propón una segmentación en 3 VLANs e indica qué comunicación se permite y cuál se bloquea entre ellas.
+<div slot="solucion">
+
+1. **VLAN Invitados:** solo salida a internet (`80/443/DNS`); **bloqueada** completamente hacia VLAN Empleados y VLAN Servidores.
+2. **VLAN Empleados:** salida a internet y acceso controlado únicamente a los puertos de servicios autorizados en VLAN Servidores.
+3. **VLAN Servidores:** sin exposición directa a internet; administración solo mediante VPN/SSH autenticado y acceso restringido por mínimo privilegio.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Explicar Zero Trust frente al modelo de perímetro clásico"
+  pista="Piensa qué ocurre hoy con trabajo remoto y servicios en la nube donde ya no existe una sola oficina cerrada."
+>
+  ¿Por qué el modelo clásico de «castillo y foso» (confiar en todo equipo conectado a la red interna) dejó de ser suficiente y qué tres principios aplica **Zero Trust**?
+<div slot="solucion">
+
+- En el modelo de perímetro, si un solo equipo interno se compromete o un empleado trabaja desde casa/nube, el atacante puede moverse libremente por toda la red interna.
+- **Tres principios de Zero Trust:**
+  1. **Verificar explícitamente:** autenticar y autorizar cada solicitud (usuario, dispositivo, contexto), incluso dentro de la red local.
+  2. **Mínimo privilegio:** otorgar solo el acceso estrictamente necesario y temporal.
+  3. **Asumir brecha:** segmentar, cifrar todo tráfico interno (TLS) y registrar eventos para detectar anomalías rápido.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Revisa la configuración de tu router doméstico o de laboratorio: comprueba que usa cifrado Wi-Fi **WPA2-AES** o **WPA3** (nunca WEP ni abierto), que la contraseña de administración del router no es la de fábrica y que la red de invitados está aislada si tu router lo soporta.
+2. En tu terminal, ejecuta `curl -I https://example.com` y verifica que la negociación usa `HTTPS` (puerto `443`) y responde con encabezados válidos.
+3. **Criterio de comprobación:** confirmas el cifrado Wi-Fi vigente y verificas la diferencia práctica entre filtrado de puertos (firewall) y cifrado en tránsito (TLS).
 
 <Video youtube="F27PLin3TV0" inicio="0:00" fin="10:00" titulo="TCP connection walkthrough | Networking tutorial (13 of 13)" canal="Ben Eater (inglés)" />
 
@@ -78,6 +177,70 @@ Una red plana donde la impresora, las laptops de invitados y la base de datos co
   ]}
 >
   ¿Qué pilar de la tríada CIA ataca directamente una denegación de servicio (DoS)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que la regla genérica ALLOW ANY al principio coincide primero e impide que se evalúe el bloqueo posterior.',
+    'Que los firewalls siempre ignoran las reglas de puertos mayores a mil como el 5432.',
+    'Que una regla DENY requiere obligatoriamente desactivar el cifrado TLS en la red.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en firewalls secuenciales (first-match), las reglas específicas permitidas van primero y el DENY ANY va al final.',
+    'Los firewalls filtran cualquier puerto del 1 al 65535 por igual.',
+    'Las reglas de firewall operan de forma independiente al cifrado TLS.',
+  ]}
+>
+  En un firewall que evalúa reglas de arriba hacia abajo (*first-match*), ¿qué problema ocurre si colocas `ALLOW ANY` antes de una regla `DENY` específica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Confiar automáticamente en cualquier petición que provenga de una dirección IP privada 192.168.x.x.',
+    'Eliminar todas las contraseñas dentro de la oficina y depender únicamente del firewall de entrada.',
+    'Verificar explícitamente cada solicitud con mínimo privilegio y cifrado, sin asumir que la red interna es segura.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Confiar por IP privada es justo el modelo de perímetro que Zero Trust reemplaza.',
+    'Quitar autenticación interna facilita el movimiento lateral ante cualquier compromiso.',
+    'Correcto: Zero Trust autentica, autoriza y cifra cada comunicación incluso dentro de la red corporativa.',
+  ]}
+>
+  ¿Cuál es el principio central de la arquitectura de seguridad **Confianza Cero (*Zero Trust*)**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '200 peticiones por segundo, porque el 4 % restante que no acierta en caché llega al servidor de origen.',
+    '4800 peticiones por segundo, porque el CDN multiplica las solicitudes antes de enviarlas al origen.',
+    '0 peticiones por segundo, porque un CDN bloquea completamente toda comunicación con el servidor.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 5000 × (1 - 0.96) = 200 req/s, absorbiendo el 96 % en el borde.',
+    '4800 son las peticiones absorbidas por el CDN, no las que llegan al origen.',
+    'El CDN necesita consultar al origen para el porcentaje de fallos de caché (4 %).',
+  ]}
+>
+  Un sitio recibe un pico de `5000` peticiones por segundo y su CDN absorbe el `96 %` desde caché en el borde. ¿Cuántas peticiones por segundo llegan al servidor de origen?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Conectar la impresora, los invitados y la base de datos en la misma subred plana para simplificar cables.',
+    'Abrir el puerto 5432 de la base de datos a todo internet para facilitar consultas desde casa.',
+    'Aislar los equipos de invitados en una VLAN separada sin acceso a los servidores internos ni estaciones de trabajo.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Una red plana permite movimiento lateral inmediato entre invitados y servidores.',
+    'Exponer una base de datos directamente a internet amplía innecesariamente la superficie de ataque.',
+    'Correcto: aislar invitados en su propia VLAN bloquea el acceso hacia la red corporativa interna.',
+  ]}
+>
+  ¿Qué medida de diseño de red reduce el riesgo cuando una oficina ofrece Wi-Fi a visitantes externos?
 </Pregunta>
 
 ## Tarjetas para repasar

@@ -2,7 +2,7 @@
 titulo: "Fundamentos del testing"
 materia: FA06
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -36,6 +36,109 @@ Un defecto puede vivir meses sin provocar una falla hasta que aparece una entrad
 5. **Paradoja del pesticida:** repetir siempre exactamente las mismas pruebas deja de encontrar defectos nuevos; la suite debe evolucionar con el sistema.
 6. **Las pruebas dependen del contexto:** no se prueba igual un blog personal que un sistema bancario o un dispositivo médico.
 7. **Falacia de ausencia de errores:** un software sin fallos técnicos sigue fracasando si no resuelve la necesidad real del usuario.
+
+## Verificación vs. validación y pruebas basadas en riesgo
+
+Dos preguntas complementarias guían todo esfuerzo de calidad (estándar ISTQB):
+
+- **Verificación:** *¿estamos construyendo el producto correctamente?* (¿cumple la especificación técnica, tipos, contratos y diseño?).
+- **Validación:** *¿estamos construyendo el producto correcto?* (¿resuelve realmente la necesidad del usuario en su contexto real?).
+
+Como las pruebas exhaustivas son imposibles (Principio 2), se aplica **testing basado en riesgo**: dedica la mayor profundidad de pruebas a los módulos con mayor impacto de negocio y mayor complejidad histórica de cambios (Principio 4, agrupación de defectos).
+
+Errores frecuentes al empezar en testing:
+
+- **Confundir probar con depurar (*debugging*):** probar **descubre** fallas y aporta evidencia; depurar es la actividad de desarrollo que **localiza y corrige** el defecto en el código.
+- **No agregar una prueba de regresión al corregir un bug:** arreglar un fallo sin escribir la prueba que lo reproduce garantiza que volverá a aparecer meses después.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Trazar la cadena completa Error → Defecto → Falla
+
+1. **Error humano:** al programar una promoción «envío gratis a partir de `$500`», el desarrollador distrae su atención y piensa «mayor a 500».
+2. **Defecto en código:** escribe `if (total > 500)` en lugar de `if (total >= 500)`.
+3. **Falla observable:** un cliente hace una compra exacta de `$500.00` y la pantalla le cobra `$99` de envío pese al anuncio oficial.
+
+Nota que durante tres semanas con compras de `$350` y `$620` el defecto existía en el código, pero la falla solo apareció al tocar el valor límite `$500`.
+
+### Ejemplo 2: Calcular cuántas combinaciones haría inviable una prueba exhaustiva
+
+Supón un formulario de pedido con solo `5` campos: país (`10` opciones), cupón (`5` tipos), método de envío (`4`), cantidad (`1..100`) y horario (`6`):
+
+- Total de combinaciones: `10 × 5 × 4 × 100 × 6 = 120 000` combinaciones para una sola pantalla.
+- En lugar de probar las `120 000`, el testing profesional usa particiones de equivalencia, límites y pruebas de pares (*pairwise*) para cubrir el riesgo con unas pocas decenas de casos.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar error, defecto y falla en un cálculo de calificaciones"
+  pista="Error = persona; Defecto = línea de código; Falla = síntoma visible para el usuario."
+>
+  Un programador confunde la escala de aprobación (`6.0`) con `7.0` y escribe `return nota >= 7;`. Cuando una alumna saca `6.5`, el sistema le muestra «Reprobada». Identifica el **error**, el **defecto** y la **falla**.
+<div slot="solucion">
+
+- **Error:** confusión humana del programador sobre la calificación mínima aprobatoria.
+- **Defecto:** la condición `nota >= 7` en el código fuente (debería ser `nota >= 6`).
+- **Falla:** la pantalla muestra «Reprobada» cuando la entrada es `6.5`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Asociar situaciones reales con los 7 principios del testing"
+  pista="Identifica: paradoja del pesticida, agrupación de defectos, falacia de ausencia de errores y dependencia del contexto."
+>
+  Asocia cada situación con el principio ISTQB exacto que ilustra:
+  a) Una app no tiene ni un solo crash, pero nadie la usa porque el flujo de pago tarda 12 pasos.
+  b) El 75 % de los bugs del trimestre aparecieron en el mismo módulo antiguo de impuestos.
+  c) La suite de 40 pruebas lleva un año sin cambiar y ya no detecta los errores de las funciones nuevas.
+<div slot="solucion">
+
+- a) **Falacia de ausencia de errores** (cero fallos técnicos no garantiza utilidad real).
+- b) **Los defectos se agrupan** (principio de Pareto en módulos complejos).
+- c) **Paradoja del pesticida** (las pruebas deben revisarse y ampliarse continuamente).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Distinguir verificación de validación"
+  pista="Verificación compara contra la especificación; validación compara contra la necesidad real del usuario."
+>
+  Clasifica cada actividad como **Verificación** o **Validación**:
+  a) Ejecutar `npm test` y `astro check` para comprobar que el código cumple los tipos y reglas programadas.
+  b) Observar a 5 usuarios reales intentando completar una compra en un celular de gama media.
+<div slot="solucion">
+
+- a) **Verificación** (comprueba que construimos el software conforme a los contratos técnicos).
+- b) **Validación** (comprueba que el software realmente resuelve la tarea del usuario).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Estimar el costo de detección temprana vs. tardía"
+  pista="Compara el esfuerzo de corregir 10 defectos en desarrollo (15 min c/u) frente a corregirlos en producción (4 h c/u)."
+>
+  Si un equipo corrige un defecto en desarrollo en `0.25 horas`, pero un defecto que escapa a producción consume `4 horas` (diagnóstico, parche, despliegue de emergencia y soporte), ¿cuántas horas ahorra al detectar `12` defectos en desarrollo en lugar de producción?
+<div slot="solucion">
+
+- En desarrollo: `12 × 0.25 h = 3 horas`.
+- En producción: `12 × 4 h = 48 horas`.
+- **Ahorro directo:** `48 - 3 = 45 horas` (`16×` menos esfuerzo gracias al Principio 3: pruebas tempranas).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Revisa los últimos 5 commits o archivos de prueba en `src/lib/*.test.ts` de este repositorio.
+2. Elige una función real (por ejemplo `src/lib/respaldo.ts` o `src/lib/presupuesto-js.test.ts`) y escribe en tu cuaderno: (a) qué defecto concreto evita esa prueba, (b) qué falla vería Howard si se rompiera y (c) qué principio ISTQB justifica probar primero ese módulo.
+3. **Criterio de comprobación:** distingues sin ambigüedad error, defecto y falla sobre un módulo real del repositorio.
 
 <Video youtube="r9HdJ8P6GQI" inicio="0:00" fin="10:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
 
@@ -87,6 +190,70 @@ Un defecto puede vivir meses sin provocar una falla hasta que aparece una entrad
   ]}
 >
   ¿Por qué corregir un defecto encontrado en producción cuesta mucho más que detectarlo durante el diseño o desarrollo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Validación, porque comprueba con personas reales si el producto resuelve efectivamente su necesidad.',
+    'Depuración, porque modifica directamente las líneas de código fuente en tiempo real.',
+    'Compilación estática, porque solo revisa la sintaxis de TypeScript sin abrir la aplicación.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: observar usuarios reales confirma si estamos construyendo el producto correcto (validación).',
+    'La depuración consiste en localizar y corregir defectos en código.',
+    'La compilación estática pertenece a verificación técnica, no a validación con usuarios.',
+  ]}
+>
+  Observar a cinco usuarios reales intentando completar una compra en un celular para confirmar si el flujo les sirve corresponde a:
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El principio de pruebas exhaustivas, porque 40 pruebas bastan para cubrir cualquier sistema.',
+    'La agrupación de defectos, porque todas las fallas ocurren en el servidor de pruebas.',
+    'La paradoja del pesticida, porque repetir siempre las mismas pruebas sin actualizarlas deja de encontrar defectos nuevos.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El principio 2 dice justamente que las pruebas exhaustivas son imposibles.',
+    'La agrupación de defectos describe cómo los fallos se concentran en pocos módulos complejos.',
+    'Correcto: hay que evolucionar y ampliar los casos de prueba a medida que el software cambia.',
+  ]}
+>
+  Una suite de pruebas lleva un año sin modificarse y pasa siempre en verde, pero siguen apareciendo fallos en las nuevas funciones de la app. ¿Qué principio ISTQB explica esto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Testing identifica fallas aportando evidencia; depurar (debugging) localiza y corrige la causa raíz en el código.',
+    'Depurar es escribir pruebas en Vitest y testing es borrar comentarios del código fuente.',
+    'Ambos términos son idénticos y nunca los realizan personas o pasos distintos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: probar revela el síntoma o falla; depurar diagnostica y repara el defecto subyacente.',
+    'Es justo al revés en cuanto a pruebas en Vitest.',
+    'Separar detección (testing) de reparación (debugging) mejora el reporte y previene regresiones.',
+  ]}
+>
+  ¿Qué diferencia existe entre **probar (*testing*)** y **depurar (*debugging*)**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Error = la pantalla muestra Reprobada; Defecto = la alumna sacó 6.5.',
+    'Falla = la línea nota >= 7 en el archivo; Defecto = el usuario que ingresó 6.5.',
+    'Defecto = la condición errónea nota >= 7 en el código; Falla = mostrar Reprobada ante la entrada 6.5.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Mostrar Reprobada es la falla observable, no el error humano.',
+    'La línea de código equivocada es el defecto, no la falla.',
+    'Correcto: el error humano introdujo el defecto (nota >= 7) y al ejecutarse con 6.5 provocó la falla.',
+  ]}
+>
+  Un programador escribió `nota >= 7` en lugar de `nota >= 6` y el sistema mostró «Reprobada» a una alumna con `6.5`. ¿Qué clasificación es correcta?
 </Pregunta>
 
 ## Tarjetas para repasar

@@ -2,7 +2,7 @@
 titulo: "Pensar como programador: descomponer, depurar y probar"
 ruta: fundamentos
 orden: 7
-duracion_min: 25
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -61,6 +61,131 @@ Cada vez que arregles un error, agrega un `assert` con ese caso exacto. Así con
 <Cuidado>
   Un error sutil es silenciar excepciones con `except Exception: pass`. Ocultar un fallo hace que el programa siga corriendo con datos corruptos y te esconde la pista exacta que necesitabas para arreglarlo.
 </Cuidado>
+
+## Cómo diseñar pruebas de regresión y aislar bugs en menos de 5 minutos
+
+Con esta lección cierras la primera mitad de Fundamentos (terminal, Git, matemáticas discretas y Python). La diferencia entre un principiante que pasa dos horas pegado a un bug y un ingeniero que lo resuelve en diez minutos no es la memoria, sino el **método**:
+
+1. **Bisección mental del programa:** si un flujo tiene 6 pasos y el resultado final sale mal, imprime o inspecciona el estado justo en el **paso 3** (la mitad). Si en el paso 3 ya está mal, el bug vive en los pasos 1–3; si está bien, vive en 4–6. Igual que `git bisect` en la lección 2, divides el espacio de búsqueda a la mitad cada vez.
+2. **Separar lógica pura de E/S:** si tu función lee de teclado (`input()`) y calcula a la vez, no puedes probarla con `assert`. Si recibe parámetros y devuelve un valor, puedes probar 10 casos límite en 1 milisegundo.
+3. **Contrato explícito para entradas inválidas:** decide de antemano si un caso inválido (como una lista con menos de 2 elementos distintos en `segundo_mayor`) devuelve `None` o lanza `ValueError` con un mensaje claro; nunca devuelvas un número mágico como `0` o `-1` que pueda confundirse con un resultado real.
+
+### Errores comunes al descomponer y depurar
+
+- **Inicializar máximos o mínimos en `0`:** si buscas el mayor de `[-10, -3, -5]` empezando con `mayor = 0`, el bucle nunca actualiza `mayor` y devuelve `0`, un número que ni siquiera estaba en la lista. Inicializa con el primer elemento o usa `-math.inf` / `None`.
+- **Probar solo el caso feliz:** un código que funciona para `[3, 7, 2]` suele romperse con `[]`, `[5]`, `[7, 7, 7]` o `[-10, -3, -5]`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: diagnosticar y corregir `segundo_mayor` paso a paso
+
+Partimos de la función con bugs de abajo:
+1. **Reproducimos el fallo con casos mínimos:**
+   - `segundo_mayor([3, 7, 7, 2])` devuelve `7` en vez de `3` porque en el segundo `7`, `elif n > segundo` acepta `7 > 3` sin excluir `n == mayor`.
+   - `segundo_mayor([-10, -3, -5])` devuelve `0` en vez de `-5` porque `mayor` y `segundo` arrancaron en `0`.
+2. **Definimos el contrato limpio:** devolver el segundo valor **distinto** más grande; si hay menos de 2 valores distintos, lanzar `ValueError`.
+3. **Implementación clara y verificable:**
+```python
+def segundo_mayor(numeros: list[int]) -> int:
+    unicos = sorted(set(numeros))
+    if len(unicos) < 2:
+        raise ValueError("Se requieren al menos dos valores distintos")
+    return unicos[-2]
+
+assert segundo_mayor([3, 7, 7, 2]) == 3
+assert segundo_mayor([-10, -3, -5]) == -5
+```
+
+### Ejemplo 2: descomponer un problema abierto («resumen de calificaciones»)
+
+Enunciado: *"Lee un archivo de calificaciones `nombre,nota` y muestra el promedio y quién reprobó (< 7.0)"*.
+
+1. **Separamos en tres funciones pequeñas:**
+   - `parsear_lineas(lineas: list[str]) -> list[tuple[str, float]]` (valida formato y convierte `nota` a `float`).
+   - `resumir(registros: list[tuple[str, float]], minimo: float = 7.0) -> dict` (calcula promedio y lista de reprobados; maneja lista vacía sin `ZeroDivisionError`).
+   - `main()` (solo lee el archivo con `Path` e imprime el resumen).
+2. **Probamos `resumir([])`, `resumir([("Ana", 7.0)])` (frontera exacta) y `resumir([("Luis", 6.9), ("Eva", 9.1)])` con `assert` antes de tocar archivos.**
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Lista los casos límite de una función de promedio"
+  pista="Piensa en tamaño cero, un elemento, números negativos y decimales."
+>
+  Vas a programar `promedio(valores: list[float]) -> float`. Enumera **4 casos límite** que debes probar con `assert` antes de darla por terminada.
+  <div slot="solucion">
+
+- Lista vacía `[]` (evitar `ZeroDivisionError` lanzando `ValueError` o devolviendo `0.0` según contrato).
+- Lista de un solo elemento `[8.5]` (debe devolver `8.5`).
+- Valores negativos y cero `[-4.0, 0.0, 4.0]` (debe devolver `0.0`).
+- Valores repetidos o decimales donde importa tolerancia flotante (`math.isclose`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Lee un traceback real y señala la causa"
+  pista="En Python, la última línea indica el tipo y mensaje de error; la línea previa indica el archivo y número de línea exacto."
+  solucion="Tipo de error: IndexError (índice fuera de rango) en la línea 12 de notas.py. Causa clásica: cuando la lista tiene n elementos, los índices válidos van de 0 a n - 1, así que range(len(items) + 1) o items[len(items)] siempre falla en el último paso."
+>
+  Tu script falla con `File "notas.py", line 12, in ultimo: return items[len(items)]` → `IndexError: list index out of range`. ¿Cuál es la causa exacta y cómo se corrige?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Encuentra el bug oculto en un buscador de mínimo"
+  pista="Prueba mentalmente la función con una lista donde todos los números son mayores que 0 (por ejemplo, [5, 8, 3])."
+>
+  ¿Qué bug tiene esta función y cómo la corriges sin inventar un número arbitrario enorme?
+  ```python
+  def minimo(valores: list[int]) -> int:
+      menor = 0
+      for v in valores:
+          if v < menor:
+              menor = v
+      return menor
+  ```
+  <div slot="solucion">
+
+Si todos los elementos son positivos (como `[5, 8, 3]`), ninguno es menor que `0` y la función devuelve `0` (que ni está en la lista).
+
+
+```text
+def minimo(valores: list[int]) -> int:
+if not valores:
+raise ValueError("La lista no puede estar vacía")
+menor = valores[0]
+for v in valores[1:]:
+if v < menor:
+menor = v
+return menor
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Aplica bisección mental para aislar un fallo en un pipeline de 8 pasos"
+  pista="Igual que búsqueda binaria: inspecciona primero el punto medio (paso 4) y descarta la mitad sana."
+>
+  Un script procesa datos en 8 pasos secuenciales y la salida del paso 8 es incorrecta. Explica cómo aplicarías bisección para localizar el paso defectuoso en exactamente **3 inspecciones** en lugar de revisar los 8 pasos uno por uno.
+  <div slot="solucion">
+
+1. **Inspección 1 (paso 4):** si el resultado tras el paso 4 es correcto, el bug está en pasos 5–8; si ya está mal, está en 1–4.
+2. **Inspección 2 (mitad del rango sospechoso, p. ej. paso 6 o paso 2):** reduce los sospechosos a 2 pasos.
+3. **Inspección 3 (entre los 2 pasos restantes):** identifica con certeza el único paso culpable (`log₂(8) = 3`).
+
+</div>
+</Ejercicio>
+
+## Videos de apoyo
+
+<Video youtube="8mAITcNt710" inicio="0:00" fin="15:00" titulo="Harvard CS50 – Full Computer Science University Course" canal="freeCodeCamp.org (inglés)" />
+
+<Video youtube="rfscVS0vtbw" inicio="0:00" fin="15:00" titulo="Learn Python - Full Course for Beginners" canal="freeCodeCamp.org (inglés)" />
 
 ## Ejercicio práctico en Python
 
@@ -133,6 +258,70 @@ Tu reto en Python:
   ]}
 >
   ¿Por qué conviene agregar una prueba con el caso exacto que falló justo después de corregir un error?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque inicializó menor en 0, y ningún número positivo de la lista es menor que 0.',
+    'Porque Python no permite comparar enteros positivos con el operador <.',
+    'Porque los bucles for siempre omiten el último elemento de la lista.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: inicializar extremos con 0 falla cuando todos los valores son mayores (o menores) que cero; conviene iniciar con valores[0].',
+    'El operador < compara cualquier entero sin restricción.',
+    'Un bucle for v in valores recorre todos los elementos desde el primero hasta el último.',
+  ]}
+>
+  Una función para hallar el mínimo inicia con `menor = 0` y devuelve `0` al recibir `[5, 8, 3]`. ¿Cuál es la causa raíz?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Leer siempre input() y escribir print() dentro de la misma función que calcula.',
+    'Separar la lógica pura (parámetros y retorno) de la lectura/escritura de archivos o consola.',
+    'Poner todo el programa en un único bloque global sin definir funciones.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Mezclar input()/print() con la lógica impide probar la función fácilmente con assert.',
+    'Correcto: las funciones puras permiten verificar diez casos límite en milisegundos sin simular teclado.',
+    'Un bloque global monolítico dificulta aislar fallos y escribir pruebas unitarias.',
+  ]}
+>
+  ¿Qué decisión de diseño hace que tus scripts de Python sean mucho más fáciles de probar con `assert` o `unittest`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Devolver 0 o -1 silenciosamente para evitar que el programa lance excepciones.',
+    'Ignorar la entrada con try/except: pass y continuar con el cálculo siguiente.',
+    'Lanzar una excepción explícita (como ValueError) con un mensaje claro según el contrato.',
+  ]}
+  correcta={2}
+  explicacion={[
+    '0 o -1 pueden ser valores válidos en listas de enteros y ocultarían un error real.',
+    'Silenciar errores propaga datos corruptos al resto del programa.',
+    'Correcto: fallar de forma explícita y controlada evita resultados falsos silenciosos.',
+  ]}
+>
+  Al recibir una lista con menos de dos valores distintos en `segundo_mayor`, ¿cuál es el contrato más seguro?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Inspeccionar el estado justo en el paso 4 para descartar la mitad sana en la primera prueba.',
+    'Reescribir los 8 pasos desde cero antes de leer el mensaje de error.',
+    'Revisar únicamente el paso 8 porque ahí es donde se imprime el resultado final.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: aplicar bisección (divide y vencerás) localiza el paso defectuoso en log2(8) = 3 inspecciones.',
+    'Reescribir sin diagnosticar desperdicia tiempo y puede repetir el mismo error.',
+    'El fallo suele originarse en pasos anteriores y solo hacerse visible al final.',
+  ]}
+>
+  Un pipeline de 8 pasos produce una salida errónea al final. ¿Qué estrategia de depuración aísla el paso culpable más rápido?
 </Pregunta>
 
 ## Tarjetas de repaso

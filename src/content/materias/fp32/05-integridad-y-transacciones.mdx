@@ -2,7 +2,7 @@
 titulo: "Integridad, transacciones ACID y niveles de aislamiento"
 materia: FP32
 orden: 5
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -33,6 +33,126 @@ Una transacción (`BEGIN` … `COMMIT` / `ROLLBACK`) garantiza:
 ## Niveles de aislamiento
 
 SQL define cuatro niveles de menor a mayor aislamiento (y costo): `READ UNCOMMITTED`, `READ COMMITTED` (por defecto en PostgreSQL), `REPEATABLE READ` y `SERIALIZABLE`. A mayor aislamiento se previenen más anomalías (lecturas sucias, lecturas no repetibles, filas fantasma) a cambio de más posibles reintentos o bloqueos.
+
+## Cómo MVCC permite leer sin bloquear escritores y errores comunes
+
+PostgreSQL usa **MVCC (*Multi-Version Concurrency Control*)**: cuando una transacción actualiza una fila, el motor crea una versión nueva en vez de sobrescribir la antigua en el sitio. Así las consultas de lectura (`SELECT`) ven una instantánea consistente sin bloquear a las transacciones que escriben, ni ser bloqueadas por ellas.
+
+Errores frecuentes al trabajar con transacciones:
+
+- **Validar el saldo en el servidor de aplicación sin bloquear la fila (`SELECT` seguido de `UPDATE`):** dos peticiones simultáneas leen `stock = 1`, ambas pasan el `if (stock >= 1)` y venden dos veces el último artículo (*lost update*). Se evita con `UPDATE productos SET stock = stock - 1 WHERE id = $1 AND stock >= 1` o `SELECT ... FOR UPDATE`.
+- **Mantener una transacción abierta mientras llamas a una API externa:** si llamas a un proveedor de correo o pago entre `BEGIN` y `COMMIT`, retienes bloqueos de filas durante segundos y saturas el pool de conexiones.
+- **No reintentar errores de serialización:** en niveles `REPEATABLE READ` o `SERIALIZABLE`, el motor puede abortar una transacción con código `40001` para preservar consistencia; la aplicación debe capturar ese error y reintentar la transacción.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Transferencia atómica segura contra saldo negativo
+
+```sql
+BEGIN;
+
+UPDATE cuentas
+SET saldo_centavos = saldo_centavos - 50000
+WHERE id = 1 AND saldo_centavos >= 50000;
+-- Verificar que se actualizó 1 fila; si 0 filas -> ROLLBACK
+
+UPDATE cuentas
+SET saldo_centavos = saldo_centavos + 50000
+WHERE id = 2;
+
+COMMIT;
+```
+
+1. La condición `AND saldo_centavos >= 50000` (apoyada por `CHECK (saldo_centavos >= 0)`) impide sobregiros incluso con dos transferencias simultáneas.
+2. Si falla el segundo `UPDATE` o se cae la conexión antes de `COMMIT`, `ROLLBACK` deja intacto el saldo de la cuenta `1` (**Atomicidad**).
+
+### Ejemplo 2: Diferenciar las tres anomalías de aislamiento
+
+| Fenómeno | Qué ocurre | Nivel mínimo SQL que lo evita |
+|---|---|---|
+| **Lectura sucia** (*dirty read*) | T1 lee un cambio sin `COMMIT` de T2 que luego hace `ROLLBACK` | `READ COMMITTED` |
+| **Lectura no repetible** | T1 lee `precio = 100`, T2 lo cambia a `120` y hace `COMMIT`, T1 vuelve a leer y ve `120` | `REPEATABLE READ` |
+| **Lectura fantasma** | T1 cuenta 5 pedidos de hoy, T2 inserta un 6.º y hace `COMMIT`, T1 vuelve a contar y ve 6 | `SERIALIZABLE` (y snapshot en PostgreSQL `REPEATABLE READ`) |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asociar cada fallo con la propiedad ACID correspondiente"
+  pista="Atomicidad = todo o nada; Consistencia = reglas del esquema; Aislamiento = concurrencia; Durabilidad = sobrevive a apagón."
+>
+  Indica qué propiedad ACID se violaría en cada caso:
+  a) Tras confirmar `COMMIT`, se corta la luz y al reiniciar desaparece la venta confirmada.
+  b) Se descuenta el saldo de la cuenta A, falla el abono en B y no se revierte A.
+  c) Una tabla permite guardar `cantidad = -3` pese a la regla de negocio.
+  d) Un reporte lee montos temporales de una transacción que después hizo `ROLLBACK`.
+<div slot="solucion">
+
+- a) **Durabilidad** (protegida por el registro WAL).
+- b) **Atomicidad** (protegida por `ROLLBACK`).
+- c) **Consistencia** (protegida por `CHECK (cantidad > 0)`).
+- d) **Aislamiento** (evitar lecturas sucias).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Prevenir sobreventa concurrente del último artículo en stock"
+  pista="Condiciona el UPDATE atómicamente con WHERE stock >= cantidad en lugar de leer y luego escribir sin bloqueo."
+>
+  Queda `stock = 1` de un producto. Dos usuarios pulsan «Comprar» en el mismo milisegundo. Explica por qué hacer primero `SELECT stock` en JavaScript y luego `UPDATE productos SET stock = stock - 1` puede vender `2` unidades, y escribe la sentencia SQL segura.
+<div slot="solucion">
+
+- **Por qué falla:** ambos hilos leen `stock = 1` antes de que el otro escriba, ambos pasan el `if` y ambos ejecutan `stock - 1`, dejando `stock = -1` (o vendiendo dos veces).
+- **Sentencia atómica segura (más `CHECK (stock >= 0)` en la tabla):**
+
+```sql
+UPDATE productos
+SET stock = stock - 1
+WHERE id = 10 AND stock >= 1;
+```
+
+El motor bloquea la fila durante el `UPDATE`: el primero actualiza `1` fila (`stock` pasa a `0`); el segundo encuentra `stock = 0`, actualiza `0` filas y el backend informa «Sin existencias».
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué no llamar APIs externas dentro de BEGIN ... COMMIT?"
+  pista="Piensa qué ocurre con los bloqueos de fila y las conexiones del pool si la API externa tarda 8 segundos en responder."
+>
+  Un desarrollador abre `BEGIN`, bloquea la fila del pedido con `SELECT ... FOR UPDATE`, llama a una API externa de envío que tarda `5 segundos` y luego hace `COMMIT`. ¿Qué problema provoca en producción y cómo debe reestructurarse?
+<div slot="solucion">
+
+- **Problema:** cada transacción retiene una conexión del pool y bloqueos de fila durante 5 segundos; con pocos usuarios simultáneos se agota el pool y toda la base se vuelve lenta o cae en *timeouts*.
+- **Reestructuración:** guardar primero el pedido en estado `'pendiente_envio'` y hacer `COMMIT` en milisegundos; luego invocar la API externa fuera de la transacción (o en una cola en segundo plano) y actualizar el estado en una segunda transacción corta.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Identificar una lectura no repetible en READ COMMITTED"
+  pista="En READ COMMITTED cada sentencia SELECT ve todos los COMMIT confirmados hasta ese instante."
+>
+  La transacción T1 (`READ COMMITTED`) lee `saldo = 1000` al inicio de un reporte. Mientras T1 corre, T2 actualiza `saldo = 700` y hace `COMMIT`. Luego T1 vuelve a leer `saldo` dentro de la misma transacción y obtiene `700`. ¿Qué fenómeno ocurrió y qué nivel de aislamiento lo evita?
+<div slot="solucion">
+
+- Ocurrió una **lectura no repetible** (*non-repeatable read*): dos lecturas de la misma fila dentro de T1 devolvieron valores distintos porque T2 hizo `COMMIT` en medio.
+- Se evita subiendo el aislamiento de T1 a **`REPEATABLE READ`** (la transacción trabaja sobre una instantánea fija desde su primera lectura).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre dos sesiones de SQLite (o PostgreSQL local) sobre una tabla `cuentas(id INTEGER PRIMARY KEY, saldo INTEGER CHECK (saldo >= 0))` con dos cuentas (`1: 1000`, `2: 500`).
+2. En la sesión 1 ejecuta `BEGIN; UPDATE cuentas SET saldo = saldo - 300 WHERE id = 1;` **sin hacer `COMMIT`**.
+3. Desde la sesión 2 consulta `SELECT * FROM cuentas;` y comprueba que **no** ves el cambio sin confirmar (aislamiento).
+4. En la sesión 1 ejecuta `ROLLBACK;` y verifica que el saldo volvió intacto a `1000`; luego intenta `UPDATE cuentas SET saldo = -10 WHERE id = 1;` para comprobar la restricción `CHECK`.
+5. **Criterio de comprobación:** confirmas el rechazo del `CHECK`, el aislamiento antes de `COMMIT` y la reversión exacta con `ROLLBACK`.
 
 <Video youtube="HXV3zeQKqGY" inicio="0:00" fin="15:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -84,6 +204,70 @@ SQL define cuatro niveles de menor a mayor aislamiento (y costo): `READ UNCOMMIT
   ]}
 >
   ¿Qué es una lectura sucia (dirty read) en concurrencia de bases de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Hacer SELECT stock en el backend y luego UPDATE stock = stock - 1 sin ninguna restricción CHECK.',
+    'Usar UPDATE productos SET stock = stock - 1 WHERE id = ? AND stock >= 1 junto con CHECK (stock >= 0) y verificar filas afectadas.',
+    'Desactivar las transacciones ACID para que ambas peticiones escriban al mismo tiempo sin bloqueos.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Separar SELECT y UPDATE en la app permite que dos usuarios lean stock = 1 a la vez y vendan dos unidades.',
+    'Correcto: la condición atómica en el UPDATE más CHECK garantiza que solo un comprador obtenga la última unidad.',
+    'Quitar ACID empeora la condición de carrera y permite stock negativo.',
+  ]}
+>
+  Queda `1` unidad en inventario y dos clientes compran exactamente al mismo tiempo. ¿Qué patrón SQL impide la sobreventa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Lectura sucia, porque T2 todavía no había confirmado sus cambios en disco.',
+    'Error de durabilidad, porque el registro WAL descartó el COMMIT de T2.',
+    'Lectura no repetible, que se evita usando el nivel de aislamiento REPEATABLE READ.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'T2 ya hizo COMMIT, así que no es una lectura sucia sino una lectura no repetible.',
+    'El WAL preservó el cambio de T2 correctamente.',
+    'Correcto: en REPEATABLE READ toda la transacción T1 ve la misma instantánea consistente.',
+  ]}
+>
+  En `READ COMMITTED`, la transacción T1 lee `saldo = 1000`, otra transacción T2 confirma `saldo = 700` con `COMMIT`, y al releer dentro de T1 aparece `700`. ¿Qué fenómeno ocurrió?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Acelera las llamadas HTTP porque la base de datos comprime los encabezados de la API externa.',
+    'Retiene bloqueos de filas y conexiones del pool durante segundos, degradando la concurrencia de toda la base.',
+    'Impide que el registro WAL guarde los cambios locales después de recibir la respuesta externa.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La base de datos no interviene en la compresión ni velocidad de APIs externas.',
+    'Correcto: las transacciones deben ser cortas y jamás envolver llamadas lentas de red externa.',
+    'El WAL funciona igual, pero mantener la transacción abierta tanto tiempo agota conexiones y bloquea a otros usuarios.',
+  ]}
+>
+  ¿Por qué es una mala práctica llamar a una API externa lenta dentro de un bloque `BEGIN ... COMMIT`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Obliga a todos los usuarios a esperar en fila incluso cuando solo ejecutan consultas SELECT de lectura.',
+    'Borra todas las versiones antiguas de la fila antes de empezar cualquier consulta SELECT.',
+    'Mantiene múltiples versiones de fila para que las lecturas vean una instantánea consistente sin bloquear escritores.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Justo lo contrario: MVCC evita que los lectores bloqueen a los escritores y viceversa.',
+    'MVCC conserva las versiones necesarias mientras haya transacciones activas que las necesiten.',
+    'Correcto: ese control multiversión es la base del alto rendimiento concurrente de PostgreSQL.',
+  ]}
+>
+  ¿Cómo mejora la concurrencia el mecanismo **MVCC** (*Multi-Version Concurrency Control*) en PostgreSQL?
 </Pregunta>
 
 ## Tarjetas para repasar

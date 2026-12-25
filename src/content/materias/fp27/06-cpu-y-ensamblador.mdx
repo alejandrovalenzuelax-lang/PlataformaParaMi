@@ -2,7 +2,7 @@
 titulo: "El CPU, su lenguaje (RISC-V) y el ciclo de ejecución"
 materia: FP27
 orden: 6
-duracion_min: 35
+duracion_min: 65
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -42,6 +42,23 @@ addi x7, x0, 1       # rama if: x7 = 1
 fin:
 ```
 
+Aquí se unen todas las piezas de las lecciones anteriores: la **ALU** (lección 4) ejecuta las operaciones aritméticas y lógicas, los **registros y el `PC`** (lección 5) guardan el estado entre ciclos, los **multiplexores** (lección 3) eligen qué operandos entran a la ALU, y la **Unidad de Control** traduce los bits de la instrucción en `IR` hacia todas esas señales de control.
+
+En **RISC-V de 32 bits (`RV32I`)**:
+- Existen **32 registros** (`x0` a `x31`), cada uno de 32 bits. El registro **`x0` está cableado permanentemente a `0`** (escribir en `x0` no hace nada; leer `x0` siempre devuelve `0`, lo cual simplifica muchas instrucciones).
+- Cada instrucción mide exactamente **4 bytes (32 bits)**, por lo que al pasar a la siguiente instrucción secuencial el procesador actualiza `PC = PC + 4`.
+- Los formatos más usados son:
+  - **Tipo R** (`add x7, x5, x6`): opera dos registros y guarda el resultado en un tercero.
+  - **Tipo I** (`addi x7, x5, 10` o `lw x7, 0(x5)`): usa un registro y una constante inmediata de 12 bits (o carga de memoria).
+  - **Tipo S** (`sw x7, 4(x5)`): guarda un registro en la dirección de memoria `x5 + 4`.
+  - **Tipo B** (`beq x5, x6, etiqueta`, `blt x5, x6, etiqueta`): compara dos registros y, si se cumple la condición, suma un desplazamiento al `PC`.
+
+### Errores comunes al leer ensamblador RISC-V
+
+- **Confundir dirección con contenido:** en `lw x6, 8(x5)`, `x5` no es el dato que se suma, sino la **dirección base en RAM**; el CPU lee los 4 bytes almacenados en la dirección `x5 + 8` y los copia a `x6`.
+- **Olvidar el `jal` (salto incondicional) al final de una rama `if/else`:** sin `jal x0, fin`, el CPU sigue ejecutando la etiqueta `iguales:` justo debajo (*fall-through*) y sobrescribe `x7`.
+- **Pensar que `PC` avanza de 1 en 1:** en memoria direccionable por byte, como cada instrucción RV32I mide 4 bytes, el `PC` avanza de **4 en 4** (`0x00, 0x04, 0x08, 0x0C...`).
+
 ## Recorre el ciclo de búsqueda y ejecución
 
 Avanza paso a paso para observar cómo `PC`, `MAR`, `MDR`, `IR`, la ALU y el acumulador `ACC` colaboran para sumar `5 + 7` y guardar el resultado en memoria.
@@ -51,6 +68,110 @@ Avanza paso a paso para observar cómo `PC`, `MAR`, `MDR`, `IR`, la ALU y el acu
 <Clave>Todo procesador repite sin descanso el mismo ciclo: **Buscar (Fetch)** la instrucción apuntada por `PC`, **Decodificar (Decode)** qué operación pide, **Ejecutar (Execute)** en la ALU o memoria y **Actualizar `PC`**.</Clave>
 
 <Cuidado>Como en von Neumann el código y los datos comparten la misma RAM, un error que sobrescribe memoria (como un desbordamiento de búfer) puede alterar el flujo de ejecución del programa.</Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: traducir `c = a + b` con variables en memoria a RISC-V
+
+Supón que `x10` guarda la dirección base en RAM de un arreglo de enteros de 32 bits (4 bytes cada uno): `a` está en `0(x10)`, `b` en `4(x10)` y queremos guardar `c = a + b` en `8(x10)`.
+
+1. **Cargamos `a` desde RAM hacia un registro:** `lw x5, 0(x10)`.
+2. **Cargamos `b` desde RAM hacia otro registro:** `lw x6, 4(x10)`.
+3. **Sumamos en la ALU (solo registros):** `add x7, x5, x6`.
+4. **Guardamos el resultado en RAM:** `sw x7, 8(x10)`.
+
+Observa el principio *load/store*: la instrucción `add` nunca toca la RAM directamente; primero se cargan los datos a registros rápidos (`lw`) y al final se escribe el resultado (`sw`). Si `a = 12` y `b = 30`, al terminar los cuatro pasos la dirección `x10 + 8` contiene `42`.
+
+### Ejemplo 2: traducir un bucle `for` que suma del 1 al 4
+
+Queremos traducir a RISC-V el equivalente de:
+
+```c
+int suma = 0;
+for (int i = 1; i <= 4; i++) {
+  suma = suma + i;
+}
+```
+
+Usamos `x5` para `suma`, `x6` para `i` y `x7` para el límite `5` (salimos cuando `i == 5`):
+
+```text
+addi x5, x0, 0       # suma = 0
+addi x6, x0, 1       # i = 1
+addi x7, x0, 5       # limite = 5
+bucle:
+beq  x6, x7, fin     # si i == 5, termina
+add  x5, x5, x6      # suma = suma + i
+addi x6, x6, 1       # i = i + 1
+jal  x0, bucle       # regresa al inicio del bucle
+fin:
+```
+
+Trazamos iteración por iteración:
+- **Iteración 1:** `i = 1 ≠ 5` → `suma = 0 + 1 = 1`, `i = 2`.
+- **Iteración 2:** `i = 2 ≠ 5` → `suma = 1 + 2 = 3`, `i = 3`.
+- **Iteración 3:** `i = 3 ≠ 5` → `suma = 3 + 3 = 6`, `i = 4`.
+- **Iteración 4:** `i = 4 ≠ 5` → `suma = 6 + 4 = 10`, `i = 5`.
+- **Iteración 5:** `i = 5 == 5` → `beq` salta a `fin:`. Resultado final: `x5 = 10`, ejecutando `3 + 4×4 + 1 = 20` instrucciones en total.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Sigue el valor del PC en RV32I"
+  pista="Cada instrucción RV32I ocupa 4 bytes. Si no hay saltos, PC aumenta en 4 por instrucción."
+  solucion="Inicio: 0x1000. Después de la 1.ª instrucción: 0x1004. Después de la 2.ª: 0x1008. Después de la 3.ª: 0x100C. Después de la 4.ª: 0x1010."
+>
+  Un programa RV32I comienza en la dirección `0x1000` y ejecuta 4 instrucciones aritméticas consecutivas sin saltos. ¿Qué valor tiene el `PC` después de ejecutar la cuarta instrucción?
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿Para qué sirve `x0` cableado a cero?"
+  pista="Piensa cómo copiar un registro en otro (`mv`) o cargar una constante sin inventar instrucciones extra en la ISA."
+  solucion="Puedes hacer: addi x5, x0, 42 (carga la constante 42 en x5) y add x6, x5, x0 (copia x5 en x6). Tener x0 = 0 ahorra opcodes y simplifica el hardware del decodificador."
+>
+  En RISC-V no existe una instrucción nativa de máquina `mov` ni `load_immediate` separada. Escribe cómo cargar `42` en `x5` y cómo copiar `x5` en `x6` usando solo `addi`, `add` y el registro `x0`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Traza un fragmento condicional en RISC-V"
+  pista="Revisa si x5 < x6 (blt = branch if less than) y recuerda seguir la etiqueta o continuar en la siguiente línea."
+  solucion="x5 = 7 y x6 = 4. Como 7 NO es menor que 4, blt NO salta. Ejecuta sub x7, x5, x6 → x7 = 7 - 4 = 3. Luego jal x0, fin salta directamente a fin:. Resultado final: x7 = 3."
+>
+  Si `x5 = 7` y `x6 = 4`, ¿qué valor queda en `x7` al llegar a `fin:`?
+  `blt x5, x6, menor` / `sub x7, x5, x6` / `jal x0, fin` / `menor: sub x7, x6, x5` / `fin:`
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Acceso a elementos de un arreglo en memoria"
+  pista="Cada entero de 32 bits ocupa 4 bytes, así que arr[i] está en desplazamiento 4 × i respecto a la base."
+  solucion="arr[3] está en desplazamiento 3 × 4 = 12 bytes, así que: lw x5, 12(x10); addi x5, x5, 1; sw x5, 12(x10)."
+>
+  Si `x10` contiene la dirección base de un arreglo `int arr[]` (enteros de 4 bytes), escribe las 3 instrucciones RISC-V necesarias para ejecutar `arr[3] = arr[3] + 1`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Cuenta instrucciones ejecutadas en un bucle"
+  pista="Usa la estructura del Ejemplo 2: 3 instrucciones de inicialización, 4 instrucciones por cada iteración donde el cuerpo se ejecuta, más 1 beq final que sale del bucle."
+  solucion="Para sumar del 1 al 10 (limite = 11): inicialización = 3 instrucciones; 10 iteraciones completas × 4 instrucciones = 40; última evaluación beq que salta a fin = 1. Total = 3 + 40 + 1 = 44 instrucciones, y x5 termina en 10×11/2 = 55."
+>
+  Modifica mentalmente el Ejemplo 2 para que sume los enteros del `1` al `10` (cambiando `limite = 11`). ¿Cuál es el valor final de `x5` y exactamente cuántas instrucciones ejecuta el CPU de principio a fin?
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** escribir un mini-intérprete de 40 líneas en Node.js que ejecute el programa RISC-V del Ejemplo 2 y verifique tanto el resultado final como el conteo exacto de instrucciones.
+
+1. Abre `node` o crea `mini-riscv.mjs`.
+2. Representa el banco de registros como un arreglo `const reg = new Int32Array(32);` y el programa del Ejemplo 2 como un arreglo de objetos `{ op, rd, rs1, rs2, imm, target }`.
+3. Implementa un bucle `while (pc < prog.length)` que ejecute `addi`, `add`, `beq` y `jal`, asegurando siempre `reg[0] = 0` después de cada instrucción y llevando un contador `ejecutadas++`.
+4. Ejecuta primero con `limite = 5` (Ejemplo 2) y luego cambia a `limite = 11` (Ejercicio reto).
+
+**Cómo comprobar tu resultado:** con `limite = 5` el intérprete debe terminar con `reg[5] === 10` y `ejecutadas === 20`; con `limite = 11` debe terminar con `reg[5] === 55` y `ejecutadas === 44`. Si cambias `reg[0] = 99` dentro de una instrucción, el invariante de `x0` debe mantenerlo en `0`.
 
 ## Videos de apoyo
 
@@ -106,6 +227,66 @@ Avanza paso a paso para observar cómo `PC`, `MAR`, `MDR`, `IR`, la ALU y el acu
   ]}
 >
   ¿Cuál es el orden correcto de las etapas del ciclo básico de instrucción?
+</Pregunta>
+
+<Pregunta
+  opciones={["0x2001", "0x2004", "0x2008"]}
+  correcta={1}
+  explicacion={[
+    "Avanzar 1 byte partiría una instrucción de 32 bits por la mitad.",
+    "Correcto: en RV32I cada instrucción mide 4 bytes (32 bits), así que PC avanza en +4.",
+    "0x2008 saltaría una instrucción completa.",
+  ]}
+>
+  En un procesador RV32I (instrucciones de 32 bits en memoria direccionable por byte), si la instrucción actual sin salto está en `0x2000`, ¿qué dirección apunta `PC` al pasar a la siguiente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "x5 queda en 15 y x0 sigue valiendo 0",
+    "x0 cambia a 15",
+    "El procesador se apaga con error fatal",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: en RISC-V el registro x0 está cableado físicamente a 0 y descarta cualquier escritura.",
+    "x0 nunca almacena un valor distinto de 0.",
+    "Escribir en x0 es legal y se usa a propósito (por ejemplo en jal x0, etiqueta cuando no quieres guardar dirección de retorno).",
+  ]}
+>
+  ¿Qué ocurre si ejecutas `addi x0, x0, 15` seguido de `addi x5, x0, 15` en RISC-V?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que la rama else seguiría ejecutando también la rama if (fall-through) y sobrescribiría el resultado",
+    "Que el programa entraría en un bucle infinito",
+    "Que el registro x0 dejaría de valer cero",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: sin el salto incondicional jal x0, fin, el PC simplemente avanza hacia las instrucciones de la etiqueta iguales:.",
+    "Solo habría bucle infinito si el salto apuntara hacia atrás.",
+    "x0 siempre vale 0 independientemente de los saltos.",
+  ]}
+>
+  En el ejemplo `if/else` de RISC-V al inicio de la lección, ¿qué error sucedería si borraras la línea `jal x0, fin`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "lw x6, 20(x10)",
+    "lw x6, 5(x10)",
+    "add x6, x10, 5",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cada entero de 32 bits mide 4 bytes, así que arr[5] está a 5 × 4 = 20 bytes desde la dirección base x10.",
+    "El desplazamiento 5 apuntaría a mitad del segundo entero (dirección no alineada).",
+    "add suma la dirección base con 5, pero no lee ningún dato desde la memoria RAM.",
+  ]}
+>
+  Si `x10` guarda la dirección base de un arreglo de enteros de 32 bits (`4 bytes` cada uno), ¿qué instrucción carga `arr[5]` en `x6`?
 </Pregunta>
 
 <Tarjetas items={[

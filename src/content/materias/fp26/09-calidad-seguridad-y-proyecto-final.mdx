@@ -2,7 +2,7 @@
 titulo: "Calidad, seguridad web y proyecto final paso a paso"
 materia: FP26
 orden: 9
-duracion_min: 30
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -32,6 +32,13 @@ Antes de entregar un sitio a un cliente o sumarlo a tu portafolio, corre **Light
 3. **Contraste y foco (WCAG AA):** relación de contraste `≥ 4.5:1` en texto normal, foco visible (`:focus-visible`), jerarquía de encabezados ordenada y áreas táctiles de al menos `44 × 44 px`.
 4. **Metadatos básicos:** `<title>` único por página, `<meta name="description">` y `<html lang="es-MX">`.
 
+### Qué miden realmente las Core Web Vitals
+
+Cuando Lighthouse te da una calificación de rendimiento, tres métricas explican casi todo el resultado:
+- **LCP (*Largest Contentful Paint*):** cuánto tarda en pintarse el elemento principal visible arriba del pliegue (normalmente el `<h1>` o la imagen de portada). Meta saludable: **`≤ 2.5 s`**. Nunca pongas `loading="lazy"` en la imagen LCP del inicio, porque retrasarías su descarga.
+- **CLS (*Cumulative Layout Shift*):** cuánto se mueven inesperadamente los elementos mientras carga la página (por ejemplo, una imagen sin `width`/`height` o un bloque que se inyecta con JS y empuja el pie de página). Meta saludable: **`≤ 0.1`**.
+- **INP (*Interaction to Next Paint*):** cuánto tarda la interfaz en responder visualmente tras un toque o clic. Meta saludable: **`≤ 200 ms`**. Scripts gigantes o cálculos pesados en el hilo principal disparan el INP en celulares de gama media.
+
 ## Lista de verificación de seguridad antes de publicar
 
 En paralelo con la ruta de seguridad (`/ruta/seguridad/04-owasp-top-10/`), comprueba siempre:
@@ -40,6 +47,112 @@ En paralelo con la ruta de seguridad (`/ruta/seguridad/04-owasp-top-10/`), compr
 - Encabezados de seguridad en `public/_headers` (en Cloudflare Pages): `Content-Security-Policy` estricta, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `frame-ancestors 'none'` (o `'self'`).
 - Enlaces externos con `rel="noopener noreferrer"` cuando abren en nueva pestaña.
 - Cero llaves privadas o tokens de API escritos en archivos del cliente.
+
+### Errores comunes justo antes de entregar un proyecto
+
+1. **Poner `loading="lazy"` en la imagen principal del hero:** retrasa el LCP porque el navegador espera a calcular intersecciones antes de iniciar la descarga. Reserva `loading="lazy"` solo para imágenes debajo del primer pliegue.
+2. **Dejar un contenedor vacío que se llena con JS arriba del pie de página sin reservar altura mínima:** al cargarse los datos, el pie de página salta hacia abajo y dispara el CLS (bajando Lighthouse por debajo de 90). Reservar `min-height` evita ese salto.
+3. **Confiar solo en la puntuación automática de accesibilidad:** Lighthouse o axe detectan ~30–40 % de los problemas (contraste, `alt`, `label`). Siempre necesitas una prueba manual de 2 minutos con `Tab`, `Shift + Tab`, `Enter` y `Espacio`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): archivo `public/_headers` listo para Cloudflare Pages
+
+```text
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+```
+
+**Qué protege cada línea:**
+1. `default-src 'self'` y `script-src 'self'` bloquean scripts inyectados inline o desde dominios externos.
+2. `object-src 'none'` cierra plugins heredados y `frame-ancestors 'none'` impide *clickjacking*.
+3. `X-Content-Type-Options: nosniff` evita que el navegador ejecute un archivo de texto como JavaScript.
+4. `Permissions-Policy` desactiva permisos sensibles que tu sitio informativo no necesita.
+
+### Ejemplo 2 (intermedio): calcular el presupuesto de peso y corregir un LCP lento
+
+Un sitio para un consultorio dental ficticio saca **68** en Lighthouse móvil porque la foto de portada pesa `2.4 MB` en PNG (`4000 × 2667 px`), tiene `loading="lazy"` y no declara `width`/`height`, además de cargar un bundle JS de `260 KB` gzip para un menú simple.
+
+**Plan de corrección medible:**
+1. **Redimensionar y convertir la imagen** a `1200 × 800 px` en WebP (~`75 KB`, ahorro de **96.9 %**).
+2. **Quitar `loading="lazy"`** de la imagen principal y declarar `width="1200" height="800"` + `fetchpriority="high"` → elimina el CLS de la portada y acelera el LCP.
+3. **Reemplazar la librería del menú por `<details>` o ~20 líneas de JS nativo** → el JS baja de `260 KB` a `< 15 KB` gzip, muy por debajo del presupuesto de `150 KB` de esta plataforma.
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Identifica qué métrica Core Web Vitals empeora" pista="Relaciona LCP con velocidad de aparición del bloque principal, CLS con saltos visuales e INP con respuesta al clic.">
+  Asocia cada problema con la métrica que degrada (`LCP`, `CLS` o `INP`):
+  1. Una imagen arriba del pliegue no tiene `width` ni `height` y empuja el texto hacia abajo al terminar de descargarse.
+  2. La foto principal del encabezado pesa 3.8 MB y tarda 5 segundos en aparecer en 4G.
+  3. Al pulsar el botón «Filtrar», un script ordena 50 000 filas sincrónicamente y la pantalla se congela 600 ms.
+  <div slot="solucion">
+    1. **CLS** (*Cumulative Layout Shift*).
+    2. **LCP** (*Largest Contentful Paint*).
+    3. **INP** (*Interaction to Next Paint*).
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Calcula el ahorro de ancho de banda al optimizar imágenes" pista="Resta el peso optimizado al peso original y divide entre el original para el porcentaje.">
+  Una página de catálogo tiene 4 fotos PNG de `850 KB` cada una (`3 400 KB` en total). Al convertirlas a WebP optimizado pasan a `95 KB` cada una. ¿Cuántos KB ahorras por visita y qué porcentaje de reducción lograste?
+  <div slot="solucion">
+    - **Peso nuevo:** `4 × 95 KB = 380 KB`.
+    - **Ahorro por visita:** `3 400 - 380 =` **`3 020 KB`** (~`2.95 MB`).
+    - **Porcentaje de reducción:** `(3 020 / 3 400) × 100 =` **`88.8 %`** menos datos transferidos.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Corrige una imagen de portada mal optimizada" pista="La imagen LCP no debe llevar loading='lazy' y sí necesita alt, width y height.">
+  Encuentra y corrige los **3 errores** en esta etiqueta de imagen principal del hero:
+  ```html
+  <img src="/fotos/portada.png" loading="lazy" />
+  ```
+  <div slot="solucion">
+    1. Falta `alt` descriptivo (accesibilidad).
+    2. `loading="lazy"` en la imagen LCP retrasa innecesariamente el primer pintado; debe quitarse (y opcionalmente añadir `fetchpriority="high"`).
+    3. Faltan `width` y `height` (y conviene usar `.webp`/`.avif` en vez de `.png` pesado) para evitar CLS.
+
+    ```html
+    <img
+      src="/fotos/portada.webp"
+      alt="Mostrador de atención de Cafetería Ejemplo A con menú del día"
+      width="1200"
+      height="800"
+      fetchpriority="high"
+    />
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Revisa una lista de encabezados de seguridad" pista="Comprueba nosniff, frame-ancestors y que no haya secretos en el cliente.">
+  Un cliente te entrega un sitio estático con estos encabezados:
+  ```text
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src * 'unsafe-inline'
+  ```
+  Explica por qué esa CSP no protege contra XSS y cómo endurecerla para un sitio estático sin scripts inline.
+  <div slot="solucion">
+    `default-src * 'unsafe-inline'` permite cargar scripts desde **cualquier** dominio de internet y ejecutar cualquier `<script>` o `onclick` inyectado, anulando casi por completo el propósito de CSP.
+
+    **Versión endurecida:**
+    ```text
+    Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Planifica la auditoría completa antes de entregar a un cliente local" pista="Cubre rendimiento móvil, teclado, contraste, seguridad y verificación en dispositivo real.">
+  Enumera un protocolo reproducible de 5 comprobaciones objetivas (cada una con criterio de pasa/falla) que ejecutarías antes de enviar la URL definitiva de tu proyecto final al dueño de un negocio local.
+  <div slot="solucion">
+    1. **Lighthouse Mobile en ventana de incógnito:** Rendimiento `≥ 90`, Accesibilidad `≥ 90`, Buenas Prácticas `≥ 90`.
+    2. **Recorrido 100 % por teclado:** `Tab`, `Shift + Tab`, `Enter` y `Espacio` alcanzan todos los enlaces, filtros y botones con foco visible (`:focus-visible`) y sin trampas.
+    3. **Prueba móvil real a `320 px` y `360 px`:** `document.documentElement.scrollWidth <= window.innerWidth` en claro, oscuro y con tamaño de fuente ampliado (`125 %`).
+    4. **Seguridad y encabezados:** abrir DevTools → Network y confirmar `HTTPS`, `Content-Security-Policy` sin errores en consola, `X-Content-Type-Options: nosniff` y cero usos de `innerHTML` con datos externos.
+    5. **Flujo completo del formulario y API:** probar envío válido, envío con errores y simulación de red **Offline** en DevTools para confirmar mensajes claros al usuario.
+  </div>
+</Ejercicio>
 
 ## Proyecto final de FP26 paso a paso
 
@@ -51,6 +164,13 @@ Construye y publica un sitio real para un negocio local (cafetería, taller, con
 4. **Paso 4 — Consumo de una API o datos JSON:** carga dinámicamente una lista (por ejemplo, catálogo desde JSON o una API pública con CORS habilitado) manejando los cuatro estados (cargando, datos, vacío y error) con `textContent`.
 5. **Paso 5 — Auditoría de calidad:** corre Lighthouse en modo móvil hasta obtener `≥ 90` en Rendimiento, Accesibilidad y Buenas Prácticas; prueba todo el sitio usando únicamente las teclas `Tab`, `Enter` y `Espacio`.
 6. **Paso 6 — Publicación gratuita con HTTPS:** sube el repositorio a GitHub, conéctalo a **Cloudflare Pages** (o GitHub Pages), añade tu archivo `_headers` de seguridad y verifica la URL pública desde tu celular.
+
+## Práctica guiada (35 minutos): audita y certifica tu sitio desplegado
+
+1. Toma el prototipo de negocio local que construiste a lo largo de FP26 (o el proyecto del Paso 1–6) y publícalo en Cloudflare Pages o ábrelo en vista previa de producción local.
+2. Abre una **ventana de incógnito**, activa DevTools → **Lighthouse** → marca **Mobile**, **Performance**, **Accessibility** y **Best Practices**, y ejecuta el reporte.
+3. Si alguna métrica baja de `90`, aplica al menos una corrección real (optimizar imagen, añadir `width`/`height`, corregir contraste o agregar `<label>`) y vuelve a medir.
+4. **Cómo comprobar que lo lograste:** guarda captura o registro de tus puntuaciones (`≥ 90` en las tres categorías), confirma `0` errores de CSP en la consola y verifica que puedes enviar el formulario usando únicamente el teclado.
 
 <Clave>
   Un proyecto final bien documentado —con enlace vivo, puntuación Lighthouse ≥ 90, código semántico y README claro— vale más en una entrevista o con tu primer cliente que diez ejercicios locales sin publicar.
@@ -116,6 +236,54 @@ Construye y publica un sitio real para un negocio local (cafetería, taller, con
   ¿Cómo debes auditar tu proyecto final antes de entregarlo?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    'Acelera el LCP porque el navegador descarga la imagen antes que el HTML.',
+    'Retrasa el LCP porque el navegador espera a calcular si la imagen está en pantalla antes de iniciar su descarga.',
+    'Mejora la relación de contraste de la fotografía.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Ocurre justo lo contrario: loading="lazy" difiere la descarga.',
+    'Correcto: la imagen principal visible arriba del pliegue no debe llevar loading="lazy"; ese atributo se reserva para imágenes debajo del pliegue.',
+    'loading="lazy" no altera colores ni contraste.',
+  ]}
+>
+  ¿Qué efecto tiene poner `loading="lazy"` en la imagen principal del encabezado (la imagen LCP)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'CLS (Cumulative Layout Shift), porque el pie de página salta hacia abajo cuando aparecen los datos',
+    'DNS lookup time, porque cambia el dominio del servidor',
+    'TLS handshake, porque caduca el certificado HTTPS',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: si un contenedor dinámico nace con altura 0 y empuja contenido visible al llenarse, dispara el CLS; reservar una altura mínima lo evita.',
+    'La resolución DNS ocurre antes de descargar el HTML y no depende del salto del pie de página.',
+    'El cifrado TLS es independiente de los saltos visuales del DOM.',
+  ]}
+>
+  Una página carga una lista con JavaScript dentro de un contenedor inicialmente vacío y, al llegar los datos, el pie de página que estaba visible salta fuera de pantalla. ¿Qué métrica se penaliza en Lighthouse?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Si Lighthouse marca 100 en accesibilidad, ya no hace falta probar el sitio con teclado.',
+    'Las herramientas automáticas cubren una parte importante, pero siempre hay que complementarlas con navegación manual por teclado y revisión de foco y flujo.',
+    'Lighthouse mide únicamente la velocidad de internet de tu proveedor.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Las auditorías automáticas no pueden validar por sí solas el orden lógico del foco ni si los mensajes tienen sentido real.',
+    'Correcto: combinar auditoría automática (Lighthouse/axe) con pruebas manuales de teclado detecta los fallos reales de uso.',
+    'Lighthouse simula condiciones controladas de red y CPU para medir tu sitio, no tu proveedor.',
+  ]}
+>
+  ¿Por qué una puntuación alta en accesibilidad automática no reemplaza la prueba manual con teclado?
+</Pregunta>
+
 ## Tarjetas de repaso
 
 <Tarjetas
@@ -139,6 +307,16 @@ Construye y publica un sitio real para un negocio local (cafetería, taller, con
       id: 'fp26-09-4',
       frente: '¿Por qué debes declarar width y height en etiquetas <img>?',
       reverso: 'Para que el navegador reserve el espacio antes de descargar la imagen y evite saltos bruscos de diseño (CLS).',
+    },
+    {
+      id: 'fp26-09-5',
+      frente: '¿Qué tres métricas componen las Core Web Vitals principales?',
+      reverso: 'LCP (velocidad del contenido principal, ≤ 2.5 s), CLS (estabilidad visual, ≤ 0.1) e INP (respuesta a interacciones, ≤ 200 ms).',
+    },
+    {
+      id: 'fp26-09-6',
+      frente: '¿Por qué no debes poner loading="lazy" en la imagen principal del hero?',
+      reverso: 'Porque retrasa la descarga del elemento LCP; loading="lazy" solo debe usarse en imágenes debajo del primer pliegue.',
     },
   ]}
 />

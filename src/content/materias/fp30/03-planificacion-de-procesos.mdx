@@ -2,7 +2,7 @@
 titulo: "Planificación de CPU: FCFS, SJF y Round Robin"
 materia: FP30
 orden: 3
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -31,6 +31,120 @@ Compara los tres algoritmos en vivo y ajusta el quantum de Round Robin:
 ## Prioridades e inanición
 
 Los planificadores modernos (como las colas multinivel con retroalimentación, **MLFQ**) combinan prioridades con **envejecimiento (*aging*)**: si un proceso de baja prioridad espera demasiado, su prioridad sube gradualmente para garantizar que nunca quede hambriento (*starvation*).
+
+## Métricas clave y por qué ningún algoritmo es perfecto para todo
+
+Para evaluar un planificador de CPU no basta con «se siente rápido»; medimos tres tiempos por proceso:
+
+- **Tiempo de retorno (*turnaround*):** `T_fin - T_llegada` (cuánto tardó desde que llegó hasta terminar).
+- **Tiempo de espera (*waiting*):** `T_retorno - T_ráfaga` (cuánto tiempo pasó esperando en la cola de listos).
+- **Tiempo de respuesta (*response*):** `T_primer_CPU - T_llegada` (cuánto tardó en recibir CPU por primera vez; crítico en apps interactivas).
+
+Errores frecuentes al resolver trazas de planificación:
+
+- **Olvidar el tiempo de llegada (`T_llegada`):** si un proceso llega en `t = 2` y termina en `t = 10`, su retorno es `10 - 2 = 8`, no `10`.
+- **Confundir SJF con SRTF:** SJF (*Shortest Job First*) es no expulsivo (termina la ráfaga actual); SRTF (*Shortest Remaining Time First*) sí expropia si llega un trabajo más corto que el tiempo restante.
+- **No contar el cambio de contexto al elegir `q`:** un quantum `q` demasiado pequeño mejora el tiempo de respuesta teórico pero destruye el rendimiento real.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Efecto convoy en FCFS vs. SJF
+
+Tres procesos llegan todos en `t = 0`: `P1` (ráfaga `24 ms`), `P2` (`3 ms`) y `P3` (`3 ms`).
+
+1. **Con FCFS (orden `P1 → P2 → P3`):**
+   - `P1` corre `0..24` (retorno `24`, espera `0`).
+   - `P2` corre `24..27` (retorno `27`, espera `24`).
+   - `P3` corre `27..30` (retorno `30`, espera `27`).
+   - **Espera promedio:** `(0 + 24 + 27) / 3 = 17.0 ms`. **Retorno promedio:** `(24 + 27 + 30) / 3 = 27.0 ms`.
+2. **Con SJF (orden `P2 → P3 → P1`):**
+   - `P2` corre `0..3` (espera `0`), `P3` corre `3..6` (espera `3`), `P1` corre `6..30` (espera `6`).
+   - **Espera promedio:** `(0 + 3 + 6) / 3 = 3.0 ms` (casi `6×` menor que FCFS). **Retorno promedio:** `(3 + 6 + 30) / 3 = 13.0 ms`.
+
+### Ejemplo 2: Traza de Round Robin con `q = 4 ms`
+
+Tres procesos llegan en `t = 0`: `A` (`6 ms`), `B` (`4 ms`), `C` (`5 ms`):
+
+1. `0..4`: corre `A` (le quedan `2 ms`).
+2. `4..8`: corre `B` (termina en `t = 8`; retorno `8`, espera `8 - 4 = 4`).
+3. `8..12`: corre `C` (le queda `1 ms`).
+4. `12..14`: corre `A` (termina en `t = 14`; retorno `14`, espera `14 - 6 = 8`).
+5. `14..15`: corre `C` (termina en `t = 15`; retorno `15`, espera `15 - 5 = 10`).
+- **Tiempos de respuesta:** `A = 0 ms`, `B = 4 ms`, `C = 8 ms` (promedio **`4.0 ms`**).
+- **Espera promedio:** `(8 + 4 + 10) / 3 = 7.33 ms`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular retorno y espera con tiempos de llegada distintos"
+  pista="Resta siempre el tiempo de llegada para el retorno, y luego resta la ráfaga para la espera."
+>
+  En un planificador FCFS llegan dos procesos: `P1` en `t = 0` con ráfaga `10 ms`, y `P2` en `t = 3` con ráfaga `5 ms`. Calcula el tiempo de retorno y el tiempo de espera de `P2`.
+<div slot="solucion">
+
+- `P1` ocupa el CPU de `t = 0` a `t = 10`.
+- `P2` empieza en `t = 10` y termina en `t = 15`.
+- **Retorno de `P2`:** `15 - 3 = 12 ms`.
+- **Espera de `P2`:** `12 - 5 = 7 ms` (esperó desde `t = 3` hasta `t = 10`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Round Robin con quantum q = 2 ms"
+  pista="Cada vez que un proceso consume 2 ms y aún le falta trabajo, vuelve al final de la cola de listos."
+>
+  Tres procesos llegan en `t = 0`: `P1` (`5 ms`), `P2` (`3 ms`) y `P3` (`2 ms`). Con Round Robin y `q = 2 ms`, indica en qué instante termina cada proceso y calcula el tiempo de espera promedio.
+<div slot="solucion">
+
+1. `0..2`: `P1` (restan `3`)
+2. `2..4`: `P2` (resta `1`)
+3. `4..6`: `P3` (**termina en `t = 6`**, espera `6 - 2 = 4`)
+4. `6..8`: `P1` (resta `1`)
+5. `8..9`: `P2` (**termina en `t = 9`**, espera `9 - 3 = 6`)
+6. `9..10`: `P1` (**termina en `t = 10`**, espera `10 - 5 = 5`)
+- **Espera promedio:** `(5 + 6 + 4) / 3 = 5.0 ms`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Cuándo empeora el tiempo de respuesta en SJF?"
+  pista="Observa qué pasa con un trabajo interactivo si llega 1 ms después de que empezó una tarea pesada."
+>
+  Si un proceso largo de `50 ms` empezó en `t = 0` y en `t = 1` llega un proceso interactivo de `2 ms`, ¿cuánto espera el proceso interactivo en SJF no expulsivo frente a Round Robin con `q = 5 ms`?
+<div slot="solucion">
+
+- **En SJF no expulsivo:** el proceso largo no se interrumpe, así que el interactivo espera hasta `t = 50` (**`49 ms`** de tiempo de respuesta).
+- **En Round Robin (`q = 5 ms`):** el proceso largo cede el CPU en `t = 5`, así que el interactivo recibe CPU en `t = 5` (**`4 ms`** de respuesta, más de `12×` más ágil).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Equilibrar quantum y costo de cambio de contexto"
+  pista="Eficiencia = q / (q + c), donde c es el costo del cambio de contexto."
+>
+  Si cada cambio de contexto cuesta `0.5 ms`, ¿qué porcentaje de CPU se desperdicia en cambios de contexto si eliges `q = 2 ms` frente a `q = 20 ms`?
+<div slot="solucion">
+
+- **Con `q = 2 ms`:** cada ciclo dura `2 + 0.5 = 2.5 ms` → sobrecarga `0.5 / 2.5 = 20 %` del CPU perdido.
+- **Con `q = 20 ms`:** cada ciclo dura `20 + 0.5 = 20.5 ms` → sobrecarga `0.5 / 20.5 ≈ 2.44 %`.
+- Por eso los sistemas reales suelen usar quantums de `10` a `100 ms`: suficientemente cortos para sentirse interactivos y suficientemente largos para mantener la sobrecarga bajo el 5 %.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre el simulador `<PlanificadorProcesos />` de esta lección y carga la misma lista de procesos en **FCFS**, **SJF** y **Round Robin** (`q = 2` y `q = 6`).
+2. Anota en una tabla el tiempo de espera promedio y el tiempo de retorno promedio de cada ejecución.
+3. Cambia las ráfagas para que el primer proceso sea muy largo y los siguientes muy cortos, y comprueba el **efecto convoy** en FCFS frente a SJF y Round Robin.
+4. **Criterio de comprobación:** tus cálculos manuales para `P1=5, P2=3, P3=2` con `q = 2` coinciden exactamente con el instante de finalización (`10`, `9`, `6`) y espera promedio (`5.0`) que muestra la simulación.
 
 <Video youtube="26QPDBe-NB8" inicio="4:00" fin="13:35" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
 
@@ -82,6 +196,70 @@ Los planificadores modernos (como las colas multinivel con retroalimentación, *
   ]}
 >
   ¿Qué técnica previene la inanición (starvation) en un planificador basado en prioridades?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Retorno de 15 ms y espera de 10 ms, ignorando el instante en que llegó el proceso.',
+    'Retorno de 10 ms y espera de 5 ms, restando primero la ráfaga al instante de llegada.',
+    'Retorno de 12 ms y espera de 7 ms, restando llegada al fin y luego la ráfaga.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'No puedes ignorar el instante de llegada (t = 3) al calcular el tiempo de retorno.',
+    'El tiempo de retorno es T_fin - T_llegada (15 - 3 = 12), no 10.',
+    'Correcto: retorno = 15 - 3 = 12 ms y espera = 12 - 5 = 7 ms.',
+  ]}
+>
+  Un proceso llega en `t = 3 ms`, requiere una ráfaga de `5 ms` y termina en `t = 15 ms`. ¿Cuáles son su tiempo de retorno y su tiempo de espera?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Se reduce a casi la sexta parte (de 17 ms a 3 ms) al eliminar el efecto convoy.',
+    'Se mantiene idéntico en 17 ms porque la suma total de ráfagas sigue siendo 30 ms.',
+    'Aumenta a 27 ms porque SJF siempre retrasa los procesos cortos hasta el final.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: ejecutar primero los dos procesos de 3 ms evita que esperen 24 ms detrás del proceso largo.',
+    'Aunque el tiempo total de CPU es el mismo (30 ms), el orden de ejecución cambia drásticamente la espera promedio.',
+    'SJF hace justo lo contrario: ejecuta primero las ráfagas más cortas.',
+  ]}
+>
+  Si llegan en `t = 0` tres procesos con ráfagas `24 ms`, `3 ms` y `3 ms`, ¿cómo cambia el tiempo de espera promedio al pasar de FCFS a SJF?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el tiempo de espera siempre es mayor que el tiempo de retorno en cualquier planificador.',
+    'Que un algoritmo con menor retorno promedio puede tener peor tiempo de respuesta para tareas interactivas.',
+    'Que Round Robin garantiza siempre el menor tiempo de retorno posible frente a SJF.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El tiempo de espera nunca supera al tiempo de retorno porque espera = retorno - ráfaga.',
+    'Correcto: SJF optimiza retorno/espera promedio, pero Round Robin destaca en tiempo de respuesta interactiva.',
+    'SJF (no Round Robin) es el algoritmo teóricamente óptimo para minimizar tiempo de retorno promedio cuando todos llegan juntos.',
+  ]}
+>
+  ¿Qué compromiso fundamental revela comparar **SJF** frente a **Round Robin**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el planificador nunca cambiará de proceso porque ningún quantum alcanza los 20 ms.',
+    'Que la sobrecarga por cambios de contexto baja de 20 % a aproximadamente 2.44 %.',
+    'Que el tiempo de respuesta inicial para un proceso interactivo se vuelve exactamente 0 ms.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Al vencer los 20 ms (o al bloquearse por E/S), el proceso cede el CPU normalmente.',
+    'Correcto: 0.5 / (2 + 0.5) = 20 % frente a 0.5 / (20 + 0.5) ≈ 2.44 %.',
+    'Un quantum mayor tiende a aumentar el tiempo de respuesta inicial, no a reducirlo a cero.',
+  ]}
+>
+  Si cada cambio de contexto cuesta `0.5 ms`, ¿qué efecto tiene subir el quantum de Round Robin de `2 ms` a `20 ms`?
 </Pregunta>
 
 ## Tarjetas para repasar

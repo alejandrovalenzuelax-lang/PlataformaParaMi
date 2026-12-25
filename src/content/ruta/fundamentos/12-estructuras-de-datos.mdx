@@ -2,7 +2,7 @@
 titulo: "Estructuras de datos: listas, pilas, colas, tablas hash, árboles y montículos"
 ruta: fundamentos
 orden: 12
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -46,6 +46,114 @@ Alterna entre las tres pestañas, inserta y extrae elementos, y observa cómo un
 <Cuidado>
   Implementar una cola quitando siempre el primer elemento de un arreglo con `pop(0)` o `shift()` cuesta `O(n)` en cada paso porque desplaza todos los elementos restantes. Usa `collections.deque` en Python o un búfer circular.
 </Cuidado>
+
+## Por qué la elección de estructura define el rendimiento
+
+En la lección anterior viste cómo `O(n)` frente a `O(n²)` separa milisegundos de minutos. Casi siempre esa mejora viene de cambiar la **estructura de datos**:
+
+- Si buscas por clave exacta todo el tiempo → **tabla hash** (`O(1)` promedio).
+- Si necesitas consultar rangos ordenados (`>=`, `<=`, `ORDER BY`) → **árbol balanceado / B-Tree** (`O(log n)`).
+- Si siempre extraes el elemento de mayor o menor prioridad → **montículo (*heap*)** (`O(log n)` inserción/extracción, `O(1)` consulta del mínimo).
+
+Errores frecuentes al elegir estructuras:
+
+- **Suponer que una tabla hash siempre es `O(1)` en el peor caso:** si el factor de carga crece sin redimensionar o la función hash acumula claves en la misma cubeta, la búsqueda se degrada a `O(n)`.
+- **Usar listas enlazadas pensando que siempre son más rápidas para insertar:** insertar en medio solo es `O(1)` si ya tienes el puntero al nodo; buscar ese nodo sigue costando `O(n)` y rompe la localidad de caché.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Factor de carga y colisiones en una tabla hash
+
+Supón una tabla hash con `m = 7` cubetas y función `h(k) = k mod 7` usando encadenamiento:
+
+1. Insertas `15`: `15 mod 7 = 1` → cubeta `1: [15]`.
+2. Insertas `22`: `22 mod 7 = 1` → colisión → cubeta `1: [15, 22]`.
+3. Insertas `8`: `8 mod 7 = 1` → colisión → cubeta `1: [15, 22, 8]`.
+4. Insertas `29`: `29 mod 7 = 1` → colisión → cubeta `1: [15, 22, 8, 29]`.
+
+Aunque el **factor de carga** es moderado (`α = 4 / 7 ≈ 0.57`), todas las claves cayeron en la misma cubeta porque todas son congruentes con `1 (mod 7)` (como viste en aritmética modular). Una buena función hash distribuye uniformemente para evitar cadenas largas.
+
+### Ejemplo 2: Inserción en un montículo mínimo (*min-heap*)
+
+Un montículo mínimo se guarda en un arreglo donde el padre del índice `i` está en `(i - 1) // 2`. Partimos del arreglo `[5, 8, 10, 12, 9]` e insertamos `3`:
+
+1. Colocamos `3` al final (índice `5`): `[5, 8, 10, 12, 9, 3]`.
+2. Su padre está en `(5 - 1) // 2 = 2` (valor `10`). Como `3 < 10`, intercambiamos: `[5, 8, 3, 12, 9, 10]`.
+3. El nuevo padre del índice `2` está en `(2 - 1) // 2 = 0` (valor `5`). Como `3 < 5`, intercambiamos: **`[3, 8, 5, 12, 9, 10]`**.
+4. Ya está en la raíz (`0`): en solo `2` intercambios (`O(log n)`), el nuevo mínimo quedó al frente.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Traza paso a paso de una pila"
+  pista="Cada pop() extrae siempre el último elemento que entró y aún sigue en la pila."
+>
+  Empiezas con una pila vacía y ejecutas en orden: `push(4)`, `push(7)`, `pop()`, `push(2)`, `push(9)`, `pop()`. Indica qué valores salieron en cada `pop()` y cómo queda la pila al final (de base a tope).
+<div slot="solucion">
+
+1. `push(4)` → `[4]`
+2. `push(7)` → `[4, 7]`
+3. `pop()` → sale **`7`**, queda `[4]`
+4. `push(2)` → `[4, 2]`
+5. `push(9)` → `[4, 2, 9]`
+6. `pop()` → sale **`9`**, queda **`[4, 2]`** (base `4`, tope `2`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Cubetas y factor de carga en una tabla hash"
+  pista="Calcula el residuo módulo 5 para cada clave y divide el total de claves entre 5."
+>
+  Inserta las claves `12, 17, 23, 8` en una tabla hash de `m = 5` cubetas con `h(k) = k mod 5` y encadenamiento. Indica el contenido de cada cubeta y el factor de carga `α`.
+<div slot="solucion">
+
+- `12 mod 5 = 2`, `17 mod 5 = 2` (colisión), `23 mod 5 = 3`, `8 mod 5 = 3` (colisión).
+- Cubetas: `0: []`, `1: []`, `2: [12, 17]`, `3: [23, 8]`, `4: []`.
+- Factor de carga: `α = 4 / 5 = 0.8`. Cuando `α` supera un umbral (por ejemplo `0.75`), la tabla suele redimensionarse (*rehashing*) al doble de cubetas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Validar paréntesis balanceados con una pila"
+  pista="Apila cada símbolo de apertura y, al leer uno de cierre, comprueba que coincida con el tope."
+>
+  Explica por qué una pila acepta `"({[]})"` y rechaza `"([)]"`, trazando el tope al leer cada carácter de `"([)]"`.
+<div slot="solucion">
+
+- En `"({[]})"`: se apilan `(`, `{`, `[`; luego `]` coincide con `[`, `}` con `{` y `)` con `(`, dejando la pila vacía (válido).
+- En `"([)]"`:
+  1. Lee `(` → pila `['(']`
+  2. Lee `[` → pila `['(', '[']`
+  3. Lee `)` → el tope es `'['`, no `'('` → **desajuste detectado de inmediato** (inválido).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una caché LRU en O(1)"
+  pista="Una tabla hash busca rápido pero no recuerda el orden de uso; una lista doblemente enlazada mueve nodos al frente en O(1)."
+>
+  Quieres diseñar una caché con capacidad fija que soporte `get(clave)` y `put(clave, valor)` en tiempo **`O(1)`** promedio, expulsando el elemento menos usado recientemente (*LRU*) cuando se llena. ¿Qué combinación de dos estructuras necesitas y qué hace cada una?
+<div slot="solucion">
+
+- **Tabla hash (`clave → nodo`):** permite localizar cualquier elemento en `O(1)` promedio.
+- **Lista doblemente enlazada:** mantiene el orden del más reciente (frente) al menos reciente (cola). Al acceder a un nodo, lo desvinculas y mueves al frente en `O(1)` gracias a sus punteros `prev` y `next`; al llenarse, expulsas el nodo de la cola y borras su clave de la tabla hash también en `O(1)`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Usa el visualizador `<EstructurasDatos />` de esta lección en sus tres pestañas (Pila, Cola y Tabla hash).
+2. En la pestaña **Tabla hash**, inserta al menos 6 claves distintas hasta provocar una colisión y observa cómo se encadenan dentro de la misma cubeta.
+3. En Python, escribe un archivo `cola_vs_lista.py` que haga `50 000` extracciones al inicio comparando `lista.pop(0)` frente a `collections.deque.popleft()` con `time.perf_counter()`.
+4. **Criterio de comprobación:** `deque.popleft()` debe completar las `50 000` extracciones en una fracción mínima del tiempo de `lista.pop(0)` (típicamente decenas o cientos de veces más rápido).
 
 ## Videos de apoyo
 
@@ -101,6 +209,70 @@ Alterna entre las tres pestañas, inserta y extrae elementos, y observa cómo un
   ]}
 >
   Si necesitas buscar rápidamente todos los pedidos con fecha entre el 1 y el 15 de marzo (consulta por rango ordenado), ¿qué estructura es más adecuada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que la búsqueda promedio se degrade hacia O(n) por cadenas largas de colisiones.',
+    'Que la tabla hash ordene automáticamente todas las claves de menor a mayor.',
+    'Que el procesador libere la tabla completa sin avisar al programa en ejecución.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: sin redimensionamiento (rehashing), las cubetas acumulan demasiados elementos y buscar se vuelve lineal.',
+    'Las tablas hash no ordenan claves ni siquiera cuando aumenta su factor de carga.',
+    'El factor de carga alto degrada el rendimiento, pero no libera memoria automáticamente.',
+  ]}
+>
+  ¿Qué consecuencia directa tiene dejar crecer sin control el factor de carga (`n / m`) de una tabla hash sin hacer *rehashing*?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El índice 0, porque la raíz es siempre el padre inmediato de cualquier nodo del arreglo.',
+    'El índice 1, porque el cálculo entero (5 - 1) // 3 devuelve siempre la posición uno.',
+    'El índice 2, porque el padre de un nodo en posición i se calcula con (i - 1) // 2.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La raíz (0) es padre solo de los índices 1 y 2.',
+    'La fórmula usa división entera entre 2 (árbol binario), no entre 3.',
+    'Correcto: (5 - 1) // 2 = 2, por lo que el índice 2 es el padre directo del índice 5.',
+  ]}
+>
+  En un montículo binario almacenado en un arreglo basado en índice `0`, ¿en qué índice está el padre del elemento ubicado en `i = 5`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Una cola de prioridad (montículo mínimo), porque inserta y extrae la tarea más urgente en O(log n).',
+    'Una pila LIFO, porque siempre atiende primero la tarea que llegó al último sin mirar su prioridad.',
+    'Una lista enlazada sin orden, porque busca el elemento mínimo en tiempo constante O(1).',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un montículo mínimo mantiene siempre la prioridad más alta (menor número) en la raíz con costo O(log n).',
+    'Una pila ignora prioridades numéricas y solo responde al orden de llegada inverso.',
+    'Buscar el mínimo en una lista desordenada cuesta O(n), no O(1).',
+  ]}
+>
+  Un servidor recibe trabajos con un número de prioridad (donde `1` es lo más urgente) y debe despachar siempre el trabajo más urgente conforme llegan nuevos. ¿Qué estructura conviene usar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque elimina la necesidad de usar memoria RAM al guardar los nodos dentro del disco duro.',
+    'Porque garantiza que las búsquedas por rango se ejecuten en tiempo constante O(1).',
+    'Porque permite mover cualquier nodo al frente y expulsar la cola en O(1) junto con la tabla hash.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Una caché LRU vive en memoria principal para acelerar accesos, no reemplaza la RAM con disco.',
+    'Las listas enlazadas no hacen búsquedas por rango en O(1).',
+    'Correcto: los punteros prev y next permiten reordenar y eliminar nodos en tiempo constante cuando la tabla hash da su referencia.',
+  ]}
+>
+  ¿Por qué una caché LRU combina una tabla hash con una **lista doblemente enlazada** en lugar de usar solo una tabla hash?
 </Pregunta>
 
 ## Tarjetas de repaso

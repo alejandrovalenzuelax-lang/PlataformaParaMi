@@ -2,7 +2,7 @@
 titulo: Algoritmos clásicos
 ruta: fundamentos
 orden: 13
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -14,6 +14,7 @@ fuentes:
     autor: Pat Morin
     url: https://opendatastructures.org/
 ---
+
 
 Buscar un nombre en un millón de registros ordenados no debería tomar un millón de pasos: con búsqueda binaria bastan 20 comparaciones. Detrás de casi cualquier sistema rápido —motores de búsqueda, mapas, bases de datos y entrevistas técnicas— vive un puñado de familias de algoritmos que se repiten una y otra vez.
 
@@ -57,6 +58,110 @@ def fibonacci(n: int) -> int:
         anterior, actual = actual, anterior + actual
     return actual
 ```
+
+## Por qué fallan los enfoques ingenuos y errores comunes
+
+Cada familia algorítmica explota una propiedad del problema. Si aplicas la familia equivocada, el código puede parecer elegante y aun así ser incorrecto o demasiado lento:
+
+- **Error *off-by-one* en búsqueda binaria:** usar `izq < der` cuando el objetivo puede estar en el último índice, o escribir `izq = medio` en lugar de `izq = medio + 1`, provoca ciclos infinitos.
+- **Usar algoritmos voraces (*greedy*) cuando no garantizan el óptimo:** elegir siempre la moneda más grande funciona en muchos sistemas monetarios, pero falla con denominaciones arbitrarias como `[1, 5, 6]`.
+- **Olvidar el conjunto de `visitados` en BFS/DFS:** si el grafo tiene ciclos y no marcas los nodos visitados al encolarlos, el algoritmo entra en un bucle infinito o procesa el mismo nodo muchas veces.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Traza de búsqueda binaria sobre `[3, 7, 11, 18, 24, 31, 42, 55]`
+
+Buscamos `objetivo = 31` (`n = 8`, índices `0..7`):
+
+1. `izq = 0, der = 7` → `medio = (0 + 7) // 2 = 3` → `lista[3] = 18 < 31` → movemos `izq = 4`.
+2. `izq = 4, der = 7` → `medio = (4 + 7) // 2 = 5` → `lista[5] = 31 == 31` → **encontrado en índice `5` en solo 2 comparaciones**.
+
+Ahora buscamos `objetivo = 20` (no existe):
+- `medio = 3 (18 < 20)` → `izq = 4`
+- `medio = 5 (31 > 20)` → `der = 4`
+- `medio = 4 (24 > 20)` → `der = 3` → ahora `izq (4) > der (3)` → termina y devuelve **`-1`**.
+
+### Ejemplo 2: Cambio de monedas con `[1, 5, 6]` para monto `10` (voraz vs. programación dinámica)
+
+1. **Algoritmo voraz (siempre la moneda más grande):** toma `6`, deja resto `4` y completa con cuatro monedas de `1` → **`5` monedas** (`6 + 1 + 1 + 1 + 1`).
+2. **Programación dinámica (`dp[m] = 1 + min(dp[m - c])`):**
+   - `dp[0] = 0`, `dp[1] = 1`, `dp[4] = 4`, `dp[5] = 1`, `dp[6] = 1`, `dp[9] = 4`.
+   - `dp[10] = 1 + min(dp[9], dp[5], dp[4]) = 1 + min(4, 1, 4) = 2` (**`5 + 5`**, solo **2 monedas**).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Peor caso de búsqueda binaria en 1000 elementos"
+  pista="Calcula ⌊log₂(1000)⌋ + 1 sabiendo que 2⁹ = 512 y 2¹⁰ = 1024."
+>
+  ¿Cuántas comparaciones como máximo necesita la búsqueda binaria para confirmar que un número **no está** en un arreglo ordenado de `1000` elementos?
+<div slot="solucion">
+
+- Como `2⁹ = 512 ≤ 1000 < 1024 = 2¹⁰`, se cumple `⌊log₂(1000)⌋ + 1 = 9 + 1 = 10`.
+- En el peor caso necesita **10 comparaciones** (frente a `1000` de la búsqueda lineal).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Distancias mínimas con BFS en un grafo no ponderado"
+  pista="Agrupa los nodos por capas: distancia 0 (origen), distancia 1 (vecinos directos), distancia 2 (vecinos nuevos de la capa 1)."
+>
+  En el grafo no dirigido con aristas `(A,B), (A,C), (B,D), (C,E), (D,F), (E,F)`, aplica BFS desde `A`. Indica la distancia mínima en aristas hasta cada nodo y qué cola se procesa en cada capa.
+<div slot="solucion">
+
+- **Capa 0 (dist 0):** `A`
+- **Capa 1 (dist 1):** `B`, `C`
+- **Capa 2 (dist 2):** `D` (desde `B`), `E` (desde `C`)
+- **Capa 3 (dist 3):** `F` (descubierto desde `D`; cuando `E` lo ve, ya está visitado)
+- Distancias mínimas: `A: 0, B: 1, C: 1, D: 2, E: 2, F: 3`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Traza de Merge Sort paso a paso"
+  pista="Divide hasta arreglos de tamaño 1 y luego mezcla pares ordenados comparando siempre el frente de cada mitad."
+>
+  Muestra la fase de división y la fase de mezcla (*merge*) de Merge Sort aplicado a `[9, 3, 7, 1]`.
+<div slot="solucion">
+
+1. **División:** `[9, 3, 7, 1]` → `[9, 3]` y `[7, 1]` → `[9]`, `[3]`, `[7]`, `[1]`.
+2. **Primera mezcla:** `[9]` + `[3]` → `[3, 9]`; `[7]` + `[1]` → `[1, 7]`.
+3. **Mezcla final:** comparando frentes de `[3, 9]` y `[1, 7]` → `1`, luego `3`, luego `7`, luego `9` → **`[1, 3, 7, 9]`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Mochila 0/1 con programación dinámica"
+  pista="Para cada objeto decide entre no incluirlo (dp[w]) o incluirlo (valor + dp[w - peso]) si cabe en la capacidad w."
+>
+  Tienes una mochila con capacidad máxima `W = 5` kg y tres objetos que no pueden partirse:
+  - Objeto 1: peso `2`, valor `3`
+  - Objeto 2: peso `3`, valor `4`
+  - Objeto 3: peso `4`, valor `5`
+
+  Calcula el valor máximo posible y qué objetos lo producen.
+<div slot="solucion">
+
+- Si tomas solo el Objeto 3 (peso `4`), obtienes valor `5` y sobra `1` kg (no cabe otro objeto).
+- Si tomas los **Objetos 1 y 2**, su peso total es `2 + 3 = 5` kg y su valor total es **`3 + 4 = 7`**.
+- Tabla `dp[0..5]` final: `[0, 0, 3, 4, 5, 7]`. Valor óptimo: **`7`**.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 min)
+
+1. Implementa en Python (`algoritmos_clasicos.py`) la función `cambio_minimo(monedas, monto)` usando programación dinámica de abajo hacia arriba.
+2. Pruébala con `monedas = [1, 5, 6]` y `monto = 10` (debe devolver `2`), y con `monedas = [2]` y `monto = 3` (debe devolver `-1` por imposible).
+3. Añade `busqueda_binaria` y verifica con `assert` que encuentra el primer elemento, el último, uno intermedio y devuelve `-1` para un valor ausente.
+4. **Criterio de comprobación:** todas las aserciones pasan sin error al ejecutar `python algoritmos_clasicos.py`.
 
 <Video youtube="8hly31xKli0" inicio="0:00" fin="18:00" titulo="Algorithms and Data Structures Tutorial - Full Course for Beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -108,6 +213,70 @@ def fibonacci(n: int) -> int:
   ]}
 >
   ¿Cuándo conviene aplicar programación dinámica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El ciclo puede volverse infinito cuando izq y medio coinciden y el objetivo es mayor que lista[medio].',
+    'El algoritmo ordena automáticamente el arreglo antes de iniciar la primera comparación.',
+    'La búsqueda se acelera a O(1) porque evita realizar una suma en cada iteración del bucle.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: con dos elementos (izq = 4, der = 5), medio = 4; si izq = medio, el rango nunca se encoge y el bucle no termina.',
+    'Cambiar la actualización del índice nunca ordena el arreglo.',
+    'No acelera nada; rompe la invariante de reducción estricta del intervalo.',
+  ]}
+>
+  En la implementación estándar de búsqueda binaria, ¿qué ocurre si reemplazas `izq = medio + 1` por `izq = medio`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El algoritmo voraz siempre encuentra el mínimo número de monedas para cualquier conjunto de denominaciones.',
+    'La programación dinámica siempre requiere más monedas que el algoritmo voraz para montos pequeños.',
+    'Con [1, 5, 6] y monto 10, el voraz usa 5 monedas mientras programación dinámica halla la solución óptima de 2.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El enfoque voraz solo garantiza optimalidad en sistemas canónicos específicos, no para cualquier conjunto.',
+    'Programación dinámica evalúa todos los subproblemas óptimos, así que nunca devuelve peor resultado que el óptimo global.',
+    'Correcto: el voraz elige 6 + 1 + 1 + 1 + 1 (5 monedas), mientras la tabla de programación dinámica descubre 5 + 5 (2 monedas).',
+  ]}
+>
+  ¿Qué demuestra el problema del cambio de monedas al comparar un enfoque voraz frente a programación dinámica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Al encolar un nodo por primera vez, para evitar que varios vecinos lo metan repetido en la cola.',
+    'Únicamente después de terminar todo el recorrido, para contar cuántos vértices tenía el grafo.',
+    'Nunca hace falta marcar visitados en BFS porque una cola FIFO impide revisar nodos dos veces.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: marcar al descubrir/encolar evita duplicados en la cola y previene ciclos infinitos.',
+    'Si esperas al final, en un grafo con ciclos el algoritmo nunca terminaría.',
+    'La cola FIFO solo controla el orden de salida; sin conjunto de visitados volverá a encolar nodos en ciclos.',
+  ]}
+>
+  Al implementar BFS en un grafo que puede contener ciclos, ¿en qué momento conviene marcar un nodo como visitado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'O(n) en tiempo y O(1) en espacio auxiliar, porque mezcla los elementos sin arreglos temporales.',
+    'O(n²) en el peor caso cuando el arreglo ya viene completamente ordenado de menor a mayor.',
+    'O(n log n) en el peor caso en tiempo y O(n) en espacio auxiliar para mezclar mitades.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Ordenar por comparaciones tiene cota inferior Ω(n log n), y Merge Sort clásico usa memoria auxiliar O(n).',
+    'Ese es el peor caso de Quicksort con mal pivote, no de Merge Sort.',
+    'Correcto: Merge Sort divide siempre exactamente a la mitad, manteniendo O(n log n) garantizado.',
+  ]}
+>
+  ¿Cuál es la complejidad temporal y espacial garantizada de Merge Sort clásico en el peor caso?
 </Pregunta>
 
 ## Tarjetas para repasar

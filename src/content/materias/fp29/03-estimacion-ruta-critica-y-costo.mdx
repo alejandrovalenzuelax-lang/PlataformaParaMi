@@ -2,7 +2,7 @@
 titulo: "Estimación, ruta crítica (CPM) y presupuesto"
 materia: FP29
 orden: 3
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -35,6 +35,121 @@ La **ruta crítica** es la secuencia más larga de tareas dependientes que deter
 ## Presupuesto sin sorpresas
 
 Un presupuesto profesional suma: horas estimadas × tarifa + licencias/hosting/dominios + **reserva de contingencia (15 % a 20 %)** para imprevistos técnicos. Nunca cotices solo las horas de «escribir código» olvidando reuniones, pruebas, correcciones y despliegue.
+
+## Valor Ganado (EVM): medir salud real de cronograma y presupuesto
+
+Decir «llevamos el 50 % del presupuesto gastado» no dice nada si solo terminaste el `25 %` del trabajo. La gestión de **Valor Ganado (*Earned Value Management*, EVM)** compara tres cifras en una fecha de corte:
+
+- **PV (*Planned Value*):** valor del trabajo que *deberías* haber terminado hoy.
+- **EV (*Earned Value*):** valor del trabajo que *realmente* terminaste hoy.
+- **AC (*Actual Cost*):** dinero que *realmente* gastaste hasta hoy.
+
+Con ellas calculas dos índices inmediatos:
+- **SPI (`EV / PV`):** desempeño de **cronograma** (`< 1.0` vas atrasado; `≥ 1.0` vas a tiempo o adelantado).
+- **CPI (`EV / AC`):** desempeño de **costo** (`< 1.0` estás gastando de más; `≥ 1.0` estás dentro o bajo presupuesto).
+
+Errores frecuentes al estimar y presupuestar:
+
+- **Sumar duraciones en paralelo como si fueran secuenciales:** si dos tareas independientes de 4 días corren en paralelo, la duración total es `4 días`, no `8`.
+- **Acelerar una tarea fuera de la ruta crítica esperando acortar el proyecto:** reducir a la mitad una tarea que ya tenía holgura no mueve ni un día la fecha final; solo acortar la **ruta crítica** reduce la duración total.
+- **Ignorar la desviación estándar en PERT (`σ = (P - O) / 6`):** dos tareas pueden tener el mismo promedio PERT (`6 días`), pero una con rango `5–7` es predecible y otra con rango `2–14` (`σ = 2 días`) tiene alto riesgo y requiere contingencia.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular ruta crítica y holgura en un proyecto de 4 tareas
+
+- `A`: `3 días` (sin predecesor)
+- `B`: `5 días` (depende de `A`)
+- `C`: `2 días` (depende de `A`)
+- `D`: `4 días` (depende de `B` y `C`)
+
+1. **Dos caminos posibles:**
+   - Camino 1 (`A → B → D`): `3 + 5 + 4 = 12 días`.
+   - Camino 2 (`A → C → D`): `3 + 2 + 4 = 9 días`.
+2. **Ruta crítica:** **`A → B → D`** (duración mínima del proyecto = **`12 días`**; holgura `0` en `A`, `B` y `D`).
+3. **Holgura de `C`:** `12 - 9 = 3 días` (`C` puede retrasarse hasta 3 días sin mover la entrega final).
+
+### Ejemplo 2: Diagnosticar un proyecto en marcha con EVM (`SPI` y `CPI`)
+
+Presupuesto total `\$40 000` MXN. Al llegar a la mitad del plazo (`PV = \$20 000`), el equipo completó entregables valuados en `EV = \$16 000` y gastó `AC = \$20 000`:
+
+1. **`SPI = EV / PV = 16 000 / 20 000 = 0.80`** → vas **20 % atrasado** respecto al cronograma.
+2. **`CPI = EV / AC = 16 000 / 20 000 = 0.80`** → por cada peso gastado solo produces `$0.80` de valor (sobrecosto).
+3. **Proyección de costo final (`EAC = Presupuesto / CPI`):** `40 000 / 0.80 = \$50 000` MXN (si no se corrige el rumbo, el proyecto excederá el presupuesto en `\$10 000`).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular estimación PERT y desviación estándar"
+  pista="E = (O + 4M + P) / 6 y σ = (P - O) / 6."
+>
+  Una tarea tiene `O = 4 días`, `M = 6 días` y `P = 14 días`. Calcula su duración esperada PERT (`E`) y su desviación estándar (`σ`).
+<div slot="solucion">
+
+- `E = (4 + 4×6 + 14) / 6 = (4 + 24 + 14) / 6 = 42 / 6 = 7 días`.
+- `σ = (14 - 4) / 6 = 10 / 6 ≈ 1.67 días`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Hallar ruta crítica y holguras en una red de 5 tareas"
+  pista="Lista todos los caminos desde el inicio hasta el final; el más largo define la duración mínima y la ruta crítica."
+>
+  Calcula la duración total, la ruta crítica y la holgura de la tarea `E` en este proyecto:
+  - `A` (`2 d`, inicio)
+  - `B` (`6 d`, tras `A`)
+  - `C` (`4 d`, tras `A`)
+  - `E` (`3 d`, tras `C`)
+  - `F` (`2 d`, tras `B` y `E`)
+<div slot="solucion">
+
+- Camino 1 (`A → B → F`): `2 + 6 + 2 = 10 días`.
+- Camino 2 (`A → C → E → F`): `2 + 4 + 3 + 2 = 11 días`.
+- **Ruta crítica:** **`A → C → E → F`** (`11 días`).
+- **Holgura de `E`:** **`0 días`** (está en la ruta crítica). En cambio, **`B`** tiene holgura `11 - 10 = 1 día`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Interpretar SPI y CPI con Valor Ganado"
+  pista="SPI = EV / PV y CPI = EV / AC; valores menores a 1 indican atraso o sobrecosto."
+>
+  En la semana 4 de un proyecto tienes `PV = \$30 000`, `EV = \$33 000` y `AC = \$30 000`. Calcula `SPI` y `CPI`, e interpreta cómo va el proyecto.
+<div slot="solucion">
+
+- **`SPI = 33 000 / 30 000 = 1.10`** (`> 1.0` → el proyecto va **10 % adelantado** en cronograma).
+- **`CPI = 33 000 / 30 000 = 1.10`** (`> 1.0` → el proyecto va **por debajo del costo presupuestado**, obteniendo `$1.10` de valor por cada peso gastado).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Armar una cotización completa con contingencia"
+  pista="Suma esfuerzo total (desarrollo + pruebas/reuniones), costos fijos y aplica el 20 % de contingencia sobre el subtotal."
+>
+  Estimas `35 horas` de desarrollo, `10 horas` de pruebas/despliegue y `5 horas` de reuniones con tarifa de `\$300/hora`, más `\$1 000` de dominio/servicios, y agregas `20 %` de reserva de contingencia sobre el subtotal. ¿Cuál es el total del presupuesto?
+<div slot="solucion">
+
+1. Total de horas: `35 + 10 + 5 = 50 horas` × `\$300` = `\$15 000`.
+2. Subtotal con servicios: `\$15 000 + \$1 000 = \$16 000`.
+3. Contingencia (`20 %`): `16 000 × 0.20 = \$3 200`.
+4. **Presupuesto total:** **`\$19 200` MXN**.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre el simulador `<RutaCriticaGantt />` de esta lección y modifica la duración de una tarea que **sí** esté en la ruta crítica (+2 días) y luego de una que tenga holgura (+1 día).
+2. Comprueba cómo solo la primera desplaza la fecha final del proyecto.
+3. Verifica a mano las fórmulas PERT (`E = (O + 4M + P)/6`) y EVM (`SPI`, `CPI`) sobre las tareas del Ejercicio 2.
+4. **Criterio de comprobación:** predices antes de mover el deslizador en `<RutaCriticaGantt />` qué tareas cambiarán la fecha total del proyecto y aciertas en todos los casos.
 
 <Video youtube="9TycLR0TqFA" inicio="0:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
 
@@ -86,6 +201,70 @@ Un presupuesto profesional suma: horas estimadas × tarifa + licencias/hosting/d
   ]}
 >
   ¿Qué significa que una tarea tenga 3 días de holgura?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El proyecto va adelantado en cronograma y por debajo del presupuesto planeado.',
+    'El proyecto terminó exactamente a tiempo pero duplicó el presupuesto inicial.',
+    'El proyecto está atrasado respecto al cronograma y gastando más dinero por cada unidad de valor entregado.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Adelantado y bajo presupuesto requeriría SPI > 1.0 y CPI > 1.0.',
+    'CPI = 0.80 indica sobrecosto del 25 % en proyección (EAC = Presupuesto / 0.80), no duplicar.',
+    'Correcto: tanto SPI < 1 como CPI < 1 alertan tempranamente de atraso y sobrecosto simultáneos.',
+  ]}
+>
+  Al revisar un proyecto con Valor Ganado (EVM) obtienes `SPI = 0.80` y `CPI = 0.80`. ¿Cuál es el diagnóstico correcto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La duración final del proyecto se acorta automáticamente en dos días.',
+    'La duración final del proyecto no cambia porque la fecha la fija la ruta crítica, no una tarea con holgura.',
+    'Todas las tareas de la ruta crítica pierden sus dependencias y pasan a ejecutarse en paralelo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Acortar una tarea fuera de la ruta crítica solo aumenta su propia holgura sin mover el fin del proyecto.',
+    'Correcto: para adelantar la entrega final debes acortar tareas ubicadas en la ruta crítica.',
+    'Las dependencias técnicas del proyecto no desaparecen al acelerar una tarea independiente.',
+  ]}
+>
+  Si inviertes presupuesto extra en reducir en `2 días` una tarea que ya tenía `3 días` de holgura (fuera de la ruta crítica), ¿qué efecto tiene en la fecha final del proyecto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '7 días esperados y desviación estándar aproximada de 1.67 días.',
+    '8 días esperados y desviación estándar exacta de 10 días.',
+    '6 días esperados porque PERT ignora los escenarios optimista y pesimista.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: E = (4 + 4×6 + 14) / 6 = 42 / 6 = 7 días, y σ = (14 - 4) / 6 ≈ 1.67 días.',
+    '10 días es el rango (P - O), falta dividirlo entre 6 para obtener la desviación estándar.',
+    'PERT pondera los tres valores (1:4:1) precisamente para capturar incertidumbre asimétrica.',
+  ]}
+>
+  Con estimaciones `O = 4`, `M = 6` y `P = 14` días, ¿cuáles son la estimación PERT (`E`) y su desviación estándar (`σ`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '\$40 000, porque el presupuesto original nunca cambia sin importar el ritmo de gasto.',
+    '\$32 000, porque el CPI menor a uno reduce automáticamente los costos futuros.',
+    '\$50 000, aplicando la proyección EAC = Presupuesto / CPI = 40 000 / 0.80.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Ignorar el desempeño actual (CPI = 0.80) oculta un sobrecosto inminente.',
+    'Un CPI menor a 1 indica ineficiencia de costo, por lo que el costo final proyectado sube, no baja.',
+    'Correcto: si se mantiene el mismo ritmo de desempeño, el proyecto costará \$50 000 (\$10 000 sobre presupuesto).',
+  ]}
+>
+  Un proyecto con presupuesto total de `\$40 000` mantiene un `CPI = 0.80`. ¿Cuál es el costo final estimado al concluir (`EAC`) si no se corrige el rumbo?
 </Pregunta>
 
 ## Tarjetas para repasar

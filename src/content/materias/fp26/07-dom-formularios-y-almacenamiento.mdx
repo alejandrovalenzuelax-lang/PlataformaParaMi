@@ -2,7 +2,7 @@
 titulo: "JavaScript en el navegador: eventos, formularios y localStorage"
 materia: FP26
 orden: 7
-duracion_min: 25
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -34,6 +34,15 @@ lista.addEventListener('click', (evento) => {
 });
 ```
 
+### Cómo viaja un evento por el DOM (captura, objetivo y burbujeo)
+
+Cuando el usuario hace clic en un `<span>` dentro de un `<button>` dentro de un `<li>` dentro de `<ul>`:
+1. **Fase de captura:** el evento desciende desde `window` → `document` → `<ul>` → `<li>` → `<button>` → `<span>`.
+2. **Fase objetivo (`target`):** llega exactamente al `<span>` tocado.
+3. **Fase de burbujeo:** sube de vuelta desde `<span>` hacia `<ul>` y `document`.
+
+Por eso `evento.target` es el nodo más profundo (`<span>`), mientras `evento.currentTarget` es el nodo donde registraste `addEventListener` (`<ul>`). Usar `evento.target.closest('button[data-accion]')` garantiza que el clic funcione igual tanto si el usuario tocó el borde del botón como el texto o el ícono de adentro.
+
 ## Formularios y validación accesible
 
 Empieza siempre con validación nativa de HTML5 (`required`, `type="email"`, `minlength`, `pattern`) porque funciona incluso sin JavaScript. Luego, mejora la experiencia en el evento `submit` del `<form>` (nunca solo en `click` del botón, porque el usuario también envía con `Enter`):
@@ -54,6 +63,10 @@ formulario.addEventListener('submit', (evento) => {
 
 Colocar `role="status"` o `aria-live="polite"` en `mensajeError` hace que los lectores de pantalla anuncien el error en cuanto aparece.
 
+### `Constraint Validation API` y `aria-invalid`
+
+Los campos HTML5 exponen propiedades útiles en JavaScript: `campo.checkValidity()` comprueba todas las restricciones nativas (`required`, `min`, `max`, `minlength`, `type="email"`), y `campo.setCustomValidity('...')` te permite añadir reglas de negocio propias (por ejemplo, que la fecha de entrega no esté en el pasado). Cuando un campo falla, marca `campo.setAttribute('aria-invalid', 'true')` y vuelve a quitarlo en cuanto el usuario lo corrige.
+
 ## Guardar estado con `localStorage`
 
 `localStorage` guarda pares clave-valor de **texto** (hasta ~5 MB por origen). Para guardar arreglos u objetos se serializa con `JSON.stringify` y se lee dentro de un `try/catch` con `JSON.parse`:
@@ -68,6 +81,19 @@ function leerTareas() {
 }
 ```
 
+### Cuándo falla `localStorage` en el mundo real
+
+Un `try / catch` al leer **y también al escribir** (`localStorage.setItem`) es indispensable por tres motivos reales:
+1. **Cuota llena (`QuotaExceededError`):** si el almacenamiento del origen supera ~5 MB, `setItem` lanza excepción.
+2. **Modo privado estricto o almacenamiento bloqueado:** algunos navegadores restringen el acceso y lanzan `SecurityError`.
+3. **JSON dañado o formato viejo:** si cambias la estructura de tus datos en una versión nueva de la app, validar que el resultado de `JSON.parse` realmente sea un arreglo (`Array.isArray(datos)`) evita que toda la pantalla quede en blanco.
+
+### Errores comunes en formularios y estado local
+
+1. **Olvidar el atributo `name` en los `<input>`:** `new FormData(formulario)` ignora por completo cualquier campo sin `name`, devolviendo `null`.
+2. **Usar `input` con `type="text"` para todo en lugar de `email`, `number`, `tel` o `search`:** desperdicias el teclado optimizado del celular y la validación nativa gratuita.
+3. **Guardar un objeto sin `JSON.stringify`:** `localStorage.setItem('prefs', { tema: 'oscuro' })` guarda la cadena literal `"[object Object]"`, y luego `JSON.parse` falla.
+
 <Clave>
   `localStorage` es excelente para preferencias ligeras (tema claro/oscuro, borrador de formulario), mientras que para datos estructurados grandes (como notas y tarjetas FSRS en esta plataforma) conviene **IndexedDB**.
 </Clave>
@@ -75,6 +101,172 @@ function leerTareas() {
 <Cuidado>
   Nunca guardes contraseñas, tokens secretos ni datos sensibles en `localStorage`: cualquier script que se ejecute en el mismo origen puede leerlo. Además, validar un formulario en el navegador mejora la experiencia, pero **nunca reemplaza** validar también en el servidor.
 </Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): lista de pendientes con delegación de eventos y persistencia segura
+
+```js
+const CLAVE = 'fp26-pendientes-v1';
+
+export function cargarLista(storage = localStorage) {
+  try {
+    const crudo = storage.getItem(CLAVE);
+    const parsed = JSON.parse(crudo ?? '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function guardarLista(lista, storage = localStorage) {
+  try {
+    storage.setItem(CLAVE, JSON.stringify(lista));
+    return true;
+  } catch {
+    return false;
+  }
+}
+```
+
+**Por qué este patrón es robusto:**
+1. Versiona la clave (`-v1`) por si el esquema cambia después.
+2. Verifica `Array.isArray(parsed)` por si alguien guardó `{}` o un número en esa clave.
+3. Recibe `storage` opcional para probarse en Vitest/Node con un objeto simulado sin necesitar navegador.
+
+### Ejemplo 2 (intermedio): validación de formulario de pedido con foco al primer error
+
+```js
+export function validarPedido({ nombre, cantidad, telefono }) {
+  const errores = {};
+  if (!nombre || nombre.trim().length < 2) {
+    errores.nombre = 'Escribe tu nombre (mínimo 2 caracteres).';
+  }
+  const num = Number(cantidad);
+  if (!Number.isInteger(num) || num < 1 || num > 20) {
+    errores.cantidad = 'Elige una cantidad entera entre 1 y 20.';
+  }
+  const digitos = String(telefono ?? '').replace(/\D/g, '');
+  if (digitos.length !== 10) {
+    errores.telefono = 'Ingresa un teléfono de 10 dígitos.';
+  }
+  return { valido: Object.keys(errores).length === 0, errores };
+}
+```
+
+**Traza comprobada:**
+- Entrada `{ nombre: 'Ana', cantidad: '3', telefono: '449-123-4567' }` → `digitos = '4491234567'` (10 dígitos), `num = 3` → `{ valido: true, errores: {} }`.
+- Entrada `{ nombre: ' ', cantidad: '0', telefono: '123' }` → `{ valido: false, errores: { nombre: '...', cantidad: '...', telefono: '...' } }`, y en el navegador mueves el foco al primer campo con error (`formulario.elements[primerCampo].focus()`).
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Encuentra por qué FormData devuelve null" pista="Revisa qué atributo obligatorio necesita cada input para que FormData lo incluya.">
+  Un alumno escribe este formulario, pero `new FormData(form).get('correo')` siempre devuelve `null`:
+  ```html
+  <form id="registro">
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" required />
+    <button type="submit">Guardar</button>
+  </form>
+  ```
+  ¿Qué falta exactamente?
+  <div slot="solucion">
+    Falta el atributo `name="correo"` en el `<input>`. El atributo `id` sirve para `<label for>`, pero `FormData` únicamente lee controles que tengan `name`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Corrige un guardado roto en localStorage" pista="Recuerda que localStorage solo guarda strings y convierte objetos a '[object Object]'.">
+  ¿Qué queda guardado en `localStorage` tras ejecutar esto y cómo lo arreglas?
+  ```js
+  const preferencias = { tema: 'oscuro', tamano: 'grande' };
+  localStorage.setItem('preferencias', preferencias);
+  ```
+  <div slot="solucion">
+    Queda guardada la cadena literal `"[object Object]"`.
+
+    **Corrección:**
+    ```js
+    localStorage.setItem('preferencias', JSON.stringify(preferencias));
+    ```
+    Y al leer: `JSON.parse(localStorage.getItem('preferencias') ?? '{}')` dentro de `try / catch`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Implementa delegación de eventos para dos acciones en la misma lista" pista="Usa data-accion='completar' y data-accion='borrar' junto con evento.target.closest('button[data-accion]').">
+  Tienes una lista `<ul id="tareas">` donde cada `<li>` tiene `data-id="..."` y dos botones: `<button type="button" data-accion="completar">Hecha</button>` y `<button type="button" data-accion="borrar">Borrar</button>`. Escribe un único `addEventListener('click', ...)` que maneje ambos botones e ignore clics fuera de ellos.
+  <div slot="solucion">
+    ```js
+    lista.addEventListener('click', (evento) => {
+      const boton = evento.target.closest('button[data-accion]');
+      if (!boton || !lista.contains(boton)) return;
+      const item = boton.closest('li[data-id]');
+      if (!item) return;
+
+      if (boton.dataset.accion === 'borrar') {
+        item.remove();
+      } else if (boton.dataset.accion === 'completar') {
+        item.classList.toggle('completada');
+      }
+    });
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Distingue localStorage frente a IndexedDB" pista="Piensa en tamaño de datos, consultas/índices y si bloquea el hilo principal.">
+  Para una app de estudio como esta plataforma, decide si usarías `localStorage` o `IndexedDB` para:
+  1. Guardar el tema elegido (`claro` / `oscuro`) y el tamaño de letra (`normal` / `grande`).
+  2. Guardar 300 apuntes con citas largas y 400 tarjetas de repaso FSRS con fechas de vencimiento.
+
+  Justifica cada elección.
+  <div slot="solucion">
+    1. **`localStorage`:** es un objeto diminuto (< 200 bytes) que necesitas leer síncronamente al cargar el `<head>` para evitar un destello blanco antes de pintar el modo oscuro.
+    2. **`IndexedDB`:** es asíncrono (no bloquea el hilo principal), admite decenas o cientos de MB, guarda objetos estructurados sin re-serializar todo el JSON en cada cambio y permite índices por materia o fecha.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Evita perder un borrador si el usuario cierra la pestaña sin querer" pista="Escucha el evento input en el formulario, guarda en localStorage y limpia la clave al completar el submit.">
+  Diseña la lógica JavaScript (3 funciones o manejadores) para que un formulario de contacto guarde automáticamente el borrador de `nombre` y `mensaje` en `localStorage` mientras el usuario escribe, lo restaure al recargar la página y borre el borrador solo cuando el envío sea válido.
+  <div slot="solucion">
+    ```js
+    const CLAVE_BORRADOR = 'borrador-contacto-v1';
+
+    // 1. Restaurar al cargar
+    try {
+      const guardado = JSON.parse(localStorage.getItem(CLAVE_BORRADOR) ?? 'null');
+      if (guardado && typeof guardado === 'object') {
+        if (typeof guardado.nombre === 'string') form.elements.nombre.value = guardado.nombre;
+        if (typeof guardado.mensaje === 'string') form.elements.mensaje.value = guardado.mensaje;
+      }
+    } catch { /* ignorar borrador dañado */ }
+
+    // 2. Guardar al escribir
+    form.addEventListener('input', () => {
+      const datos = new FormData(form);
+      try {
+        localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({
+          nombre: String(datos.get('nombre') ?? ''),
+          mensaje: String(datos.get('mensaje') ?? ''),
+        }));
+      } catch { /* cuota llena o modo privado */ }
+    });
+
+    // 3. Limpiar tras envío válido
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) return;
+      localStorage.removeItem(CLAVE_BORRADOR);
+      form.reset();
+    });
+    ```
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): gestor de pedidos locales con persistencia y validación
+
+1. En el `<EditorWeb />` de abajo (o en un HTML/JS local), crea un formulario para **Panadería Ejemplo A** con campos `cliente` (`required`, `minlength="2"`), `producto` (`<select>`) y `cantidad` (`type="number"`, `min="1"`, `max="20"`).
+2. Al enviar (`submit`), valida los datos, agrega el pedido a una lista `<ul>` usando solo `createElement` y `textContent`, y añade un botón `Borrar` con `data-accion="borrar"`.
+3. Maneja el borrado con un único `addEventListener('click')` en el `<ul>` (delegación de eventos) y guarda la lista actualizada en `localStorage` con `JSON.stringify` / `try-catch`.
+4. **Cómo comprobar que lo lograste:** agrega 3 pedidos, recarga la página (los 3 reaparecen desde `localStorage`), borra el del medio y recarga de nuevo (quedan exactamente 2), y prueba enviar con `cantidad = 0` para confirmar que aparece el mensaje de error en `role="status"`.
 
 ## Practica en el editor web
 
@@ -136,6 +328,54 @@ Prueba agregar un formulario simple con validación y manejo de eventos dentro d
   ¿Cuál es la práctica segura para guardar y leer un arreglo de objetos en `localStorage`?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    'El atributo id del input era demasiado corto.',
+    'El input no tiene atributo name, y FormData solo recopila controles que tengan name.',
+    'FormData no funciona con inputs de tipo email.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La longitud del id no afecta a FormData.',
+    'Correcto: id conecta con <label for>, pero FormData usa exclusivamente el atributo name como clave.',
+    'FormData soporta todos los tipos estándar de controles de formulario.',
+  ]}
+>
+  Al procesar un formulario con `new FormData(form)`, `datos.get('correo')` devuelve `null` aunque el usuario escribió su correo. ¿Cuál es la causa más probable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar evento.target === boton sin revisar ancestros',
+    'Usar evento.target.closest("button[data-accion]") para subir desde el ícono hasta el botón real',
+    'Quitar el ícono SVG del botón porque los eventos no funcionan sobre SVG',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Si el usuario hace clic sobre el ícono SVG interno, evento.target es el <svg> o <path>, no el <button>.',
+    'Correcto: closest() recorre los ancestros desde el nodo tocado hasta encontrar el botón correspondiente.',
+    'Los SVG sí emiten eventos de clic y burbujean con normalidad.',
+  ]}
+>
+  En una lista con delegación de eventos, los botones de borrar contienen un `<svg>` adentro y al hacer clic justo sobre el ícono no se dispara la acción. ¿Cómo lo resuelves?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Colocar el mensaje dentro de un elemento con role="status" o aria-live="polite" y enfocar el primer campo inválido',
+    'Cambiar únicamente el borde del campo a rojo sin texto explicativo',
+    'Usar window.alert() para cada campo faltante',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: role="status" anuncia el mensaje a lectores de pantalla y mover el foco ahorra tiempo al corregir el error.',
+    'Depender solo del color falla accesibilidad para personas con daltonismo o lectores de pantalla.',
+    'alert() interrumpe el flujo de forma intrusiva y no indica en qué campo quedó el error.',
+  ]}
+>
+  ¿Qué combinación ofrece retroalimentación de error accesible al fallar la validación de un formulario?
+</Pregunta>
+
 ## Tarjetas de repaso
 
 <Tarjetas
@@ -159,6 +399,16 @@ Prueba agregar un formulario simple con validación y manejo de eventos dentro d
       id: 'fp26-07-4',
       frente: '¿Por qué la validación en el cliente no basta para seguridad?',
       reverso: 'Porque cualquiera puede saltarse el navegador y enviar peticiones HTTP directas al servidor; el backend siempre debe volver a validar.',
+    },
+    {
+      id: 'fp26-07-5',
+      frente: '¿Qué diferencia a evento.target de evento.currentTarget?',
+      reverso: 'evento.target es el elemento más profundo donde ocurrió el clic; evento.currentTarget es el elemento donde se registró el addEventListener.',
+    },
+    {
+      id: 'fp26-07-6',
+      frente: '¿Cuándo conviene elegir IndexedDB en lugar de localStorage?',
+      reverso: 'Cuando guardas colecciones estructuradas grandes, necesitas operaciones asíncronas que no bloqueen el hilo principal o requieres índices de búsqueda.',
     },
   ]}
 />

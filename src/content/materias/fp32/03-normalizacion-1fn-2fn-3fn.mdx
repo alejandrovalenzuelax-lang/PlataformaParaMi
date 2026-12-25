@@ -2,7 +2,7 @@
 titulo: "Normalización: 1FN, 2FN, 3FN, BCNF y cuándo desnormalizar"
 materia: FP32
 orden: 3
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -37,6 +37,117 @@ Normalizar hasta 3FN es el punto de partida sano para sistemas transaccionales (
 
 1. **Verdad histórica:** guardar `precio_cobrado` en `pedido_detalle` aunque el precio actual viva en `productos`, porque si mañana sube el café no debes alterar el total de facturas pasadas.
 2. **Rendimiento analítico (OLAP):** en reportes masivos (como el esquema estrella de FO19) o vistas materializadas donde hacer ocho `JOIN`s en cada lectura sería demasiado lento.
+
+## Las tres anomalías que destruyen datos sin normalizar
+
+Imagina una sola tabla `ventas_sin_normalizar(pedido_id, cliente_id, cliente_nombre, cliente_tel, producto_id, producto_nombre, precio)` sin separar entidades:
+
+1. **Anomalía de inserción:** no puedes dar de alta un nuevo `producto` en tu catálogo hasta que alguien haga un `pedido` que lo incluya (porque `pedido_id` es parte de la llave).
+2. **Anomalía de actualización:** si el cliente cambia de teléfono, debes actualizar todas sus filas pasadas; si olvidas una, el mismo cliente tendrá dos teléfonos contradictorios.
+3. **Anomalía de borrado:** si cancelas y borras el único pedido de un cliente nuevo, pierdes para siempre los datos del cliente y del producto.
+
+Errores frecuentes al normalizar:
+
+- **Pensar que 2FN aplica cuando la llave primaria es de una sola columna:** si la tabla cumple 1FN y su llave primaria es un único `id`, **automáticamente ya cumple 2FN** (no puede haber dependencia parcial sobre una llave indivisible).
+- **Normalizar en exceso datos históricos:** quitar `precio_cobrado` de `pedido_detalle` porque «ya está en `productos`» provoca que cada cambio de precio reescriba el historial de ventas pasadas.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Pasar una tabla de inscripciones de 1FN → 2FN → 3FN
+
+Partimos de `inscripciones(est_id, curso_id, est_nombre, curso_titulo, aula_id, aula_edificio)` con PK compuesta `(est_id, curso_id)`:
+
+1. **Detectar violaciones de 2FN (dependencias parciales):**
+   - `est_id → est_nombre` (depende solo de `est_id`, no de toda la llave).
+   - `curso_id → curso_titulo, aula_id, aula_edificio` (depende solo de `curso_id`).
+   - **Acción 2FN:** separamos en `estudiantes(est_id PK, est_nombre)`, `cursos(curso_id PK, curso_titulo, aula_id, aula_edificio)` e `inscripciones(est_id, curso_id)`.
+2. **Detectar violación de 3FN (dependencia transitiva en `cursos`):**
+   - `curso_id → aula_id → aula_edificio`: `aula_edificio` depende del atributo no clave `aula_id`.
+   - **Acción 3FN:** separamos `aulas(aula_id PK, aula_edificio)` y dejamos `cursos(curso_id PK, curso_titulo, aula_id FK)`.
+
+### Ejemplo 2: Diferencia entre 3FN y BCNF
+
+Supón `asesorias(estudiante_id, materia, profesor)` donde cada estudiante tiene un solo profesor por materia (`(estudiante_id, materia) → profesor`), pero cada profesor solo enseña una materia (`profesor → materia`):
+
+- Está en **3FN** (porque `materia` es parte de una llave candidata).
+- **Viola BCNF** porque en `profesor → materia`, el determinante `profesor` **no es una superllave**. Si borras al único estudiante de un profesor, pierdes qué materia imparte. Separar `profesor_materia(profesor PK, materia)` alcanza BCNF.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar la anomalía en un diseño sin normalizar"
+  pista="Clasifica si el fallo impide agregar un dato nuevo (inserción), obliga a editar muchas filas (actualización) o borra información colateral (borrado)."
+>
+  En una tabla `proyectos_clientes(proyecto_id, proyecto_nombre, cliente_id, cliente_correo)`:
+  a) Si el cliente cambia de correo, hay que editar 12 filas distintas.
+  b) Si borras el último proyecto de un cliente, desaparece su correo del sistema.
+  c) No puedes registrar un cliente potencial si todavía no tiene `proyecto_id`.
+  Nombra las tres anomalías.
+<div slot="solucion">
+
+- a) **Anomalía de actualización.**
+- b) **Anomalía de borrado.**
+- c) **Anomalía de inserción.**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar qué forma normal se viola primero"
+  pista="Verifica en orden: 1FN (atomicidad), 2FN (dependencia parcial en PK compuesta), 3FN (transitiva no-clave → no-clave)."
+>
+  Indica la primera forma normal que viola cada tabla:
+  a) `facturas(factura_id PK, cliente_id, codigo_postal, ciudad_cp)` donde `codigo_postal → ciudad_cp`.
+  b) `pedido_items(pedido_id, producto_id, cantidad, nombre_producto)` con PK `(pedido_id, producto_id)`.
+  c) `productos(producto_id PK, etiquetas)` donde `etiquetas = "oferta, verano, nuevo"`.
+<div slot="solucion">
+
+- a) **Viola 3FN** (dependencia transitiva `factura_id → codigo_postal → ciudad_cp`; cumple 1FN y 2FN porque su PK es simple).
+- b) **Viola 2FN** (dependencia parcial `producto_id → nombre_producto` sobre parte de la PK compuesta).
+- c) **Viola 1FN** (`etiquetas` guarda múltiples valores en una misma celda).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Normalizar a 3FN una tabla de envíos"
+  pista="Separa los atributos que dependen de paqueteria_id y los que dependen de cliente_id."
+>
+  Normaliza hasta **3FN** la tabla `envios(envio_id PK, fecha, cliente_id, cliente_nombre, paqueteria_id, paqueteria_nombre, paqueteria_tel)`.
+<div slot="solucion">
+
+1. `clientes(cliente_id PK, cliente_nombre)`
+2. `paqueterias(paqueteria_id PK, paqueteria_nombre, paqueteria_tel)`
+3. `envios(envio_id PK, fecha, cliente_id FK, paqueteria_id FK)`
+
+Cada atributo no clave depende únicamente de la llave primaria de su propia tabla.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Decidir si desnormalizar un contador de «me gusta»"
+  pista="Compara el costo de ejecutar COUNT(*) sobre millones de filas en cada carga de portada frente a mantener un contador sincronizado."
+>
+  Una plataforma con 5 millones de filas en `reacciones(usuario_id, publicacion_id)` muestra el total de reacciones en cada tarjeta de la portada. ¿Por qué podría justificarse desnormalizar una columna `total_reacciones` en `publicaciones` y qué riesgo debes controlar?
+<div slot="solucion">
+
+- **Justificación:** evita ejecutar `COUNT(*)` sobre millones de filas en cada lectura de la portada (patrón dominado por lecturas).
+- **Riesgo a controlar:** desincronización ante concurrencia o fallos parciales. Se mitiga actualizando `total_reacciones` dentro de la misma **transacción ACID** (o mediante una vista materializada / tarea de reconciliación periódica).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre el `<AsistenteNormalizacion />` de esta lección y recorre los pasos desde `0FN` hasta `3FN`.
+2. En cada transición (`0FN → 1FN`, `1FN → 2FN`, `2FN → 3FN`), anota qué dependencia funcional exacta provocó dividir la tabla.
+3. Revisa el Ejercicio 3 (`envios`) y comprueba que ninguna de tus 3 tablas resultantes sufre anomalías de inserción, actualización ni borrado.
+4. **Criterio de comprobación:** puedes explicar con tus palabras por qué una tabla con PK de una sola columna en 1FN ya está automáticamente en 2FN.
 
 <Video youtube="GFQaEYEc8_8" inicio="0:00" fin="14:00" titulo="Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF" canal="Decomplexify (inglés)" />
 
@@ -88,6 +199,70 @@ Normalizar hasta 3FN es el punto de partida sano para sistemas transaccionales (
   ]}
 >
   ¿Por qué suele guardarse `precio_unitario_cobrado` en `pedido_detalle` aunque ya exista `precio` en `productos`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Viola 2FN porque tiene más de tres columnas en la misma tabla.',
+    'Cumple automáticamente 2FN porque una llave primaria indivisible de una sola columna no admite dependencias parciales.',
+    'Nunca puede llegar a 3FN a menos que se convierta primero en una llave primaria compuesta de tres columnas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El número de columnas no viola ninguna forma normal.',
+    'Correcto: las dependencias parciales solo existen cuando la llave primaria está formada por dos o más columnas.',
+    'Una tabla con PK simple puede pasar directamente a evaluar 3FN (dependencias transitivas).',
+  ]}
+>
+  Si una tabla cumple 1FN y su llave primaria es una única columna simple (`id`), ¿qué se cumple respecto a la Segunda Forma Normal (2FN)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Anomalía de inserción, porque impide dar de alta nuevos productos en el catálogo.',
+    'Anomalía de actualización, porque obliga a cambiar el dato repetido en muchas filas con riesgo de inconsistencia.',
+    'Anomalía de borrado, porque al eliminar el único pedido de un cliente desaparecen también los datos del cliente.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La anomalía de inserción ocurre al no poder registrar un dato sin otro.',
+    'La anomalía de actualización ocurre al editar un dato repetido y dejar copias desactualizadas.',
+    'Correcto: perder información de una entidad independiente al borrar un registro asociado es una anomalía de borrado.',
+  ]}
+>
+  En una tabla sin normalizar que mezcla `pedidos` y `clientes`, cancelas y borras el único pedido de un cliente nuevo y pierdes su teléfono y correo. ¿Qué anomalía ocurrió?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Viola 1FN porque cantidad y nombre_producto son tipos de datos distintos.',
+    'Viola 2FN porque nombre_producto depende únicamente de producto_id y no de toda la llave compuesta (pedido_id, producto_id).',
+    'Cumple BCNF porque contiene una llave primaria compuesta de dos columnas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Mezclar columnas de texto y número en una tabla es completamente normal y cumple 1FN.',
+    'Correcto: es una dependencia parcial clásica; nombre_producto pertenece a la tabla productos.',
+    'Tener llave compuesta no garantiza 2FN ni BCNF si existen dependencias parciales.',
+  ]}
+>
+  En `pedido_items(pedido_id, producto_id, cantidad, nombre_producto)` con llave primaria `(pedido_id, producto_id)`, ¿qué forma normal se viola primero?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Eliminar todas las llaves foráneas para ahorrar memoria en las consultas SELECT.',
+    'Convertir todas las columnas numéricas a cadenas separadas por comas en una sola tabla.',
+    'Mantener una columna desnormalizada de totales sincronizada dentro de transacciones ACID tras medir un cuello de botella real.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Eliminar llaves foráneas destruye la integridad sin ser una estrategia de desnormalización controlada.',
+    'Romper 1FN con listas por comas empeora tanto el rendimiento como el mantenimiento.',
+    'Correcto: desnormalizar solo se justifica tras medir y protegiendo la consistencia en cada escritura.',
+  ]}
+>
+  ¿Cuál es un ejemplo profesional de **desnormalización controlada** en un sistema en producción?
 </Pregunta>
 
 ## Tarjetas para repasar

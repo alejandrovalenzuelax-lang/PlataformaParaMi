@@ -2,7 +2,7 @@
 titulo: "Procesos, hilos y cambio de contexto"
 materia: FP30
 orden: 2
-duracion_min: 35
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -39,6 +39,110 @@ Separarlos permite que el *shell* redirija entrada/salida (`>` o `|`) entre el `
 ## Hilos (*threads*)
 
 Un **hilo** vive dentro de un proceso y comparte su código, montículo (*heap*) y archivos abiertos, pero tiene su propia pila (*stack*) y registros. Crear y cambiar entre hilos es más barato que entre procesos, pero exige disciplina de sincronización para no corromper la memoria compartida.
+
+## Por qué existen estados y cómo evitar procesos zombis
+
+Separar *listo* de *bloqueado* permite que el CPU nunca se desperdicie esperando a un disco lento (que tarda milisegundos, millones de ciclos de reloj). Cuando un proceso termina (`exit()`), su entrada en la tabla de procesos no desaparece de inmediato: queda en estado **zombi** conservando su código de salida hasta que su proceso padre llama a `wait()`.
+
+Errores comunes en programación de procesos e hilos:
+
+- **Olvidar `wait()` en procesos padres:** acumula procesos zombis que agotan entradas de la tabla de procesos (`PID`s).
+- **Suponer que tras `fork()` el padre siempre corre antes que el hijo:** el orden en que corren padre e hijo tras `fork()` es **no determinista** y depende del planificador.
+- **Confundir concurrencia con paralelismo:** un solo núcleo puede ejecutar muchos hilos de forma *concurrente* alternándolos rápidamente, pero solo varios núcleos ejecutan instrucciones en *paralelo* real en el mismo instante.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Árbol de procesos tras llamadas encadenadas a `fork()`
+
+¿Cuántos procesos en total existen si un proceso inicial ejecuta `fork()` tres veces seguidas sin condicionales?
+
+1. Inicio: **`1`** proceso (`P0`).
+2. Primer `fork()`: cada proceso existente se duplica → `1 × 2 = 2` procesos.
+3. Segundo `fork()`: los 2 procesos se duplican → `2 × 2 = 4` procesos.
+4. Tercer `fork()`: los 4 procesos se duplican → **`4 × 2 = 8`** procesos en total (`2³ = 8`, es decir, `1` original y `7` hijos nuevos).
+
+### Ejemplo 2: Cómo ejecuta el *shell* el comando `ls > archivos.txt`
+
+1. El *shell* llama a `fork()` creando un hijo con copia de sus descriptores de archivo.
+2. **Solo en el hijo** (donde `fork()` devolvió `0`), cierra el descriptor `1` (`stdout`) y abre `archivos.txt`, que hereda el descriptor `1`.
+3. El hijo llama a `exec("ls")`: el código de `ls` reemplaza al hijo, pero mantiene la tabla de descriptores modificada, escribiendo su salida directo a `archivos.txt`.
+4. Mientras tanto, el padre llama a `wait()` hasta que el hijo termina y vuelve a mostrar el *prompt*.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Trazar las transiciones de estado de un proceso"
+  pista="Un proceso bloqueado nunca pasa directo a ejecución: primero pasa a listo cuando termina su E/S."
+>
+  Indica la secuencia exacta de estados (*Listo*, *En ejecución*, *Bloqueado*) por la que pasa un proceso que: (1) acaba de crearse, (2) recibe turno de CPU, (3) pide leer un archivo de disco, (4) el disco entrega los datos, y (5) vuelve a recibir CPU.
+<div slot="solucion">
+
+1. Al crearse → **Listo**
+2. Recibe turno de CPU → **En ejecución**
+3. Pide leer del disco → **Bloqueado**
+4. El disco completa la lectura → **Listo** (entra de nuevo a la cola del planificador)
+5. Recibe turno de CPU → **En ejecución**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Distinguir padre e hijo con el valor de retorno de fork()"
+  pista="En el padre, fork() devuelve el PID del hijo (> 0); en el hijo, devuelve 0."
+>
+  En C sobre Unix, llamas a `pid_t r = fork();`. ¿Qué valor recibe `r` en el proceso padre, qué valor recibe en el proceso hijo y qué significa si devuelve `-1`?
+<div slot="solucion">
+
+- **En el padre:** `r > 0` (el `PID` del proceso hijo recién creado, útil para luego hacer `waitpid(r, ...)`).
+- **En el hijo:** `r == 0` (para saber que es el hijo y llamar a `exec()` o hacer su tarea).
+- **Si `r == -1`:** falló la creación del proceso (por ejemplo, por límite de procesos o falta de memoria) y no se creó ningún hijo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Qué comparte y qué NO comparte un hilo con sus hermanos?"
+  pista="Piensa qué necesita cada hilo para ejecutar una función distinta al mismo tiempo sin pisar las variables locales de otro."
+>
+  Dos hilos `T1` y `T2` pertenecen al mismo proceso. Clasifica cada recurso como **compartido** o **privado de cada hilo**:
+  a) Variables globales y memoria reservada con `malloc`.
+  b) Variables locales dentro de una función (pila / *stack*).
+  c) Descriptores de archivos abiertos.
+  d) Registros del CPU y contador de programa (`PC`).
+<div slot="solucion">
+
+- a) **Compartido** (heap y segmento de datos globales).
+- b) **Privado de cada hilo** (cada hilo tiene su propia pila de llamadas).
+- c) **Compartido** (si un hilo cierra un archivo, se cierra para todo el proceso).
+- d) **Privado de cada hilo** (necesario para recordar qué instrucción estaba ejecutando cada hilo).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Sobrecarga de cambio de contexto en un servidor"
+  pista="Calcula cuántos cambios de contexto caben en un segundo y qué fracción del tiempo consumen."
+>
+  Un servidor realiza `20 000` cambios de contexto por segundo en un núcleo, y cada cambio de contexto cuesta `5 µs` (`0.000005 s`) entre guardar/cargar registros y fallos de caché. ¿Qué porcentaje del tiempo total de ese núcleo se pierde únicamente en cambios de contexto?
+<div slot="solucion">
+
+- Tiempo perdido por segundo: `20 000 × 5 µs = 100 000 µs = 0.1 s`.
+- Porcentaje sobre 1 segundo: `(0.1 / 1.0) × 100 = 10 %` del núcleo perdido solo en cambiar de contexto.
+- Por eso los servidores de alto rendimiento evitan crear decenas de miles de hilos y usan pools de hilos o E/S asíncrona orientada a eventos.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. En Linux/WSL ejecuta `ps -ef` o `pstree` (en Windows PowerShell: `Get-Process | Sort-Object Threads -Descending | Select-Object -First 10 Name, Id, @{n='Hilos';e={$_.Threads.Count}}`).
+2. Identifica un proceso con decenas de hilos (por ejemplo tu navegador o editor) y anota su `PID` y cantidad de hilos.
+3. En Python, crea un pequeño script con `os.getpid()` y `threading.get_ident()` lanzando 2 hilos para comprobar que ambos reportan el **mismo PID** pero **distinto identificador de hilo**.
+4. **Criterio de comprobación:** tu script imprime el mismo `PID` en los dos hilos y dos `thread_id` distintos.
 
 <Video youtube="pVzRTmdd9j0" inicio="0:00" fin="5:30" titulo="What is an Operating System as Fast As Possible" canal="Techquickie (inglés)" />
 
@@ -90,6 +194,70 @@ Un **hilo** vive dentro de un proceso y comparte su código, montículo (*heap*)
   ]}
 >
   ¿Qué ocurre durante un cambio de contexto (context switch)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El proceso hijo hereda los descriptores y su valor de retorno de fork() es 0, mientras el padre recibe el PID del hijo.',
+    'Tanto el proceso padre como el proceso hijo reciben exactamente el mismo valor cero como retorno de fork().',
+    'El proceso padre termina automáticamente en cuanto termina la llamada a fork() y solo continúa el hijo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: ese valor de retorno distinto permite bifurcar la lógica de padre e hijo con un simple if.',
+    'Si ambos recibieran el mismo valor, no podrían distinguir quién es el padre y quién es el hijo.',
+    'Ambos procesos continúan ejecutándose de forma independiente tras fork().',
+  ]}
+>
+  Justo después de ejecutar `pid_t r = fork();` con éxito, ¿cómo distinguen su papel el proceso padre y el proceso hijo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un proceso que consume el 100 % del procesador en un bucle infinito sin liberar memoria.',
+    'Un proceso que nunca pudo cargarse desde disco porque el archivo ejecutable no tenía permisos.',
+    'Un proceso que ya terminó su ejecución pero conserva su entrada en la tabla hasta que el padre llama a wait().',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Un proceso zombi ya no usa CPU; está terminado y solo conserva su metadato de salida.',
+    'Si falla exec() no se crea un proceso zombi sin ejecución previa.',
+    'Correcto: el núcleo mantiene su código de retorno en la tabla de procesos hasta que el padre lo recoge con wait().',
+  ]}
+>
+  ¿Qué es un proceso **zombi** en Unix/Linux?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '4 procesos en total, porque el segundo fork() solo lo ejecuta el proceso original.',
+    '6 procesos en total, porque cada llamada a fork() suma exactamente dos procesos nuevos.',
+    '8 procesos en total, porque cada llamada duplica todos los procesos vivos hasta ese momento (2³).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Tanto el padre como los hijos creados siguen ejecutando las instrucciones posteriores, incluidos los siguientes fork().',
+    'El crecimiento es exponencial (se duplica en cada llamada), no lineal.',
+    'Correcto: 1 → 2 → 4 → 8 procesos en total tras tres llamadas consecutivas sin condicionales.',
+  ]}
+>
+  Si un programa llama a `fork()` tres veces seguidas sin ningún `if`, ¿cuántos procesos existen en total al finalizar esas tres líneas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La pila (stack) de llamadas locales y el contador de programa, porque cada hilo ejecuta su propia ruta.',
+    'El segmento de código ejecutable y los archivos abiertos, porque cada hilo compila su copia privada.',
+    'El montículo (heap) reservado con malloc, porque el sistema prohíbe compartir punteros entre hilos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: cada hilo necesita su propia pila y registros para llevar su propio flujo de ejecución.',
+    'El código y los descriptores de archivo se comparten entre todos los hilos del mismo proceso.',
+    'El heap es precisamente compartido entre hilos del mismo proceso.',
+  ]}
+>
+  ¿Cuál de estos recursos es **privado** de cada hilo y **no** se comparte con los demás hilos del mismo proceso?
 </Pregunta>
 
 ## Tarjetas para repasar

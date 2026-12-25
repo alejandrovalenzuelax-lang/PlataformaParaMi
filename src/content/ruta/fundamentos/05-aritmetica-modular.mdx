@@ -2,7 +2,7 @@
 titulo: "Aritmética modular: divisibilidad, primos y base de la criptografía"
 ruta: fundamentos
 orden: 5
-duracion_min: 25
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -55,6 +55,118 @@ En protocolos como RSA y Diffie-Hellman ocurre una asimetría matemática clave:
 <Cuidado>
   Un error común al pasar de Python a C o JavaScript es el residuo de números negativos: en Python `-1 % 5` devuelve `4` (siempre en `[0, n-1]`), mientras en JavaScript `-1 % 5` devuelve `-1`. Para índices circulares en JS usa `((x % n) + n) % n`.
 </Cuidado>
+
+## Cómo funciona la exponenciación binaria y el algoritmo de Euclides extendido
+
+En la lección 4 usaste conjuntos y grafos; ahora ves cómo la aritmética entera módulo `n` resuelve problemas reales desde índices circulares en arreglos hasta criptografía asimétrica (`FP36`).
+
+¿Por qué `pow(7, 1_000_000, 13)` termina en microsegundos sin hacer un millón de multiplicaciones? Porque aplica **exponenciación binaria (cuadrado y multiplicación)**: escribe el exponente en binario y eleva la base al cuadrado reduciendo módulo `n` en cada paso. Como `1,000,000` tiene solo `20` bits (`2^20 > 1,000,000`), bastan a lo sumo `40` multiplicaciones pequeñas en vez de un millón.
+
+Por su parte, el **pequeño teorema de Fermat** dice que si `p` es primo y `p` no divide a `a`, entonces:
+
+`a^(p - 1) ≡ 1 (mod p)`
+
+De ahí se deduce inmediatamente que para un módulo primo `p`, el inverso modular de `a` es `a^(p - 2) mod p` (por ejemplo, para `a = 3` y `p = 11`, `3^9 mod 11 = 4`, y `3 × 4 = 12 ≡ 1 mod 11`). Para módulos compuestos `n` (donde `mcd(a, n) = 1`), Python calcula el inverso mediante el **algoritmo de Euclides extendido** con `pow(a, -1, n)`.
+
+### Errores comunes en aritmética modular
+
+- **Dividir normalmente dentro de un módulo:** `6 / 2 = 3`, pero `(12 / 4) mod 6` **no** puede simplificarse dividiendo si el divisor no es coprimo con el módulo; en aritmética modular «dividir entre `a`» solo está definido como multiplicar por `a⁻¹ mod n` cuando `mcd(a, n) = 1`.
+- **Olvidar reducir los exponentes correctamente:** aunque `(a · b) mod p = ((a mod p) · (b mod p)) mod p`, en la potencia `a^e mod p` **NO** puedes reducir el exponente `e` módulo `p`; por el pequeño teorema de Fermat, cuando `p` es primo se reduce módulo `p - 1`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: calcular `mcd(252, 105)` con el algoritmo de Euclides
+
+Aplicamos `mcd(a, b) = mcd(b, a mod b)` hasta que el residuo sea `0`:
+1. `252 = 2 × 105 + 42` → `mcd(252, 105) = mcd(105, 42)`.
+2. `105 = 2 × 42 + 21` → `mcd(105, 42) = mcd(42, 21)`.
+3. `42 = 2 × 21 + 0` → `mcd(42, 21) = mcd(21, 0) = 21`.
+
+En solo 3 divisiones comprobamos que `mcd(252, 105) = 21` (y como `21 ≠ 1`, no son coprimos).
+
+### Ejemplo 2: calcular `3^13 mod 7` usando exponenciación binaria
+
+Queremos `3^13 mod 7` sin elevar `3^13 = 1,594,323`:
+1. **Escribimos `13` en binario:** `13 = 8 + 4 + 1 = 1101₂`, así que `3^13 = 3^8 · 3^4 · 3^1`.
+2. **Calculamos potencias cuadradas módulo 7:**
+   - `3^1 mod 7 = 3`
+   - `3^2 mod 7 = 9 mod 7 = 2`
+   - `3^4 mod 7 = 2² mod 7 = 4`
+   - `3^8 mod 7 = 4² mod 7 = 16 mod 7 = 2`
+3. **Multiplicamos las potencias activas reduciendo módulo 7:**
+   - `3^13 ≡ (2 · 4 · 3) mod 7 = 24 mod 7 = 3`.
+4. **Verificación con pequeño teorema de Fermat (`p = 7`, `p - 1 = 6`):** `13 = 2 × 6 + 1`, así que `3^13 = (3^6)^2 · 3^1 ≡ 1^2 · 3 = 3 (mod 7)`. Exacto.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Resuelve congruencias y relojes"
+  pista="Divide entre el módulo y quédate con el residuo en el rango [0, n - 1]."
+>
+  Calcula: a) `100 mod 7`, b) `(38 + 45) mod 10`, c) `(17 × 29) mod 5`, d) `(-3) mod 7` en el rango `[0, 6]`.
+  <div slot="solucion">
+
+- a) `100 = 14 × 7 + 2` → `2`.
+- b) `(8 + 5) mod 10 = 13 mod 10 = 3`.
+- c) `(17 mod 5) × (29 mod 5) mod 5 = (2 × 4) mod 5 = 8 mod 5 = 3`.
+- d) `-3 + 7 = 4` (comprobación: `-3 = (-1) × 7 + 4`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Aplica el algoritmo de Euclides"
+  pista="Reemplaza (a, b) por (b, a mod b) hasta llegar a b = 0."
+>
+  Encuentra `mcd(119, 34)` paso a paso con el algoritmo de Euclides e indica si `119` y `34` son coprimos.
+  <div slot="solucion">
+
+1. `119 = 3 × 34 + 17` → `mcd(34, 17)`
+2. `34 = 2 × 17 + 0` → `mcd(17, 0) = 17`
+
+
+Como `mcd(119, 34) = 17 ≠ 1`, **no son coprimos** y no existe inverso modular de 34 módulo 119.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Encuentra un inverso modular y verifica"
+  pista="Busca x en {1..12} tal que 5 · x ≡ 1 (mod 13), o usa el pequeño teorema de Fermat: 5^(13-2) mod 13."
+>
+  Calcula el inverso modular de `5` módulo `13` (`5⁻¹ mod 13`) y utilízalo para resolver `5x ≡ 7 (mod 13)`.
+  <div slot="solucion">
+
+- Como `5 × 8 = 40 = 3 × 13 + 1`, el inverso modular es `5⁻¹ ≡ 8 (mod 13)`.
+- Multiplicamos ambos lados de `5x ≡ 7 (mod 13)` por `8`: `x ≡ 8 × 7 = 56 (mod 13)`.
+- Reducimos: `56 = 4 × 13 + 4` → `x ≡ 4 (mod 13)`. Comprobación: `5 × 4 = 20 ≡ 7 (mod 13)`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calcula una potencia grande usando Fermat"
+  pista="Como 11 es primo, por el pequeño teorema de Fermat 2^10 ≡ 1 (mod 11). Divide el exponente 103 entre 10."
+>
+  Calcula `2^103 mod 11` a mano en menos de 3 pasos usando el pequeño teorema de Fermat.
+  <div slot="solucion">
+
+1. Como `11` es primo y no divide a `2`, Fermat garantiza `2^10 ≡ 1 (mod 11)`.
+2. Escribimos `103 = 10 × 10 + 3`, entonces `2^103 = (2^10)^10 · 2^3`.
+3. Reducimos módulo `11`: `1^10 · 8 = 8 (mod 11)`.
+
+</div>
+</Ejercicio>
+
+## Videos de apoyo
+
+<Video youtube="NmM9HA2MQGI" inicio="0:00" fin="9:00" titulo="Secret Key Exchange (Diffie-Hellman)" canal="Computerphile (inglés)" />
+
+<Video youtube="GSIDS_lvRv4" inicio="0:00" fin="6:20" titulo="Public Key Cryptography" canal="Computerphile (inglés)" />
 
 ## Ejercicio práctico en Python
 
@@ -128,6 +240,70 @@ print("Clave compartida:", clave_compartida_a)
   ]}
 >
   ¿Por qué se recomienda `pow(base, exp, mod)` en lugar de `(base ** exp) % mod` en Python?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '4, porque 4 + 1 = 5 y Python siempre devuelve residuos en [0, n-1].',
+    '-1, porque en JavaScript el operador % conserva el signo del dividendo.',
+    '0, porque cualquier número negativo dividido entre 5 da residuo cero.',
+  ]}
+  correcta={1}
+  explicacion={[
+    '4 es el resultado en Python; en JavaScript -1 % 5 conserva el signo negativo.',
+    'Correcto: en JavaScript -1 % 5 vale -1, por lo que para índices circulares se usa ((x % n) + n) % n.',
+    'El residuo solo es 0 cuando el número es múltiplo exacto de 5.',
+  ]}
+>
+  ¿Qué devuelve la expresión `-1 % 5` en JavaScript (a diferencia de Python)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '8, porque 2^10 ≡ 1 (mod 11) y 2^103 ≡ 2^3 (mod 11).',
+    '4, porque 103 mod 11 vale 4 y 2^4 = 16.',
+    '2, porque cualquier potencia impar de 2 deja residuo 2.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: por el pequeño teorema de Fermat (p=11), el exponente se reduce módulo p-1=10, dando 2^3 = 8.',
+    'El exponente se reduce módulo p - 1 (10), nunca módulo p (11).',
+    'Por ejemplo 2^3 = 8 (no 2) y 2^5 = 32 ≡ 10 (mod 11).',
+  ]}
+>
+  Usando el pequeño teorema de Fermat, ¿cuál es el valor de `2^103 mod 11`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '6, porque 4 × 6 = 24 y 24 mod 9 = 6.',
+    '5, porque 4 + 5 = 9 y la suma es múltiplo del módulo.',
+    '7, porque 4 × 7 = 28 y 28 = 3 × 9 + 1 ≡ 1 (mod 9).',
+  ]}
+  correcta={2}
+  explicacion={[
+    '4 × 6 = 24 ≡ 6 (mod 9), no es congruente con 1.',
+    'El inverso modular es multiplicativo (a · x ≡ 1), no aditivo.',
+    'Correcto: 4 y 9 son coprimos y 4 × 7 = 28 ≡ 1 (mod 9).',
+  ]}
+>
+  ¿Cuál es el inverso modular de `4` módulo `9` (`4⁻¹ mod 9`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '21, porque 252 = 2×105 + 42, 105 = 2×42 + 21 y 42 = 2×21 + 0.',
+    '42, porque es el primer residuo que aparece al dividir 252 entre 105.',
+    '7, porque es el único número primo que divide a ambos números.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el último residuo distinto de cero en el algoritmo de Euclides es 21.',
+    '42 no divide a 105 (sobran 21), así que no es divisor común.',
+    '7 divide a ambos, pero también 3 lo hace, por lo que el máximo común divisor es 3 × 7 = 21.',
+  ]}
+>
+  Al ejecutar el algoritmo de Euclides sobre `mcd(252, 105)`, ¿qué resultado se obtiene?
 </Pregunta>
 
 ## Tarjetas de repaso

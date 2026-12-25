@@ -2,7 +2,7 @@
 titulo: "Alcance, EDT, backlog y control de cambios"
 materia: FP29
 orden: 2
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -28,6 +28,116 @@ Aceptar un cambio nuevo durante un proyecto no está prohibido; lo peligroso es 
 1. **Intercambiar:** entra la función nueva y sale otra de esfuerzo equivalente del mismo entregable.
 2. **Extender:** se suma al tiempo y al costo cotizados.
 3. **Diferir:** pasa a una fase 2 en el *backlog* después de lanzar la versión actual.
+
+## La regla del 100 % en la EDT e historias INVEST
+
+Una buena **EDT (WBS)** cumple la **regla del 100 %**: la suma de los paquetes de trabajo hijos debe cubrir exactamente el `100 %` del alcance del proyecto (ni olvidar pruebas, despliegue o documentación, ni meter tareas fuera de alcance). Cada hoja de la EDT es un **paquete de trabajo** pequeño (por ejemplo, de 4 a 16 horas) con un entregable verificable.
+
+En entornos ágiles, los elementos del *backlog* se redactan como **historias de usuario** siguiendo el criterio **INVEST** (*Independiente, Negociable, Valiosa, Estimable, Pequeña [Small] y Comprobable [Testable]*) acompañadas de criterios de aceptación concretos («Hecho cuando…»).
+
+Errores frecuentes al definir alcance y *backlog*:
+
+- **Confundir «tareas de actividad» con «entregables»:** escribir «programar backend (40 h)» oculta qué se entregará y cuándo está listo; dividirlo en «endpoint de alta de productos con validación Zod y pruebas (6 h)» permite medir avance real.
+- **No priorizar con criterios claros (MoSCoW):** si todo el *backlog* es «prioridad alta», nada es prioridad. Clasificar en **Must** (indispensable), **Should** (importante), **Could** (deseable) y **Won't** (fuera de esta versión) permite lanzar a tiempo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: EDT orientada a entregables para «Sitio web de Cafetería Ejemplo»
+
+1. **1.0 Diseño y contenido**
+   - `1.1` Arquitectura de páginas y boceto móvil/escritorio aprobado.
+   - `1.2` Textos de menú y fotografías optimizadas en WebP.
+2. **2.0 Construcción web**
+   - `2.1` Plantilla base accesible (encabezado, pie, tokens claro/oscuro).
+   - `2.2` Página de menú filtrable por categoría.
+   - `2.3` Página de ubicación, horarios y enlace directo de pedidos.
+3. **3.0 Calidad y lanzamiento**
+   - `3.1` Auditoría Lighthouse móvil ≥ 90 y `axe-core` en verde.
+   - `3.2` Configuración de dominio DNS, HTTPS y guía de actualización de menú.
+
+Nota cómo el `100 %` del trabajo real (incluidas pruebas y lanzamiento) es visible y verificable.
+
+### Ejemplo 2: Priorización MoSCoW ante un plazo fijo de 3 semanas
+
+| Historia | Clasificación MoSCoW | Decisión para Versión 1.0 |
+|---|---|---|
+| Menú móvil con precios y horarios | **Must** (imprescindible) | Entra primero |
+| Botón de pedido rápido con ubicación | **Should** (importante) | Entra en semana 2 |
+| Galería interactiva de reseñas | **Could** (deseable) | Solo si sobra tiempo tras pruebas |
+| Programa de puntos con app nativa | **Won't** (fuera de v1) | Pasa a Fase 2 |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Aplicar la regla del 100 % a una EDT incompleta"
+  pista="Revisa qué actividades reales de un lanzamiento web suelen olvidarse cuando solo se listan pantallas."
+>
+  Un desarrollador arma esta EDT para lanzar un sitio web: `1. Portada`, `2. Página de contacto`, `3. Página de precios`. Menciona 3 paquetes de trabajo reales que olvidó y que violan la regla del 100 %.
+<div slot="solucion">
+
+1. **Pruebas y accesibilidad:** revisión en móvil, contraste, teclado y validación de formularios.
+2. **Despliegue y DNS:** configuración de hosting, dominio, HTTPS y encabezados de seguridad.
+3. **Cierre y documentación:** manual breve para el cliente, entrega de accesos y acta de aceptación.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Mejorar una historia de usuario vaga con criterios INVEST"
+  pista="Estructura: Como <rol>, quiero <acción>, para <beneficio>, más 2 criterios objetivos «Hecho cuando»."
+>
+  Reescribe la nota vaga *«Hacer buscador»* en una historia de usuario **INVEST** con al menos dos criterios de aceptación verificables para un catálogo de 50 productos.
+<div slot="solucion">
+
+- **Historia:** *Como cliente en celular, quiero filtrar el catálogo por nombre o categoría, para encontrar un producto en menos de 5 segundos.*
+- **Criterios de aceptación (Hecho cuando):**
+  1. Al escribir 2 o más caracteres, la lista se filtra en menos de 100 ms sin recargar la página.
+  2. Si no hay coincidencias, se muestra un estado vacío claro con botón para limpiar el filtro.
+  3. El campo tiene `<label>` visible y funciona completamente con teclado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Gestionar una solicitud de cambio con tres opciones claras"
+  pista="Calcula el impacto en horas/días y presenta al cliente las 3 alternativas (intercambiar, extender o diferir)."
+>
+  A mitad de un proyecto de `20 días` (`\$16 000` MXN), el cliente pide agregar un blog administrable que requiere `5 días` adicionales (`\$4 000` MXN). Redacta una respuesta profesional con las 3 opciones de control de cambios.
+<div slot="solucion">
+
+1. **Intercambiar:** incluimos el blog dentro de los `20 días` y `\$16 000` si movemos la galería avanzada (`5 días`) a Fase 2.
+2. **Extender:** mantenemos todo el alcance actual y sumamos el blog, ajustando el plazo a **`25 días`** y el presupuesto a **`\$20 000` MXN**.
+3. **Diferir:** lanzamos la versión 1.0 en la fecha original (`20 días`) y cotizamos el blog como Fase 2 inmediatamente después.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Detectar una historia demasiado grande (épica) y dividirla verticalmente"
+  pista="Dividir verticalmente significa entregar rebanadas completas usables de extremo a extremo, no «solo BD» y «solo HTML»."
+>
+  Tienes la épica *«Gestionar cuentas de usuario»* (estimada en 3 semanas). Divídela en 3 historias **verticales** pequeñas que aporten valor independiente en orden de prioridad.
+<div slot="solucion">
+
+1. **Registro e inicio de sesión básico** (formulario accesible + validación + hash Argon2id + sesión segura).
+2. **Recuperación de contraseña por enlace temporal** (token de un solo uso con expiración).
+3. **Activación de MFA (app TOTP)** y cierre de sesiones activas en otros dispositivos.
+
+Cada rebanada entrega valor comprobable por sí sola y puede probarse e integrarse en pocos días.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `docs/TAREAS.md` en este repositorio y revisa 3 tareas completas (por ejemplo `P-05`, `P-15` y `G-49`).
+2. Comprueba cómo cada una define su condición objetiva **«Hecho cuando»** y sus dependencias explícitas.
+3. Redacta en tu cuaderno una pequeña EDT de 6 paquetes y priorízala con **MoSCoW** para un proyecto propio de portafolio.
+4. **Criterio de comprobación:** cada paquete de tu EDT es un entregable verificable (no un verbo genérico) y cumple la regla del 100 % incluyendo pruebas y despliegue.
 
 <Video youtube="9TycLR0TqFA" inicio="2:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
 
@@ -79,6 +189,70 @@ Aceptar un cambio nuevo durante un proyecto no está prohibido; lo peligroso es 
   ]}
 >
   ¿Cuál es la respuesta profesional cuando un cliente pide una función nueva a mitad del proyecto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el 100 % de las tareas deben asignarse a una sola persona del equipo para evitar reuniones.',
+    'Que la suma de los paquetes hijos cubre todo el alcance acordado (incluidas pruebas y cierre) sin omitir ni agregar trabajo fuera de alcance.',
+    'Que todas las estimaciones de la EDT deben multiplicarse por cien antes de presentarse al cliente.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La regla del 100 % trata sobre la completitud del alcance, no sobre asignar todo a una persona.',
+    'Correcto: asegura que no falten entregables ocultos (como QA o despliegue) ni entren extras no aprobados.',
+    'No consiste en multiplicar estimaciones, sino en cubrir exactamente el total del alcance.',
+  ]}
+>
+  ¿Qué establece la **regla del 100 %** al construir una Estructura de Desglose de Trabajo (EDT / WBS)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Imprescindibles (Must), importantes (Should), deseables (Could) y fuera de esta versión (Won’t).',
+    'Mensuales, semanales, cotidianas y opcionales según el día de la semana.',
+    'Memoria, operaciones, servidores, código y web.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: MoSCoW evita que todo tenga «prioridad alta» y aclara qué recortar primero si el tiempo apremia.',
+    'Las siglas MoSCoW no corresponden a calendarios semanales.',
+    'Es una técnica de priorización de requisitos, no de arquitectura de servidores.',
+  ]}
+>
+  ¿Qué cuatro categorías utiliza el método de priorización **MoSCoW** en un *backlog*?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Separar el trabajo en «mes 1: toda la base de datos» y «mes 2: toda la interfaz» sin nada funcional en medio.',
+    'Eliminar las pruebas automatizadas para que la historia sea más corta de implementar.',
+    'Dividir una épica grande en rebanadas pequeñas de extremo a extremo que entregan valor comprobable por sí solas.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Esa es división horizontal (por capas), que retrasa la retroalimentación y aumenta el riesgo de integración.',
+    'Quitar pruebas rompe la calidad y el criterio Testable de INVEST.',
+    'Correcto: las rebanadas verticales entregan valor temprano y verificable desde la primera semana.',
+  ]}
+>
+  ¿En qué consiste dividir una épica en **rebanadas verticales** según el principio INVEST?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '«Hacer el módulo de reportes lo mejor posible durante la semana».',
+    '«Programar funciones auxiliares de JavaScript para la carpeta src/».',
+    '«Exportar el resumen mensual en CSV con encabezados en español y validado con 3 pruebas unitarias en Vitest».',
+  ]}
+  correcta={2}
+  explicacion={[
+    '«Lo mejor posible» es ambiguo y no permite verificar objetivamente cuándo terminó.',
+    'Habla de actividad técnica interna sin definir entregable verificable ni valor.',
+    'Correcto: es concreta, pequeña, entrega valor y tiene un criterio de verificación objetivo.',
+  ]}
+>
+  ¿Cuál de estas tareas cumple mejor con el criterio de entregable verificable («Hecho cuando»)?
 </Pregunta>
 
 ## Tarjetas para repasar

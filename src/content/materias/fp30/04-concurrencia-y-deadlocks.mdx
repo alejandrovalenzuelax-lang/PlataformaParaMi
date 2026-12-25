@@ -2,7 +2,7 @@
 titulo: "Concurrencia, sincronización e interbloqueos"
 materia: FP30
 orden: 4
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -34,6 +34,120 @@ Si el hilo 1 toma el candado A y espera el candado B, mientras el hilo 2 toma B 
 4. **Espera circular:** ciclo de dependencias entre hilos.
 
 La prevención más práctica en ingeniería de software es romper la **espera circular** imponiendo un **orden global fijo** para adquirir candados (todos los hilos toman siempre A antes que B).
+
+## Por qué los errores de concurrencia son los más difíciles de depurar
+
+A diferencia de un fallo de sintaxis, una condición de carrera depende del instante exacto en que el planificador de la lección anterior interrumpe un hilo. Un programa puede pasar cien pruebas seguidas y corromper un saldo el día que recibe tráfico real en un servidor multinúcleo (*Heisenbug*).
+
+Errores comunes al sincronizar hilos:
+
+- **Mantener un mutex bloqueado durante una operación lenta de red o disco:** serializa todos los hilos y desploma el rendimiento. La sección crítica debe ser lo más pequeña posible.
+- **Usar `if` en lugar de `while` con variables de condición:** debido a despertares espurios (*spurious wakeups*) o a otro hilo que consumió el recurso antes, siempre se reevalúa la condición dentro de un `while`.
+- **Confundir *deadlock* con *livelock*:** en un *deadlock* los hilos están dormidos esperando; en un *livelock* cambian de estado continuamente cediéndose el paso sin progresar.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Buffer productor-consumidor con semáforos
+
+Supón una cola acotada de tamaño `N = 5` donde un hilo **productor** inserta trabajos y un hilo **consumidor** los procesa:
+
+1. `vacios = semáforo(5)` (espacios libres iniciales), `llenos = semáforo(0)` (elementos listos), `mutex = candado(1)` (protege el índice del arreglo).
+2. **Productor:** `wait(vacios)` → `lock(mutex)` → inserta elemento → `unlock(mutex)` → `signal(llenos)`.
+3. **Consumidor:** `wait(llenos)` → `lock(mutex)` → extrae elemento → `unlock(mutex)` → `signal(vacios)`.
+4. **Orden crítico:** si el productor llamara a `lock(mutex)` **antes** de `wait(vacios)` cuando la cola está llena, dormiría sosteniendo el `mutex` y el consumidor jamás podría entrar a vaciar un espacio → **interbloqueo inmediato**.
+
+### Ejemplo 2: Transferencias bancarias seguras con orden global de candados
+
+Una función `transferir(origen, destino, monto)` necesita bloquear ambas cuentas:
+
+```text
+Si origen.id < destino.id:
+    primero = origen; segundo = destino
+Sino:
+    primero = destino; segundo = origen
+
+lock(primero.mutex)
+lock(segundo.mutex)
+  origen.saldo -= monto
+  destino.saldo += monto
+unlock(segundo.mutex)
+unlock(primero.mutex)
+```
+
+Aunque el Hilo 1 llame `transferir(Cuenta_10, Cuenta_42, 50)` y el Hilo 2 llame `transferir(Cuenta_42, Cuenta_10, 30)` al mismo tiempo, ambos intentan bloquear **`Cuenta_10` primero** y **`Cuenta_42` después**. Se rompe la condición de espera circular de Coffman.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar las 4 condiciones de Coffman en un caso real"
+  pista="Verifica una por una: exclusión mutua, retención y espera, sin expropiación y espera circular."
+>
+  Dos procesos `P1` y `P2` usan una impresora (`I`) y un escáner (`E`), ambos exclusivos y no expropiables. `P1` tiene `I` y pide `E`; `P2` tiene `E` y pide `I`. Demuestra que se cumplen las 4 condiciones de Coffman.
+<div slot="solucion">
+
+1. **Exclusión mutua:** solo un proceso puede usar `I` o `E` a la vez.
+2. **Retención y espera:** `P1` retiene `I` mientras espera `E` (y `P2` retiene `E` mientras espera `I`).
+3. **Sin expropiación:** el SO no puede quitarle `I` a `P1` ni `E` a `P2` a la mitad de su tarea.
+4. **Espera circular:** `P1 → E → P2 → I → P1` forma un ciclo cerrado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Encontrar el interbloqueo oculto en productor-consumidor"
+  pista="Imagina qué sucede cuando el buffer está completamente vacío y el consumidor entra primero."
+>
+  Un desarrollador escribe el consumidor así: `lock(mutex); wait(llenos); sacar(); unlock(mutex); signal(vacios);`. Explica exactamente cómo se bloquea el sistema si el consumidor corre antes que el productor.
+<div slot="solucion">
+
+1. Al inicio el buffer está vacío (`llenos = 0`).
+2. El consumidor adquiere `mutex` y luego llama a `wait(llenos)`, quedando dormido **sin soltar `mutex`**.
+3. Llega el productor para insertar un elemento, pero al llamar a `lock(mutex)` queda bloqueado esperando al consumidor.
+4. Ninguno puede avanzar: **deadlock**. La corrección es hacer `wait(llenos)` **antes** de `lock(mutex)`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Valor final mínimo y máximo en una condición de carrera"
+  pista="Si dos hilos hacen 2 incrementos cada uno sobre x = 0 sin mutex, el resultado máximo es 4, pero ¿pueden perderse varios incrementos?"
+>
+  Dos hilos ejecutan cada uno el bucle `for (int i = 0; i < 2; i++) x = x + 1;` sobre una variable global `x = 0` sin sincronización. ¿Cuál es el valor máximo esperado (`4`) y cuál es el valor mínimo posible (`2`) mediante entrelazado? Muestra una secuencia que produzca `2`.
+<div slot="solucion">
+
+- **Máximo:** `4` (si ambos hilos corren sin pisarse).
+- **Mínimo posible:** `2`. Secuencia:
+  1. Hilo A lee `x = 0`, Hilo B lee `x = 0`.
+  2. Hilo A escribe `1`, Hilo B escribe `1` (fin iteración 1 de ambos; `x = 1`).
+  3. Hilo A lee `x = 1`, Hilo B lee `x = 1`.
+  4. Hilo A escribe `2`, Hilo B escribe `2` (fin iteración 2 de ambos; **`x = 2`**).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="¿Por qué siempre while y no if con variables de condición?"
+  pista="Entre que el productor llama a signal() y el consumidor despierta y recupera el mutex, un tercer hilo puede haber vaciado la cola."
+>
+  Al usar una variable de condición (`cond_wait(&cv, &mutex)`), explica dos razones por las que el código correcto usa `while (cola_vacia)` y nunca `if (cola_vacia)`.
+<div slot="solucion">
+
+1. **Intercepción por otro consumidor (semántica Mesa):** cuando `signal` despierta al Hilo A, este vuelve a estado *listo*, no corre al instante; otro consumidor B puede entrar antes, tomar el único elemento y dejar la cola vacía otra vez.
+2. **Despertares espurios (*spurious wakeups*):** POSIX permite que `cond_wait` retorne ocasionalmente sin señal explícita por eficiencia del núcleo. Reevaluar la condición en un `while` garantiza invariante segura.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 min)
+
+1. En Python (o C/Node Worker Threads), crea un programa `carrera.py` donde 4 hilos incrementen un contador compartido `100 000` veces cada uno (meta `400 000`) usando lectura, pausa mínima (`time.sleep(0)`) y escritura sin `threading.Lock()`.
+2. Ejecútalo 5 veces y anota el valor final obtenido (verás resultados menores a `400 000` y distintos en cada corrida).
+3. Protege la sección crítica con `with lock:` y vuelve a ejecutarlo 5 veces.
+4. **Criterio de comprobación:** sin `Lock` el contador pierde incrementos; con `Lock` devuelve exactamente `400 000` en las 5 ejecuciones.
 
 <Video youtube="26QPDBe-NB8" inicio="0:00" fin="8:00" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
 
@@ -85,6 +199,70 @@ La prevención más práctica en ingeniería de software es romper la **espera c
   ]}
 >
   ¿Cuál es la diferencia práctica entre un mutex y un semáforo contador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El consumidor acelera el sistema porque reserva el candado antes de comprobar si hay datos.',
+    'El productor puede insertar sin esperar porque el semáforo de espacios vacíos ignora el mutex.',
+    'Si el buffer está vacío, el consumidor se duerme reteniendo el mutex y bloquea para siempre al productor.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Retener el mutex mientras duerme en wait(llenos) impide que cualquier productor acceda al buffer.',
+    'El productor también necesita adquirir mutex para modificar el buffer, así que queda bloqueado.',
+    'Correcto: siempre se hace wait() sobre el semáforo antes de adquirir el mutex interno.',
+  ]}
+>
+  En un buffer productor-consumidor, ¿qué sucede si el consumidor ejecuta `lock(mutex)` **antes** de `wait(llenos)`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Aumentar el tiempo de bloqueo dentro de la sección crítica para evitar cambios de contexto.',
+    'Imponer un orden global por ID de cuenta para que ambos hilos bloqueen siempre primero el ID menor.',
+    'Permitir que ambos hilos resten y sumen el saldo sin candados y revisar el total al final del día.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Retener más tiempo los candados empeora la contención y no elimina el ciclo de espera.',
+    'Correcto: ordenar los candados por ID rompe la espera circular de Coffman y hace imposible el deadlock.',
+    'Quitar los candados introduce condiciones de carrera y pérdida de dinero en transferencias concurrentes.',
+  ]}
+>
+  Dos hilos ejecutan simultáneamente `transferir(A, B, 50)` y `transferir(B, A, 30)`. ¿Cómo se previene el interbloqueo sin perder atomicidad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque en la semántica Mesa otro hilo puede consumir el recurso antes de que el hilo despierto recupere el mutex.',
+    'Porque el compilador de C prohíbe usar sentencias if dentro de funciones que reciben punteros a mutex.',
+    'Porque una variable de condición siempre borra el primer elemento de la cola al llamar a signal().',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: además existen despertares espurios, por lo que volver a comprobar el predicado en un while es obligatorio.',
+    'Es sintácticamente válido usar if, pero lógicamente incorrecto y fuente de errores sutiles.',
+    'signal() solo despierta a un hilo en espera; nunca modifica estructuras de datos del usuario.',
+  ]}
+>
+  ¿Por qué al esperar en una variable de condición se debe escribir `while (condicion_falsa)` en lugar de `if (condicion_falsa)`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En el deadlock los hilos consumen 100 % de CPU; en el livelock los hilos duermen sin usar procesador.',
+    'Ambos términos son sinónimos exactos que describen una fuga de memoria en el montículo.',
+    'En el deadlock los hilos están bloqueados esperando; en el livelock siguen activos cediéndose el paso sin avanzar.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Es justo al revés: en deadlock los hilos quedan bloqueados (0 % CPU) y en livelock siguen ejecutando reintentos.',
+    'Ninguno de los dos es una fuga de memoria; ambos son fallos de progreso en concurrencia.',
+    'Correcto: un ejemplo típico de livelock son dos hilos que sueltan y reintentan candados al mismo ritmo sin completar su trabajo.',
+  ]}
+>
+  ¿Cuál es la diferencia entre un **interbloqueo (*deadlock*)** y un ***livelock***?
 </Pregunta>
 
 ## Tarjetas para repasar

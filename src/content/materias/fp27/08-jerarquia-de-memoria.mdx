@@ -2,7 +2,7 @@
 titulo: "Jerarquía de memoria: localidad, caché y memoria virtual"
 materia: FP27
 orden: 8
-duracion_min: 35
+duracion_min: 65
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -34,6 +34,22 @@ Los programas reales no leen direcciones al azar; exhiben dos patrones:
 - **Localidad temporal:** si usaste un dato hace un instante (como el contador de un bucle), es muy probable que vuelvas a usarlo pronto.
 - **Localidad espacial:** si leíste `arreglo[i]`, es muy probable que enseguida leas `arreglo[i + 1]`. Por eso la caché trae bloques completos (*líneas de caché*, típicamente de 64 bytes) en vez de un solo byte.
 
+En la lección 5 viste por qué existe la división entre **SRAM** (rápida y cara) y **DRAM** (lenta y barata), y en la lección 7 viste que un pipeline busca completar una instrucción cada `0.3–0.5 ns`. Si cada `lw` tuviera que esperar `100 ns` a la DRAM, un CPU de `3 GHz` perdería `300` ciclos por cada acceso a memoria. La jerarquía **Registros → L1 → L2 → L3 → RAM → SSD** crea la ilusión de tener una memoria enorme y rapidísima al mismo tiempo.
+
+Para medir qué tan bien funciona una caché se usa el **Tiempo Promedio de Acceso a Memoria (AMAT)**:
+
+`AMAT = Tiempo_acierto + (Tasa_fallos × Penalización_fallo)`
+
+Si L1 responde en `1 ns` con una tasa de aciertos del `96%` (tasa de fallos `4% = 0.04`) y un fallo cuesta `25 ns` (yendo a L2/RAM), entonces `AMAT = 1 + 0.04 × 25 = 2 ns`. Pero si la tasa de fallos sube al `20%`, el AMAT salta a `1 + 0.20 × 25 = 6 ns` (3× más lento).
+
+### Las tres causas de fallos de caché (las "3 C") y políticas de escritura
+
+- **Fallo obligatorio (*compulsory*):** la primera vez que pides un bloque, nunca estuvo en caché.
+- **Fallo por capacidad (*capacity*):** tus datos activos no caben enteros en el tamaño total de la caché.
+- **Fallo por conflicto (*conflict*):** había espacio libre en otras líneas, pero dos direcciones mapearon al mismo conjunto (se reduce pasando de mapeo directo a asociativo por conjuntos).
+
+Al escribir un dato modificado en caché hay dos estrategias: ***write-through*** (actualiza caché y RAM al mismo tiempo; simple pero genera más tráfico) y ***write-back*** (solo marca la línea como "sucia" con un *dirty bit* y escribe a RAM únicamente cuando esa línea es expulsada).
+
 ## Experimenta aciertos, fallos y conflictos
 
 Prueba la secuencia **Conflicto de mapeo directo** (`0, 4, 0, 4...`) en mapeo directo y luego cámbiala a **Asociativo 2 vías (LRU)** para ver cómo sube la tasa de aciertos.
@@ -47,6 +63,108 @@ Prueba la secuencia **Conflicto de mapeo directo** (`0, 4, 0, 4...`) en mapeo di
 Cada programa cree tener su propio espacio continuo de direcciones desde cero. El sistema operativo y la **MMU** (*Memory Management Unit*) dividen la memoria en bloques fijos llamados **páginas** (comúnmente de 4 KB) y traducen direcciones virtuales a físicas usando tablas de páginas aceleradas por una caché especial llamada **TLB**. Así un proceso no puede leer ni corromper la memoria de otro.
 
 <Cuidado>Más caché no siempre es instantáneamente mejor: una caché más grande cuesta más energía, ocupa más silicio y tiene mayor latencia de búsqueda (por eso existen niveles L1, L2 y L3).</Cuidado>
+
+### Errores comunes sobre caché y memoria virtual
+
+- **Creer que recorrer una matriz por columnas solo es "un poco" más lento:** en matrices grandes, saltar de fila en fila brinca miles de bytes por iteración, provocando un fallo de caché (e incluso de TLB) en **cada** elemento, lo que puede volver el bucle 5× a 10× más lento.
+- **Confundir un fallo de caché con un fallo de página (*page fault*):** un fallo de caché tarda decenas de nanosegundos (trae una línea de 64 B desde RAM); un fallo de página que va al SSD tarda microsegundos o milisegundos (trae una página completa de 4 KB desde disco con intervención del sistema operativo).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: calcular el AMAT de una caché de dos niveles (L1 y L2)
+
+Supón una jerarquía con:
+- **L1:** tiempo de acierto `1 ciclo`, tasa de fallos `5%` (`0.05`).
+- **L2:** tiempo de acierto `10 ciclos`, tasa de fallos local `20%` (`0.20`).
+- **RAM:** penalización de `100 ciclos` cuando L2 falla.
+
+1. **Calculamos primero la penalización efectiva de un fallo en L1 (el AMAT visto desde L2):**
+   - `AMAT_L2 = 10 + (0.20 × 100) = 10 + 20 = 30 ciclos`.
+2. **Sustituimos en la fórmula de L1:**
+   - `AMAT_total = 1 + (0.05 × 30) = 1 + 1.5 = 2.5 ciclos`.
+3. **Comparación:** sin L2 (yendo directo a RAM desde L1), el AMAT sería `1 + 0.05 × 100 = 6 ciclos`. Agregar L2 redujo el costo promedio de memoria a menos de la mitad.
+
+### Ejemplo 2: trazar mapeo directo frente a asociativo de 2 vías (LRU)
+
+Tenemos una caché de **4 líneas** y la secuencia de accesos a bloques: `0, 4, 0, 4, 1, 0`.
+
+- **En mapeo directo** (`índice = dirección % 4`):
+  1. `0` → línea `0`: **Fallo** (carga `0`).
+  2. `4` → línea `0` (`4 % 4 = 0`): **Fallo por conflicto** (expulsa `0`, carga `4`).
+  3. `0` → línea `0`: **Fallo por conflicto** (expulsa `4`, carga `0`).
+  4. `4` → línea `0`: **Fallo por conflicto** (expulsa `0`, carga `4`).
+  5. `1` → línea `1`: **Fallo obligatorio** (carga `1`).
+  6. `0` → línea `0`: **Fallo por conflicto** (expulsa `4`, carga `0`).
+  - **Resultado:** `0` aciertos de `6` accesos (`0%`).
+
+- **En asociativo de 2 vías** (2 conjuntos de 2 líneas, `conjunto = dirección % 2`, política LRU):
+  1. `0` → conjunto `0`: **Fallo** (`[0, -]`).
+  2. `4` → conjunto `0`: **Fallo** (`[0, 4]`, ambos caben).
+  3. `0` → conjunto `0`: **Acierto** (marca `0` como más reciente).
+  4. `4` → conjunto `0`: **Acierto** (marca `4` como más reciente).
+  5. `1` → conjunto `1`: **Fallo** (`[1, -]`).
+  6. `0` → conjunto `0`: **Acierto**.
+  - **Resultado:** `3` aciertos de `6` accesos (`50%`) con exactamente la misma capacidad total de 4 líneas.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcula el AMAT con una caché L1"
+  pista="Aplica AMAT = Tiempo_acierto + Tasa_fallos × Penalización. Recuerda convertir 95% de aciertos a 5% (0.05) de fallos."
+  solucion="Tasa de fallos = 1 - 0.95 = 0.05. AMAT = 2 + (0.05 × 80) = 2 + 4 = 6 ciclos."
+>
+  Una caché L1 tiene un tiempo de acierto de `2 ciclos`, una tasa de aciertos del `95%` y una penalización por fallo de `80 ciclos`. ¿Cuál es el AMAT en ciclos?
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿Cuántos enteros caben en una línea de caché?"
+  pista="Divide el tamaño de la línea de caché (64 bytes) entre el tamaño de un entero de 32 bits (4 bytes)."
+  solucion="64 / 4 = 16 enteros de 32 bits. Al leer a[0] se cargan de golpe a[0]..a[15], así que los siguientes 15 accesos secuenciales son aciertos automáticos (tasa de aciertos 15/16 = 93.75% en un recorrido limpio)."
+>
+  Si una línea de caché mide `64 bytes` y recorres un arreglo de enteros de `32 bits` (`4 bytes` cada uno) en orden, ¿cuántos elementos llegan juntos en el primer fallo de caché y cuál es la tasa de aciertos de ese recorrido?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Descompón una dirección virtual de 32 bits en páginas de 4 KiB"
+  pista="4 KiB = 2^12 bytes, así que los 12 bits menos significativos son el desplazamiento (offset) dentro de la página."
+  solucion="12 bits de desplazamiento dentro de la página (3 dígitos hex: 0x000 a 0xFFF) y 32 - 12 = 20 bits para el número de página virtual (VPN). Para 0x004023A8: VPN = 0x00402 y desplazamiento = 0x3A8."
+>
+  En un sistema de memoria virtual de `32 bits` con páginas de `4 KiB` (`4,096` bytes), ¿cuántos bits corresponden al desplazamiento (*offset*) y cuántos al número de página virtual? Separa la dirección `0x004023A8` en ambos campos.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Traza reemplazo LRU en un conjunto de 2 vías"
+  pista="Anota en cada paso cuál de las dos líneas del conjunto fue usada menos recientemente (LRU); esa es la que sale cuando llega un tercer bloque."
+  solucion="Secuencia en el mismo conjunto (direcciones pares 0, 2, 4): 0 → Fallo [0]; 2 → Fallo [0, 2]; 0 → Acierto [2, 0] (0 es más reciente); 4 → Fallo, expulsa 2 (LRU) → [0, 4]; 0 → Acierto [4, 0]; 2 → Fallo, expulsa 4 (LRU) → [0, 2]. Total: 2 aciertos y 4 fallos."
+>
+  Un conjunto de caché asociativo de `2 vías` (política LRU) recibe los bloques `0, 2, 0, 4, 0, 2` (todos mapean al mismo conjunto). Indica para cada acceso si es acierto o fallo y qué bloque queda expulsado.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Impacto de un fallo de caché en el CPI efectivo"
+  pista="Cada instrucción tiene 1 acceso para buscarse a sí misma (IF) y 25% de las instrucciones hacen además 1 acceso a datos (MEM). Calcula los ciclos de espera promedio por instrucción."
+  solucion="Aporte de fallos de instrucciones: 0.02 × 50 = 1.0 ciclo/instrucción. Aporte de fallos de datos: 0.25 × 0.04 × 50 = 0.5 ciclos/instrucción. CPI_efectivo = 1.2 + 1.0 + 0.5 = 2.7 ciclos/instrucción (más del doble del CPI base)."
+>
+  Un procesador tiene `CPI_base = 1.2` (asumiendo 100% de aciertos). La caché de instrucciones falla en el `2%` de las instrucciones, la caché de datos falla en el `4%` de los accesos a datos (que ocurren en el `25%` de las instrucciones), y la penalización por fallo es de `50 ciclos`. Calcula el `CPI` efectivo.
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** medir en tu propia máquina la diferencia de velocidad entre recorrer una matriz por filas (localidad espacial) y recorrerla por columnas.
+
+1. Abre `node` o crea `localidad-matriz.mjs`.
+2. Reserva una matriz cuadrada de `N = 2048` en un `Int32Array(N * N)` (16 MiB, mayor que la caché L1 y L2) llena de unos.
+3. Escribe dos funciones:
+   - `porFilas`: bucle externo `r` de `0` a `N-1`, interno `c` de `0` a `N-1`, leyendo `mat[r * N + c]`.
+   - `porColumnas`: bucle externo `c` de `0` a `N-1`, interno `r` de `0` a `N-1`, leyendo `mat[r * N + c]`.
+4. Mide ambas con `performance.now()` y verifica que ambas devuelvan la misma suma (`2048 * 2048 = 4,194,304`).
+
+**Cómo comprobar tu resultado:** ambas funciones deben devolver `4194304`, pero `porFilas` debe terminar varias veces más rápido que `porColumnas` porque cada línea de 64 bytes trae 16 enteros consecutivos que se aprovechan al instante.
 
 ## Video de apoyo
 
@@ -100,6 +218,66 @@ Cada programa cree tener su propio espacio continuo de direcciones desde cero. E
   ]}
 >
   ¿Cuál es uno de los propósitos principales de la memoria virtual con paginación?
+</Pregunta>
+
+<Pregunta
+  opciones={["5 ciclos", "10 ciclos", "101 ciclos"]}
+  correcta={0}
+  explicacion={[
+    "Correcto: AMAT = 1 + (0.04 × 100) = 1 + 4 = 5 ciclos.",
+    "10 ciclos ocurriría con una tasa de fallos del 9%.",
+    "101 ciclos sería el peor caso (100% de fallos), no el promedio.",
+  ]}
+>
+  Una caché L1 responde en `1 ciclo` con una tasa de fallos del `4%` y una penalización por fallo de `100 ciclos`. ¿Cuál es el tiempo promedio de acceso (`AMAT`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Write-back solo actualiza la caché y escribe a RAM cuando la línea sucia es expulsada, reduciendo el tráfico hacia la RAM",
+    "Write-back escribe dos veces a la RAM por cada instrucción para mayor seguridad",
+    "Write-through nunca modifica la caché",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cuando una variable como un contador se modifica miles de veces en caché, write-back evita miles de escrituras lentas a la RAM.",
+    "Escribir en RAM en cada modificación es precisamente write-through, no write-back.",
+    "En write-through también se actualiza la caché (además de la RAM).",
+  ]}
+>
+  ¿Por qué las cachés modernas suelen preferir la política ***write-back*** frente a ***write-through*** para reducir tráfico de memoria?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Fallo por capacidad",
+    "Fallo por conflicto",
+    "Fallo obligatorio",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Hay capacidad de sobra (solo usas 2 bloques y la caché tiene 4 líneas).",
+    "Correcto: ambos bloques compiten por el mismo índice en mapeo directo; aumentar la asociatividad lo elimina.",
+    "El fallo obligatorio ocurre únicamente en el primer acceso de cada bloque, no en los siguientes.",
+  ]}
+>
+  En una caché de mapeo directo de 4 líneas, tu programa solo usa 2 bloques (`0` y `4`), pero ambos fallan repetidamente. ¿Cómo se clasifica este fallo en las "3 C"?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Evitar leer la tabla de páginas en RAM en cada acceso a memoria guardando traducciones recientes dentro del CPU",
+    "Comprimir archivos antes de guardarlos en el SSD",
+    "Sustituir a la ALU en operaciones con decimales",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: sin TLB, cada lectura a memoria requeriría uno o varios accesos extra a la RAM solo para traducir la dirección virtual.",
+    "La compresión de archivos es responsabilidad del sistema de archivos o aplicaciones.",
+    "Los decimales los procesa la FPU (unidad de punto flotante), no la TLB.",
+  ]}
+>
+  ¿Qué problema de rendimiento resuelve la `TLB` (*Translation Lookaside Buffer*) dentro de la MMU?
 </Pregunta>
 
 <Tarjetas items={[

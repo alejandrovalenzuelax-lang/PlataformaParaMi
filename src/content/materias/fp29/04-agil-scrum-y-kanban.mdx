@@ -2,7 +2,7 @@
 titulo: "Metodologías ágiles: Scrum, Kanban y métricas de flujo"
 materia: FP29
 orden: 4
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -27,6 +27,106 @@ Tener diez tareas «en progreso» a la vez hace sentir ocupado al equipo, pero e
 - **Tiempo de ciclo (*cycle time*):** cuánto tarda una tarea desde que empieza hasta que se integra en `main`.
 - **Rendimiento (*throughput*):** cuántas tareas terminadas se completan por semana.
 - **Gráfico *burndown*:** muestra el trabajo pendiente día a día dentro de un Sprint frente a la línea ideal, revelando pronto si el alcance planeado fue demasiado grande.
+
+## Ley de Little: la matemática detrás de limitar el WIP
+
+¿Por qué limitar cuántas tareas tienes abiertas al mismo tiempo te hace entregar **más rápido**? La **Ley de Little** demuestra en cualquier sistema de flujo estable que:
+
+`Tiempo de ciclo promedio = WIP / Rendimiento (Throughput)`
+
+Si tu equipo completa en promedio `2` tareas por semana (`Throughput = 2/semana`):
+- Con `WIP = 10` tareas abiertas a la vez, cada tarea tarda en promedio `10 / 2 = 5 semanas` en terminar.
+- Bajando a `WIP = 2` tareas en curso a la vez, cada tarea tarda en promedio **`2 / 2 = 1 semana`** — entregas valor **5 veces antes** y reduces conflictos de Git y cambios de contexto.
+
+Errores frecuentes al adoptar metodologías ágiles:
+
+- **Llamar «ágil» a trabajar sin documentación ni planeación:** el Manifiesto Ágil valora el software funcionando *sobre* documentación exhaustiva, no *en lugar de* ella; las decisiones clave y criterios de aceptación siguen escribiéndose.
+- **Usar puntos de historia para comparar o castigar a desarrolladores:** la velocidad (puntos por Sprint) es una herramienta de planeación del equipo, nunca un puntaje individual; usarla como cuota provoca que se inflen estimaciones.
+- **Acumular PRs en «en revisión» sin límite WIP:** terminar código que nadie revisa no es valor entregado; en Kanban, revisar un PR pendiente tiene prioridad sobre abrir una tarea nueva.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Aplicar la Ley de Little a un equipo pequeño
+
+Un equipo de 2 personas termina en promedio `4` tareas por semana (`Throughput = 4`):
+
+1. **Situación actual (`WIP = 12` tareas abiertas en paralelo):** `Tiempo de ciclo = 12 / 4 = 3 semanas` por tarea; los clientes sienten lentitud y las ramas de Git envejecen provocando conflictos.
+2. **Al fijar límite `WIP = 4` (máx. 2 en curso + 2 en revisión):** `Tiempo de ciclo = 4 / 4 = 1 semana` (entrega `3×` más rápida por tarea sin trabajar más horas).
+
+### Ejemplo 2: Leer un gráfico *burndown* a mitad de un Sprint de 10 días
+
+Inicio del Sprint: `40` puntos pendientes (ritmo ideal: `4` puntos/día → en el día 5 deberían quedar `20` puntos).
+
+1. **Caso A (día 5 quedan `32` puntos):** la línea real está muy por encima de la ideal; el equipo solo completó `8` puntos en 5 días. Hay que detectar el bloqueo (PRs sin revisar, historias demasiado grandes) y negociar alcance hoy mismo, no el día 10.
+2. **Caso B (línea plana 4 días y caída vertical el día 5):** las historias eran demasiado grandes o no se integraban hasta el final; conviene dividir en historias más pequeñas.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular tiempo de ciclo con la Ley de Little"
+  pista="Tiempo de ciclo = WIP / Throughput."
+>
+  Un equipo completa `3` tareas por semana (`Throughput = 3`). Calcula el tiempo de ciclo promedio por tarea si mantiene `WIP = 9` frente a bajar su límite a `WIP = 3`.
+<div slot="solucion">
+
+- Con `WIP = 9`: `9 / 3 = 3 semanas` por tarea.
+- Con `WIP = 3`: `3 / 3 = 1 semana` por tarea (**`3×` más rápido** en entregar cada tarea al usuario).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir entre Scrum y Kanban para dos equipos reales"
+  pista="Scrum brilla en productos con metas por Sprint; Kanban brilla en flujos impredecibles o mantenimiento continuo."
+>
+  Elige **Scrum** o **Kanban** y justifica en 2 líneas para cada caso:
+  a) Equipo de soporte y seguridad que atiende incidentes urgentes e impredecibles cada día.
+  b) Equipo de producto que construye un nuevo módulo de cursos con demos quincenales a dirección.
+<div slot="solucion">
+
+- a) **Kanban:** las urgencias diarias romperían cualquier Sprint congelado; un tablero con límites WIP y carriles de prioridad maneja mucho mejor el flujo continuo.
+- b) **Scrum:** los Sprints de 2 semanas con meta clara, revisión de incremento y retrospectiva encajan perfecto con entregas periódicas planificadas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar un cuello de botella en un tablero Kanban"
+  pista="Si una columna está llena en su tope WIP, el equipo debe ayudar a vaciarla antes de jalar trabajo nuevo."
+>
+  En tu tablero (`Pendiente`, `En curso [WIP 2]`, `En revisión [WIP 2]`, `Hecha`), hay `2` tareas en `En revisión` esperando hace 3 días y `1` desarrollador termina su tarea en `En curso`. ¿Debe tomar una tarea nueva de `Pendiente` o revisar primero un PR de `En revisión`?
+<div slot="solucion">
+
+- Debe **revisar y desbloquear un PR de `En revisión`** antes de tomar trabajo nuevo de `Pendiente`.
+- Abrir otra tarea cuando `En revisión` está saturado aumenta el WIP total, acumula conflictos de merge y retrasa la entrega real de valor (`Hecha`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Definir una Definition of Done (DoD) verificable"
+  pista="Incluye criterios técnicos automáticos y revisión humana para que ninguna tarea «casi terminada» llegue a producción."
+>
+  Redacta una **Definición de Terminado (DoD)** de 4 puntos concretos para un equipo web similar a PlataformaParaMi.
+<div slot="solucion">
+
+1. Código revisado y aprobado en Pull Request por otra persona del equipo.
+2. Tipos (`astro check`), pruebas unitarias (Vitest) y pruebas E2E/accesibilidad en verde en CI.
+3. Presupuesto de rendimiento (≤ 150 KB JS) y ausencia de secretos comprobados.
+4. Documentación o `TAREAS.md` actualizada e integrada en `main`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Revisa el historial de estados en `docs/TAREAS.md` y observa cómo usa un flujo Kanban (`pendiente → en curso → en revisión → hecha`).
+2. Calcula con tus últimas tareas personales (estudio o código) tu `WIP` actual y cuántas tareas completas por semana (`Throughput`), y aplica la Ley de Little (`WIP / Throughput`).
+3. **Criterio de comprobación:** identificas qué pasa con tu tiempo de entrega al bajar tu WIP a máximo 2 tareas simultáneas.
 
 <Video youtube="9TycLR0TqFA" inicio="0:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
 
@@ -78,6 +178,70 @@ Tener diez tareas «en progreso» a la vez hace sentir ocupado al equipo, pero e
   ]}
 >
   ¿Para qué sirve la retrospectiva al final de un Sprint en Scrum?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Sube a 9 semanas por tarea porque limitar el WIP reduce la productividad del equipo.',
+    'Se mantiene igual en 3 semanas porque el Throughput no cambió.',
+    'Baja de 3 semanas a 1 semana por tarea según la Ley de Little (WIP / Throughput).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Al contrario: reducir el trabajo en curso reduce directamente el tiempo de ciclo promedio.',
+    'Con Throughput constante (3/semana), bajar WIP de 9 a 3 divide el tiempo de ciclo entre 3.',
+    'Correcto: 9 / 3 = 3 semanas frente a 3 / 3 = 1 semana por tarea.',
+  ]}
+>
+  Un equipo tiene un rendimiento estable de `3` tareas por semana y reduce su WIP simultáneo de `9` tareas a `3`. ¿Cómo cambia el tiempo de ciclo promedio según la Ley de Little?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Desbloquear primero la columna «En revisión» revisando los PRs acumulados antes de jalar tareas nuevas.',
+    'Aumentar el límite WIP de «En curso» a 20 para que nadie se quede sin empezar código nuevo.',
+    'Eliminar la columna «En revisión» para pasar los cambios directo a producción sin revisar.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en Kanban se prioriza terminar lo que ya está más cerca de «Hecha» en lugar de empezar trabajo nuevo.',
+    'Subir el WIP en «En curso» empeora el cuello de botella y acumula código sin integrar.',
+    'Eliminar la revisión degrada la calidad y aumenta los defectos en producción.',
+  ]}
+>
+  En un tablero Kanban, la columna «En revisión» está llena en su límite WIP desde hace varios días. ¿Qué acción resuelve el cuello de botella?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el Sprint va demasiado adelantado y el equipo se quedó sin trabajo desde el primer día.',
+    'Que el equipo se atrasó significativamente o subestimó el alcance y conviene ajustar o desbloquear hoy mismo.',
+    'Que la velocidad del equipo se duplicó gracias a las pruebas automatizadas.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Estar por encima de la línea ideal significa que queda MÁS trabajo pendiente del esperado, no menos.',
+    'Correcto: el burndown sirve como señal temprana para actuar antes de llegar al último día del Sprint.',
+    'Una velocidad duplicada situaría la línea real muy por debajo de la ideal.',
+  ]}
+>
+  A mitad de un Sprint de 10 días, la línea real del gráfico *burndown* está muy por encima de la línea ideal (quedan 32 de 40 puntos). ¿Qué indica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Kanban, porque maneja un flujo continuo con prioridades urgentes y límites WIP sin congelar Sprints.',
+    'Cascada rígida de seis meses, porque prohíbe atender cualquier cambio hasta el semestre siguiente.',
+    'Ningún tablero ni control, respondiendo únicamente al último mensaje que llegue por chat.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: Kanban encaja naturalmente en soporte, operaciones y atención de incidentes impredecibles.',
+    'Cascada rígida es incompatible con incidencias urgentes diarias.',
+    'Sin tablero ni límites WIP se pierden solicitudes y se dispara el estrés por multitarea.',
+  ]}
+>
+  Un equipo atiende incidencias de producción y solicitudes urgentes e impredecibles cada día. ¿Qué enfoque ágil encaja mejor con esa realidad?
 </Pregunta>
 
 ## Tarjetas para repasar

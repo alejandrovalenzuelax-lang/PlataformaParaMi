@@ -2,7 +2,7 @@
 titulo: "Qué hace un sistema operativo: núcleo y llamadas al sistema"
 materia: FP30
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -30,6 +30,106 @@ El libro clásico *OSTEP* resume todo lo que hace un sistema operativo en tres g
 El procesador moderno tiene al menos dos niveles de privilegio: **modo usuario** (donde corren tus programas, navegadores y editores, sin acceso directo a hardware) y **modo núcleo (*kernel*)** (donde corre el SO con control total).
 
 Cuando tu programa necesita abrir un archivo o enviar datos por red, ejecuta una instrucción especial de trampa (*trap*) conocida como **llamada al sistema (*syscall*)** como `open()`, `read()`, `write()` o `fork()`. El CPU cambia al modo núcleo, el SO valida permisos, realiza la operación y devuelve el control al modo usuario.
+
+## Por qué el núcleo intermedia todo y errores comunes
+
+Sin esta frontera de privilegios (*anillos de protección*, Ring 0 para el núcleo y Ring 3 para programas de usuario en x86-64), un error de puntero en un programa cotidiano podría sobrescribir la tabla de particiones del disco o leer contraseñas en la memoria de otro proceso. El mecanismo de *trap* (trampa de hardware) asegura que el usuario solo pueda entrar al núcleo por puntos de entrada auditados (la tabla de llamadas al sistema).
+
+Errores frecuentes al estudiar esta unidad:
+
+- **Creer que toda función de la biblioteca estándar es una *syscall*:** `strlen()` o `sqrt()` corren al 100 % en modo usuario sin cambiar de privilegio; en cambio `fopen()` o `printf()` eventualmente invocan `open()` o `write()`.
+- **Confundir interrupción con llamada al sistema:** una *syscall* es síncrona y la pide voluntariamente el proceso; una interrupción de hardware (como el temporizador del reloj o una tecla) es asíncrona y la dispara un dispositivo externo.
+- **Pensar que cambiar a modo núcleo es gratis:** cada *syscall* guarda registros y puede invalidar entradas de caché, por eso hacer un `write()` de 1 byte en un bucle de un millón de vueltas es órdenes de magnitud más lento que escribir bloques de 4 KiB con búfer.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Costo real de escribir 1 MiB con y sin búfer
+
+Supón que cada llamada al sistema `write()` tiene una sobrecarga fija de `0.5 µs` (`5 × 10⁻⁷ s`) y quieres escribir `1 MiB` (`1 048 576` bytes):
+
+1. **Escribiendo de 1 byte en 1 byte:** `1 048 576` llamadas × `0.5 µs` = **`524 288 µs ≈ 524.3 ms`** solo en sobrecarga de *syscalls*.
+2. **Escribiendo en bloques de `4 KiB` (`4096` bytes):** `1 048 576 / 4096 = 256` llamadas × `0.5 µs` = **`128 µs ≈ 0.13 ms`**.
+3. **Diferencia:** agrupar en un búfer de `4 KiB` reduce las transiciones al núcleo en un factor de **`4096×`**.
+
+### Ejemplo 2: Qué ocurre paso a paso cuando un programa ejecuta `read(fd, buf, 64)`
+
+1. El proceso en **modo usuario** coloca el número de *syscall* (`read`) y sus argumentos (`fd`, dirección de `buf`, `64`) en los registros acordados por la ABI y ejecuta la instrucción `syscall`.
+2. El hardware cambia el bit de privilegio a **modo núcleo** y salta al manejador de trampas del SO.
+3. El núcleo verifica que `fd` pertenezca al proceso, que tenga permiso de lectura y que la dirección `buf` sea memoria válida del usuario.
+4. Si los datos están en la caché de páginas del núcleo, los copia a `buf`; si no, bloquea el proceso y solicita el bloque al controlador de disco.
+5. El núcleo devuelve el número de bytes leídos en el registro de retorno y ejecuta `sysret` para volver a **modo usuario**.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasificar operaciones en modo usuario o modo núcleo"
+  pista="Pregúntate si la operación solo usa CPU y RAM propia del proceso o si necesita tocar hardware, archivos u otros procesos."
+>
+  Clasifica cada operación según requiera (**sí**) o no (**no**) una llamada al sistema al núcleo:
+  a) Ordenar un arreglo que ya está en RAM.
+  b) Abrir el archivo `reporte.csv` en disco.
+  c) Calcular el seno de un ángulo con `sin(x)`.
+  d) Abrir un socket TCP en el puerto `8080`.
+<div slot="solucion">
+
+- a) **No:** ordenar datos ya cargados en memoria propia ocurre por completo en modo usuario.
+- b) **Sí:** requiere `open()`/`openat()` para validar permisos y acceder al sistema de archivos.
+- c) **No:** es puro cálculo matemático en registros del CPU (modo usuario).
+- d) **Sí:** requiere `socket()` y `bind()` para administrar interfaces de red y puertos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el ahorro de usar búfer en E/S"
+  pista="Divide el tamaño total del archivo entre el tamaño del bloque para obtener cuántas llamadas al sistema se realizan."
+>
+  Un script debe leer un archivo de `16 MiB` (`16 777 216` bytes). Si cada llamada `read()` tarda `0.4 µs` de sobrecarga, calcula el tiempo total de sobrecarga leyendo de `64 bytes` en `64 bytes` frente a bloques de `8 KiB` (`8192` bytes).
+<div slot="solucion">
+
+- **Con bloques de 64 bytes:** `16 777 216 / 64 = 262 144` llamadas × `0.4 µs` = **`104 857.6 µs ≈ 104.86 ms`**.
+- **Con bloques de 8192 bytes:** `16 777 216 / 8192 = 2048` llamadas × `0.4 µs` = **`819.2 µs ≈ 0.82 ms`**.
+- **Reducción:** `262 144 / 2048 = 128` veces menos llamadas al sistema.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué el núcleo valida los punteros recibidos del usuario?"
+  pista="Piensa qué ocurriría si un programa malicioso pasara a read() una dirección de memoria perteneciente al núcleo."
+>
+  En la llamada `read(fd, buf, n)`, ¿por qué el núcleo nunca confía ciegamente en la dirección `buf` que envía el proceso y verifica que caiga dentro del espacio de direcciones del usuario?
+<div slot="solucion">
+
+- Si el núcleo copiara datos del archivo hacia una dirección dentro de su propia memoria (espacio del kernel), un proceso sin privilegios podría sobrescribir estructuras críticas del sistema operativo o permisos de usuario.
+- Validar el rango de direcciones y permisos de página antes de copiar mantiene intacta la frontera de aislamiento entre usuario y núcleo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="El papel de la interrupción del temporizador (timer interrupt)"
+  pista="Sin un reloj externo que devuelva el control al núcleo, un bucle infinito en modo usuario secuestraría el CPU para siempre."
+>
+  Supón que un programa en modo usuario ejecuta `while (1) {}` sin hacer ninguna llamada al sistema. ¿Cómo logra el sistema operativo recuperar el control del CPU para ejecutar otros programas?
+<div slot="solucion">
+
+1. Durante el arranque, el núcleo configura un **temporizador de hardware** para disparar una interrupción periódica (por ejemplo cada pocos milisegundos).
+2. Al vencer el temporizador, el hardware interrumpe forzosamente al proceso en ejecución, cambia a **modo núcleo** y salta al manejador del SO.
+3. El núcleo guarda el estado del proceso con bucle infinito y el planificador elige otro proceso listo (enfoque conocido como *multitarea expropiativa* o *preemptive*).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. En Linux o WSL, inspecciona las llamadas al sistema que realiza un comando sencillo ejecutando `strace -c ls` (en macOS o Windows puedes medir con Python el tiempo de escribir 1 MiB byte por byte frente a bloques de 4096 bytes usando `time.perf_counter()`).
+2. Anota las tres llamadas al sistema más frecuentes en el resumen (`openat`, `read`, `write`, `close`, `mmap`).
+3. **Criterio de comprobación:** confirmas con medición real que escribir en bloques de 4 KiB es significativamente más rápido que hacerlo byte a byte, y puedes explicar qué hace cada una de las 3 *syscalls* observadas.
 
 <Video youtube="26QPDBe-NB8" inicio="0:00" fin="13:35" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
 
@@ -81,6 +181,70 @@ Cuando tu programa necesita abrir un archivo o enviar datos por red, ejecuta una
   ]}
 >
   ¿Cuáles son los tres grandes problemas que resuelve un sistema operativo según OSTEP?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El programa se queda con el núcleo del CPU hasta que el usuario reinicia el equipo manualmente.',
+    'La biblioteca estándar detecta el bucle en tiempo de ejecución y reemplaza el código por una pausa.',
+    'Una interrupción periódica del temporizador de hardware devuelve el control al núcleo para planificar otros procesos.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Eso solo pasaba en sistemas cooperativos antiguos; los SO modernos usan multitarea expropiativa.',
+    'La biblioteca estándar corre en modo usuario y no puede interrumpir un bucle infinito propio.',
+    'Correcto: el temporizador de hardware garantiza que el núcleo recupere el control periódicamente.',
+  ]}
+>
+  Si un proceso en modo usuario entra en un bucle infinito `while (1) {}` sin invocar llamadas al sistema, ¿cómo recupera el SO el control del procesador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque reducir la cantidad de llamadas al sistema amortiza la sobrecarga de cambiar entre modo usuario y núcleo.',
+    'Porque el procesador solo sabe escribir múltiplos exactos de cuatro kilobytes y descarta escrituras más pequeñas.',
+    'Porque escribir bloques grandes desactiva la validación de permisos del sistema de archivos en el núcleo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: pasar de un millón de syscalls a 256 elimina casi toda la sobrecarga de cambio de modo.',
+    'El núcleo acepta escrituras de cualquier tamaño, incluso de un solo byte.',
+    'Los permisos se validan igual independientemente del tamaño del búfer.',
+  ]}
+>
+  ¿Por qué escribir `1 MiB` en bloques de `4 KiB` es muchísimo más rápido que llamar a `write()` de 1 byte en 1 byte?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ambas son generadas únicamente por dispositivos externos como el teclado o la tarjeta de red.',
+    'Ambas se ejecutan completamente en modo usuario sin necesidad de cambiar el nivel de privilegio.',
+    'La syscall la solicita síncronamente el programa; la interrupción de hardware llega asíncronamente desde un dispositivo.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Las llamadas al sistema son iniciadas por instrucciones del propio programa, no por periféricos.',
+    'Ambas provocan la transición controlada hacia el modo núcleo.',
+    'Correcto: esa distinción entre petición síncrona del proceso y evento asíncrono del hardware es fundamental.',
+  ]}
+>
+  ¿Qué distingue a una llamada al sistema (*syscall*) de una interrupción de hardware?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La llamada a strlen() sobre una cadena ya cargada en RAM, porque accede al disco duro.',
+    'La llamada a open() para abrir un archivo en disco, porque el núcleo debe validar permisos y acceder al almacenamiento.',
+    'La multiplicación de dos enteros en registros del procesador, porque requiere permiso de administrador.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'strlen() recorre bytes ya residentes en memoria del proceso en modo usuario.',
+    'Correcto: abrir archivos atraviesa la frontera de privilegios mediante una llamada al sistema.',
+    'La aritmética ordinaria corre en modo usuario sin intervención del núcleo.',
+  ]}
+>
+  ¿Cuál de las siguientes operaciones requiere obligatoriamente entrar al modo núcleo mediante una llamada al sistema?
 </Pregunta>
 
 ## Tarjetas para repasar

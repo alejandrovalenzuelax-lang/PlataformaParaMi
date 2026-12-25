@@ -2,7 +2,7 @@
 titulo: "Qué es la ingeniería de software y sus modelos de proceso"
 materia: FP25
 orden: 1
-duracion_min: 18
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -49,6 +49,100 @@ En un proyecto real conviven distintos roles —producto (quien decide prioridad
 <Cuidado>
   Usar un enfoque ágil no significa omitir el diseño ni la documentación. Este proyecto tiene documentos breves y vivos (`VISION.md`, `ARQUITECTURA.md`, `CONVENCIONES.md`) que evitan retrabajo sin caer en manuales gigantes que nadie lee.
 </Cuidado>
+
+## Por qué fallan los proyectos sin ingeniería
+
+La diferencia entre un prototipo de fin de semana y un producto en operación se hace evidente en el **costo del cambio**. Cuando descubres un error de requisitos mientras escribes el documento inicial, corregirlo toma 10 minutos. Si lo descubres después de programar tres módulos y publicar a usuarios reales, exige migrar datos, rehacer pruebas y coordinar lanzamientos: cuesta órdenes de magnitud más tiempo y esfuerzo.
+
+En la práctica, los modelos de proceso no son religiones sino herramientas para gestionar riesgo:
+- **Cascada** asume que el riesgo principal es la ambigüedad regulatoria y que puedes congelar requisitos desde el día uno (por ejemplo, software certificado para un marcapasos o un satélite).
+- **Incremental y ágil** asumen que el riesgo principal es construir lo equivocado y que los requisitos se entienden mejor cuando el usuario real toca el producto cada semana.
+
+### Errores comunes al elegir un proceso
+
+- **Llamar "ágil" a programar sin plan ni pruebas:** trabajar sin criterios de aceptación, sin pruebas automatizadas y haciendo push directo a `main` no es agilidad; es improvisación que frena el ritmo en cuanto el código pasa de 1,000 líneas.
+- **Aplicar cascada a un producto exploratorio:** redactar 120 páginas de especificación antes de validar si los usuarios entienden la pantalla principal suele terminar en meses de trabajo descartado.
+- **Ignorar la fase de mantenimiento al estimar:** en software real, la construcción inicial suele representar solo una fracción menor del esfuerzo total; entre el 60% y el 80% del tiempo de vida ocurre en evolución y corrección de defectos.
+
+### Cómo se conecta con el resto de FP25
+
+Esta unidad es el mapa completo de la materia: cada actividad del ciclo de vida tiene su propia lección a continuación —requisitos (lección 2), modelado UML (lección 3), arquitectura y ADR (lección 4), construcción con Git y PRs (lección 5), pruebas (lección 6), CI/CD (lección 7), agilidad práctica (lección 8) y calidad/mantenimiento (lección 9).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: elegir modelo de proceso para un sitio de pedidos locales
+
+Una panadería de barrio quiere recibir pedidos por web para recoger en tienda. El dueño nunca ha tenido sistema digital y aún no decide si ofrecerá combos, descuentos o pago en línea.
+
+1. **Identificamos el nivel de incertidumbre:** muy alto en requisitos de negocio, bajo en regulación crítica de vida.
+2. **Evaluamos modelos:**
+   - *Cascada:* riesgoso; si congelas un catálogo complejo hoy y en dos semanas descubres que los clientes solo piden por WhatsApp un menú de 10 productos, perdiste meses.
+   - *Incremental y ágil:* ideal. Incremento 1 (semana 1): catálogo estático con botón de pedido; Incremento 2 (semana 2): carrito con horarios de entrega; Incremento 3: métricas de productos más pedidos.
+3. **Decisión justificada:** proceso **incremental y ágil** con entregas semanales y criterios "Hecho cuando" por incremento.
+
+### Ejemplo 2: descomponer una funcionalidad grande en incrementos verificables
+
+Supón que quieres agregar un "modo examen cronometrado" a `PlataformaParaMi`. En lugar de un solo PR gigante de 3 semanas:
+
+1. **Incremento 1 (lógica pura):** funciones en `src/lib/examenes.ts` para seleccionar preguntas aleatorias, calcular calificación y validar respuestas, cubiertas con pruebas en Vitest.
+2. **Incremento 2 (interfaz y accesibilidad):** página `/practicar` conectada a esa lógica, operable con teclado, respetando `usarReducirMovimiento` y validada con `axe-core`.
+3. **Incremento 3 (persistencia y historial):** guardar intentos en IndexedDB e incluirlos en la exportación/importación de respaldo.
+
+Cada incremento compila, pasa la CI y aporta valor comprobable sin romper las lecciones existentes.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasifica actividades del ciclo de vida"
+  pista="Asocia cada tarea a una de las cinco fases: especificación, diseño, construcción, verificación/validación o despliegue/evolución."
+  solucion="a) Verificación y validación (pruebas). b) Especificación (requisitos). c) Despliegue y evolución (mantenimiento). d) Diseño y arquitectura."
+>
+  Ubica cada actividad real de `PlataformaParaMi` en su fase del ciclo de vida: a) correr Playwright con `axe-core` sobre todas las páginas, b) acordar en `VISION.md` que el costo de operación es \$0, c) actualizar una dependencia con vulnerabilidad reportada por Dependabot, d) decidir que las notas se guardan en IndexedDB y no en un servidor.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identifica falso ágil"
+  pista="Revisa qué prácticas de ingeniería (pruebas, revisión, documentación breve, incrementos) faltan en la descripción."
+  solucion="No es ágil: le faltan criterios de aceptación, pruebas automatizadas, revisión de código y una arquitectura mínima. Sin esa red de seguridad, cada cambio rápido rompe funciones anteriores y aumenta la deuda técnica."
+>
+  Un equipo dice ser "100 % ágil" porque no escribe ningún documento, no tiene pruebas automáticas y sube cambios directo a producción cada tarde. ¿Por qué esta práctica contradice a la ingeniería de software ágil?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Justifica el modelo para dos proyectos opuestos"
+  pista="Compara el riesgo de seguridad/regulación y la estabilidad de requisitos en cada dominio."
+  solucion="a) Software de control de frenos ABS: enfoque planificado/cascada o modelo en V con trazabilidad estricta y verificación formal, porque un fallo pone en riesgo vidas y los requisitos están regulados por normas automotrices (ISO 26262). b) App móvil para dividir gastos entre amigos: enfoque ágil e incremental, porque las necesidades reales surgen al probar el flujo con usuarios."
+>
+  Elige y justifica el modelo de proceso más adecuado para: a) el firmware de frenos ABS de un automóvil, y b) una app móvil nueva para dividir gastos de viajes entre amigos.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Divide una épica en 3 incrementos con valor independiente"
+  pista="Piensa en el corte vertical más pequeño que ya funcione y pueda probarse en CI antes de pasar al siguiente."
+  solucion="Incremento 1: componente de glosario estático leyendo un JSON validado con Zod + prueba unitaria de búsqueda/filtrado. Incremento 2: página /glosario con filtro por materia, navegación con teclado y prueba de accesibilidad. Incremento 3: enlaces automáticos desde las lecciones hacia el término correspondiente y soporte offline en la PWA."
+>
+  Imagina que el dueño del producto pide: "Quiero un glosario interactivo con búsqueda, filtro por materia y enlaces desde cada lección". Propón 3 incrementos ordenados donde cada uno quede desplegable y verificable por sí mismo.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** auditar el ciclo de vida real de `PlataformaParaMi` directamente en su historial y documentación.
+
+1. Abre una terminal en el repositorio y ejecuta `git log -n 15 --oneline` para ver cómo entran los cambios en incrementos cortos.
+2. Abre `docs/VISION.md` y `docs/TAREAS.md` y elige una tarea ya marcada como `hecha` (por ejemplo, `P-05` o `P-09`).
+3. Anota en tus apuntes cómo se reflejan las 5 fases del ciclo de vida en esa tarea: qué requisito cumplió, qué archivo diseñó su esquema o lógica, qué prueba la verificó y qué flujo de despliegue la publica.
+
+**Cómo comprobar tu resultado:** debes poder señalar para la tarea elegida al menos 1 documento de requisito, 1 archivo de implementación en `src/`, 1 archivo de prueba (`*.test.ts` o `*.spec.ts`) y 1 commit o PR en `git log`.
+
+## Videos de apoyo
+
+<Video youtube="O753uuutqH8" inicio="0:00" fin="10:30" titulo="Software Engineering: Crash Course Computer Science #16" canal="CrashCourse (inglés)" />
+
+<Video youtube="Z9QbYZh1YXY" inicio="0:00" fin="10:30" titulo="What is Agile?" canal="Mark Shead (inglés)" />
 
 ## Practica
 
@@ -98,6 +192,70 @@ En un proyecto real conviven distintos roles —producto (quien decide prioridad
   ]}
 >
   ¿Por qué PlataformaParaMi mantiene documentos de visión y arquitectura aunque trabaje de forma ágil?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En la fase inicial de especificación y requisitos.',
+    'Después de desplegar a producción con usuarios activos.',
+    'Cuesta exactamente lo mismo en cualquier fase del proyecto.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Corregir una frase en un documento de requisitos toma minutos antes de escribir código.',
+    'Correcto: en producción el defecto ya afectó datos, pruebas, integraciones y usuarios, multiplicando el costo de corrección.',
+    'El costo crece exponencialmente conforme el error avanza por las fases del ciclo de vida.',
+  ]}
+>
+  ¿En qué momento del ciclo de vida resulta más costoso corregir un error de requisitos mal entendidos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Entregar primero la lógica y una versión funcional mínima verificable, e ir sumando capacidades en PRs cortos.',
+    'Esperar a terminar todas las pantallas, animaciones y pruebas antes de hacer el primer commit.',
+    'Eliminar las pruebas unitarias para ahorrar tiempo en el primer incremento.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el desarrollo incremental reduce el riesgo, permite retroalimentación real temprana y mantiene el sistema siempre desplegable.',
+    'Acumular semanas de trabajo sin integrar genera integración dolorosa y feedback tardío.',
+    'Sin pruebas, cada incremento nuevo corre el riesgo de romper los anteriores.',
+  ]}
+>
+  Al construir un módulo grande como el sistema de repaso espaciado, ¿qué estrategia aplica correctamente el desarrollo incremental?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un prototipo rápido de app de recetas con usuarios que aún están descubriendo qué funciones necesitan.',
+    'El software de control de un dispositivo médico regulado cuyos requisitos legales están congelados antes de fabricar.',
+    'Un sitio personal de estudio cuyo temario cambia cada cuatrimestre.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un prototipo exploratorio se beneficia de iteraciones ágiles rápidas.',
+    'Correcto: cuando los requisitos son estables, críticos para la seguridad y exigen trazabilidad formal por fases, un modelo secuencial/V tiene sentido.',
+    'Un temario cambiante requiere adaptación incremental.',
+  ]}
+>
+  ¿En cuál de estos escenarios tiene más sentido un modelo secuencial estricto (cascada o modelo en V)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La fase de mantenimiento y evolución (corregir defectos, adaptar requisitos y actualizar dependencias).',
+    'La creación inicial del repositorio vacío.',
+    'La elección del nombre del dominio web.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en sistemas reales, mantener y evolucionar el software absorbe la mayor parte de su ciclo de vida y presupuesto.',
+    'Crear el repositorio toma minutos.',
+    'Elegir un dominio es una decisión puntual administrativa.',
+  ]}
+>
+  En un producto de software exitoso que vive varios años, ¿qué etapa suele consumir la mayor proporción del esfuerzo total?
 </Pregunta>
 
 ## Tarjetas de repaso

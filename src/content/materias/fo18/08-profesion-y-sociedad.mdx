@@ -2,7 +2,7 @@
 titulo: "Profesión y sociedad: accesibilidad, sustentabilidad e integridad"
 materia: FO18
 orden: 8
-duracion_min: 20
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -61,6 +61,97 @@ Para el proyecto integrador de esta materia (analizar un caso real de tecnologí
   Un ensayo o dictamen técnico que cita «se dice que…» o inventa estadísticas sin enlace verificable pierde toda credibilidad profesional. Si un dato no puede comprobarse, no se usa como hecho.
 </Cuidado>
 
+## Del principio ético a la medición técnica: accesibilidad y huella digital
+
+Al cerrar FO18 conectas la ética profesional con decisiones diarias de ingeniería que ya practicaste en `FP26`, `FA05`, `FP25` y `FO19`. Dos impactos sociales del software suelen quedar invisibles porque no lanzan excepciones en la consola:
+
+1. **Exclusión por inaccesibilidad:** según la Organización Mundial de la Salud, más de mil millones de personas en el mundo viven con alguna discapacidad, y todas las personas experimentamos **discapacidades situacionales** (brazo lesionado, leer el celular bajo el sol, ver un video sin audífonos en el transporte). Diseñar con WCAG 2.2 (POUR) beneficia a todos.
+2. **Impacto energético y brecha de hardware:** cada megabyte extra de JavaScript descargado en una página visitada `100,000` veces al mes equivale a `100 GB` de tráfico de red innecesario y miles de horas de batería y CPU en teléfonos de gama media, empujando a usuarios con menos recursos a quedar fuera o renovar equipos prematuramente.
+
+### Fórmula práctica de eficiencia de transferencia en web verde
+
+Si reduces el peso de una página educativa de `1,200 KB` a `120 KB` (una reducción de `90 %`, como el enfoque estático con islas de `PlataformaParaMi`), para `10,000` cargas mensuales pasas de `12,000,000 KB` (~`12 GB`) a `1,200,000 KB` (~`1.2 GB`): ahorras `10.8 GB` de transferencia cada mes, aceleras la carga en redes 3G/4G lentas y reduces consumo energético en servidor, red y dispositivo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: evaluar una página web con los cuatro principios POUR de WCAG 2.2
+
+Auditas un formulario de trámites municipales ficticio:
+- **Perceptible:** las fotos informativas no tienen `alt` y el texto de ayuda tiene contraste `2.3:1` → **falla Perceptible**.
+- **Operable:** el menú desplegable solo abre con `hover` de ratón y es imposible llegar con `Tab` → **falla Operable**.
+- **Comprensible:** el botón dice «Ejecutar» y el error dice «Código 422» sin explicar qué campo falló → **falla Comprensible**.
+- **Robusto:** usa `<div onclick>` en vez de `<button>` nativo, confundiendo a lectores de pantalla → **falla Robusto**.
+
+Corregir esos cuatro puntos con HTML semántico (`FP26`), tokens de contraste AA (`FA05`) y pruebas `@axe-core/playwright` (`FP25`) transforma un servicio excluyente en un servicio público digno.
+
+### Ejemplo 2: estructurar el dictamen ético final de FO18 (4 bloques)
+
+Supón que eliges analizar el caso real de **Equifax (2017)** o **COMPAS (ProPublica, 2016)** para tu proyecto integrador de FO18:
+1. **Hechos verificables (con enlaces oficiales):** qué ocurrió, cuántas personas fueron afectadas y qué falló técnicamente según fuentes primarias (GAO / DOJ / ProPublica / NIST).
+2. **Mapa de actores:** ciudadanos afectados sin voz en el diseño, desarrolladores/operadores, dirección ejecutiva y reguladores.
+3. **Análisis con marcos y códigos:** consecuencialismo (escala del daño), deontología (deberes de privacidad/equidad), virtud y principios exactos (`ACM 1.2, 1.4, 1.6, 2.5, 2.9`; `IEEE-CS 1 y 3`).
+4. **Recomendaciones técnicas accionables:** qué 3 controles concretos de ingeniería habrían prevenido o contenido el incidente (por ejemplo, parches automatizados con Dependabot, auditoría de FPR por subgrupo antes del despliegue, cifrado y minimización).
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asocia cuatro barreras reales con los principios POUR de WCAG 2.2"
+  pista="P = Perceptible (ver/oír/leer), O = Operable (teclado/toque), U = Comprensible (lenguaje/errores claros), R = Robusto (HTML semántico compatible con tecnologías de apoyo)."
+  solucion="a) Operable (inoperable sin ratón). b) Perceptible (falta alternativa visual/textual para quien no escucha). c) Robusto (HTML no semántico que falla en lectores de pantalla). d) Comprensible (mensaje críptico sin guía)."
+>
+  Asocia cada barrera con **Perceptible**, **Operable**, **Comprensible** o **Robusto**: a) Un modal no se puede cerrar con la tecla `Escape` ni alcanzar con `Tab`. b) Un video educativo no tiene subtítulos ni transcripción. c) Se usaron `<div onclick>` en lugar de `<button>` y `<a>`. d) Un formulario falla mostrando únicamente «Error de validación» sin indicar en qué campo.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcula el ahorro de transferencia de una arquitectura ligera"
+  pista="Multiplica el ahorro por visita (en KB) por el número de visitas mensuales y convierte a GB (1 GB ≈ 1,000,000 KB)."
+  solucion="Ahorro por visita = 1,500 KB - 150 KB = 1,350 KB. En 20,000 visitas mensuales: 1,350 × 20,000 = 27,000,000 KB = 27 GB ahorrados cada mes (90 % menos tráfico de red y menor consumo de batería/datos móviles)."
+>
+  Si optimizas un portal educativo para bajar su carga de `1,500 KB` a `150 KB` por visita y recibe `20,000` visitas al mes, ¿cuántos **gigabytes de tráfico** ahorras mensualmente y qué porcentaje de reducción representa?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Identifica discapacidades situacionales que resuelve el diseño accesible"
+  pista="Piensa en situaciones temporales o ambientales donde cualquier persona se beneficia de subtítulos, contraste alto o teclado."
+  solucion="Ejemplos: 1) Subtítulos en videos ayudan tanto a personas sordas como a quien estudia en un camión ruidoso sin audífonos. 2) Contraste ≥ 4.5:1 ayuda tanto a personas con baja visión como a quien lee en el celular bajo luz solar directa. 3) Botones de ≥ 44 px y operación con teclado ayudan tanto a personas con discapacidad motriz como a quien sostiene el teléfono con una sola mano."
+>
+  Da **3 ejemplos concretos** de cómo una mejora de accesibilidad diseñada originalmente para discapacidad permanente mejora también la experiencia de cualquier usuario en una situación cotidiana.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Construye el borrador estructurado de tu proyecto integrador de FO18"
+  pista="Usa las 4 piezas obligatorias: Hechos con fuentes verificadas, Actores afectados, Marcos + Códigos ACM/IEEE-CS y 3 recomendaciones técnicas concretas."
+  solucion="Un borrador sólido elige un caso documentado de la materia (Volkswagen, Therac-25, Equifax, COMPAS, Log4Shell o Google v. Oracle), cita al menos 2 fuentes primarias verificadas de las lecciones, mapea 3+ actores (incluyendo terceros sin voz), aplica al menos 2 marcos (consecuencialismo + deontología) y 2 principios ACM/IEEE-CS, y cierra con 3 controles técnicos verificables (pruebas, CI, auditoría de sesgo o minimización)."
+>
+  Elige uno de los casos reales estudiados en FO18 (Volkswagen, Therac-25, Equifax, COMPAS o Log4Shell) y redacta un esquema de **4 secciones** para tu ensayo integrador siguiendo la estructura profesional de esta lección.
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** verificar el cálculo de huella de transferencia en Node.js y comprobar con tus propios ojos la accesibilidad y ligereza real de `PlataformaParaMi`.
+
+1. Abre `node` y verifica los cálculos de ahorro de transferencia de esta lección:
+   ```js
+   const ahorroGB = (antesKB, despuesKB, visitas) =>
+     (((antesKB - despuesKB) * visitas) / 1_000_000).toFixed(2);
+   console.log('1200->120 KB (10k visitas):', ahorroGB(1200, 120, 10000), 'GB');
+   console.log('1500->150 KB (20k visitas):', ahorroGB(1500, 150, 20000), 'GB');
+   ```
+2. Corre `npm run presupuesto:js` en el repositorio y confirma que las lecciones estáticas de FO18 pesan alrededor de `31 KB` gzip (o ~`105 KB` las que cargan el interactivo React), protegiendo datos móviles y dispositivos modestos.
+3. Redacta en tus Apuntes el esquema de 4 secciones de tu caso integrador de FO18.
+
+**Cómo comprobar tu resultado:** Node debe imprimir `10.80 GB` y `27.00 GB`, `presupuesto:js` debe terminar con código `0`, y tu esquema debe incluir enlaces verificables y al menos 2 códigos ACM/IEEE-CS concretos.
+
+## Videos de apoyo
+
+<Video youtube="20SHvU2PKsM" inicio="0:00" fin="4:10" titulo="Introduction to Web Accessibility and W3C Standards" canal="W3C Web Accessibility Initiative (inglés)" />
+
+<Video youtube="3f31oufqFSM" inicio="0:00" fin="7:30" titulo="Web Accessibility Perspectives - Compilation of 10 Topics" canal="W3C Web Accessibility Initiative (inglés)" />
+
 ## Practica con decisiones reales
 
 <Pregunta
@@ -109,6 +200,70 @@ Para el proyecto integrador de esta materia (analizar un caso real de tecnologí
   ]}
 >
   ¿Qué elementos debe incluir el análisis profesional de un caso real de ética en tecnología?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Robusto, porque usar elementos no semánticos impide que lectores de pantalla y tecnologías de apoyo interpreten el control correctamente.',
+    'Solo estética visual.',
+    'Ninguno, porque el clic con ratón sí funciona.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un <div onclick> carece de rol de botón, foco de teclado y soporte de Enter/Espacio por defecto, rompiendo el principio Robusto (y Operable).',
+    'No es un problema visual, sino de semántica y accesibilidad.',
+    'Que funcione con ratón no cumple WCAG ni accesibilidad por teclado.',
+  ]}
+>
+  Implementar un botón interactivo con `<div onclick>` en lugar de `<button>` nativo vulnera principalmente el principio **POUR** de WCAG 2.2 llamado:
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '27 GB menos de transferencia al mes (90 % de reducción), disminuyendo consumo energético y costo de datos móviles.',
+    '2.7 MB menos al mes.',
+    'No produce ningún ahorro de red.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: (1,500 - 150) KB × 20,000 visitas = 27,000,000 KB = 27 GB mensuales ahorrados.',
+    'Faltan cuatro órdenes de magnitud en ese cálculo.',
+    'Reducir el peso de cada página impacta directamente en el tráfico acumulado.',
+  ]}
+>
+  Reducir una página de `1,500 KB` a `150 KB` en un sitio con `20,000` visitas mensuales ahorra aproximadamente:
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Una discapacidad situacional: diseñar para accesibilidad permanente también mejora el uso cotidiano para cualquier persona.',
+    'Un defecto exclusivo de dispositivos antiguos.',
+    'Una razón para eliminar los subtítulos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: subtítulos, alto contraste y navegación clara resuelven tanto discapacidades permanentes como limitaciones del entorno.',
+    'Incluso los teléfonos más caros son difíciles de leer bajo sol directo si el contraste es bajo.',
+    'Al contrario, demuestra por qué los subtítulos son valiosos para todos.',
+  ]}
+>
+  Leer una lección en el celular bajo luz solar directa o ver un video en transporte público sin audífonos ilustra el concepto de:
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Conciencia de carbono: programar cargas pesadas por lotes en horarios o regiones con mayor disponibilidad de energía limpia.',
+    'Eficiencia de memoria virtual únicamente.',
+    'Privacidad por defecto.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la Green Software Foundation identifica la conciencia de carbono junto con eficiencia energética y de hardware como las tres palancas clave.',
+    'La memoria virtual es un mecanismo del sistema operativo.',
+    'La privacidad protege datos personales, no emisiones de carbono.',
+  ]}
+>
+  Programar el entrenamiento nocturno de un modelo de aprendizaje automático en una región con mayor proporción de energía renovable aplica el principio de ingeniería verde llamado:
 </Pregunta>
 
 ## Tarjetas de repaso

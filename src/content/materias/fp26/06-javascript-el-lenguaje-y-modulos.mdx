@@ -2,7 +2,7 @@
 titulo: "JavaScript: el lenguaje, arreglos, ámbito y módulos"
 materia: FP26
 orden: 6
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -26,6 +26,19 @@ Antes de manipular el DOM o usar React, necesitas dominar JavaScript como lengua
 - Usa siempre **`===`** y **`!==`** (comparación estricta sin conversión implícita): `"5" == 5` es `true`, pero `"5" === 5` es `false`.
 - Los tipos primitivos (`string`, `number`, `boolean`, `null`, `undefined`) se copian por valor; los objetos y arreglos se manejan por referencia.
 
+### Valor frente a referencia: por qué copiar un objeto con `=` causa bugs invisibles
+
+Cuando escribes `const copia = original` con un objeto o arreglo, **no creaste una copia**: ambas variables apuntan a la misma dirección en memoria. Si modificas `copia.precio = 0`, también cambiaste `original.precio`.
+
+Para copiar superficialmente usa el operador de propagación (*spread*):
+- Arreglo: `const nuevaLista = [...lista, elemento];`
+- Objeto: `const actualizado = { ...producto, precio: 120 };`
+- Copia profunda (objetos anidados): `structuredClone(objeto)` (API estándar del navegador y Node.js).
+
+También conviene dominar **desestructuración**, **encadenamiento opcional (`?.`)** y **coalescencia nula (`??`)**:
+- `const { nombre, precio = 0 } = producto;` extrae campos con valor por defecto.
+- `pedido?.cliente?.correo ?? 'Sin correo'` evita errores `TypeError: Cannot read properties of undefined` y, a diferencia de `||`, respeta valores válidos como `0` o `""` (porque `??` solo activa el respaldo ante `null` o `undefined`).
+
 ## Funciones puras y métodos de arreglos (`map`, `filter`, `reduce`)
 
 Una **función pura** devuelve siempre la misma salida para las mismas entradas y no modifica datos fuera de ella. Combinada con `map`, `filter` y `reduce`, hace tu código fácil de leer y probar con Vitest:
@@ -43,6 +56,14 @@ const totalHorasGratis = cursos
   .reduce((acum, horas) => acum + horas, 0);
 // Resultado: 10 (y el arreglo `cursos` original queda intacto)
 ```
+
+### Cuándo usar cada método de arreglo
+
+- **`map`**: transforma cada elemento 1 a 1 (misma longitud).
+- **`filter`**: conserva solo los elementos que cumplen un predicado (longitud ≤ original).
+- **`find`**: devuelve el **primer** elemento que cumple (o `undefined`).
+- **`some` / `every`**: responden `true` o `false` (¿alguno cumple? / ¿todos cumplen?).
+- **`reduce`**: condensa el arreglo en cualquier valor (un número, un objeto agrupado, un `Map`).
 
 ## Ámbito (*scope*), cierres (*closures*) y módulos ES
 
@@ -70,6 +91,12 @@ export function calcularIva(monto, tasa = 0.16) {
 import { calcularIva } from './precios.js';
 ```
 
+### Errores comunes en JavaScript
+
+1. **Usar `||` en lugar de `??` con números que pueden valer `0`:** `const descuento = entrada || 10;` convierte `0` (sin descuento) en `10` porque `0` es *falsy*. Con `entrada ?? 10`, el `0` se respeta.
+2. **Olvidar el valor inicial en `reduce`:** `[].reduce((a, b) => a + b)` lanza `TypeError` si el arreglo está vacío. Pasa siempre el acumulador inicial (`0`, `[]`, `{}`).
+3. **Sumar decimales de dinero sin redondear centavos:** en punto flotante IEEE 754 (que verás a fondo en FP27), `0.1 + 0.2 === 0.30000000000000004`. Para dinero, trabaja en centavos enteros o redondea explícitamente al mostrar.
+
 <Clave>
   Prefiere operaciones inmutables (`filter`, `map`, `[...lista, nuevo]`, `{ ...obj, clave: valor }`) en lugar de mutar arreglos compartidos con `push` o `sort` en sitio. Eso previene bugs invisibles tanto en JavaScript puro como en React.
 </Clave>
@@ -77,6 +104,152 @@ import { calcularIva } from './precios.js';
 <Cuidado>
   `Array.prototype.sort()` **muta** el arreglo original y, si no le pasas función comparadora, ordena números alfabéticamente (`[10, 2, 1].sort()` produce `[1, 10, 2]`). Usa `lista.toSorted((a, b) => a - b)` o `[...lista].sort((a, b) => a - b)`.
 </Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): resumen de un carrito de compras con funciones puras
+
+```js
+const carrito = [
+  { nombre: 'Café americano', precio: 45, cantidad: 2, disponible: true },
+  { nombre: 'Pan dulce', precio: 25, cantidad: 3, disponible: true },
+  { nombre: 'Té chai', precio: 55, cantidad: 1, disponible: false },
+];
+
+export function resumirCarrito(items) {
+  const activos = items.filter((item) => item.disponible && item.cantidad > 0);
+  const subtotal = activos.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+  const iva = Number((subtotal * 0.16).toFixed(2));
+  const total = Number((subtotal + iva).toFixed(2));
+  return { cantidadLineas: activos.length, subtotal, iva, total };
+}
+```
+
+**Traza comprobada:**
+1. `activos` conserva `Café americano` (`45 × 2 = 90`) y `Pan dulce` (`25 × 3 = 75`), descartando `Té chai` (`disponible: false`).
+2. `subtotal = 90 + 75 = 165`.
+3. `iva = 165 × 0.16 = 26.4`.
+4. `total = 165 + 26.4 = 191.4`.
+5. `carrito` original permanece intacto.
+
+### Ejemplo 2 (intermedio): agrupar ventas por categoría usando `reduce` y cierres para filtros
+
+```js
+const ventas = [
+  { id: 1, categoria: 'Bebidas', monto: 90 },
+  { id: 2, categoria: 'Panadería', monto: 75 },
+  { id: 3, categoria: 'Bebidas', monto: 120 },
+  { id: 4, categoria: 'Panadería', monto: 40 },
+];
+
+export function totalesPorCategoria(lista) {
+  return lista.reduce((acum, venta) => {
+    const actual = acum[venta.categoria] ?? 0;
+    return { ...acum, [venta.categoria]: actual + venta.monto };
+  }, {});
+}
+
+export function crearFiltroMinimo(minimo) {
+  return (venta) => venta.monto >= minimo;
+}
+
+// Uso:
+const totales = totalesPorCategoria(ventas);
+// { Bebidas: 210, Panadería: 115 }
+const grandes = ventas.filter(crearFiltroMinimo(80));
+// [{ id: 1, ... }, { id: 3, ... }]
+```
+
+**Por qué funciona tan bien:** `crearFiltroMinimo(80)` devuelve una función que recuerda `minimo = 80` gracias a su **closure**, y `totalesPorCategoria` nunca muta el arreglo `ventas`.
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Predice el resultado de ==, ===, || y ??" pista="Recuerda que || reacciona a cualquier valor falsy (0, '', false), mientras ?? solo reacciona a null y undefined.">
+  Indica el valor exacto de cada expresión en JavaScript:
+  1. `0 == false` y `0 === false`
+  2. `0 || 15` y `0 ?? 15`
+  3. `"" ?? "Sin texto"` y `null ?? "Sin texto"`
+  <div slot="solucion">
+    1. `0 == false` → `true` (coerción implícita); `0 === false` → `false` (distinto tipo).
+    2. `0 || 15` → `15` (`0` es *falsy*); `0 ?? 15` → `0` (`0` no es `null` ni `undefined`).
+    3. `"" ?? "Sin texto"` → `""`; `null ?? "Sin texto"` → `"Sin texto"`.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Corrige una mutación accidental de un arreglo" pista="Usa toSorted() o una copia [...precios] antes de ordenar.">
+  Un programador quiere mostrar los precios ordenados de menor a mayor **sin** alterar el orden original del catálogo:
+  ```js
+  const original = [120, 45, 9, 300];
+  const ordenados = original.sort();
+  ```
+  Señala los **dos** errores de esa línea y escribe la versión correcta.
+  <div slot="solucion">
+    **Errores:** (1) `sort()` sin comparador ordena como texto (`[120, 300, 45, 9]`), y (2) muta `original` en sitio.
+
+    **Versión correcta:**
+    ```js
+    const ordenados = original.toSorted((a, b) => a - b);
+    // ordenados -> [9, 45, 120, 300]
+    // original  -> [120, 45, 9, 300] (intacto)
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Encadena filter, map y reduce en una función pura" pista="Filtra aprobados (>= 60), extrae calificaciones y divide la suma entre el total de aprobados (cuidado si es 0).">
+  Escribe una función pura `promedioAprobados(lista)` que reciba `[{ alumno, nota }]` y devuelva el promedio redondeado a 1 decimal de quienes tienen `nota >= 60` (o `0` si nadie aprobó). Prueba mentalmente con `[{ alumno: 'A', nota: 50 }, { alumno: 'B', nota: 80 }, { alumno: 'C', nota: 95 }]`.
+  <div slot="solucion">
+    ```js
+    export function promedioAprobados(lista) {
+      const aprobadas = lista.filter((x) => x.nota >= 60).map((x) => x.nota);
+      if (aprobadas.length === 0) return 0;
+      const suma = aprobadas.reduce((acc, n) => acc + n, 0);
+      return Number((suma / aprobadas.length).toFixed(1));
+    }
+    ```
+    Con el ejemplo: `aprobadas = [80, 95]`, `suma = 175`, `175 / 2 =` **`87.5`**.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Construye un generador de IDs con closure" pista="Guarda un contador privado let n = 0 dentro de la función externa y devuelve una función que lo incremente y formatee con padStart.">
+  Crea una función `crearGeneradorId(prefijo)` que devuelva una función capaz de generar `"PED-001"`, `"PED-002"`, `"PED-003"` en cada llamada, manteniendo el contador privado.
+  <div slot="solucion">
+    ```js
+    export function crearGeneradorId(prefijo) {
+      let consecutivo = 0;
+      return () => {
+        consecutivo += 1;
+        return `${prefijo}-${String(consecutivo).padStart(3, '0')}`;
+      };
+    }
+
+    const siguientePedido = crearGeneradorId('PED');
+    siguientePedido(); // "PED-001"
+    siguientePedido(); // "PED-002"
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Elimina un duplicado y actualiza un objeto sin mutar" pista="Usa filter o map devolviendo un objeto nuevo con { ...item, ... } cuando coincida el id.">
+  Dado `const tareas = [{ id: 1, texto: 'Leer', hecha: false }, { id: 2, texto: 'Probar', hecha: false }]`, escribe una función pura `alternarTarea(lista, id)` que devuelva un arreglo nuevo invirtiendo `hecha` solo para la tarea con ese `id`, sin mutar ni el arreglo ni ninguno de sus objetos internos.
+  <div slot="solucion">
+    ```js
+    export function alternarTarea(lista, id) {
+      return lista.map((tarea) =>
+        tarea.id === id ? { ...tarea, hecha: !tarea.hecha } : tarea,
+      );
+    }
+    ```
+    Comprobación: `const nuevas = alternarTarea(tareas, 2);` produce `nuevas[1].hecha === true` mientras `tareas[1].hecha` sigue siendo `false` y `nuevas !== tareas`.
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): módulo de lógica pura verificado con Node
+
+1. Crea una carpeta local `practica-js-fp26/` con dos archivos: `estadisticas.mjs` y `probar.mjs`.
+2. En `estadisticas.mjs` exporta tres funciones puras: `resumirCarrito(items)`, `totalesPorCategoria(ventas)` y `promedioAprobados(lista)`.
+3. En `probar.mjs` impórtalas con `import { ... } from './estadisticas.mjs'` y usa `console.assert(...)` (o `node:assert/strict`) para verificar al menos 6 casos, incluyendo arreglo vacío y productos no disponibles.
+4. Ejecuta `node probar.mjs` en tu terminal.
+5. **Cómo comprobar que lo lograste:** el comando termina con código `0` sin errores de aserción, y si verificas el arreglo original antes y después de llamar a cada función (`JSON.stringify`), sigue idéntico.
 
 ## Videos de apoyo
 
@@ -134,6 +307,54 @@ import { calcularIva } from './precios.js';
   ¿Por qué las guías de estilo modernas recomiendan usar `===` en lugar de `==`?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    '0, porque 0 es un número válido',
+    '10, porque || trata 0 como falsy y usa el valor de la derecha',
+    'undefined, porque || solo funciona con booleanos',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Para conservar el 0 debes usar el operador de coalescencia nula (??), no ||.',
+    'Correcto: || cae al respaldo ante cualquier valor falsy (0, "", false, NaN, null, undefined).',
+    '|| devuelve el primer operando truthy o el último operando, sin requerir booleanos.',
+  ]}
+>
+  Tienes `const descuento = 0; const aplicado = descuento || 10;`. ¿Qué valor guarda `aplicado`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'a.precio sigue siendo 50 porque const creó una copia independiente',
+    'a.precio cambia a 80 porque b apunta al mismo objeto en memoria',
+    'Lanza un TypeError porque const congela las propiedades de a',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La asignación = entre objetos copia la referencia, no el contenido.',
+    'Correcto: para clonar sin compartir referencia debes usar { ...a, precio: 80 } o structuredClone(a).',
+    'const solo prohíbe reasignar la variable a; no congela el objeto interno.',
+  ]}
+>
+  Ejecutas `const a = { precio: 50 }; const b = a; b.precio = 80;`. ¿Qué valor tiene `a.precio`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Devuelve 0 automáticamente',
+    'Lanza TypeError porque reduce sin valor inicial no puede operar sobre un arreglo vacío',
+    'Devuelve null',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Solo devuelve 0 si pasas explícitamente 0 como segundo argumento de reduce.',
+    'Correcto: pasar siempre el acumulador inicial evita fallos en tiempo de ejecución cuando la lista viene vacía.',
+    'Nunca devuelve null; lanza una excepción TypeError.',
+  ]}
+>
+  ¿Qué ocurre al ejecutar `[].reduce((acc, n) => acc + n)` sin segundo argumento?
+</Pregunta>
+
 ## Tarjetas de repaso
 
 <Tarjetas
@@ -157,6 +378,16 @@ import { calcularIva } from './precios.js';
       id: 'fp26-06-4',
       frente: '¿Qué ventaja tienen los módulos ES (import / export) frente a scripts clásicos?',
       reverso: 'Aíslan el ámbito de cada archivo, hacen explícitas las dependencias y permiten optimización (tree-shaking) al compilar.',
+    },
+    {
+      id: 'fp26-06-5',
+      frente: '¿Qué diferencia a ?? (coalescencia nula) de || (OR lógico)?',
+      reverso: '?? solo usa el valor de respaldo cuando el lado izquierdo es null o undefined; || también lo activa con 0, "" o false.',
+    },
+    {
+      id: 'fp26-06-6',
+      frente: '¿Cómo copias un objeto o arreglo sin mutar el original?',
+      reverso: 'Con spread ({ ...obj }, [...arr]) para copia superficial o structuredClone(obj) para copia profunda.',
     },
   ]}
 />

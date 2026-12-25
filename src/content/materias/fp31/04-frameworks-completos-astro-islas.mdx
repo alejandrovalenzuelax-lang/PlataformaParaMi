@@ -2,7 +2,7 @@
 titulo: "Frameworks completos: Astro, islas y caso PlataformaParaMi"
 materia: FP31
 orden: 4
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -28,6 +28,106 @@ Estás leyendo una aplicación real construida con **Astro** y **React**. Cada d
 - **`client:load`:** hidrata al instante al abrir la página (útil en páginas cuya función principal es el control interactivo, como `/practicar/` o `/glosario/`).
 - **`client:visible`:** hidrata solo cuando el componente entra en pantalla (estándar obligatorio en los interactivos dentro de lecciones).
 - **Sin directiva `client:*`:** solo genera HTML estático en compilación (0 KB de JS en el cliente).
+
+## Por qué la arquitectura de islas vence al «todo hidratado» en contenido
+
+En una SPA tradicional de React, incluso los encabezados, párrafos y tablas estáticas se serializan en JS para «hidratarse» en el navegador. En **Astro**, el HTML estático nunca se hidrata: cada isla interactiva es un pequeño árbol independiente. Así una lección de 2 500 palabras con 8 preguntas y un simulador solo hidrata los controles interactivos y mantiene el presupuesto por debajo de `150 KB` gzip.
+
+Errores frecuentes al trabajar con Astro e islas:
+
+- **Poner `client:load` a todos los simuladores «por si acaso»:** obliga al teléfono a descargar y ejecutar el JS de simuladores que están al final de la página antes de que el usuario siquiera empiece a leer.
+- **Intentar pasar funciones como `props` desde `.astro` a una isla React:** las props que cruzan la frontera servidor → cliente deben ser serializables (JSON: cadenas, números, arreglos, objetos), no funciones ni clases con métodos.
+- **Olvidar `client:*` en un componente React que usa `useState`:** Astro lo renderiza en el build como HTML estático sin error, pero los botones no responden al clic porque nunca se envió JS al navegador.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Presupuesto real de JS de una lección con y sin isla
+
+En el build real de PlataformaParaMi (`npm run presupuesto:js`):
+
+1. **Lección sin simulador pesado** (solo base + `<Pregunta>` + `<Tarjetas>`): **`~31.6 KB` gzip** (`21 %` del tope de `150 KB`).
+2. **Lección con simulador React** (por ejemplo `<PlanificadorProcesos client:visible />`): **`~105 KB` gzip** (`70 %` del tope de `150 KB`), y además se carga solo cuando el lector llega a la sección del simulador.
+3. **Lección con visor 3D (`Three.js`):** se aísla mediante `import()` dinámico para que las otras más de 100 lecciones no carguen ni un byte de código 3D.
+
+### Ejemplo 2: Elegir la directiva exacta para cuatro componentes de esta plataforma
+
+| Componente | Ubicación | Directiva óptima | Motivo |
+|---|---|---|---|
+| `<Clave>` / `<Cuidado>` | Cuerpo de lección | Ninguna (`.astro`) | 100 % HTML + CSS estático (`0 KB` JS) |
+| `<PlanificadorProcesos>` | Mitad de lección FP30 | `client:visible` | No bloquea la lectura inicial |
+| Buscador en `/buscar/` | Parte superior de `/buscar/` | `client:load` | Es el propósito inmediato de esa página |
+| Aviso de actualización PWA | Pie de pantalla secundario | `client:idle` | Espera a que el hilo principal quede libre |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Diagnosticar un botón de React que no hace nada en Astro"
+  pista="Revisa si la etiqueta del componente incluye alguna directiva client:*."
+>
+  Escribes `<ContadorSimple etiqueta="Intentos" />` dentro de una página `.astro`. El botón aparece en pantalla con `Intentos: 0`, pero al hacer clic el número jamás cambia y no hay errores en consola. ¿Qué faltó?
+<div slot="solucion">
+
+- Faltó añadir una directiva de hidratación como **`client:visible`** o **`client:load`** (`<ContadorSimple client:visible etiqueta="Intentos" />`).
+- Sin directiva `client:*`, Astro compila el componente React a HTML estático puro y no envía su JavaScript al navegador.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir directiva client:* según impacto en rendimiento"
+  pista="Usa sin directiva para estático, client:load para interacción inmediata, client:visible debajo del pliegue y client:idle para baja prioridad."
+>
+  Asigna la mejor opción (`sin directiva`, `client:load`, `client:visible`, `client:idle`) a cada componente:
+  a) Una tabla comparativa que no tiene filtros ni botones.
+  b) Un simulador interactivo al final de una lección larga.
+  c) Una calculadora que ocupa toda la pantalla en `/calculadora/`.
+  d) Un botón flotante secundario para reportar erratas.
+<div slot="solucion">
+
+- a) **Sin directiva** (`0 KB` JS).
+- b) **`client:visible`** (solo hidrata cuando el lector baja hasta él).
+- c) **`client:load`** (el usuario entra a esa página para usarla al instante).
+- d) **`client:idle`** (no compite con la carga principal).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una prop no serializable entre Astro y React"
+  pista="Las islas reciben props serializadas en el HTML; la lógica interactiva debe vivir dentro del componente React o en logica.ts."
+>
+  En un archivo `.astro` intentas pasar `<FiltroCursos client:load onFiltrar={(c) => c.gratis} />` y Astro falla o la función llega como `undefined`. ¿Por qué ocurre y cómo se corrige?
+<div slot="solucion">
+
+- Los archivos `.astro` corren en tiempo de compilación (o servidor), mientras la isla corre en el navegador: **una función de JavaScript no puede serializarse a JSON** dentro del atributo HTML de la isla.
+- **Corrección:** pasa solo datos serializables (`soloGratis={true}`, `cursos={cursos}`) y define la función de filtrado dentro de `FiltroCursos.tsx` (o impórtala desde `logica.ts`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calcular margen respecto al presupuesto de 150 KB"
+  pista="Resta el peso actual del tope de 150 KB y evalúa si conviene agregar una librería externa de 70 KB gzip."
+>
+  Una lección con un interactivo React pesa hoy `105 KB` gzip. Un compañero propone instalar una librería externa de gráficos de `65 KB` gzip para dibujar una sola barra de progreso. ¿Cumple el presupuesto de `150 KB` de la plataforma? ¿Qué alternativa propones?
+<div slot="solucion">
+
+- `105 KB + 65 KB = 170 KB` gzip → **supera el límite de `150 KB` en `20 KB`** y tumbaría la CI (`npm run presupuesto:js`).
+- **Alternativa:** dibujar la barra con HTML semántico (`<div role="progressbar">` o `<svg>` propio con tokens de `tokens.css`), que aporta **`0 KB`** de dependencias externas y mantiene la página en `105 KB`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `astro.config.mjs` y `src/content.config.ts` en este repositorio.
+2. Verifica qué integraciones están activas (`mdx`, `react`) y cómo `src/content.config.ts` conecta cada colección (`materias`, `ruta`, `noticias`) con sus esquemas Zod.
+3. Ejecuta `npm run presupuesto:js` tras una compilación local y localiza las rutas `/materias/fp31/...` para confirmar que todas quedan muy por debajo de `150 KB` gzip.
+4. **Criterio de comprobación:** puedes explicar por qué las lecciones de `FP31` pesan `~31.6 KB` gzip y qué archivo define la validación de su frontmatter.
 
 <Video youtube="dsTXcSeAZq8" inicio="0:00" fin="2:30" titulo="Astro in 100 Seconds" canal="Fireship (inglés)" />
 
@@ -79,6 +179,70 @@ Estás leyendo una aplicación real construida con **Astro** y **React**. Cada d
   ]}
 >
   ¿En qué tipo de proyecto destaca especialmente la arquitectura de islas de Astro?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque olvidó incluir una directiva client:* (como client:visible) y Astro lo compiló a HTML estático sin JS.',
+    'Porque Astro prohíbe usar el hook useState dentro de archivos con extensión .tsx.',
+    'Porque los botones HTML dentro de Astro solo responden a eventos de teclado y nunca al clic del ratón.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: sin directiva client:*, Astro no envía el JavaScript de la isla al navegador.',
+    'Astro soporta hooks completos de React dentro de islas hidratadas.',
+    'Los botones nativos responden a clic y teclado una vez hidratada la isla.',
+  ]}
+>
+  Un componente React con `useState` se ve bien en una página de Astro, pero al hacer clic en sus botones no ocurre nada ni aparecen errores. ¿Cuál es la causa más común?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Pasar funciones callback complejas como props desde el archivo .astro para evitar importar módulos en React.',
+    'Pasar únicamente datos serializables (cadenas, números, arreglos, objetos) y mantener la lógica dentro de la isla.',
+    'Desactivar TypeScript en astro.config.mjs para que Astro permita serializar clases con métodos privados.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Las funciones no pueden serializarse a JSON al cruzar del build de Astro hacia el navegador.',
+    'Correcto: las props entre Astro y una isla deben ser datos serializables.',
+    'Desactivar TypeScript no cambia el hecho de que JSON no puede serializar funciones.',
+  ]}
+>
+  ¿Qué regla debes respetar al pasar `props` desde un archivo `.astro` hacia una isla de React?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'client:load en todos los componentes del sitio, para que el navegador descargue todo antes de pintar.',
+    'Sin directiva en el simulador, para que React se ejecute en el servidor durante cada clic del usuario.',
+    'client:visible, para hidratar el simulador solo cuando el lector se acerca a él al desplazarse.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'client:load descarga JS innecesario durante la carga inicial cuando el simulador está muy abajo.',
+    'Sin directiva el simulador nunca se hidrata y deja de ser interactivo.',
+    'Correcto: client:visible protege la velocidad inicial de lectura y carga la isla bajo demanda.',
+  ]}
+>
+  Tienes un simulador interactivo ubicado a la mitad de una lección larga de lectura. ¿Qué directiva de Astro equilibra mejor interactividad y velocidad inicial?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar client:idle, que espera a que el navegador termine la carga inicial y quede libre antes de hidratar.',
+    'Colocar el componente dentro de un iframe externo alojado en otro dominio sin HTTPS.',
+    'Duplicar el componente cinco veces en la misma página para acelerar la caché del navegador.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: client:idle difiere controles de baja prioridad para no competir con el pintado principal.',
+    'Un iframe sin HTTPS rompe seguridad y empeora el rendimiento.',
+    'Duplicar componentes empeora tanto el DOM como el peso de la página.',
+  ]}
+>
+  Quieres añadir un botón secundario de baja prioridad que no estorbe la carga inicial de la página. ¿Qué directiva de Astro encaja mejor?
 </Pregunta>
 
 ## Tarjetas para repasar

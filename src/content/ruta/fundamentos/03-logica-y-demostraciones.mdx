@@ -2,7 +2,7 @@
 titulo: "Lógica proposicional, cuantificadores e inducción"
 ruta: fundamentos
 orden: 3
-duracion_min: 25
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -63,6 +63,109 @@ La inducción es exactamente el espejo matemático de una **función recursiva**
 <Cuidado>
   Confundir `P → Q` con su recíproca `Q → P` es un error lógico clásico. Que «si llueve, la calle está mojada» sea verdadero no garantiza que «si la calle está mojada, entonces llovió» (pudo pasar una pipa de agua).
 </Cuidado>
+
+## Por qué la lógica formal evita bugs silenciosos en condicionales y bucles
+
+Después de dominar terminal y Git (lecciones 1 y 2), entras a las matemáticas discretas que sostienen todo programa correcto. En código real aparecen constantemente dos situaciones donde la intuición engaña:
+
+1. **Cortocircuito y simplificación de guardias:** en `if not (usuario is not None and usuario.activo):`, aplicar De Morgan produce `if usuario is None or not usuario.activo:`. Esta forma es más fácil de leer y aprovecha la evaluación en cortocircuito (si `usuario is None`, Python ni siquiera evalúa `usuario.activo`, evitando `AttributeError`).
+2. **Verdad vacua en listas vacías:** en lógica formal, `∀x ∈ ∅, P(x)` es **verdadero** (no existe ningún contraejemplo dentro del conjunto vacío) y `∃x ∈ ∅, P(x)` es **falso**. Python respeta exactamente esta definición: `all([])` devuelve `True` y `any([])` devuelve `False`. Si olvidas este detalle al validar una lista vacía de respuestas, un `all(...)` puede aprobar un examen sin preguntas.
+
+### Inducción fuerte e invariantes de bucle
+
+Además de la inducción simple (que usa solo el caso `k` para probar `k + 1`), existe la **inducción fuerte**, donde supones que la propiedad vale para **todos** los valores desde el caso base hasta `k` (clave para demostrar que todo entero `n ≥ 2` es primo o producto de primos, y para analizar algoritmos divide y vencerás como *mergesort*).
+
+En bucles iterativos, la idea equivalente es el **invariante de bucle**: una afirmación que es verdadera antes de entrar al ciclo, sigue siendo verdadera al final de cada iteración y, al terminar el ciclo, garantiza que el resultado es correcto.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: demostrar por inducción que la suma de los primeros `n` impares es `n²`
+
+Afirmación `P(n)`: `1 + 3 + 5 + … + (2n - 1) = n²` para todo entero `n ≥ 1`.
+
+1. **Caso base (`n = 1`):** el lado izquierdo es `1`, el derecho es `1² = 1`. Se cumple.
+2. **Hipótesis inductiva:** suponemos cierto para un `k ≥ 1` que `1 + 3 + … + (2k - 1) = k²`.
+3. **Paso inductivo (`k + 1`):** sumamos el siguiente impar `2(k + 1) - 1 = 2k + 1` a ambos lados:
+   - `(1 + 3 + … + (2k - 1)) + (2k + 1) = k² + 2k + 1 = (k + 1)²`.
+4. **Conclusión:** queda demostrado para todo `n ≥ 1`. Por ejemplo, para `n = 5`: `1 + 3 + 5 + 7 + 9 = 25 = 5²`.
+
+### Ejemplo 2: refactorizar un condicional anidado con contrapositiva y De Morgan
+
+Tienes una función de acceso que valida: «solo entra si la sesión está activa y el rol es editor o administrador»:
+
+```python
+# Versión confusa con doble negación
+if not (sesion_activa and (rol == "editor" or rol == "admin")):
+    denegar()
+```
+
+Aplicamos las dos leyes de De Morgan paso a paso:
+1. Distribuimos la negación exterior sobre `and`: `not sesion_activa or not (rol == "editor" or rol == "admin")`.
+2. Distribuimos la negación interior sobre `or`: `not sesion_activa or (rol != "editor" and rol != "admin")`.
+3. Versión limpia y equivalente en Python:
+```python
+if not sesion_activa or rol not in ("editor", "admin"):
+    denegar()
+```
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Evalúa implicaciones y su contrapositiva"
+  pista="P → Q solo es falsa cuando P = Verdadero y Q = Falso. Su contrapositiva es ¬Q → ¬P."
+>
+  Sea `P` = «`n` es múltiplo de 4» y `Q` = «`n` es par». a) Escribe la contrapositiva de `P → Q`. b) Da un contraejemplo que muestre por qué la recíproca `Q → P` es falsa.
+  <div slot="solucion">
+
+- a) Contrapositiva (`¬Q → ¬P`): «Si `n` no es par (es impar), entonces `n` no es múltiplo de 4». Es lógicamente equivalente a `P → Q`.
+- b) Contraejemplo para la recíproca (`Q → P`): `n = 6` es par (`Q` verdadero), pero `6` no es múltiplo de 4 (`P` falso).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Predice `all([])` y `any([])` en Python"
+  pista="Recuerda la verdad vacua: para refutar 'todos cumplen' necesitas encontrar al menos un contraejemplo."
+  solucion="all([]) devuelve True (no existe ningún elemento en la lista vacía que incumpla la condición) y any([]) devuelve False (no existe ningún elemento que la cumpla). Por eso conviene validar if not lista: antes de usar all()."
+>
+  Sin abrir Python todavía, predice qué devuelven `all([])` y `any([])` y explica por qué esto puede causar un error si validas que «todas las respuestas enviadas son correctas».
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Demuestra por inducción una suma de potencias de 2"
+  pista="Prueba el caso base n = 0 (2^0 = 1 = 2^1 - 1) y en el paso inductivo suma 2^(k+1) a (2^(k+1) - 1)."
+>
+  Demuestra por inducción matemática que `1 + 2 + 4 + … + 2^n = 2^(n+1) - 1` para todo entero `n ≥ 0` (la misma suma que explica el valor máximo de un entero sin signo en `FP27`).
+  <div slot="solucion">
+
+1. **Caso base (`n = 0`):** izquierda `2^0 = 1`; derecha `2^(0+1) - 1 = 2 - 1 = 1`. Se cumple.
+2. **Hipótesis inductiva:** suponemos `1 + 2 + … + 2^k = 2^(k+1) - 1`.
+3. **Paso inductivo (`k + 1`):** sumamos `2^(k+1)`: `(2^(k+1) - 1) + 2^(k+1) = 2 · 2^(k+1) - 1 = 2^(k+2) - 1`. Queda demostrado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Detecta el error oculto en una «demostración» inductiva falsa"
+  pista="Revisa dónde falla el paso de k = 1 a k = 2 cuando el argumento asume que dos subconjuntos se solapan."
+>
+  Famosa paradoja de Pólya: «Todos los caballos son del mismo color». *Caso base (`n = 1`):* en un grupo de 1 caballo, todos tienen el mismo color. *Paso inductivo:* en un grupo de `k + 1` caballos, los primeros `k` tienen el mismo color y los últimos `k` también; como comparten caballos en medio, todos tienen el mismo color. ¿Dónde exactamente se rompe la demostración?
+  <div slot="solucion">
+
+Se rompe en la transición de `k = 1` a `k + 1 = 2`. Con 2 caballos `{A, B}`, los primeros `k = 1` son `{A}` y los últimos `k = 1` son `{B}`: **su intersección es vacía**, así que no comparten ningún caballo en medio para enlazar sus colores. El paso inductivo solo funciona para `k ≥ 2`, nunca desde el caso base `k = 1`.
+
+</div>
+</Ejercicio>
+
+## Videos de apoyo
+
+<Video youtube="L3LMbpZIKhQ" inicio="0:00" fin="15:00" titulo="Lec 1 | MIT 6.042J Mathematics for Computer Science" canal="MIT OpenCourseWare (inglés)" />
+
+<Video youtube="gI-qXk7XojA" inicio="0:00" fin="10:00" titulo="Boolean Logic & Logic Gates (Crash Course CS #3)" canal="CrashCourse (inglés)" />
 
 ## Ejercicio práctico en Python
 
@@ -130,6 +233,70 @@ print("Negacion de cuantificador verificada")
   ]}
 >
   ¿Por qué es indispensable probar el caso base en una demostración por inducción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Si el servidor no está caído, entonces el disco tampoco está lleno.',
+    'Si el servidor está caído, entonces el disco está lleno.',
+    'Si el disco no está lleno, entonces el servidor sigue caído.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la contrapositiva de P → Q es ¬Q → ¬P y tiene exactamente la misma tabla de verdad.',
+    'Esa es la recíproca (Q → P), que no es equivalente porque el servidor puede caer por otra causa.',
+    'Esa es la inversa alterada y no equivale a la implicación original.',
+  ]}
+>
+  ¿Cuál es la contrapositiva lógicamente equivalente a «Si el disco está lleno, el servidor se cae»?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'all([]) devuelve False y any([]) devuelve True.',
+    'Ambas funciones lanzan ValueError por recibir una lista vacía.',
+    'all([]) devuelve True y any([]) devuelve False.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Invierte exactamente ambos resultados.',
+    'Ninguna lanza excepción: Python aplica la definición lógica de cuantificadores sobre el conjunto vacío.',
+    'Correcto: en el conjunto vacío no hay contraejemplos para ∀ (verdad vacua) ni testigos para ∃.',
+  ]}
+>
+  ¿Qué devuelven `all([])` y `any([])` en Python sobre una lista vacía?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Una condición que se mantiene verdadera antes, durante cada iteración y al salir del ciclo.',
+    'Una variable global que nunca se puede leer dentro de una función recursiva.',
+    'Un bucle infinito que ignora la condición de parada del programa.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un invariante de bucle es el análogo iterativo de la inducción matemática para probar corrección.',
+    'No es una variable global; es una propiedad lógica sobre el estado del algoritmo.',
+    'Al contrario: junto con una variante decreciente, sirve para demostrar que el bucle termina correctamente.',
+  ]}
+>
+  ¿Qué es un **invariante de bucle** al demostrar que un algoritmo iterativo funciona bien?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'not sesion_activa and rol != "editor" and rol != "admin"',
+    'sesion_activa and (rol != "editor" or rol != "admin")',
+    'not sesion_activa or (rol != "editor" and rol != "admin")',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Usar and en el nivel exterior dejaría entrar si la sesión está inactiva pero el rol es admin.',
+    'No niega sesion_activa y mantiene or en el paréntesis.',
+    'Correcto: aplica las dos leyes de De Morgan distribuyendo la negación primero sobre and y luego sobre or.',
+  ]}
+>
+  ¿Cuál expresión es lógicamente equivalente a `not (sesion_activa and (rol == "editor" or rol == "admin"))`?
 </Pregunta>
 
 ## Tarjetas de repaso

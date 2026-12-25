@@ -2,7 +2,7 @@
 titulo: "Pruebas unitarias, dobles y TDD"
 materia: FA06
 orden: 4
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -39,6 +39,157 @@ export function estaVencido(fechaLimiteIso: string, ahora: Date): boolean {
   return ahora.getTime() > Date.parse(`${fechaLimiteIso}T23:59:59Z`);
 }
 ```
+
+## Patrón AAA y criterios F.I.R.S.T. para pruebas unitarias confiables
+
+Toda prueba unitaria limpia se lee en tres bloques (**AAA**):
+1. **Arrange (Preparar):** crea las entradas y estado inicial.
+2. **Act (Actuar):** ejecuta exactamente la función bajo prueba.
+3. **Assert (Afirmar):** comprueba el resultado esperado con `expect(...)`.
+
+Además, las pruebas profesionales cumplen el acrónimo **F.I.R.S.T.**: **F**ast (milisegundos), **I**solated (independientes del orden), **R**epeatable (mismo resultado en cualquier máquina o fecha), **S**elf-validating (pasan o fallan automáticamente sin leer logs a ojo) y **T**imely (escritas junto al código, no meses después).
+
+Errores frecuentes al escribir pruebas unitarias:
+
+- **Hacer *mock* de todo lo que toca la función:** si simulas 5 funciones internas con `vi.fn()`, tu prueba solo verifica que «el código llama al código que tú mismo escribiste» y se rompe con cualquier refactorización sana.
+- **Compartir una variable mutable global entre varios `it()`:** la prueba 2 pasa solo si corrió primero la prueba 1; si Vitest las ejecuta en paralelo o aisladas, falla aleatoriamente.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Aplicar TDD (Rojo → Verde → Refactorizar) a un validador de cupón
+
+Requisito: `aplicarCupon(subtotal, codigo)` aplica `15 %` si `codigo === 'ESTUDIANTE'` (sin importar mayúsculas/espacios) y `0 %` en otro caso.
+
+1. **Rojo:** escribes `expect(aplicarCupon(200, ' estudiante ')).toBe(170);` → corre Vitest y **falla** porque la función aún no existe.
+2. **Verde:** implementas lo mínimo para pasar:
+   ```ts
+   export function aplicarCupon(subtotal: number, codigo: string): number {
+     const limpio = codigo.trim().toUpperCase();
+     return limpio === 'ESTUDIANTE' ? subtotal * 0.85 : subtotal;
+   }
+   ```
+3. **Refactorizar:** añades casos borde (`subtotal <= 0`, cupón inválido) y extraes constantes (`DESCUENTO_ESTUDIANTE = 0.15`) manteniendo todas las pruebas en verde.
+
+### Ejemplo 2: Elegir entre Stub, Mock y Fake en una frontera real
+
+1. **Stub:** simular que `obtenerTasaCambio()` devuelve `18.50` o lanza un error de red `503` para probar el manejo de errores.
+2. **Fake:** un `RepositorioNotasMemoria` respaldado por un `Map<string, Nota>` para probar crear/leer/borrar sin levantar una base real.
+3. **Mock:** verificar con `expect(enviarCorreo).toHaveBeenCalledTimes(1)` que una alerta crítica se despachó exactamente una vez.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Estructurar una prueba unitaria con el patrón AAA"
+  pista="Separa claramente preparación de datos (Arrange), llamada a la función (Act) y aserción (Assert)."
+>
+  Escribe una prueba en Vitest usando AAA para `estaVencido('2026-03-10', ahora)` comprobando dos casos: el `2026-03-10T12:00:00Z` (no vencido) y el `2026-03-11T00:00:01Z` (vencido).
+<div slot="solucion">
+
+```ts
+import { describe, expect, it } from 'vitest';
+import { estaVencido } from './fechas';
+
+describe('estaVencido', () => {
+  it('devuelve false antes del cierre del día límite', () => {
+    const ahora = new Date('2026-03-10T12:00:00Z'); // Arrange
+    const resultado = estaVencido('2026-03-10', ahora); // Act
+    expect(resultado).toBe(false); // Assert
+  });
+
+  it('devuelve true después de medianoche UTC del día límite', () => {
+    const ahora = new Date('2026-03-11T00:00:01Z');
+    const resultado = estaVencido('2026-03-10', ahora);
+    expect(resultado).toBe(true);
+  });
+});
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir el doble de prueba correcto (Stub, Mock o Fake)"
+  pista="Stub = datos fijos; Mock = verificar que fue llamado; Fake = implementación ligera funcional en memoria."
+>
+  Asocia el doble más adecuado (`Stub`, `Mock` o `Fake`) para cada escenario:
+  a) Reemplazar PostgreSQL por un almacén en memoria con un `Map` que realmente guarda y busca usuarios.
+  b) Forzar que `fetch` devuelva `HTTP 503` para comprobar que la interfaz muestra el aviso de error.
+  c) Confirmar que, tras fallar un pago, la función `registrarAuditoria` fue invocada exactamente 1 vez con el código de error.
+<div slot="solucion">
+
+- a) **Fake** (implementación funcional ligera en memoria).
+- b) **Stub** (respuesta predefinida controlada).
+- c) **Mock** (verifica la interacción: cuántas veces y con qué argumentos se llamó).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una prueba que rompe el principio de Aislamiento (F.I.R.S.T.)"
+  pista="Si cada it() modifica el mismo arreglo externo, el resultado depende del orden de ejecución."
+>
+  Explica por qué falla esta suite si se ejecuta solo el segundo `it()`, y corrígela:
+
+  ```ts
+  const carrito: string[] = [];
+  it('agrega un libro', () => {
+    carrito.push('libro');
+    expect(carrito).toHaveLength(1);
+  });
+  it('elimina el libro', () => {
+    carrito.pop();
+    expect(carrito).toHaveLength(0);
+  });
+  ```
+<div slot="solucion">
+
+- El segundo `it()` depende de que el primero haya corrido antes para poblar `carrito`; viola la **I (Isolated)** de F.I.R.S.T.
+- **Corrección:** crear una instancia nueva dentro de cada `it()` (o reiniciar en `beforeEach`):
+
+```ts
+it('elimina un elemento existente del carrito', () => {
+  const carrito = ['libro'];
+  carrito.pop();
+  expect(carrito).toHaveLength(0);
+});
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Desacoplar una función que depende de Math.random()"
+  pista="Inyecta un parámetro opcional aleatorio: () => number = Math.random."
+>
+  Tienes `export function elegirTarjeta(items: string[])` que usa `Math.random()` internamente, haciendo impredecible su prueba unitaria. Refactoriza su firma para que siga igual en producción pero sea 100 % determinista en Vitest.
+<div slot="solucion">
+
+```ts
+export function elegirTarjeta(
+  items: string[],
+  aleatorio: () => number = Math.random,
+): string | undefined {
+  if (items.length === 0) return undefined;
+  const indice = Math.floor(aleatorio() * items.length);
+  return items[indice];
+}
+```
+
+En producción se llama `elegirTarjeta(lista)`; en Vitest pasas `elegirTarjeta(['A', 'B', 'C'], () => 0.5)` y obtienes siempre `'B'` (`Math.floor(0.5 * 3) === 1`).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `src/lib/fechas-cursos.test.ts` en este repositorio y observa cómo inyecta fechas fijas para que la prueba no falle al cambiar de año.
+2. Ejecuta `npx vitest run src/lib/fechas-cursos.test.ts` y verifica que corre en milisegundos (**Fast** y **Repeatable**).
+3. Identifica en esa prueba las secciones **Arrange**, **Act** y **Assert**.
+4. **Criterio de comprobación:** las pruebas pasan en verde sin depender de la fecha real del reloj de tu computadora.
 
 <Video youtube="zuKbR4Q428o" inicio="24:00" fin="40:00" titulo="JavaScript Unit Testing Tutorial for Beginners" canal="Programming with Mosh (inglés)" />
 
@@ -90,6 +241,70 @@ export function estaVencido(fechaLimiteIso: string, ahora: Date): boolean {
   ]}
 >
   ¿Cómo conviene diseñar una función que depende de la fecha actual para que sea fácil de probar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un Fake, porque ofrece una implementación ligera funcional en memoria (como un Map) en lugar de la base real.',
+    'Un Mock estricto que solo cuenta cuántas veces se importó el archivo sin almacenar ningún dato.',
+    'Un comentario TODO que desactiva la prueba hasta tener acceso a la base de datos de producción.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un Fake implementa la interfaz real de forma simplificada en memoria para pruebas rápidas y fieles.',
+    'Un Mock verifica llamadas, pero no proporciona el comportamiento completo de lectura/escritura de un repositorio.',
+    'Desactivar pruebas deja la lógica sin cobertura.',
+  ]}
+>
+  Necesitas probar la lógica de creación, búsqueda y borrado de notas sin levantar PostgreSQL, usando una implementación ligera respaldada por un `Map` en memoria. ¿Qué tipo de doble de prueba estás usando?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el archivo de pruebas ocupa menos líneas al declarar una sola variable al principio.',
+    'Que las pruebas son más rápidas cuando comparten memoria entre bloques.',
+    'Que se rompe el aislamiento (Isolated de F.I.R.S.T.): el resultado depende del orden y falla si corres una prueba sola.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Ahorrar dos líneas a cambio de pruebas acopladas y frágiles es una mala compensación.',
+    'Crear un objeto limpio por prueba tarda microsegundos y garantiza confiabilidad.',
+    'Correcto: cada prueba unitaria debe preparar su propio estado limpio para ser independiente del orden.',
+  ]}
+>
+  ¿Qué problema introduce compartir un mismo arreglo mutable entre varios bloques `it()` sin reiniciarlo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Inyectar un generador opcional (aleatorio: () => number = Math.random) para pasar valores fijos en Vitest.',
+    'Ejecutar la prueba cien veces y aceptarla si pasa al menos una vez.',
+    'Eliminar cualquier prueba sobre funciones que utilicen números aleatorios.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la inyección de dependencias vuelve la función 100 % determinista y repetible en pruebas.',
+    'Aceptar pruebas probabilísticas introduce falsos positivos y suites intermitentes (flaky).',
+    'Las funciones con aleatoriedad también tienen errores de índice y límites que deben probarse.',
+  ]}
+>
+  ¿Cómo vuelves determinista en Vitest una función que internamente usa `Math.random()`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Arrange (preparar datos) → Assert (comprobar primero) → Act (ejecutar al final).',
+    'Act (ejecutar) → Arrange (preparar después) → Assert (borrar datos).',
+    'Arrange (preparar entradas) → Act (ejecutar la función) → Assert (verificar el resultado esperado).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'No puedes verificar el resultado antes de ejecutar la función bajo prueba.',
+    'Las entradas deben prepararse antes de ejecutar la acción.',
+    'Correcto: AAA da una estructura clara y uniforme a cada prueba unitaria.',
+  ]}
+>
+  ¿Cuál es el orden correcto de las tres fases del patrón **AAA** en una prueba unitaria?
 </Pregunta>
 
 ## Tarjetas para repasar

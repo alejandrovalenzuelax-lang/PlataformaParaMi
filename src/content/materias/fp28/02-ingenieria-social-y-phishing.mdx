@@ -2,7 +2,7 @@
 titulo: "Ingeniería social y defensa contra phishing"
 materia: FP28
 orden: 2
-duracion_min: 35
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -37,6 +37,108 @@ Inspecciona estos correos inventados y marca las señales de alerta reales sin c
 1. **Verificación fuera de banda:** si recibes un aviso urgente de tu banco, escuela o jefe, **no uses el enlace ni el teléfono del mensaje**; abre tú mismo el sitio desde tu marcador o llama al número oficial conocido.
 2. **MFA resistente a phishing (llaves FIDO2 / Passkeys):** a diferencia de los códigos SMS, una llave vinculada al dominio real no se envía a un sitio suplantado.
 3. **Cultura sin culpa:** reportar un clic accidental en minutos permite revocar sesiones antes de que ocurra daño real.
+
+## Cómo verificar dominios y encabezados de correo desde el lado defensivo
+
+La ingeniería social no solo aprovecha la prisa: también explota cómo leemos las URLs de izquierda a derecha. En una dirección como `https://soporte-banco.ejemplo-externo.test/acceso`, el **dominio real** que controla el sitio son los dos últimos segmentos antes de la primera barra (`ejemplo-externo.test`), no las palabras tranquilizadoras del subdominio (`soporte-banco`).
+
+Para defender el correo corporativo a nivel técnico, las organizaciones combinan tres registros DNS defensivos:
+
+- **SPF:** lista qué servidores IP tienen permiso para enviar correos en nombre de tu dominio.
+- **DKIM:** añade una firma criptográfica al correo para verificar que el mensaje no se alteró en tránsito.
+- **DMARC:** indica al servidor receptor qué hacer (monitorear, enviar a cuarentena o rechazar) cuando un correo falla SPF y DKIM.
+
+Errores frecuentes al defenderse de ingeniería social:
+
+- **Creer que el candado HTTPS significa «sitio oficial y seguro»:** el candado solo indica que la conexión está cifrada con el servidor del dominio en la barra; cualquier dominio recién registrado puede obtener un certificado TLS válido.
+- **Confiar en el nombre visible del remitente o en el número en pantalla:** tanto el nombre visible de un correo como el identificador de llamada telefónica pueden falsificarse con facilidad; solo la verificación fuera de banda confirma la identidad.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Analizar una URL sospechosa de derecha a izquierda
+
+Supón que un aviso inesperado apunta a `https://cuenta.universidad.verificacion-externa.test/renovar`:
+
+1. Separa el esquema (`https://`) y la ruta (`/renovar`): queda el host `cuenta.universidad.verificacion-externa.test`.
+2. Lee el dominio registrable justo antes de la primera `/`: es **`verificacion-externa.test`**, **no** el dominio oficial de la universidad.
+3. **Acción defensiva:** cerrar el mensaje sin hacer clic y abrir el portal oficial desde tu marcador propio.
+
+### Ejemplo 2: Protocolo defensivo de 3 pasos ante una llamada urgente de «soporte»
+
+1. **Detener la urgencia:** responde «Gracias por avisar; voy a confirmar esto por el canal interno oficial y devuelvo la llamada».
+2. **Verificar fuera de banda:** consulta el directorio oficial o el portal de tickets de la empresa (nunca marques el número que te dictó la persona que llamó).
+3. **Reportar:** si el área oficial no reconoce el ticket, reporta el intento para alertar al resto del equipo.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar el dominio real en tres URLs ficticias"
+  pista="El dominio real está inmediatamente a la izquierda de la primera barra diagonal (/), nunca al principio de los subdominios."
+>
+  Para cada URL ficticia, identifica cuál es el **dominio registrable real**:
+  a) `https://pagos.tienda-ejemplo.test/confirmar`
+  b) `https://tienda-ejemplo.com.revision-segura.test/login`
+  c) `https://acceso.soporte.organizacion-ejemplo.org/panel`
+<div slot="solucion">
+
+- a) **`tienda-ejemplo.test`** (subdominio `pagos`).
+- b) **`revision-segura.test`** (atención: `tienda-ejemplo.com` es solo un subdominio engañoso).
+- c) **`organizacion-ejemplo.org`** (subdominio `acceso.soporte`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Explicar el papel de SPF, DKIM y DMARC"
+  pista="SPF = servidores autorizados; DKIM = firma del mensaje; DMARC = política de rechazo/cuarentena."
+>
+  Un dominio educativo quiere impedir que terceros envíen correos haciéndose pasar por `@escuela-ejemplo.test`. Explica en una frase qué aporta cada uno de estos tres registros DNS defensivos: **SPF**, **DKIM** y **DMARC**.
+<div slot="solucion">
+
+- **SPF:** declara en DNS qué servidores están autorizados a enviar correos usando `@escuela-ejemplo.test`.
+- **DKIM:** firma criptográficamente el mensaje para comprobar que realmente salió del dominio y no fue modificado.
+- **DMARC:** une SPF y DKIM e instruye a los proveedores de correo (como Gmail o Outlook) a enviar a cuarentena o rechazar correos falsificados.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Responder correctamente tras un clic accidental"
+  pista="Actuar rápido y con transparencia minimiza el daño; ocultar el error empeora el incidente."
+>
+  Un integrante del equipo hizo clic por error en un enlace falso e ingresó su contraseña de correo corporativo hace 5 minutos. Enumera en orden las 4 acciones defensivas inmediatas.
+<div slot="solucion">
+
+1. **Cambiar la contraseña de inmediato** desde el portal oficial (y en cualquier otro sitio donde se hubiera reutilizado).
+2. **Revocar todas las sesiones activas y tokens** de la cuenta comprometida.
+3. **Activar o verificar MFA** (idealmente Passkey/FIDO2 o app TOTP) y revisar reglas de reenvío de correo por si se agregó alguna.
+4. **Reportar al equipo de TI/seguridad** sin miedo para revisar registros de acceso y alertar a colegas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Por qué HTTPS + gestor de contraseñas + Passkey derrotan la suplantación"
+  pista="Piensa qué comprueba automáticamente el navegador o gestor en el dominio real antes de entregar credenciales."
+>
+  Aunque un usuario distraído no note la diferencia visual entre `mi-portal-ejemplo.test` y `mi-porta1-ejemplo.test` (con un `1` en vez de `l`), explica cómo un **gestor de contraseñas** y una **Passkey (FIDO2)** bloquean el engaño de forma automática.
+<div slot="solucion">
+
+- **Gestor de contraseñas:** compara exactamente la cadena del dominio guardado (`mi-portal-ejemplo.test`) contra el host actual (`mi-porta1-ejemplo.test`). Al no coincidir, **no autocompleta**, dando una señal visual inmediata de alerta.
+- **Passkey / FIDO2:** el navegador firma criptográficamente el reto vinculado al origen exacto (`origin`). En un dominio suplantado, la firma no corresponde y la autenticación simplemente no se completa.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Completa todos los escenarios del interactivo `<DetectorPhishing />` en esta lección anotando qué señales técnicas (dominio, urgencia, petición de credenciales) separan los correos legítimos de los engañosos.
+2. Verifica en tu correo personal o institucional los registros DNS defensivos de un dominio público cualquiera (por ejemplo `dig example.com TXT +short` o `nslookup -type=txt example.com`) para ver cómo se publican políticas `v=spf1`.
+3. **Criterio de comprobación:** obtienes el 100 % de aciertos en `<DetectorPhishing />` y confirmas qué significa el dominio registrable frente a un subdominio.
 
 <Video youtube="XBkzBrXlle0" inicio="0:00" fin="6:00" titulo="Phishing Explained In 6 Minutes | What Is A Phishing Attack?" canal="Simplilearn (inglés)" />
 
@@ -88,6 +190,70 @@ Inspecciona estos correos inventados y marca las señales de alerta reales sin c
   ]}
 >
   ¿Qué mecanismo técnico ofrece la mejor protección contra páginas falsas de phishing?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'revision-segura.test, porque es el dominio registrable inmediatamente antes de la primera barra diagonal.',
+    'banco-ejemplo.com, porque aparece al principio del nombre del servidor justo después de https://.',
+    'acceso, porque el último segmento de la ruta siempre determina qué empresa controla el servidor.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: todo lo que aparece a la izquierda (banco-ejemplo.com) es solo un subdominio creado por quien controla revision-segura.test.',
+    'Los subdominios a la izquierda pueden contener cualquier palabra elegida por el dueño del dominio real.',
+    '/acceso es solo una ruta interna del sitio, no identifica al propietario del dominio.',
+  ]}
+>
+  En la URL ficticia `https://banco-ejemplo.com.revision-segura.test/acceso`, ¿cuál es el dominio real que controla la página?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el sitio fue auditado por el gobierno y pertenece sin duda a la institución que menciona el texto.',
+    'Que el navegador bloqueó automáticamente cualquier formulario que pida contraseñas en esa pestaña.',
+    'Que la comunicación viaja cifrada con ese servidor, pero no garantiza que el dominio sea el sitio oficial.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los certificados TLS estándar (DV) solo validan control sobre el dominio, no legitimidad institucional.',
+    'El candado HTTPS no bloquea formularios de inicio de sesión.',
+    'Correcto: HTTPS protege el transporte, pero siempre debes comprobar el dominio real en la barra de direcciones.',
+  ]}
+>
+  ¿Qué garantiza realmente el icono de candado HTTPS en el navegador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'DMARC, porque indica al servidor receptor si debe poner en cuarentena o rechazar correos que fallan SPF y DKIM.',
+    'HTTP, porque cifra el asunto del correo electrónico antes de salir de la computadora del remitente.',
+    'ICMP, porque comprueba la latencia del correo antes de mostrar las imágenes adjuntas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: SPF autoriza servidores, DKIM firma el mensaje y DMARC fija la política de acción ante fallos.',
+    'HTTP es un protocolo web, no un estándar de autenticación de correo.',
+    'ICMP se usa para diagnóstico de red (como ping), no para autenticación de correo.',
+  ]}
+>
+  ¿Qué registro DNS defensivo define la política (monitorear, cuarentena o rechazar) cuando un correo falsificado falla las comprobaciones SPF y DKIM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ocultar el incidente para evitar regaños y esperar a ver si desaparece algún archivo durante la semana.',
+    'Responder al mismo enlace ingresando una contraseña distinta para sobrescribir la que enviaste antes.',
+    'Cambiar la contraseña desde el sitio oficial, revocar sesiones activas y reportar de inmediato al equipo de seguridad.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Ocultar el error da tiempo al atacante para usar la sesión comprometida.',
+    'Ingresar otra clave en el mismo sitio falso solo entrega una segunda credencial.',
+    'Correcto: cambiar la clave, invalidar sesiones y reportar en minutos suele detener el incidente a tiempo.',
+  ]}
+>
+  Si un usuario ingresó por accidente su contraseña en un sitio falso, ¿cuál es la respuesta correcta?
 </Pregunta>
 
 ## Tarjetas para repasar

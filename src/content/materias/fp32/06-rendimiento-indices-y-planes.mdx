@@ -2,7 +2,7 @@
 titulo: "Rendimiento en bases de datos: índices y planes de ejecución"
 materia: FP32
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -34,6 +34,126 @@ ORDER BY fecha DESC;
 ```
 
 `EXPLAIN ANALYZE` ejecuta la consulta y muestra el plan real elegido por el optimizador: si ves `Seq Scan` sobre millones de filas con un filtro muy selectivo, crear un índice compuesto `(cliente_id, fecha DESC)` suele reducir el tiempo en varios órdenes de magnitud.
+
+## Regla del prefijo izquierdo y errores comunes al indexar
+
+Un índice compuesto `(cliente_id, fecha)` se ordena primero por `cliente_id` y, dentro de cada cliente, por `fecha` (como una guía telefónica ordenada por `apellido, nombre`). Por eso:
+
+- Acelera `WHERE cliente_id = 42` y `WHERE cliente_id = 42 AND fecha >= '2026-01-01'`.
+- **No** sirve de forma directa para buscar únicamente `WHERE fecha >= '2026-01-01'` (como buscar por nombre sin saber el apellido).
+
+Errores frecuentes al optimizar consultas SQL:
+
+- **Aplicar una función sobre la columna indexada en `WHERE`:** escribir `WHERE LOWER(correo) = 'ana@ejemplo.test'` o `WHERE YEAR(fecha) = 2026` impide usar un índice normal sobre `correo` o `fecha` (*consulta no sargable*). En su lugar usa rangos (`fecha >= '2026-01-01' AND fecha < '2027-01-01'`) o un índice funcional (`CREATE INDEX ON usuarios (LOWER(correo))`).
+- **Usar `SELECT *` cuando solo necesitas 2 columnas:** impide que el motor aproveche un **Index-Only Scan** (responder directo desde el índice sin ir a leer la tabla principal).
+- **Olvidar el problema `N + 1` desde el backend:** ejecutar 1 consulta para traer 100 pedidos y luego 100 consultas separadas dentro de un bucle para traer el cliente de cada pedido (`101` viajes de red) en lugar de un solo `JOIN`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Comparar `Seq Scan` frente a `Index Scan` en `1 000 000` filas
+
+Supón una tabla `pedidos` de `1 000 000` filas donde cada página de disco guarda `100` filas (`10 000` páginas en total):
+
+1. **Sin índice (`Seq Scan`):** el motor lee las **`10 000` páginas** enteras de disco para encontrar los `5` pedidos de `cliente_id = 42`.
+2. **Con índice B-Tree (altura `3`):** desciende `3` nodos del B-Tree + lee a lo sumo `5` páginas de datos = **`8` páginas** leídas (**`1250×`** menos lecturas de disco).
+
+### Ejemplo 2: Reescribir una consulta no *sargable* para que use el índice
+
+- **Lenta (ignora el índice en `fecha`):**
+  ```sql
+  SELECT id, total FROM pedidos WHERE EXTRACT(YEAR FROM fecha) = 2026;
+  ```
+- **Rápida (usa `Index Scan` sobre `fecha`):**
+  ```sql
+  SELECT id, total FROM pedidos
+  WHERE fecha >= '2026-01-01' AND fecha < '2027-01-01';
+  ```
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Aplicar la regla del prefijo izquierdo en un índice compuesto"
+  pista="El índice (cliente_id, estado, fecha) funciona para cualquier prefijo continuo desde la primera columna."
+>
+  Tienes el índice compuesto `idx_pedidos (cliente_id, estado, fecha)`. Indica cuáles de estas consultas pueden aprovecharlo bien:
+  a) `WHERE cliente_id = 7`
+  b) `WHERE cliente_id = 7 AND estado = 'pagado'`
+  c) `WHERE estado = 'pagado' AND fecha >= '2026-01-01'`
+<div slot="solucion">
+
+- a) **Sí** (usa el primer campo del prefijo).
+- b) **Sí** (usa los dos primeros campos del prefijo).
+- c) **No directamente** (omite `cliente_id`, rompiendo el prefijo izquierdo; requeriría un índice propio que empiece por `estado` o `fecha`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Hacer sargable un filtro de fechas"
+  pista="Evita envolver la columna en funciones; expresa la condición como un rango directo sobre la columna."
+>
+  La consulta `SELECT * FROM facturas WHERE TO_CHAR(creada_en, 'YYYY-MM') = '2026-03';` hace `Seq Scan` pese a existir un índice B-Tree en `creada_en`. Reescríbela para que aproveche el índice.
+<div slot="solucion">
+
+```sql
+SELECT id, cliente_id, total
+FROM facturas
+WHERE creada_en >= '2026-03-01' AND creada_en < '2026-04-01';
+```
+
+Al dejar `creada_en` sin funciones alrededor, el optimizador realiza un `Index Range Scan` sobre el B-Tree.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar y corregir un problema N + 1"
+  pista="Cuenta cuántas consultas SQL dispara el bucle cuando devuelve 200 pedidos."
+>
+  Tu API obtiene `200` pedidos con `SELECT * FROM pedidos LIMIT 200` y luego, dentro de un `for`, ejecuta `SELECT nombre FROM clientes WHERE id = ?` para cada pedido. ¿Cuántas consultas SQL ejecuta en total y cómo lo bajas a `1` consulta?
+<div slot="solucion">
+
+- Ejecuta **`201` consultas** (`1` inicial + `200` dentro del bucle). Si cada viaje de red tarda `2 ms`, pierde `402 ms` solo en ida y vuelta.
+- **Solución (`1` consulta con `JOIN`):**
+
+```sql
+SELECT p.id, p.total, c.nombre
+FROM pedidos p
+JOIN clientes c ON c.id = p.cliente_id
+LIMIT 200;
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar un índice cubriente (Index-Only Scan)"
+  pista="Si todas las columnas que pide el SELECT están dentro del índice (o en INCLUDE), el motor ni siquiera necesita visitar la tabla."
+>
+  Una consulta muy frecuente ejecuta `SELECT total FROM pedidos WHERE cliente_id = 42 AND fecha >= '2026-01-01';`. ¿Qué índice en PostgreSQL permite responderla con un **Index-Only Scan** sin tocar las páginas de la tabla `pedidos`?
+<div slot="solucion">
+
+```sql
+CREATE INDEX idx_pedidos_cliente_fecha_total
+ON pedidos (cliente_id, fecha)
+INCLUDE (total);
+```
+
+El B-Tree filtra rápido por `(cliente_id, fecha)` y lleva `total` en las hojas del índice, evitando saltos aleatorios al montón de la tabla.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. En SQLite local, crea una tabla `pedidos(id INTEGER PRIMARY KEY, cliente_id INTEGER, fecha TEXT, total INTEGER)` e inserta `50 000` filas sintéticas con un script corto de Python o Node.
+2. Ejecuta `EXPLAIN QUERY PLAN SELECT * FROM pedidos WHERE cliente_id = 42;` y comprueba que muestra **`SCAN pedidos`** (recorrido secuencial).
+3. Crea `CREATE INDEX idx_pedidos_cliente ON pedidos(cliente_id);` y vuelve a correr `EXPLAIN QUERY PLAN`: comprueba que ahora muestra **`SEARCH pedidos USING INDEX idx_pedidos_cliente`**.
+4. **Criterio de comprobación:** observas el cambio de `SCAN` a `SEARCH USING INDEX` y mides la reducción del tiempo de respuesta.
 
 <Video youtube="HXV3zeQKqGY" inicio="15:00" fin="30:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -85,6 +205,70 @@ ORDER BY fecha DESC;
   ]}
 >
   ¿Dónde suele dar mayor beneficio crear un índice B-Tree?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'WHERE fecha >= "2026-01-01" sin mencionar cliente_id, porque los índices compuestos siempre buscan desde la derecha.',
+    'WHERE cliente_id = 42 AND fecha >= "2026-01-01", porque respeta el prefijo izquierdo del índice compuesto.',
+    'WHERE total > 500, porque el B-Tree indexa automáticamente todas las columnas numéricas de la tabla.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un B-Tree compuesto ordena primero por la columna izquierda; omitir cliente_id rompe el prefijo izquierdo.',
+    'Correcto: usar las columnas desde la izquierda en orden permite un Index Scan eficiente.',
+    'Un índice solo cubre las columnas explícitamente declaradas en su definición.',
+  ]}
+>
+  Dado un índice B-Tree compuesto sobre `(cliente_id, fecha)`, ¿cuál de estas consultas lo aprovecha directamente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque SQL prohíbe usar funciones de fecha dentro de consultas SELECT.',
+    'Porque la función EXTRACT solo funciona cuando la tabla tiene menos de diez mil registros.',
+    'Porque envolver la columna indexada en una función impide al optimizador buscar rangos en el B-Tree original.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Es sintácticamente válido usar EXTRACT, pero desactiva el uso del índice estándar.',
+    'El problema no es el tamaño de la tabla sino que la expresión no es sargable.',
+    'Correcto: reemplazarlo por fecha >= "2026-01-01" AND fecha < "2027-01-01" vuelve a activar el índice.',
+  ]}
+>
+  ¿Por qué `WHERE EXTRACT(YEAR FROM fecha) = 2026` suele hacer un `Seq Scan` lento aunque exista un índice sobre `fecha`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ejecutar una consulta de 200 filas con un solo JOIN en lugar de usar dos tablas separadas.',
+    'Ejecutar 1 consulta principal que trae N registros y luego N consultas adicionales dentro de un bucle para cada registro.',
+    'Crear más de un índice compuesto sobre la misma tabla de pedidos.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un JOIN único es justamente la solución al problema N + 1, no el problema.',
+    'Correcto: el patrón N + 1 multiplica los viajes de red y se resuelve con un JOIN o carga por lotes (WHERE id IN (...)).',
+    'Tener varios índices es normal mientras estén justificados y no es el patrón N + 1.',
+  ]}
+>
+  ¿En qué consiste el antipatrón de rendimiento **`N + 1` consultas** en aplicaciones que usan bases de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cuando el motor escanea la tabla entera ignorando todos los índices por ser demasiado pequeños.',
+    'Cuando el índice elimina filas duplicadas de la tabla automáticamente durante la lectura.',
+    'Cuando todas las columnas requeridas por la consulta están en el índice y el motor responde sin leer la tabla principal.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Escanear toda la tabla sin índice es un Seq Scan, justo lo contrario.',
+    'Un índice nunca borra filas de la tabla.',
+    'Correcto: un Index-Only Scan (por ejemplo usando INCLUDE) ahorra las lecturas aleatorias al disco de la tabla.',
+  ]}
+>
+  ¿Qué significa que PostgreSQL ejecute un **Index-Only Scan**?
 </Pregunta>
 
 ## Tarjetas para repasar

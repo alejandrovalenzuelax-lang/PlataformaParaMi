@@ -2,7 +2,7 @@
 titulo: "Fuentes y calidad de datos"
 materia: FO19
 orden: 3
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -46,6 +46,103 @@ En ITER, el diccionario de INEGI explica campos, niveles geográficos y valores 
 
 <Cuidado>Las hojas de cálculo pueden convertir la clave 01001 en el número 1001. Importa identificadores como texto.</Cuidado>
 
+## Por qué el perfilado de datos evita conclusiones falsas
+
+En la lección 2 definiste KPIs con fórmulas precisas; sin embargo, una fórmula perfecta alimentada con datos sucios produce errores con apariencia oficial. Antes de sumar una sola columna, todo analista realiza **perfilado de datos (*data profiling*)**: inspeccionar tipos reales, valores nulos, marcadores especiales (`*`, `N/D`, `-999`), codificación de caracteres (`UTF-8` frente a `Latin-1`, que convierte `Aguascalientes` o `Jesús María` en `JesÃºs MarÃ­a`) y **granularidad**.
+
+En archivos oficiales como el ITER del Censo 2020 del INEGI conviven en la misma tabla **tres niveles jerárquicos**:
+1. **Total estatal:** `ENTIDAD = "01"`, `MUN = "000"`, `LOC = "0000"`.
+2. **Total municipal:** `ENTIDAD = "01"`, `MUN != "000"`, `LOC = "0000"` (11 filas en Aguascalientes).
+3. **Localidades individuales:** `LOC != "0000"` y `LOC != "9998"` / `"9999"` (cientos de filas cuya suma, junto con las localidades confidenciales, recompone cada municipio).
+
+Si sumas `POBTOT` sin filtrar el grano, cuentas a cada habitante **tres veces** (en su localidad, en el total municipal y en el total estatal).
+
+### Las cuatro dimensiones prácticas de calidad de datos
+
+Además de completitud, unicidad y exactitud, revisa siempre la **oportunidad (*timeliness*)**: ¿cuándo se levantó el corte? Mezclar datos del Censo 2020 con ventas de 2026 sin aclarar el desfase temporal lleva a razones incoherentes.
+
+### Errores comunes al limpiar datos abiertos
+
+- **Reemplazar `*` o vacíos por `0`:** en INEGI el asterisco `*` significa dato suprimido por confidencialidad (generalmente localidades con 1 o 2 viviendas), **no** cero viviendas. Sustituirlo por `0` sesga a la baja promedios y sumas.
+- **Usar nombres como llave primaria:** «San José» o «El Llano» pueden repetirse en distintos estados o escribirse con o sin acento; la clave compuesta `ENTIDAD + MUN` (5 caracteres de texto, como `"01001"`) es única e inambigua.
+- **No conciliar contra el total de control:** si la suma de tus 11 municipios no iguala la fila estatal `01-000-0000` (`1,425,607` habitantes en Aguascalientes 2020), algo se filtró mal o se duplicó.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: detectar y corregir un conteo triple en ITER
+
+Supón una muestra simplificada de 5 filas de un CSV censal ficticio:
+- Fila 1: `ENT="01", MUN="000", LOC="0000", POBTOT=1000` (Total estatal)
+- Fila 2: `ENT="01", MUN="001", LOC="0000", POBTOT=600` (Total municipio 001)
+- Fila 3: `ENT="01", MUN="001", LOC="0001", POBTOT=600` (Cabecera del municipio 001)
+- Fila 4: `ENT="01", MUN="002", LOC="0000", POBTOT=400` (Total municipio 002)
+- Fila 5: `ENT="01", MUN="002", LOC="0001", POBTOT=400` (Cabecera del municipio 002)
+
+1. **Suma ingenua de todas las filas:** `1000 + 600 + 600 + 400 + 400 = 3,000` (¡triplicó la población real!).
+2. **Filtro al grano municipal (`LOC === "0000"` y `MUN !== "000"`):** quedan únicamente las filas 2 y 4.
+3. **Suma municipal:** `600 + 400 = 1,000`.
+4. **Conciliación contra fila estatal (Fila 1):** `1,000 === 1,000`. Coincide al 100 %; los datos están listos para analizarse.
+
+### Ejemplo 2: perfilar una tabla de clientes con 4 defectos distintos
+
+Recibes 6 filas de una tienda ficticia con columnas `(id_cliente, codigo_postal, monto)`:
+- `("C01", "01000", 250)`
+- `("C02", "1000", 300)` → perdió el cero inicial en Excel (debió ser `"01000"`).
+- `("C03", "20000", null)` → dato faltante (`null`), no es una compra de `$0`.
+- `("C04", "20000", 0)` → devolución o cupón 100 %, sí es un valor real `0`.
+- `("C01", "01000", 250)` → duplicado exacto de `C01`.
+- `("C05", "20100", -500)` → inconsistencia (monto negativo en tabla de ventas brutas; revisar si es nota de crédito).
+
+Si promedias `monto` sobre las 6 filas crudas (tratando `null` como `0`) obtienes `(250+300+0+0+250-500)/6 = 50`. Después de eliminar el duplicado, excluir el `null` del promedio y separar la nota de crédito `-500`, el promedio de los 3 registros de venta válidos (`250, 300, 0`) es `550 / 3 = 183.33` — una diferencia de más de 3×.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identifica la regla de filtro para totales municipales en ITER"
+  pista="Recuerda qué valor tiene LOC en los totales y qué valor tiene MUN en la fila estatal."
+  solucion="Debes filtrar: ENTIDAD === '01' AND MUN !== '000' AND LOC === '0000'. Eso excluye tanto la fila estatal (MUN='000') como todas las localidades individuales (LOC != '0000') y deja exactamente una fila por municipio."
+>
+  Escribe la condición lógica exacta sobre los campos de texto `ENTIDAD`, `MUN` y `LOC` para extraer únicamente los totales municipales de Aguascalientes (`"01"`) del archivo ITER del INEGI.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distingue valor cero de valor ausente"
+  pista="Piensa cómo afecta cada uno al denominador de un promedio."
+  solucion="Con `null` excluido del denominador: (100 + 200 + 0) / 3 = 100. Si conviertes `null` en `0` e incluyes la fila en el promedio: (100 + 200 + 0 + 0) / 4 = 75. Inventar ceros distorsiona el promedio en -25 %."
+>
+  Una columna de ventas diarias de 4 sucursales tiene `[100, 200, 0, null]`, donde `0` significa que la sucursal abrió pero no vendió y `null` significa que falló el envío del reporte. Calcula el promedio correcto frente al promedio erróneo si reemplazas `null` por `0`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Preserva ceros iniciales en claves geográficas y códigos postales"
+  pista="Explica por qué los identificadores no son cantidades aritméticas y cómo importarlos."
+  solucion="Un código postal ('01000') o clave municipal ('01001') es un identificador categórico, nunca una cantidad que se sume o promedie. Debe declararse explícitamente como texto (`string`/`VARCHAR`) al importar el CSV; si ya llegó truncado a 4 dígitos desde Excel, se normaliza con relleno a la izquierda (`padStart(5, '0')`) validando que pertenezca al catálogo oficial."
+>
+  Al abrir un CSV en una hoja de cálculo, la clave municipal `"01001"` se guardó como `1001` y falló el `JOIN` contra el catálogo oficial. ¿Por qué ocurrió esto y cómo lo previenes de forma definitiva?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Auditoría de conciliación con 11 municipios"
+  pista="Compara la suma de tus filas municipales contra la fila de control estatal y verifica tanto conteo de filas como suma."
+  solucion="Controles mínimos automatizados: 1) Conteo exacto de claves únicas === 11. 2) Ninguna clave duplicada (`new Set(claves).size === claves.length`). 3) Ningún valor `NaN` o negativo en `POBTOT` y `TVIVHAB`. 4) `sum(POBTOT municipal) === POBTOT estatal (1,425,607)`. Si cualquiera falla, se detiene la publicación antes de sobrescribir el JSON."
+>
+  Escribe una lista de **4 pruebas automáticas de conciliación** que ejecutarías antes de publicar el JSON municipal de Aguascalientes para garantizar que no faltó ningún municipio, no hay duplicados y las sumas cuadran con el INEGI.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** ejecutar un perfilado real y una prueba de conciliación en Node.js sobre los datos censales de Aguascalientes guardados en este repositorio.
+
+1. Localiza el archivo de datos censales de FO19 en `src/` (por ejemplo `src/componentes/interactivos/tablero-fo19/` o `src/lib/fo19.test.ts`).
+2. Corre `npx vitest run src/lib/fo19.test.ts` para ver las validaciones de datos existentes.
+3. En `node`, verifica el Ejemplo 2: calcula el promedio erróneo `(250+300+0+0+250-500)/6` frente al limpio `(250+300+0)/3` y comprueba cómo `"1001".padStart(5, '0')` restaura la clave `"01001"`.
+
+**Cómo comprobar tu resultado:** `fo19.test.ts` debe pasar `3 tests` en verde, y en Node debes obtener `50` (sucio) frente a `183.333...` (limpio) y `"01001"` tras `padStart(5, '0')`.
+
 Abre el diccionario y busca `POBTOT` y `TVIVHAB`. Escribe su unidad de medida y cómo marcarías un dato faltante en un reporte. Luego explica por qué una fila de localidad y un total municipal pueden coexistir sin ser duplicados.
 
 
@@ -64,6 +161,26 @@ Abre el diccionario y busca `POBTOT` y `TVIVHAB`. Escribe su unidad de medida y 
 <Pregunta opciones={["Nombre del municipio","Clave de entidad más clave de municipio, como texto","Población total"]} correcta={1}
           explicacion={["Puede repetirse o cambiar de escritura.","Identifica el municipio sin perder ceros iniciales.","Dos municipios pueden tener el mismo conteo."]}>
   ¿Qué campo puede funcionar como clave municipal?
+</Pregunta>
+
+<Pregunta opciones={["Se cuenta cada habitante varias veces al mezclar filas de localidad, municipio y estado","El archivo CSV se borra automáticamente","El resultado siempre da cero"]} correcta={0}
+          explicacion={["Correcto: mezclar niveles distintos de granularidad produce doble o triple conteo.","Sumar filas no borra el archivo original.","Al contrario, la suma se infla artificialmente."]}>
+  ¿Qué error ocurre si sumas la columna `POBTOT` sobre todas las filas del archivo ITER sin filtrar primero la granularidad?
+</Pregunta>
+
+<Pregunta opciones={["Importar la columna como texto (string) y validar longitud de 5 caracteres","Convertirla a número flotante de 64 bits","Eliminar los ceros a propósito para ahorrar espacio"]} correcta={0}
+          explicacion={["Correcto: las claves geográficas y códigos postales son identificadores categóricos y deben tratarse como texto para no perder ceros iniciales.","Un flotante destruye ceros iniciales y puede introducir redondeo.","Quitar ceros rompe las uniones (JOIN) con catálogos oficiales."]}>
+  ¿Cuál es la forma segura de importar claves como `"01001"` o códigos postales desde un CSV?
+</Pregunta>
+
+<Pregunta opciones={["El promedio baja artificialmente de 100 a 75 porque se agrega un cero ficticio al denominador","El promedio no cambia en absoluto","Se corrige automáticamente la falla de envío"]} correcta={0}
+          explicacion={["Correcto: (100+200+0)/3 = 100, mientras (100+200+0+0)/4 = 75; tratar ausentes como cero sesga los resultados.","Incluir un cero adicional sí altera el denominador y el resultado.","Rellenar con cero oculta el fallo en vez de documentarlo."]}>
+  Una serie de ventas tiene `[100, 200, 0, null]`. ¿Qué sucede si sustituyes `null` por `0` antes de calcular el promedio?
+</Pregunta>
+
+<Pregunta opciones={["Que la suma de las 11 filas municipales coincida exactamente con la fila de control estatal (1,425,607)","Que el archivo tenga al menos una coma por línea","Que los nombres estén en mayúsculas"]} correcta={0}
+          explicacion={["Correcto: la conciliación contra el total oficial comprueba que no se perdieron ni duplicaron municipios.","Tener comas no garantiza integridad numérica ni cobertura.","Las mayúsculas son formato cosmético, no conciliación de totales."]}>
+  ¿Qué verificación de conciliación confirma que tu extracción municipal de Aguascalientes no perdió ni duplicó registros?
 </Pregunta>
 
 ## Tarjetas de repaso

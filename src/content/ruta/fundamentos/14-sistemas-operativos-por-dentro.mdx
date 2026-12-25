@@ -2,7 +2,7 @@
 titulo: Sistemas operativos por dentro
 ruta: fundamentos
 orden: 14
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -14,6 +14,7 @@ fuentes:
     autor: MIT CSAIL
     url: https://missing.csail.mit.edu/
 ---
+
 
 Cuando abres tu navegador, un editor de código y un servidor local al mismo tiempo en una computadora con pocos núcleos, parece que todo corre en paralelo sin chocarse ni leer la memoria del vecino. Esa ilusión controlada es el trabajo del **sistema operativo** (SO).
 
@@ -35,6 +36,109 @@ Ningún programa moderno escribe directamente en direcciones físicas de RAM. El
 ## Sistema de archivos y descriptores
 
 En sistemas tipo Unix/Linux, «todo es un archivo»: archivos regulares, directorios, tuberías y sockets se manipulan mediante **descriptores de archivo** (`0` entrada estándar, `1` salida estándar, `2` error estándar). Cada archivo en disco tiene un **inodo** que guarda metadatos (dueño, permisos, tamaño, bloques en disco), mientras que el directorio solo asocia nombres con números de inodo.
+
+## Por qué el núcleo separa privilegios y qué errores ocurren en concurrencia
+
+Sin la separación entre **modo usuario** y **modo núcleo**, cualquier fallo en una pestaña del navegador podría sobrescribir la memoria de tu banco o apagar el disco. Las llamadas al sistema (*syscalls*) actúan como una aduana estricta: el programa pide un servicio y el núcleo valida permisos antes de tocar el hardware.
+
+Errores frecuentes al trabajar con procesos, hilos y archivos:
+
+- **Suponer que `contador += 1` es atómico:** en código máquina son tres instrucciones separadas (*leer*, *sumar*, *escribir*); si el planificador interrumpe el hilo en medio, otro hilo puede leer el valor viejo y se pierde una actualización.
+- **Bloquear dos recursos en orden opuesto (*deadlock*):** si el hilo A toma el candado `M1` y espera `M2`, mientras el hilo B toma `M2` y espera `M1`, ambos quedan congelados para siempre.
+- **Confundir borrar un nombre con borrar el inodo:** `rm` reduce en `1` el contador de enlaces duros (*hard links*) del inodo; los bloques del disco solo se liberan cuando el contador llega a `0` **y** ningún proceso mantiene abierto ese archivo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Traducción de dirección virtual a dirección física con paginación
+
+Supón páginas de **`4 KiB` (`4096 = 2¹²` bytes)** y una tabla de páginas donde la página virtual (`VPN`) `3` apunta al marco físico (`PFN`) `7`. Queremos traducir la dirección virtual `0x34A2` (decimal `13 474`):
+
+1. **Separar página y desplazamiento (*offset*):**
+   - `VPN = 13 474 // 4096 = 3` (en hexadecimal, el dígito alto `0x3`).
+   - `offset = 13 474 % 4096 = 1186` (en hexadecimal, los 12 bits bajos `0x4A2`).
+2. **Consultar la tabla de páginas:** `VPN 3 → PFN 7`.
+3. **Construir la dirección física:** `7 × 4096 + 1186 = 28 672 + 1186 = 29 858` (en hexadecimal **`0x74A2`**).
+
+Nota cómo el *offset* (`0x4A2`) nunca cambia: la MMU solo sustituye el número de página virtual por el marco físico.
+
+### Ejemplo 2: Cómo una condición de carrera pierde una actualización
+
+Dos hilos ejecutan `saldo = saldo + 1` cuando `saldo` vale `10`:
+
+1. Hilo A lee `saldo` (`10`) en su registro local.
+2. El planificador cambia de contexto al Hilo B antes de que A escriba.
+3. Hilo B lee `saldo` (`10`), suma `1` y escribe `11`.
+4. Vuelve Hilo A, suma `1` a su copia vieja (`10`) y escribe `11`.
+
+Se ejecutaron dos incrementos, pero el resultado final es **`11`** en lugar de `12`. Rodeando la lectura-modificación-escritura con un **`mutex`** (sección crítica), el Hilo B espera a que A termine y el resultado es siempre `12`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Cantidad de páginas en un espacio virtual"
+  pista="Divide el tamaño total del espacio virtual en bytes entre el tamaño de cada página (4096 bytes)."
+>
+  Si un sistema didáctico usa direcciones virtuales de `16 bits` (`65 536` bytes = `64 KiB`) y páginas de `4 KiB` (`4096` bytes), ¿cuántas páginas virtuales distintas caben en su tabla de páginas?
+<div slot="solucion">
+
+- `65 536 / 4096 = 16` páginas virtuales (numeradas de `0` a `15`).
+- En bits: `16 bits totales - 12 bits de offset = 4 bits` para el número de página (`2⁴ = 16`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Traducir una dirección virtual en decimal"
+  pista="Usa división entera (// 4096) para hallar el VPN y residuo (% 4096) para el offset."
+>
+  Con páginas de `4096` bytes, la tabla de páginas de un proceso mapea `VPN 2 → PFN 5`. Traduce la dirección virtual decimal `10 000` a su dirección física decimal.
+<div slot="solucion">
+
+1. `VPN = 10 000 // 4096 = 2`.
+2. `offset = 10 000 % 4096 = 1808` (comprobación: `2 × 4096 + 1808 = 8192 + 1808 = 10 000`).
+3. Consultamos tabla: `VPN 2 → PFN 5`.
+4. Dirección física: `5 × 4096 + 1808 = 20 480 + 1808 = 22 288`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Enlace duro frente a enlace simbólico al borrar el original"
+  pista="Un enlace duro apunta directo al mismo inodo; un enlace simbólico apunta a la ruta de texto."
+>
+  Creas `notas.txt`, luego un enlace duro `ln notas.txt copia_dura.txt` y un enlace simbólico `ln -s notas.txt acceso.txt`. Si después ejecutas `rm notas.txt`, ¿qué pasa al leer `copia_dura.txt` y qué pasa al leer `acceso.txt`?
+<div slot="solucion">
+
+- **`copia_dura.txt` sigue funcionando y conserva el contenido:** apunta al mismo número de inodo, cuyo contador de enlaces bajó de `2` a `1`.
+- **`acceso.txt` queda roto (*dangling symlink*):** al abrirlo busca el nombre `notas.txt`, que ya no existe en el directorio.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Prevenir un interbloqueo (deadlock) entre dos hilos"
+  pista="Si todos los hilos adquieren los candados siempre en el mismo orden global, nunca se forma un ciclo de espera."
+>
+  El Hilo A hace `lock(M1); lock(M2); ...` y el Hilo B hace `lock(M2); lock(M1); ...`. Explica cómo puede ocurrir un interbloqueo y cómo corregirlo sin eliminar ninguno de los dos candados.
+<div slot="solucion">
+
+- **Cómo ocurre el interbloqueo:** A adquiere `M1`, el planificador cambia a B, B adquiere `M2`; luego A espera indefinidamente `M2` y B espera indefinidamente `M1` (espera circular).
+- **Corrección:** imponer un **orden global de adquisición** (por ejemplo, siempre adquirir primero `M1` y después `M2` en ambos hilos). Así, si A ya tiene `M1`, B espera por `M1` antes de tomar `M2` y el ciclo es imposible.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 min)
+
+1. En tu terminal Linux/WSL o macOS, crea una carpeta temporal y dentro un archivo `prueba.txt` con una línea de texto.
+2. Ejecuta `ln prueba.txt duro.txt`, `ln -s prueba.txt simbolico.txt` y luego `ls -li` para comparar la primera columna (el número de **inodo**): verifica que `prueba.txt` y `duro.txt` comparten exactamente el mismo inodo y contador `2`.
+3. Borra `prueba.txt` con `rm prueba.txt`, intenta `cat duro.txt` y `cat simbolico.txt`, y observa la diferencia.
+4. Ejecuta `ps -e` (o `Get-Process` en PowerShell) para inspeccionar PIDs activos en tu sistema.
+5. **Criterio de comprobación:** `duro.txt` imprime el texto original tras borrar `prueba.txt`, mientras `simbolico.txt` reporta que el archivo no existe.
 
 <Video youtube="26QPDBe-NB8" inicio="0:00" fin="13:35" titulo="Operating Systems: Crash Course Computer Science #18" canal="CrashCourse (inglés)" />
 
@@ -86,6 +190,70 @@ En sistemas tipo Unix/Linux, «todo es un archivo»: archivos regulares, directo
   ]}
 >
   ¿Qué es una condición de carrera en programación concurrente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '22 288, porque el desplazamiento 1808 se conserva y la página virtual 2 pasa al marco físico 5.',
+    '12 288, porque la MMU suma directamente el número de marco físico al valor de la dirección virtual.',
+    '20 480, porque el desplazamiento se descarta al cambiar de espacio virtual a espacio físico.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 10 000 = 2 × 4096 + 1808; al mapear VPN 2 a PFN 5 se obtiene 5 × 4096 + 1808 = 22 288.',
+    'La traducción reemplaza los bits de página (VPN por PFN), no suma el marco como desplazamiento.',
+    'El desplazamiento dentro de la página es indispensable para localizar el byte exacto.',
+  ]}
+>
+  Con páginas de `4096` bytes y el mapeo `VPN 2 → PFN 5`, ¿qué dirección física corresponde a la dirección virtual `10 000`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Aumentar el número de núcleos del procesador para que nunca ocurran cambios de contexto.',
+    'Eliminar todos los candados del programa para que ambos hilos escriban simultáneamente sin esperar.',
+    'Imponer un orden global consistente para adquirir los candados en todos los hilos del programa.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Más núcleos aumentan el paralelismo real y pueden hacer que el deadlock ocurra incluso más rápido.',
+    'Quitar los candados elimina el deadlock pero introduce condiciones de carrera y corrupción de datos.',
+    'Correcto: si todos los hilos adquieren M1 antes que M2, se rompe la condición de espera circular.',
+  ]}
+>
+  Dos hilos necesitan adquirir los candados `M1` y `M2` al mismo tiempo. ¿Qué medida evita que puedan caer en un interbloqueo (*deadlock*)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'duro.txt sigue siendo legible porque apunta al mismo inodo, cuyo contador de enlaces bajó a 1.',
+    'duro.txt queda vacío de inmediato porque los datos del archivo vivían dentro del nombre original.',
+    'Ambos archivos siguen funcionando igual porque el enlace simbólico copia el contenido al crearse.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el archivo en disco sobrevive mientras el contador de enlaces duros del inodo sea mayor que cero.',
+    'El nombre en el directorio solo apunta al inodo; los bloques de datos no se borran hasta que el contador llega a 0.',
+    'Un enlace simbólico no copia datos; solo guarda una ruta de texto que se rompe al borrar el destino.',
+  ]}
+>
+  Creaste un enlace duro (`duro.txt`) y uno simbólico (`simbolico.txt`) hacia `prueba.txt`, y luego borraste `prueba.txt`. ¿Qué sucede?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque el procesador rechaza cualquier suma entera si no tiene permiso explícito del administrador.',
+    'Porque una operación de suma en memoria siempre tarda más de un segundo en ejecutarse.',
+    'Porque leer, incrementar y escribir son pasos separados entre los que otro hilo puede intercalarse.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Incrementar una variable en memoria de usuario no requiere permisos de administrador ni syscalls.',
+    'La operación tarda nanosegundos; el problema es el entrelazado concurrente, no la duración.',
+    'Correcto: sin atomicidad o mutex, dos hilos pueden leer el mismo valor inicial y sobrescribir el avance del otro.',
+  ]}
+>
+  ¿Por qué `contador = contador + 1` ejecutado desde dos hilos sobre una variable compartida puede perder incrementos?
 </Pregunta>
 
 ## Tarjetas para repasar

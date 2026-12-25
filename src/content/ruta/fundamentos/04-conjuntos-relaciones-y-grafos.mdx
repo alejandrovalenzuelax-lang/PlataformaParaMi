@@ -2,7 +2,7 @@
 titulo: "Conjuntos, relaciones y grafos para modelar problemas"
 ruta: fundamentos
 orden: 4
-duracion_min: 25
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -69,6 +69,107 @@ seriacion = {
   Un ciclo en un grafo de dependencias (A depende de B y B depende de A) provoca bloqueos imposibles de resolver tanto en gestores de paquetes como en planes de estudio o colas de tareas.
 </Cuidado>
 
+## Lista de adyacencia frente a matriz de adyacencia y grados de un grafo
+
+En la lección 3 trabajaste con cuantificadores sobre colecciones; ahora modelas conexiones entre elementos. Al representar un grafo `G = (V, E)` en memoria debes elegir entre dos estructuras según su densidad:
+- **Lista de adyacencia:** guarda para cada nodo solo sus vecinos reales. Ocupa `O(|V| + |E|)` de memoria y recorre todos los vecinos de `u` en `O(grado(u))`. Ideal para grafos **dispersos** (redes sociales, calles, enlaces web, seriación de materias).
+- **Matriz de adyacencia:** tabla booleana de `|V| × |V|` donde `M[i][j] = 1` si existe arista de `i` a `j`. Comprueba si dos nodos están conectados en `O(1)`, pero ocupa `O(|V|²)` de memoria (para `100,000` nodos serían `10^10` celdas, inviable).
+
+En un grafo dirigido, cada nodo tiene un **grado de entrada (*in-degree*)** (cuántas flechas llegan a él = cuántos prerrequisitos tiene) y un **grado de salida (*out-degree*)** (cuántas flechas salen = cuántas materias desbloquea). En un grafo no dirigido, la suma de los grados de todos los vértices siempre es igual al **doble del número de aristas** (`∑ grado(v) = 2|E|`, lema del apretón de manos).
+
+### Principio de inclusión-exclusión en conjuntos
+
+Cuando cuentas elementos en la unión de dos conjuntos que se solapan, nunca sumes `|A| + |B|` directamente porque contarías dos veces la intersección:
+
+`|A ∪ B| = |A| + |B| - |A ∩ B|`
+
+Además existe la **diferencia simétrica** (`A ^ B` en Python): elementos que están en `A` o en `B`, pero **no** en ambos (útil para detectar exactamente qué cambió entre dos listas de archivos).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: principio de inclusión-exclusión en una encuesta de tecnologías
+
+En un grupo de `40` estudiantes: `26` usan Python (`|P| = 26`), `18` usan SQL (`|S| = 18`) y `10` usan ambos (`|P ∩ S| = 10`). ¿Cuántos usan al menos uno y cuántos no usan ninguno?
+
+1. **Al menos uno (`|P ∪ S|`):** `26 + 18 - 10 = 34` estudiantes.
+2. **Solo Python (`|P \ S|`):** `26 - 10 = 16` estudiantes.
+3. **Solo SQL (`|S \ P|`):** `18 - 10 = 8` estudiantes.
+4. **Ninguno de los dos:** `40 - 34 = 6` estudiantes.
+5. **Verificación:** `16 + 10 + 8 + 6 = 40`. Cuadra exacto.
+
+### Ejemplo 2: obtener un orden válido de tareas en un DAG (algoritmo de Kahn)
+
+Dado el grafo de dependencias `P-01 → P-02`, `P-01 → P-07`, `P-02 → P-03`, `P-07 → P-08`:
+
+1. **Calculamos grados de entrada:** `P-01: 0`, `P-02: 1`, `P-07: 1`, `P-03: 1`, `P-08: 1`.
+2. **Empezamos por los nodos con grado de entrada `0`:** cola = `[P-01]`.
+3. **Extraemos `P-01`** y restamos `1` al grado de entrada de sus vecinos (`P-02` y `P-07` pasan a `0`) → cola = `[P-02, P-07]`.
+4. **Extraemos `P-02`** (`P-03` pasa a `0`), luego **`P-07`** (`P-08` pasa a `0`), luego **`P-03`** y **`P-08`**.
+5. **Orden topológico válido:** `P-01, P-02, P-07, P-03, P-08`. Si al terminar quedaron nodos sin extraer, el grafo tenía un **ciclo**.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Aplica inclusión-exclusión y diferencia simétrica"
+  pista="Usa |A ∪ B| = |A| + |B| - |A ∩ B| y recuerda que la diferencia simétrica excluye la intersección."
+>
+  Sean `A = {1, 2, 3, 4}` y `B = {3, 4, 5, 6}`. Calcula: a) `A | B`, b) `A & B`, c) `A - B`, d) `A ^ B` (diferencia simétrica) y verifica `|A ∪ B| = |A| + |B| - |A ∩ B|`.
+  <div slot="solucion">
+
+- a) `A | B = {1, 2, 3, 4, 5, 6}` (cardinalidad 6)
+- b) `A & B = {3, 4}` (cardinalidad 2)
+- c) `A - B = {1, 2}`
+- d) `A ^ B = {1, 2, 5, 6}`
+- Verificación: `4 + 4 - 2 = 6`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Comprueba si una relación es de equivalencia"
+  pista="Verifica las 3 propiedades: reflexiva (aRa), simétrica (aRb ⇒ bRa) y transitiva (aRb y bRc ⇒ aRc)."
+  solucion="La relación 'a ≤ b' en enteros es reflexiva (a ≤ a) y transitiva (si a ≤ b y b ≤ c, entonces a ≤ c), pero NO es simétrica (2 ≤ 5 es cierto, pero 5 ≤ 2 es falso). Es una relación de orden parcial, no de equivalencia."
+>
+  En los números enteros, analiza la relación `a ≤ b`. ¿Es una relación de equivalencia? Indica qué propiedades cumple y cuál falla con un contraejemplo.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Usa el lema del apretón de manos para detectar un grafo imposible"
+  pista="En todo grafo no dirigido, la suma de los grados de todos los vértices es igual a 2|E| (siempre un número par)."
+>
+  Alguien afirma haber dibujado una red no dirigida de 5 servidores donde cada servidor tiene exactamente 3 conexiones directas con otros. ¿Es posible construir esa red?
+  <div slot="solucion">
+
+**No es posible.** La suma de grados sería `5 × 3 = 15`, que es un número impar. Por el lema del apretón de manos (`∑ grado(v) = 2|E|`), la suma de grados de cualquier grafo no dirigido debe ser siempre par (el número de vértices con grado impar siempre es par).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Detecta un ciclo en un grafo de dependencias usando grados de entrada"
+  pista="Aplica el algoritmo de Kahn del Ejemplo 2: si ningún nodo tiene grado de entrada 0 (o quedan nodos sin visitar), existe un ciclo."
+>
+  Tienes las dependencias `A → B`, `B → C`, `C → A` y `D → A`. Calcula el grado de entrada de cada nodo, ejecuta el algoritmo de Kahn y explica cómo confirma la existencia de un ciclo.
+  <div slot="solucion">
+
+- Grados de entrada iniciales: `D: 0`, `A: 2` (desde C y D), `B: 1` (desde A), `C: 1` (desde B).
+- Paso 1: solo `D` tiene grado 0; lo extraemos y reducimos `A` a grado 1.
+- Paso 2: quedan `A(1), B(1), C(1)`; ninguno tiene grado 0 y la cola queda vacía tras procesar solo 1 de 4 nodos.
+- Conclusión: como `1 < 4`, el algoritmo demuestra que los nodos restantes forman un ciclo (`A → B → C → A`).
+
+</div>
+</Ejercicio>
+
+## Videos de apoyo
+
+<Video youtube="09_LlHjoEiY" inicio="0:00" fin="14:00" titulo="Algorithms Course - Graph Theory Tutorial from a Google Engineer" canal="freeCodeCamp.org (inglés)" />
+
+<Video youtube="tWVWeAqZ0WU" inicio="0:00" fin="12:00" titulo="Graph Algorithms for Technical Interviews" canal="freeCodeCamp.org (inglés)" />
+
 ## Ejercicio práctico en Python
 
 Ejecuta este script en Python para practicar operaciones de conjuntos y recorrer vecinos en un grafo de seriación:
@@ -133,6 +234,70 @@ for origen, destinos in grafo.items():
   ]}
 >
   ¿Cómo se implementa normalmente una lista de adyacencia en Python?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '44 estudiantes en total.',
+    '34 estudiantes en total.',
+    '16 estudiantes en total.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Sumar 26 + 18 cuenta dos veces a los 10 que usan ambas herramientas.',
+    'Correcto: por inclusión-exclusión, |P ∪ S| = 26 + 18 - 10 = 34.',
+    '16 corresponde únicamente a quienes usan Python y no SQL.',
+  ]}
+>
+  Si 26 estudiantes usan Python, 18 usan SQL y 10 usan ambos, ¿cuántos usan al menos una de las dos herramientas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque una matriz de adyacencia de 100,000 nodos requeriría 10,000 millones de celdas (O(V²)), desperdiciando memoria.',
+    'Porque las matrices de adyacencia solo sirven para grafos con menos de diez aristas en total.',
+    'Porque Python no permite guardar listas anidadas dentro de otras listas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en grafos dispersos, la lista de adyacencia usa O(V + E) en lugar de O(V²).',
+    'Las matrices funcionan bien en grafos densos pequeños, no por un tope de diez aristas.',
+    'Python permite matrices con listas anidadas o arreglos de NumPy sin problema.',
+  ]}
+>
+  ¿Por qué se prefiere una **lista de adyacencia** frente a una **matriz de adyacencia** para representar una red de 100,000 usuarios con ~50 conexiones promedio cada uno?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el grafo contiene únicamente árboles desconectados sin ninguna arista.',
+    'Que todos los nodos estaban ordenados alfabéticamente desde el inicio.',
+    'Que los nodos restantes sin visitar contienen al menos un ciclo de dependencias.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Un bosque de árboles sin ciclos siempre tiene nodos con grado de entrada 0 y termina visitando todos los vértices.',
+    'El orden alfabético no impide encontrar un orden topológico.',
+    'Correcto: si la cola de nodos con grado de entrada 0 se vacía antes de procesar |V| nodos, hay una dependencia circular.',
+  ]}
+>
+  Al ejecutar ordenamiento topológico (algoritmo de Kahn) sobre un grafo de 6 tareas, el algoritmo se detiene tras procesar solo 2 tareas. ¿Qué demuestra esto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Sí, porque 5 servidores pueden repartirse 15 conexiones totales sin problema.',
+    'No, porque la suma de grados (15) es impar y en todo grafo no dirigido debe ser par (2|E|).',
+    'Solo si el grafo se guarda usando una matriz de adyacencia en lugar de una lista.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Cada conexión suma 2 al total de grados (1 en cada extremo), así que 15 es imposible.',
+    'Correcto: el lema del apretón de manos exige que la suma de grados sea par.',
+    'La representación en memoria no cambia las propiedades matemáticas del grafo.',
+  ]}
+>
+  ¿Es posible construir un grafo no dirigido con 5 nodos donde cada nodo tenga exactamente grado 3?
 </Pregunta>
 
 ## Tarjetas de repaso

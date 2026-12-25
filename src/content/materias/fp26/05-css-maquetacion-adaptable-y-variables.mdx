@@ -2,7 +2,7 @@
 titulo: "CSS: maquetación adaptable, Flexbox, Grid y variables"
 materia: FP26
 orden: 5
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -37,6 +37,13 @@ En la lección 3 aprendiste a calcular el tamaño de una caja individual. El sig
 
 Esa sola declaración coloca una columna en celular y dos o tres columnas en pantallas más anchas automáticamente.
 
+### Ejes de Flexbox y cómo evitar que un texto largo rompa el diseño
+
+En Flexbox siempre hay dos ejes: el **eje principal** (`flex-direction: row` por defecto, horizontal) y el **eje cruzado** (vertical). `justify-content` distribuye sobre el eje principal; `align-items` alinea sobre el eje cruzado. Si cambias `flex-direction: column`, los ejes se intercambian: `justify-content` pasa a ser vertical y `align-items` horizontal.
+
+Un detalle decisivo en pantallas de `320 px` a `375 px`:
+- `repeat(auto-fit, minmax(240px, 1fr))` funciona muy bien cuando el contenedor mide al menos `240 px`, pero si pones `minmax(340px, 1fr)`, en un celular de `320 px` **sí habrá desbordamiento**. El truco seguro es envolver el mínimo con `min()`: `repeat(auto-fit, minmax(min(100%, 16rem), 1fr))`. Así nunca rebasa `100%` del contenedor.
+
 ## Enfoque móvil primero (*mobile-first*) y *media queries*
 
 En lugar de diseñar primero para monitor grande y luego «apretar» todo con `max-width`, empieza con el diseño base de una columna para `320 px` y agrega complejidad solo cuando sobra espacio con `min-width`:
@@ -54,9 +61,22 @@ En lugar de diseñar primero para monitor grande y luego «apretar» todo con `m
 }
 ```
 
+Usar `rem` en los puntos de corte (`48rem` = `768 px` a fuente normal) tiene una ventaja oculta: si Howard sube el tamaño de letra a **Muy grande (125 %)**, `48rem` pasa a `960 px`, evitando que dos columnas queden apretadas cuando el texto es grande.
+
 ## Variables CSS (`--custom-properties`)
 
 Las propiedades personalizadas se declaran con doble guion (normalmente en `:root`) y se leen con `var(--nombre)`. Su gran ventaja frente a constantes estáticas es que **respetan la cascada en tiempo real**: basta cambiar sus valores dentro de `:root[data-tema="oscuro"]` para activar el modo oscuro en todo el sitio (exactamente como hace `src/estilos/tokens.css` en esta plataforma).
+
+También permiten adaptar la interfaz a las preferencias del sistema sin JavaScript adicional:
+- `@media (prefers-color-scheme: dark)` para detectar tema oscuro.
+- `@media (prefers-reduced-motion: reduce)` para bajar las duraciones de transición (`--duracion-rapida: 0.01ms`) y desactivar desplazamientos.
+- `@media (hover: hover) and (pointer: fine)` para aplicar efectos `:hover` solo en dispositivos con ratón, evitando estados «pegados» al tocar una tarjeta en Android.
+
+### Errores comunes en maquetación adaptable
+
+1. **Olvidar `flex-wrap: wrap` en barras de botones o chips:** a `1280 px` caben en una línea, pero a `360 px` con letra grande empujan el borde derecho fuera de la pantalla.
+2. **Usar `100vw` en lugar de `100%`:** en Windows y Linux la barra de desplazamiento vertical mide ~15 px y está incluida dentro de `100vw`, provocando un scroll horizontal fantasma de 15 px. Usa `width: 100%`.
+3. **Hardcodear colores en componentes en lugar de usar tokens:** cuando activas modo oscuro, el texto queda oscuro sobre fondo oscuro y falla el contraste AA (`4.5:1`).
 
 <Clave>
   Usa Flexbox cuando el contenido fluye en una sola línea (fila o columna) y CSS Grid cuando necesitas alinear filas y columnas a la vez. Combina ambos dentro del mismo diseño.
@@ -65,6 +85,169 @@ Las propiedades personalizadas se declaran con doble guion (normalmente en `:roo
 <Cuidado>
   Evita fijar `height` rígidos en tarjetas con texto: si el usuario aumenta el tamaño de letra del navegador o traduce la página, el texto se desbordará por fuera del contenedor. Usa `min-height` y `padding`.
 </Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): barra de navegación adaptable de celular a escritorio
+
+```css
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+```
+
+**Por qué funciona de `320 px` a `1280 px`:**
+1. `flex-wrap: wrap` permite que los enlaces bajen a una segunda fila limpia si no caben junto a la marca en pantallas angostas o con letra grande.
+2. `gap: 0.5rem` mantiene separación uniforme en ambas direcciones sin tener que quitar márgenes al último elemento.
+3. Todos los colores salen de `var(--color-*)`, así que el modo oscuro funciona automáticamente.
+
+### Ejemplo 2 (intermedio): página de lección con columna de lectura de `68ch` e índice lateral fijo
+
+```css
+.rejilla-leccion {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.columna-lectura {
+  min-width: 0;
+  max-width: 68ch;
+}
+
+@media (min-width: 64rem) {
+  .rejilla-leccion {
+    grid-template-columns: minmax(0, 68ch) 16.5rem;
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .indice-lateral {
+    position: sticky;
+    top: 5rem;
+  }
+}
+```
+
+**Cómo se comporta paso a paso:**
+1. En celular (`< 64rem`), `.rejilla-leccion` es una sola columna vertical.
+2. En escritorio (`>= 64rem`), la columna principal mide exactamente `minmax(0, 68ch)` — nunca encoge más de lo necesario ni estira los renglones a 120 caracteres incómodos — y la columna derecha ocupa `16.5rem` adicionales para el índice.
+3. `align-items: start` es obligatorio para que `position: sticky` funcione dentro de CSS Grid (si el hijo se estira a toda la altura de la fila por `stretch`, no tiene espacio para deslizarse).
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Calcula cuántas columnas caben con auto-fit" pista="Comprueba si 2 o 3 columnas de 240 px + sus gaps de 16 px caben dentro del ancho disponible.">
+  Un contenedor mide `800 px` de ancho útil y usa:
+  ```css
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  ```
+  1. ¿Cuántas columnas se crean en esa pantalla?
+  2. ¿Cuánto mide cada columna exactamente?
+  <div slot="solucion">
+    1. Probamos con 3 columnas: `3 × 240 + 2 × 16 = 720 + 32 = 752 px <= 800 px` (sí caben 3; con 4 serían `960 + 48 = 1008 px > 800 px`). Se crean **3 columnas**.
+    2. Espacio repartible entre columnas: `800 - 32 (dos gaps) = 768 px`. Cada columna `1fr` mide `768 / 3 =` **`256 px`**.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Corrige un desbordamiento en 320 px con minmax()" pista="Envuelve el mínimo con min(100%, ...).">
+  Un catálogo usa `grid-template-columns: repeat(auto-fit, minmax(360px, 1fr))` y en celulares de `320 px` aparece scroll horizontal. Reescribe esa línea para que nunca desborde en pantallas menores a `360 px`.
+  <div slot="solucion">
+    ```css
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22.5rem), 1fr));
+    ```
+    Cuando el contenedor mide `320 px`, `min(100%, 22.5rem)` evalúa a `100%` (`320 px`), eliminando por completo el desbordamiento.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Alinea una fila de encabezado con espacio en el centro" pista="Usa Flexbox con justify-content: space-between y align-items: center, o margin-inline-start: auto en el último bloque.">
+  Tienes tres elementos en un encabezado: el logotipo a la izquierda, 4 enlaces al centro y un botón «Buscar» a la derecha. En celular (`< 48rem`), los enlaces deben bajar a su propia fila. Escribe el CSS móvil primero.
+  <div slot="solucion">
+    ```css
+    .barra {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .barra-links {
+      order: 3;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 48rem) {
+      .barra-links {
+        order: 0;
+        width: auto;
+      }
+    }
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Crea un tema claro y oscuro con variables CSS" pista="Declara los tokens base en :root y sobrescríbelos en :root[data-tema='oscuro'] sin repetir los estilos de .tarjeta.">
+  Escribe el bloque CSS mínimo para que `.tarjeta` cambie automáticamente de fondo claro (`#fafaf8`) y texto (`#1e222a`) a fondo oscuro (`#1c2027`) y texto (`#d9dee6`) cuando `<html>` tiene `data-tema="oscuro"`.
+  <div slot="solucion">
+    ```css
+    :root {
+      --color-superficie: #fafaf8;
+      --color-texto: #1e222a;
+      --color-borde: #d2d6ce;
+    }
+
+    :root[data-tema="oscuro"] {
+      --color-superficie: #1c2027;
+      --color-texto: #d9dee6;
+      --color-borde: #2f3640;
+    }
+
+    .tarjeta {
+      background: var(--color-superficie);
+      color: var(--color-texto);
+      border: 1px solid var(--color-borde);
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+    }
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Por qué position: sticky no se queda fijo dentro de CSS Grid" pista="Revisa el valor por defecto de align-items en un contenedor Grid.">
+  Un desarrollador pone `position: sticky; top: 4rem;` a un `<aside>` dentro de un contenedor `display: grid; grid-template-columns: 1fr 16rem;`, pero al hacer scroll el `<aside>` se mueve igual que la página y nunca se queda fijo. ¿Cuál es la causa y cómo se arregla en una sola línea?
+  <div slot="solucion">
+    En CSS Grid, `align-items` tiene por defecto el valor `stretch`, por lo que el `<aside>` se estira hasta medir exactamente la misma altura que el `<article>` vecino. Como un elemento `sticky` solo se desliza dentro del espacio sobrante de su pista padre, al ocupar el 100 % de la altura no puede quedarse fijo.
+
+    **Arreglo (1 línea):** agregar `align-self: start;` al `<aside>` (o `align-items: start;` al contenedor Grid).
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): construye una galería adaptable con tema oscuro
+
+1. En el `<EditorWeb />` de abajo (o en un proyecto local), crea una página de catálogo con 6 servicios de un negocio ficticio (**Taller Ejemplo B**).
+2. Declara en `:root` tus tokens `--fondo`, `--superficie`, `--texto`, `--acento` y `--borde`, y agrega un bloque `@media (prefers-color-scheme: dark)` con colores suaves de buen contraste.
+3. Maqueta las tarjetas con `display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem;` y alinea el precio + botón dentro de cada tarjeta con Flexbox.
+4. **Cómo comprobar que lo lograste:** cambia el ancho de la ventana de `320 px` a `768 px` y `1280 px` (1 → 2 → 3 columnas sin scroll horizontal) y alterna la simulación de modo oscuro en DevTools (**Rendering → Emulate CSS media feature prefers-color-scheme**).
 
 ## Practica en el editor web
 
@@ -128,6 +311,54 @@ Prueba cambiar `display: flex` por `display: grid` y ajustar `gap` o variables C
   ¿Qué ventaja clave ofrecen las variables CSS (`--color-fondo`, `var(...)`) en un sistema de diseño?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    '2 columnas de 392 px cada una',
+    '3 columnas de 256 px cada una',
+    '4 columnas de 188 px cada una',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Con 800 px disponibles sí caben 3 columnas de al menos 240 px (720 + 32 = 752 px), así que auto-fit crea 3.',
+    'Correcto: (800 - 2×16) / 3 = 768 / 3 = 256 px por columna.',
+    'Cuatro columnas necesitarían al menos 4×240 + 3×16 = 1008 px.',
+  ]}
+>
+  En un contenedor de `800 px` con `grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))` y `gap: 16px`, ¿cuántas columnas se crean y cuánto mide cada una?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque 100vw incluye el ancho de la barra de desplazamiento vertical en escritorio y provoca scroll horizontal',
+    'Porque 100vw solo funciona en etiquetas <img>',
+    'Porque 100vw no es compatible con CSS Grid',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: width: 100% respeta el ancho útil sin la barra de desplazamiento, mientras 100vw suele excederlo por ~15 px.',
+    '100vw funciona en cualquier elemento, pero tiene ese efecto colateral con scrollbars clásicos.',
+    'Funciona en Grid, pero causa desbordamiento horizontal innecesario.',
+  ]}
+>
+  ¿Por qué conviene usar `width: 100%` en lugar de `width: 100vw` en un contenedor de ancho completo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cambiar position: sticky por position: fixed',
+    'Agregar align-self: start al elemento lateral para que no se estire al 100 % de la fila',
+    'Poner overflow: hidden al contenedor padre',
+  ]}
+  correcta={1}
+  explicacion={[
+    'position: fixed lo saca del flujo y puede tapar el pie de página o desalinearse.',
+    'Correcto: en Grid el valor por defecto stretch impide que el elemento sticky tenga recorrido vertical; align-self: start lo resuelve.',
+    'Al contrario: overflow: hidden en un ancestro desactiva position: sticky.',
+  ]}
+>
+  Un índice lateral con `position: sticky; top: 4rem;` dentro de un contenedor `display: grid` no se queda fijo al hacer scroll. ¿Cuál es la corrección adecuada?
+</Pregunta>
+
 ## Tarjetas de repaso
 
 <Tarjetas
@@ -151,6 +382,16 @@ Prueba cambiar `display: flex` por `display: grid` y ajustar `gap` o variables C
       id: 'fp26-05-4',
       frente: '¿Dónde se declaran normalmente los tokens CSS globales?',
       reverso: 'En el selector :root, y se sobrescriben en bloques como :root[data-tema="oscuro"] para cambiar el tema.',
+    },
+    {
+      id: 'fp26-05-5',
+      frente: '¿Por qué conviene escribir minmax(min(100%, 16rem), 1fr) en lugar de minmax(16rem, 1fr)?',
+      reverso: 'Para garantizar que si el contenedor es más angosto que 16rem (por ejemplo en móvil con letra Muy grande), la columna se limite al 100 % sin provocar scroll horizontal.',
+    },
+    {
+      id: 'fp26-05-6',
+      frente: '¿Qué propiedad necesita un hijo de Grid para que position: sticky funcione?',
+      reverso: 'align-self: start (o align-items: start en el contenedor), porque stretch lo estira a toda la altura de la fila.',
     },
   ]}
 />

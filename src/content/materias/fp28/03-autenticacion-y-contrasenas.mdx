@@ -2,7 +2,7 @@
 titulo: "Autenticación, contraseñas y MFA"
 materia: FP28
 orden: 3
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -35,6 +35,101 @@ MFA combina al menos dos factores distintos: algo que **sabes** (contraseña), a
 - **SMS:** mejor que nada, pero vulnerable a suplantación de SIM y a phishing en tiempo real.
 - **App autenticadora (TOTP):** los códigos se generan en local sin depender de la red celular.
 - **Llave de seguridad / Passkey (FIDO2/WebAuthn):** vinculada al dominio real, resistente a phishing.
+
+## Matemáticas de entropía de contraseñas y por qué falla SHA-256 sin lentitud
+
+La fuerza de una contraseña generada al azar se mide en **bits de entropía**: `E = L × log₂(N)`, donde `L` es la longitud y `N` el tamaño del alfabeto. Añadir longitud crece exponencialmente mucho más rápido que forzar símbolos raros en una clave corta.
+
+Del lado del servidor, usar un hash rápido como `SHA-256` para guardar contraseñas es un **error grave**: las GPUs modernas calculan miles de millones de hashes `SHA-256` por segundo. En cambio, **Argon2id** exige tanto tiempo de CPU como megabytes de memoria RAM por cada intento, frenando drásticamente los intentos masivos fuera de línea.
+
+Errores frecuentes en autenticación:
+
+- **Limitar la longitud máxima de contraseñas a 16 o 20 caracteres:** bloquea frases de paso largas y gestores de contraseñas sin ningún beneficio real (las guías NIST SP 800-63B recomiendan permitir al menos 64 caracteres).
+- **Forzar cambios periódicos de contraseña cada 30 o 90 días sin indicio de brecha:** lleva a la gente a usar patrones predecibles (`Verano2026!`, `Otono2026!`). Solo se rota cuando hay sospecha de compromiso.
+- **Usar cookies de sesión sin `HttpOnly`, `Secure` y `SameSite`:** expone el identificador de sesión a scripts o a transporte sin cifrar.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Comparar entropía de una clave corta compleja frente a una frase de paso larga
+
+1. **Clave aleatoria de `8` caracteres** con mayúsculas, minúsculas, dígitos y símbolos (`N ≈ 94`):
+   - `E = 8 × log₂(94) ≈ 8 × 6.555 = 52.4 bits`.
+2. **Frase aleatoria de `16` letras minúsculas** (`N = 26`):
+   - `E = 16 × log₂(26) ≈ 16 × 4.700 = 75.2 bits` (más de **`7 millones de veces`** más combinaciones que la de 8 caracteres complejos, porque `2^(75.2 - 52.4) ≈ 2^22.8`).
+3. **Frase de `4` palabras aleatorias** elegidas de un diccionario de `7776` palabras (Diceware):
+   - `E = 4 × log₂(7776) ≈ 4 × 12.925 = 51.7 bits`; con **`5` palabras** sube a **`64.6 bits`**, y con **`6` palabras** alcanza **`77.5 bits`** siendo fácil de teclear en un teléfono.
+
+### Ejemplo 2: Diseño seguro del almacenamiento de contraseñas y sesiones
+
+1. **Registro:** el servidor genera una sal aleatoria de `16 bytes`, calcula `hash = Argon2id(clave, sal, memoria=64MiB, iteraciones=3)` y guarda el resultado codificado (algoritmo + parámetros + sal + hash).
+2. **Inicio de sesión:** verifica con comparación de tiempo constante y aplica límite de intentos (*rate limiting*).
+3. **Sesión:** emite un identificador aleatorio de al menos `128 bits` en cookie con atributos `HttpOnly; Secure; SameSite=Lax`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular la entropía de un PIN de 6 dígitos"
+  pista="Para dígitos del 0 al 9, N = 10 y log₂(10) ≈ 3.322."
+>
+  Calcula cuántas combinaciones posibles y cuántos bits aproximados de entropía tiene un PIN aleatorio de `6` dígitos (`0–9`). ¿Por qué un PIN de 6 dígitos solo es aceptable cuando el sistema bloquea tras pocos intentos fallidos?
+<div slot="solucion">
+
+- **Combinaciones:** `10⁶ = 1 000 000`.
+- **Entropía:** `6 × log₂(10) ≈ 6 × 3.322 = 19.93 bits` (~20 bits).
+- Sin límite de intentos (*rate limiting* o bloqueo en el chip del teléfono), `1 000 000` combinaciones se prueban en segundos; por eso un PIN solo sirve protegido por conteo estricto de intentos en el servidor o hardware.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué Argon2id supera a SHA-256 para guardar contraseñas?"
+  pista="Compara velocidad de diseño (rápido vs. lento) y consumo de memoria (RAM)."
+>
+  Un compañero dice: «SHA-256 es criptográficamente seguro, así que voy a guardar `SHA256(sal + clave)` en la base de datos». Explica con precisión técnica por qué eso no es adecuado para contraseñas y qué aporta `Argon2id`.
+<div slot="solucion">
+
+- `SHA-256` está diseñado para ser **ultrarrápido** (ideal para verificar integridad de archivos grandes), lo que permite a GPUs probar miles de millones de contraseñas por segundo si la base se filtra.
+- **`Argon2id`** está diseñado para ser **lento y costoso en memoria RAM** (*memory-hard*), reduciendo drásticamente los intentos por segundo incluso en hardware especializado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Configurar atributos defensivos en una cookie de sesión"
+  pista="Recuerda los tres atributos clave: HttpOnly (bloquea JS), Secure (solo HTTPS) y SameSite (mitiga CSRF)."
+>
+  Explica qué amenaza mitiga cada atributo de esta cabecera: `Set-Cookie: sid=<token>; HttpOnly; Secure; SameSite=Lax; Path=/`.
+<div slot="solucion">
+
+- **`HttpOnly`:** impide que JavaScript del navegador lea la cookie mediante `document.cookie`, mitigando el robo de sesión si existiera un XSS.
+- **`Secure`:** garantiza que el navegador solo envíe la cookie a través de conexiones cifradas **HTTPS**.
+- **`SameSite=Lax`:** evita que sitios externos envíen la cookie en peticiones cruzadas no seguras, mitigando **CSRF**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Elegir longitud de frase de paso con objetivo ≥ 64 bits"
+  pista="Con un diccionario Diceware de 7776 palabras, cada palabra aporta ~12.925 bits."
+>
+  Si cada palabra elegida al azar de una lista de `7776` palabras aporta `12.925` bits de entropía, ¿cuál es el número mínimo de palabras necesarias para superar `64` bits de entropía y cuántos bits alcanza?
+<div slot="solucion">
+
+- Con `4` palabras: `4 × 12.925 = 51.70 bits` (insuficiente).
+- Con **`5` palabras:** `5 × 12.925 = 64.62 bits` (supera `64` bits; equivale a más de `2.8 × 10¹⁹` combinaciones posibles).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Revisa tus cuentas más importantes (correo, GitHub, banca, nube) y comprueba dos cosas: (a) que cada una tenga una contraseña **única** gestionada en tu gestor de contraseñas y (b) que tengas **MFA** activo (preferiblemente TOTP o Passkey) con tus códigos de recuperación guardados de forma segura fuera de línea.
+2. En el repositorio de PlataformaParaMi, revisa la lección `src/content/ruta/seguridad/06-autenticacion-y-control-de-acceso.mdx` para conectar esta teoría con el proyecto de la ruta de seguridad.
+3. **Criterio de comprobación:** ninguna de tus cuentas críticas reutiliza contraseña y puedes calcular en segundos los bits de entropía `L × log₂(N)` de cualquier formato de clave.
 
 <Video youtube="inWWhr5tnEA" inicio="0:00" fin="7:00" titulo="What Is Cyber Security | How It Works? | Cyber Security In 7 Minutes" canal="Simplilearn (inglés)" />
 
@@ -86,6 +181,70 @@ MFA combina al menos dos factores distintos: algo que **sabes** (contraseña), a
   ]}
 >
   ¿Qué segundo factor de autenticación ofrece mejor protección que el SMS?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque SHA-256 es demasiado rápido en GPU, mientras Argon2id es intencionalmente lento y exige mucha RAM por intento.',
+    'Porque SHA-256 solo acepta cadenas de máximo ocho caracteres y recorta las contraseñas largas.',
+    'Porque Argon2id cifra la contraseña de forma reversible para poder enviársela por correo al usuario si la olvida.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la resistencia a memoria y el costo configurable de Argon2id frenan intentos masivos si se filtra la base.',
+    'SHA-256 acepta entradas de cualquier longitud; su problema para contraseñas es la velocidad excesiva.',
+    'Argon2id es una función de derivación unidireccional, nunca reversible.',
+  ]}
+>
+  ¿Por qué las guías modernas recomiendan **Argon2id** en lugar de `SHA-256` simple para almacenar contraseñas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Aumentar el tamaño máximo de la cookie de cuatro kilobytes a un megabyte en el navegador.',
+    'Ocultar la cookie de las peticiones HTTPS para que solo viaje por HTTP plano.',
+    'Impedir que el código JavaScript de la página lea la cookie mediante document.cookie.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'HttpOnly no cambia el tamaño máximo permitido de las cookies.',
+    'Al contrario: combinada con Secure, la cookie solo viaja por HTTPS.',
+    'Correcto: HttpOnly reduce el impacto de un posible XSS al impedir leer el token de sesión desde JS.',
+  ]}
+>
+  ¿Qué protección aporta el atributo `HttpOnly` en una cookie de sesión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La frase aleatoria de 16 letras minúsculas (~75.2 bits), porque la longitud aporta mucha más entropía que la complejidad corta (~52.4 bits).',
+    'La clave aleatoria de 8 caracteres complejos (~90 bits), porque incluir un símbolo siempre triplica la entropía.',
+    'Ambas tienen exactamente los mismos bits de entropía porque 16 dividido entre 2 es igual a 8.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 16 × log₂(26) ≈ 75.2 bits supera por más de 22 bits a 8 × log₂(94) ≈ 52.4 bits.',
+    'Añadir símbolos amplía el alfabeto N (logarítmicamente), mientras añadir longitud L multiplica linealmente los bits.',
+    'La entropía depende de L × log₂(N), no de dividir la longitud entre dos.',
+  ]}
+>
+  ¿Cuál tiene mayor entropía criptográfica: una clave aleatoria de `8` caracteres de un alfabeto de `94` símbolos o una cadena aleatoria de `16` letras minúsculas (`26` letras)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Obligar a todos los usuarios a cambiar su contraseña cada 30 días aunque no exista ninguna sospecha de brecha.',
+    'Limitar las contraseñas a un máximo de 12 caracteres para ahorrar espacio en la base de datos.',
+    'Permitir contraseñas largas (64+ caracteres), verificar contra listas de claves filtradas y exigir rotación solo ante indicio de compromiso.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La rotación forzada sin motivo produce contraseñas predecibles con pequeños cambios incrementales.',
+    'Limitar a 12 caracteres impide usar frases de paso fuertes y gestores de contraseñas.',
+    'Correcto: refleja las recomendaciones modernas de NIST SP 800-63B y OWASP.',
+  ]}
+>
+  ¿Qué política de contraseñas sigue las recomendaciones actuales de NIST y OWASP?
 </Pregunta>
 
 ## Tarjetas para repasar

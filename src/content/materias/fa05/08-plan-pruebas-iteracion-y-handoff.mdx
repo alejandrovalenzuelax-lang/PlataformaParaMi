@@ -2,7 +2,7 @@
 titulo: "Plan de pruebas, segunda iteración y entrega a desarrollo (handoff)"
 materia: FA05
 orden: 8
-duracion_min: 25
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -66,6 +66,100 @@ Un diseño listo para programarse (ya sea por otro desarrollador o por ti mismo 
   Entregar a desarrollo un enlace a Figma lleno de pantallas viejas, capas sin nombre («Frame 47 copia 2») y sin estados de error obliga al programador a adivinar el comportamiento. Limpia y etiqueta una página exclusiva llamada `Entrega / Handoff`.
 </Cuidado>
 
+## Cómo comparar v1 contra v2 con métricas objetivas (y el cuestionario SUS)
+
+En la lección 7 construiste un sistema de componentes en alta fidelidad; ahora cierras el ciclo de FA05 midiendo si tu segunda versión (`v2`) realmente resolvió los problemas detectados en `v1`. Además de tasa de éxito, tiempo y errores por tarea, muchos equipos aplican al final de la prueba la escala **SUS (*System Usability Scale*)**, un cuestionario estándar de 10 preguntas (escala 1–5) que entrega una puntuación de `0` a `100` (donde `68` suele considerarse el promedio de referencia de la industria).
+
+Para no engañarte con mejoras imaginarias, registra siempre una tabla comparativa **antes y después** usando exactamente las mismas tareas y el mismo perfil de participantes:
+- **Tasa de éxito sin ayuda:** `(participantes que completaron sin pistas / total) × 100`.
+- **Mediana de tiempo por tarea:** igual que en FO19, la mediana evita que una interrupción aislada distorsione el tiempo típico.
+- **Tasa de errores críticos:** cuántos usuarios cayeron en callejones sin salida o abandonaron.
+
+### Qué revisa el desarrollador al recibir tu *handoff*
+
+Cuando pasas el diseño de FA05 a código en `FP26`, el desarrollador (aunque seas tú mismo una semana después) necesita respuestas sin adivinar:
+- **Semántica HTML y orden de `Tab`:** qué es encabezado (`h1/h2`), qué es botón (`<button>`) y qué es enlace (`<a>`).
+- **Comportamiento al redimensionar:** qué pasa a `320 px`, `768 px` y `1280 px`, y con letra en `125 %`.
+- **Movimiento reducido:** qué animación se desactiva o simplifica cuando `prefers-reduced-motion: reduce` está activo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: tabla comparativa v1 frente a v2 de una prueba con 5 usuarios
+
+Probaron la tarea *«Guardar un apunte en una lección y exportarlo a Markdown»*:
+
+- **Versión v1 (5 usuarios):**
+  - Éxito sin ayuda: `2 / 5 = 40 %`.
+  - Tiempos de los que terminaron (segundos): `95, 110`.
+  - Errores críticos: `3` usuarios no encontraron el botón «Exportar» porque estaba oculto dentro de un ícono sin etiqueta.
+- **Cambios aplicados en v2:** se agregó texto visible «Exportar Markdown» junto al ícono, se subió el contraste del botón a `5.8:1` y se mostró confirmación «Archivo descargado».
+- **Versión v2 (5 usuarios nuevos del mismo perfil):**
+  - Éxito sin ayuda: `5 / 5 = 100 %` (`+60` puntos porcentuales).
+  - Tiempos (segundos): `24, 28, 30, 35, 42` → mediana = **`30 segundos`** (reducción de más de 3× respecto a v1).
+  - Errores críticos: `0`.
+
+### Ejemplo 2: redactar una especificación de *handoff* de un componente interactivo
+
+Para el componente `<Ejercicio>` (pista y solución plegables):
+1. **Tokens:** fondo `--color-superficie`, borde `--color-borde`, insignia de nivel usando `--color-exito-suave` / `--color-seleccion` / `--color-aviso-suave`.
+2. **Semántica y teclado:** `<details>` y `<summary>` nativos operables con `Tab`, `Enter` y `Espacio`, altura mínima de `<summary>` de `2.75 rem` (`44 px`).
+3. **Responsivo:** ancho `min-w-0` para que bloques de código o tablas internas nunca provoquen desplazamiento horizontal a `320 px`.
+4. **Movimiento:** cero animaciones innecesarias; respeta `prefers-reduced-motion` de forma nativa.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcula tasa de éxito y mejora entre v1 y v2"
+  pista="Tasa de éxito = (éxitos / total) × 100. Calcula tanto la diferencia en puntos porcentuales como la reducción de tiempo mediano."
+  solucion="v1: 2 / 5 = 40 % de éxito; mediana de [60, 75, 90, 120, 140] = 90 s. v2: 4 / 5 = 80 % de éxito (+40 puntos porcentuales, el doble de éxito); mediana de [25, 30, 32, 40, 55] = 32 s (reducción de 58 s, es decir, -64.4 % de tiempo)."
+>
+  En una prueba de usabilidad con 5 usuarios: en `v1` completaron la tarea `2` de `5` con tiempos `[60, 75, 90, 120, 140]` s; en `v2` la completaron `4` de `5` con tiempos `[25, 30, 32, 40, 55]` s. Calcula la tasa de éxito y la mediana de tiempo en ambas versiones.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detecta qué falta en un handoff incompleto"
+  pista="Revisa la lista de 5 piezas de handoff: tokens, dos anchos (320 px y escritorio), estados reales, textos reales y notas de comportamiento/teclado."
+  solucion="Faltan 4 de 5 piezas esenciales: 1) Vista móvil (320–375 px) y comportamiento responsivo. 2) Estados reales (vacío, cargando, error y foco de teclado). 3) Tokens de color para modo oscuro y contraste AA. 4) Notas de interacción (orden de Tab, qué pasa al enviar y prefers-reduced-motion)."
+>
+  Un diseñador comparte un enlace con 3 pantallas de escritorio en modo claro llenas de datos ideales y sin notas. Enumera **4 piezas obligatorias** que faltan para considerarlo un *handoff* listo para `FP26`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué usar 5 usuarios nuevos en la ronda v2?"
+  pista="Piensa en el efecto de aprendizaje: si pruebas v2 con las mismas 5 personas de v1, ya saben dónde estaban las trampas."
+  solucion="Si repites con las mismas 5 personas, el efecto de aprendizaje sesga los resultados al alza (ya memorizaron la pantalla y las tareas en v1). Probar v2 con 5 usuarios nuevos del mismo perfil mide si un recién llegado realmente entiende las correcciones sin conocimiento previo."
+>
+  Alguien propone probar `v2` con exactamente los mismos 5 amigos que probaron `v1` la semana pasada para ahorrar tiempo. ¿Por qué eso puede dar un falso positivo de mejora?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Prepara la ficha de cierre del proyecto integrador FA05 → FP26"
+  pista="Conecta los 5 entregables del proyecto integrador con una verificación medible en cada paso."
+  solucion="Lista verificable de 5 hitos: 1) Investigación: 1 Persona + 1 Mapa de Empatía con ≥ 2 citas reales y 1 dolor prioritario. 2) Ideación: 1 pregunta HMW + Crazy 8s + 1 idea ganadora en matriz/RICE. 3) Flujo y baja fidelidad: ruta feliz + error + estado vacío en 320 px. 4) Prototipo v1 y prueba: 5 sesiones registradas con éxito/tiempo/errores. 5) v2 y handoff: correcciones críticas verificadas + tabla de tokens + estados + orden de Tab listos para programar en FP26."
+>
+  Redacta una lista de verificación de **5 criterios «Hecho cuando»** (como en `FP25`) para auditar si tu proyecto integrador de `FA05` está realmente listo para pasar a implementación en `FP26`.
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** descargar la plantilla del plan de pruebas, verificar el cálculo comparativo v1 vs. v2 en Node.js y preparar tu hoja de *handoff*.
+
+1. Abre `/descargas/fa05/plantilla-plan-prueba-usuarios.md` y rellena los campos de **Objetivo**, **Perfil del participante** y **3 tareas realistas** (sin revelar nombres literales de botones) para tu proyecto integrador.
+2. En `node`, verifica los cálculos del Ejercicio básico (tasa de éxito y mediana v1 vs. v2):
+   ```js
+   const med = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+   const m1 = med([60, 75, 90, 120, 140]);
+   const m2 = med([25, 30, 32, 40, 55]);
+   console.log({ m1, m2, reduccionPct: (((m1 - m2) / m1) * 100).toFixed(1) });
+   ```
+3. Escribe en tus Apuntes los 5 puntos de *handoff* de tu pantalla principal (tokens, `320 px`, estados, textos reales y orden de teclado).
+
+**Cómo comprobar tu resultado:** Node debe imprimir `{ m1: 90, m2: 32, reduccionPct: '64.4' }`, y tu plan de pruebas debe tener 3 tareas escritas como metas reales de usuario sin mencionar palabras literales de la interfaz.
+
 ## Practica
 
 <Pregunta
@@ -114,6 +208,70 @@ Un diseño listo para programarse (ya sea por otro desarrollador o por ti mismo 
   ]}
 >
   Al revisar los resultados de tus 5 pruebas de usabilidad, ¿qué orden de corrección sigues para diseñar `v2`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque el efecto de aprendizaje hace que ya recuerden dónde estaban los controles, inflando artificialmente el éxito en v2.',
+    'Porque está prohibido hablar dos veces con la misma persona.',
+    'Porque los usuarios nuevos siempre tardan más tiempo en cualquier diseño.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: probar v2 con participantes nuevos del mismo perfil confirma que las correcciones realmente se entienden a la primera.',
+    'Puedes entrevistar de nuevo para seguimiento cualitativo, pero para medir descubribilidad inicial en v2 necesitas ojos frescos.',
+    'Un buen rediseño reduce el tiempo incluso para usuarios nuevos.',
+  ]}
+>
+  ¿Por qué conviene evaluar la versión `v2` con **5 usuarios nuevos** del mismo perfil en lugar de repetir la misma prueba con los 5 de `v1`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un puntaje estandarizado de usabilidad percibida (0 a 100, con referencia promedio alrededor de 68) obtenido mediante 10 afirmaciones al cierre de la prueba.',
+    'El peso total en kilobytes de las imágenes del prototipo.',
+    'El número de pantallas creadas en Figma.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la escala SUS complementa las métricas de desempeño (éxito, tiempo, errores) con una medida comparable de usabilidad percibida.',
+    'El peso de imágenes es una métrica de rendimiento técnico.',
+    'El número de pantallas no mide usabilidad.',
+  ]}
+>
+  ¿Qué aporta el cuestionario **SUS (*System Usability Scale*)** al cierre de una ronda de pruebas con usuarios?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Especificar qué es encabezado, botón o enlace, el orden de la tecla Tab y qué animaciones se reducen con prefers-reduced-motion.',
+    'Dejar que el programador adivine la accesibilidad después de lanzar.',
+    'Entregar solo un archivo PDF plano sin medidas ni tokens.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: documentar semántica, orden de foco y movimiento reducido desde el handoff evita retrabajo y fallos en axe-core.',
+    'Arreglar accesibilidad al final suele costar mucho más tiempo.',
+    'Un PDF plano omite tokens, estados interactivos y comportamiento responsivo.',
+  ]}
+>
+  ¿Qué anotaciones de accesibilidad y comportamiento hacen que un *handoff* se traduzca limpiamente a código en `FP26`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Mostrar la comparación medible antes/después: tasa de éxito (40 % → 100 %), mediana de tiempo (90 s → 30 s) y errores críticos resueltos.',
+    'Mostrar únicamente las capturas bonitas de v2 sin mencionar qué falló en v1.',
+    'Decir «a todos les gustó mucho» sin registrar números ni tareas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la evidencia comparativa v1 vs. v2 demuestra impacto real de diseño basado en datos.',
+    'Ocultar el proceso de validación convierte el diseño en una cuestión de opinión estética.',
+    'Las opiniones vagas no demuestran que el usuario logre completar las tareas.',
+  ]}
+>
+  ¿Cuál es la forma más convincente de presentar los resultados de tu proyecto de `FA05` ante un cliente o en tu portafolio?
 </Pregunta>
 
 ## Tarjetas de repaso

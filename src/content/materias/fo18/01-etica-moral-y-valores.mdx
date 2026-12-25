@@ -2,7 +2,7 @@
 titulo: "Ética, moral y valores en la ingeniería de software"
 materia: FO18
 orden: 1
-duracion_min: 18
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -52,6 +52,96 @@ El acelerador médico Therac-25 sustituyó bloqueos físicos de seguridad de mod
 <Cuidado>
   Pensar que «yo solo escribo el código y negocio decide» es una falacia peligrosa. Quien construye el sistema suele ser la única persona capaz de detectar riesgos técnicos ocultos antes de que dañen a usuarios reales.
 </Cuidado>
+
+## Por qué el software concentra responsabilidad a escala
+
+En un taller mecánico tradicional, un error humano afecta a una pieza o a un cliente a la vez. En ingeniería de software, una sola decisión de diseño o una condición de carrera sin probar se replica automáticamente en **millones de dispositivos** en cuestión de segundos. Tanto Volkswagen (11 millones de vehículos con código engañoso) como Therac-25 (6 incidentes de sobredosis documentados por un fallo de concurrencia en software que sustituyó bloqueos físicos) muestran las dos caras de la irresponsabilidad técnica:
+1. **Dolo o engaño deliberado:** construir funciones diseñadas para burlar auditorías, reguladores o usuarios.
+2. **Negligencia técnica:** omitir pruebas de seguridad, ignorar reportes de fallos o desplegar sistemas críticos sin controles redundantes por ahorrar tiempo o dinero.
+
+### Matriz rápida: legalidad frente a ética
+
+Cruzar «legal / ilegal» con «ético / no ético» aclara por qué el cumplimiento legal es apenas el piso mínimo:
+- **Legal y ético:** cifrar contraseñas, avisar con claridad qué datos guardas, respetar licencias.
+- **Legal pero NO ético:** recolectar datos sensibles aprovechando un vacío legal o usar patrones oscuros que confunden al usuario para cobrarle una suscripción.
+- **Ilegal y NO ético:** programar un *defeat device* como en Dieselgate o vender bases de datos robadas.
+- **Tensión excepcional (denuncia de interés público / *whistleblowing*):** cuando la confidencialidad contractual choca con un daño grave a la salud o seguridad pública y los canales internos se niegan a actuar.
+
+### Cómo se conecta con el resto de FO18
+
+En esta lección distingues moral, ética profesional y ley; en la lección 2 aplicarás tres marcos éticos sistemáticos; en la 3 citarás los códigos ACM e IEEE-CS/ACM; y en las lecciones 4 a 8 llevarás ese criterio a privacidad (LFPDPPP), IA, ciberseguridad, licencias de software y accesibilidad/sustentabilidad.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: analizar una petición ambigua con la matriz legal/ético
+
+Tu jefe te pide ocultar el botón de «Cancelar suscripción» dentro de tres submenús y exigir una llamada telefónica, aunque suscribirse toma un clic. Argumenta: *«Ninguna ley local nos obliga todavía a ponerlo en un clic»*.
+
+1. **Separamos hechos y alcance:** la interfaz crea fricción asimétrica intencional (patrón oscuro) para cobrar meses extra a personas que ya desean cancelar.
+2. **Evaluamos legalidad frente a ética:** aunque hoy exista un vacío legal local, viola el deber profesional de honestidad y respeto al usuario (no todo lo legal es ético).
+3. **Propuesta técnica constructiva:** documentar el riesgo de reputación, quejas bancarias (contracargos) y futura regulación, y proponer retención honesta (preguntar brevemente el motivo al cancelar y ofrecer pausar el plan en 1 clic).
+
+### Ejemplo 2: desglosar la cadena de fallos en Therac-25
+
+¿Por qué un bug de software se volvió una tragedia ética?
+1. **Eliminación de redundancia:** se quitaron bloqueos mecánicos confiando en un único software heredado.
+2. **Falta de pruebas en condiciones de carrera:** escribir comandos rápido en la terminal cambiaba el modo del haz sin actualizar el escudo físico.
+3. **Minimización de alertas:** cuando hospitales reportaron quemaduras y mensajes crípticos (`Malfunction 54`), el fabricante inicialmente negó que el software pudiera causar sobredosis.
+4. **Lección de ingeniería:** en sistemas críticos de seguridad, la defensa en profundidad, los mensajes de error comprensibles y escuchar reportes tempranos son deberes éticos inseparables del código.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasifica cuatro prácticas en la matriz legal/ético"
+  pista="Pregúntate primero si existe una norma legal clara y luego si daña o engaña a terceros."
+  solucion="a) Legal y ético. b) Ilegal y no ético (fraude/engaño regulatorio). c) Posiblemente legal en algunos países sin regulación específica, pero NO ético (engaño deliberado al usuario). d) Negligencia ética (y responsabilidad civil/legal si causa daño)."
+>
+  Ubica cada situación respecto a **ley** y **ética profesional**: a) Guardar apuntes localmente en IndexedDB sin rastreadores y avisarlo claramente. b) Alterar sensores por software para aprobar una inspección ambiental. c) Activar una suscripción mensual ocultando el precio en letra diminuta donde aún no hay multa específica. d) Lanzar un sistema de frenado asistido saltándose pruebas de concurrencia para llegar antes al lanzamiento.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distingue problema técnico puro de dilema ético"
+  pista="Un problema es puramente técnico si el fin es legítimo y no perjudica derechos o seguridad de terceros."
+  solucion="a) Problema técnico puro (optimización legítima). b) Dilema ético (afecta privacidad y consentimiento de usuarios que no están en la sala). c) Dilema ético (afecta seguridad física de terceros)."
+>
+  Indica si cada decisión es un **problema puramente técnico** o un **dilema ético**: a) Elegir entre ordenamiento *quicksort* o *mergesort* para ordenar una tabla local. b) Activar grabación silenciosa del micrófono para mejorar anuncios sin pedir permiso explícito. c) Retrasar un parche de seguridad crítico en un monitor cardíaco para no pagar horas extra.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Compara las causas éticas de Volkswagen y Therac-25"
+  pista="Contrasta la intención (engaño deliberado frente a negligencia) y el papel de ignorar alertas."
+  solucion="Similitud: en ambos casos falló la responsabilidad profesional y personas externas sufrieron daños reales (contaminación masiva y radiación letal). Diferencia clave: en Volkswagen hubo intención deliberada de engañar a la autoridad (fraude); en Therac-25 no hubo intención de dañar, pero sí negligencia grave al quitar bloqueos físicos, no probar concurrencia y minimizar reportes tempranos de hospitales."
+>
+  Escribe una comparación breve entre **Volkswagen (2015)** y **Therac-25 (1985-1987)**: ¿en qué se parecen y cuál es la diferencia ética fundamental entre ambos casos?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Redacta una objeción profesional documentada ante presión gerencial"
+  pista="Evita el ataque personal; apoya tu postura en hechos técnicos verificables, impacto en terceros y una alternativa concreta."
+  solucion="Estructura profesional: 1) Hechos verificables ('El código detecta el entorno de prueba y cambia el comportamiento medido'). 2) Riesgo concreto (daño a terceros, incumplimiento regulatorio, responsabilidad penal/civil de la empresa y del equipo). 3) Estándar de la disciplina (evitar daño y honestidad profesional). 4) Alternativa y registro por escrito (proponer corrección real del límite o escalar formalmente si la dirección insiste)."
+>
+  Imagina que estás en el equipo del escenario `<DecisionEtica>` abajo y tu gerente te pide por chat «implementar el modo laboratorio esta semana porque ya prometimos la fecha». Redacta en 4 puntos cómo responderías por escrito de forma profesional y firme.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** explorar todas las ramas del simulador interactivo `<DecisionEtica escenarioId="emisiones" />` y documentar una postura comparativa.
+
+1. Abre el simulador `<DecisionEtica>` en esta lección y prueba **todas** las opciones disponibles con teclado o clic.
+2. Para cada opción, anota en tus Apuntes: quién gana a corto plazo, quién asume el daño real y qué principio ético se cumple o se rompe.
+3. Redacta en 5 líneas cuál sería tu protocolo personal si alguna vez recibieras una instrucción laboral que oculte un fallo grave de seguridad o salud pública.
+
+**Cómo comprobar tu resultado:** el simulador debe mostrar el 100 % de opciones exploradas y tus apuntes deben distinguir claramente entre obediencia laboral, cumplimiento legal mínimo y responsabilidad profesional.
+
+## Videos de apoyo
+
+<Video youtube="1A_CAkYt3GY" inicio="0:00" fin="10:30" titulo="What is Philosophy?: Crash Course Philosophy #1" canal="CrashCourse (inglés)" />
+
+<Video youtube="kBdfcR-8hEY" inicio="0:00" fin="14:00" titulo="Justice: What's The Right Thing To Do? Episode 01" canal="Harvard University (inglés)" />
 
 ## Ponlo a prueba: decide en el escenario
 
@@ -107,6 +197,70 @@ Explora las opciones del siguiente simulador inspirado en el caso de detección 
   ]}
 >
   ¿Qué enseñanza principal dejó el caso Therac-25 para la ingeniería de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Legal en algunos contextos sin regulación específica, pero profesionalmente NO ético porque engaña deliberadamente al usuario.',
+    'Automáticamente ético porque no existe todavía una multa local.',
+    'Un problema puramente de rendimiento CSS.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la ley fija mínimos rezagados frente a la tecnología; un patrón oscuro que oculta la cancelación vulnera la ética profesional aunque aún no tenga sanción local.',
+    'Confundir legalidad con ética ignora el daño previsible al usuario.',
+    'Es una decisión intencional de diseño que afecta derechos del consumidor, no un problema de rendimiento.',
+  ]}
+>
+  Una empresa oculta el botón de cancelar suscripción en cuatro menús confusos argumentando que «ninguna ley local lo prohíbe todavía». ¿Cómo se clasifica esta práctica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En Volkswagen hubo engaño deliberado (dolo) para burlar pruebas; en Therac-25 hubo negligencia grave en diseño, pruebas y atención a alertas.',
+    'En ambos casos el software funcionó sin causar ningún daño real.',
+    'Therac-25 fue un fraude financiero intencional y Volkswagen un error involuntario de compilador.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: ambos muestran que la responsabilidad ética cubre tanto evitar el fraude deliberado como prevenir la negligencia técnica.',
+    'Ambos casos causaron daños graves documentados a la salud pública y a pacientes.',
+    'Invierte completamente la naturaleza de ambos casos históricos.',
+  ]}
+>
+  ¿Cuál es la diferencia clave en el origen del fallo ético entre **Volkswagen (Dieselgate)** y **Therac-25**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque una sola decisión o defecto en el código se replica automáticamente en miles o millones de usuarios al instante.',
+    'Porque los programadores nunca trabajan en equipo.',
+    'Porque las leyes no aplican a empresas de tecnología.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la escala y velocidad del software multiplican tanto el beneficio como el daño de cada decisión técnica.',
+    'El software casi siempre se construye en equipo, lo que además exige responsabilidad compartida.',
+    'Las leyes civiles, penales y regulatorias sí aplican a empresas e ingenieros de software.',
+  ]}
+>
+  ¿Por qué las decisiones de diseño en ingeniería de software conllevan un impacto ético desproporcionado frente a errores aislados?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Documentar por escrito los hechos técnicos, el riesgo verificable para terceros y proponer una alternativa segura.',
+    'Implementar el engaño en silencio sin dejar rastro porque «negocio decide».',
+    'Publicar insultos personales contra el gerente en redes sociales sin evidencia.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: una objeción documentada en hechos y riesgos protege al público y deja evidencia clara de diligencia profesional.',
+    'Obedecer instrucciones dañinas no elimina la responsabilidad profesional ni legal.',
+    'Los ataques sin evidencia técnica no resuelven el riesgo de ingeniería.',
+  ]}
+>
+  ¿Cuál es la primera respuesta profesional adecuada si recibes presión para ocultar un fallo de seguridad grave antes de un lanzamiento?
 </Pregunta>
 
 ## Tarjetas de repaso

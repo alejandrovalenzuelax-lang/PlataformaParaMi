@@ -2,7 +2,7 @@
 titulo: "La terminal: moverte, buscar, tuberías y permisos"
 ruta: fundamentos
 orden: 1
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -76,6 +76,124 @@ Así, `chmod 755 script.sh` asigna `rwx` (`4+2+1=7`) al dueño y `r-x` (`4+0+1=5
   `rm -rf` borra carpetas y archivos de forma permanente **sin pasar por la papelera**. Antes de ejecutarlo, comprueba con `pwd` y `ls` exactamente qué vas a borrar.
 </Cuidado>
 
+## Por qué la terminal sigue siendo la herramienta más productiva
+
+Cada comando de Unix está diseñado como un filtro componible: lee texto de `stdin`, lo transforma y escribe el resultado en `stdout`, enviando diagnósticos por separado a `stderr` (descriptor `2`). Separar `stdout` (`1`) y `stderr` (`2`) permite guardar resultados limpios en un archivo mientras los errores siguen apareciendo en pantalla, o redirigir ambos (`2>&1`) cuando depuras un script automatizado.
+
+También conviene dominar tres mecanismos que evitan horas de trabajo manual:
+- **Códigos de salida (*exit codes*):** todo comando devuelve `0` si tuvo éxito y un número distinto de cero (`1..255`) si falló. En Bash/Zsh, `cmd1 && cmd2` ejecuta `cmd2` solo si `cmd1` devolvió `0`; `cmd1 || cmd2` ejecuta `cmd2` solo si `cmd1` falló.
+- **Comodines (*globbing*) y expansión:** `*.mdx` lo expande la propia shell antes de llamar al comando. Por eso conviene rodear patrones con comillas al pasarlos a `find -name "*.mdx"` o `grep`, para que los evalúe el programa y no la shell prematuramente.
+- **Permisos en directorios frente a archivos:** en un **directorio**, `r` permite listar su contenido (`ls`), `w` permite crear o borrar entradas dentro de él, y `x` permite **entrar** (`cd`) o cruzar hacia sus archivos. Un directorio con permiso `600` (sin `x`) no te deja ni entrar en él.
+
+### Errores comunes al empezar en la terminal
+
+- **Usar `>` cuando querías `>>`:** sobrescribir un archivo de registro borra todo el historial anterior sin pedir confirmación.
+- **Olvidar comillas en nombres con espacios:** `rm mi archivo.txt` intenta borrar dos archivos distintos (`mi` y `archivo.txt`); escribe siempre `rm "mi archivo.txt"`.
+- **Aplicar `chmod 777` para «que ya funcione»:** dar escritura y ejecución a todo el mundo rompe el aislamiento entre usuarios y servicios; identifica qué grupo necesita qué permiso mínimo (`644` archivos normales, `755` scripts ejecutables, `600` llaves privadas).
+
+### Cómo se conecta con el resto de la ruta
+
+La terminal es tu base diaria para todo lo que sigue: en la lección 2 operarás Git desde aquí; en las lecciones 6 y 7 correrás y depurarás scripts de Python; en la lección 14 verás cómo el kernel gestiona procesos y descriptores `stdin`/`stdout`/`stderr`; y en `FP30` y `FI40` auditarás servidores Linux reales.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: analizar un archivo de registros con una tubería de 4 etapas
+
+Tienes un archivo `accesos.log` con líneas de formato `2026-05-01 404 /vieja` y quieres saber cuáles son las **3 rutas con error `404` más frecuentes**:
+
+1. **Filtramos solo las líneas con `404`:** `grep " 404 " accesos.log`
+2. **Extraemos la tercera columna (la ruta):** `awk '{print $3}'`
+3. **Ordenamos para juntar líneas idénticas y contamos repeticiones:** `sort | uniq -c` (recuerda que `uniq` solo agrupa líneas adyacentes, por eso `sort` va antes).
+4. **Ordenamos numéricamente de mayor a menor y tomamos las 3 primeras:** `sort -nr | head -n 3`.
+
+Comando completo:
+```bash
+grep " 404 " accesos.log | awk '{print $3}' | sort | uniq -c | sort -nr | head -n 3
+```
+
+### Ejemplo 2: calcular permisos octales y traducir `-rw-r-----`
+
+Necesitas que un archivo `config.env` pueda ser leído y editado por su dueño (`u`), solo leído por el grupo del servicio (`g`), y completamente inaccesible para otros (`o`):
+
+1. **Dueño (`rw-`):** `4 + 2 + 0 = 6`.
+2. **Grupo (`r--`):** `4 + 0 + 0 = 4`.
+3. **Otros (`---`):** `0 + 0 + 0 = 0`.
+4. **Resultado:** `chmod 640 config.env` produce `-rw-r-----`.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Convierte permisos simbólicos a octal"
+  pista="Suma r=4, w=2, x=1 en cada bloque de 3 letras (dueño, grupo, otros)."
+>
+  Traduce a notación octal de `chmod`: a) `-rwxr-xr-x`, b) `-rw-r--r--`, c) `-rw-------`, d) `drwxr-x---`.
+  <div slot="solucion">
+
+- a) `rwx`(7) `r-x`(5) `r-x`(5) → `755`
+- b) `rw-`(6) `r--`(4) `r--`(4) → `644`
+- c) `rw-`(6) `---`(0) `---`(0) → `600`
+- d) `rwx`(7) `r-x`(5) `---`(0) → `750` (la `d` inicial indica directorio, no forma parte del número octal).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Corrige un comando que falla con espacios"
+  pista="La shell separa argumentos por espacios a menos que los rodees con comillas."
+  solucion="Usa comillas alrededor del nombre con espacio: mv &quot;mi reporte.txt&quot; backups/ (o escapa el espacio como mi\ reporte.txt). Sin comillas, mv interpreta 'mi' y 'reporte.txt' como dos archivos distintos."
+>
+  Ejecutas `mv mi reporte.txt backups/` y la terminal responde `cannot stat 'mi': No such file or directory`. ¿Por qué ocurrió y cómo lo corriges?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué `uniq` sin `sort` da conteos equivocados?"
+  pista="Piensa en cómo lee un flujo de texto línea por línea un filtro que usa memoria constante."
+>
+  Un archivo tiene las líneas `ERROR`, `INFO`, `ERROR` y ejecutas `uniq -c archivo.txt`. ¿Qué imprime y cómo lo corriges para obtener `2 ERROR` y `1 INFO`?
+  <div slot="solucion">
+
+`uniq` solo compara cada línea con la inmediatamente anterior (para operar en memoria constante). Sobre `ERROR, INFO, ERROR` imprime tres bloques de 1.
+
+
+Solución: ordenar primero para agrupar duplicados adyacentes:
+
+
+```text
+sort archivo.txt | uniq -c
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Separa salida normal y errores al ejecutar un script"
+  pista="Recuerda que stdout es el descriptor 1 (>) y stderr es el descriptor 2 (2>)."
+>
+  Quieres ejecutar `./respaldo.sh` guardando los resultados normales en `salida.log` y los mensajes de error en `errores.log` por separado. Escribe el comando exacto y explica qué cambia si pones `>>` en vez de `>`.
+  <div slot="solucion">
+
+```text
+./respaldo.sh > salida.log 2> errores.log
+```
+
+
+- `>` redirige el descriptor `1` (`stdout`) sobrescribiendo `salida.log`.
+- `2>` redirige el descriptor `2` (`stderr`) sobrescribiendo `errores.log`.
+- Si cambias a `>>` y `2>>`, conserva el historial previo agregando las líneas nuevas al final de cada archivo.
+
+</div>
+</Ejercicio>
+
+## Videos de apoyo
+
+<Video youtube="Z56Jmr9Z34Q" inicio="0:00" fin="14:00" titulo="Lecture 1: Course Overview + The Shell (Missing Semester)" canal="MIT Missing Semester (inglés)" />
+
+<Video youtube="cBeHlHlIf5c" inicio="0:00" fin="12:35" titulo="Linux file permissions and chmod explained" canal="Red Hat (inglés)" />
+
 ## Ejercicio práctico en tu terminal
 
 Abre una terminal (Bash, Zsh o WSL/Git Bash en Windows) y ejecuta esta secuencia paso a paso:
@@ -139,6 +257,70 @@ Comprueba que el conteo devuelva `2` y que los permisos de `app.log` aparezcan c
   ]}
 >
   ¿Cuál es la diferencia entre `comando > salida.txt` y `comando >> salida.txt`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el permiso x impide crear archivos nuevos dentro del directorio.',
+    'Que el permiso x oculta los archivos que empiezan con punto en ls.',
+    'Que sin permiso x no puedes entrar al directorio ni acceder a sus archivos.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Crear o borrar entradas dentro de un directorio depende del permiso de escritura (w) junto con x.',
+    'Los archivos ocultos con punto se controlan con la opción -a de ls, no con el permiso x.',
+    'Correcto: en directorios Unix, el bit de ejecución (x) habilita atravesar el directorio con cd o abrir rutas internas.',
+  ]}
+>
+  Al cambiar los permisos de una carpeta a `chmod 600 notas`, ya no puedes entrar con `cd notas`. ¿Por qué ocurre?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque uniq solo agrupa líneas idénticas cuando aparecen consecutivas en la entrada.',
+    'Porque uniq borra el archivo original si no recibe una lista ordenada alfabéticamente.',
+    'Porque sort elimina los errores de sintaxis y corrige las mayúsculas del archivo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: ordenar primero junta todas las copias repetidas para que uniq -c las cuente en un solo bloque.',
+    'uniq nunca modifica ni borra el archivo original; solo lee la entrada y escribe en stdout.',
+    'sort ordena líneas; no corrige sintaxis ni altera mayúsculas por defecto.',
+  ]}
+>
+  ¿Por qué suele colocarse `sort` justo antes de `uniq -c` en una tubería de análisis de registros?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ejecuta ambos comandos en paralelo y combina sus salidas en un solo archivo.',
+    'Ejecuta el segundo comando únicamente cuando el primero falla con código distinto de cero.',
+    'Ejecuta el segundo comando únicamente si el primero termina con código de salida 0.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La ejecución en segundo plano se hace con un solo &, no con &&.',
+    'Ejecutar solo cuando el primero falla corresponde al operador ||.',
+    'Correcto: && encadena pasos dependientes deteniendo la secuencia si el primer comando falla.',
+  ]}
+>
+  En Bash o Zsh, ¿qué comportamiento garantiza encadenar dos comandos con `npm test && npm run build`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'chmod 644 config.env',
+    'chmod 755 config.env',
+    'chmod 640 config.env',
+  ]}
+  correcta={2}
+  explicacion={[
+    '644 daría permiso de lectura también a cualquier otro usuario del sistema (o=r--).',
+    '755 otorga ejecución innecesaria y lectura pública a grupo y otros.',
+    'Correcto: 6 (rw-) para dueño, 4 (r--) para grupo y 0 (---) para otros bloquea el acceso a terceros.',
+  ]}
+>
+  Necesitas que `config.env` sea legible y editable por el dueño, solo legible por su grupo y sin ningún permiso para otros. ¿Qué comando aplicas?
 </Pregunta>
 
 ## Tarjetas de repaso

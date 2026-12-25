@@ -2,7 +2,7 @@
 titulo: "Más allá de lo relacional: NoSQL y cuándo elegirlo"
 materia: FP32
 orden: 7
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -26,6 +26,116 @@ fuentes:
 ## Regla práctica de elección
 
 Empieza con **PostgreSQL** por defecto cuando tengas entidades relacionadas, reportes con `JOIN` o transacciones estrictas (y si necesitas un campo flexible, PostgreSQL incluso tiene columnas `JSONB` indexables). Agrega un motor NoSQL especializado (como Redis para caché) solo cuando tengas una necesidad clara y medida.
+
+## Modelado embebido vs. referenciado y teorema CAP en términos prácticos
+
+En una base documental (como MongoDB o IndexedDB) siempre enfrentas una decisión clave: **¿incrusto (*embed*) los datos hijos dentro del documento padre o los guardo en otra colección por referencia (`id`)?**
+
+- **Incrustar (*embed*):** ideal para relaciones `1:pocos` que casi siempre se leen juntas y no crecen sin límite (por ejemplo, las direcciones de envío de un cliente o los ítems de una factura cerrada).
+- **Referenciar:** necesario cuando la lista puede crecer indefinidamente (millones de comentarios de un video) o cuando muchas entidades comparten el mismo registro actualizado con frecuencia.
+
+En sistemas distribuidos con varios nodos, el **teorema CAP** recuerda que ante una partición de red (**P**) debes elegir entre **consistencia estricta (C)** (rechazar escrituras si no hay quórum) o **disponibilidad máxima (A)** (aceptar escrituras y reconciliar después con *consistencia eventual*).
+
+Errores frecuentes al adoptar NoSQL:
+
+- **Confundir «sin esquema fijo» con «sin diseño»:** aunque el motor acepte cualquier JSON, el código de tu aplicación sigue esperando campos y tipos concretos; sin validación (como Zod) los documentos viejos y nuevos chocan.
+- **Usar Redis como única base de datos duradera para dinero o pedidos sin persistencia adecuada:** Redis brilla como caché o cola efímera; perder la RAM sin respaldo AOF/RDB borraría datos críticos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Elegir motor para cuatro necesidades reales de una misma plataforma
+
+1. **Pedidos, inventario y facturación de una tienda:** **PostgreSQL** (transacciones ACID, llaves foráneas, `JOIN`s exactos).
+2. **Límite de tasa (*rate limiting*: máx. 60 peticiones/min por IP) y caché de sesiones:** **Redis** (clave-valor en memoria con expiración automática `TTL`).
+3. **Progreso, apuntes y tarjetas FSRS sin conexión en el navegador del alumno:** **IndexedDB** (documental local en cliente, usada por PlataformaParaMi).
+4. **Detección de anillos de fraude saltando 5 grados de conexiones entre cuentas y dispositivos:** **Neo4j** (base de grafos).
+
+### Ejemplo 2: Consulta híbrida con `JSONB` e índice `GIN` en PostgreSQL
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL,
+  atributos JSONB NOT NULL DEFAULT '{}'
+);
+
+CREATE INDEX idx_productos_atributos ON productos USING GIN (atributos);
+
+SELECT nombre FROM productos WHERE atributos @> '{"ram_gb": 16}';
+```
+
+Conservas transacciones ACID y llaves foráneas en las columnas fijas (`id`, `nombre`, `precio_centavos`) y flexibilidad indexada en `atributos` sin operar dos servidores de base de datos.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asociar cada caso de uso con la familia de base de datos adecuada"
+  pista="Relacional = transacciones/JOINs; Clave-valor = caché/TTL; Documentos = JSON jerárquico; Grafos = saltos múltiples."
+>
+  Elige el motor más adecuado (`PostgreSQL`, `Redis`, `MongoDB/IndexedDB`, `Neo4j`) para:
+  a) Caché de resultados de API que expiran automáticamente a los 5 minutos.
+  b) Sistema de nómina y retenciones fiscales con auditoría estricta.
+  c) Recomendador «amigos de amigos que compraron lo mismo» a 4 saltos de distancia.
+<div slot="solucion">
+
+- a) **Redis** (clave-valor en memoria con `TTL` nativo).
+- b) **PostgreSQL** (relacional ACID con restricciones declarativas).
+- c) **Neo4j** (base de grafos optimizada para recorridos multisalto).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Decidir entre incrustar o referenciar en una base de documentos"
+  pista="Pregúntate si la sublista tiene tamaño acotado o si puede crecer sin límite hasta superar el límite de documento (16 MB en MongoDB)."
+>
+  Modelas una red social en una base de documentos: cada `Publicacion` tiene un `autor` (que cambia su foto de perfil con frecuencia) y puede recibir `50 000` `Comentarios`. ¿Debes incrustar todos los comentarios dentro del documento `Publicacion` o guardarlos en una colección aparte referenciando `publicacion_id`?
+<div slot="solucion">
+
+- **Referenciar en una colección aparte `comentarios` con `publicacion_id`:**
+  1. `50 000` comentarios harían crecer el documento sin límite (rompiendo el tope de tamaño y obligando a transferir megabytes solo para mostrar la portada).
+  2. Tampoco conviene duplicar toda la ficha del autor en miles de documentos si cambia con frecuencia; basta referenciar `autor_id` (o guardar solo un resumen inmutable si es histórico).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evitar la complejidad accidental de mantener dos motores"
+  pista="Antes de agregar MongoDB junto a PostgreSQL, verifica si JSONB con índice GIN cubre la necesidad."
+>
+  Un equipo de 2 personas mantiene un e-commerce en PostgreSQL y necesita guardar especificaciones técnicas distintas según categoría (talla en ropa, voltaje en electrónica). ¿Por qué empezar con `JSONB` en PostgreSQL suele ser mejor decisión operativa que desplegar MongoDB aparte?
+<div slot="solucion">
+
+- Evita duplicar costos de servidor, monitoreo, respaldos, migraciones y sincronización distribuida entre dos motores.
+- `JSONB` en PostgreSQL ofrece validación, transacciones ACID junto al resto del pedido e índices `GIN` rápidos para filtrar atributos dinámicos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Consistencia eventual frente a consistencia fuerte (CAP)"
+  pista="Un contador de vistas tolera unos segundos de retraso; un retiro bancario no."
+>
+  Ante una partición temporal entre dos centros de datos, explica por qué un **contador de vistas de video** puede elegir disponibilidad con consistencia eventual (**AP**), mientras un **sistema de reservas de asientos únicos** debe priorizar consistencia fuerte (**CP**).
+<div slot="solucion">
+
+- **Contador de vistas (AP):** si dos nodos muestran temporalmente `1042` y `1045` vistas y se sincronizan segundos después, el daño al negocio es nulo y el sitio nunca deja de responder.
+- **Reserva de asientos (CP):** aceptar reservas en dos nodos desconectados vendería el mismo asiento dos veces (*doble reserva*); aquí es preferible rechazar o pausar la escritura hasta recuperar quórum consistente.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre las DevTools del navegador en PlataformaParaMi → pestaña **Application** (Aplicación) → **IndexedDB**.
+2. Inspecciona los almacenes locales de objetos (*object stores*) donde viven tus apuntes, tarjetas de repaso y progreso.
+3. Observa cómo cada registro es un documento JSON con su llave, validado al importarse/exportarse por los esquemas de `src/lib/respaldo.ts`.
+4. **Criterio de comprobación:** localizas al menos dos almacenes de IndexedDB de la plataforma y explicas por qué aquí encaja una base documental local en lugar de un servidor SQL remoto.
 
 <Video youtube="ztHopE5Wnpc" inicio="32:00" fin="45:00" titulo="Database Design Course - Learn how to design and plan a database for beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -77,6 +187,70 @@ Empieza con **PostgreSQL** por defecto cuando tengas entidades relacionadas, rep
   ]}
 >
   Tu sistema es relacional pero los productos tienen algunos atributos variables según categoría. ¿Qué opción híbrida evita mantener dos motores separados?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Incrustar todos los millones de comentarios dentro de un único documento padre para ahorrar colecciones.',
+    'Guardar los comentarios en una colección separada referenciando publicacion_id para evitar documentos sin límite de tamaño.',
+    'Almacenar los comentarios en una clave de Redis sin fecha de expiración ni persistencia en disco.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Una lista sin límite rompe el tope de tamaño de documento y obliga a leer megabytes innecesarios.',
+    'Correcto: referenciar en una colección separada mantiene documentos acotados y paginables.',
+    'Redis en memoria sin persistencia no es el lugar adecuado para almacenar permanentemente millones de comentarios.',
+  ]}
+>
+  En una base de documentos, una publicación puede recibir cientos de miles de comentarios. ¿Cómo conviene modelar esos comentarios?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Una base de datos distribuida puede garantizar simultáneamente consistencia estricta, disponibilidad total y tolerancia a particiones sin concesiones.',
+    'Las bases relacionales solo funcionan cuando la red tiene latencia cero entre continentes.',
+    'Durante una partición de red, un sistema distribuido debe elegir entre consistencia fuerte (CP) o disponibilidad con consistencia eventual (AP).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El teorema CAP demuestra precisamente que ante una partición de red (P) no se pueden garantizar C y A al 100 % a la vez.',
+    'Las bases relacionales funcionan con cualquier latencia; el compromiso surge al distribuir escrituras en múltiples nodos particionados.',
+    'Correcto: por eso reservas de asientos eligen CP y contadores sociales suelen elegir AP.',
+  ]}
+>
+  ¿Qué establece en términos prácticos el **teorema CAP** para bases de datos distribuidas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que nunca necesitas validar la estructura de los datos porque el frontend adivina los campos faltantes.',
+    'Que el motor permite documentos con campos distintos, pero tu aplicación igual debe validar contratos (ej. con Zod) al leer y escribir.',
+    'Que el motor rechaza automáticamente cualquier campo nuevo que no se haya declarado con ALTER TABLE.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Sin validación en la aplicación, versiones distintas de documentos provocan errores undefined en producción.',
+    'Correcto: en NoSQL el esquema se traslada del motor a la aplicación (schema-on-read / validación explícita).',
+    'Exigir ALTER TABLE es propio de tablas relacionales estrictas, no de bases documentales.',
+  ]}
+>
+  ¿Qué significa realmente que una base de documentos sea «de esquema flexible» (*schemaless*)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque IndexedDB corre en un servidor SQL remoto con transacciones distribuidas globales.',
+    'Porque las tablas relacionales de PostgreSQL no soportan almacenar fechas ni cadenas de texto.',
+    'Porque IndexedDB vive localmente en el navegador, permite trabajar sin conexión y guarda documentos JSON directamente.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'IndexedDB vive 100 % en el navegador del usuario, sin servidor remoto.',
+    'PostgreSQL soporta fechas y textos perfectamente; la elección aquí responde a arquitectura local sin servidor.',
+    'Correcto: encaja perfecto con la filosofía local-first y PWA sin conexión de PlataformaParaMi.',
+  ]}
+>
+  ¿Por qué PlataformaParaMi guarda progreso, tarjetas FSRS y apuntes en **IndexedDB** en lugar de exigir un servidor PostgreSQL remoto?
 </Pregunta>
 
 ## Tarjetas para repasar

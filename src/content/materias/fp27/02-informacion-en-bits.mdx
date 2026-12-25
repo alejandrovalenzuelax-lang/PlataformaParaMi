@@ -2,7 +2,7 @@
 titulo: "Información en bits: bases, complemento a dos y punto flotante"
 materia: FP27
 orden: 2
-duracion_min: 30
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -39,19 +39,145 @@ Un bit solo distingue dos estados eléctricos (`0` y `1`). Como leer cadenas lar
 - `1010` en binario = `10` en decimal = `0xA` en hexadecimal.
 - `1111 1111` en binario = `255` en decimal = `0xFF` (1 byte completo).
 
+¿Por qué base 16 y no base 10 para depurar memoria, direcciones IP o colores CSS? Porque `16 = 2^4`: cada dígito hexadecimal corresponde exactamente a 4 bits (un *nibble*), sin residuos ni divisiones largas. Un entero de 32 bits siempre ocupa exactamente 8 dígitos hexadecimales (`0x00000000` a `0xFFFFFFFF`), mientras que en decimal oscila entre 1 y 10 dígitos y oculta por completo qué bits están encendidos.
+
+En la lección 1 viste un bit individual; ahora al agrupar `n` bits sin signo puedes representar `2^n` valores distintos, del `0` al `2^n - 1`. En 8 bits (1 byte) eso cubre del `0` al `255`.
+
 ## Negativos con complemento a dos
 
 Para sumar y restar usando el mismo circuito sin casos especiales, las computadoras representan enteros con signo en **complemento a dos**: el bit más significativo vale negativo (`-2^(n-1)`). En 4 bits el rango va de `-8` (`1000`) a `+7` (`0111`). Para negar un número, inviertes todos los bits y sumas `1`.
 
 <Clave>En complemento a dos existe un solo cero (`0000`) y restar `A - B` equivale exactamente a sumar `A + (-B)`.</Clave>
 
+¿Por qué no usar simplemente un bit de signo al principio ("signo-magnitud")? Porque esa representación tiene dos defectos costosos en hardware: crea dos ceros (`+0` = `0000` y `-0` = `1000`, complicando las comparaciones `== 0`) y obliga a diseñar circuitos distintos para sumar y restar. Con complemento a dos, la aritmética funciona de forma circular módulo `2^n`, y el mismo sumador binario sirve para positivos y negativos.
+
+### Errores comunes con representación binaria
+
+- **Confundir representación sin signo con complemento a dos:** el byte `1111 1111` vale `255` si el tipo es `uint8` (sin signo), pero vale `-1` si el tipo es `int8` (complemento a dos). Los bits en RAM son idénticos; el tipo de dato decide cómo interpretarlos.
+- **Ignorar el desbordamiento (*overflow*):** en `int8` (rango `-128` a `+127`), sumar `120 + 20` produce `140`, que no cabe en positivo y se envuelve a `-116` (`1000 1100`).
+- **Comparar flotantes con `===`:** después de varias operaciones aritméticas, `0.1 + 0.2 === 0.3` devuelve `false`. En código científico se compara con una tolerancia (`Math.abs(a - b) < 1e-9`), y en finanzas se trabaja en centavos enteros.
+
 ## Por qué `0.1 + 0.2 ≠ 0.3` y cómo se guarda el texto
 
 En el estándar **IEEE 754**, los decimales se guardan como signo, exponente y mantisa binaria. Igual que `1/3 = 0.3333...` es infinito en base 10, `0.1` (`1/10`) es infinito en base 2 (`0.0001100110011...`), así que el hardware lo redondea al último bit disponible.
 
+En **precisión simple (32 bits, `float`)** se usan 1 bit de signo, 8 bits de exponente con sesgo de `127` (se guarda `E + 127` para evitar negativos en el exponente) y 23 bits de mantisa con un `1.` implícito. En **doble precisión (64 bits, `double`, el tipo `Number` de JavaScript)** se usan 1 bit de signo, 11 de exponente (sesgo `1023`) y 52 de mantisa, lo que da ~15–17 dígitos decimales significativos y enteros exactos hasta `2^53 - 1 = 9,007,199,254,740,991`.
+
 Para texto, **ASCII** usa 7 bits (solo inglés y símbolos básicos), mientras **UTF-8** codifica todos los caracteres de **Unicode** (incluyendo `ñ`, acentos y emojis) usando de 1 a 4 bytes y manteniendo compatibilidad exacta con ASCII en los primeros 128 códigos.
 
 <Cuidado>Nunca guardes dinero (pesos y centavos) en punto flotante; usa enteros en centavos o tipos decimales exactos.</Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: convertir `-19` a complemento a dos de 8 bits y a hexadecimal
+
+Queremos representar `-19` en 8 bits (`int8`, rango `-128` a `+127`):
+
+1. **Convertimos el valor positivo `19` a binario de 8 bits:**
+   - `19 = 16 + 2 + 1 = 2^4 + 2^1 + 2^0`.
+   - En 8 bits: `0001 0011`.
+2. **Invertimos todos los bits (complemento a uno):**
+   - `~0001 0011 = 1110 1100`.
+3. **Sumamos `1`:**
+   - `1110 1100 + 0000 0001 = 1110 1101`.
+4. **Verificamos sumando pesos (MSB vale `-128`):**
+   - `-128 + 64 + 32 + 8 + 4 + 1 = -128 + 109 = -19`. Exacto.
+5. **Agrupamos de 4 en 4 para hexadecimal:**
+   - `1110` = `14` = `E`, `1101` = `13` = `D` → `0xED`.
+
+### Ejemplo 2: codificar `-6.5` en IEEE 754 de 32 bits (`float`)
+
+1. **Bit de signo (`S`):** como el número es negativo, `S = 1`.
+2. **Convertimos la magnitud `6.5` a binario:**
+   - Parte entera: `6 = 4 + 2 = 110₂`.
+   - Parte fraccionaria: `0.5 = 1/2 = .1₂`.
+   - Junto: `6.5 = 110.1₂`.
+3. **Normalizamos a la forma `1.xxxx × 2^E`:**
+   - Movemos el punto 2 posiciones a la izquierda: `1.101₂ × 2^2`, así que `E = 2`.
+4. **Calculamos el exponente con sesgo (`127` en 32 bits):**
+   - `Exponente guardado = 2 + 127 = 129 = 10000001₂`.
+5. **Extraemos la mantisa (23 bits después del `1.` implícito):**
+   - `101` rellenado con ceros a la derecha hasta 23 bits: `10100000000000000000000`.
+6. **Ensamblamos los 32 bits:**
+   - `1 | 10000001 | 10100000000000000000000`
+   - En grupos de 4 bits: `1100 0000 1101 0000 0000 0000 0000 0000` = `0xC0D00000`.
+   - Nota: `6.5` sí es exacto en binario porque `0.5` es una potencia exacta de `2` (`2^-1`), a diferencia de `0.1`.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="De hexadecimal a binario y decimal sin signo"
+  pista="Convierte cada dígito hexadecimal a su bloque de 4 bits por separado y luego suma las potencias de 2 (o calcula d1×16 + d0)."
+  solucion="0x9C en binario es 1001 1100 (9 = 1001, C = 12 = 1100). En decimal sin signo: 9×16 + 12 = 144 + 12 = 156."
+>
+  Convierte el byte hexadecimal `0x9C` a binario de 8 bits y a decimal sin signo (`uint8`).
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Negar un número en complemento a dos (8 bits)"
+  pista="Primero escribe 45 en 8 bits (32 + 8 + 4 + 1), invierte los 8 bits y suma 1."
+  solucion="45 = 0010 1101. Invertido: 1101 0010. Más 1: 1101 0011 (0xD3). Verificación: -128 + 64 + 16 + 2 + 1 = -45."
+>
+  Obtén la representación en complemento a dos de 8 bits (y su equivalente hexadecimal) del número `-45`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar desbordamiento en 8 bits con signo"
+  pista="Suma 90 y 50 en binario de 8 bits y observa si el resultado excede +127 (el máximo de int8)."
+  solucion="90 = 0101 1010, 50 = 0011 0010. Suma binaria: 1000 1100 (0x8C). En uint8 vale 140, pero en int8 el MSB es 1 y representa -128 + 12 = -116. Hay desbordamiento con signo porque sumar dos positivos dio un negativo."
+>
+  En un registro `int8` (8 bits en complemento a dos), sumas `90 + 50`. ¿Qué patrón de bits queda almacenado y qué valor decimal interpreta el programa?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Cuántos bytes ocupa una cadena en UTF-8?"
+  pista="Los caracteres ASCII (A-Z, a-z, espacios) usan 1 byte; los caracteres latinos con tilde o ñ (U+0080 a U+07FF) usan 2 bytes."
+  solucion="La palabra 'Año' tiene 3 caracteres: 'A' (1 byte: 0x41), 'ñ' (2 bytes: 0xC3 0xB1) y 'o' (1 byte: 0x6F). En total ocupa 4 bytes en UTF-8, aunque su longitud en caracteres sea 3."
+>
+  ¿Cuántos bytes ocupa la palabra `"Año"` codificada en UTF-8 y por qué no coincide con el número de letras?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Codificación IEEE 754 de 32 bits"
+  pista="Sigue los 6 pasos del Ejemplo 2: signo, binario de 13.25 (13 = 8+4+1 y 0.25 = 1/4), normaliza a 1.xxxx × 2^E, suma sesgo 127 y agrupa en hex."
+  solucion="Signo = 0. 13.25 = 1101.01₂ = 1.10101₂ × 2^3. Exponente = 3 + 127 = 130 = 10000010₂. Mantisa = 10101 seguido de 18 ceros. Bits: 0 10000010 10101000000000000000000 = 0100 0001 0101 0100 0000 0000 0000 0000 = 0x41540000."
+>
+  Encuentra la representación hexadecimal IEEE 754 de 32 bits para `+13.25`.
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** inspeccionar los bits reales de enteros con signo, flotantes IEEE 754 y cadenas UTF-8 usando `DataView` y `TextEncoder` en Node.js.
+
+1. Abre una terminal y ejecuta `node`.
+2. Comprueba el desbordamiento de `int8`:
+   ```js
+   const a = new Int8Array([90]);
+   a[0] = a[0] + 50;
+   console.log(a[0], (a[0] & 0xff).toString(16));
+   ```
+3. Comprueba los bits exactos de `-6.5` y `+13.25` en IEEE 754 de 32 bits:
+   ```js
+   const buf = new ArrayBuffer(4);
+   const view = new DataView(buf);
+   for (const n of [-6.5, 13.25, 0.1]) {
+     view.setFloat32(0, n, false);
+     console.log(n, '0x' + view.getUint32(0, false).toString(16).padStart(8, '0'));
+   }
+   ```
+4. Inspecciona los bytes UTF-8 de `"Año"` y de un emoji como `"🚀"`:
+   ```js
+   const enc = new TextEncoder();
+   console.log([...enc.encode('Año')].map(b => b.toString(16)));
+   console.log([...enc.encode('🚀')].map(b => b.toString(16)));
+   ```
+
+**Cómo comprobar tu resultado:** `Int8Array` debe imprimir `-116` y `8c`; `DataView` debe mostrar `0xc0d00000` para `-6.5`, `0x41540000` para `13.25` y `0x3dcccccd` para `0.1` (observa el `d` final redondeado); y `TextEncoder` debe devolver 4 bytes para `"Año"` (`41, c3, b1, 6f`) y 4 bytes para `"🚀"` (`f0, 9f, 9a, 80`).
 
 ## Video de apoyo
 
@@ -97,6 +223,66 @@ Para texto, **ASCII** usa 7 bits (solo inglés y símbolos básicos), mientras *
   ]}
 >
   ¿Por qué `0.1 + 0.2` produce `0.30000000000000004` en la mayoría de los lenguajes?
+</Pregunta>
+
+<Pregunta
+  opciones={["-12", "+244", "-11"]}
+  correcta={0}
+  explicacion={[
+    "Correcto: en complemento a dos de 8 bits, 1111 0100 = -128 + 64 + 32 + 16 + 4 = -12.",
+    "244 es la interpretación sin signo (uint8), no complemento a dos.",
+    "-11 sería 1111 0101 (0xF5).",
+  ]}
+>
+  Un sensor envía el byte `0xF4` (`1111 0100`) codificado como entero con signo `int8` (complemento a dos). ¿Qué temperatura decimal representa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "0.3, porque 3/10 tiene denominador potencia de 2",
+    "0.375, porque 3/8 = 1/4 + 1/8 es suma finita de potencias negativas de 2",
+    "0.1, porque solo tiene un dígito decimal",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El denominador 10 tiene factor 5, lo que genera una expansión binaria periódica infinita.",
+    "Correcto: 0.375 = 0.011₂ termina exactamente en 3 bits fraccionarios sin redondeo en IEEE 754.",
+    "0.1 = 1/10 es periódico infinito en binario (0.000110011...).",
+  ]}
+>
+  ¿Cuál de estos números decimales se representa de forma **exacta** (sin error de redondeo) en IEEE 754?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Guardar precios en centavos usando enteros (por ejemplo, 1999 para $19.99)",
+    "Usar float de 32 bits porque ocupa menos memoria y redondea menos",
+    "Multiplicar cada precio por 0.1 antes de guardarlo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: con enteros en centavos las sumas y restas son exactas en binario sin residuos de IEEE 754.",
+    "float de 32 bits tiene aún menos precisión que double de 64 bits.",
+    "Multiplicar por 0.1 introduce error de redondeo binario de inmediato.",
+  ]}
+>
+  Estás diseñando una tienda en línea donde sumar 100 artículos de `$0.10` debe dar exactamente `$10.00`. ¿Qué estrategia evita errores de punto flotante?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "6 bytes, porque cada carácter UTF-8 siempre mide 1 byte",
+    "7 bytes, porque la 'é' ocupa 2 bytes y las otras 5 letras ASCII ocupan 1 byte cada una",
+    "12 bytes, porque UTF-8 usa siempre 2 bytes por carácter",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Solo los primeros 128 caracteres (ASCII) miden 1 byte en UTF-8.",
+    "Correcto: 'M'(1) + 'é'(2) + 'x'(1) + 'i'(1) + 'c'(1) + 'o'(1) = 7 bytes.",
+    "UTF-8 es de longitud variable (1 a 4 bytes), no fija de 2 bytes (eso sería UCS-2).",
+  ]}
+>
+  ¿Cuántos bytes ocupa la cadena `"México"` al guardarse en UTF-8?
 </Pregunta>
 
 <Tarjetas items={[

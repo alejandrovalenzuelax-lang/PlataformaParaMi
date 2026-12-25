@@ -2,7 +2,7 @@
 titulo: "Construcción: Git, Pull Requests, revisión y deuda técnica"
 materia: FP25
 orden: 5
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -55,6 +55,127 @@ La regla práctica es sencilla: **siempre anota la deuda consciente** (como tare
   Un Pull Request gigantesco que mezcla tres tareas distintas (por ejemplo, rediseño CSS + nuevas lecciones + refactor de pruebas) es casi imposible de revisar bien y multiplica los conflictos con `main`. Un PR, un propósito claro.
 </Cuidado>
 
+## Cómo funciona Git por dentro y por qué importa al resolver conflictos
+
+En la lección 4 viste cómo estructurar el código en módulos limpios; ahora toca colaborar sobre ese código sin pisarse. Git no guarda "listas de parches" sueltas: cada **commit** es una fotografía completa del árbol de archivos junto con un apuntador a su commit padre y un hash SHA-1/SHA-256 único. Una **rama (*branch*)** es simplemente una etiqueta móvil que apunta a un commit.
+
+Cuando dos personas editan la misma línea de un archivo en ramas distintas (por ejemplo, `docs/TAREAS.md`), Git no adivina quién tiene razón y detiene la fusión marcando un **conflicto**:
+
+```text
+<<<<<<< HEAD
+  - `FP27`: en revisión (gemini)
+=======
+  - `FP27`: hecha
+>>>>>>> origin/main
+```
+
+Resolverlo no consiste en borrar a ciegas uno de los bloques, sino en leer qué cambió en `main`, conservar ambos cambios si corresponden a tareas distintas, quitar los marcadores (`<<<<<<<`, `=======`, `>>>>>>>`) y volver a correr `npm run check`.
+
+### Qué revisa un buen revisor de Pull Request
+
+Al revisar un PR ajeno (o revisar el tuyo antes de pedir revisión), recorre esta lista en orden de impacto:
+
+1. **Corrección y alcance:** ¿cumple el objetivo y los criterios "Hecho cuando" sin colar cambios fuera de alcance?
+2. **Seguridad y privacidad:** ¿hay `dangerouslySetInnerHTML`, secretos, URLs inventadas o estilos inline que rompan la CSP?
+3. **Pruebas y casos límite:** ¿qué pasa si la entrada está vacía, falla la red o el archivo JSON está corrupto?
+4. **Legibilidad y mantenibilidad:** ¿se entiende el código dentro de 6 meses sin comentarios redundantes?
+
+### Errores comunes al trabajar con Git y PRs
+
+- **Hacer `git add .` sin mirar `git status`:** así se cuelan archivos temporales (`debug.log`), llaves `.env` o cambios accidentales en archivos compartidos.
+- **Usar `git push --force` en ramas compartidas:** reescribe commits que otro compañero ya descargó y rompe su historial local.
+- **Escribir mensajes de commit inútiles (`"cambios"`, `"fix"`, `"ahora sí"`):** cuando buscas qué commit introdujo un bug con `git bisect`, un mensaje descriptivo de una línea ahorra horas.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: flujo limpio de rama, verificación y PR en `PlataformaParaMi`
+
+Supón que vas a corregir un cálculo en `src/componentes/interactivos/lean-canvas/logica.ts`:
+
+1. **Actualizas `main` y creas una rama corta:**
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b fix/punto-equilibrio-cero
+   ```
+2. **Editas el código y agregas una prueba unitaria** que cubra el caso `margenContribucion <= 0`.
+3. **Verificas localmente antes de subir:**
+   ```bash
+   npm run check
+   git status -s
+   git diff --stat
+   ```
+4. **Haces commit enfocado y subes tu rama:**
+   ```bash
+   git add src/componentes/interactivos/lean-canvas/logica.ts src/componentes/interactivos/lean-canvas/logica.test.ts
+   git commit -m "Evita división por cero en el cálculo de punto de equilibrio"
+   git push -u origin fix/punto-equilibrio-cero
+   ```
+5. **Abres el PR** con *Qué cambia*, *Cómo se probó* y *Qué falta*, y esperas la CI en verde.
+
+### Ejemplo 2: resolver un conflicto en `docs/TAREAS.md` cuando `main` avanzó
+
+Mientras trabajabas en tu rama `gemini/G-48-fp25`, otro PR se integró en `main` marcando `FP27` como `hecha`. Al actualizar tu rama con `git fetch origin && git merge origin/main`, Git reporta conflicto en `docs/TAREAS.md`:
+
+1. Abres `docs/TAREAS.md` y ves `FP27: hecha` (de `origin/main`) junto a tu línea `FP25: en revisión (gemini)`.
+2. Conservas `FP27: hecha` (lo que ya está integrado en `main`) y conservas tu línea `FP25: en revisión (gemini)`, eliminando las líneas `<<<<<<<`, `=======` y `>>>>>>>`.
+3. Compruebas con `git diff docs/TAREAS.md` que tu PR solo cambia la línea de `FP25`.
+4. Corres `npm run check`, haces `git add docs/TAREAS.md && git commit` y subes de nuevo tu rama.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Mejora tres mensajes de commit"
+  pista="Un buen mensaje de commit en este repo está en español, en una sola línea, y explica QUÉ cambia en imperativo o presente ('Corrige...', 'Agrega...')."
+  solucion="a) 'Corrige el contraste de los botones deshabilitados en modo oscuro'. b) 'Agrega pruebas de casos límite para la importación de respaldos JSON'. c) 'Actualiza enlaces externos en las lecciones de FP26'."
+>
+  Reescribe estos tres mensajes vagos para que sean claros y útiles en `git log`: a) `"arreglos css"`, b) `"mas tests"`, c) `"update"`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿Qué comando revisa tus cambios antes de hacer commit?"
+  pista="Piensa en los dos comandos que muestran qué archivos cambiaron y exactamente qué líneas se agregaron o borraron."
+  solucion="`git status -s` lista los archivos modificados o sin seguimiento (evitando subir basura como `debug.log`), y `git diff` muestra línea por línea los cambios antes de añadirlos al staging con `git add`."
+>
+  Antes de ejecutar `git add` y `git commit`, ¿qué dos comandos de Git te permiten comprobar que no estás incluyendo archivos temporales ni cambios en archivos que no debías tocar?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Divide un PR sobrecargado en PRs enfocados"
+  pista="Aplica la regla 'un PR, un propósito claro' y separa infraestructura compartida de contenido."
+  solucion="PR 1: cambio en `tokens.css` y corrección de contraste (infraestructura compartida, revisado y validado con axe-core). PR 2: refactor de `anclas.ts` con sus pruebas en Vitest (sin mezclar funciones nuevas). PR 3: nuevas lecciones de una materia usando los tokens ya integrados. Así cada PR es pequeño, fácil de revisar y revertible sin afectar los demás."
+>
+  Tienes en la misma rama: 1) un cambio a `src/estilos/tokens.css`, 2) un refactor de `src/lib/anclas.ts` y 3) 4 lecciones nuevas en `src/content/`. Explica por qué conviene dividirlo y en qué orden abrirías los PRs.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Gestiona deuda técnica sin bloquear una entrega"
+  pista="Clasifica si el problema es un bloqueo de seguridad/corrección (se arregla ahora) o una mejora estructural (se registra y agenda en TAREAS.md)."
+  solucion="1) La vulnerabilidad XSS (dangerouslySetInnerHTML) NO es deuda técnica aceptable: es un fallo de seguridad que bloquea el PR y debe corregirse antes de integrar. 2) La duplicación menor entre dos funciones de formato sí puede registrarse como deuda técnica consciente en `TAREAS.md` (o un issue) para limpiarse en un PR dedicado de refactorización."
+>
+  Durante una revisión de PR encuentras dos hallazgos: (1) un componente usa `dangerouslySetInnerHTML` con texto de un feed externo, y (2) dos funciones de formato comparten 8 líneas repetidas. ¿Cuál bloquea el PR y cuál puede anotarse como deuda técnica controlada?
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** practicar la inspección de historial y diferencias en Git sobre el repositorio real de `PlataformaParaMi`.
+
+1. En la terminal dentro del repositorio, ejecuta `git log -n 10 --stat` para observar el tamaño y alcance típico de los commits del proyecto.
+2. Elige un commit reciente y ejecuta `git show --stat <hash>` para ver exactamente qué archivos tocó.
+3. Ejecuta `git branch -a` y comprueba la convención de nombres de ramas descrita en `docs/EQUIPO.md`.
+
+**Cómo comprobar tu resultado:** debes ver commits de una sola línea en español sin menciones a herramientas de IA ni `Co-Authored-By`, y cada commit debe tocar un conjunto coherente y acotado de archivos.
+
+## Videos de apoyo
+
+<Video youtube="hwP7WQkmECE" inicio="0:00" fin="2:00" titulo="Git Explained in 100 Seconds" canal="Fireship (inglés)" />
+
+<Video youtube="r8jQ9hVA2qs" inicio="0:00" fin="10:00" titulo="A brief introduction to Git for beginners" canal="GitHub (inglés)" />
+
 ## Practica
 
 <Pregunta
@@ -103,6 +224,70 @@ La regla práctica es sencilla: **siempre anota la deuda consciente** (como tare
   ]}
 >
   ¿Cuál de estos casos representa una deuda técnica consciente y bien gestionada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Leer ambos bloques en conflicto, conservar la información válida de main y de tu rama, borrar los marcadores y volver a correr npm run check.',
+    'Borrar el archivo completo y crear uno vacío.',
+    'Dejar los marcadores <<<<<<< y ======= porque Markdown los ignora.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: resolver un conflicto exige entender ambos cambios, fusionarlos correctamente y verificar que el proyecto siga compilando y pasando pruebas.',
+    'Borrar el archivo destruiría el historial de tareas del equipo.',
+    'Los marcadores rompen el archivo y la compilación o el formato.',
+  ]}
+>
+  Al actualizar tu rama desde `main`, Git marca un conflicto en `docs/TAREAS.md`. ¿Cuál es el procedimiento correcto para resolverlo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque reescribe el historial ya publicado y desincroniza o borra trabajo de otras personas que trabajen sobre esa rama.',
+    'Porque Git prohíbe subir archivos de texto con push --force.',
+    'Porque duplica el tamaño del disco duro.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: forzar un push sobre una rama compartida altera los hashes de commits que otros ya tienen como base.',
+    'Git técnicamente permite --force si no hay protección de rama, pero es peligroso en ramas compartidas.',
+    'No duplica el tamaño del disco; el riesgo es la pérdida o corrupción del historial colaborativo.',
+  ]}
+>
+  ¿Por qué se evita usar `git push --force` sobre ramas compartidas como `main`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Subir archivos temporales, registros de depuración o archivos .env con secretos por accidente.',
+    'Que Git cambie el idioma de los archivos a inglés.',
+    'Que Node.js deje de compilar TypeScript.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: revisar `git status -s` y `git diff` antes de `git add` evita filtrar secretos o basura en el historial.',
+    'Git nunca traduce archivos.',
+    'TypeScript no se ve afectado por el comando git add.',
+  ]}
+>
+  ¿Qué riesgo principal tiene ejecutar `git add .` a ciegas sin revisar antes `git status`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un fallo de seguridad (como inyección XSS) o una prueba rota que impide cumplir los criterios de aceptación.',
+    'Una diferencia menor de estilo que ya está fuera del alcance del PR.',
+    'Una idea para una mejora futura que puede ir en otro PR.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: los defectos de seguridad, corrección o CI rota deben resolverse antes de integrar a main.',
+    'Las sugerencias menores no bloqueantes pueden anotarse para después o resolverse rápido sin frenar el flujo.',
+    'Las mejoras futuras pertenecen a nuevas tareas en el backlog.',
+  ]}
+>
+  Al hacer revisión cruzada de un Pull Request, ¿qué tipo de hallazgo debe bloquear la integración?
 </Pregunta>
 
 ## Tarjetas de repaso

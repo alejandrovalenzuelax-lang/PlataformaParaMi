@@ -6,5 +6,6 @@ import Pregunta from './Pregunta.astro';
 import Tarjetas from './Tarjetas.astro';
 import Recurso from './Recurso.astro';
 import Codigo from './Codigo.astro';
+import Ejercicio from './Ejercicio.astro';
 
-export const componentesLeccion = { Imagen, Video, Clave, Cuidado, Pregunta, Tarjetas, Recurso, pre: Codigo };
+export const componentesLeccion = { Imagen, Video, Clave, Cuidado, Pregunta, Tarjetas, Recurso, Ejercicio, pre: Codigo };

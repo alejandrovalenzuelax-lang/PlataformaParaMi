@@ -2,7 +2,7 @@
 titulo: "Metodologías ágiles: Scrum, Kanban y métricas de flujo"
 materia: FP25
 orden: 8
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -63,6 +63,104 @@ Observa por qué funciona tan bien:
   Estimar tareas en horas exactas como si fueran promesas contractuales suele fallar en software porque siempre aparecen incógnitas técnicas. Estimar por complejidad relativa y dividir tareas grandes en entregas pequeñas produce planes mucho más realistas.
 </Cuidado>
 
+## La Ley de Little: matemáticas simples para entender el flujo
+
+En la lección 7 automatizaste las compuertas de calidad para que el código fluya rápido hacia producción. Ahora necesitas entender matemáticamente por qué limitar el **WIP** (*Work In Progress*) acelera las entregas. La **Ley de Little** relaciona tres variables promedio de cualquier sistema estable:
+
+`Cycle Time = WIP / Throughput`
+
+- **`WIP`:** número promedio de tareas en curso simultáneamente.
+- **`Throughput`:** tasa de terminación (por ejemplo, `2` tareas terminadas por semana).
+- **`Cycle Time`:** tiempo promedio desde que empiezas una tarea hasta que se integra en `main`.
+
+Si un equipo termina `2` tareas por semana (`Throughput = 2`) y mantiene `10` tareas abiertas a la vez (`WIP = 10`), cada tarea tarda en promedio `10 / 2 = 5 semanas` en completarse. Si reduce su límite a `WIP = 2` sin cambiar el throughput, el *cycle time* cae a `2 / 2 = 1 semana`: el mismo equipo entrega resultados cinco veces más rápido al usuario y descubre errores cuatro semanas antes.
+
+### Scrum frente a Kanban: cuándo elegir cada uno
+
+- **Scrum** brilla cuando un equipo construye un producto con metas por iteración (sprints de 1–2 semanas) y necesita cadencia fija para alinear prioridades con negocio (*Sprint Review*) y mejorar el proceso (*Sprint Retrospective*).
+- **Kanban** brilla cuando el trabajo llega en flujo continuo o con prioridades cambiantes (soporte, mantenimiento, trabajo asíncrono por tareas como `docs/TAREAS.md`), donde imponer sprints rígidos añade fricción innecesaria.
+- Muchos equipos maduros usan **Scrumban**: flujo continuo y límites WIP de Kanban combinados con retrospectivas periódicas de Scrum.
+
+### Errores comunes al adoptar metodologías ágiles
+
+- **Convertir la Daily en un reporte al jefe:** la *Daily Scrum* (máximo 15 min) es una reunión de sincronización entre quienes construyen para detectar bloqueos y ajustar el plan del día, no un interrogatorio de estatus.
+- **Medir velocidad (*story points*) para comparar personas:** los puntos de historia solo sirven para que un equipo estime su propia capacidad; usarlos para evaluar individuos incentiva inflar estimaciones y destruye la colaboración.
+- **No respetar la *Definition of Done*:** dar por "terminada" una tarea que aún no tiene pruebas o revisión crea trabajo oculto que explota al final del proyecto.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: calcular *cycle time* y detectar un cuello de botella con la Ley de Little
+
+Un equipo de desarrollo mantiene un throughput estable de `3` PRs integrados por semana. Durante un mes abren demasiadas ramas paralelas y su `WIP` promedio sube de `3` a `12` tareas (4 en curso + 8 esperando revisión).
+
+1. **Con `WIP = 3`:** `Cycle Time = 3 / 3 = 1 semana` por tarea.
+2. **Con `WIP = 12`:** `Cycle Time = 12 / 3 = 4 semanas` por tarea (las ramas envejecen, acumulan conflictos con `main` y obligan a retrabajo).
+3. **Acción correctiva:** imponer un límite `WIP = 1` en `en curso` por persona y dedicar tiempo primero a revisar los `8` PRs acumulados hasta vaciar el cuello de botella.
+
+### Ejemplo 2: dividir una historia grande usando estimación relativa
+
+El equipo debe implementar la página `/cursos` (`P-09`) y la estima inicialmente como demasiado grande para un solo incremento (13 puntos). En vez de meterla entera en un sprint arriesgado, la parten en tres historias chicas:
+
+1. **Historia A (3 puntos):** definir esquema Zod de `recursos.json` con 10 recursos comprobados y prueba unitaria de validación.
+2. **Historia B (5 puntos):** construir `/cursos` con filtros por materia e idioma y aviso de vencimiento `≤ 14 días`, validado con `axe-core`.
+3. **Historia C (2 puntos):** completar los 30 recursos reales comprobados y verificar todos los enlaces con `lychee`.
+
+Cada historia cabe en 1–2 días, mantiene `WIP` bajo y cumple la *Definition of Done* completa.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Aplica la Ley de Little a un tablero Kanban"
+  pista="Sustituye en Cycle Time = WIP / Throughput manteniendo consistentes las unidades (tareas y semanas)."
+  solucion="a) Cycle Time = 8 / 4 = 2 semanas. b) Si reducen WIP a 4 con el mismo throughput de 4 tareas/semana: Cycle Time = 4 / 4 = 1 semana (entrega el doble de rápido por tarea)."
+>
+  Un equipo entrega en promedio `4` tareas por semana (`Throughput = 4`). a) Si mantiene `WIP = 8` tareas abiertas a la vez, ¿cuál es su *cycle time* promedio? b) ¿A cuánto baja el *cycle time* si limita el `WIP` a `4`?
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distingue Lead Time de Cycle Time en un caso real"
+  pista="Lead Time cuenta desde que la tarea entra al backlog; Cycle Time cuenta solo desde que alguien la pasa a 'en curso'."
+  solucion="Lead Time = del día 1 al día 14 = 13 días (incluye los 9 días de espera en el backlog). Cycle Time = del día 10 al día 14 = 4 días (trabajo activo + revisión + integración)."
+>
+  Una tarea se anota en `docs/TAREAS.md` el día 1 (`pendiente`), alguien la toma el día 10 (`en curso`), abre PR el día 12 (`en revisión`) y se integra el día 14 (`hecha`). Calcula el ***Lead Time*** y el ***Cycle Time***.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Identifica el evento correcto de Scrum para cuatro situaciones"
+  pista="Recuerda los 4 eventos: Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective."
+  solucion="a) Sprint Review (inspeccionar el incremento con usuarios/interesados). b) Sprint Retrospective (mejorar el proceso y herramientas del equipo). c) Daily Scrum (coordinar bloqueos y plan de las próximas 24 horas). d) Sprint Planning (definir el objetivo y el plan del sprint que inicia)."
+>
+  ¿En qué evento de Scrum corresponde abordar cada situación? a) Mostrar a Howard las nuevas lecciones desplegadas para recoger su retroalimentación. b) Acordar que a partir de mañana correrán `presupuesto:js` antes de abrir cada PR. c) Avisar que una dependencia externa bloqueó la tarea de hoy. d) Elegir qué tareas del backlog entran al siguiente sprint de 2 semanas.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diagnostica por qué falló el uso de story points en un equipo"
+  pista="Piensa en la Ley de Goodhart: 'Cuando una métrica se convierte en objetivo de evaluación individual, deja de ser una buena métrica'."
+  solucion="Al usar story points para premiar o castigar a cada desarrollador, el equipo empieza a inflar estimaciones (lo que era 2 pasa a ser 5), evita ayudar a compañeros en revisiones de PR (porque revisar no suma puntos individuales) y sacrifica pruebas para cerrar más puntos. El resultado es menor calidad real y métricas inútiles."
+>
+  Una empresa decide pagar bonos a cada desarrollador según cuántos *story points* cierre individualmente cada sprint. Predice **3 consecuencias negativas** que esto provocará en la calidad y en la colaboración del equipo.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** analizar `docs/TAREAS.md` como un tablero Kanban real y medir su flujo actual.
+
+1. Abre `docs/TAREAS.md` y cuenta cuántas tareas están en cada estado: `pendiente`, `en curso`, `en revisión`, `hecha` y `bloqueada`.
+2. Comprueba si hay alguna columna acumulando demasiadas tareas (cuello de botella) y verifica si existe alguna tarea `en curso` cuya dependencia todavía no esté en `hecha`.
+3. Ejecuta en Node el cálculo de la Ley de Little para tu conteo actual de tareas `en revisión` suponiendo un ritmo de revisión de `3` PRs por día: cuánto tarda un PR nuevo en integrarse hoy frente a cuando solo hay `2` PRs en la fila.
+
+**Cómo comprobar tu resultado:** debes obtener un conteo exacto por estado en `docs/TAREAS.md` y comprobar numéricamente con `Cycle Time = WIP / Throughput` que vaciar la fila de revisión reduce directamente el tiempo de espera de cada entrega nueva.
+
+## Videos de apoyo
+
+<Video youtube="9TycLR0TqFA" inicio="0:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
+
+<Video youtube="iVaFVa7HYj4" inicio="0:00" fin="6:00" titulo="What is Kanban? - Agile Coach" canal="Atlassian (inglés)" />
+
 ## Practica
 
 <Pregunta
@@ -111,6 +209,70 @@ Observa por qué funciona tan bien:
   ]}
 >
   Si un equipo nota que tiene 8 PRs atascados en la columna `en revisión` y ninguno avanzando a `hecha`, ¿qué medida mejora el flujo real?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '3 semanas.',
+    '12 semanas.',
+    '0.33 semanas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: por la Ley de Little, Cycle Time = WIP / Throughput = 9 / 3 = 3 semanas.',
+    '12 semanas sería sumar 9 + 3, no dividir WIP entre Throughput.',
+    '0.33 semanas invierte la fórmula (Throughput / WIP).',
+  ]}
+>
+  Según la Ley de Little, si un equipo tiene un `WIP` promedio de `9` tareas y un `Throughput` de `3` tareas por semana, ¿cuál es su *Cycle Time* promedio?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Product Owner.',
+    'Scrum Master.',
+    'Ninguno; el orden se elige al azar cada mañana.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el Product Owner maximiza el valor del producto y ordena el Product Backlog.',
+    'El Scrum Master facilita el proceso y elimina impedimentos, pero no define prioridades de negocio.',
+    'Elegir al azar destruye el foco en el valor para el usuario.',
+  ]}
+>
+  En Scrum, ¿qué rol es responsable de ordenar el *Product Backlog* para maximizar el valor entregado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el equipo infle estimaciones y deje de colaborar en revisiones de código porque no suman puntos individuales.',
+    'Que la calidad del software mejore automáticamente al doble.',
+    'Que desaparezcan todos los bugs de producción.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: los story points son una herramienta de planeación del equipo, nunca una métrica de desempeño individual.',
+    'Presionar por puntos individuales suele reducir las pruebas y la calidad.',
+    'Los puntos no tienen relación con eliminar bugs; de hecho, apresurarse suele aumentarlos.',
+  ]}
+>
+  ¿Qué efecto adverso ocurre cuando se usan los *story points* para evaluar o rankear individualmente a cada desarrollador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un flujo continuo de mantenimiento y tareas independientes donde las prioridades cambian con frecuencia.',
+    'Un proyecto que prohíbe limitar el trabajo en curso.',
+    'Un proyecto donde nunca se visualiza el estado de las tareas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: Kanban destaca en flujo continuo (soporte, mantenimiento, tareas por cola como TAREAS.md) gracias a sus límites WIP sin obligar a sprints cerrados.',
+    'Limitar el WIP es precisamente la esencia de Kanban.',
+    'Visualizar el flujo de trabajo es el primer principio de Kanban.',
+  ]}
+>
+  ¿En qué escenario encaja mejor **Kanban** que **Scrum** estricto?
 </Pregunta>
 
 ## Tarjetas de repaso
