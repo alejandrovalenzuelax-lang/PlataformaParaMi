@@ -318,7 +318,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `fundamentos-2` (ruta/fundamentos 08 a 14): en revisión (gemini)
   - `FP30` (Sistemas operativos): en revisión (gemini)
   - `FP31` (Frameworks de programación web): en revisión (gemini)
-  - `FP32` (Modelado y simulación de bases de datos): pendiente
+  - `FP32` (Modelado y simulación de bases de datos): en revisión (gemini)
   - `FP28` (Seguridad informática e ingeniería social): pendiente
   - `FP29` (Administración de proyectos de software): pendiente
   - `FA06` (Testing): pendiente

@@ -2,7 +2,7 @@
 titulo: "SQL práctico: DDL, DML, JOIN, agregación y vistas"
 materia: FP32
 orden: 4
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -37,6 +37,143 @@ Prueba consultas directamente sobre datos ficticios de ejemplo aquí mismo:
 - **`WHERE`** filtra filas individuales **antes** de agrupar con `GROUP BY`.
 - **`HAVING`** filtra grupos **después** de calcular agregaciones como `COUNT(*)` o `SUM(total)`.
 - **`CREATE VIEW`:** guarda una consulta `SELECT` con nombre propio para simplificar reportes y controlar qué columnas ven otros roles sin duplicar datos.
+
+## Orden lógico de ejecución de una consulta SQL y errores comunes
+
+Aunque escribes `SELECT` al principio, el motor SQL evalúa las cláusulas en este orden lógico:
+
+`FROM / JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`.
+
+Conocer ese orden explica al instante por qué **no** puedes usar un alias creado en `SELECT` dentro de `WHERE`, ni una agregación como `SUM(total)` dentro de `WHERE`.
+
+Errores frecuentes al escribir consultas SQL:
+
+- **Filtrar la tabla derecha de un `LEFT JOIN` dentro del `WHERE`:** escribir `LEFT JOIN pedidos p ON ... WHERE p.estado = 'pagado'` descarta las filas donde `p.estado` es `NULL` y convierte silenciosamente tu `LEFT JOIN` en un `INNER JOIN`. El filtro sobre la tabla derecha debe ir en la cláusula **`ON`**.
+- **Incluir columnas no agregadas en `SELECT` sin listarlas en `GROUP BY`:** en SQL estándar (y PostgreSQL), toda columna del `SELECT` debe estar en `GROUP BY` o envuelta en una función de agregación (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`).
+- **Usar `COUNT(*)` en un `LEFT JOIN` pensando que contará `0`:** si un cliente no tiene pedidos, el `LEFT JOIN` produce `1` fila con `p.id = NULL`; `COUNT(*)` devuelve `1`, mientras **`COUNT(p.id)`** devuelve correctamente **`0`**.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Contar pedidos por cliente incluyendo los que tienen `0` pedidos
+
+```sql
+SELECT c.id, c.nombre, COUNT(p.id) AS total_pedidos, COALESCE(SUM(p.total), 0) AS monto_total
+FROM clientes c
+LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.estado = 'pagado'
+GROUP BY c.id, c.nombre
+ORDER BY monto_total DESC;
+```
+
+1. `LEFT JOIN` conserva a todos los clientes; poner `p.estado = 'pagado'` dentro del `ON` mantiene a los clientes sin pedidos pagados.
+2. `COUNT(p.id)` cuenta `0` cuando `p.id` es `NULL` (en lugar de `1` con `COUNT(*)`).
+3. `COALESCE(SUM(p.total), 0)` reemplaza `NULL` por `0` para mostrar un total limpio.
+
+### Ejemplo 2: Filtrar grupos con `HAVING` después de `WHERE`
+
+Queremos los clientes con **más de \$1 000** acumulados solo considerando pedidos pagados en 2026:
+
+```sql
+SELECT cliente_id, COUNT(*) AS num_pedidos, SUM(total) AS acumulado
+FROM pedidos
+WHERE estado = 'pagado' AND fecha >= '2026-01-01'
+GROUP BY cliente_id
+HAVING SUM(total) > 1000
+ORDER BY acumulado DESC;
+```
+
+`WHERE` elimina antes de agrupar los pedidos cancelados o de años anteriores; `HAVING` descarta después de agrupar a los clientes que no superaron `$1000`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir entre WHERE y HAVING en tres filtros"
+  pista="¿La condición se evalúa sobre cada fila individual (WHERE) o sobre el resumen de un grupo (HAVING)?"
+>
+  En una consulta sobre `ventas(id, sucursal, categoria, monto)` agrupada por `sucursal`, indica si cada condición va en `WHERE` o en `HAVING`:
+  a) Solo ventas de la categoría `'libros'`.
+  b) Solo sucursales con promedio de venta mayor a `$500`.
+  c) Solo sucursales con al menos `10` ventas registradas.
+<div slot="solucion">
+
+- a) **`WHERE categoria = 'libros'`** (filtra filas antes de agrupar).
+- b) **`HAVING AVG(monto) > 500`** (filtra grupos tras calcular el promedio).
+- c) **`HAVING COUNT(*) >= 10`** (filtra grupos tras contar).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar el bug en un LEFT JOIN con COUNT(*)"
+  pista="Cuando un cliente tiene 0 pedidos, el LEFT JOIN genera 1 fila con NULL en las columnas de pedidos."
+>
+  Tienes 2 clientes: Ana (con 2 pedidos) y Luis (con 0 pedidos). Si ejecutas `SELECT c.nombre, COUNT(*) FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id GROUP BY c.id, c.nombre;`, ¿qué número erróneo devuelve para Luis y cómo lo corriges?
+<div slot="solucion">
+
+- Devuelve **`Luis: 1`** (erróneo), porque `COUNT(*)` cuenta la fila generada por `LEFT JOIN` aunque `p.id` sea `NULL`.
+- **Corrección:** sustituir `COUNT(*)` por **`COUNT(p.id)`**, que ignora `NULL` y devuelve correctamente **`Luis: 0`** y **`Ana: 2`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evitar que WHERE convierta un LEFT JOIN en INNER JOIN"
+  pista="Si pones p.estado = 'pagado' en WHERE, cualquier fila donde p.estado es NULL queda eliminada."
+>
+  Reescribe esta consulta para que siga mostrando a los clientes que no tienen ningún pedido pagado:
+
+  ```sql
+  SELECT c.nombre, p.id
+  FROM clientes c
+  LEFT JOIN pedidos p ON p.cliente_id = c.id
+  WHERE p.estado = 'pagado';
+  ```
+<div slot="solucion">
+
+```sql
+SELECT c.nombre, p.id
+FROM clientes c
+LEFT JOIN pedidos p
+  ON p.cliente_id = c.id AND p.estado = 'pagado';
+```
+
+Mover `p.estado = 'pagado'` al `ON` aplica el filtro antes de rellenar con `NULL` a los clientes sin coincidencia.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Encapsular un reporte frecuente con una vista segura"
+  pista="CREATE VIEW nombre AS SELECT ... expone solo las columnas autorizadas sin incluir datos sensibles."
+>
+  Quieres que el equipo de analítica consulte el resumen mensual de pedidos por cliente sin acceder a `clientes.correo` ni `clientes.telefono`. Escribe una vista `vista_resumen_clientes` que exponga solo `cliente_id`, `nombre`, `total_pedidos` y `monto_total`.
+<div slot="solucion">
+
+```sql
+CREATE VIEW vista_resumen_clientes AS
+SELECT
+  c.id AS cliente_id,
+  c.nombre,
+  COUNT(p.id) AS total_pedidos,
+  COALESCE(SUM(p.total), 0) AS monto_total
+FROM clientes c
+LEFT JOIN pedidos p ON p.cliente_id = c.id
+GROUP BY c.id, c.nombre;
+```
+
+Así el rol de analítica recibe permisos de `SELECT` únicamente sobre `vista_resumen_clientes`, aplicando mínimo privilegio.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Usa el interactivo `<ConsultasSql />` de esta lección para probar: (a) un `SELECT` con `WHERE`, (b) un `INNER JOIN`, (c) un `LEFT JOIN` y (d) una agregación con `GROUP BY` y `HAVING`.
+2. Observa cuántas filas devuelve `INNER JOIN` frente a `LEFT JOIN` cuando existe un registro padre sin hijos.
+3. **Criterio de comprobación:** obtienes en `<ConsultasSql />` resultados exactos usando `GROUP BY` + `HAVING` y compruebas la diferencia de conteo entre `INNER JOIN` y `LEFT JOIN`.
 
 <Video youtube="HXV3zeQKqGY" inicio="0:00" fin="20:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -88,6 +225,70 @@ Prueba consultas directamente sobre datos ficticios de ejemplo aquí mismo:
   ]}
 >
   ¿Qué es una vista (`CREATE VIEW`) en SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY.',
+    'FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.',
+    'LIMIT → ORDER BY → SELECT → HAVING → GROUP BY → WHERE → FROM.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'SELECT se escribe primero, pero lógicamente se evalúa después de FROM, WHERE, GROUP BY y HAVING.',
+    'Correcto: conocer este orden explica por qué WHERE no ve alias de SELECT ni resultados de agregación.',
+    'LIMIT y ORDER BY son las últimas fases de la consulta, nunca las primeras.',
+  ]}
+>
+  ¿Cuál es el orden lógico en el que el motor SQL evalúa las cláusulas de una consulta `SELECT`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'COUNT(*) siempre devuelve 0 cuando una tabla tiene un LEFT JOIN aplicado.',
+    'COUNT(*) lanza un error de sintaxis si la tabla izquierda tiene más filas que la derecha.',
+    'COUNT(*) cuenta la fila con NULL generada por LEFT JOIN y devuelve 1; COUNT(p.id) ignora NULL y devuelve 0.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'COUNT(*) cuenta filas existentes en el resultado intermedio, aunque las columnas derechas sean NULL.',
+    'Es sintácticamente válido; el problema es semántico (cuenta 1 en vez de 0).',
+    'Correcto: usar COUNT(columna_derecha_pk) da el conteo exacto de hijos relacionados.',
+  ]}
+>
+  Al contar pedidos por cliente usando `clientes LEFT JOIN pedidos`, ¿por qué `COUNT(pedidos.id)` es correcto y `COUNT(*)` produce un error lógico para clientes sin pedidos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El filtro en WHERE mantiene a los clientes sin pedidos y rellena p.estado con el texto "pagado".',
+    'El filtro en WHERE descarta las filas donde p.estado es NULL, convirtiendo de hecho el LEFT JOIN en un INNER JOIN.',
+    'El filtro en WHERE duplica el número de filas devueltas por cada cliente sin coincidencia.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'WHERE nunca inventa ni rellena valores; simplemente filtra filas donde la condición no es TRUE.',
+    'Correcto: para conservar los clientes sin pedidos pagados, la condición p.estado = "pagado" debe ir en el ON.',
+    'Al contrario: elimina filas en vez de duplicarlas.',
+  ]}
+>
+  ¿Qué efecto inesperado ocurre cuando escribes `clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.estado = 'pagado'`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Devuelve una cadena vacía cuando la suma es negativa para evitar números con signo.',
+    'Elimina de la base de datos todos los pedidos cuyo total esté vacío.',
+    'Sustituye el resultado NULL de SUM(p.total) por 0 cuando un cliente no tiene pedidos.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'COALESCE devuelve el primer argumento no nulo; no cambia números negativos por cadenas.',
+    'COALESCE es una función de lectura dentro de SELECT y nunca borra registros.',
+    'Correcto: SUM sobre cero filas devuelve NULL, y COALESCE(SUM(...), 0) entrega un cero limpio.',
+  ]}
+>
+  ¿Qué hace `COALESCE(SUM(p.total), 0)` en un reporte de ventas por cliente con `LEFT JOIN`?
 </Pregunta>
 
 ## Tarjetas para repasar
