@@ -36,7 +36,7 @@ const lecciones = await getCollection('ruta');
                 <h2 id={`camino-${clave}`} class="text-2xl font-semibold text-texto">{titulo}</h2>
                 <p class="mt-1 text-sm text-secundario">{descripcion}</p>
               </div>
-              <a href={`/practicar/${clave}/`} class="btn btn-secundario shrink-0">
+              <a href={`/practicar/${clave}/`} class="btn btn-secundario max-w-full whitespace-normal text-center">
                 Practicar examen de {titulo}
               </a>
             </div>
@@ -63,7 +63,7 @@ const lecciones = await getCollection('ruta');
                                 <p class="font-semibold text-texto">{leccion.data.titulo}</p>
                                 <p class="mt-0.5 text-sm text-secundario">{objetivo}</p>
                               </div>
-                              <span class="insignia shrink-0 font-mono tabular-nums" data-progreso={`ruta/${leccion.id}`}>
+                              <span class="insignia max-w-full whitespace-normal font-mono tabular-nums sm:shrink-0" data-progreso={`ruta/${leccion.id}`}>
                                 Sin empezar · Lectura: 0 %
                               </span>
                             </a>
@@ -95,7 +95,7 @@ const lecciones = await getCollection('ruta');
                         class="tarjeta-interactiva flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <span class="font-semibold text-texto">{data.titulo}</span>
-                        <span class="insignia shrink-0 font-mono tabular-nums" data-progreso={`ruta/${id}`}>
+                        <span class="insignia max-w-full whitespace-normal font-mono tabular-nums sm:shrink-0" data-progreso={`ruta/${id}`}>
                           Sin empezar · Lectura: 0 %
                         </span>
                       </a>
@@ -121,7 +121,7 @@ const lecciones = await getCollection('ruta');
                 class="tarjeta-interactiva flex h-full flex-col justify-between gap-2"
               >
                 <div>
-                  <span class="insignia">Etapa {p.etapa} · {p.une}</span>
+                  <span class="insignia max-w-full whitespace-normal">Etapa {p.etapa} · {p.une}</span>
                   <p class="mt-2 font-semibold text-texto">{p.titulo}</p>
                 </div>
                 <p class="text-sm text-secundario">{p.resumen}</p>
