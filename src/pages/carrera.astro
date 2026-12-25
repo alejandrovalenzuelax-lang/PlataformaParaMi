@@ -46,116 +46,128 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
 ---
 
 <Base titulo="Mapa de la carrera">
-  <p class="max-w-lectura text-secundario">
-    Generado directamente desde <code>docs/temarios/MAPA.md</code> y los temarios propuestos de cada bloque. Sirve para ver la seriación entre materias y decidir qué bases adelantar en la ruta.
-  </p>
-
-  <section class="mt-8" aria-labelledby="diagrama-seriacion">
-    <h2 id="diagrama-seriacion" class="mb-3 text-xl font-semibold">Seriación por bloques</h2>
-    <MapaSeriacion client:visible bloques={mapa.bloques} aristas={mapa.aristas} />
-  </section>
-
-  <section class="mt-10 max-w-lectura" aria-labelledby="bases-ahora">
-    <h2 id="bases-ahora" class="mb-3 text-xl font-semibold">Bases que complementar desde ahora</h2>
-    <p class="mb-4 text-sm text-secundario">
-      Temas transversales que piden varias materias y que puedes adelantar hoy en la <a href="/ruta/" class="text-acento underline underline-offset-4">ruta de estudio</a>.
+  <div class="max-w-contenido">
+    <p class="max-w-lectura text-base leading-relaxed text-secundario">
+      Generado directamente desde <code class="rounded-sm bg-superficie-alt px-1.5 py-0.5 font-mono text-sm">docs/temarios/MAPA.md</code> y los temarios propuestos de cada bloque. Sirve para ver la seriación entre materias y decidir qué bases adelantar en la ruta.
     </p>
-    <ol class="grid gap-3">
-      {mapa.bases.map((base) => {
-        const enlaces = enlazarBaseConRuta(base.titulo, rutasPublicadas);
-        return (
-          <li class="rounded-control border border-borde bg-superficie p-4">
-            <p class="font-semibold">
-              {base.numero}. {base.titulo}
-              {base.detalle && <span class="font-normal text-secundario"> ({base.detalle})</span>}
-            </p>
-            <p class="mt-1 text-sm text-secundario">
-              La piden: {base.laPiden.length > 0 ? base.laPiden.join(', ') : 'Todas'} · Cuándo: {base.cuando}
-            </p>
-            <div class="mt-2 flex flex-wrap gap-3 text-sm">
-              {enlaces.map((e) => (
-                <a href={e.href} class="font-medium text-acento underline underline-offset-4">{e.texto}</a>
-              ))}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  </section>
 
-  <section class="mt-10 max-w-lectura" aria-labelledby="bloques-temarios">
-    <h2 id="bloques-temarios" class="mb-4 text-xl font-semibold">Bloques y temarios propuestos</h2>
-    <div class="grid gap-8">
+    <nav aria-label="Bloques de la carrera" class="mt-5 flex flex-wrap gap-2">
       {mapa.bloques.map((bloque) => (
-        <section id={bloque.id} aria-labelledby={`titulo-${bloque.id}`}>
-          <h3 id={`titulo-${bloque.id}`} class="mb-3 text-lg font-semibold">{bloque.titulo}</h3>
-          <ul class="grid gap-3">
-            {bloque.materias.map((m) => {
-              const temario = temarios.get(m.clave);
-              return (
-                <li id={`materia-${m.clave.toLowerCase()}`} class="rounded-control border border-borde bg-superficie p-4">
-                  <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <p class="font-semibold">{m.clave} · {m.nombre}</p>
-                    {m.urlMateria && (
-                      <a href={m.urlMateria} class="text-sm font-medium text-acento underline underline-offset-4">
-                        Ir a la materia
-                      </a>
-                    )}
-                  </div>
-                  <p class="mt-1 text-sm text-secundario">
-                    Requiere: {m.requiere.length > 0 ? m.requiere.join(', ') : '—'}
-                    {m.abreA.length > 0 && ` · Abre a: ${m.abreA.join(', ')}`}
-                  </p>
-                  {m.adelantarRuta && (
-                    <p class="mt-1 text-sm text-secundario">Qué adelantar: {m.adelantarRuta}</p>
-                  )}
-                  {temario && temario.unidades.length > 0 && (
-                    <details class="mt-3 text-sm">
-                      <summary class="cursor-pointer font-medium text-acento underline underline-offset-4">
-                        Ver temario propuesto ({temario.unidades.length} unidades)
-                      </summary>
-                      {temario.basesAntes && (
-                        <p class="mt-2 text-secundario"><strong>Bases antes:</strong> {temario.basesAntes}</p>
-                      )}
-                      <ol class="mt-2 list-decimal space-y-1 ps-5">
-                        {temario.unidades.map((u) => (
-                          <li><strong>{u.unidad}:</strong> {u.temas}</li>
-                        ))}
-                      </ol>
-                      {temario.proyecto && (
-                        <p class="mt-2 text-secundario"><strong>Proyecto:</strong> {temario.proyecto}</p>
-                      )}
-                    </details>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <a href={`#${bloque.id}`} class="chip">{bloque.titulo}</a>
       ))}
-    </div>
-  </section>
+    </nav>
 
-  {mapa.aprobadas.length > 0 && (
-    <section class="mt-10 max-w-lectura" aria-labelledby="ya-aprobadas">
-      <h2 id="ya-aprobadas" class="mb-3 text-xl font-semibold">Ya aprobadas</h2>
-      <ul class="divide-y divide-borde border-y border-borde">
-        {mapa.aprobadas.map((a) => (
-          <li class="flex flex-wrap justify-between gap-2 py-2 text-sm">
-            <span><strong>{a.clave}</strong> · {a.materia}</span>
-            <span class="text-secundario">{a.periodo} · Calificación {a.calificacion}</span>
-          </li>
+    <section class="mt-8" aria-labelledby="diagrama-seriacion">
+      <h2 id="diagrama-seriacion" class="mb-3 text-xl font-semibold text-texto">Seriación por bloques</h2>
+      <MapaSeriacion client:visible bloques={mapa.bloques} aristas={mapa.aristas} />
+    </section>
+
+    <section class="mt-10 max-w-lectura" aria-labelledby="bases-ahora">
+      <h2 id="bases-ahora" class="text-xl font-semibold text-texto">Bases que complementar desde ahora</h2>
+      <p class="mt-1.5 text-sm text-secundario">
+        Temas transversales que piden varias materias y que puedes adelantar hoy en la <a href="/ruta/" class="enlace">ruta de estudio</a>.
+      </p>
+      <ol class="mt-4 grid gap-3">
+        {mapa.bases.map((base) => {
+          const enlaces = enlazarBaseConRuta(base.titulo, rutasPublicadas);
+          return (
+            <li class="tarjeta">
+              <p class="font-semibold text-texto">
+                <span class="me-1.5 font-mono text-xs text-secundario">{base.numero}.</span>
+                {base.titulo}
+                {base.detalle && <span class="font-normal text-secundario"> ({base.detalle})</span>}
+              </p>
+              <p class="mt-1 text-sm text-secundario">
+                La piden: {base.laPiden.length > 0 ? base.laPiden.join(', ') : 'Todas'} · Cuándo: {base.cuando}
+              </p>
+              <div class="mt-2.5 flex flex-wrap gap-3 text-sm">
+                {enlaces.map((e) => (
+                  <a href={e.href} class="enlace font-medium">{e.texto}</a>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+
+    <section class="mt-10 max-w-lectura" aria-labelledby="bloques-temarios">
+      <h2 id="bloques-temarios" class="mb-4 text-xl font-semibold text-texto">Bloques y temarios propuestos</h2>
+      <div class="grid gap-8">
+        {mapa.bloques.map((bloque) => (
+          <section id={bloque.id} class="scroll-mt-20" aria-labelledby={`titulo-${bloque.id}`}>
+            <h3 id={`titulo-${bloque.id}`} class="mb-3 border-b border-borde pb-2 text-lg font-semibold text-texto">{bloque.titulo}</h3>
+            <ul class="grid gap-3">
+              {bloque.materias.map((m) => {
+                const temario = temarios.get(m.clave);
+                return (
+                  <li id={`materia-${m.clave.toLowerCase()}`} class="tarjeta">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <p class="font-semibold text-texto">
+                        <span class="me-2 font-mono text-xs text-secundario">{m.clave}</span>
+                        {m.nombre}
+                      </p>
+                      {m.urlMateria && (
+                        <a href={m.urlMateria} class="enlace text-sm font-medium">
+                          Ir a la materia
+                        </a>
+                      )}
+                    </div>
+                    <p class="mt-1.5 text-sm text-secundario">
+                      Requiere: {m.requiere.length > 0 ? m.requiere.join(', ') : '—'}
+                      {m.abreA.length > 0 && ` · Abre a: ${m.abreA.join(', ')}`}
+                    </p>
+                    {m.adelantarRuta && (
+                      <p class="mt-1 text-sm text-secundario">Qué adelantar: {m.adelantarRuta}</p>
+                    )}
+                    {temario && temario.unidades.length > 0 && (
+                      <details class="mt-3 border-t border-borde pt-2.5 text-sm">
+                        <summary class="cursor-pointer font-medium text-acento underline underline-offset-4">
+                          Ver temario propuesto ({temario.unidades.length} unidades)
+                        </summary>
+                        {temario.basesAntes && (
+                          <p class="mt-2 text-secundario"><strong>Bases antes:</strong> {temario.basesAntes}</p>
+                        )}
+                        <ol class="mt-2 list-decimal space-y-1.5 ps-5 leading-relaxed">
+                          {temario.unidades.map((u) => (
+                            <li><strong>{u.unidad}:</strong> {u.temas}</li>
+                          ))}
+                        </ol>
+                        {temario.proyecto && (
+                          <p class="mt-2 text-secundario"><strong>Proyecto:</strong> {temario.proyecto}</p>
+                        )}
+                      </details>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
     </section>
-  )}
 
-  {mapa.observaciones.length > 0 && (
-    <section class="mt-10 max-w-lectura" aria-labelledby="notas-mapa">
-      <h2 id="notas-mapa" class="mb-3 text-xl font-semibold">Lo que se ve en el mapa</h2>
-      <ul class="list-disc space-y-2 ps-5 text-sm text-secundario">
-        {mapa.observaciones.map((obs) => <li>{obs}</li>)}
-      </ul>
-    </section>
-  )}
+    {mapa.aprobadas.length > 0 && (
+      <section class="tarjeta mt-10 max-w-lectura" aria-labelledby="ya-aprobadas">
+        <h2 id="ya-aprobadas" class="text-lg font-semibold text-texto">Ya aprobadas</h2>
+        <ul class="mt-3 divide-y divide-borde">
+          {mapa.aprobadas.map((a) => (
+            <li class="flex flex-wrap justify-between gap-2 py-2.5 text-sm">
+              <span><strong class="font-mono">{a.clave}</strong> · {a.materia}</span>
+              <span class="text-secundario tabular-nums">{a.periodo} · Calificación {a.calificacion}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {mapa.observaciones.length > 0 && (
+      <section class="tarjeta mt-8 max-w-lectura" aria-labelledby="notas-mapa">
+        <h2 id="notas-mapa" class="text-lg font-semibold text-texto">Lo que se ve en el mapa</h2>
+        <ul class="mt-2.5 list-disc space-y-2 ps-5 text-sm leading-relaxed text-secundario">
+          {mapa.observaciones.map((obs) => <li>{obs}</li>)}
+        </ul>
+      </section>
+    )}
+  </div>
 </Base>
