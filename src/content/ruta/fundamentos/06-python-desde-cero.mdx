@@ -177,7 +177,7 @@ Usar `defaultdict(int)` (o `totales[cat] = totales.get(cat, 0) + monto`) evita e
   ```
   <div slot="solucion">
 
-```text
+```python
 limpios = [t for s in entradas if (t := s.strip().lower())]
 # O en dos pasos igual de claros:
 limpios = [s.strip().lower() for s in entradas if s.strip()]
@@ -194,17 +194,17 @@ limpios = [s.strip().lower() for s in entradas if s.strip()]
   Escribe una función `sumar_csv(ruta: Path) -> dict[str, float]` usando solo la biblioteca estándar (`csv`, `pathlib`) que lea un CSV con columnas `categoria,monto` y devuelva el total por categoría.
   <div slot="solucion">
 
-```text
+```python
 import csv
 from pathlib import Path
 
 def sumar_csv(ruta: Path) -> dict[str, float]:
-totales: dict[str, float] = {}
-with ruta.open(encoding="utf-8", newline="") as f:
-for fila in csv.DictReader(f):
-cat = fila["categoria"]
-totales[cat] = totales.get(cat, 0.0) + float(fila["monto"])
-return totales
+    totales: dict[str, float] = {}
+    with ruta.open(encoding="utf-8", newline="") as f:
+        for fila in csv.DictReader(f):
+            cat = fila["categoria"]
+            totales[cat] = totales.get(cat, 0.0) + float(fila["monto"])
+    return totales
 ```
 
 </div>

@@ -117,7 +117,7 @@ Supón que creas una librería TypeScript y quieres CI desde el día uno:
   nivel="basico"
   titulo="¿Qué diferencia a npm ci de npm install si editas package.json sin actualizar package-lock.json?"
   pista="Recuerda que npm ci prioriza la reproducibilidad estricta sobre actualizar dependencias."
-  solucion="`npm ci` falla inmediatamente reportando que `package.json` y `package-lock.json` no coinciden, obligando a sincronizar el lockfile. `npm install` modificaría silenciosamente `package-lock.json` en la máquina de CI, rompiendo la reproducibilidad."
+  solucion="npm ci falla inmediatamente reportando que package.json y package-lock.json no coinciden, obligando a sincronizar el lockfile. npm install modificaría silenciosamente package-lock.json en la máquina de CI, rompiendo la reproducibilidad."
 >
   Si un desarrollador agrega una dependencia a `package.json` pero olvida hacer commit de `package-lock.json`, ¿qué hace `npm ci` en GitHub Actions y por qué es mejor que `npm install`?
 </Ejercicio>
@@ -126,7 +126,7 @@ Supón que creas una librería TypeScript y quieres CI desde el día uno:
   nivel="intermedio"
   titulo="Audita permisos de un workflow de GitHub Actions"
   pista="Revisa si un job de pruebas que solo lee código necesita permisos de escritura o acceso a secretos de producción."
-  solucion="Dos fallos graves: 1) `permissions: write-all` viola el mínimo privilegio; un job de pruebas solo necesita `contents: read` (con `permissions: {}` arriba). 2) Pasar `DEPLOY_TOKEN` a un job que ejecuta código de un Pull Request de terceros permitiría que un PR malicioso exfiltre el secreto."
+  solucion="Dos fallos graves: 1) permissions: write-all viola el mínimo privilegio; un job de pruebas solo necesita contents: read (con permissions: {} arriba). 2) Pasar DEPLOY_TOKEN a un job que ejecuta código de un Pull Request de terceros permitiría que un PR malicioso exfiltre el secreto."
 >
   Revisas un workflow de CI de un repositorio abierto que tiene `permissions: write-all` y pasa `env: DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}` al job que corre `npm test` en cada Pull Request. Señala los **2 riesgos de seguridad** y cómo corregirlos.
 </Ejercicio>
@@ -135,7 +135,7 @@ Supón que creas una librería TypeScript y quieres CI desde el día uno:
   nivel="reto"
   titulo="Separa un workflow con secretos y escritura en dos jobs"
   pista="Inspírate en la arquitectura de A-06 (recolectar + publicar) en PlataformaParaMi."
-  solucion="Job 1 (recolectar): `contents: read`, `persist-credentials: false`, recibe `GEMINI_API_KEY`, genera el archivo JSON y lo sube como artefacto de GitHub Actions. Job 2 (publicar, `needs: recolectar`): sin `npm` ni `GEMINI_API_KEY`, `contents: write`, descarga el artefacto, valida nombre de archivo y esquema JSON estrictamente, y solo entonces hace commit y push."
+  solucion="Job 1 (recolectar): contents: read, persist-credentials: false, recibe GEMINI_API_KEY, genera el archivo JSON y lo sube como artefacto de GitHub Actions. Job 2 (publicar, needs: recolectar): sin npm ni GEMINI_API_KEY, contents: write, descarga el artefacto, valida nombre de archivo y esquema JSON estrictamente, y solo entonces hace commit y push."
 >
   Diseña la separación en dos jobs de un workflow programado que consulta una API externa con una llave secreta y guarda un archivo `.json` en el repositorio. Especifica los permisos y secretos de cada job.
 </Ejercicio>

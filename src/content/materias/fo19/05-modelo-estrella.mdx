@@ -124,7 +124,7 @@ Supón que un municipio aparecía en 2010 en la región `"Norte"` y en 2020 pas�
   nivel="reto"
   titulo="Define la restricción de integridad del grano en SQL"
   pista="Si el grano es 'una fila por municipio y año censal', ¿qué combinación de columnas no puede repetirse nunca en hechos_censo?"
-  solucion="Se declara `PRIMARY KEY (clave_municipio, anio)` (o `UNIQUE (clave_municipio, anio)`) sobre `hechos_censo`, más claves foráneas `FOREIGN KEY (clave_municipio) REFERENCES dim_municipio(clave)` y `FOREIGN KEY (anio) REFERENCES dim_anio(anio)`. Así el propio motor de base de datos rechaza cualquier intento de insertar un duplicado del mismo municipio y año."
+  solucion="Se declara PRIMARY KEY (clave_municipio, anio) (o UNIQUE (clave_municipio, anio)) sobre hechos_censo, más claves foráneas FOREIGN KEY (clave_municipio) REFERENCES dim_municipio(clave) y FOREIGN KEY (anio) REFERENCES dim_anio(anio). Así el propio motor de base de datos rechaza cualquier intento de insertar un duplicado del mismo municipio y año."
 >
   Escribe las restricciones SQL (`PRIMARY KEY` y `FOREIGN KEY`) que garantizan físicamente en `hechos_censo` que nunca puedan existir dos filas para el mismo municipio y año censal.
 </Ejercicio>

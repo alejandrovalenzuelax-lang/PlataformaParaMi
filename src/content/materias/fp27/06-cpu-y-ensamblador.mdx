@@ -127,8 +127,8 @@ Trazamos iteración por iteración:
 
 <Ejercicio
   nivel="basico"
-  titulo="¿Para qué sirve `x0` cableado a cero?"
-  pista="Piensa cómo copiar un registro en otro (`mv`) o cargar una constante sin inventar instrucciones extra en la ISA."
+  titulo="¿Para qué sirve x0 cableado a cero?"
+  pista="Piensa cómo copiar un registro en otro (mv) o cargar una constante sin inventar instrucciones extra en la ISA."
   solucion="Puedes hacer: addi x5, x0, 42 (carga la constante 42 en x5) y add x6, x5, x0 (copia x5 en x6). Tener x0 = 0 ahorra opcodes y simplifica el hardware del decodificador."
 >
   En RISC-V no existe una instrucción nativa de máquina `mov` ni `load_immediate` separada. Escribe cómo cargar `42` en `x5` y cómo copiar `x5` en `x6` usando solo `addi`, `add` y el registro `x0`.

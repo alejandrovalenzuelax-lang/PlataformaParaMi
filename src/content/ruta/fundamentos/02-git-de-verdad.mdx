@@ -125,7 +125,7 @@ Ejecutaste `git branch -D experimento` antes de fusionar tus commits:
 
 <Ejercicio
   nivel="basico"
-  titulo="¿Por qué `git commit -am` omitió un archivo nuevo?"
+  titulo="¿Por qué git commit -am omitió un archivo nuevo?"
   pista="Recuerda la diferencia entre archivos rastreados (tracked) y archivos sin seguimiento (untracked)."
   solucion="La opción -a solo prepara modificaciones y borrados de archivos que Git ya rastreaba previamente. Un archivo recién creado está en estado untracked y necesita git add <archivo> explícito antes del commit."
 >
@@ -134,7 +134,7 @@ Ejecutaste `git branch -D experimento` antes de fusionar tus commits:
 
 <Ejercicio
   nivel="intermedio"
-  titulo="Compara `git fetch` + `git diff` frente a `git pull`"
+  titulo="Compara git fetch + git diff frente a git pull"
   pista="Piensa qué ocurre si quieres ver qué cambió en origin/main antes de mezclarlo con tu trabajo."
 >
   Explica la ventaja de ejecutar `git fetch origin` seguido de `git log HEAD..origin/main --oneline` antes de fusionar, frente a lanzar `git pull` a ciegas.

@@ -147,8 +147,8 @@ Necesitamos una función `esContrasenaFuerte(clave: string): boolean` que exija 
 <Ejercicio
   nivel="intermedio"
   titulo="Corrige una prueba intermitente (flaky)"
-  pista="Si una prueba llama a `new Date()` internamente, su resultado cambiará según el día en que corra la CI."
-  solucion="Inyecta la fecha actual como parámetro opcional `cursosPorVencer(cursos, hoy = new Date())`. En la prueba pasas una fecha fija (por ejemplo `new Date('2026-06-01')`), haciendo el resultado 100 % determinista hoy y dentro de cinco años."
+  pista="Si una prueba llama a new Date() internamente, su resultado cambiará según el día en que corra la CI."
+  solucion="Inyecta la fecha actual como parámetro opcional cursosPorVencer(cursos, hoy = new Date()). En la prueba pasas una fecha fija (por ejemplo new Date('2026-06-01')), haciendo el resultado 100 % determinista hoy y dentro de cinco años."
 >
   Una prueba de `cursosPorVencer(cursos)` falla de repente el próximo mes porque las fechas límite de los cursos de prueba ya expiraron respecto a `new Date()`. ¿Cómo rediseñas la función y su prueba para que sean deterministas para siempre?
 </Ejercicio>
@@ -156,8 +156,8 @@ Necesitamos una función `esContrasenaFuerte(clave: string): boolean` que exija 
 <Ejercicio
   nivel="reto"
   titulo="Por qué 100 % de cobertura de líneas puede ocultar un bug"
-  pista="Piensa en una función `dividir(a, b) { return a / b; }` probada solo con `dividir(10, 2)`."
-  solucion="Probar `dividir(10, 2) === 5` ejecuta el 100 % de las líneas (1 de 1), pero nunca probó `b = 0` (que devuelve `Infinity`), ni números negativos, ni `NaN`. La cobertura mide qué líneas se ejecutaron, NO si pensaste en todos los casos límite ni si escribiste buenas aserciones."
+  pista="Piensa en una función dividir(a, b) { return a / b; } probada solo con dividir(10, 2)."
+  solucion="Probar dividir(10, 2) === 5 ejecuta el 100 % de las líneas (1 de 1), pero nunca probó b = 0 (que devuelve Infinity), ni números negativos, ni NaN. La cobertura mide qué líneas se ejecutaron, NO si pensaste en todos los casos límite ni si escribiste buenas aserciones."
 >
   Construye un ejemplo concreto de una función de 1 a 3 líneas que alcance **100 % de cobertura de líneas** con una sola prueba y, aun así, contenga un defecto grave no detectado.
 </Ejercicio>

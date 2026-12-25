@@ -146,7 +146,7 @@ Observa dos detalles clave: `WHERE h.anio = 2020` filtra filas antes de agrupar;
   nivel="reto"
   titulo="Escribe la verificación de unicidad antes de cargar"
   pista="En SQL, una clave es única si el número total de filas coincide con el número de claves distintas (o si GROUP BY clave HAVING COUNT(*) > 1 devuelve 0 filas)."
-  solucion="Consulta de auditoría: `SELECT clave, COUNT(*) AS repeticiones FROM dim_municipio GROUP BY clave HAVING COUNT(*) > 1;`. Si devuelve al menos 1 fila, el flujo ETL debe detenerse con error antes de ejecutar el JOIN y antes de sobrescribir el JSON publicado."
+  solucion="Consulta de auditoría: SELECT clave, COUNT(*) AS repeticiones FROM dim_municipio GROUP BY clave HAVING COUNT(*) > 1;. Si devuelve al menos 1 fila, el flujo ETL debe detenerse con error antes de ejecutar el JOIN y antes de sobrescribir el JSON publicado."
 >
   Escribe la consulta SQL que detecta si `dim_municipio` tiene claves duplicadas antes de hacer el `JOIN` y explica qué debe hacer el pipeline ETL si esa consulta devuelve filas.
 </Ejercicio>

@@ -144,7 +144,7 @@ const visibles = items.filter((item) => item.titulo.includes(filtro));
 <Ejercicio
   nivel="reto"
   titulo="Evitar actualización de estado tras petición tardía (race condition en useEffect)"
-  pista="Usa AbortController o una bandera booleana `cancelado` dentro de la función de limpieza de useEffect."
+  pista="Usa AbortController o una bandera booleana cancelado dentro de la función de limpieza de useEffect."
 >
   Un buscador lanza `fetch('/api/buscar?q=' + consulta)` dentro de `useEffect([consulta])`. Si el usuario teclea `"a"` y luego `"ab"`, la respuesta lenta de `"a"` puede llegar después que la de `"ab"` y pisar los resultados nuevos. ¿Cómo lo impides?
 <div slot="solucion">

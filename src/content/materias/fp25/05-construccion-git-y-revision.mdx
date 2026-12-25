@@ -137,7 +137,7 @@ Mientras trabajabas en tu rama `gemini/G-48-fp25`, otro PR se integró en `main`
   nivel="basico"
   titulo="¿Qué comando revisa tus cambios antes de hacer commit?"
   pista="Piensa en los dos comandos que muestran qué archivos cambiaron y exactamente qué líneas se agregaron o borraron."
-  solucion="`git status -s` lista los archivos modificados o sin seguimiento (evitando subir basura como `debug.log`), y `git diff` muestra línea por línea los cambios antes de añadirlos al staging con `git add`."
+  solucion="git status -s lista los archivos modificados o sin seguimiento (evitando subir basura como debug.log), y git diff muestra línea por línea los cambios antes de añadirlos al staging con git add."
 >
   Antes de ejecutar `git add` y `git commit`, ¿qué dos comandos de Git te permiten comprobar que no estás incluyendo archivos temporales ni cambios en archivos que no debías tocar?
 </Ejercicio>
@@ -146,7 +146,7 @@ Mientras trabajabas en tu rama `gemini/G-48-fp25`, otro PR se integró en `main`
   nivel="intermedio"
   titulo="Divide un PR sobrecargado en PRs enfocados"
   pista="Aplica la regla 'un PR, un propósito claro' y separa infraestructura compartida de contenido."
-  solucion="PR 1: cambio en `tokens.css` y corrección de contraste (infraestructura compartida, revisado y validado con axe-core). PR 2: refactor de `anclas.ts` con sus pruebas en Vitest (sin mezclar funciones nuevas). PR 3: nuevas lecciones de una materia usando los tokens ya integrados. Así cada PR es pequeño, fácil de revisar y revertible sin afectar los demás."
+  solucion="PR 1: cambio en tokens.css y corrección de contraste (infraestructura compartida, revisado y validado con axe-core). PR 2: refactor de anclas.ts con sus pruebas en Vitest (sin mezclar funciones nuevas). PR 3: nuevas lecciones de una materia usando los tokens ya integrados. Así cada PR es pequeño, fácil de revisar y revertible sin afectar los demás."
 >
   Tienes en la misma rama: 1) un cambio a `src/estilos/tokens.css`, 2) un refactor de `src/lib/anclas.ts` y 3) 4 lecciones nuevas en `src/content/`. Explica por qué conviene dividirlo y en qué orden abrirías los PRs.
 </Ejercicio>
@@ -155,7 +155,7 @@ Mientras trabajabas en tu rama `gemini/G-48-fp25`, otro PR se integró en `main`
   nivel="reto"
   titulo="Gestiona deuda técnica sin bloquear una entrega"
   pista="Clasifica si el problema es un bloqueo de seguridad/corrección (se arregla ahora) o una mejora estructural (se registra y agenda en TAREAS.md)."
-  solucion="1) La vulnerabilidad XSS (dangerouslySetInnerHTML) NO es deuda técnica aceptable: es un fallo de seguridad que bloquea el PR y debe corregirse antes de integrar. 2) La duplicación menor entre dos funciones de formato sí puede registrarse como deuda técnica consciente en `TAREAS.md` (o un issue) para limpiarse en un PR dedicado de refactorización."
+  solucion="1) La vulnerabilidad XSS (dangerouslySetInnerHTML) NO es deuda técnica aceptable: es un fallo de seguridad que bloquea el PR y debe corregirse antes de integrar. 2) La duplicación menor entre dos funciones de formato sí puede registrarse como deuda técnica consciente en TAREAS.md (o un issue) para limpiarse en un PR dedicado de refactorización."
 >
   Durante una revisión de PR encuentras dos hallazgos: (1) un componente usa `dangerouslySetInnerHTML` con texto de un feed externo, y (2) dos funciones de formato comparten 8 líneas repetidas. ¿Cuál bloquea el PR y cuál puede anotarse como deuda técnica controlada?
 </Ejercicio>

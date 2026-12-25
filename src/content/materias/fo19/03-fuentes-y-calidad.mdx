@@ -110,7 +110,7 @@ Si promedias `monto` sobre las 6 filas crudas (tratando `null` como `0`) obtiene
   nivel="basico"
   titulo="Distingue valor cero de valor ausente"
   pista="Piensa cómo afecta cada uno al denominador de un promedio."
-  solucion="Con `null` excluido del denominador: (100 + 200 + 0) / 3 = 100. Si conviertes `null` en `0` e incluyes la fila en el promedio: (100 + 200 + 0 + 0) / 4 = 75. Inventar ceros distorsiona el promedio en -25 %."
+  solucion="Con null excluido del denominador: (100 + 200 + 0) / 3 = 100. Si conviertes null en 0 e incluyes la fila en el promedio: (100 + 200 + 0 + 0) / 4 = 75. Inventar ceros distorsiona el promedio en -25 %."
 >
   Una columna de ventas diarias de 4 sucursales tiene `[100, 200, 0, null]`, donde `0` significa que la sucursal abrió pero no vendió y `null` significa que falló el envío del reporte. Calcula el promedio correcto frente al promedio erróneo si reemplazas `null` por `0`.
 </Ejercicio>
@@ -119,7 +119,7 @@ Si promedias `monto` sobre las 6 filas crudas (tratando `null` como `0`) obtiene
   nivel="intermedio"
   titulo="Preserva ceros iniciales en claves geográficas y códigos postales"
   pista="Explica por qué los identificadores no son cantidades aritméticas y cómo importarlos."
-  solucion="Un código postal ('01000') o clave municipal ('01001') es un identificador categórico, nunca una cantidad que se sume o promedie. Debe declararse explícitamente como texto (`string`/`VARCHAR`) al importar el CSV; si ya llegó truncado a 4 dígitos desde Excel, se normaliza con relleno a la izquierda (`padStart(5, '0')`) validando que pertenezca al catálogo oficial."
+  solucion="Un código postal ('01000') o clave municipal ('01001') es un identificador categórico, nunca una cantidad que se sume o promedie. Debe declararse explícitamente como texto (string/VARCHAR) al importar el CSV; si ya llegó truncado a 4 dígitos desde Excel, se normaliza con relleno a la izquierda (padStart(5, '0')) validando que pertenezca al catálogo oficial."
 >
   Al abrir un CSV en una hoja de cálculo, la clave municipal `"01001"` se guardó como `1001` y falló el `JOIN` contra el catálogo oficial. ¿Por qué ocurrió esto y cómo lo previenes de forma definitiva?
 </Ejercicio>
@@ -128,7 +128,7 @@ Si promedias `monto` sobre las 6 filas crudas (tratando `null` como `0`) obtiene
   nivel="reto"
   titulo="Auditoría de conciliación con 11 municipios"
   pista="Compara la suma de tus filas municipales contra la fila de control estatal y verifica tanto conteo de filas como suma."
-  solucion="Controles mínimos automatizados: 1) Conteo exacto de claves únicas === 11. 2) Ninguna clave duplicada (`new Set(claves).size === claves.length`). 3) Ningún valor `NaN` o negativo en `POBTOT` y `TVIVHAB`. 4) `sum(POBTOT municipal) === POBTOT estatal (1,425,607)`. Si cualquiera falla, se detiene la publicación antes de sobrescribir el JSON."
+  solucion="Controles mínimos automatizados: 1) Conteo exacto de claves únicas === 11. 2) Ninguna clave duplicada (new Set(claves).size === claves.length). 3) Ningún valor NaN o negativo en POBTOT y TVIVHAB. 4) sum(POBTOT municipal) === POBTOT estatal (1,425,607). Si cualquiera falla, se detiene la publicación antes de sobrescribir el JSON."
 >
   Escribe una lista de **4 pruebas automáticas de conciliación** que ejecutarías antes de publicar el JSON municipal de Aguascalientes para garantizar que no faltó ningún municipio, no hay duplicados y las sumas cuadran con el INEGI.
 </Ejercicio>

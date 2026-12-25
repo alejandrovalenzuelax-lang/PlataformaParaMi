@@ -117,7 +117,7 @@ La ALU ejecuta `A + (~B) + 1`:
 
 <Ejercicio
   nivel="intermedio"
-  titulo="Comparación con la ALU (`if (A == B)`)"
+  titulo="Comparación con la ALU (if (A == B))"
   pista="¿Qué da A - B cuando A y B son iguales, y qué bandera detecta ese resultado en un solo paso?"
   solucion="La ALU calcula A - B (0110 - 0110 = 0110 + 1001 + 1 = 1 0000). El resultado de 4 bits es 0000, así que Z = 1 (y C = 1, N = 0, V = 0). El procesador solo necesita consultar Z = 1 para saber que A == B."
 >

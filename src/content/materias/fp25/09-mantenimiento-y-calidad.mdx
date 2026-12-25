@@ -128,7 +128,7 @@ Imagina que te piden agregar una herramienta que importe un archivo `.csv` del e
   nivel="intermedio"
   titulo="Detecta malos olores y propón refactorización segura"
   pista="Identifica primero qué falta antes de refactorizar (pruebas) y luego qué 'code smells' hay (duplicación, números mágicos, función larga)."
-  solucion="1) Malos olores: código duplicado (cálculo repetido en 4 sitios) y números mágicos (0.16, 150000 sin constante). 2) Plan seguro: primero escribir pruebas unitarias en Vitest fijando los resultados actuales; segundo extraer la función pura y constantes nombradas en `logica.ts`; tercero sustituir los 4 usos en un PR exclusivo de refactor y correr `npm run check`."
+  solucion="1) Malos olores: código duplicado (cálculo repetido en 4 sitios) y números mágicos (0.16, 150000 sin constante). 2) Plan seguro: primero escribir pruebas unitarias en Vitest fijando los resultados actuales; segundo extraer la función pura y constantes nombradas en logica.ts; tercero sustituir los 4 usos en un PR exclusivo de refactor y correr npm run check."
 >
   Encuentras el mismo cálculo de IVA (`* 1.16`) y validación de tope (`150000`) copiado en 4 archivos sin pruebas unitarias. Enumera los malos olores presentes y los pasos exactos para refactorizarlo sin riesgo de regresión.
 </Ejercicio>

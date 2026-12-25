@@ -152,15 +152,15 @@ Enunciado: *"Lee un archivo de calificaciones `nombre,nota` y muestra el promedi
 Si todos los elementos son positivos (como `[5, 8, 3]`), ninguno es menor que `0` y la función devuelve `0` (que ni está en la lista).
 
 
-```text
+```python
 def minimo(valores: list[int]) -> int:
-if not valores:
-raise ValueError("La lista no puede estar vacía")
-menor = valores[0]
-for v in valores[1:]:
-if v < menor:
-menor = v
-return menor
+    if not valores:
+        raise ValueError("La lista no puede estar vacía")
+    menor = valores[0]
+    for v in valores[1:]:
+        if v < menor:
+            menor = v
+    return menor
 ```
 
 </div>

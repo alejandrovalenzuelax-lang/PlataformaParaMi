@@ -116,7 +116,7 @@ Base de `1 rem = 16 px` (escala 4 px = `0.25 rem`):
   nivel="intermedio"
   titulo="Modela las propiedades de un componente CampoTexto en Figma"
   pista="Piensa qué propiedades booleanas o de variante necesita un input real: estado, error, texto de ayuda."
-  solucion="Componente `CampoTexto` con Auto Layout vertical (gap 0.375 rem): 1) `estado`: reposo | foco | error | deshabilitado. 2) `tieneAyuda`: booleano (muestra texto descriptivo). 3) `mensajeError`: texto visible en estado error (nunca solo borde rojo). 4) Altura mínima del input ≥ 44 px (2.75 rem) y borde con contraste ≥ 3:1."
+  solucion="Componente CampoTexto con Auto Layout vertical (gap 0.375 rem): 1) estado: reposo | foco | error | deshabilitado. 2) tieneAyuda: booleano (muestra texto descriptivo). 3) mensajeError: texto visible en estado error (nunca solo borde rojo). 4) Altura mínima del input ≥ 44 px (2.75 rem) y borde con contraste ≥ 3:1."
 >
   Define la anatomía y las propiedades/variantes mínimas de un componente maestro `CampoTexto` en Figma con *Auto Layout* listo para convertirse en HTML/CSS accesible.
 </Ejercicio>
@@ -125,7 +125,7 @@ Base de `1 rem = 16 px` (escala 4 px = `0.25 rem`):
   nivel="reto"
   titulo="Verifica qué pasa cuando el usuario activa tamaño de letra Muy grande"
   pista="Calcula el tamaño en píxeles de un botón definido en rem (padding 0.75rem 1rem, texto 1rem) cuando la raíz pasa de 16 px a 20 px."
-  solucion="Con raíz 16 px: texto 16 px, padding vertical 12+12 = 24 px → altura ~44 px. Con raíz 20 px (125 %): texto 20 px, padding vertical 15+15 = 30 px → altura ~54 px. Si el botón tuviera `height: 44px` fija con `overflow: hidden`, el texto de 20 px se cortaría; al usar `min-height: 2.75rem` y Auto Layout / Flexbox, el botón crece limpiamente."
+  solucion="Con raíz 16 px: texto 16 px, padding vertical 12+12 = 24 px → altura ~44 px. Con raíz 20 px (125 %): texto 20 px, padding vertical 15+15 = 30 px → altura ~54 px. Si el botón tuviera height: 44px fija con overflow: hidden, el texto de 20 px se cortaría; al usar min-height: 2.75rem y Auto Layout / Flexbox, el botón crece limpiamente."
 >
   Un botón se diseñó con altura fija `44 px` en lugar de `min-height: 2.75rem` y *Auto Layout*. Explica qué ocurre cuando el usuario sube el tamaño de letra raíz de `16 px` a `20 px` y cómo corregirlo tanto en Figma como en CSS.
 </Ejercicio>
