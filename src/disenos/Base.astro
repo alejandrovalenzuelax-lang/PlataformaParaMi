@@ -8,9 +8,10 @@ import PiePagina from '../componentes/ui/PiePagina.astro';
 
 interface Props {
   titulo: string;
+  ocultarTitulo?: boolean;
 }
 
-const { titulo } = Astro.props;
+const { titulo, ocultarTitulo = false } = Astro.props;
 const sitio = 'PlataformaParaMi';
 const rutaActual = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -50,6 +51,8 @@ const trazosIcono: Record<(typeof navegacion)[number]['icono'], string> = {
       } catch {}
     </script>
     <link rel="manifest" href="/app.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171613" />
     <link rel="apple-touch-icon" href="/iconos/pwa-192.png" />
     <title>{rutaActual === '/' ? sitio : `${titulo} | ${sitio}`}</title>
   </head>
@@ -123,7 +126,9 @@ const trazosIcono: Record<(typeof navegacion)[number]['icono'], string> = {
     </header>
 
     <main id="contenido" tabindex="-1" class="mx-auto min-h-[85svh] w-full max-w-contenido flex-1 px-4 py-7 sm:px-6 sm:py-10">
-      <h1 class="mb-6 text-2xl font-bold tracking-tight text-texto sm:text-3xl lg:text-4xl">{titulo}</h1>
+      {!ocultarTitulo && (
+        <h1 class="mb-6 text-2xl font-bold tracking-tight text-texto sm:text-3xl lg:text-4xl">{titulo}</h1>
+      )}
       <slot />
     </main>
 
