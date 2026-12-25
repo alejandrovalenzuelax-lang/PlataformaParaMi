@@ -126,36 +126,59 @@ Requisito inicial del cliente: *"Quiero que la página de cursos gratis funcione
   nivel="basico"
   titulo="Clasifica cinco requisitos de una tienda ficticia"
   pista="Pregúntate: ¿describe QUÉ acción hace el usuario (funcional) o CÓMO se comporta / qué límite técnico cumple el sistema (no funcional)?"
-  solucion="Funcionales: a (agregar al carrito), c (filtrar por categoría). No funcionales: b (rendimiento: < 2 s), d (accesibilidad: contraste 4.5:1), e (seguridad: HTTPS obligatorio)."
 >
   Clasifica cada enunciado como **funcional** o **no funcional**: a) El cliente puede agregar y quitar productos del carrito. b) La página de catálogo carga en menos de 2 segundos en 4G. c) El usuario puede filtrar productos por categoría. d) Todos los textos cumplen contraste AA de 4.5:1. e) El tráfico viaja cifrado con HTTPS.
+  <div slot="solucion">
+
+- Funcionales: a (agregar al carrito), c (filtrar por categoría).
+- No funcionales: b (rendimiento: < 2 s), d (accesibilidad: contraste 4.5:1), e (seguridad: HTTPS obligatorio).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Corrige una historia de usuario mal redactada"
   pista="Aplica la plantilla Como [rol], quiero [capacidad], para [beneficio] sin imponer detalles de implementación interna."
-  solucion="Ejemplo corregido: 'Como estudiante, quiero marcar lecciones como completadas y ver mi porcentaje por materia, para saber exactamente qué tema me toca estudiar hoy.' (Quitamos 'guardar en localStorage con un JSON' porque es decisión técnica, no necesidad del usuario.)"
 >
   Reescribe esta historia defectuosa: *"Como programador quiero guardar en localStorage un JSON con un booleano para cada página"*.
+  <div slot="solucion">
+
+Ejemplo corregido: 'Como estudiante, quiero marcar lecciones como completadas y ver mi porcentaje por materia, para saber exactamente qué tema me toca estudiar hoy.' (Quitamos 'guardar en localStorage con un JSON' porque es decisión técnica, no necesidad del usuario.)
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Redacta tres criterios Dado / Cuando / Entonces"
   pista="Cubre al menos: el caso feliz (atajo '/'), un caso de búsqueda con resultados y un flujo alterno sin resultados."
-  solucion="1) Dado que estoy en cualquier página fuera de un campo de texto, cuando presiono '/', entonces el buscador se abre y recibe el foco. 2) Dado que escribo 'complemento a dos', cuando se muestran resultados, entonces cada resultado indica el título de la lección y su clave de materia (FP27). 3) Dado que escribo una palabra inexistente 'xyz123', cuando termina la búsqueda, entonces se muestra un mensaje claro indicando que no hubo coincidencias."
 >
   Para la función de búsqueda global (`P-05`), redacta 3 criterios de aceptación en formato **Dado / Cuando / Entonces** incluyendo un flujo alterno.
+  <div slot="solucion">
+
+1. Dado que estoy en cualquier página fuera de un campo de texto, cuando presiono '/', entonces el buscador se abre y recibe el foco.
+2. Dado que escribo 'complemento a dos', cuando se muestran resultados, entonces cada resultado indica el título de la lección y su clave de materia (FP27).
+3. Dado que escribo una palabra inexistente 'xyz123', cuando termina la búsqueda, entonces se muestra un mensaje claro indicando que no hubo coincidencias.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Detecta requisitos ocultos (flujos alternos y límites)"
   pista="Piensa en: sin conexión, archivo demasiado grande, caracteres especiales en notas, y doble clic accidental."
-  solucion="Al menos 4 casos límite que suelen olvidarse: 1) Nota vacía o solo espacios (no debe guardar basura). 2) Nota con etiquetas HTML como <script> (debe renderizarse como texto plano, nunca ejecutarse). 3) Texto subrayado que aparece repetido dos veces en el mismo párrafo (el ancla debe guardar contexto/índice para restaurar la ocurrencia correcta). 4) Almacenamiento lleno o modo incógnito restringido (mostrar aviso sin colgar la página)."
 >
   Imagina que especificas la función "Subrayar y agregar nota en una lección". Enumera **4 flujos alternos o casos límite** que no aparecen en el caso feliz y que provocarían bugs reales si se omiten.
+  <div slot="solucion">
+
+Al menos 4 casos límite que suelen olvidarse:
+1. Nota vacía o solo espacios (no debe guardar basura).
+2. Nota con etiquetas HTML como `<script>` (debe renderizarse como texto plano, nunca ejecutarse).
+3. Texto subrayado que aparece repetido dos veces en el mismo párrafo (el ancla debe guardar contexto/índice para restaurar la ocurrencia correcta).
+4. Almacenamiento lleno o modo incógnito restringido (mostrar aviso sin colgar la página).
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -224,15 +247,15 @@ Requisito inicial del cliente: *"Quiero que la página de cursos gratis funcione
 
 <Pregunta
   opciones={[
-    'Falta el atributo Comprobable (Testable) y el de Pequeña (Small), porque no define qué medir ni cabe en un incremento.',
-    'Cumple completamente con los seis criterios de INVEST.',
-    'Solo falla porque no menciona el lenguaje de programación.',
+    "Solo falla porque no menciona el lenguaje de programación.",
+    "Cumple completamente con los seis criterios de INVEST.",
+    "Falta el atributo Comprobable (Testable) y el de Pequeña (Small), porque no define qué medir ni cabe en un incremento.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: «hacer toda la app más inteligente y rápida» es demasiado grande y carece de criterios medibles para probar si terminó.',
-    'No cumple Small ni Testable ni Estimable.',
-    'Las historias de usuario no deben imponer el lenguaje o librería, sino la necesidad y criterios medibles.',
+    "Las historias de usuario no deben imponer el lenguaje o librería, sino la necesidad y criterios medibles.",
+    "No cumple Small ni Testable ni Estimable.",
+    "Correcto: «hacer toda la app más inteligente y rápida» es demasiado grande y carece de criterios medibles para probar si terminó.",
   ]}
 >
   Evalúa con el criterio INVEST la historia: *"Como usuario quiero que toda la plataforma sea más inteligente y rápida"*. ¿Cuál es su defecto principal?
@@ -240,15 +263,15 @@ Requisito inicial del cliente: *"Quiero que la página de cursos gratis funcione
 
 <Pregunta
   opciones={[
-    'No borrar los datos locales actuales y mostrar un mensaje de error explicando que el archivo no es válido.',
-    'Borrar primero IndexedDB y luego avisar que el archivo falló.',
-    'Ignorar el error en silencio sin mostrar nada en pantalla.',
+    "Borrar primero IndexedDB y luego avisar que el archivo falló.",
+    "No borrar los datos locales actuales y mostrar un mensaje de error explicando que el archivo no es válido.",
+    "Ignorar el error en silencio sin mostrar nada en pantalla.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: validar antes de escribir protege los datos de Howard en el flujo alterno de archivo corrupto.',
-    'Borrar antes de validar destruiría meses de apuntes y progreso del estudiante.',
-    'Fallar en silencio confunde al usuario, quien cree que su respaldo sí se restauró.',
+    "Borrar antes de validar destruiría meses de apuntes y progreso del estudiante.",
+    "Correcto: validar antes de escribir protege los datos de Howard en el flujo alterno de archivo corrupto.",
+    "Fallar en silencio confunde al usuario, quien cree que su respaldo sí se restauró.",
   ]}
 >
   En el caso de uso de importar un respaldo JSON en `/ajustes`, ¿qué debe especificar el **flujo alterno** cuando el archivo está corrupto?
@@ -256,15 +279,15 @@ Requisito inicial del cliente: *"Quiero que la página de cursos gratis funcione
 
 <Pregunta
   opciones={[
-    'Requisito funcional, porque describe una pantalla nueva.',
-    'Requisito no funcional de disponibilidad/confiabilidad.',
-    'Una regla de estilo CSS.',
+    "Requisito no funcional de disponibilidad/confiabilidad.",
+    "Requisito funcional, porque describe una pantalla nueva.",
+    "Una regla de estilo CSS.",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    'No describe una nueva acción de negocio, sino la condición operativa bajo la cual las lecciones siguen funcionando.',
-    'Correcto: operar sin conexión a internet (PWA) es un requisito no funcional de disponibilidad y resiliencia.',
-    'El modo sin conexión se implementa con Service Worker y caché, no con CSS.',
+    "Correcto: operar sin conexión a internet (PWA) es un requisito no funcional de disponibilidad y resiliencia.",
+    "No describe una nueva acción de negocio, sino la condición operativa bajo la cual las lecciones siguen funcionando.",
+    "El modo sin conexión se implementa con Service Worker y caché, no con CSS.",
   ]}
 >
   *"Las lecciones ya abiertas y sus imágenes deben poder leerse sin conexión a internet."* ¿Cómo se clasifica este requisito?
@@ -272,15 +295,15 @@ Requisito inicial del cliente: *"Quiero que la página de cursos gratis funcione
 
 <Pregunta
   opciones={[
-    'Porque fija precondición (Dado), acción concreta (Cuando) y resultado observable (Entonces), traduciéndose casi directo a una prueba.',
-    'Porque obliga a usar el lenguaje Python.',
-    'Porque elimina la necesidad de hablar con el usuario.',
+    "Porque elimina la necesidad de hablar con el usuario.",
+    "Porque obliga a usar el lenguaje Python.",
+    "Porque fija precondición (Dado), acción concreta (Cuando) y resultado observable (Entonces), traduciéndose casi directo a una prueba.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: la estructura Dado/Cuando/Entonces elimina subjetividad y coincide con el patrón Arrange-Act-Assert de las pruebas automatizadas.',
-    'Es independiente del lenguaje; se aplica igual en TypeScript, Vitest o Playwright.',
-    'Al contrario, facilita conversar con el usuario usando ejemplos concretos.',
+    "Al contrario, facilita conversar con el usuario usando ejemplos concretos.",
+    "Es independiente del lenguaje; se aplica igual en TypeScript, Vitest o Playwright.",
+    "Correcto: la estructura Dado/Cuando/Entonces elimina subjetividad y coincide con el patrón Arrange-Act-Assert de las pruebas automatizadas.",
   ]}
 >
   ¿Por qué el formato **Dado / Cuando / Entonces** mejora los criterios de aceptación frente a un párrafo libre?

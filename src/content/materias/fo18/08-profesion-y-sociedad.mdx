@@ -98,36 +98,60 @@ Supón que eliges analizar el caso real de **Equifax (2017)** o **COMPAS (ProPub
   nivel="basico"
   titulo="Asocia cuatro barreras reales con los principios POUR de WCAG 2.2"
   pista="P = Perceptible (ver/oír/leer), O = Operable (teclado/toque), U = Comprensible (lenguaje/errores claros), R = Robusto (HTML semántico compatible con tecnologías de apoyo)."
-  solucion="a) Operable (inoperable sin ratón). b) Perceptible (falta alternativa visual/textual para quien no escucha). c) Robusto (HTML no semántico que falla en lectores de pantalla). d) Comprensible (mensaje críptico sin guía)."
 >
   Asocia cada barrera con **Perceptible**, **Operable**, **Comprensible** o **Robusto**: a) Un modal no se puede cerrar con la tecla `Escape` ni alcanzar con `Tab`. b) Un video educativo no tiene subtítulos ni transcripción. c) Se usaron `<div onclick>` en lugar de `<button>` y `<a>`. d) Un formulario falla mostrando únicamente «Error de validación» sin indicar en qué campo.
+  <div slot="solucion">
+
+- **a)** Operable (inoperable sin ratón).
+- **b)** Perceptible (falta alternativa visual/textual para quien no escucha).
+- **c)** Robusto (HTML no semántico que falla en lectores de pantalla).
+- **d)** Comprensible (mensaje críptico sin guía).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Calcula el ahorro de transferencia de una arquitectura ligera"
   pista="Multiplica el ahorro por visita (en KB) por el número de visitas mensuales y convierte a GB (1 GB ≈ 1,000,000 KB)."
-  solucion="Ahorro por visita = 1,500 KB - 150 KB = 1,350 KB. En 20,000 visitas mensuales: 1,350 × 20,000 = 27,000,000 KB = 27 GB ahorrados cada mes (90 % menos tráfico de red y menor consumo de batería/datos móviles)."
 >
   Si optimizas un portal educativo para bajar su carga de `1,500 KB` a `150 KB` por visita y recibe `20,000` visitas al mes, ¿cuántos **gigabytes de tráfico** ahorras mensualmente y qué porcentaje de reducción representa?
+  <div slot="solucion">
+
+- Ahorro por visita = 1,500 KB - 150 KB = 1,350 KB.
+- En 20,000 visitas mensuales: 1,350 × 20,000 = 27,000,000 KB = 27 GB ahorrados cada mes (90 % menos tráfico de red y menor consumo de batería/datos móviles).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Identifica discapacidades situacionales que resuelve el diseño accesible"
   pista="Piensa en situaciones temporales o ambientales donde cualquier persona se beneficia de subtítulos, contraste alto o teclado."
-  solucion="Ejemplos: 1) Subtítulos en videos ayudan tanto a personas sordas como a quien estudia en un camión ruidoso sin audífonos. 2) Contraste ≥ 4.5:1 ayuda tanto a personas con baja visión como a quien lee en el celular bajo luz solar directa. 3) Botones de ≥ 44 px y operación con teclado ayudan tanto a personas con discapacidad motriz como a quien sostiene el teléfono con una sola mano."
 >
   Da **3 ejemplos concretos** de cómo una mejora de accesibilidad diseñada originalmente para discapacidad permanente mejora también la experiencia de cualquier usuario en una situación cotidiana.
+  <div slot="solucion">
+
+Ejemplos:
+1. Subtítulos en videos ayudan tanto a personas sordas como a quien estudia en un camión ruidoso sin audífonos.
+2. Contraste ≥ 4.5:1 ayuda tanto a personas con baja visión como a quien lee en el celular bajo luz solar directa.
+3. Botones de ≥ 44 px y operación con teclado ayudan tanto a personas con discapacidad motriz como a quien sostiene el teléfono con una sola mano.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Construye el borrador estructurado de tu proyecto integrador de FO18"
   pista="Usa las 4 piezas obligatorias: Hechos con fuentes verificadas, Actores afectados, Marcos + Códigos ACM/IEEE-CS y 3 recomendaciones técnicas concretas."
-  solucion="Un borrador sólido elige un caso documentado de la materia (Volkswagen, Therac-25, Equifax, COMPAS, Log4Shell o Google v. Oracle), cita al menos 2 fuentes primarias verificadas de las lecciones, mapea 3+ actores (incluyendo terceros sin voz), aplica al menos 2 marcos (consecuencialismo + deontología) y 2 principios ACM/IEEE-CS, y cierra con 3 controles técnicos verificables (pruebas, CI, auditoría de sesgo o minimización)."
 >
   Elige uno de los casos reales estudiados en FO18 (Volkswagen, Therac-25, Equifax, COMPAS o Log4Shell) y redacta un esquema de **4 secciones** para tu ensayo integrador siguiendo la estructura profesional de esta lección.
+  <div slot="solucion">
+
+- Un borrador sólido elige un caso documentado de la materia (Volkswagen, Therac-25, Equifax, COMPAS, Log4Shell o Google v.
+- Oracle), cita al menos 2 fuentes primarias verificadas de las lecciones, mapea 3+ actores (incluyendo terceros sin voz), aplica al menos 2 marcos (consecuencialismo + deontología) y 2 principios ACM/IEEE-CS, y cierra con 3 controles técnicos verificables (pruebas, CI, auditoría de sesgo o minimización).
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -220,15 +244,15 @@ Supón que eliges analizar el caso real de **Equifax (2017)** o **COMPAS (ProPub
 
 <Pregunta
   opciones={[
-    '27 GB menos de transferencia al mes (90 % de reducción), disminuyendo consumo energético y costo de datos móviles.',
-    '2.7 MB menos al mes.',
-    'No produce ningún ahorro de red.',
+    "No produce ningún ahorro de red.",
+    "2.7 MB menos al mes.",
+    "27 GB menos de transferencia al mes (90 % de reducción), disminuyendo consumo energético y costo de datos móviles.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: (1,500 - 150) KB × 20,000 visitas = 27,000,000 KB = 27 GB mensuales ahorrados.',
-    'Faltan cuatro órdenes de magnitud en ese cálculo.',
-    'Reducir el peso de cada página impacta directamente en el tráfico acumulado.',
+    "Reducir el peso de cada página impacta directamente en el tráfico acumulado.",
+    "Faltan cuatro órdenes de magnitud en ese cálculo.",
+    "Correcto: (1,500 - 150) KB × 20,000 visitas = 27,000,000 KB = 27 GB mensuales ahorrados.",
   ]}
 >
   Reducir una página de `1,500 KB` a `150 KB` en un sitio con `20,000` visitas mensuales ahorra aproximadamente:
@@ -236,15 +260,15 @@ Supón que eliges analizar el caso real de **Equifax (2017)** o **COMPAS (ProPub
 
 <Pregunta
   opciones={[
-    'Una discapacidad situacional: diseñar para accesibilidad permanente también mejora el uso cotidiano para cualquier persona.',
-    'Un defecto exclusivo de dispositivos antiguos.',
-    'Una razón para eliminar los subtítulos.',
+    "Un defecto exclusivo de dispositivos antiguos.",
+    "Una discapacidad situacional: diseñar para accesibilidad permanente también mejora el uso cotidiano para cualquier persona.",
+    "Una razón para eliminar los subtítulos.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: subtítulos, alto contraste y navegación clara resuelven tanto discapacidades permanentes como limitaciones del entorno.',
-    'Incluso los teléfonos más caros son difíciles de leer bajo sol directo si el contraste es bajo.',
-    'Al contrario, demuestra por qué los subtítulos son valiosos para todos.',
+    "Incluso los teléfonos más caros son difíciles de leer bajo sol directo si el contraste es bajo.",
+    "Correcto: subtítulos, alto contraste y navegación clara resuelven tanto discapacidades permanentes como limitaciones del entorno.",
+    "Al contrario, demuestra por qué los subtítulos son valiosos para todos.",
   ]}
 >
   Leer una lección en el celular bajo luz solar directa o ver un video en transporte público sin audífonos ilustra el concepto de:

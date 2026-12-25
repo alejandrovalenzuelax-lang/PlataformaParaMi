@@ -346,15 +346,15 @@ Prueba agregar un formulario simple con validación y manejo de eventos dentro d
 
 <Pregunta
   opciones={[
-    'Usar evento.target === boton sin revisar ancestros',
-    'Usar evento.target.closest("button[data-accion]") para subir desde el ícono hasta el botón real',
-    'Quitar el ícono SVG del botón porque los eventos no funcionan sobre SVG',
+    "Usar evento.target.closest(\"button[data-accion]\") para subir desde el ícono hasta el botón real",
+    "Usar evento.target === boton sin revisar ancestros",
+    "Quitar el ícono SVG del botón porque los eventos no funcionan sobre SVG",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    'Si el usuario hace clic sobre el ícono SVG interno, evento.target es el <svg> o <path>, no el <button>.',
-    'Correcto: closest() recorre los ancestros desde el nodo tocado hasta encontrar el botón correspondiente.',
-    'Los SVG sí emiten eventos de clic y burbujean con normalidad.',
+    "Correcto: closest() recorre los ancestros desde el nodo tocado hasta encontrar el botón correspondiente.",
+    "Si el usuario hace clic sobre el ícono SVG interno, evento.target es el <svg> o <path>, no el <button>.",
+    "Los SVG sí emiten eventos de clic y burbujean con normalidad.",
   ]}
 >
   En una lista con delegación de eventos, los botones de borrar contienen un `<svg>` adentro y al hacer clic justo sobre el ícono no se dispara la acción. ¿Cómo lo resuelves?
@@ -362,15 +362,15 @@ Prueba agregar un formulario simple con validación y manejo de eventos dentro d
 
 <Pregunta
   opciones={[
-    'Colocar el mensaje dentro de un elemento con role="status" o aria-live="polite" y enfocar el primer campo inválido',
-    'Cambiar únicamente el borde del campo a rojo sin texto explicativo',
-    'Usar window.alert() para cada campo faltante',
+    "Usar window.alert() para cada campo faltante",
+    "Cambiar únicamente el borde del campo a rojo sin texto explicativo",
+    "Colocar el mensaje dentro de un elemento con role=\"status\" o aria-live=\"polite\" y enfocar el primer campo inválido",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: role="status" anuncia el mensaje a lectores de pantalla y mover el foco ahorra tiempo al corregir el error.',
-    'Depender solo del color falla accesibilidad para personas con daltonismo o lectores de pantalla.',
-    'alert() interrumpe el flujo de forma intrusiva y no indica en qué campo quedó el error.',
+    "alert() interrumpe el flujo de forma intrusiva y no indica en qué campo quedó el error.",
+    "Depender solo del color falla accesibilidad para personas con daltonismo o lectores de pantalla.",
+    "Correcto: role=\"status\" anuncia el mensaje a lectores de pantalla y mover el foco ahorra tiempo al corregir el error.",
   ]}
 >
   ¿Qué combinación ofrece retroalimentación de error accesible al fallar la validación de un formulario?

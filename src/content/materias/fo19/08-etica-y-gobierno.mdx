@@ -100,9 +100,15 @@ Antes de entregar el tablero censal de Aguascalientes, documentas en 5 puntos qu
   nivel="basico"
   titulo="Calcula el factor de mentira de un eje recortado"
   pista="Aplica: cambio_real = (B - A)/A; cambio_visual = ((B - base) - (A - base)) / (A - base); factor = cambio_visual / cambio_real."
-  solucion="Con A=50, B=55 y base=45: cambio_real = (55 - 50) / 50 = 10%. Alturas visuales: 50-45 = 5 y 55-45 = 10 → cambio_visual = (10 - 5) / 5 = 100%. Factor de mentira = 100% / 10% = 10× (exagera 10 veces el cambio real)."
 >
   Una gráfica de barras compara `50` y `55` comenzando el eje en `45`. Calcula el cambio real, el cambio visual y el **factor de mentira**.
+  <div slot="solucion">
+
+- Con A=50, B=55 y base=45: cambio_real = (55 - 50) / 50 = 10%.
+- Alturas visuales: 50-45 = 5 y 55-45 = 10 → cambio_visual = (10 - 5) / 5 = 100%.
+- Factor de mentira = 100% / 10% = 10× (exagera 10 veces el cambio real).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
@@ -118,18 +124,29 @@ Antes de entregar el tablero censal de Aguascalientes, documentas en 5 puntos qu
   nivel="intermedio"
   titulo="Detecta un riesgo de reidentificación en una tabla «sin nombres»"
   pista="Piensa cuántos alumnos cumplen simultáneamente fecha de nacimiento exacta + municipio pequeño + carrera."
-  solucion="Aunque se eliminó el nombre, la combinación (municipio pequeño + fecha exacta de nacimiento + semestre) actúa como cuasi-identificador y puede señalar a una sola persona real en la escuela. Solución: publicar únicamente conteos agregados por grupo (suprimiendo grupos con menos de 5 personas) y no fechas exactas de nacimiento."
 >
   Una universidad quiere publicar una tabla abierta con `municipio_origen`, `fecha_nacimiento_exacta`, `semestre` y `promedio`, argumentando que «como borramos el nombre y la matrícula, ya es anónima». Explica por qué sigue siendo reidentificable y cómo aplicar minimización.
+  <div slot="solucion">
+
+- Aunque se eliminó el nombre, la combinación (municipio pequeño + fecha exacta de nacimiento + semestre) actúa como cuasi-identificador y puede señalar a una sola persona real en la escuela.
+- Solución: publicar únicamente conteos agregados por grupo (suprimiendo grupos con menos de 5 personas) y no fechas exactas de nacimiento.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Diagnostica un sesgo de cobertura en una decisión pública"
   pista="Pregunta quién SÍ aparece en la fuente de datos y quién queda sistemáticamente fuera."
-  solucion="Sesgo de cobertura: la app móvil solo captura reportes de habitantes con teléfono inteligente, datos móviles y conocimiento de la app, dejando subrepresentadas colonias con menor conectividad o mayor proporción de adultos mayores. Decidir presupuesto solo con esa app concentraría recursos donde ya hay mejor infraestructura. Solución: cruzar reportes de la app con línea telefónica, visitas en campo y datos censales del INEGI."
 >
   Un ayuntamiento decide asignar el presupuesto de bacheo únicamente a las colonias con más reportes en su nueva aplicación móvil. Identifica el **sesgo de cobertura** de esa fuente y propón cómo mitigarlo.
+  <div slot="solucion">
+
+- Sesgo de cobertura: la app móvil solo captura reportes de habitantes con teléfono inteligente, datos móviles y conocimiento de la app, dejando subrepresentadas colonias con menor conectividad o mayor proporción de adultos mayores.
+- Decidir presupuesto solo con esa app concentraría recursos donde ya hay mejor infraestructura.
+- Solución: cruzar reportes de la app con línea telefónica, visitas en campo y datos censales del INEGI.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -176,13 +193,35 @@ Vuelve al tablero censal y revisa qué fecha indica, qué excluye y qué decisio
   ¿Cuál es un ejemplo de gobierno de datos?
 </Pregunta>
 
-<Pregunta opciones={["Porque combinaciones de cuasi-identificadores (como código postal, fecha de nacimiento y sexo) pueden identificar de forma única a una persona","Porque Excel siempre vuelve a escribir el nombre automáticamente","Porque los números nunca pueden anonimizarse"]} correcta={0}
-          explicacion={["Correcto: quitar solo el nombre es seudonimización débil; los cuasi-identificadores permiten cruzar fuentes y reidentificar individuos.","Excel no regenera nombres borrados.","Los datos agregados con umbrales de supresión adecuados sí protegen la identidad individual."]}>
+<Pregunta
+  opciones={[
+    "Porque los números nunca pueden anonimizarse",
+    "Porque Excel siempre vuelve a escribir el nombre automáticamente",
+    "Porque combinaciones de cuasi-identificadores (como código postal, fecha de nacimiento y sexo) pueden identificar de forma única a una persona",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Los datos agregados con umbrales de supresión adecuados sí protegen la identidad individual.",
+    "Excel no regenera nombres borrados.",
+    "Correcto: quitar solo el nombre es seudonimización débil; los cuasi-identificadores permiten cruzar fuentes y reidentificar individuos.",
+  ]}
+>
   ¿Por qué borrar únicamente la columna `nombre` de una base de clientes suele ser insuficiente para garantizar anonimato?
 </Pregunta>
 
-<Pregunta opciones={["Acceso, Rectificación, Cancelación y Oposición","Análisis, Reporte, Cálculo y Orden","Almacenamiento, Red, Código y Operación"]} correcta={0}
-          explicacion={["Correcto: la LFPDPPP en México reconoce los derechos ARCO para que toda persona controle sus datos personales.","Esos términos describen tareas de análisis, no derechos legales.","Esos términos corresponden a infraestructura tecnológica."]}>
+<Pregunta
+  opciones={[
+    "Análisis, Reporte, Cálculo y Orden",
+    "Acceso, Rectificación, Cancelación y Oposición",
+    "Almacenamiento, Red, Código y Operación",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Esos términos describen tareas de análisis, no derechos legales.",
+    "Correcto: la LFPDPPP en México reconoce los derechos ARCO para que toda persona controle sus datos personales.",
+    "Esos términos corresponden a infraestructura tecnológica.",
+  ]}
+>
   En la legislación mexicana de protección de datos personales (LFPDPPP), ¿qué significan los derechos **ARCO**?
 </Pregunta>
 
@@ -191,8 +230,19 @@ Vuelve al tablero censal y revisa qué fecha indica, qué excluye y qué decisio
   Si una gráfica de barras muestra `50` y `55` con el eje vertical recortado en `45`, ¿cuál es su **factor de mentira**?
 </Pregunta>
 
-<Pregunta opciones={["Sesgo de cobertura, porque las personas sin acceso a internet o sin la app quedan fuera de la muestra","Fallo de clave primaria en el esquema estrella","Un error de redondeo de IEEE 754"]} correcta={0}
-          explicacion={["Correcto: la fuente excluye sistemáticamente a un segmento de la población objetivo, sesgando las conclusiones si no se declara ni compensa.","El esquema estrella modela relaciones, no la cobertura de recolección.","No es un problema de aritmética binaria, sino de muestreo y cobertura."]}>
+<Pregunta
+  opciones={[
+    "Un error de redondeo de IEEE 754",
+    "Fallo de clave primaria en el esquema estrella",
+    "Sesgo de cobertura, porque las personas sin acceso a internet o sin la app quedan fuera de la muestra",
+  ]}
+  correcta={2}
+  explicacion={[
+    "No es un problema de aritmética binaria, sino de muestreo y cobertura.",
+    "El esquema estrella modela relaciones, no la cobertura de recolección.",
+    "Correcto: la fuente excluye sistemáticamente a un segmento de la población objetivo, sesgando las conclusiones si no se declara ni compensa.",
+  ]}
+>
   Una encuesta hecha únicamente por redes sociales concluye que el 95 % de la población de un municipio prefiere trámites 100 % en línea. ¿Qué sesgo amenaza esta conclusión?
 </Pregunta>
 

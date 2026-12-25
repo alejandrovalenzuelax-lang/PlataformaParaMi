@@ -103,38 +103,62 @@ Un servicio tarda `100 ms` por petición: `60 ms` en serializar JSON (`f = 0.60`
   nivel="basico"
   titulo="Ciclos totales en un pipeline de 5 etapas"
   pista="Sin riesgos, N instrucciones en un pipeline de k etapas toman k + (N - 1) ciclos."
-  solucion="Sin pipeline (5 ciclos por instrucción): 20 × 5 = 100 ciclos. Con pipeline de 5 etapas sin riesgos: 5 + (20 - 1) = 24 ciclos. Speedup = 100 / 24 ≈ 4.17×."
 >
   ¿Cuántos ciclos tardan `20` instrucciones independientes en un pipeline ideal de `5` etapas, y qué aceleración obtienes frente a ejecutarlas sin solapamiento (`5` ciclos cada una)?
+  <div slot="solucion">
+
+- Sin pipeline (5 ciclos por instrucción): 20 × 5 = 100 ciclos.
+- Con pipeline de 5 etapas sin riesgos: 5 + (20 - 1) = 24 ciclos.
+- Speedup = 100 / 24 ≈ 4.17×.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Decide qué parte optimizar con la Ley de Amdahl"
   pista="Calcula el Speedup = 1 / ((1 - f) + f / S) para ambas propuestas y compáralos."
-  solucion="Propuesta A (f=0.80, S=2): Speedup = 1 / (0.20 + 0.80/2) = 1 / 0.60 ≈ 1.667×. Propuesta B (f=0.25, S=10): Speedup = 1 / (0.75 + 0.25/10) = 1 / 0.775 ≈ 1.290×. Conviene claramente la Propuesta A aunque su factor local sea menor."
 >
   Tienes presupuesto para una sola optimización: **A)** acelerar `2×` una rutina que consume el `80%` del tiempo total, o **B)** acelerar `10×` una rutina que consume el `25%` del tiempo. ¿Cuál mejora más el programa completo?
+  <div slot="solucion">
+
+- Propuesta A (f=0.80, S=2): Speedup = 1 / (0.20 + 0.80/2) = 1 / 0.60 ≈ 1.667×.
+- Propuesta B (f=0.25, S=10): Speedup = 1 / (0.75 + 0.25/10) = 1 / 0.775 ≈ 1.290×.
+- Conviene claramente la Propuesta A aunque su factor local sea menor.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Detecta un riesgo load-use y elimínalo reordenando"
   pista="Entre lw x1 y add x3, x1, x2 hay una dependencia inmediata que requiere 1 burbuja. Busca una instrucción independiente que puedas mover en medio."
-  solucion="La secuencia original tiene 1 ciclo de burbuja entre lw x1, 0(x10) y add x3, x1, x2. Como addi x4, x5, 7 no depende de x1 ni de x3, el compilador la mueve en medio: lw x1, 0(x10); addi x4, x5, 7; add x3, x1, x2. Así el dato de x1 ya está listo al terminar MEM y se ejecutan las 3 instrucciones con 0 burbujas."
 >
   Observa este código RISC-V en un pipeline de 5 etapas con *forwarding*:
   `lw x1, 0(x10)` / `add x3, x1, x2` / `addi x4, x5, 7`.
   ¿Por qué ocurre 1 burbuja y cómo puede reordenar el compilador estas tres instrucciones para eliminarla sin cambiar el resultado?
+  <div slot="solucion">
+
+- La secuencia original tiene 1 ciclo de burbuja entre lw x1, 0(x10) y add x3, x1, x2.
+- Como addi x4, x5, 7 no depende de x1 ni de x3, el compilador la mueve en medio: lw x1, 0(x10); addi x4, x5, 7; add x3, x1, x2.
+- Así el dato de x1 ya está listo al terminar MEM y se ejecutan las 3 instrucciones con 0 burbujas.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Impacto real de los fallos del predictor de saltos en el CPI"
   pista="CPI_efectivo = CPI_base + (fracción_saltos × tasa_fallos × penalización_por_fallo)."
-  solucion="Saltos = 0.20 de las instrucciones; fallos = 10% (0.10) de esos saltos → 0.20 × 0.10 = 0.02 fallos por instrucción. Penalización = 0.02 × 15 = 0.30 ciclos extra por instrucción. CPI_efectivo = 1.0 + 0.30 = 1.30 (un 30% más lento que el ideal)."
 >
   En un procesador moderno con `CPI_base = 1.0`, el `20%` de las instrucciones son saltos condicionales, el predictor falla en el `10%` de ellos y cada fallo cuesta `15` ciclos de vaciado del pipeline. ¿Cuál es el `CPI` efectivo resultante?
+  <div slot="solucion">
+
+- Saltos = 0.20 de las instrucciones; fallos = 10% (0.10) de esos saltos → 0.20 × 0.10 = 0.02 fallos por instrucción.
+- Penalización = 0.02 × 15 = 0.30 ciclos extra por instrucción.
+- CPI_efectivo = 1.0 + 0.30 = 1.30 (un 30% más lento que el ideal).
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -200,14 +224,14 @@ Un servicio tarda `100 ms` por petición: `60 ms` en serializar JSON (`f = 0.60`
 
 <Pregunta
   opciones={[
-    "Porque una carga lw obtiene el dato al final de MEM y no al final de EX, obligando a esperar 1 ciclo",
     "Porque la instrucción lw no usa el registro x0",
+    "Porque una carga lw obtiene el dato al final de MEM y no al final de EX, obligando a esperar 1 ciclo",
     "Porque el forwarding solo funciona con multiplicaciones",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: en un riesgo load-use el dato aún no existe cuando la siguiente instrucción entra a EX, así que hace falta 1 burbuja (o reordenar una instrucción independiente).",
     "El riesgo load-use aplica a cualquier registro destino, no tiene relación con x0.",
+    "Correcto: en un riesgo load-use el dato aún no existe cuando la siguiente instrucción entra a EX, así que hace falta 1 burbuja (o reordenar una instrucción independiente).",
     "El forwarding funciona entre etapas del pipeline para resultados de la ALU y MEM.",
   ]}
 >
@@ -228,15 +252,15 @@ Un servicio tarda `100 ms` por petición: `60 ms` en serializar JSON (`f = 0.60`
 
 <Pregunta
   opciones={[
-    "Tener cachés L1 separadas para instrucciones (IF) y datos (MEM)",
-    "Reducir el número de registros de 32 a 4",
     "Eliminar el Contador de Programa (PC)",
+    "Reducir el número de registros de 32 a 4",
+    "Tener cachés L1 separadas para instrucciones (IF) y datos (MEM)",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: separar caché de instrucciones y caché de datos evita el riesgo estructural cuando IF busca una instrucción y MEM lee un dato en el mismo ciclo.",
-    "Menos registros aumentaría los accesos a memoria y empeoraría el rendimiento.",
     "Sin PC el procesador no sabe qué instrucción buscar.",
+    "Menos registros aumentaría los accesos a memoria y empeoraría el rendimiento.",
+    "Correcto: separar caché de instrucciones y caché de datos evita el riesgo estructural cuando IF busca una instrucción y MEM lee un dato en el mismo ciclo.",
   ]}
 >
   ¿Qué decisión de diseño en los procesadores modernos evita el **riesgo estructural** entre la etapa `IF` y la etapa `MEM`?
@@ -244,14 +268,14 @@ Un servicio tarda `100 ms` por petición: `60 ms` en serializar JSON (`f = 0.60`
 
 <Pregunta
   opciones={[
-    "CPU 1 (2.0 GHz, CPI = 1.0) porque completa 2.0 mil millones de instrucciones por segundo",
     "CPU 2 (3.2 GHz, CPI = 2.0) porque tiene mayor frecuencia de reloj",
+    "CPU 1 (2.0 GHz, CPI = 1.0) porque completa 2.0 mil millones de instrucciones por segundo",
     "Ambos tardan exactamente lo mismo",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: CPU 1 ejecuta 2.0/1.0 = 2.0 GIPS; CPU 2 ejecuta 3.2/2.0 = 1.6 GIPS. Para el mismo programa, CPU 1 es 25% más rápido.",
     "Una frecuencia mayor no compensa si el CPI se duplica.",
+    "Correcto: CPU 1 ejecuta 2.0/1.0 = 2.0 GIPS; CPU 2 ejecuta 3.2/2.0 = 1.6 GIPS. Para el mismo programa, CPU 1 es 25% más rápido.",
     "2.0 GIPS frente a 1.6 GIPS es una diferencia clara de rendimiento.",
   ]}
 >

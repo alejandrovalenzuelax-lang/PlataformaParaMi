@@ -325,15 +325,15 @@ const grandes = ventas.filter(crearFiltroMinimo(80));
 
 <Pregunta
   opciones={[
-    'a.precio sigue siendo 50 porque const creó una copia independiente',
-    'a.precio cambia a 80 porque b apunta al mismo objeto en memoria',
-    'Lanza un TypeError porque const congela las propiedades de a',
+    "a.precio cambia a 80 porque b apunta al mismo objeto en memoria",
+    "a.precio sigue siendo 50 porque const creó una copia independiente",
+    "Lanza un TypeError porque const congela las propiedades de a",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    'La asignación = entre objetos copia la referencia, no el contenido.',
-    'Correcto: para clonar sin compartir referencia debes usar { ...a, precio: 80 } o structuredClone(a).',
-    'const solo prohíbe reasignar la variable a; no congela el objeto interno.',
+    "Correcto: para clonar sin compartir referencia debes usar { ...a, precio: 80 } o structuredClone(a).",
+    "La asignación = entre objetos copia la referencia, no el contenido.",
+    "const solo prohíbe reasignar la variable a; no congela el objeto interno.",
   ]}
 >
   Ejecutas `const a = { precio: 50 }; const b = a; b.precio = 80;`. ¿Qué valor tiene `a.precio`?
@@ -341,15 +341,15 @@ const grandes = ventas.filter(crearFiltroMinimo(80));
 
 <Pregunta
   opciones={[
-    'Devuelve 0 automáticamente',
-    'Lanza TypeError porque reduce sin valor inicial no puede operar sobre un arreglo vacío',
-    'Devuelve null',
+    "Devuelve 0 automáticamente",
+    "Devuelve null",
+    "Lanza TypeError porque reduce sin valor inicial no puede operar sobre un arreglo vacío",
   ]}
-  correcta={1}
+  correcta={2}
   explicacion={[
-    'Solo devuelve 0 si pasas explícitamente 0 como segundo argumento de reduce.',
-    'Correcto: pasar siempre el acumulador inicial evita fallos en tiempo de ejecución cuando la lista viene vacía.',
-    'Nunca devuelve null; lanza una excepción TypeError.',
+    "Solo devuelve 0 si pasas explícitamente 0 como segundo argumento de reduce.",
+    "Nunca devuelve null; lanza una excepción TypeError.",
+    "Correcto: pasar siempre el acumulador inicial evita fallos en tiempo de ejecución cuando la lista viene vacía.",
   ]}
 >
   ¿Qué ocurre al ejecutar `[].reduce((acc, n) => acc + n)` sin segundo argumento?

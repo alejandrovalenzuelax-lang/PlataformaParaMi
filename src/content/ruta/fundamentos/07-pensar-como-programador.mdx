@@ -128,9 +128,14 @@ Enunciado: *"Lee un archivo de calificaciones `nombre,nota` y muestra el promedi
   nivel="basico"
   titulo="Lee un traceback real y señala la causa"
   pista="En Python, la última línea indica el tipo y mensaje de error; la línea previa indica el archivo y número de línea exacto."
-  solucion="Tipo de error: IndexError (índice fuera de rango) en la línea 12 de notas.py. Causa clásica: cuando la lista tiene n elementos, los índices válidos van de 0 a n - 1, así que range(len(items) + 1) o items[len(items)] siempre falla en el último paso."
 >
   Tu script falla con `File "notas.py", line 12, in ultimo: return items[len(items)]` → `IndexError: list index out of range`. ¿Cuál es la causa exacta y cómo se corrige?
+  <div slot="solucion">
+
+- Tipo de error: IndexError (índice fuera de rango) en la línea 12 de notas.py.
+- Causa clásica: cuando la lista tiene n elementos, los índices válidos van de 0 a n - 1, así que range(len(items) + 1) o items[len(items)] siempre falla en el último paso.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio

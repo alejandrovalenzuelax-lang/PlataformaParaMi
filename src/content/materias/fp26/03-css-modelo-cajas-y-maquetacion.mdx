@@ -243,14 +243,14 @@ nav a.enlace { color: #156e3e; }
 
 <Pregunta
   opciones={[
-    "48 px, porque los márgenes verticales siempre se suman",
     "32 px, porque los márgenes verticales adyacentes en flujo normal colapsan al mayor",
+    "48 px, porque los márgenes verticales siempre se suman",
     "16 px, porque siempre prevalece el margen del primer elemento",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    "En flujo de bloque normal los márgenes verticales adyacentes no se suman; colapsan.",
     "Correcto: max(16 px, 32 px) = 32 px.",
+    "En flujo de bloque normal los márgenes verticales adyacentes no se suman; colapsan.",
     "Prevalece el valor mayor, no el primero.",
   ]}
 >
@@ -260,14 +260,14 @@ nav a.enlace { color: #156e3e; }
 <Pregunta
   opciones={[
     "Agregar margin: 16px al botón para ampliar su zona táctil",
-    "Usar padding interno y min-height: 2.75rem (44 px) para que toda el área responda al toque",
     "Reducir el tamaño de letra a 10 px para que quepa más espacio alrededor",
+    "Usar padding interno y min-height: 2.75rem (44 px) para que toda el área responda al toque",
   ]}
-  correcta={1}
+  correcta={2}
   explicacion={[
     "El margin es espacio exterior y no recibe eventos de clic ni toque.",
-    "Correcto: el padding y el tamaño de caja forman parte del área interactiva y escalan bien con rem.",
     "Texto de 10 px perjudica la legibilidad en celular y no amplía el área táctil.",
+    "Correcto: el padding y el tamaño de caja forman parte del área interactiva y escalan bien con rem.",
   ]}
 >
   Un botón en móvil resulta difícil de tocar con el pulgar. ¿Qué propiedad CSS amplía de verdad su área interactiva?

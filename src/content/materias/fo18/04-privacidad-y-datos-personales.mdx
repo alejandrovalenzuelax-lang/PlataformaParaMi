@@ -94,36 +94,64 @@ Una clínica local ficticia crea un formulario web para agendar citas pidiendo: 
   nivel="basico"
   titulo="Clasifica cinco datos como generales o sensibles (LFPDPPP)"
   pista="Datos sensibles: salud, genética, origen étnico, religión, opiniones políticas o preferencia sexual."
-  solucion="Generales: a (correo), d (ciudad de residencia). Sensibles: b (diagnóstico de diabetes), c (afiliación política), e (creencia religiosa). Los sensibles requieren consentimiento expreso y medidas de seguridad reforzadas."
 >
   Clasifica cada dato según la LFPDPPP como **dato personal general** o **dato personal sensible**: a) correo electrónico, b) diagnóstico de diabetes, c) afiliación a un partido político, d) ciudad de residencia, e) creencia religiosa.
+  <div slot="solucion">
+
+- Generales: a (correo), d (ciudad de residencia).
+- Sensibles: b (diagnóstico de diabetes), c (afiliación política), e (creencia religiosa).
+- Los sensibles requieren consentimiento expreso y medidas de seguridad reforzadas.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Aplica privacidad por defecto a un formulario de registro"
   pista="Revisa casillas premarcadas, finalidad explícita y campos innecesarios."
-  solucion="Cambios: 1) Eliminar campos innecesarios (fecha de nacimiento completa y teléfono si solo es un boletín por correo). 2) Desmarcar por defecto la casilla de publicidad/terceros (opt-in explícito). 3) Mostrar un enlace claro al Aviso de Privacidad indicando para qué se usará el correo y cómo darse de baja en 1 clic."
 >
   Un formulario para suscribirse a un boletín semanal pide nombre, correo, teléfono, fecha de nacimiento y trae premarcada la casilla «Compartir mi correo con socios comerciales». Propón **3 correcciones** aplicando privacidad desde el diseño.
+  <div slot="solucion">
+
+Cambios:
+1. Eliminar campos innecesarios (fecha de nacimiento completa y teléfono si solo es un boletín por correo).
+2. Desmarcar por defecto la casilla de publicidad/terceros (opt-in explícito).
+3. Mostrar un enlace claro al Aviso de Privacidad indicando para qué se usará el correo y cómo darse de baja en 1 clic.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Relaciona controles de `/ajustes` en PlataformaParaMi con derechos ARCO"
   pista="Piensa qué hace 'Exportar respaldo', editar una nota, 'Borrar datos' y no incluir rastreadores."
-  solucion="Acceso y portabilidad → 'Exportar respaldo (JSON)' y '/apuntes'. Rectificación → editar o corregir cualquier nota guardada. Cancelación → 'Borrar datos' elimina localmente todo en IndexedDB. Oposición / Privacidad por defecto → la plataforma no incluye rastreadores ni perfiles publicitarios."
 >
   Explica cómo las funciones reales de `PlataformaParaMi` (`/apuntes` y `/ajustes`) satisfacen los cuatro derechos **ARCO** sin necesidad de un departamento legal gigante.
+  <div slot="solucion">
+
+- Acceso y portabilidad → 'Exportar respaldo (JSON)' y '/apuntes'.
+- Rectificación → editar o corregir cualquier nota guardada.
+- Cancelación → 'Borrar datos' elimina localmente todo en IndexedDB.
+- Oposición / Privacidad por defecto → la plataforma no incluye rastreadores ni perfiles publicitarios.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Evalúa el costo de integrar un SDK «gratis» de monetización por GPS"
   pista="Analiza privacidad por diseño, limitación de finalidad, reidentificación y cumplimiento legal (LFPDPPP/GDPR)."
-  solucion="Un SDK que vende coordenadas GPS en segundo plano: 1) Viola limitación de finalidad (el usuario pidió clima, no rastreo continuo). 2) Expone datos altamente reidentificables (4 puntos espacio-temporales bastan para ubicar casa y trabajo). 3) Incumple LFPDPPP/GDPR sin consentimiento informado libre y granular. 4) Daña la confianza y puede provocar expulsión de tiendas móviles. Alternativa ética: usar código postal aproximado y financiar la app con suscripción transparente o patrocinio sin rastreo."
 >
   Un socio propone añadir un SDK «gratuito» que paga por cada coordenada GPS recolectada en segundo plano en tu app de clima. Redacta un dictamen de 4 puntos explicando por qué rechazarlo y qué modelo alternativo respeta la privacidad.
+  <div slot="solucion">
+
+Un SDK que vende coordenadas GPS en segundo plano:
+1. Viola limitación de finalidad (el usuario pidió clima, no rastreo continuo).
+2. Expone datos altamente reidentificables (4 puntos espacio-temporales bastan para ubicar casa y trabajo).
+3. Incumple LFPDPPP/GDPR sin consentimiento informado libre y granular.
+4. Daña la confianza y puede provocar expulsión de tiendas móviles. Alternativa ética: usar código postal aproximado y financiar la app con suscripción transparente o patrocinio sin rastreo.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -202,15 +230,15 @@ Analiza el caso de una app del clima a la que quieren integrarle un SDK para ven
 
 <Pregunta
   opciones={[
-    'Un historial de diagnósticos médicos y creencias religiosas, porque su mal uso puede causar discriminación o riesgo grave y exige consentimiento expreso reforzado.',
-    'El color de tema (claro/oscuro) elegido en la aplicación.',
-    'El tamaño de pantalla del teléfono.',
+    "El tamaño de pantalla del teléfono.",
+    "El color de tema (claro/oscuro) elegido en la aplicación.",
+    "Un historial de diagnósticos médicos y creencias religiosas, porque su mal uso puede causar discriminación o riesgo grave y exige consentimiento expreso reforzado.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: la LFPDPPP clasifica salud, religión, origen étnico, genética y opinión política como datos personales sensibles con protección reforzada.',
-    'Una preferencia visual no identifica a la persona ni pertenece a su esfera íntima.',
-    'El tamaño de pantalla es un parámetro técnico del navegador.',
+    "El tamaño de pantalla es un parámetro técnico del navegador.",
+    "Una preferencia visual no identifica a la persona ni pertenece a su esfera íntima.",
+    "Correcto: la LFPDPPP clasifica salud, religión, origen étnico, genética y opinión política como datos personales sensibles con protección reforzada.",
   ]}
 >
   Bajo la **LFPDPPP** en México, ¿cuál de los siguientes ejemplos constituye un **dato personal sensible**?
@@ -218,15 +246,15 @@ Analiza el caso de una app del clima a la que quieren integrarle un SDK para ven
 
 <Pregunta
   opciones={[
-    'Que la configuración inicial ya proteja al usuario al máximo sin casillas premarcadas de rastreo ni compartición con terceros.',
-    'Que el usuario deba navegar 10 pantallas ocultas para desactivar la venta de sus datos.',
-    'Que la aplicación nunca pida ningún permiso.',
+    "Que el usuario deba navegar 10 pantallas ocultas para desactivar la venta de sus datos.",
+    "Que la configuración inicial ya proteja al usuario al máximo sin casillas premarcadas de rastreo ni compartición con terceros.",
+    "Que la aplicación nunca pida ningún permiso.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: privacidad por defecto (Privacy by Default) garantiza que si el usuario no cambia ajustes, sus datos no se exponen ni se comparten.',
-    'Obligar a buscar opciones ocultas para desactivar rastreo es lo opuesto a privacidad por defecto.',
-    'Pedir un permiso justificado cuando hace falta es válido siempre que sea opcional, claro y mínimo.',
+    "Obligar a buscar opciones ocultas para desactivar rastreo es lo opuesto a privacidad por defecto.",
+    "Correcto: privacidad por defecto (Privacy by Default) garantiza que si el usuario no cambia ajustes, sus datos no se exponen ni se comparten.",
+    "Pedir un permiso justificado cuando hace falta es válido siempre que sea opcional, claro y mínimo.",
   ]}
 >
   ¿Qué significa aplicar **privacidad por defecto (*Privacy by Default*)** en una aplicación web o móvil?
@@ -250,15 +278,15 @@ Analiza el caso de una app del clima a la que quieren integrarle un SDK para ven
 
 <Pregunta
   opciones={[
-    'Establecer una política de retención limitada y borrar automáticamente los registros cuando cumplan su finalidad.',
-    'Conservar todos los logs y copias de clientes para siempre «por si algún día sirven».',
-    'Publicar los respaldos en un repositorio abierto para ahorrar almacenamiento.',
+    "Publicar los respaldos en un repositorio abierto para ahorrar almacenamiento.",
+    "Conservar todos los logs y copias de clientes para siempre «por si algún día sirven».",
+    "Establecer una política de retención limitada y borrar automáticamente los registros cuando cumplan su finalidad.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: limitar el tiempo de retención reduce drásticamente el daño potencial de una filtración y cumple LFPDPPP/GDPR.',
-    'Guardar indefinidamente sin finalidad activa multiplica el riesgo y viola la minimización.',
-    'Publicar respaldos de clientes expondría gravemente datos personales.',
+    "Publicar respaldos de clientes expondría gravemente datos personales.",
+    "Guardar indefinidamente sin finalidad activa multiplica el riesgo y viola la minimización.",
+    "Correcto: limitar el tiempo de retención reduce drásticamente el daño potencial de una filtración y cumple LFPDPPP/GDPR.",
   ]}
 >
   ¿Qué práctica de ingeniería reduce el impacto de una futura brecha de seguridad respecto al ciclo de vida de los datos personales?

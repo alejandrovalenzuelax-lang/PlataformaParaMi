@@ -188,7 +188,7 @@ export async function obtenerCatalogo(url, fetcher = fetch) {
     1. Como no revisa `if (!res.ok)`, intenta ejecutar `res.json()` sobre una página HTML `500`, lo que lanza un `SyntaxError`.
     2. El `catch` oculta el código `500` y miente diciendo `'Sin conexión'` aunque sí hubo red.
 
-    **Corrección:** comprobar `if (!res.ok) throw new Error(\`HTTP \${res.status}\`);` antes de `res.json()`, y distinguir errores de servidor frente a falta de red en el mensaje al usuario.
+    **Corrección:** comprobar `if (!res.ok) throw new Error(\`HTTP $`{res.status}`\`);` antes de `res.json()`, y distinguir errores de servidor frente a falta de red en el mensaje al usuario.
   </div>
 </Ejercicio>
 
@@ -301,15 +301,15 @@ export async function obtenerCatalogo(url, fetcher = fetch) {
 
 <Pregunta
   opciones={[
-    "Agrupa todos los nodos nuevos en memoria y actualiza el DOM en una sola operación",
-    "Cifra los datos con TLS antes de mostrarlos en pantalla",
     "Ejecuta las operaciones del DOM en un segundo hilo del procesador",
+    "Cifra los datos con TLS antes de mostrarlos en pantalla",
+    "Agrupa todos los nodos nuevos en memoria y actualiza el DOM en una sola operación",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: insertar 50 filas en un DocumentFragment y luego adjuntarlo una sola vez reduce recálculos de diseño.",
-    "El cifrado TLS corresponde al transporte de red (HTTPS), no al DOM.",
     "Toda manipulación del DOM ocurre en el hilo principal.",
+    "El cifrado TLS corresponde al transporte de red (HTTPS), no al DOM.",
+    "Correcto: insertar 50 filas en un DocumentFragment y luego adjuntarlo una sola vez reduce recálculos de diseño.",
   ]}
 >
   ¿Qué ventaja de rendimiento ofrece usar `document.createDocumentFragment()` al construir una lista larga de nodos en el DOM?

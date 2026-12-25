@@ -102,18 +102,31 @@ Aunque ambos grupos tuvieron el mismo comportamiento real (ninguno reincidió), 
   nivel="basico"
   titulo="Calcula exactitud global frente a exactitud por subgrupo"
   pista="Suma aciertos totales / total de casos para la global, y calcula cada grupo por separado."
-  solucion="Global: (760 + 140) / 1000 = 900 / 1000 = 90.0 %. Grupo A: 760 / 800 = 95.0 % (error 5 %). Grupo B: 140 / 200 = 70.0 % (error 30 %). El Grupo B sufre 6× más errores que el Grupo A pese al 90 % global."
 >
   Un modelo de reconocimiento de voz se prueba en `800` hablantes del acento A (`760` aciertos) y `200` hablantes del acento B (`140` aciertos). Calcula la exactitud global y la tasa de error de cada grupo.
+  <div slot="solucion">
+
+- Global: (760 + 140) / 1000 = 900 / 1000 = 90.0 %.
+- Grupo A: 760 / 800 = 95.0 % (error 5 %).
+- Grupo B: 140 / 200 = 70.0 % (error 30 %).
+- El Grupo B sufre 6× más errores que el Grupo A pese al 90 % global.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Identifica dos variables sustitutas (proxies)"
   pista="Piensa qué datos de un currículum o solicitud se correlacionan fuertemente con género o nivel socioeconómico aunque borres esas columnas."
-  solucion="Ejemplos de proxies: 1) Código postal o colonia (correlaciona fuertemente con ingreso y origen socioeconómico). 2) Participación en clubes femeninos, lagunas laborales por maternidad o nombres de escuelas específicas (correlacionan con género y clase social)."
 >
   Si borras las columnas `genero` e `ingreso_familiar` de un conjunto de entrenamiento de currículums, señala **2 columnas aparentemente neutrales** que pueden actuar como *proxies* y reproducir el mismo sesgo.
+  <div slot="solucion">
+
+Ejemplos de proxies:
+1. Código postal o colonia (correlaciona fuertemente con ingreso y origen socioeconómico).
+2. Participación en clubes femeninos, lagunas laborales por maternidad o nombres de escuelas específicas (correlacionan con género y clase social).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
@@ -129,9 +142,17 @@ Aunque ambos grupos tuvieron el mismo comportamiento real (ninguno reincidió), 
   nivel="reto"
   titulo="Protocolo honesto para usar IA generativa en un proyecto de software"
   pista="Cubre: privacidad de entrada, verificación de salida, licencias/autoría y transparencia."
-  solucion="Reglas mínimas de equipo: 1) Nunca pegar datos personales, contraseñas, llaves API ni código confidencial en prompts externos. 2) Todo código sugerido se lee línea por línea y pasa pruebas unitarias, tipos y revisión de seguridad (la responsabilidad es del autor humano). 3) Nunca aceptar citas, URLs o cifras generadas sin comprobar la fuente primaria. 4) Declarar el uso de IA cuando lo exija la política académica o del cliente."
 >
   Redacta un protocolo de **4 reglas verificables** para usar asistentes de IA generativa en un equipo de desarrollo sin comprometer privacidad, calidad ni integridad profesional.
+  <div slot="solucion">
+
+Reglas mínimas de equipo:
+1. Nunca pegar datos personales, contraseñas, llaves API ni código confidencial en prompts externos.
+2. Todo código sugerido se lee línea por línea y pasa pruebas unitarias, tipos y revisión de seguridad (la responsabilidad es del autor humano).
+3. Nunca aceptar citas, URLs o cifras generadas sin comprobar la fuente primaria.
+4. Declarar el uso de IA cuando lo exija la política académica o del cliente.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -226,15 +247,15 @@ Evalúa qué decisión tomarías cuando detectas que un modelo de selección de 
 
 <Pregunta
   opciones={[
-    'Tasa de Falsos Positivos (FPR): proporción de personas inocentes o de bajo riesgo marcadas erróneamente como de alto riesgo.',
-    'Velocidad de entrenamiento en segundos.',
-    'Tamaño del archivo del modelo en megabytes.',
+    "Tamaño del archivo del modelo en megabytes.",
+    "Velocidad de entrenamiento en segundos.",
+    "Tasa de Falsos Positivos (FPR): proporción de personas inocentes o de bajo riesgo marcadas erróneamente como de alto riesgo.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: comparar FPR entre subgrupos revela si un grupo inocente sufre más falsas acusaciones que otro.',
-    'La velocidad de entrenamiento no mide equidad ni impacto en personas.',
-    'El tamaño del archivo es una métrica técnica de almacenamiento.',
+    "El tamaño del archivo es una métrica técnica de almacenamiento.",
+    "La velocidad de entrenamiento no mide equidad ni impacto en personas.",
+    "Correcto: comparar FPR entre subgrupos revela si un grupo inocente sufre más falsas acusaciones que otro.",
   ]}
 >
   En un sistema de evaluación de riesgo judicial o antifraude, ¿qué métrica desagregada por grupo muestra si se acusa injustamente más a un grupo inocente que a otro?
@@ -242,15 +263,15 @@ Evalúa qué decisión tomarías cuando detectas que un modelo de selección de 
 
 <Pregunta
   opciones={[
-    'La tendencia de operadores humanos a aceptar sin cuestionar la recomendación de un algoritmo, especialmente cuando no ofrece explicación clara.',
-    'Escribir pruebas automáticas con Vitest.',
-    'Usar GitHub Actions para compilar un sitio estático.',
+    "Escribir pruebas automáticas con Vitest.",
+    "La tendencia de operadores humanos a aceptar sin cuestionar la recomendación de un algoritmo, especialmente cuando no ofrece explicación clara.",
+    "Usar GitHub Actions para compilar un sitio estático.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: el sesgo de automatización vuelve inútil una supervisión humana superficial si la interfaz no da contexto, incertidumbre y margen real para discrepar.',
-    'Las pruebas automatizadas verifican comportamiento determinista de código.',
-    'CI/CD automatiza compilación y verificaciones técnicas, no decisiones sobre personas.',
+    "Las pruebas automatizadas verifican comportamiento determinista de código.",
+    "Correcto: el sesgo de automatización vuelve inútil una supervisión humana superficial si la interfaz no da contexto, incertidumbre y margen real para discrepar.",
+    "CI/CD automatiza compilación y verificaciones técnicas, no decisiones sobre personas.",
   ]}
 >
   ¿Qué es el **sesgo de automatización (*automation bias*)** en sistemas de IA con supervisión humana?

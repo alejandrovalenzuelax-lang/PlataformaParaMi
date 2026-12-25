@@ -345,15 +345,15 @@ Prueba cambiar `display: flex` por `display: grid` y ajustar `gap` o variables C
 
 <Pregunta
   opciones={[
-    'Cambiar position: sticky por position: fixed',
-    'Agregar align-self: start al elemento lateral para que no se estire al 100 % de la fila',
-    'Poner overflow: hidden al contenedor padre',
+    "Cambiar position: sticky por position: fixed",
+    "Poner overflow: hidden al contenedor padre",
+    "Agregar align-self: start al elemento lateral para que no se estire al 100 % de la fila",
   ]}
-  correcta={1}
+  correcta={2}
   explicacion={[
-    'position: fixed lo saca del flujo y puede tapar el pie de página o desalinearse.',
-    'Correcto: en Grid el valor por defecto stretch impide que el elemento sticky tenga recorrido vertical; align-self: start lo resuelve.',
-    'Al contrario: overflow: hidden en un ancestro desactiva position: sticky.',
+    "position: fixed lo saca del flujo y puede tapar el pie de página o desalinearse.",
+    "Al contrario: overflow: hidden en un ancestro desactiva position: sticky.",
+    "Correcto: en Grid el valor por defecto stretch impide que el elemento sticky tenga recorrido vertical; align-self: start lo resuelve.",
   ]}
 >
   Un índice lateral con `position: sticky; top: 4rem;` dentro de un contenedor `display: grid` no se queda fijo al hacer scroll. ¿Cuál es la corrección adecuada?

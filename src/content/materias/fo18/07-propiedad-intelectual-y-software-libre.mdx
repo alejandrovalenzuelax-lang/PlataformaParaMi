@@ -98,36 +98,64 @@ Tu equipo quiere instalar una librería de gráficos encontrada en GitHub:
   nivel="basico"
   titulo="Elige la licencia correcta para cuatro escenarios"
   pista="MIT/Apache-2.0 = permisivas para software; GPLv3 = copyleft para software; CC BY 4.0 / CC0 = contenido no-código (imágenes, guías)."
-  solucion="a) MIT o Apache-2.0 (permisiva, fomenta adopción comercial y abierta). b) GPLv3 (copyleft fuerte). c) CC BY 4.0 (contenido educativo con atribución). d) Ninguna: sin archivo LICENSE no se puede copiar sin permiso escrito del autor."
 >
   ¿Qué licencia corresponde a cada caso? a) Quieres publicar una librería JS permisiva que cualquier empresa pueda integrar dando crédito. b) Quieres publicar un editor abierto y asegurar que cualquier versión modificada distribuida también libere su código. c) Quieres publicar una guía ilustrada en PDF permitiendo reutilización con crédito. d) Encuentras código útil en un repositorio público sin archivo `LICENSE`.
+  <div slot="solucion">
+
+- **a)** MIT o Apache-2.0 (permisiva, fomenta adopción comercial y abierta).
+- **b)** GPLv3 (copyleft fuerte).
+- **c)** CC BY 4.0 (contenido educativo con atribución).
+- **d)** Ninguna: sin archivo LICENSE no se puede copiar sin permiso escrito del autor.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Interpreta las cuatro siglas de Creative Commons"
   pista="BY = atribución, SA = compartir igual, NC = no comercial, ND = sin obras derivadas."
-  solucion="CC BY-NC-SA 4.0 permite usar y adaptar la obra SIEMPRE QUE: 1) des crédito al autor (BY), 2) NO la uses con fines comerciales (NC), y 3) compartas tus adaptaciones bajo la misma licencia (SA)."
 >
   Una ilustración en internet está publicada bajo **CC BY-NC-SA 4.0**. ¿Qué tres condiciones exactas te impone esa licencia? ¿Podrías usarla en la portada de un curso de pago?
+  <div slot="solucion">
+
+CC BY-NC-SA 4.0 permite usar y adaptar la obra SIEMPRE QUE:
+1. des crédito al autor (BY),
+2. NO la uses con fines comerciales (NC), y
+3. compartas tus adaptaciones bajo la misma licencia (SA).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Resuelve una incompatibilidad GPLv3 en un producto cerrado"
   pista="Recuerda qué exige GPLv3 al distribuir una obra derivada y qué alternativas legales existen."
-  solucion="Copiar archivos GPLv3 en un producto comercial cerrado (y más aún borrando sus encabezados) infringe la licencia y expone a la empresa a demandas y obligación de retirar el producto. Alternativas legales: 1) Reemplazar el módulo por una librería con licencia permisiva (MIT/Apache-2.0). 2) Escribir una implementación propia limpia. 3) Abrir el código del producto bajo GPLv3 si el modelo de negocio lo permite."
 >
   En una revisión de PR descubres que alguien copió tres archivos `GPLv3` dentro de una app móvil comercial cerrada borrando los comentarios de licencia. Explica el riesgo legal/ético y da **3 salidas válidas**.
+  <div slot="solucion">
+
+Copiar archivos GPLv3 en un producto comercial cerrado (y más aún borrando sus encabezados) infringe la licencia y expone a la empresa a demandas y obligación de retirar el producto. Alternativas legales:
+1. Reemplazar el módulo por una librería con licencia permisiva (MIT/Apache-2.0).
+2. Escribir una implementación propia limpia.
+3. Abrir el código del producto bajo GPLv3 si el modelo de negocio lo permite.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Distingue el caso Google v. Oracle de copiar código fuente"
   pista="Contrasta declaraciones de interfaz (APIs para interoperabilidad) frente a implementación interna."
-  solucion="En Google v. Oracle (2021), Google copió únicamente las firmas/declaraciones de interfaz (APIs) para que los programadores de Java pudieran escribir apps en Android usando los mismos nombres de métodos, pero escribió desde cero toda la implementación interna. Eso fue considerado uso justo (fair use) por interoperabilidad. Copiar la implementación interna de una biblioteca propietaria o de otro desarrollador SIN permiso NO está cubierto por ese precedente y sigue siendo infracción."
 >
   Un compañero argumenta: *«Como Google ganó Google v. Oracle, puedo copiar las funciones de una librería propietaria a mi proyecto»*. Explica por qué interpreta mal esa sentencia de 2021.
+  <div slot="solucion">
+
+- En Google v.
+- Oracle (2021), Google copió únicamente las firmas/declaraciones de interfaz (APIs) para que los programadores de Java pudieran escribir apps en Android usando los mismos nombres de métodos, pero escribió desde cero toda la implementación interna.
+- Eso fue considerado uso justo (fair use) por interoperabilidad.
+- Copiar la implementación interna de una biblioteca propietaria o de otro desarrollador SIN permiso NO está cubierto por ese precedente y sigue siendo infracción.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -202,15 +230,15 @@ Revisa qué ocurre si en una revisión de código alguien propone copiar archivo
 
 <Pregunta
   opciones={[
-    'No, porque la cláusula NC (NonCommercial) prohíbe usos comerciales como un curso de pago.',
-    'Sí, porque todas las licencias Creative Commons permiten uso comercial.',
-    'Sí, siempre que borres el nombre del autor.',
+    "Sí, siempre que borres el nombre del autor.",
+    "Sí, porque todas las licencias Creative Commons permiten uso comercial.",
+    "No, porque la cláusula NC (NonCommercial) prohíbe usos comerciales como un curso de pago.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: NC restringe la obra exclusivamente a usos no comerciales salvo permiso adicional del autor.',
-    'Solo las licencias sin NC (como CC0, CC BY o CC BY-SA) permiten uso comercial.',
-    'Borrar el nombre del autor viola además la cláusula BY.',
+    "Borrar el nombre del autor viola además la cláusula BY.",
+    "Solo las licencias sin NC (como CC0, CC BY o CC BY-SA) permiten uso comercial.",
+    "Correcto: NC restringe la obra exclusivamente a usos no comerciales salvo permiso adicional del autor.",
   ]}
 >
   ¿Puedes incluir una fotografía con licencia **CC BY-NC 4.0** dentro de un curso comercial de pago sin pedir permiso adicional al autor?
@@ -218,15 +246,15 @@ Revisa qué ocurre si en una revisión de código alguien propone copiar archivo
 
 <Pregunta
   opciones={[
-    'Que además de permitir uso, modificación y redistribución como MIT, incluye una concesión explícita de derechos de patente y exige conservar el archivo NOTICE si existe.',
-    'Que prohíbe usar el código en productos comerciales.',
-    'Que es exclusiva para imágenes y fotografías.',
+    "Que prohíbe usar el código en productos comerciales.",
+    "Que además de permitir uso, modificación y redistribución como MIT, incluye una concesión explícita de derechos de patente y exige conservar el archivo NOTICE si existe.",
+    "Que es exclusiva para imágenes y fotografías.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: Apache-2.0 es una licencia permisiva muy usada en la industria precisamente por su cláusula explícita de patentes.',
-    'Apache-2.0 permite uso comercial y propietario.',
-    'Apache-2.0 es una licencia de software, no de fotografías.',
+    "Apache-2.0 permite uso comercial y propietario.",
+    "Correcto: Apache-2.0 es una licencia permisiva muy usada en la industria precisamente por su cláusula explícita de patentes.",
+    "Apache-2.0 es una licencia de software, no de fotografías.",
   ]}
 >
   ¿Qué agrega la licencia permisiva **Apache-2.0** respecto a la licencia **MIT**?
@@ -250,15 +278,15 @@ Revisa qué ocurre si en una revisión de código alguien propone copiar archivo
 
 <Pregunta
   opciones={[
-    'Que Google copió solo declaraciones de interfaz (APIs) para interoperabilidad escribiendo su propia implementación, no el código fuente interno de Oracle.',
-    'Que en Estados Unidos ya no existen los derechos de autor sobre el software.',
-    'Que cualquier empresa puede copiar código GPLv3 sin liberarlo.',
+    "Que cualquier empresa puede copiar código GPLv3 sin liberarlo.",
+    "Que en Estados Unidos ya no existen los derechos de autor sobre el software.",
+    "Que Google copió solo declaraciones de interfaz (APIs) para interoperabilidad escribiendo su propia implementación, no el código fuente interno de Oracle.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: la sentencia acotó el uso justo (fair use) a esas declaraciones de interfaz para interoperabilidad y no autoriza copiar implementaciones ajenas.',
-    'El software sigue plenamente protegido por derechos de autor.',
-    'El fallo no invalida las licencias copyleft como GPLv3.',
+    "El fallo no invalida las licencias copyleft como GPLv3.",
+    "El software sigue plenamente protegido por derechos de autor.",
+    "Correcto: la sentencia acotó el uso justo (fair use) a esas declaraciones de interfaz para interoperabilidad y no autoriza copiar implementaciones ajenas.",
   ]}
 >
   ¿Por qué el precedente *Google v. Oracle* (2021) **no** justifica copiar la implementación interna de una biblioteca propietaria?

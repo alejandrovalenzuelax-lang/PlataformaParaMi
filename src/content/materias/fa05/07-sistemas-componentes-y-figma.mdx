@@ -98,36 +98,62 @@ Base de `1 rem = 16 px` (escala 4 px = `0.25 rem`):
   nivel="basico"
   titulo="Comprueba contraste WCAG con la fórmula oficial"
   pista="Aplica Contraste = (L1 + 0.05) / (L2 + 0.05) donde L1 ≥ L2, y compara contra 4.5 (texto normal) y 3.0 (texto grande/controles)."
-  solucion="a) (0.95 + 0.05) / (0.20 + 0.05) = 1.00 / 0.25 = 4.0:1 → Pasa para texto grande/controles (≥ 3.0), pero FALLA para texto normal (< 4.5). b) (0.95 + 0.05) / (0.10 + 0.05) = 1.00 / 0.15 = 6.67:1 → PASA AA para texto normal (≥ 4.5)."
 >
   Sobre un fondo claro de luminancia `L1 = 0.95`, evalúa si dos textos cumplen **WCAG AA** (texto normal `4.5:1` y texto grande `3.0:1`): a) color con `L2 = 0.20`, b) color con `L2 = 0.10`.
+  <div slot="solucion">
+
+- **a)** (0.95 + 0.05) / (0.20 + 0.05) = 1.00 / 0.25 = 4.0:1 → Pasa para texto grande/controles (≥ 3.0), pero FALLA para texto normal (< 4.5).
+- **b)** (0.95 + 0.05) / (0.10 + 0.05) = 1.00 / 0.15 = 6.67:1 → PASA AA para texto normal (≥ 4.5).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Renombra cuatro colores a tokens semánticos"
   pista="El nombre del token debe decir QUÉ FUNCIÓN cumple en la interfaz, nunca qué color tiene en modo claro."
-  solucion="a) --color-fondo (o --color-superficie). b) --color-texto. c) --color-acento. d) --color-error. Así al cambiar a modo oscuro el nombre sigue teniendo pleno sentido."
 >
   Reemplaza estos cuatro nombres ligados al color por nombres de **tokens semánticos** que funcionen tanto en claro como en oscuro: a) `--blanco-crema`, b) `--negro-tinta`, c) `--azul-boton`, d) `--rojo-alerta`.
+  <div slot="solucion">
+
+- **a)** --color-fondo (o --color-superficie).
+- **b)** --color-texto.
+- **c)** --color-acento.
+- **d)** --color-error. Así al cambiar a modo oscuro el nombre sigue teniendo pleno sentido.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Modela las propiedades de un componente CampoTexto en Figma"
   pista="Piensa qué propiedades booleanas o de variante necesita un input real: estado, error, texto de ayuda."
-  solucion="Componente `CampoTexto` con Auto Layout vertical (gap 0.375 rem): 1) `estado`: reposo | foco | error | deshabilitado. 2) `tieneAyuda`: booleano (muestra texto descriptivo). 3) `mensajeError`: texto visible en estado error (nunca solo borde rojo). 4) Altura mínima del input ≥ 44 px (2.75 rem) y borde con contraste ≥ 3:1."
 >
   Define la anatomía y las propiedades/variantes mínimas de un componente maestro `CampoTexto` en Figma con *Auto Layout* listo para convertirse en HTML/CSS accesible.
+  <div slot="solucion">
+
+Componente `CampoTexto` con Auto Layout vertical (gap 0.375 rem):
+1. `estado`: reposo | foco | error | deshabilitado.
+2. `tieneAyuda`: booleano (muestra texto descriptivo).
+3. `mensajeError`: texto visible en estado error (nunca solo borde rojo).
+4. Altura mínima del input ≥ 44 px (2.75 rem) y borde con contraste ≥ 3:1.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Verifica qué pasa cuando el usuario activa tamaño de letra Muy grande"
   pista="Calcula el tamaño en píxeles de un botón definido en rem (padding 0.75rem 1rem, texto 1rem) cuando la raíz pasa de 16 px a 20 px."
-  solucion="Con raíz 16 px: texto 16 px, padding vertical 12+12 = 24 px → altura ~44 px. Con raíz 20 px (125 %): texto 20 px, padding vertical 15+15 = 30 px → altura ~54 px. Si el botón tuviera `height: 44px` fija con `overflow: hidden`, el texto de 20 px se cortaría; al usar `min-height: 2.75rem` y Auto Layout / Flexbox, el botón crece limpiamente."
 >
   Un botón se diseñó con altura fija `44 px` en lugar de `min-height: 2.75rem` y *Auto Layout*. Explica qué ocurre cuando el usuario sube el tamaño de letra raíz de `16 px` a `20 px` y cómo corregirlo tanto en Figma como en CSS.
+  <div slot="solucion">
+
+- Con raíz 16 px: texto 16 px, padding vertical 12+12 = 24 px → altura ~44 px.
+- Con raíz 20 px (125 %): texto 20 px, padding vertical 15+15 = 30 px → altura ~54 px.
+- Si el botón tuviera `height: 44px` fija con `overflow: hidden`, el texto de 20 px se cortaría; al usar `min-height: 2.75rem` y Auto Layout / Flexbox, el botón crece limpiamente.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -218,15 +244,15 @@ Base de `1 rem = 16 px` (escala 4 px = `0.25 rem`):
 
 <Pregunta
   opciones={[
-    'Falla WCAG AA para texto normal (necesita ≥ 4.5:1), aunque pasa para texto grande o bordes de controles (≥ 3.0:1).',
-    'Cumple WCAG AA y AAA para cualquier tamaño de texto.',
-    'Falla incluso para bordes de controles.',
+    "Falla incluso para bordes de controles.",
+    "Cumple WCAG AA y AAA para cualquier tamaño de texto.",
+    "Falla WCAG AA para texto normal (necesita ≥ 4.5:1), aunque pasa para texto grande o bordes de controles (≥ 3.0:1).",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: (0.95 + 0.05) / (0.20 + 0.05) = 4.0:1, suficiente para 3.0:1 pero insuficiente para texto normal (4.5:1).',
-    'AAA exige 7:1 para texto normal.',
-    '4.0:1 sí supera el umbral de 3.0:1 para controles y texto grande.',
+    "4.0:1 sí supera el umbral de 3.0:1 para controles y texto grande.",
+    "AAA exige 7:1 para texto normal.",
+    "Correcto: (0.95 + 0.05) / (0.20 + 0.05) = 4.0:1, suficiente para 3.0:1 pero insuficiente para texto normal (4.5:1).",
   ]}
 >
   Un par de colores tiene relación de contraste `4.0:1`. ¿Qué veredicto recibe bajo **WCAG AA**?
@@ -234,15 +260,15 @@ Base de `1 rem = 16 px` (escala 4 px = `0.25 rem`):
 
 <Pregunta
   opciones={[
-    'Porque toda la interfaz (tipografía, rellenos y alturas mínimas) escala proporcionalmente cuando el estudiante cambia el tamaño de letra en Ajustes o en su navegador.',
-    'Porque los navegadores ya no soportan píxeles en bordes.',
-    'Porque rem duplica la velocidad de descarga de imágenes.',
+    "Porque los navegadores ya no soportan píxeles en bordes.",
+    "Porque toda la interfaz (tipografía, rellenos y alturas mínimas) escala proporcionalmente cuando el estudiante cambia el tamaño de letra en Ajustes o en su navegador.",
+    "Porque rem duplica la velocidad de descarga de imágenes.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: usar rem y min-height evita cortes de texto y solapamientos al aumentar la escala tipográfica.',
-    'Los píxeles siguen soportándose, pero ignoran la preferencia de tamaño de fuente del usuario.',
-    'Las unidades CSS no cambian el peso de las imágenes.',
+    "Los píxeles siguen soportándose, pero ignoran la preferencia de tamaño de fuente del usuario.",
+    "Correcto: usar rem y min-height evita cortes de texto y solapamientos al aumentar la escala tipográfica.",
+    "Las unidades CSS no cambian el peso de las imágenes.",
   ]}
 >
   ¿Por qué se prefiere `rem` (y `min-height` en lugar de `height` fija) para tipografía, botones y espaciados?

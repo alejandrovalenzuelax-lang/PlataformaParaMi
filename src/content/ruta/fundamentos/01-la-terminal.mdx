@@ -142,9 +142,14 @@ Necesitas que un archivo `config.env` pueda ser leído y editado por su dueño (
   nivel="basico"
   titulo="Corrige un comando que falla con espacios"
   pista="La shell separa argumentos por espacios a menos que los rodees con comillas."
-  solucion="Usa comillas alrededor del nombre con espacio: mv &quot;mi reporte.txt&quot; backups/ (o escapa el espacio como mi\ reporte.txt). Sin comillas, mv interpreta 'mi' y 'reporte.txt' como dos archivos distintos."
 >
   Ejecutas `mv mi reporte.txt backups/` y la terminal responde `cannot stat 'mi': No such file or directory`. ¿Por qué ocurrió y cómo lo corriges?
+  <div slot="solucion">
+
+- Usa comillas alrededor del nombre con espacio: mv &quot;mi reporte.txt&quot; backups/ (o escapa el espacio como mi\ reporte.txt).
+- Sin comillas, mv interpreta 'mi' y 'reporte.txt' como dos archivos distintos.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio

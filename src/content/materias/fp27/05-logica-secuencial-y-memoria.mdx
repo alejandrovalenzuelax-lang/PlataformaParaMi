@@ -99,9 +99,16 @@ Supón una memoria RAM de **4 GiB** (`4 × 2^30` bytes) direccionable por byte (
   nivel="basico"
   titulo="Traza un registro con señal load"
   pista="En cada flanco de subida, el registro copia 'in' solo si load=1; si load=0 conserva el valor que ya tenía."
-  solucion="Ciclo 1 (load=1, in=9): Q pasa a 9. Ciclo 2 (load=0, in=4): load es 0, así que Q sigue en 9. Ciclo 3 (load=1, in=2): Q pasa a 2. Ciclo 4 (load=0, in=15): Q sigue en 2."
 >
   Un registro inicia en `Q = 0`. Traza el valor de `Q` después de cada flanco de subida del reloj con estas entradas: Ciclo 1 (`load=1, in=9`), Ciclo 2 (`load=0, in=4`), Ciclo 3 (`load=1, in=2`), Ciclo 4 (`load=0, in=15`).
+  <div slot="solucion">
+
+- Ciclo 1 (load=1, in=9): Q pasa a 9.
+- Ciclo 2 (load=0, in=4): load es 0, así que Q sigue en 9.
+- Ciclo 3 (load=1, in=2): Q pasa a 2.
+- Ciclo 4 (load=0, in=15): Q sigue en 2.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
@@ -117,18 +124,30 @@ Supón una memoria RAM de **4 GiB** (`4 × 2^30` bytes) direccionable por byte (
   nivel="intermedio"
   titulo="Prioridad de señales en un Contador de Programa (PC)"
   pista="En el PC de nand2tetris, reset tiene la mayor prioridad, luego load (salto) y por último inc (avanzar en +1)."
-  solucion="Ciclo 1 (inc=1): PC = 100 + 1 = 101. Ciclo 2 (load=1, in=500, inc=1): load gana sobre inc, así que PC = 500. Ciclo 3 (reset=1, load=1, in=500): reset tiene la máxima prioridad, así que PC = 0."
 >
   Un `PC` está en `100` y sigue la prioridad `reset > load > inc`. ¿Qué valor tiene `PC` tras estos tres ciclos? Ciclo 1: `inc=1`; Ciclo 2: `load=1, in=500, inc=1`; Ciclo 3: `reset=1, load=1, in=500`.
+  <div slot="solucion">
+
+- Ciclo 1 (inc=1): PC = 100 + 1 = 101.
+- Ciclo 2 (load=1, in=500, inc=1): load gana sobre inc, así que PC = 500.
+- Ciclo 3 (reset=1, load=1, in=500): reset tiene la máxima prioridad, así que PC = 0.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="¿Por qué no usamos SRAM para los 16 GB de RAM principal?"
   pista="Compara el número de transistores por bit (6T en SRAM frente a 1T+1C en DRAM), el área en silicio y el costo."
-  solucion="16 GiB equivalen a 16 × 2^30 × 8 ≈ 1.37 × 10^11 bits. Con SRAM (6 transistores/bit) requeriría más de 820 mil millones de transistores solo en RAM, con un área de silicio enorme, alto consumo estático y costo prohibitivo. La DRAM (1 transistor + 1 condensador por bit) ofrece mucha mayor densidad por dólar; por eso los sistemas combinan poca SRAM rapidísima (cachés) con mucha DRAM (RAM principal)."
 >
   Estima cuántos transistores necesitarías para fabricar `16 GiB` de memoria usando SRAM (6 transistores por bit) y explica por qué las computadoras combinan SRAM y DRAM en lugar de usar solo SRAM.
+  <div slot="solucion">
+
+- 16 GiB equivalen a 16 × 2^30 × 8 ≈ 1.37 × 10^11 bits.
+- Con SRAM (6 transistores/bit) requeriría más de 820 mil millones de transistores solo en RAM, con un área de silicio enorme, alto consumo estático y costo prohibitivo.
+- La DRAM (1 transistor + 1 condensador por bit) ofrece mucha mayor densidad por dólar; por eso los sistemas combinan poca SRAM rapidísima (cachés) con mucha DRAM (RAM principal).
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -197,12 +216,16 @@ Supón una memoria RAM de **4 GiB** (`4 × 2^30` bytes) direccionable por byte (
 </Pregunta>
 
 <Pregunta
-  opciones={["0.2 ns (200 ps)", "0.5 ns (500 ps)", "5 ns"]}
-  correcta={0}
+  opciones={[
+    "5 ns",
+    "0.5 ns (500 ps)",
+    "0.2 ns (200 ps)",
+  ]}
+  correcta={2}
   explicacion={[
-    "Correcto: T = 1 / (5 × 10^9 Hz) = 0.2 × 10^-9 s = 0.2 ns (200 ps).",
-    "0.5 ns corresponde a un reloj de 2 GHz.",
     "5 ns corresponde a un reloj de 200 MHz.",
+    "0.5 ns corresponde a un reloj de 2 GHz.",
+    "Correcto: T = 1 / (5 × 10^9 Hz) = 0.2 × 10^-9 s = 0.2 ns (200 ps).",
   ]}
 >
   ¿Cuánto dura un único ciclo de reloj en un procesador que opera a `5 GHz`?
@@ -210,14 +233,14 @@ Supón una memoria RAM de **4 GiB** (`4 × 2^30` bytes) direccionable por byte (
 
 <Pregunta
   opciones={[
-    "SRAM usa 6 transistores por bit y es muy rápida (cachés); DRAM usa 1 transistor y 1 condensador que requiere refresco (RAM principal)",
     "DRAM es no volátil y conserva los archivos al apagar el equipo; SRAM se borra",
+    "SRAM usa 6 transistores por bit y es muy rápida (cachés); DRAM usa 1 transistor y 1 condensador que requiere refresco (RAM principal)",
     "SRAM solo guarda ceros y DRAM solo guarda unos",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: ese compromiso entre velocidad, densidad y costo define toda la jerarquía de memoria.",
     "Ambas tecnologías son volátiles y pierden su contenido sin energía.",
+    "Correcto: ese compromiso entre velocidad, densidad y costo define toda la jerarquía de memoria.",
     "Ambas guardan bits completos (0 y 1).",
   ]}
 >
@@ -241,12 +264,16 @@ Supón una memoria RAM de **4 GiB** (`4 × 2^30` bytes) direccionable por byte (
 </Pregunta>
 
 <Pregunta
-  opciones={["20 bits", "10 bits", "1,048,576 bits"]}
-  correcta={0}
+  opciones={[
+    "1,048,576 bits",
+    "10 bits",
+    "20 bits",
+  ]}
+  correcta={2}
   explicacion={[
-    "Correcto: 1 MiB = 1024 × 1024 = 2^20 bytes, así que se requieren 20 bits de dirección.",
-    "10 bits solo direccionan 1 KiB (1024 bytes).",
     "Ese es el número de celdas (bytes), no el número de bits del bus de direcciones.",
+    "10 bits solo direccionan 1 KiB (1024 bytes).",
+    "Correcto: 1 MiB = 1024 × 1024 = 2^20 bytes, así que se requieren 20 bits de dirección.",
   ]}
 >
   ¿Cuántos bits necesita el bus de direcciones de una memoria RAM de `1 MiB` (`1,048,576` bytes) direccionable por byte?

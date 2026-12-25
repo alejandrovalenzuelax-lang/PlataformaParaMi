@@ -152,7 +152,10 @@ export function crearBuscadorSeguro(fetcher = fetch) {
 <Ejercicio nivel="basico" titulo="Elige entre Promise.all y Promise.allSettled" pista="Pregúntate si el fallo de una fuente secundaria debe impedir que se muestre el resto de la pantalla.">
   En la página de inicio quieres cargar dos bloques independientes: el catálogo de cursos (obligatorio) y el pronóstico del clima local (opcional). Si el servicio de clima se cae (`503`), ¿qué pasa si usaste `Promise.all` y qué conviene usar en su lugar?
   <div slot="solucion">
-    Con `Promise.all`, el rechazo del clima hace fallar toda la llamada y pierdes también el resultado del catálogo. Con **`Promise.allSettled`**, recibes ambos estados por separado: muestras el catálogo normalmente y pintas un aviso discreto solo en el bloque del clima.
+
+- Con `Promise.all`, el rechazo del clima hace fallar toda la llamada y pierdes también el resultado del catálogo.
+- Con **`Promise.allSettled`**, recibes ambos estados por separado: muestras el catálogo normalmente y pintas un aviso discreto solo en el bloque del clima.
+
   </div>
 </Ejercicio>
 
@@ -281,15 +284,15 @@ export function crearBuscadorSeguro(fetcher = fetch) {
 
 <Pregunta
   opciones={[
-    'Promise.all, porque ignora automáticamente las promesas que fallan',
-    'Promise.allSettled, porque devuelve el resultado individual de cada promesa aunque una falle',
-    'Promise.race, porque devuelve todas las promesas ordenadas por velocidad',
+    "Promise.allSettled, porque devuelve el resultado individual de cada promesa aunque una falle",
+    "Promise.all, porque ignora automáticamente las promesas que fallan",
+    "Promise.race, porque devuelve todas las promesas ordenadas por velocidad",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    'Promise.all rechaza todo el conjunto en cuanto falla una sola promesa.',
-    'Correcto: Promise.allSettled permite mostrar los bloques que sí cargaron y mostrar aviso solo en el bloque que falló.',
-    'Promise.race devuelve únicamente la primera promesa que se resuelva o rechace.',
+    "Correcto: Promise.allSettled permite mostrar los bloques que sí cargaron y mostrar aviso solo en el bloque que falló.",
+    "Promise.all rechaza todo el conjunto en cuanto falla una sola promesa.",
+    "Promise.race devuelve únicamente la primera promesa que se resuelva o rechace.",
   ]}
 >
   Cargas tres bloques independientes en una página y quieres mostrar los que sí respondan incluso si uno de los tres endpoints falla con `503`. ¿Qué método de `Promise` eliges?
@@ -297,15 +300,15 @@ export function crearBuscadorSeguro(fetcher = fetch) {
 
 <Pregunta
   opciones={[
-    'Dejar Access-Control-Allow-Origin: * y añadir un parámetro en la URL',
-    'Devolver Access-Control-Allow-Origin con el origen exacto y Access-Control-Allow-Credentials: true',
-    'Quitar el encabezado Content-Type de la petición',
+    "Dejar Access-Control-Allow-Origin: * y añadir un parámetro en la URL",
+    "Quitar el encabezado Content-Type de la petición",
+    "Devolver Access-Control-Allow-Origin con el origen exacto y Access-Control-Allow-Credentials: true",
   ]}
-  correcta={1}
+  correcta={2}
   explicacion={[
-    'El comodín * está prohibido por CORS cuando se envían cookies o credenciales.',
-    'Correcto: el servidor debe nombrar explícitamente el origen autorizado y habilitar Access-Control-Allow-Credentials: true.',
-    'Content-Type no habilita el intercambio de cookies entre orígenes.',
+    "El comodín * está prohibido por CORS cuando se envían cookies o credenciales.",
+    "Content-Type no habilita el intercambio de cookies entre orígenes.",
+    "Correcto: el servidor debe nombrar explícitamente el origen autorizado y habilitar Access-Control-Allow-Credentials: true.",
   ]}
 >
   Tu petición `fetch` entre orígenes usa `credentials: 'include'` para enviar cookies de sesión. ¿Qué necesita devolver el servidor para que el navegador permita leer la respuesta?

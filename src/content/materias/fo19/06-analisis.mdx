@@ -88,9 +88,17 @@ Una cadena de tiendas nota que los días con más ventas de helado también sube
   nivel="basico"
   titulo="Calcula media, mediana y rango de cinco municipios ficticios"
   pista="Ordena los 5 valores de menor a mayor: el 3.º es la mediana; el rango es máximo menos mínimo."
-  solucion="Ordenados: 10,000; 12,000; 15,000; 18,000; 245,000. Media = 300,000 / 5 = 60,000. Mediana = 15,000. Rango = 245,000 - 10,000 = 235,000. La media (60,000) es 4× mayor que la mediana (15,000) debido al valor extremo."
 >
   Cinco municipios ficticios tienen poblaciones de `15,000`, `245,000`, `10,000`, `18,000` y `12,000`. Calcula su **media**, **mediana** y **rango**, y explica por qué la media difiere tanto de la mediana.
+  <div slot="solucion">
+
+- Ordenados: 10,000; 12,000; 15,000; 18,000; 245,000.
+- Media = 300,000 / 5 = 60,000.
+- Mediana = 15,000.
+- Rango = 245,000 - 10,000 = 235,000.
+- La media (60,000) es 4× mayor que la mediana (15,000) debido al valor extremo.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
@@ -106,18 +114,28 @@ Una cadena de tiendas nota que los días con más ventas de helado también sube
   nivel="intermedio"
   titulo="Verifica en el tablero el ranking de población frente a habitantes por vivienda"
   pista="Usa el tablero interactivo de arriba: cambia el selector 'Indicador' entre Población y Habitantes por vivienda."
-  solucion="Por población total, Aguascalientes ocupa el primer lugar (948,990 hab), pero en habitantes por vivienda habitada (3.56) queda por debajo del promedio estatal (3.69) y de municipios con mayor tamaño promedio de hogar. El ranking cambia por completo porque miden fenómenos distintos (tamaño total vs. densidad por hogar)."
 >
   En `<TableroFo19>` compara el orden de municipios por **Población** frente a **Habitantes por vivienda**. ¿Por qué el municipio más poblado no ocupa el primer lugar en habitantes por vivienda?
+  <div slot="solucion">
+
+- Por población total, Aguascalientes ocupa el primer lugar (948,990 hab), pero en habitantes por vivienda habitada (3.56) queda por debajo del promedio estatal (3.69) y de municipios con mayor tamaño promedio de hogar.
+- El ranking cambia por completo porque miden fenómenos distintos (tamaño total vs. densidad por hogar).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Identifica una variable confusora en un hallazgo educativo"
   pista="Pregúntate qué factor externo podría causar a la vez usar modo oscuro y sacar mejores calificaciones."
-  solucion="Una variable confusora probable es el perfil/tiempo de estudio: quienes personalizan Ajustes y activan modo oscuro suelen ser estudiantes que pasan más horas leyendo en la plataforma por la noche. Con un corte observacional no puedes concluir que cambiar el tema a oscuro cause mejores notas; para probar causalidad haría falta un experimento controlado o ajustar por horas de estudio."
 >
   Un reporte muestra que los estudiantes que activan el «modo oscuro» obtienen `12 %` más aciertos en sus exámenes. Alguien propone obligar el modo oscuro para subir las calificaciones. Explica qué **variable confusora** podría explicar esta asociación sin que exista causalidad.
+  <div slot="solucion">
+
+- Una variable confusora probable es el perfil/tiempo de estudio: quienes personalizan Ajustes y activan modo oscuro suelen ser estudiantes que pasan más horas leyendo en la plataforma por la noche.
+- Con un corte observacional no puedes concluir que cambiar el tema a oscuro cause mejores notas; para probar causalidad haría falta un experimento controlado o ajustar por horas de estudio.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -169,13 +187,35 @@ Haz dos anotaciones: una comparación respaldada por el tablero y una pregunta q
   Las ventas de bloqueador solar y el consumo de agua embotellada suben los mismos días del año. ¿Cuál es la explicación analítica más sólida?
 </Pregunta>
 
-<Pregunta opciones={["La media municipal se eleva muy por encima del tamaño típico de los otros diez municipios, haciendo indispensable consultar también la mediana","La mediana se vuelve igual a cero","El rango desaparece"]} correcta={0}
-          explicacion={["Correcto: un valor extremo que concentra ~66.6 % del total jala fuertemente la media hacia arriba, mientras la mediana resiste ese sesgo.","La mediana sigue siendo el municipio en la posición central (6.º de 11).","Al contrario, el rango es muy amplio por la brecha entre la capital y el municipio más pequeño."]}>
+<Pregunta
+  opciones={[
+    "El rango desaparece",
+    "La mediana se vuelve igual a cero",
+    "La media municipal se eleva muy por encima del tamaño típico de los otros diez municipios, haciendo indispensable consultar también la mediana",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Al contrario, el rango es muy amplio por la brecha entre la capital y el municipio más pequeño.",
+    "La mediana sigue siendo el municipio en la posición central (6.º de 11).",
+    "Correcto: un valor extremo que concentra ~66.6 % del total jala fuertemente la media hacia arriba, mientras la mediana resiste ese sesgo.",
+  ]}
+>
   En Aguascalientes, la capital concentra `66.57 %` de la población total del estado. ¿Qué efecto tiene esto sobre las medidas de tendencia central de los 11 municipios?
 </Pregunta>
 
-<Pregunta opciones={["Un grupo de usuarios que ingresaron durante el mismo mes y cuyo avance se sigue semana a semana","Todos los municipios que hoy tienen más de 50,000 habitantes","El promedio simple de dos porcentajes"]} correcta={0}
-          explicacion={["Correcto: una cohorte se define por un evento de entrada compartido en el tiempo y se observa longitudinalmente.","Eso es un segmento estático basado en un atributo actual.","Promediar porcentajes es una operación aritmética (y suele ser errónea si los denominadores difieren)."]}>
+<Pregunta
+  opciones={[
+    "Todos los municipios que hoy tienen más de 50,000 habitantes",
+    "Un grupo de usuarios que ingresaron durante el mismo mes y cuyo avance se sigue semana a semana",
+    "El promedio simple de dos porcentajes",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Eso es un segmento estático basado en un atributo actual.",
+    "Correcto: una cohorte se define por un evento de entrada compartido en el tiempo y se observa longitudinalmente.",
+    "Promediar porcentajes es una operación aritmética (y suele ser errónea si los denominadores difieren).",
+  ]}
+>
   ¿Cuál de estas opciones describe correctamente una **cohorte**?
 </Pregunta>
 

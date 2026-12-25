@@ -121,36 +121,55 @@ Imagina un componente React `CalculadoraDescuento.tsx` que hace tres cosas mezcl
   nivel="basico"
   titulo="Detecta alta cohesión frente a bajo acoplamiento"
   pista="Alta cohesión = las funciones dentro de un archivo pertenecen al mismo tema. Bajo acoplamiento = cambiar un archivo no rompe otros."
-  solucion="El archivo `utilidades.ts` con formatearFecha, calcularFSRS, validarEmail y leerIndexedDB tiene BAJA cohesión (mezcla cuatro dominios sin relación) y tiende a generar ALTO acoplamiento (medio proyecto importa utilidades.ts). Dividirlo en `repaso.ts`, `respaldo.ts` y `anclas.ts` logra alta cohesión y bajo acoplamiento."
 >
   Un repositorio guarda en un solo archivo `utilidades.ts` funciones para formatear fechas, calcular intervalos FSRS, validar correos y abrir IndexedDB. ¿Qué falla aquí respecto a cohesión y acoplamiento, y cómo lo corregirías?
+  <div slot="solucion">
+
+- El archivo `utilidades.ts` con formatearFecha, calcularFSRS, validarEmail y leerIndexedDB tiene BAJA cohesión (mezcla cuatro dominios sin relación) y tiende a generar ALTO acoplamiento (medio proyecto importa utilidades.ts).
+- Dividirlo en `repaso.ts`, `respaldo.ts` y `anclas.ts` logra alta cohesión y bajo acoplamiento.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Justifica el uso de client:visible en Astro"
   pista="Recuerda el presupuesto de 150 KB de JS por lección y la arquitectura de islas."
-  solucion="Con `client:visible`, el navegador solo descarga e hidrata el JavaScript de un interactivo cuando el estudiante baja hasta verlo en pantalla (no al cargar el encabezado de la lección). Las lecciones sin interactivos envían 0 KB de React, protegiendo el rendimiento móvil y Lighthouse ≥ 90."
 >
   ¿Por qué las lecciones de `PlataformaParaMi` montan sus interactivos React con `client:visible` en lugar de convertir toda la página en una aplicación SPA de React?
+  <div slot="solucion">
+
+- Con `client:visible`, el navegador solo descarga e hidrata el JavaScript de un interactivo cuando el estudiante baja hasta verlo en pantalla (no al cargar el encabezado de la lección).
+- Las lecciones sin interactivos envían 0 KB de React, protegiendo el rendimiento móvil y Lighthouse ≥ 90.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Aplica Inversión de Dependencias al recolector de noticias"
   pista="Piensa cómo probar `recolectar.ts` en Vitest sin hacer peticiones HTTP reales a internet."
-  solucion="Si la función principal recibe como parámetro inyectable una función `obtenerFeed(url) => Promise<string>` (por defecto `fetch`, pero en pruebas un lector de archivos locales en `scripts/noticias/__fixtures__/`), las pruebas corren en milisegundos, sin internet y con resultados 100 % deterministas."
 >
   Si `scripts/noticias/recolectar.ts` llamara directamente a `fetch()` dentro de cada función de parseo, sus pruebas dependerían de que los periódicos respondan en vivo. ¿Cómo aplicas el principio **D** (Inversión de dependencias) para probarlo con fixtures locales?
+  <div slot="solucion">
+
+Si la función principal recibe como parámetro inyectable una función `obtenerFeed(url) => Promise<string>` (por defecto `fetch`, pero en pruebas un lector de archivos locales en `scripts/noticias/__fixtures__/`), las pruebas corren en milisegundos, sin internet y con resultados 100 % deterministas.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Redacta un ADR para una decisión abierta (D-04)"
   pista="Incluye las cuatro secciones de un ADR: Contexto, Decisión propuesta, Alternativas descartadas y Consecuencias (qué ganas y qué sacrificas)."
-  solucion="Un buen ADR para D-04 plantea el contexto (Howard estudia en celular y PC), propone una opción concreta (por ejemplo, respaldo cifrado en un repositorio privado de GitHub o sincronización manual mejorada con archivo encriptado), descarta alternativas explicando por qué (servidor propio = costo y mantenimiento; nube sin cifrado = riesgo de privacidad) y lista consecuencias honestas (pasos extra o gestión de tokens)."
 >
   Redacta un ADR corto (máximo 12 líneas) proponiendo una solución concreta para la decisión abierta **D-04** (sincronizar notas entre celular y computadora manteniendo privacidad y costo \$0).
+  <div slot="solucion">
+
+- Un buen ADR para D-04 plantea el contexto (Howard estudia en celular y PC), propone una opción concreta (por ejemplo, respaldo cifrado en un repositorio privado de GitHub o sincronización manual mejorada con archivo encriptado), descarta alternativas explicando por qué (servidor propio = costo y mantenimiento
+- nube sin cifrado = riesgo de privacidad) y lista consecuencias honestas (pasos extra o gestión de tokens).
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -221,15 +240,15 @@ Imagina un componente React `CalculadoraDescuento.tsx` que hace tres cosas mezcl
 
 <Pregunta
   opciones={[
-    'Principio de Responsabilidad Única (S), porque un mismo archivo mezcla reglas de negocio, acceso a red y presentación.',
-    'Solo un problema de nombres de colores CSS.',
-    'Arquitectura de microservicios.',
+    "Solo un problema de nombres de colores CSS.",
+    "Principio de Responsabilidad Única (S), porque un mismo archivo mezcla reglas de negocio, acceso a red y presentación.",
+    "Arquitectura de microservicios.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: si un solo archivo cambia tanto al modificar la API como al ajustar una fórmula o el HTML, viola el principio S y eleva el acoplamiento.',
-    'Los colores CSS son un detalle de presentación, no el problema estructural.',
-    'El archivo descrito es un componente acoplado, no microservicios.',
+    "Los colores CSS son un detalle de presentación, no el problema estructural.",
+    "Correcto: si un solo archivo cambia tanto al modificar la API como al ajustar una fórmula o el HTML, viola el principio S y eleva el acoplamiento.",
+    "El archivo descrito es un componente acoplado, no microservicios.",
   ]}
 >
   Un archivo de 900 líneas renderiza botones, hace llamadas `fetch()`, valida esquemas y calcula estadísticas. ¿Qué principio SOLID viola principalmente?
@@ -237,15 +256,15 @@ Imagina un componente React `CalculadoraDescuento.tsx` que hace tres cosas mezcl
 
 <Pregunta
   opciones={[
-    'Migrar de inmediato a 8 microservicios independientes con Kubernetes para «estar preparados».',
-    'Mantener una arquitectura simple (estática con islas o monolito modular) que cumpla los requisitos actuales con costo $0.',
-    'Eliminar todas las pruebas para ahorrar infraestructura.',
+    "Mantener una arquitectura simple (estática con islas o monolito modular) que cumpla los requisitos actuales con costo $0.",
+    "Migrar de inmediato a 8 microservicios independientes con Kubernetes para «estar preparados».",
+    "Eliminar todas las pruebas para ahorrar infraestructura.",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    'Introducir microservicios y Kubernetes sin necesidad real dispara el costo, la complejidad operativa y el tiempo de entrega (sobreingeniería).',
-    'Correcto: la mejor arquitectura es la más simple que satisface hoy los requisitos funcionales y no funcionales y permite evolucionar después.',
-    'Eliminar pruebas reduce confiabilidad y no es una decisión arquitectónica sana.',
+    "Correcto: la mejor arquitectura es la más simple que satisface hoy los requisitos funcionales y no funcionales y permite evolucionar después.",
+    "Introducir microservicios y Kubernetes sin necesidad real dispara el costo, la complejidad operativa y el tiempo de entrega (sobreingeniería).",
+    "Eliminar pruebas reduce confiabilidad y no es una decisión arquitectónica sana.",
   ]}
 >
   Para una plataforma personal de estudio usada por una sola persona con presupuesto \$0, ¿qué decisión arquitectónica evita la sobreingeniería?
@@ -253,15 +272,15 @@ Imagina un componente React `CalculadoraDescuento.tsx` que hace tres cosas mezcl
 
 <Pregunta
   opciones={[
-    'Inversión de dependencias (D), inyectando el proveedor de datos para sustituir la red por fixtures locales en pruebas.',
-    'Copiar y pegar el código tres veces.',
-    'Desactivar TypeScript estricto.',
+    "Desactivar TypeScript estricto.",
+    "Copiar y pegar el código tres veces.",
+    "Inversión de dependencias (D), inyectando el proveedor de datos para sustituir la red por fixtures locales en pruebas.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: depender de una función o interfaz inyectada permite probar toda la lógica sin internet ni servicios externos.',
-    'Duplicar código aumenta la deuda técnica y los errores.',
-    'Desactivar TypeScript elimina la verificación estática de contratos.',
+    "Desactivar TypeScript elimina la verificación estática de contratos.",
+    "Duplicar código aumenta la deuda técnica y los errores.",
+    "Correcto: depender de una función o interfaz inyectada permite probar toda la lógica sin internet ni servicios externos.",
   ]}
 >
   ¿Qué principio SOLID aplicas cuando una función recibe el cliente HTTP como parámetro opcional para poder pasarle datos ficticios en Vitest?
@@ -269,15 +288,15 @@ Imagina un componente React `CalculadoraDescuento.tsx` que hace tres cosas mezcl
 
 <Pregunta
   opciones={[
-    'Que el código de los interactivos solo se descarga e hidrata cuando hace falta, manteniendo las lecciones estáticas rápidas y ligeras.',
-    'Que el sitio deja de funcionar en dispositivos móviles.',
-    'Que los archivos HTML se generan en el navegador del usuario.',
+    "Que el sitio deja de funcionar en dispositivos móviles.",
+    "Que el código de los interactivos solo se descarga e hidrata cuando hace falta, manteniendo las lecciones estáticas rápidas y ligeras.",
+    "Que los archivos HTML se generan en el navegador del usuario.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: la arquitectura de islas reduce drásticamente el JavaScript enviado por defecto, clave para móviles de gama media.',
-    'Al contrario, enviar menos JS mejora especialmente la experiencia en celulares.',
-    'En Astro el HTML se pre-genera en compilación (build), no en el navegador.',
+    "Al contrario, enviar menos JS mejora especialmente la experiencia en celulares.",
+    "Correcto: la arquitectura de islas reduce drásticamente el JavaScript enviado por defecto, clave para móviles de gama media.",
+    "En Astro el HTML se pre-genera en compilación (build), no en el navegador.",
   ]}
 >
   ¿Cuál es el beneficio principal de la arquitectura de islas (`D-01`) para Howard, que estudia en un Android de gama media?

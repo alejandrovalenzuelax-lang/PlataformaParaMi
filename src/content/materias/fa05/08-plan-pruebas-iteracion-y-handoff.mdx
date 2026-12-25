@@ -121,27 +121,49 @@ Para el componente `<Ejercicio>` (pista y solución plegables):
   nivel="basico"
   titulo="Detecta qué falta en un handoff incompleto"
   pista="Revisa la lista de 5 piezas de handoff: tokens, dos anchos (320 px y escritorio), estados reales, textos reales y notas de comportamiento/teclado."
-  solucion="Faltan 4 de 5 piezas esenciales: 1) Vista móvil (320–375 px) y comportamiento responsivo. 2) Estados reales (vacío, cargando, error y foco de teclado). 3) Tokens de color para modo oscuro y contraste AA. 4) Notas de interacción (orden de Tab, qué pasa al enviar y prefers-reduced-motion)."
 >
   Un diseñador comparte un enlace con 3 pantallas de escritorio en modo claro llenas de datos ideales y sin notas. Enumera **4 piezas obligatorias** que faltan para considerarlo un *handoff* listo para `FP26`.
+  <div slot="solucion">
+
+Faltan 4 de 5 piezas esenciales:
+1. Vista móvil (320–375 px) y comportamiento responsivo.
+2. Estados reales (vacío, cargando, error y foco de teclado).
+3. Tokens de color para modo oscuro y contraste AA.
+4. Notas de interacción (orden de Tab, qué pasa al enviar y prefers-reduced-motion).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="¿Por qué usar 5 usuarios nuevos en la ronda v2?"
   pista="Piensa en el efecto de aprendizaje: si pruebas v2 con las mismas 5 personas de v1, ya saben dónde estaban las trampas."
-  solucion="Si repites con las mismas 5 personas, el efecto de aprendizaje sesga los resultados al alza (ya memorizaron la pantalla y las tareas en v1). Probar v2 con 5 usuarios nuevos del mismo perfil mide si un recién llegado realmente entiende las correcciones sin conocimiento previo."
 >
   Alguien propone probar `v2` con exactamente los mismos 5 amigos que probaron `v1` la semana pasada para ahorrar tiempo. ¿Por qué eso puede dar un falso positivo de mejora?
+  <div slot="solucion">
+
+- Si repites con las mismas 5 personas, el efecto de aprendizaje sesga los resultados al alza (ya memorizaron la pantalla y las tareas en v1).
+- Probar v2 con 5 usuarios nuevos del mismo perfil mide si un recién llegado realmente entiende las correcciones sin conocimiento previo.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Prepara la ficha de cierre del proyecto integrador FA05 → FP26"
   pista="Conecta los 5 entregables del proyecto integrador con una verificación medible en cada paso."
-  solucion="Lista verificable de 5 hitos: 1) Investigación: 1 Persona + 1 Mapa de Empatía con ≥ 2 citas reales y 1 dolor prioritario. 2) Ideación: 1 pregunta HMW + Crazy 8s + 1 idea ganadora en matriz/RICE. 3) Flujo y baja fidelidad: ruta feliz + error + estado vacío en 320 px. 4) Prototipo v1 y prueba: 5 sesiones registradas con éxito/tiempo/errores. 5) v2 y handoff: correcciones críticas verificadas + tabla de tokens + estados + orden de Tab listos para programar en FP26."
 >
   Redacta una lista de verificación de **5 criterios «Hecho cuando»** (como en `FP25`) para auditar si tu proyecto integrador de `FA05` está realmente listo para pasar a implementación en `FP26`.
+  <div slot="solucion">
+
+Lista verificable de 5 hitos:
+1. Investigación: 1 Persona + 1 Mapa de Empatía con ≥ 2 citas reales y 1 dolor prioritario.
+2. Ideación: 1 pregunta HMW + Crazy 8s + 1 idea ganadora en matriz/RICE.
+3. Flujo y baja fidelidad: ruta feliz + error + estado vacío en 320 px.
+4. Prototipo v1 y prueba: 5 sesiones registradas con éxito/tiempo/errores.
+5. v2 y handoff: correcciones críticas verificadas + tabla de tokens + estados + orden de Tab listos para programar en FP26.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -212,15 +234,15 @@ Para el componente `<Ejercicio>` (pista y solución plegables):
 
 <Pregunta
   opciones={[
-    'Porque el efecto de aprendizaje hace que ya recuerden dónde estaban los controles, inflando artificialmente el éxito en v2.',
-    'Porque está prohibido hablar dos veces con la misma persona.',
-    'Porque los usuarios nuevos siempre tardan más tiempo en cualquier diseño.',
+    "Porque está prohibido hablar dos veces con la misma persona.",
+    "Porque el efecto de aprendizaje hace que ya recuerden dónde estaban los controles, inflando artificialmente el éxito en v2.",
+    "Porque los usuarios nuevos siempre tardan más tiempo en cualquier diseño.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: probar v2 con participantes nuevos del mismo perfil confirma que las correcciones realmente se entienden a la primera.',
-    'Puedes entrevistar de nuevo para seguimiento cualitativo, pero para medir descubribilidad inicial en v2 necesitas ojos frescos.',
-    'Un buen rediseño reduce el tiempo incluso para usuarios nuevos.',
+    "Puedes entrevistar de nuevo para seguimiento cualitativo, pero para medir descubribilidad inicial en v2 necesitas ojos frescos.",
+    "Correcto: probar v2 con participantes nuevos del mismo perfil confirma que las correcciones realmente se entienden a la primera.",
+    "Un buen rediseño reduce el tiempo incluso para usuarios nuevos.",
   ]}
 >
   ¿Por qué conviene evaluar la versión `v2` con **5 usuarios nuevos** del mismo perfil en lugar de repetir la misma prueba con los 5 de `v1`?
@@ -244,15 +266,15 @@ Para el componente `<Ejercicio>` (pista y solución plegables):
 
 <Pregunta
   opciones={[
-    'Especificar qué es encabezado, botón o enlace, el orden de la tecla Tab y qué animaciones se reducen con prefers-reduced-motion.',
-    'Dejar que el programador adivine la accesibilidad después de lanzar.',
-    'Entregar solo un archivo PDF plano sin medidas ni tokens.',
+    "Entregar solo un archivo PDF plano sin medidas ni tokens.",
+    "Dejar que el programador adivine la accesibilidad después de lanzar.",
+    "Especificar qué es encabezado, botón o enlace, el orden de la tecla Tab y qué animaciones se reducen con prefers-reduced-motion.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: documentar semántica, orden de foco y movimiento reducido desde el handoff evita retrabajo y fallos en axe-core.',
-    'Arreglar accesibilidad al final suele costar mucho más tiempo.',
-    'Un PDF plano omite tokens, estados interactivos y comportamiento responsivo.',
+    "Un PDF plano omite tokens, estados interactivos y comportamiento responsivo.",
+    "Arreglar accesibilidad al final suele costar mucho más tiempo.",
+    "Correcto: documentar semántica, orden de foco y movimiento reducido desde el handoff evita retrabajo y fallos en axe-core.",
   ]}
 >
   ¿Qué anotaciones de accesibilidad y comportamiento hacen que un *handoff* se traduzca limpiamente a código en `FP26`?
@@ -260,15 +282,15 @@ Para el componente `<Ejercicio>` (pista y solución plegables):
 
 <Pregunta
   opciones={[
-    'Mostrar la comparación medible antes/después: tasa de éxito (40 % → 100 %), mediana de tiempo (90 s → 30 s) y errores críticos resueltos.',
-    'Mostrar únicamente las capturas bonitas de v2 sin mencionar qué falló en v1.',
-    'Decir «a todos les gustó mucho» sin registrar números ni tareas.',
+    "Mostrar únicamente las capturas bonitas de v2 sin mencionar qué falló en v1.",
+    "Mostrar la comparación medible antes/después: tasa de éxito (40 % → 100 %), mediana de tiempo (90 s → 30 s) y errores críticos resueltos.",
+    "Decir «a todos les gustó mucho» sin registrar números ni tareas.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: la evidencia comparativa v1 vs. v2 demuestra impacto real de diseño basado en datos.',
-    'Ocultar el proceso de validación convierte el diseño en una cuestión de opinión estética.',
-    'Las opiniones vagas no demuestran que el usuario logre completar las tareas.',
+    "Ocultar el proceso de validación convierte el diseño en una cuestión de opinión estética.",
+    "Correcto: la evidencia comparativa v1 vs. v2 demuestra impacto real de diseño basado en datos.",
+    "Las opiniones vagas no demuestran que el usuario logre completar las tareas.",
   ]}
 >
   ¿Cuál es la forma más convincente de presentar los resultados de tu proyecto de `FA05` ante un cliente o en tu portafolio?

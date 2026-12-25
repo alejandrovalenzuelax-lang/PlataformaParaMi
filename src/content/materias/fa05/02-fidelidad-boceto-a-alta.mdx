@@ -83,27 +83,46 @@ Un diseñador boceta una barra superior móvil con 5 botones horizontales (`Inic
   nivel="basico"
   titulo="Detecta tres problemas que oculta 'Lorem ipsum'"
   pista="Piensa en longitud de palabras reales en español, jerarquía de etiquetas y claridad de botones."
-  solucion="1) Desbordamiento de títulos largos en tarjetas o botones móviles. 2) Etiquetas ambiguas que en pruebas con usuarios nadie entiende ('Lorem' no permite probar si la gente entiende qué hace un botón). 3) Tablas o listas con datos reales desiguales (como precios con 6 cifras o nombres de municipios largos como 'San Francisco de los Romo')."
 >
   Explica **3 fallos reales de diseño** que el texto de relleno *Lorem ipsum* oculta en un wireframe y que aparecen de inmediato al usar contenido real en español.
+  <div slot="solucion">
+
+1. Desbordamiento de títulos largos en tarjetas o botones móviles.
+2. Etiquetas ambiguas que en pruebas con usuarios nadie entiende ('Lorem' no permite probar si la gente entiende qué hace un botón).
+3. Tablas o listas con datos reales desiguales (como precios con 6 cifras o nombres de municipios largos como 'San Francisco de los Romo').
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Verifica área táctil y ancho mínimo en móvil (360 px)"
   pista="Resta los márgenes laterales (16 px por lado) y los huecos (gap de 8 px entre columnas) antes de dividir entre el número de botones."
-  solucion="Ancho útil = 360 - 32 (márgenes) = 328 px. Con 4 botones y 3 huecos de 8 px (24 px): (328 - 24) / 4 = 76 px por botón (suficiente para 44 px de ancho mínimo, pero apretado para etiquetas largas). Con 7 botones en 1 fila: (328 - 48) / 7 = 40 px (< 44 px mínimo táctil → falla usabilidad móvil y exige reorganizar la navegación)."
 >
   En una pantalla móvil de `360 px` con `16 px` de margen a cada lado y `8 px` de `gap` entre botones, calcula el ancho disponible por botón si pones `4` botones en fila frente a `7` botones en fila. ¿Cuál incumple el mínimo táctil de `44 px`?
+  <div slot="solucion">
+
+- Ancho útil = 360 - 32 (márgenes) = 328 px.
+- Con 4 botones y 3 huecos de 8 px (24 px): (328 - 24) / 4 = 76 px por botón (suficiente para 44 px de ancho mínimo, pero apretado para etiquetas largas).
+- Con 7 botones en 1 fila: (328 - 48) / 7 = 40 px (< 44 px mínimo táctil → falla usabilidad móvil y exige reorganizar la navegación).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Lista los cuatro estados obligatorios de una pantalla de búsqueda"
   pista="Piensa en todo el ciclo de una búsqueda: antes de escribir, mientras busca, sin resultados y con error."
-  solucion="1) Estado inicial/vacío: campo con etiqueta clara, atajo '/' visible y ejemplos de búsqueda. 2) Estado cargando: indicador discreto sin bloquear la escritura ni parpadear. 3) Estado sin coincidencias: mensaje claro ('No encontramos resultados para X') con sugerencia de corregir filtros o términos. 4) Estado con resultados + error: lista navegable con flechas/Enter mostrando título y materia, y mensaje recuperable si falla la carga del índice."
 >
   Antes de entregar a desarrollo el prototipo de `/buscar`, especifica qué debe mostrar la interfaz en **4 estados distintos** (inicial, cargando, sin resultados y con resultados/error).
+  <div slot="solucion">
+
+1. Estado inicial/vacío: campo con etiqueta clara, atajo '/' visible y ejemplos de búsqueda.
+2. Estado cargando: indicador discreto sin bloquear la escritura ni parpadear.
+3. Estado sin coincidencias: mensaje claro ('No encontramos resultados para X') con sugerencia de corregir filtros o términos.
+4. Estado con resultados + error: lista navegable con flechas/Enter mostrando título y materia, y mensaje recuperable si falla la carga del índice.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -158,14 +177,14 @@ Un diseñador boceta una barra superior móvil con 5 botones horizontales (`Inic
 
 <Pregunta
   opciones={[
-    "Que el usuario se concentre en criticar colores y estética y pase por alto fallos graves en el flujo",
     "Que el prototipo no se pueda abrir en una computadora",
+    "Que el usuario se concentre en criticar colores y estética y pase por alto fallos graves en el flujo",
     "Que los usuarios encuentren el doble de errores de navegación",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: mostrar un diseño demasiado pulido prematuramente dispara el sesgo de acabado y frena críticas estructurales.",
     "Los prototipos de alta fidelidad se abren sin problema, pero llegan en el momento equivocado del proceso.",
+    "Correcto: mostrar un diseño demasiado pulido prematuramente dispara el sesgo de acabado y frena críticas estructurales.",
     "Al contrario: suelen distraer de los errores de flujo.",
   ]}
 >
@@ -190,15 +209,15 @@ Un diseñador boceta una barra superior móvil con 5 botones horizontales (`Inic
 
 <Pregunta
   opciones={[
-    "Vacío (sin datos aún), cargando, error recuperable y foco visible de teclado",
-    "Únicamente el estado lleno con datos ideales",
     "Solo una animación de bienvenida",
+    "Únicamente el estado lleno con datos ideales",
+    "Vacío (sin datos aún), cargando, error recuperable y foco visible de teclado",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: especificar esos cuatro estados evita que desarrollo improvise pantallas en blanco o errores crípticos.",
-    "El caso feliz ideal solo cubre una parte pequeña de la experiencia real.",
     "Una animación de bienvenida no sustituye los estados funcionales ni la accesibilidad.",
+    "El caso feliz ideal solo cubre una parte pequeña de la experiencia real.",
+    "Correcto: especificar esos cuatro estados evita que desarrollo improvise pantallas en blanco o errores crípticos.",
   ]}
 >
   Además del estado normal con datos, ¿qué estados debe especificar un prototipo de alta fidelidad antes de pasar a desarrollo?
@@ -206,14 +225,14 @@ Un diseñador boceta una barra superior móvil con 5 botones horizontales (`Inic
 
 <Pregunta
   opciones={[
-    "Que los botones quedan de ~40 px de ancho (< 44 px mínimo táctil) y las etiquetas en español se cortan o enciman",
     "Que la batería del teléfono se descarga al instante",
+    "Que los botones quedan de ~40 px de ancho (< 44 px mínimo táctil) y las etiquetas en español se cortan o enciman",
     "Que CSS Grid deja de funcionar en Android",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: meter demasiados controles en una fila angosta rompe tanto el área táctil mínima como la legibilidad de textos reales.",
     "El ancho de los botones no descarga la batería.",
+    "Correcto: meter demasiados controles en una fila angosta rompe tanto el área táctil mínima como la legibilidad de textos reales.",
     "CSS Grid funciona perfectamente en Android; el problema es físico y de diseño.",
   ]}
 >

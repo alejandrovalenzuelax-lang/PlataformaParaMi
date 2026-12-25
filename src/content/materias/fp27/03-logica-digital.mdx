@@ -108,36 +108,58 @@ Un sistema de riego automático enciende la bomba (`R = 1`) según tres sensores
   nivel="basico"
   titulo="Evalúa un multiplexor 2 a 1"
   pista="Sustituye en Salida = (¬sel · A) + (sel · B)."
-  solucion="a) sel=0 selecciona A, así que Salida = 1. b) sel=1 selecciona B, así que Salida = 0. Fíjate que la entrada no seleccionada queda completamente ignorada."
 >
   En un multiplexor 2 a 1 con `A = 1` y `B = 0`, ¿cuál es la salida cuando a) `sel = 0` y b) `sel = 1`?
+  <div slot="solucion">
+
+- **a)** sel=0 selecciona A, así que Salida = 1.
+- **b)** sel=1 selecciona B, así que Salida = 0. Fíjate que la entrada no seleccionada queda completamente ignorada.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Simplifica una expresión de tres variables"
   pista="Agrupa primero los dos términos que comparten (A · B) y luego usa la ley de absorción o distributiva."
-  solucion="F = (A · B · C) + (A · B · ¬C) + (¬A · B · C) = A · B · (C + ¬C) + (¬A · B · C) = (A · B) + (¬A · B · C) = B · (A + ¬A · C) = B · (A + C) = (A · B) + (B · C). Comprueba en la tabla de verdad de 8 filas: da 1 exactamente cuando B=1 y al menos uno de A o C es 1 (3 filas: 011, 110, 111)."
 >
   Simplifica al máximo la expresión `F = (A · B · C) + (A · B · ¬C) + (¬A · B · C)` y verifica cuántas de las 8 combinaciones dan `F = 1`.
+  <div slot="solucion">
+
+- F = (A · B · C) + (A · B · ¬C) + (¬A · B · C) = A · B · (C + ¬C) + (¬A · B · C) = (A · B) + (¬A · B · C) = B · (A + ¬A · C) = B · (A + C) = (A · B) + (B · C).
+- Comprueba en la tabla de verdad de 8 filas: da 1 exactamente cuando B=1 y al menos uno de A o C es 1 (3 filas: 011, 110, 111).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Multiplexor 4 a 1 con multiplexores 2 a 1"
   pista="Usa un primer par de Mux 2:1 controlados por el bit sel0, y un tercer Mux 2:1 controlado por sel1 para elegir entre sus salidas."
-  solucion="Necesitas 3 multiplexores 2 a 1 y 2 bits de selección (sel1, sel0). Nivel 1: M0 = Mux(D0, D1, sel0) y M1 = Mux(D2, D3, sel0). Nivel 2: Salida = Mux(M0, M1, sel1). Si sel1=1 y sel0=0, M1 elige D2 y el nivel 2 elige M1, saliendo D2."
 >
   ¿Cuántos bits de selección y cuántos multiplexores 2 a 1 necesitas para construir un multiplexor 4 a 1 que elija entre `D0, D1, D2, D3`? Traza qué entrada sale cuando `sel1 = 1` y `sel0 = 0`.
+  <div slot="solucion">
+
+- Necesitas 3 multiplexores 2 a 1 y 2 bits de selección (sel1, sel0).
+- Nivel 1: M0 = Mux(D0, D1, sel0) y M1 = Mux(D2, D3, sel0).
+- Nivel 2: Salida = Mux(M0, M1, sel1).
+- Si sel1=1 y sel0=0, M1 elige D2 y el nivel 2 elige M1, saliendo D2.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Construye XOR usando solo 4 compuertas NAND"
   pista="Sea t = NAND(A, B). Piensa qué dan NAND(A, t) y NAND(B, t) cuando A y B son iguales frente a cuando son distintos."
-  solucion="t = NAND(A, B); u = NAND(A, t); v = NAND(B, t); XOR = NAND(u, v). Verificación: si (0,0) -> t=1, u=1, v=1, XOR=0; si (0,1) -> t=1, u=1, v=0, XOR=1; si (1,0) -> t=1, u=0, v=1, XOR=1; si (1,1) -> t=0, u=1, v=1, XOR=0."
 >
   Demuestra que `XOR(A, B)` se puede construir con exactamente **4 compuertas NAND** (en lugar de 5) y verifica las 4 filas de su tabla de verdad.
+  <div slot="solucion">
+
+- t = NAND(A, B); u = NAND(A, t); v = NAND(B, t); XOR = NAND(u, v).
+- Verificación: si (0,0) -> t=1, u=1, v=1, XOR=0; si (0,1) -> t=1, u=1, v=0, XOR=1; si (1,0) -> t=1, u=0, v=1, XOR=1; si (1,1) -> t=0, u=1, v=1, XOR=0.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -217,23 +239,31 @@ Un sistema de riego automático enciende la bomba (`R = 1`) según tres sensores
 </Pregunta>
 
 <Pregunta
-  opciones={["2 bits de selección", "3 bits de selección", "8 bits de selección"]}
-  correcta={1}
+  opciones={[
+    "2 bits de selección",
+    "8 bits de selección",
+    "3 bits de selección",
+  ]}
+  correcta={2}
   explicacion={[
     "Con 2 bits solo puedes direccionar 2^2 = 4 entradas.",
-    "Correcto: 2^3 = 8, así que 3 bits de control distinguen exactamente 8 entradas.",
     "8 bits seleccionarían hasta 2^8 = 256 entradas.",
+    "Correcto: 2^3 = 8, así que 3 bits de control distinguen exactamente 8 entradas.",
   ]}
 >
   Necesitas un multiplexor capaz de elegir entre 8 registros distintos del CPU. ¿Cuántos bits de selección requiere como mínimo?
 </Pregunta>
 
 <Pregunta
-  opciones={["A", "1", "A · B"]}
-  correcta={0}
+  opciones={[
+    "1",
+    "A",
+    "A · B",
+  ]}
+  correcta={1}
   explicacion={[
-    "Correcto: por la ley de absorción, A + (A · B) = A · (1 + B) = A · 1 = A. Si A=1 el resultado es 1 sin importar B; si A=0 ambos términos valen 0.",
     "Cuando A=0 y B=1, la expresión vale 0 + 0 = 0, no 1.",
+    "Correcto: por la ley de absorción, A + (A · B) = A · (1 + B) = A · 1 = A. Si A=1 el resultado es 1 sin importar B; si A=0 ambos términos valen 0.",
     "Cuando A=1 y B=0, la expresión vale 1 + 0 = 1, mientras A · B vale 0.",
   ]}
 >

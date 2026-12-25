@@ -128,9 +128,14 @@ if not sesion_activa or rol not in ("editor", "admin"):
   nivel="basico"
   titulo="Predice `all([])` y `any([])` en Python"
   pista="Recuerda la verdad vacua: para refutar 'todos cumplen' necesitas encontrar al menos un contraejemplo."
-  solucion="all([]) devuelve True (no existe ningún elemento en la lista vacía que incumpla la condición) y any([]) devuelve False (no existe ningún elemento que la cumpla). Por eso conviene validar if not lista: antes de usar all()."
 >
   Sin abrir Python todavía, predice qué devuelven `all([])` y `any([])` y explica por qué esto puede causar un error si validas que «todas las respuestas enviadas son correctas».
+  <div slot="solucion">
+
+- all([]) devuelve True (no existe ningún elemento en la lista vacía que incumpla la condición) y any([]) devuelve False (no existe ningún elemento que la cumpla).
+- Por eso conviene validar if not lista: antes de usar all().
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
@@ -156,9 +161,11 @@ if not sesion_activa or rol not in ("editor", "admin"):
   Famosa paradoja de Pólya: «Todos los caballos son del mismo color». *Caso base (`n = 1`):* en un grupo de 1 caballo, todos tienen el mismo color. *Paso inductivo:* en un grupo de `k + 1` caballos, los primeros `k` tienen el mismo color y los últimos `k` también; como comparten caballos en medio, todos tienen el mismo color. ¿Dónde exactamente se rompe la demostración?
   <div slot="solucion">
 
-Se rompe en la transición de `k = 1` a `k + 1 = 2`. Con 2 caballos `{A, B}`, los primeros `k = 1` son `{A}` y los últimos `k = 1` son `{B}`: **su intersección es vacía**, así que no comparten ningún caballo en medio para enlazar sus colores. El paso inductivo solo funciona para `k ≥ 2`, nunca desde el caso base `k = 1`.
+- Se rompe en la transición de `k = 1` a `k + 1 = 2`.
+- Con 2 caballos `{A, B}`, los primeros `k = 1` son `{A}` y los últimos `k = 1` son `{B}`: **su intersección es vacía**, así que no comparten ningún caballo en medio para enlazar sus colores.
+- El paso inductivo solo funciona para `k ≥ 2`, nunca desde el caso base `k = 1`.
 
-</div>
+  </div>
 </Ejercicio>
 
 ## Videos de apoyo

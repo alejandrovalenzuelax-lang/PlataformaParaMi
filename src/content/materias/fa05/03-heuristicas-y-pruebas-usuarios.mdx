@@ -104,36 +104,59 @@ Con `p = 0.31`:
   nivel="basico"
   titulo="Asocia cuatro fallos reales con su heurística de Nielsen"
   pista="Revisa las 10 heurísticas: visibilidad de estado, mundo real, control/libertad, prevención de errores, reconocimiento vs. recuerdo, recuperación de errores."
-  solucion="a) #2 Coincidencia con el mundo real (usa jerga técnica interna). b) #3 Control y libertad del usuario (falta Deshacer o Cancelar). c) #6 Reconocimiento antes que recuerdo (obliga a memorizar claves). d) #1 Visibilidad del estado del sistema (no informa que está cargando o guardando)."
 >
   Indica qué heurística de Nielsen incumple cada situación: a) Un mensaje dice `ERR_SQLITE_CONSTRAINT` en vez de «Ese correo ya está registrado». b) Al archivar un apunte no hay opción de deshacer. c) Para filtrar por materia hay que escribir de memoria `FP27` porque no hay lista seleccionable. d) Al presionar «Importar» la pantalla se congela 4 segundos sin indicador de progreso.
+  <div slot="solucion">
+
+- **a)** #2 Coincidencia con el mundo real (usa jerga técnica interna).
+- **b)** #3 Control y libertad del usuario (falta Deshacer o Cancelar).
+- **c)** #6 Reconocimiento antes que recuerdo (obliga a memorizar claves).
+- **d)** #1 Visibilidad del estado del sistema (no informa que está cargando o guardando).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Corrige una tarea sesgada de prueba de usabilidad"
   pista="Elimina las palabras literales de los menús ('Ajustes', 'Exportar respaldo') y describe la meta real del usuario."
-  solucion="Tarea corregida: 'Vas a cambiar de celular mañana y no quieres perder tus apuntes ni tu avance de estudio. Usa la plataforma para guardar una copia de seguridad en tu dispositivo.' Así compruebas si el usuario descubre por sí mismo que eso vive en Ajustes."
 >
   Reescribe esta tarea mal redactada para una prueba de usabilidad: *«Entra a Ajustes y haz clic en el botón Exportar respaldo»*.
+  <div slot="solucion">
+
+- Tarea corregida: 'Vas a cambiar de celular mañana y no quieres perder tus apuntes ni tu avance de estudio.
+- Usa la plataforma para guardar una copia de seguridad en tu dispositivo.' Así compruebas si el usuario descubre por sí mismo que eso vive en Ajustes.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Calcula el porcentaje de problemas descubiertos con la fórmula de Nielsen"
   pista="Sustituye p = 0.30 en 1 - (1 - p)^n para n = 1, 3 y 5."
-  solucion="Con p = 0.30 (1 - p = 0.70): n=1 → 1 - 0.70 = 30.0 %; n=3 → 1 - 0.70^3 = 1 - 0.343 = 65.7 %; n=5 → 1 - 0.70^5 = 1 - 0.16807 = 83.19 %. Más de cuatro quintas partes de los problemas aparecen ya con 5 personas."
 >
   Si cada usuario tiene probabilidad `p = 0.30` de encontrar un problema de usabilidad, calcula el porcentaje esperado de problemas descubiertos con `n = 1`, `n = 3` y `n = 5` usuarios usando `1 - (1 - p)^n`.
+  <div slot="solucion">
+
+- Con p = 0.30 (1 - p = 0.70): n=1 → 1 - 0.70 = 30.0 %; n=3 → 1 - 0.70^3 = 1 - 0.343 = 65.7 %; n=5 → 1 - 0.70^5 = 1 - 0.16807 = 83.19 %.
+- Más de cuatro quintas partes de los problemas aparecen ya con 5 personas.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Prioriza cinco hallazgos de una prueba real"
   pista="Clasifica en Crítico (bloquea la tarea), Importante (retrasa o confunde) y Menor (cosmético)."
-  solucion="Críticos (corregir primero): 4 de 5 no lograron enviar el formulario porque el botón quedaba oculto en 360 px; y al fallar el teléfono se borraron todos los campos. Importantes: 3 de 5 dudaron 20 segundos entre 'Guardar' y 'Finalizar'. Menores: el borde de la tarjeta se ve 1 px más grueso y un usuario preferiría azul más oscuro."
 >
   Tras 5 sesiones registras: (A) 4 de 5 no pudieron enviar el formulario en móvil de `360 px` porque el botón quedó tapado; (B) 1 usuario dijo que preferiría un azul más oscuro; (C) 3 de 5 dudaron 20 segundos entre dos etiquetas similares; (D) al haber un error de validación se borró todo el formulario. Clasifícalos en **crítico**, **importante** y **menor**.
+  <div slot="solucion">
+
+- Críticos (corregir primero): 4 de 5 no lograron enviar el formulario porque el botón quedaba oculto en 360 px; y al fallar el teléfono se borraron todos los campos.
+- Importantes: 3 de 5 dudaron 20 segundos entre 'Guardar' y 'Finalizar'.
+- Menores: el borde de la tarjeta se ve 1 px más grueso y un usuario preferiría azul más oscuro.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -187,15 +210,15 @@ Con `p = 0.31`:
 
 <Pregunta
   opciones={[
-    "Dos rondas de 5 usuarios (probar v1, corregir hallazgos críticos y validar la v2 con otros 5)",
-    "Una sola ronda de 10 usuarios sobre la v1 sin volver a probar la v2",
     "Probar únicamente con el programador que escribió el código",
+    "Una sola ronda de 10 usuarios sobre la v1 sin volver a probar la v2",
+    "Dos rondas de 5 usuarios (probar v1, corregir hallazgos críticos y validar la v2 con otros 5)",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: 5 usuarios ya detectan ~84 % de los problemas graves, y la segunda ronda valida que las correcciones realmente funcionaron.",
-    "Usar los 10 en v1 desperdicia esfuerzo por rendimientos decrecientes y deja la v2 sin validar.",
     "Quien construyó la interfaz ya conoce dónde está todo y no ve las fricciones de un usuario nuevo.",
+    "Usar los 10 en v1 desperdicia esfuerzo por rendimientos decrecientes y deja la v2 sin validar.",
+    "Correcto: 5 usuarios ya detectan ~84 % de los problemas graves, y la segunda ronda valida que las correcciones realmente funcionaron.",
   ]}
 >
   Tienes tiempo y presupuesto para entrevistar y probar con `10` usuarios en total. ¿Qué estrategia aprovecha mejor el modelo de Nielsen (`1 - (1 - p)^n`)?
@@ -203,14 +226,14 @@ Con `p = 0.31`:
 
 <Pregunta
   opciones={[
-    "Prevención de errores y Control y libertad del usuario",
     "Flexibilidad y eficiencia de uso",
+    "Prevención de errores y Control y libertad del usuario",
     "Estética minimalista",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: pedir confirmación en acciones destructivas previene errores, y ofrecer Deshacer devuelve control y libertad al usuario.",
     "La eficiencia refiere a atajos para usuarios avanzados, no a evitar borrados accidentales.",
+    "Correcto: pedir confirmación en acciones destructivas previene errores, y ofrecer Deshacer devuelve control y libertad al usuario.",
     "El minimalismo trata de reducir ruido visual, no de proteger datos destructivos.",
   ]}
 >
@@ -235,15 +258,15 @@ Con `p = 0.31`:
 
 <Pregunta
   opciones={[
-    "Coincidencia entre el sistema y el mundo real + Ayudar a reconocer y recuperar errores",
-    "Solo Consistencia de colores",
     "Ninguna, porque el código de error es técnicamente exacto",
+    "Solo Consistencia de colores",
+    "Coincidencia entre el sistema y el mundo real + Ayudar a reconocer y recuperar errores",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: el usuario necesita lenguaje claro que explique qué ocurrió y qué puede hacer para resolverlo, no un código interno crudo.",
-    "El problema no es el color, sino el lenguaje críptico y sin solución.",
     "La exactitud técnica interna no excusa dejar al usuario sin guía comprensible.",
+    "El problema no es el color, sino el lenguaje críptico y sin solución.",
+    "Correcto: el usuario necesita lenguaje claro que explique qué ocurrió y qué puede hacer para resolverlo, no un código interno crudo.",
   ]}
 >
   Al importar un archivo equivocado, la pantalla muestra únicamente `SyntaxError: Unexpected token < in JSON at position 0`. ¿Qué heurísticas de Nielsen se vulneran?
