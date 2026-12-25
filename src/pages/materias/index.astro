@@ -1,6 +1,16 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../disenos/Base.astro';
 import { bloquesMaterias, materias } from '../../lib/materias';
+
+const entradas = await getCollection('materias');
+const leccionesPorMateria = new Map<string, string[]>();
+for (const clave of Object.keys(materias)) {
+  const ids = entradas
+    .filter(({ data }) => 'orden' in data && data.materia.toLowerCase() === clave)
+    .map(({ id }) => `materias/${id}`);
+  leccionesPorMateria.set(clave, ids);
+}
 ---
 
 <Base titulo="Materias">
@@ -11,7 +21,7 @@ import { bloquesMaterias, materias } from '../../lib/materias';
           <a href={`#bloque-${bloque.id}`} class="chip">{bloque.titulo}</a>
         ))}
       </nav>
-      <a href="/carrera/" class="btn btn-secundario">Ver mapa completo de la carrera y seriación</a>
+      <a href="/carrera/" class="btn btn-secundario">Ver mapa de la carrera</a>
     </div>
 
     <div class="mt-8 grid gap-10">
@@ -22,24 +32,74 @@ import { bloquesMaterias, materias } from '../../lib/materias';
             <p class="mt-1 text-sm text-secundario">{bloque.descripcion}</p>
           </div>
           <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {bloque.claves.map((clave) => (
-              <li>
-                <a
-                  href={`/materias/${clave}/`}
-                  class="tarjeta-interactiva flex h-full flex-col justify-between gap-2"
-                >
-                  <span class="font-mono text-xs font-semibold uppercase tracking-wide text-secundario">
-                    {clave.toUpperCase()}
-                  </span>
-                  <span class="font-semibold leading-snug text-texto">
-                    {materias[clave]}
-                  </span>
-                </a>
-              </li>
-            ))}
+            {bloque.claves.map((clave) => {
+              const ids = leccionesPorMateria.get(clave) ?? [];
+              return (
+                <li>
+                  <a
+                    href={`/materias/${clave}/`}
+                    data-materia-card={clave}
+                    data-lecciones={JSON.stringify(ids)}
+                    class="tarjeta-interactiva flex h-full flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-xs font-semibold text-acento">{clave.toUpperCase()}</span>
+                        <span data-estado-materia class="insignia text-xs">Sin empezar</span>
+                      </div>
+                      <p class="mt-1.5 font-semibold leading-snug text-texto">
+                        {materias[clave]}
+                      </p>
+                    </div>
+                    <div class="grid gap-1">
+                      <div class="flex items-center justify-between text-xs text-secundario font-mono tabular-nums">
+                        <span>{ids.length} {ids.length === 1 ? 'lección' : 'lecciones'}</span>
+                        <span data-pct-materia>Lectura: 0 %</span>
+                      </div>
+                      <progress max="100" value="0" aria-label={`Lectura de ${materias[clave]}`} class="block h-1.5 w-full overflow-hidden rounded-full"></progress>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
     </div>
   </div>
 </Base>
+
+<script>
+  import { leerAvance } from '../../lib/progreso';
+
+  async function pintarMaterias() {
+    try {
+      const avance = await leerAvance();
+      for (const card of document.querySelectorAll<HTMLElement>('[data-materia-card]')) {
+        const ids = JSON.parse(card.dataset.lecciones ?? '[]') as string[];
+        const pct = ids.length
+          ? Math.round(ids.reduce((acc, id) => acc + (avance.get(id) ?? 0), 0) / ids.length)
+          : 0;
+        const badge = card.querySelector<HTMLElement>('[data-estado-materia]');
+        const textoPct = card.querySelector<HTMLElement>('[data-pct-materia]');
+        const barra = card.querySelector<HTMLProgressElement>('progress');
+        if (textoPct) textoPct.textContent = `Lectura: ${pct} %`;
+        if (barra) barra.value = pct;
+        if (badge) {
+          badge.classList.remove('insignia-exito', 'insignia-acento');
+          if (pct >= 100) {
+            badge.textContent = 'Leída';
+            badge.classList.add('insignia-exito');
+          } else if (pct > 0) {
+            badge.textContent = 'En curso';
+            badge.classList.add('insignia-acento');
+          } else {
+            badge.textContent = 'Sin empezar';
+          }
+        }
+      }
+    } catch {}
+  }
+
+  window.addEventListener('pageshow', pintarMaterias);
+</script>
