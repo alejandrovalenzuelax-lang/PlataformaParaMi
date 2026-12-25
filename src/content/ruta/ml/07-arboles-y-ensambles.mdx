@@ -2,7 +2,7 @@
 titulo: "Árboles de decisión, bosques aleatorios y sobreajuste"
 ruta: ml
 orden: 7
-duracion_min: 28
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -51,6 +51,180 @@ Al predecir, todos los árboles votan (clasificación) o promedian (regresión).
 <Cuidado>
   Un árbol con 100 % de exactitud en entrenamiento y 72 % en validación es la señal clásica de **sobreajuste**. Controla `max_depth`, `min_samples_leaf` o usa un *Random Forest* validado con datos separados.
 </Cuidado>
+
+## Conexión con la lección anterior y cuándo NO usar árboles
+
+En la **lección 6** viste que la regresión logística solo traza una recta y *k*-NN depende del escalado. Los **árboles de decisión** resuelven ambos problemas a la vez: aprenden fronteras no lineales escalonadas y no requieren normalizar columnas.
+
+**Cuándo NO usar árboles o *Random Forest*:** en datos no estructurados de alta dimensión (imágenes en píxeles crudos, audio o texto largo), donde las redes convolucionales y Transformers (lecciones 10 y 11) superan ampliamente a los árboles; tampoco extrapolan tendencias crecientes fuera del rango de entrenamiento (un árbol de regresión nunca predice un número mayor que el máximo visto en entrenamiento).
+
+## Fórmulas clave: impureza de Gini y ganancia de división
+
+Para un nodo con proporciones de clase `p_1, p_2, …, p_k`, la **impureza de Gini** es:
+
+
+```text
+G = 1 - Σ[c=1..k] p_c^2
+```
+
+
+**Intuición:** si el nodo es puro (`100 %` de una clase), $G = 1 - 1^2 = 0$; si en clasificación binaria está partido `50 % / 50 %`, alcanza su máximo $G = 1 - (0.25 + 0.25) = 0.50$. Al dividir un nodo padre de $N$ ejemplos en hijo izquierdo (`N_izq`) e hijo derecho (`N_der`), la **ganancia** del corte es:
+
+
+```text
+Δ G = G_padre - (\fracN_izqN G_izq + \fracN_derN G_der)
+```
+
+
+### Ejemplo 1 · Evaluar un corte por impureza de Gini a mano y en Python
+
+Un nodo raíz tiene `10` solicitudes de crédito ficticias: `6` aprobadas y `4` rechazadas. Un corte propuesto por ingreso divide el nodo en:
+- **Izquierda (`6` ejemplos):** `5` aprobadas, `1` rechazada.
+- **Derecha (`4` ejemplos):** `1` aprobada, `3` rechazadas.
+
+**Cálculo a mano:**
+1. Gini raíz: `G_raíz = 1 - (0.6^2 + 0.4^2) = 1 - (0.36 + 0.16) = 0.48`.
+2. Gini izquierda: `G_izq = 1 - ((5/6)^2 + (1/6)^2) = 1 - (26/36) = 10/36 ≈ 0.2778`.
+3. Gini derecha: `G_der = 1 - ((1/4)^2 + (3/4)^2) = 1 - (10/16) = 6/16 = 0.3750`.
+4. Gini ponderado tras el corte: `(6/10)(0.2778) + (4/10)(0.3750) = 0.1667 + 0.1500 = 0.3167`.
+5. Ganancia del corte: `ΔG = 0.4800 - 0.3167 = 0.1633`. El algoritmo compara `ΔG` de todos los umbrales posibles y elige el mayor.
+
+**El mismo cálculo en Python:**
+
+```python
+def gini(conteos):
+    n = sum(conteos)
+    return 1 - sum((c / n) ** 2 for c in conteos)
+
+g_raiz = gini([6, 4])                                  # 0.4800
+g_izq = gini([5, 1])                                   # 0.2778
+g_der = gini([1, 3])                                   # 0.3750
+g_corte = (6 / 10) * g_izq + (4 / 10) * g_der          # 0.3167
+print(f"G_raiz={g_raiz:.4f}, G_corte={g_corte:.4f}, ganancia={g_raiz - g_corte:.4f}")
+```
+
+### Ejemplo 2 · Por qué votar en un bosque reduce errores (cálculo a mano y en Python)
+
+Imagina `3` árboles independientes con `70 %` de probabilidad de acertar cada uno (`p = 0.7`, error `0.3`). Si predicen por mayoría (al menos 2 de 3 aciertan):
+
+**Cálculo a mano:**
+1. Los 3 aciertan: `0.7³ = 0.343`.
+2. Exactamente 2 aciertan (3 combinaciones posibles): `3 × (0.7² × 0.3) = 3 × 0.147 = 0.441`.
+3. Probabilidad de acierto del ensamble: `0.343 + 0.441 = 0.784` (`78.4 %`, frente a `70.0 %` de un solo árbol).
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+def prob_mayoria(n_arboles, p=0.7):
+    minimo = n_arboles // 2 + 1
+    return sum(
+        math.comb(n_arboles, k) * (p ** k) * ((1 - p) ** (n_arboles - k))
+        for k in range(minimo, n_arboles + 1)
+    )
+
+for n in [1, 3, 11, 51]:
+    print(f"{n:2d} árboles independientes -> acierto {prob_mayoria(n):.2%}")
+```
+
+## Errores comunes y control del sobreajuste
+
+- **Creer que *Random Forest* nunca sobreajusta:** aunque reduce la varianza frente a un solo árbol, un bosque con árboles sin límite de profundidad sobre un dataset ruidoso o con fuga de datos también puede memorizar. Controla `max_depth`, `min_samples_leaf` y valida con `cross_val_score`.
+- **Usar importancia de características sin cuidado:** la importancia por reducción de Gini tiende a favorecer variables con muchos valores distintos (como un ID numérico); verifica siempre con *permutation importance* sobre validación.
+- **No elegir bien la métrica del árbol:** en clases desbalanceadas, un árbol por defecto optimiza exactitud implícitamente; pasa `class_weight="balanced"` y evalúa `F1` o `recall`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular la impureza de Gini de tres nodos"
+  pista="Aplica G = 1 - (p1² + p2²) para cada nodo."
+>
+  Calcula la impureza de Gini para tres nodos binarios: Nodo A `[8, 0]`, Nodo B `[4, 4]` y Nodo C `[6, 2]`. Ordénalos del más puro al más impuro.
+
+<div slot="solucion">
+
+1. **Nodo A `[8, 0]`:** `1 - (1² + 0²) = 0.000` (completamente puro).
+2. **Nodo C `[6, 2]`:** `1 - (0.75² + 0.25²) = 1 - (0.5625 + 0.0625) = 0.375`.
+3. **Nodo B `[4, 4]`:** `1 - (0.5² + 0.5²) = 1 - 0.5 = 0.500` (máxima impureza binaria).
+4. Orden de más puro a más impuro: **A (`0.000`) → C (`0.375`) → B (`0.500`)**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir el mejor de dos cortes candidatos"
+  pista="Calcula el Gini ponderado tras cada corte; gana el que deje menor Gini ponderado (mayor ganancia)."
+>
+  Un nodo con `[5, 5]` (`G = 0.50`) puede dividirse con el Corte 1 en `[4, 1]` y `[1, 4]`, o con el Corte 2 en `[5, 2]` y `[0, 3]`. Calcula a mano cuál corte produce mayor ganancia de Gini.
+
+<div slot="solucion">
+
+1. **Corte 1 (`[4, 1]` y `[1, 4]`, 5 ejemplos cada uno):**
+   - `G_izq = 1 - (0.8² + 0.2²) = 0.32`; `G_der = 0.32`.
+   - `G_corte1 = 0.5(0.32) + 0.5(0.32) = 0.32` → ganancia `0.50 - 0.32 = 0.18`.
+2. **Corte 2 (`[5, 2]` con 7 ej. y `[0, 3]` con 3 ej.):**
+   - `G_izq = 1 - ((5/7)² + (2/7)²) = 1 - 29/49 = 20/49 ≈ 0.4082`.
+   - `G_der = 1 - (0² + 1²) = 0.0`.
+   - `G_corte2 = (7/10)(20/49) + (3/10)(0) = 2/7 ≈ 0.2857` → ganancia `0.50 - 0.2857 = 0.2143`.
+3. **Ganador:** el **Corte 2** (`ΔG ≈ 0.2143 > 0.1800`) porque aísla un nodo completamente puro.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Explicar por qué un árbol de regresión no extrapola"
+  pista="Recuerda qué devuelve cada hoja de un árbol de regresión: el promedio de los valores y que cayeron en esa hoja durante el entrenamiento."
+>
+  Entrenas un árbol de decisión para predecir ventas diarias de una tienda ficticia con datos de 2023 a 2025 donde las ventas crecieron linealmente de `100` a `300`. Al predecir 2026 (cuando la tendencia sugiere `350`), el árbol devuelve como máximo `300`. Explica por qué ocurre y qué modelo sí puede extrapolar esa tendencia.
+
+<div slot="solucion">
+
+1. Cada hoja de un árbol de regresión predice el promedio de las etiquetas de entrenamiento asignadas a esa región; por construcción, nunca puede producir un valor mayor que el máximo visto en entrenamiento (`300`).
+2. Para tendencias lineales crecientes fuera del rango histórico conviene un modelo lineal (o descomponer tendencia lineal + árbol sobre los residuos).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Comparar votación de 1, 5 y 21 árboles en Python"
+  pista="Reutiliza la función prob_mayoria(n_arboles, p) del Ejemplo 2 y prueba también qué pasa si los árboles individuales aciertan menos del 50 % (p = 0.4)."
+>
+  Ejecuta `prob_mayoria` en Python para `n = 1, 5, 21` con `p = 0.65` y luego con `p = 0.40`. Explica por qué la votación mejora al ensamble solo cuando los árboles individuales son mejores que lanzar una moneda (`p > 0.5`).
+
+<div slot="solucion">
+
+```python
+import math
+
+def prob_mayoria(n, p):
+    m = n // 2 + 1
+    return sum(math.comb(n, k) * (p ** k) * ((1 - p) ** (n - k)) for k in range(m, n + 1))
+
+for p in [0.65, 0.40]:
+    print(f"--- p={p} ---")
+    for n in [1, 5, 21]:
+        print(f"n={n:2d}: {prob_mayoria(n, p):.2%}")
+```
+
+Con `p = 0.65`, el acierto sube de `65.0 %` (`n=1`) a `76.5 %` (`n=5`) y `92.6 %` (`n=21`). Con `p = 0.40`, el error se amplifica: baja de `40.0 %` a `31.7 %` (`n=5`) y `17.4 %` (`n=21`).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Abre el simulador `<ArbolDecision />` de esta lección y compara profundidad `1`, `2` y `3`: cuenta cuántas regiones rectangulares se crean en cada nivel.
+2. Crea `gini_practica.py` en Python e implementa `mejor_corte(datos, etiquetas)` que pruebe todos los umbrales posibles sobre una lista ordenada de 6 números y devuelva el umbral con mayor ganancia de Gini.
+3. **Cómo comprobar tu resultado:** con `datos = [1, 2, 3, 4, 5, 6]` y `etiquetas = [0, 0, 0, 1, 1, 1]`, tu función debe elegir el umbral entre `3` y `4` (por ejemplo `3.5`) con `G_corte = 0.0` y ganancia exactamente `0.50`.
+
+## Conexión con la siguiente lección
+
+Ya conoces los cuatro bloques clásicos del aprendizaje supervisado: regresión lineal, regresión logística, *k*-NN y árboles/bosques. En la **lección 8 (`scikit-learn` en la práctica)** los unirás todos dentro de un `Pipeline` profesional con validación cruzada para prevenir la fuga de datos automáticamente.
 
 ## Videos de apoyo
 
@@ -106,6 +280,70 @@ Al predecir, todos los árboles votan (clasificación) o promedian (regresión).
   ]}
 >
   ¿Qué medida ayuda directamente a reducir el sobreajuste en un árbol de decisión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque cada hoja predice un promedio de entrenamiento y no puede superar el máximo visto.',
+    'Porque el algoritmo de Gini solo acepta números enteros entre cero y cien.',
+    'Porque los árboles eliminan automáticamente la variable temporal al cargar el CSV.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: al devolver promedios de las regiones entrenadas, un árbol no extrapola tendencias crecientes fuera del rango.',
+    'Los árboles aceptan cualquier rango de números reales continuos.',
+    'Un árbol no borra columnas por su cuenta; usa las características que le entregues.',
+  ]}
+>
+  ¿Por qué un árbol de decisión de regresión falla al predecir una tendencia creciente fuera del rango de entrenamiento?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Tiene exactamente la mitad de ejemplos de cada clase y máxima impureza binaria.',
+    'Contiene únicamente valores faltantes que deben imputarse antes de continuar.',
+    'Todos los ejemplos del nodo pertenecen a una sola clase y el nodo es puro.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La mezcla 50 % / 50 % produce Gini = 0.50, el máximo en clasificación binaria.',
+    'La impureza de Gini mide mezcla de clases, no presencia de valores nulos.',
+    'Correcto: cuando p = 1 para una clase y 0 para las demás, G = 1 - 1² = 0.',
+  ]}
+>
+  Si un nodo de un árbol de clasificación tiene impureza de Gini igual a `0.0`, ¿qué significa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque seleccionar columnas al azar garantiza que todos los árboles sean idénticos.',
+    'Porque reduce el tamaño del archivo CSV en disco antes de entrenar el bosque.',
+    'Porque evita que una variable dominante haga que todos los árboles tomen los mismos cortes.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Justo lo contrario: busca diversidad entre árboles para que sus errores no estén correlacionados.',
+    'No modifica el archivo CSV en disco; actúa en memoria durante cada corte.',
+    'Correcto: descorrelacionar los árboles hace que promediar sus predicciones reduzca mucho más la varianza.',
+  ]}
+>
+  ¿Por qué *Random Forest* considera solo un subconjunto aleatorio de características en cada corte?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Elegir el modelo con menor error de entrenamiento aunque en validación empeore.',
+    'Usar únicamente exactitud global sin revisar el desbalance entre las clases.',
+    'Usar validación cruzada y evaluar F1 o recall con pesos de clase si hay desbalance.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Optimizar solo error de entrenamiento lleva directamente a árboles profundos sobreajustados.',
+    'En clases desbalanceadas, la exactitud global oculta fallos sobre la clase minoritaria.',
+    'Correcto: validar en datos no vistos con una métrica alineada al negocio evita sobreajuste y sesgos de clase.',
+  ]}
+>
+  ¿Qué estrategia permite ajustar `max_depth` de un *Random Forest* de forma confiable?
 </Pregunta>
 
 ## Tarjetas de repaso

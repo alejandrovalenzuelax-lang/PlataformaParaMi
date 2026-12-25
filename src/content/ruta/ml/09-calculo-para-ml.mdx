@@ -2,7 +2,7 @@
 titulo: "Cálculo para Machine Learning: derivadas, regla de la cadena y gradiente"
 ruta: ml
 orden: 9
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -54,6 +54,168 @@ En el siguiente perceptrón puedes entrenar paso a paso (y arrastrar puntos para
 <Cuidado>
   En funciones con múltiples valles (no convexas, como redes profundas), el descenso de gradiente puede quedarse en un mínimo local o meseta. Técnicas como descenso de gradiente estocástico por lotes (*mini-batch SGD*) y optimizadores adaptativos (*Adam*) ayudan a navegar esas superficies.
 </Cuidado>
+
+## Conexión con la lección anterior y por qué el cálculo importa aquí
+
+En la **lección 8** entrenaste modelos llamando a `.fit()` dentro de un `Pipeline`. Detrás de esa línea, modelos como la regresión logística y las redes neuronales optimizan miles o millones de parámetros usando derivadas y la **regla de la cadena**.
+
+**Cuándo NO derivar a mano:** en modelos reales con cientos de capas, escribir derivadas manualmente es propenso a errores; bibliotecas como PyTorch aplican diferenciación automática (*autograd*). Sin embargo, entender la regla de la cadena a mano con números chicos es indispensable para diagnosticar gradientes que se desvanecen (*vanishing gradients*), gradientes que explotan y tasas de aprendizaje mal elegidas.
+
+## Fórmulas clave: regla de la cadena y paso de gradiente
+
+Supón una predicción lineal `ŷ = w x + b` y una pérdida cuadrática `L = (ŷ - y)^2`. Por la regla de la cadena:
+
+
+```text
+(∂ L) / (∂ w) = (∂ L) / (∂ ŷ) · (∂ ŷ) / (∂ w) = 2(ŷ - y)· x,    |    (∂ L) / (∂ b) = 2(ŷ - y)
+```
+
+
+**Intuición:** `2(ŷ - y)` indica tanto la magnitud como el signo del error; multiplicarlo por `x` dice cuánto contribuyó `w` a ese error. Si `x = 0`, el gradiente respecto a `w` es `0` (ese ejemplo no da señal para ajustar `w`).
+
+### Ejemplo 1 · Un paso completo de regla de la cadena a mano y en Python
+
+Tienes un ejemplo `x = 3`, etiqueta real `y = 10`, pesos iniciales `w = 2`, `b = 1` y tasa de aprendizaje `lr = 0.05`.
+
+**Cálculo a mano:**
+1. Paso hacia adelante (*forward*): `ŷ = 2(3) + 1 = 7`.
+2. Pérdida inicial: $L = (7 - 10)^2 = (-3)^2 = 9.0$.
+3. Derivada local de la pérdida: `∂ L / ∂ ŷ = 2(7 - 10) = -6.0`.
+4. Regla de la cadena:
+   - `∂ L / ∂ w = (-6.0)(3) = -18.0`.
+   - `∂ L / ∂ b = (-6.0)(1) = -6.0`.
+5. Actualización de parámetros:
+   - `w_nuevo = 2.0 - 0.05 × (-18.0) = 2.0 + 0.9 = 2.9`.
+   - `b_nuevo = 1.0 - 0.05 × (-6.0) = 1.0 + 0.3 = 1.3`.
+6. Verificación: la nueva predicción es `2.9(3) + 1.3 = 8.7 + 1.3 = 10.0` y la nueva pérdida cayó a **`0.0`** en un solo paso.
+
+**El mismo cálculo en Python:**
+
+```python
+x, y = 3.0, 10.0
+w, b, lr = 2.0, 1.0, 0.05
+
+y_hat = w * x + b                  # 7.0
+L = (y_hat - y) ** 2               # 9.0
+dL_dy = 2 * (y_hat - y)            # -6.0
+dL_dw = dL_dy * x                  # -18.0
+dL_db = dL_dy                      # -6.0
+
+w_new = w - lr * dL_dw             # 2.9
+b_new = b - lr * dL_db             # 1.3
+print(f"L={L}, w_new={w_new:.2f}, b_new={b_new:.2f}, y_hat_new={w_new*x + b_new:.2f}")
+```
+
+### Ejemplo 2 · Comprobación numérica del gradiente (diferencias finitas)
+
+Para estar 100 % seguro de que tu derivada analítica no tiene un error de signo, compárala con la aproximación numérica $(L(w + h) - L(w - h)) / (2h)$ con `h = 1e-5`:
+
+```python
+def perdida(w, b=1.0, x=3.0, y=10.0):
+    return (w * x + b - y) ** 2
+
+h = 1e-5
+grad_num = (perdida(2.0 + h) - perdida(2.0 - h)) / (2 * h)
+print("Analítico: -18.0 | Numérico:", round(grad_num, 6))  # -18.0
+```
+
+Si ambos valores coinciden hasta 5 o 6 decimales, tu derivación por regla de la cadena es correcta.
+
+## Errores comunes al optimizar con gradientes
+
+- **Olvidar el signo menos en la actualización:** escribir `w + lr * grad` en lugar de `w - lr * grad` hace **ascenso** de gradiente y dispara la pérdida hacia infinito.
+- **No escalar las entradas antes de optimizar:** si `x1` está en `[0, 1]` y `x2` en `[0, 10000]`, la superficie de pérdida es un cañón estrechísimo donde el gradiente rebota de pared a pared y tarda cien veces más en converger.
+- **Usar una tasa de aprendizaje demasiado alta:** aunque el gradiente apunte al mínimo, un paso gigante salta al otro lado del valle y hace crecer la pérdida en cada época.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Determinar el signo del paso de descenso de gradiente"
+  pista="Recuerda la fórmula w_nuevo = w_actual - lr * gradiente."
+>
+  Si `w = 4.0`, `lr = 0.1` y el gradiente calculado es `∂L/∂w = +5.0`, ¿cuál es el valor de `w_nuevo`? ¿El peso aumentó o disminuyó?
+
+<div slot="solucion">
+
+1. `w_nuevo = 4.0 - 0.1 × 5.0 = 4.0 - 0.5 = 3.5`.
+2. El peso **disminuyó** porque la derivada positiva indica que aumentar `w` haría subir la pérdida.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplicar la regla de la cadena a mano en una función compuesta"
+  pista="Descompón en pasos: primero h = 2w + 1, luego L = (h - 5)², y multiplica (dL/dh)·(dh/dw)."
+>
+  Sea $L(w) = (2w + 1 - 5)^2 = (2w - 4)^2$. Calcula a mano `(dL) / (dw)` en `w = 3` usando la regla de la cadena y actualiza `w` con `lr = 0.1`.
+
+<div slot="solucion">
+
+1. Sea $h = 2w - 4$. En `w = 3`, $h = 2(3) - 4 = 2$ y $L = 2^2 = 4$.
+2. `(dL) / (dh) = 2h = 4`; `(dh) / (dw) = 2`.
+3. Por regla de la cadena: `(dL) / (dw) = 4 × 2 = 8`.
+4. Actualización: `w_nuevo = 3 - 0.1 × 8 = 2.2` (más cerca del mínimo exacto `w = 2`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar la tasa de aprendizaje observando la pérdida por época"
+  pista="Si la pérdida baja demasiado lento, lr es muy chica; si salta de 9 a 40 a 180, lr es demasiado grande."
+>
+  Al entrenar un modelo, registras tres pruebas distintas de `lr`:
+  - Prueba A: pérdida `[10.0, 9.98, 9.96, 9.94]`
+  - Prueba B: pérdida `[10.0, 4.2, 1.8, 0.7]`
+  - Prueba C: pérdida `[10.0, 28.5, 94.0, 412.3]`
+  Identifica qué ocurre en cada prueba y qué ajuste harías en A y en C.
+
+<div slot="solucion">
+
+1. **Prueba A:** `lr` demasiado pequeña (convergencia lentísima); conviene aumentarla (por ejemplo `×10`).
+2. **Prueba B:** `lr` bien calibrada (descenso suave y rápido).
+3. **Prueba C:** `lr` demasiado grande (divergencia); conviene reducirla drásticamente (por ejemplo `÷10`) y verificar que las entradas estén escaladas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Verificar el gradiente de la sigmoide por diferencias finitas en Python"
+  pista="La derivada analítica de σ(z) es σ(z)·(1 - σ(z)); compárala contra (σ(z+h) - σ(z-h)) / (2h)."
+>
+  Escribe un script corto en Python que calcule la derivada de la función sigmoide `σ(z)` en `z = -1, 0, 2` por ambos métodos (analítico y diferencias finitas con `h = 1e-6`) y muestre la diferencia absoluta entre ambos.
+
+<div slot="solucion">
+
+```python
+import math
+
+sig = lambda z: 1 / (1 + math.exp(-z))
+h = 1e-6
+
+for z in [-1.0, 0.0, 2.0]:
+    analitico = sig(z) * (1 - sig(z))
+    numerico = (sig(z + h) - sig(z - h)) / (2 * h)
+    print(f"z={z:4.1f} | anal={analitico:.6f} | num={numerico:.6f} | diff={abs(analitico-numerico):.2e}")
+```
+
+La diferencia absoluta debe ser menor que `1e-10` en los tres puntos, y notarás que el gradiente máximo ocurre en `z = 0` (`0.25`) y se achica hacia los extremos (origen del desvanecimiento de gradientes).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `gradiente_practica.py` en Python implementando el descenso de gradiente para $L(w) = (w - 4)^2 + 1$ empezando desde `w = 0` durante `15` pasos.
+2. Ejecútalo con tres tasas de aprendizaje: `lr = 0.05`, `lr = 0.4` y `lr = 1.1`, imprimiendo `(paso, w, L)` en cada iteración.
+3. **Cómo comprobar tu resultado:** con `lr = 0.4`, `w` debe acercarse suavemente a `4.0` y `L` a `1.0`; con `lr = 1.1`, `w` oscilará con signo alterno y `L` crecerá en cada paso (divergencia comprobada).
+
+## Conexión con la siguiente lección
+
+Ya sabes cómo una derivada guía el ajuste de un parámetro y cómo la regla de la cadena encadena derivadas a través de funciones compuestas. En la **lección 10 (Redes neuronales)** aplicarás esa misma regla de la cadena a capas ocultas completas con activación ReLU para resolver problemas no lineales como XOR.
 
 ## Videos de apoyo
 
@@ -109,6 +271,70 @@ En el siguiente perceptrón puedes entrenar paso a paso (y arrastrar puntos para
   ]}
 >
   ¿Qué sucede si eliges una tasa de aprendizaje (*learning rate*) demasiado grande al entrenar con descenso de gradiente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el peso debe multiplicarse por dos para acelerar la llegada al mínimo global.',
+    'Que la pérdida se volvió negativa y el entrenamiento debe reiniciarse desde cero.',
+    'Que estás en un punto estacionario (mínimo, máximo o silla) donde el paso de actualización es cero.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Multiplicar un peso por dos cuando el gradiente es cero no forma parte del descenso de gradiente.',
+    'El gradiente mide la pendiente de la pérdida, no si la pérdida es positiva o negativa.',
+    'Correcto: cuando ∂L/∂w = 0, w_nuevo = w - lr·0 = w y el parámetro deja de moverse.',
+  ]}
+>
+  Durante el entrenamiento observas que el gradiente `∂L/∂w` es exactamente `0`. ¿Qué significa geométricamente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Sirve para reemplazar el conjunto de prueba cuando no hay suficientes datos etiquetados.',
+    'Acelera el entrenamiento en GPU evitando almacenar los pesos de las capas ocultas.',
+    'Permite verificar que una derivada analítica está bien calculada comparándola con (L(w+h)-L(w-h))/(2h).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Las diferencias finitas verifican derivadas, no sustituyen datos de evaluación.',
+    'Al contrario, las diferencias finitas son demasiado lentas para entrenar redes grandes y solo se usan para depurar.',
+    'Correcto: comparar el gradiente analítico contra el numérico detecta errores de signo o factores faltantes.',
+  ]}
+>
+  ¿Para qué resulta útil la comprobación de gradientes por diferencias finitas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La superficie de pérdida queda alargada y el gradiente zigzaguea, haciendo mucho más lenta la convergencia.',
+    'El algoritmo de descenso de gradiente deja de usar derivadas y cambia automáticamente a árboles.',
+    'La función de pérdida se vuelve constante e igual a cero para cualquier combinación de pesos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: escalar las características hace que los contornos de pérdida sean más simétricos y el descenso sea directo.',
+    'El optimizador sigue usando derivadas, solo que el paisaje de optimización está mal condicionado.',
+    'Las diferencias de escala no anulan la pérdida; dificultan recorrerla eficientemente.',
+  ]}
+>
+  ¿Qué problema introduce entrenar con descenso de gradiente cuando una columna varía entre `0` y `1` y otra entre `0` y `100,000`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En cada paso el error baja más rápido que usando el signo menos estándar.',
+    'El peso se congela en su valor inicial sin importar el valor de la tasa de aprendizaje.',
+    'El algoritmo hace ascenso de gradiente y hace crecer la pérdida en vez de minimizarla.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El gradiente apunta hacia arriba (máximo crecimiento), así que sumarlo empeora el error.',
+    'El peso sí cambia en cada iteración, pero en la dirección equivocada.',
+    'Correcto: para minimizar la pérdida siempre se avanza en la dirección opuesta al gradiente (-∇L).',
+  ]}
+>
+  Si por error escribes `w = w + lr * grad` en lugar de `w = w - lr * grad`, ¿qué le sucederá a la pérdida?
 </Pregunta>
 
 ## Tarjetas de repaso

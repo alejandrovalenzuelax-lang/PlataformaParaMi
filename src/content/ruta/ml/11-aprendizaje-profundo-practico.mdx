@@ -2,7 +2,7 @@
 titulo: Aprendizaje profundo práctico
 ruta: ml
 orden: 11
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -36,6 +36,179 @@ Un modelo entrenado previamente sobre millones de imágenes o textos ya aprendi�
 ## Regla de oro práctica
 
 Antes de usar un modelo profundo pesado, entrena siempre una **línea base simple** (por ejemplo, regresión logística o bosque aleatorio en scikit-learn). Si un modelo clásico logra 91 % y una red enorme logra 92 % costando 50 veces más cómputo, la comparación honesta te ahorra tiempo, dinero y complejidad.
+
+## Conexión con la lección anterior y cuándo NO usar aprendizaje profundo
+
+En la **lección 10** entendiste cómo una red densa combina capas y retropropagación. Pero conectar cada píxel de una foto `224 × 224 × 3` (`150,528` entradas) con una capa densa dispararía los parámetros a millones y destruiría la estructura espacial. Las **redes convolucionales (CNN)** resuelven esto deslizando filtros pequeños compartidos sobre la imagen, y los **Transformers** resuelven el contexto en texto mediante atención.
+
+**Cuándo NO hacer *fine-tuning* completo de un modelo enorme:** cuando tienes menos de unos cientos de ejemplos y descongelas todas las capas con una tasa de aprendizaje alta —sobrescribes el conocimiento preentrenado (*catastrophic forgetting*) y sobreajustas de inmediato. En ese caso congela el *backbone* y entrena solo la cabeza de clasificación.
+
+## Fórmulas clave: mapa de convolución 2D y `softmax`
+
+1. **Tamaño de salida de una convolución 2D** con entrada cuadrada $H$, filtro (*kernel*) $K$, relleno (*padding*) $P$ y paso (*stride*) $S$:
+   
+```text
+H_salida = ⌊ (H - K + 2P) / (S) ⌋ + 1
+```
+
+2. **Función `softmax`:** convierte un vector de puntajes crudos (*logits*) `[z_1, …, z_C]` de $C$ clases en probabilidades positivas que suman `1`:
+   
+```text
+softmax(z_i) = \frace^(z_i)Σ[j=1..C] e^(z_j)
+```
+
+   **Intuición:** `softmax` es la generalización multiclase de la sigmoide; amplifica el puntaje más alto y asegura que todas las probabilidades sumen exactamente `100 %`.
+
+### Ejemplo 1 · Convolución 2D de detección de bordes a mano y en Python
+
+Aplica un filtro vertical `3 × 3` (`[[1,0,-1],[1,0,-1],[1,0,-1]]`, sin relleno `P=0`, paso `S=1`) a una imagen diminuta `4 × 4`. Primero el tamaño de salida: `(4 - 3 + 0) / 1 + 1 = 2`, así que el mapa de salida es `2 × 2`.
+
+```text
+Imagen 4x4:          Filtro 3x3:
+1  0  2  1            1  0 -1
+0  1  1  0            1  0 -1
+2  1  0  1            1  0 -1
+1  0  1  2
+```
+
+**Cálculo a mano (columna izquierda menos columna derecha de cada ventana `3 × 3`):**
+1. Posición `(0, 0)`: `(1 + 0 + 2) - (2 + 1 + 0) = 3 - 3 = 0`.
+2. Posición `(0, 1)`: `(0 + 1 + 1) - (1 + 0 + 1) = 2 - 2 = 0`.
+3. Posición `(1, 0)`: `(0 + 2 + 1) - (1 + 0 + 1) = 3 - 2 = +1`.
+4. Posición `(1, 1)`: `(1 + 1 + 0) - (0 + 1 + 2) = 2 - 3 = -1`.
+Resultado: `[[0, 0], [1, -1]]`. Donde la intensidad cambia de izquierda a derecha, el filtro responde con valores distintos de cero.
+
+**El mismo cálculo en Python:**
+
+```python
+img = [
+    [1, 0, 2, 1],
+    [0, 1, 1, 0],
+    [2, 1, 0, 1],
+    [1, 0, 1, 2],
+]
+ker = [[1, 0, -1], [1, 0, -1], [1, 0, -1]]
+
+salida = [
+    [sum(img[r + i][c + j] * ker[i][j] for i in range(3) for j in range(3)) for c in range(2)]
+    for r in range(2)
+]
+print(salida)  # [[0, 0], [1, -1]]
+```
+
+### Ejemplo 2 · Convertir *logits* en probabilidades con `softmax` a mano y en Python
+
+Una red de clasificación de 3 tipos de hojas devuelve los *logits* `[2.0, 1.0, 0.0]`.
+
+**Cálculo a mano:**
+1. Exponenciales: `e^2 ≈ 7.389`, `e^1 ≈ 2.718`, $e^0 = 1.000$.
+2. Suma total: `7.389 + 2.718 + 1.000 = 11.107`.
+3. Probabilidades:
+   - Clase 0: `7.389 / 11.107 ≈ 0.6652` (`66.5 %`).
+   - Clase 1: `2.718 / 11.107 ≈ 0.2447` (`24.5 %`).
+   - Clase 2: `1.000 / 11.107 ≈ 0.0900` (`9.0 %`).
+   Suma: `66.5 % + 24.5 % + 9.0 % = 100.0 %`.
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+logits = [2.0, 1.0, 0.0]
+exps = [math.exp(z) for z in logits]
+probs = [e / sum(exps) for e in exps]
+print([round(p, 4) for p in probs])  # [0.6652, 0.2447, 0.0900]
+```
+
+## Errores comunes en aprendizaje profundo práctico
+
+- **Aplicar *data augmentation* antes de dividir en entrenamiento y prueba:** si rotas una foto 5 veces y luego divides al azar, versiones casi idénticas de la misma imagen caen en entrenamiento y prueba, inflando falsamente la métrica (fuga de datos).
+- **Usar *augmentation* que destruye la etiqueta:** rotar `180°` fotos de dígitos convierte un `6` en un `9`; voltear horizontalmente señales de tránsito invierte «girar a la izquierda» en «girar a la derecha».
+- **Elegir una métrica equivocada en clasificación multiclase desbalanceada:** usa **`F1 macro`** (promedia el F1 de cada clase por igual) para detectar si el modelo ignora las clases minoritarias.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular el tamaño de salida de una capa convolucional"
+  pista="Sustituye H, K, P y S en floor((H - K + 2P) / S) + 1."
+>
+  Una imagen de `32 × 32` píxeles pasa por una convolución con filtro `K = 3`, relleno `P = 1` y paso `S = 2`. ¿Cuál es el tamaño de salida `H_salida × W_salida`?
+
+<div slot="solucion">
+
+1. `H_salida = ⌊ (32 - 3 + 2(1)) / 2 ⌋ + 1 = ⌊ 31 / 2 ⌋ + 1 = 15 + 1 = 16`.
+2. La salida tiene dimensión **`16 × 16`** (el paso `S = 2` reduce la resolución espacial a la mitad).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comparar dos estrategias de transfer learning con pocos datos"
+  pista="Piensa cuántos parámetros se actualizan al congelar el backbone frente a descongelar toda la red con 300 imágenes."
+>
+  Tienes solo `300` fotos de piezas defectuosas y sanas de un taller ficticio. Un compañero descongela las 50 capas de una ResNet preentrenada y entrena con `lr = 0.01`, obteniendo `100 %` en entrenamiento y `58 %` en validación. Explica qué salió mal y cómo corregir la estrategia.
+
+<div slot="solucion">
+
+1. **Qué salió mal:** una tasa de aprendizaje alta sobre millones de parámetros con solo `300` fotos destruye los filtros preentrenados y memoriza las fotos de entrenamiento.
+2. **Corrección:** primero **congela el *backbone*** y entrena solo la cabeza nueva; después, si mejora en validación, haz *fine-tuning* de las últimas capas con una tasa de aprendizaje muy pequeña (por ejemplo `1e-4`) y *data augmentation* solo en entrenamiento.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar fuga de datos en un flujo de data augmentation"
+  pista="Pregúntate si dos copias transformadas de la misma fotografía pueden terminar en conjuntos distintos."
+>
+  Un script toma `200` radiografías, genera `4` variaciones por imagen (`1,000` imágenes totales) y después ejecuta `train_test_split` al `80/20`. En prueba logra `98 %`, pero en el hospital real baja a `71 %`. ¿Por qué ocurrió y cómo se arregla?
+
+<div slot="solucion">
+
+1. **Causa:** al aumentar los datos antes de dividir, versiones casi iguales de una misma radiografía quedaron repartidas entre entrenamiento y prueba (**fuga de datos**).
+2. **Arreglo:** dividir primero por paciente/imagen original (`train` y `test`), y aplicar *data augmentation* **únicamente** al conjunto de entrenamiento (nunca a validación ni a prueba).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar softmax numéricamente estable en Python"
+  pista="Resta max(logits) a cada elemento antes de llamar math.exp() para evitar desbordamiento (OverflowError) con números grandes."
+>
+  Si llamas `math.exp(1000)` en Python obtienes `OverflowError`. Demuestra que restar `m = max(logits)` a todos los elementos produce exactamente las mismas probabilidades de `softmax`, e implementa `softmax_estable(logits)` probándolo con `[1000.0, 999.0, 998.0]`.
+
+<div slot="solucion">
+
+```python
+import math
+
+def softmax_estable(logits):
+    m = max(logits)
+    exps = [math.exp(z - m) for z in logits]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+print([round(p, 4) for p in softmax_estable([1000.0, 999.0, 998.0])])
+# [0.6652, 0.2447, 0.0900]
+```
+
+Como `e^(z_i - m) = e^(z_i) / e^m`, el factor `e^(-m)` se cancela entre numerador y denominador, dando exactamente el mismo resultado que `[2.0, 1.0, 0.0]` sin desbordamiento numérico.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `cnn_y_softmax.py` con el filtro vertical del Ejemplo 1 y agrega un segundo filtro **horizontal** `[[1,1,1],[0,0,0],[-1,-1,-1]]`.
+2. Aplica ambos filtros a una imagen sintética `5 × 5` donde las dos filas superiores valen `10` y las tres inferiores valen `0` (un borde horizontal claro).
+3. **Cómo comprobar tu resultado:** el filtro vertical debe devolver solo ceros (`0`) sobre ese borde horizontal, mientras el filtro horizontal debe devolver valores positivos fuertes (`+30`) exactamente sobre la transición entre filas.
+
+## Conexión con la siguiente lección
+
+Ya sabes cómo entrenar y adaptar modelos clásicos y profundos de forma responsable. Pero un modelo encerrado en tu laptop no ayuda a nadie: en la **lección 12 (Servir un modelo)** aprenderás a empaquetarlo con su preprocesamiento, exponerlo detrás de una API segura y detectar cuándo los datos reales cambian en producción (*data drift*).
 
 <Video youtube="tPYj3fFJGjk" inicio="0:00" fin="18:00" titulo="TensorFlow 2.0 Complete Course - Python Neural Networks for Beginners Tutorial" canal="freeCodeCamp.org (inglés)" />
 
@@ -87,6 +260,70 @@ Antes de usar un modelo profundo pesado, entrena siempre una **línea base simpl
   ]}
 >
   ¿Por qué conviene entrenar una línea base simple antes de pasar a una red neuronal profunda?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los valores negativos producen probabilidades mayores que uno en la salida",
+    "Porque restar el máximo convierte la función softmax en una regresión lineal simple",
+    "Porque evita desbordamientos numéricos en exp(z) sin alterar el resultado matemático",
+  ]}
+  correcta={2}
+  explicacion={[
+    "La exponencial siempre es positiva, incluso para argumentos negativos.",
+    "Restar una constante no cambia la no linealidad de softmax ni las probabilidades finales.",
+    "Correcto: el factor exp(-m) se cancela entre numerador y denominador y mantiene el mayor exponente en 0.",
+  ]}
+>
+  ¿Por qué las implementaciones profesionales de `softmax` restan `max(logits)` antes de calcular las exponenciales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aplicar transformaciones que alteran la etiqueta real, como girar 180° un dígito 6 y volverlo 9",
+    "Aplicar rotaciones leves y recortes exclusivamente sobre el conjunto de entrenamiento",
+    "Normalizar los píxeles usando la media y desviación estándar aprendidas en entrenamiento",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el aumento de datos debe preservar el significado de la clase; si cambia la etiqueta, enseña errores al modelo.",
+    "Aplicar transformaciones realistas solo en entrenamiento es la práctica correcta.",
+    "Estandarizar con estadísticas de entrenamiento evita fuga de datos.",
+  ]}
+>
+  ¿Qué práctica de *data augmentation* introduce errores silenciosos en el entrenamiento de un clasificador de imágenes?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que la suma de las salidas sea siempre 0 y cada clase pueda ser negativa",
+    "Que la convolución haya eliminado todas las capas ocultas del modelo base",
+    "Que todas las salidas son positivas y suman exactamente 1.0 como distribución de probabilidad",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Las probabilidades de softmax nunca son negativas ni suman cero.",
+    "Softmax actúa únicamente en la capa final de clasificación, sin eliminar capas previas.",
+    "Correcto: softmax normaliza las exponenciales para producir una distribución válida sobre las C clases.",
+  ]}
+>
+  ¿Qué garantiza la función `softmax` sobre los puntajes finales de una red de clasificación multiclase?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar exactitud global aunque una clase concentre el 95 % de todas las muestras",
+    "Evaluar únicamente la pérdida de entrenamiento sin separar un conjunto de validación",
+    "Reportar F1 macro y matriz de confusión para verificar el rendimiento en cada clase",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Con una clase del 95 %, la exactitud global oculta si el modelo ignora por completo las clases minoritarias.",
+    "Sin validación es imposible saber si el ajuste fino está memorizando las imágenes.",
+    "Correcto: F1 macro da el mismo peso a cada clase y revela de inmediato si alguna categoría falla.",
+  ]}
+>
+  En un clasificador de 5 clases donde dos clases son poco frecuentes, ¿qué métrica evita ocultar fallos en esas clases raras?
 </Pregunta>
 
 ## Tarjetas para repasar
