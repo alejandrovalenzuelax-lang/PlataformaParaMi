@@ -14,6 +14,7 @@ export async function getStaticPaths() {
       .sort((a, b) => a.data.orden - b.data.orden || a.entrada.id.localeCompare(b.entrada.id, 'es-MX'));
 
     return ordenadas.map(({ entrada, data }, indice) => {
+      const previa = ordenadas[indice - 1];
       const proxima = ordenadas[indice + 1];
       return {
         params: { leccion: entrada.id },
@@ -21,6 +22,7 @@ export async function getStaticPaths() {
           entrada,
           data,
           indice: { url: `/materias/${clave}/`, titulo },
+          anterior: previa && { url: `/materias/${previa.entrada.id}/`, titulo: previa.data.titulo },
           siguiente: proxima && { url: `/materias/${proxima.entrada.id}/`, titulo: proxima.data.titulo },
         },
       };
@@ -28,10 +30,10 @@ export async function getStaticPaths() {
   });
 }
 
-const { entrada, data, indice, siguiente } = Astro.props;
+const { entrada, data, indice, anterior, siguiente } = Astro.props;
 const { Content, headings } = await render(entrada);
 ---
 
-<Leccion id={`materias/${entrada.id}`} {data} encabezados={headings} {indice} {siguiente}>
+<Leccion id={`materias/${entrada.id}`} {data} encabezados={headings} {indice} {anterior} {siguiente}>
   <Content components={componentesLeccion} />
 </Leccion>
