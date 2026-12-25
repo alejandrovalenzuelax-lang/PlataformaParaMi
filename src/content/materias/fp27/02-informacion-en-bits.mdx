@@ -127,27 +127,47 @@ Queremos representar `-19` en 8 bits (`int8`, rango `-128` a `+127`):
   nivel="intermedio"
   titulo="Detectar desbordamiento en 8 bits con signo"
   pista="Suma 90 y 50 en binario de 8 bits y observa si el resultado excede +127 (el máximo de int8)."
-  solucion="90 = 0101 1010, 50 = 0011 0010. Suma binaria: 1000 1100 (0x8C). En uint8 vale 140, pero en int8 el MSB es 1 y representa -128 + 12 = -116. Hay desbordamiento con signo porque sumar dos positivos dio un negativo."
 >
   En un registro `int8` (8 bits en complemento a dos), sumas `90 + 50`. ¿Qué patrón de bits queda almacenado y qué valor decimal interpreta el programa?
+  <div slot="solucion">
+
+- 90 = 0101 1010, 50 = 0011 0010.
+- Suma binaria: 1000 1100 (0x8C).
+- En uint8 vale 140, pero en int8 el MSB es 1 y representa -128 + 12 = -116.
+- Hay desbordamiento con signo porque sumar dos positivos dio un negativo.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="¿Cuántos bytes ocupa una cadena en UTF-8?"
   pista="Los caracteres ASCII (A-Z, a-z, espacios) usan 1 byte; los caracteres latinos con tilde o ñ (U+0080 a U+07FF) usan 2 bytes."
-  solucion="La palabra 'Año' tiene 3 caracteres: 'A' (1 byte: 0x41), 'ñ' (2 bytes: 0xC3 0xB1) y 'o' (1 byte: 0x6F). En total ocupa 4 bytes en UTF-8, aunque su longitud en caracteres sea 3."
 >
   ¿Cuántos bytes ocupa la palabra `"Año"` codificada en UTF-8 y por qué no coincide con el número de letras?
+  <div slot="solucion">
+
+- La palabra 'Año' tiene 3 caracteres: 'A' (1 byte: 0x41), 'ñ' (2 bytes: 0xC3 0xB1) y 'o' (1 byte: 0x6F).
+- En total ocupa 4 bytes en UTF-8, aunque su longitud en caracteres sea 3.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Codificación IEEE 754 de 32 bits"
   pista="Sigue los 6 pasos del Ejemplo 2: signo, binario de 13.25 (13 = 8+4+1 y 0.25 = 1/4), normaliza a 1.xxxx × 2^E, suma sesgo 127 y agrupa en hex."
-  solucion="Signo = 0. 13.25 = 1101.01₂ = 1.10101₂ × 2^3. Exponente = 3 + 127 = 130 = 10000010₂. Mantisa = 10101 seguido de 18 ceros. Bits: 0 10000010 10101000000000000000000 = 0100 0001 0101 0100 0000 0000 0000 0000 = 0x41540000."
 >
   Encuentra la representación hexadecimal IEEE 754 de 32 bits para `+13.25`.
+  <div slot="solucion">
+
+- Signo = 0.
+- 13.25 = 1101.01₂ = 1.10101₂ × 2^3.
+- Exponente = 3 + 127 = 130 = 10000010₂.
+- Mantisa = 10101 seguido de 18 ceros.
+- Bits: 0 10000010 10101000000000000000000 = 0100 0001 0101 0100 0000 0000 0000 0000 = 0x41540000.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -226,12 +246,16 @@ Queremos representar `-19` en 8 bits (`int8`, rango `-128` a `+127`):
 </Pregunta>
 
 <Pregunta
-  opciones={["-12", "+244", "-11"]}
-  correcta={0}
+  opciones={[
+    "-11",
+    "+244",
+    "-12",
+  ]}
+  correcta={2}
   explicacion={[
-    "Correcto: en complemento a dos de 8 bits, 1111 0100 = -128 + 64 + 32 + 16 + 4 = -12.",
-    "244 es la interpretación sin signo (uint8), no complemento a dos.",
     "-11 sería 1111 0101 (0xF5).",
+    "244 es la interpretación sin signo (uint8), no complemento a dos.",
+    "Correcto: en complemento a dos de 8 bits, 1111 0100 = -128 + 64 + 32 + 16 + 4 = -12.",
   ]}
 >
   Un sensor envía el byte `0xF4` (`1111 0100`) codificado como entero con signo `int8` (complemento a dos). ¿Qué temperatura decimal representa?
@@ -272,14 +296,14 @@ Queremos representar `-19` en 8 bits (`int8`, rango `-128` a `+127`):
 <Pregunta
   opciones={[
     "6 bytes, porque cada carácter UTF-8 siempre mide 1 byte",
-    "7 bytes, porque la 'é' ocupa 2 bytes y las otras 5 letras ASCII ocupan 1 byte cada una",
     "12 bytes, porque UTF-8 usa siempre 2 bytes por carácter",
+    "7 bytes, porque la 'é' ocupa 2 bytes y las otras 5 letras ASCII ocupan 1 byte cada una",
   ]}
-  correcta={1}
+  correcta={2}
   explicacion={[
     "Solo los primeros 128 caracteres (ASCII) miden 1 byte en UTF-8.",
-    "Correcto: 'M'(1) + 'é'(2) + 'x'(1) + 'i'(1) + 'c'(1) + 'o'(1) = 7 bytes.",
     "UTF-8 es de longitud variable (1 a 4 bytes), no fija de 2 bytes (eso sería UCS-2).",
+    "Correcto: 'M'(1) + 'é'(2) + 'x'(1) + 'i'(1) + 'c'(1) + 'o'(1) = 7 bytes.",
   ]}
 >
   ¿Cuántos bytes ocupa la cadena `"México"` al guardarse en UTF-8?

@@ -127,9 +127,14 @@ Ejecutaste `git branch -D experimento` antes de fusionar tus commits:
   nivel="basico"
   titulo="¿Por qué `git commit -am` omitió un archivo nuevo?"
   pista="Recuerda la diferencia entre archivos rastreados (tracked) y archivos sin seguimiento (untracked)."
-  solucion="La opción -a solo prepara modificaciones y borrados de archivos que Git ya rastreaba previamente. Un archivo recién creado está en estado untracked y necesita git add <archivo> explícito antes del commit."
 >
   Creaste el archivo nuevo `notas.md`, ejecutaste `git commit -am "Agrega notas"` y al revisar `git status` el archivo sigue apareciendo como *untracked*. ¿Por qué sucedió?
+  <div slot="solucion">
+
+- La opción -a solo prepara modificaciones y borrados de archivos que Git ya rastreaba previamente.
+- Un archivo recién creado está en estado untracked y necesita git add `<archivo>` explícito antes del commit.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio

@@ -174,7 +174,10 @@ Prueba modificar las etiquetas HTML, los estilos CSS o el evento en JavaScript. 
   </form>
   ```
   <div slot="solucion">
-    Dentro de un `<form>`, cualquier `<button>` sin atributo `type` se comporta como `type="submit"`. La corrección es cambiar el primero a `<button type="reset">` (o `type="button"` si se limpia con JS) y dejar explícito `<button type="submit">Enviar</button>`.
+
+- Dentro de un `<form>`, cualquier `<button>` sin atributo `type` se comporta como `type="submit"`.
+- La corrección es cambiar el primero a `<button type="reset">` (o `type="button"` si se limpia con JS) y dejar explícito `<button type="submit">Enviar</button>`.
+
   </div>
 </Ejercicio>
 
@@ -302,14 +305,14 @@ Prueba modificar las etiquetas HTML, los estilos CSS o el evento en JavaScript. 
 
 <Pregunta
   opciones={[
-    "Omitir el atributo alt por completo para que el navegador la ignore",
     "Colocar alt=\"\" (vacío) para indicar a los lectores de pantalla que es decorativa y pueden saltarla",
+    "Omitir el atributo alt por completo para que el navegador la ignore",
     "Escribir alt=\"imagen decorativa bonita\" en todas ellas",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    "Omitir alt hace que varios lectores de pantalla pronuncien el nombre o la ruta del archivo.",
     "Correcto: un alt vacío señala explícitamente que la imagen no aporta información adicional.",
+    "Omitir alt hace que varios lectores de pantalla pronuncien el nombre o la ruta del archivo.",
     "Describir adornos satura de ruido innecesario a quien escucha la página.",
   ]}
 >
@@ -318,15 +321,15 @@ Prueba modificar las etiquetas HTML, los estilos CSS o el evento en JavaScript. 
 
 <Pregunta
   opciones={[
-    "Envía el formulario porque el valor por defecto de <button> dentro de <form> es type=\"submit\"",
-    "No hace nada hasta que le agregues un addEventListener",
     "Borra todos los campos del formulario automáticamente",
+    "No hace nada hasta que le agregues un addEventListener",
+    "Envía el formulario porque el valor por defecto de <button> dentro de <form> es type=\"submit\"",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: si un botón dentro de <form> no debe enviar el formulario, debes declarar explícitamente type=\"button\".",
-    "Sin type, el navegador lo trata como submit de forma nativa.",
     "Solo type=\"reset\" restablece los campos.",
+    "Sin type, el navegador lo trata como submit de forma nativa.",
+    "Correcto: si un botón dentro de <form> no debe enviar el formulario, debes declarar explícitamente type=\"button\".",
   ]}
 >
   Dentro de un `<form>` colocas `<button>Mostrar pista</button>` sin atributo `type`. ¿Qué ocurre al hacer clic en él?

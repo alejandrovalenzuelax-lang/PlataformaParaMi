@@ -121,36 +121,57 @@ Tenemos una caché de **4 líneas** y la secuencia de accesos a bloques: `0, 4, 
   nivel="basico"
   titulo="¿Cuántos enteros caben en una línea de caché?"
   pista="Divide el tamaño de la línea de caché (64 bytes) entre el tamaño de un entero de 32 bits (4 bytes)."
-  solucion="64 / 4 = 16 enteros de 32 bits. Al leer a[0] se cargan de golpe a[0]..a[15], así que los siguientes 15 accesos secuenciales son aciertos automáticos (tasa de aciertos 15/16 = 93.75% en un recorrido limpio)."
 >
   Si una línea de caché mide `64 bytes` y recorres un arreglo de enteros de `32 bits` (`4 bytes` cada uno) en orden, ¿cuántos elementos llegan juntos en el primer fallo de caché y cuál es la tasa de aciertos de ese recorrido?
+  <div slot="solucion">
+
+- 64 / 4 = 16 enteros de 32 bits.
+- Al leer a[0] se cargan de golpe a[0]..a[15], así que los siguientes 15 accesos secuenciales son aciertos automáticos (tasa de aciertos 15/16 = 93.75% en un recorrido limpio).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Descompón una dirección virtual de 32 bits en páginas de 4 KiB"
   pista="4 KiB = 2^12 bytes, así que los 12 bits menos significativos son el desplazamiento (offset) dentro de la página."
-  solucion="12 bits de desplazamiento dentro de la página (3 dígitos hex: 0x000 a 0xFFF) y 32 - 12 = 20 bits para el número de página virtual (VPN). Para 0x004023A8: VPN = 0x00402 y desplazamiento = 0x3A8."
 >
   En un sistema de memoria virtual de `32 bits` con páginas de `4 KiB` (`4,096` bytes), ¿cuántos bits corresponden al desplazamiento (*offset*) y cuántos al número de página virtual? Separa la dirección `0x004023A8` en ambos campos.
+  <div slot="solucion">
+
+- 12 bits de desplazamiento dentro de la página (3 dígitos hex: 0x000 a 0xFFF) y 32 - 12 = 20 bits para el número de página virtual (VPN).
+- Para 0x004023A8: VPN = 0x00402 y desplazamiento = 0x3A8.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Traza reemplazo LRU en un conjunto de 2 vías"
   pista="Anota en cada paso cuál de las dos líneas del conjunto fue usada menos recientemente (LRU); esa es la que sale cuando llega un tercer bloque."
-  solucion="Secuencia en el mismo conjunto (direcciones pares 0, 2, 4): 0 → Fallo [0]; 2 → Fallo [0, 2]; 0 → Acierto [2, 0] (0 es más reciente); 4 → Fallo, expulsa 2 (LRU) → [0, 4]; 0 → Acierto [4, 0]; 2 → Fallo, expulsa 4 (LRU) → [0, 2]. Total: 2 aciertos y 4 fallos."
 >
   Un conjunto de caché asociativo de `2 vías` (política LRU) recibe los bloques `0, 2, 0, 4, 0, 2` (todos mapean al mismo conjunto). Indica para cada acceso si es acierto o fallo y qué bloque queda expulsado.
+  <div slot="solucion">
+
+- Secuencia en el mismo conjunto (direcciones pares 0, 2, 4): 0 → Fallo [0]; 2 → Fallo [0, 2]; 0 → Acierto [2, 0] (0 es más reciente); 4 → Fallo, expulsa 2 (LRU) → [0, 4]; 0 → Acierto [4, 0]; 2 → Fallo, expulsa 4 (LRU) → [0, 2].
+- Total: 2 aciertos y 4 fallos.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Impacto de un fallo de caché en el CPI efectivo"
   pista="Cada instrucción tiene 1 acceso para buscarse a sí misma (IF) y 25% de las instrucciones hacen además 1 acceso a datos (MEM). Calcula los ciclos de espera promedio por instrucción."
-  solucion="Aporte de fallos de instrucciones: 0.02 × 50 = 1.0 ciclo/instrucción. Aporte de fallos de datos: 0.25 × 0.04 × 50 = 0.5 ciclos/instrucción. CPI_efectivo = 1.2 + 1.0 + 0.5 = 2.7 ciclos/instrucción (más del doble del CPI base)."
 >
   Un procesador tiene `CPI_base = 1.2` (asumiendo 100% de aciertos). La caché de instrucciones falla en el `2%` de las instrucciones, la caché de datos falla en el `4%` de los accesos a datos (que ocurren en el `25%` de las instrucciones), y la penalización por fallo es de `50 ciclos`. Calcula el `CPI` efectivo.
+  <div slot="solucion">
+
+- Aporte de fallos de instrucciones: 0.02 × 50 = 1.0 ciclo/instrucción.
+- Aporte de fallos de datos: 0.25 × 0.04 × 50 = 0.5 ciclos/instrucción.
+- CPI_efectivo = 1.2 + 1.0 + 0.5 = 2.7 ciclos/instrucción (más del doble del CPI base).
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -221,12 +242,16 @@ Tenemos una caché de **4 líneas** y la secuencia de accesos a bloques: `0, 4, 
 </Pregunta>
 
 <Pregunta
-  opciones={["5 ciclos", "10 ciclos", "101 ciclos"]}
-  correcta={0}
+  opciones={[
+    "101 ciclos",
+    "10 ciclos",
+    "5 ciclos",
+  ]}
+  correcta={2}
   explicacion={[
-    "Correcto: AMAT = 1 + (0.04 × 100) = 1 + 4 = 5 ciclos.",
-    "10 ciclos ocurriría con una tasa de fallos del 9%.",
     "101 ciclos sería el peor caso (100% de fallos), no el promedio.",
+    "10 ciclos ocurriría con una tasa de fallos del 9%.",
+    "Correcto: AMAT = 1 + (0.04 × 100) = 1 + 4 = 5 ciclos.",
   ]}
 >
   Una caché L1 responde en `1 ciclo` con una tasa de fallos del `4%` y una penalización por fallo de `100 ciclos`. ¿Cuál es el tiempo promedio de acceso (`AMAT`)?
@@ -234,14 +259,14 @@ Tenemos una caché de **4 líneas** y la secuencia de accesos a bloques: `0, 4, 
 
 <Pregunta
   opciones={[
-    "Write-back solo actualiza la caché y escribe a RAM cuando la línea sucia es expulsada, reduciendo el tráfico hacia la RAM",
     "Write-back escribe dos veces a la RAM por cada instrucción para mayor seguridad",
+    "Write-back solo actualiza la caché y escribe a RAM cuando la línea sucia es expulsada, reduciendo el tráfico hacia la RAM",
     "Write-through nunca modifica la caché",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: cuando una variable como un contador se modifica miles de veces en caché, write-back evita miles de escrituras lentas a la RAM.",
     "Escribir en RAM en cada modificación es precisamente write-through, no write-back.",
+    "Correcto: cuando una variable como un contador se modifica miles de veces en caché, write-back evita miles de escrituras lentas a la RAM.",
     "En write-through también se actualiza la caché (además de la RAM).",
   ]}
 >
@@ -250,14 +275,14 @@ Tenemos una caché de **4 líneas** y la secuencia de accesos a bloques: `0, 4, 
 
 <Pregunta
   opciones={[
-    "Fallo por capacidad",
     "Fallo por conflicto",
+    "Fallo por capacidad",
     "Fallo obligatorio",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    "Hay capacidad de sobra (solo usas 2 bloques y la caché tiene 4 líneas).",
     "Correcto: ambos bloques compiten por el mismo índice en mapeo directo; aumentar la asociatividad lo elimina.",
+    "Hay capacidad de sobra (solo usas 2 bloques y la caché tiene 4 líneas).",
     "El fallo obligatorio ocurre únicamente en el primer acceso de cada bloque, no en los siguientes.",
   ]}
 >
@@ -266,15 +291,15 @@ Tenemos una caché de **4 líneas** y la secuencia de accesos a bloques: `0, 4, 
 
 <Pregunta
   opciones={[
-    "Evitar leer la tabla de páginas en RAM en cada acceso a memoria guardando traducciones recientes dentro del CPU",
-    "Comprimir archivos antes de guardarlos en el SSD",
     "Sustituir a la ALU en operaciones con decimales",
+    "Comprimir archivos antes de guardarlos en el SSD",
+    "Evitar leer la tabla de páginas en RAM en cada acceso a memoria guardando traducciones recientes dentro del CPU",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: sin TLB, cada lectura a memoria requeriría uno o varios accesos extra a la RAM solo para traducir la dirección virtual.",
-    "La compresión de archivos es responsabilidad del sistema de archivos o aplicaciones.",
     "Los decimales los procesa la FPU (unidad de punto flotante), no la TLB.",
+    "La compresión de archivos es responsabilidad del sistema de archivos o aplicaciones.",
+    "Correcto: sin TLB, cada lectura a memoria requeriría uno o varios accesos extra a la RAM solo para traducir la dirección virtual.",
   ]}
 >
   ¿Qué problema de rendimiento resuelve la `TLB` (*Translation Lookaside Buffer*) dentro de la MMU?

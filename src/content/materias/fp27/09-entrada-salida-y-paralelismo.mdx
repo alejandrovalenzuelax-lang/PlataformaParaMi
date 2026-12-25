@@ -94,45 +94,73 @@ Tienes un lote de datos de `16 MB` (`16 × 10^6` bytes) que en CPU tarda `12 ms`
   nivel="basico"
   titulo="¿Polling, interrupciones o DMA?"
   pista="Piensa en la frecuencia del evento y en el volumen de bytes que se transfieren cada vez."
-  solucion="a) Teclado: interrupciones (eventos esporádicos de pocos bytes; polling desperdiciaría CPU). b) Copia de 4 GB desde SSD NVMe a RAM: DMA (volumen masivo de bytes, libera al CPU durante la transferencia). c) Dispositivo ultrarrápido de red en modo de latencia mínima que entrega paquetes cada pocos nanosegundos: polling dedicado (evita la sobrecarga de miles de millones de interrupciones por segundo)."
 >
   Elige el mecanismo de E/S más adecuado (`polling`, `interrupciones` o `DMA`) para cada caso y justifica: a) pulsaciones de un teclado, b) cargar un archivo de `4 GB` desde un SSD a la RAM, c) una tarjeta de red de altísima frecuencia donde la latencia de una interrupción supera al tiempo entre paquetes.
+  <div slot="solucion">
+
+- **a)** Teclado: interrupciones (eventos esporádicos de pocos bytes; polling desperdiciaría CPU).
+- **b)** Copia de 4 GB desde SSD NVMe a RAM: DMA (volumen masivo de bytes, libera al CPU durante la transferencia).
+- **c)** Dispositivo ultrarrápido de red en modo de latencia mínima que entrega paquetes cada pocos nanosegundos: polling dedicado (evita la sobrecarga de miles de millones de interrupciones por segundo).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Escalabilidad multinúcleo con Ley de Amdahl"
   pista="Sustituye f = 0.75 y S = 8 en Speedup = 1 / ((1 - f) + f / S)."
-  solucion="Speedup = 1 / (0.25 + 0.75 / 8) = 1 / (0.25 + 0.09375) = 1 / 0.34375 ≈ 2.91×. Aunque tienes 8 núcleos, el 25% secuencial limita la ganancia a menos de 3×."
 >
   Un proceso de análisis de datos es `75%` paralelizable y `25%` estrictamente secuencial. ¿Qué aceleración máxima teórica obtienes al ejecutarlo en un CPU de `8 núcleos`?
+  <div slot="solucion">
+
+- Speedup = 1 / (0.25 + 0.75 / 8) = 1 / (0.25 + 0.09375) = 1 / 0.34375 ≈ 2.91×.
+- Aunque tienes 8 núcleos, el 25% secuencial limita la ganancia a menos de 3×.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Tiempo de transferencia: HDD frente a SSD NVMe"
   pista="Calcula tiempo_total = latencia_inicial + (tamaño / ancho_de_banda) para un archivo grande y para 1,000 archivos diminutos aleatorios."
-  solucion="Archivo secuencial de 500 MB: HDD ≈ 0.01 s + 500/150 s ≈ 3.34 s; SSD NVMe ≈ 0.0001 s + 500/2500 s ≈ 0.20 s (16.7× más rápido). Para 1,000 lecturas aleatorias de 4 KB (4 MB totales) hechas de una en una: HDD ≈ 1000 × 10 ms = 10,000 ms (10 s); SSD NVMe ≈ 1000 × 0.1 ms = 100 ms (0.1 s, 100× más rápido)."
 >
   Compara un HDD (`latencia = 10 ms`, `150 MB/s`) frente a un SSD NVMe (`latencia = 0.1 ms`, `2,500 MB/s`) en dos escenarios: a) leer un archivo secuencial de `500 MB`, y b) hacer `1,000` lecturas aleatorias independientes de `4 KB` una tras otra.
+  <div slot="solucion">
+
+- Archivo secuencial de 500 MB: HDD ≈ 0.01 s + 500/150 s ≈ 3.34 s; SSD NVMe ≈ 0.0001 s + 500/2500 s ≈ 0.20 s (16.7× más rápido).
+- Para 1,000 lecturas aleatorias de 4 KB (4 MB totales) hechas de una en una: HDD ≈ 1000 × 10 ms = 10,000 ms (10 s); SSD NVMe ≈ 1000 × 0.1 ms = 100 ms (0.1 s, 100× más rápido).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Diagnóstico de falso compartido (false sharing)"
   pista="Dos enteros de 32 bits consecutivos (contadores[0] y contadores[1]) solo están separados por 4 bytes, así que caen en la misma línea de caché de 64 bytes."
-  solucion="Ambos hilos sufren falso compartido: aunque escriben índices distintos, ambos están en la misma línea de caché de 64 bytes y los núcleos se invalidan la línea mutuamente en cada incremento. Solución: que cada hilo acumule en una variable local y escriba al arreglo compartido una sola vez al final (o separar cada contador con padding de 64 bytes)."
 >
   Dos hilos corren en núcleos distintos de un CPU. El hilo 0 incrementa `contadores[0]` diez millones de veces y el hilo 1 incrementa `contadores[1]` diez millones de veces (donde `contadores` es un `Int32Array(2)`). Sin candados, corre más lento que con un solo hilo. ¿Por qué ocurre esto y cómo lo arreglas?
+  <div slot="solucion">
+
+- Ambos hilos sufren falso compartido: aunque escriben índices distintos, ambos están en la misma línea de caché de 64 bytes y los núcleos se invalidan la línea mutuamente en cada incremento.
+- Solución: que cada hilo acumule en una variable local y escriba al arreglo compartido una sola vez al final (o separar cada contador con padding de 64 bytes).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Tamaño mínimo de lote para amortizar PCIe"
   pista="Iguala Tiempo_CPU(N) = Tiempo_PCIe(N) + Tiempo_GPU(N) + latencia_fija y despeja N."
-  solucion="Tiempo_CPU = 0.002 × N ms. Tiempo_GPU_total = 0.5 ms + 0.0004 × N ms (transferencia + cómputo). Igualando: 0.002 N = 0.5 + 0.0004 N → 0.0016 N = 0.5 → N = 312.5. A partir de N ≥ 313 elementos la GPU supera al CPU; con lotes más pequeños el CPU es más rápido."
 >
   Procesar `N` imágenes tarda `0.002 × N ms` en CPU. En GPU, el tiempo fijo de lanzamiento es `0.5 ms` y cada imagen cuesta `0.0004 ms` entre transferencia PCIe y cómputo. ¿A partir de qué tamaño de lote `N` conviene usar la GPU?
+  <div slot="solucion">
+
+- Tiempo_CPU = 0.002 × N ms.
+- Tiempo_GPU_total = 0.5 ms + 0.0004 × N ms (transferencia + cómputo).
+- Igualando: 0.002 N = 0.5 + 0.0004 N → 0.0016 N = 0.5 → N = 312.5.
+- A partir de N ≥ 313 elementos la GPU supera al CPU; con lotes más pequeños el CPU es más rápido.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -230,15 +258,15 @@ Tienes un lote de datos de `16 MB` (`16 × 10^6` bytes) que en CPU tarda `12 ms`
 
 <Pregunta
   opciones={[
-    "Porque enviar un lote diminuto por PCIe y lanzar el kernel puede tardar más que calcularlo directamente en el CPU",
-    "Porque una GPU no puede sumar números enteros",
     "Porque el bus PCIe borra la memoria RAM",
+    "Porque una GPU no puede sumar números enteros",
+    "Porque enviar un lote diminuto por PCIe y lanzar el kernel puede tardar más que calcularlo directamente en el CPU",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: la latencia de transferencia por PCIe y lanzamiento solo se amortiza cuando el lote tiene suficiente trabajo paralelo.",
-    "Las GPUs realizan operaciones enteras y de punto flotante sin problema.",
     "PCIe transfiere datos entre dispositivos y RAM sin borrarla.",
+    "Las GPUs realizan operaciones enteras y de punto flotante sin problema.",
+    "Correcto: la latencia de transferencia por PCIe y lanzamiento solo se amortiza cuando el lote tiene suficiente trabajo paralelo.",
   ]}
 >
   ¿Por qué en aprendizaje automático se envían lotes (*batches*) de ejemplos a la GPU en lugar de enviar los datos de uno en uno?
@@ -246,14 +274,14 @@ Tienes un lote de datos de `16 MB` (`16 × 10^6` bytes) que en CPU tarda `12 ms`
 
 <Pregunta
   opciones={[
-    "El tiempo que tarda en llegar el primer byte tras emitir una solicitud",
     "La cantidad máxima de gigabytes que caben en el disco",
+    "El tiempo que tarda en llegar el primer byte tras emitir una solicitud",
     "El número de núcleos físicos del procesador",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: la latencia mide el retraso de respuesta inicial, a diferencia del ancho de banda que mide el volumen sostenido por segundo.",
     "Eso es la capacidad de almacenamiento.",
+    "Correcto: la latencia mide el retraso de respuesta inicial, a diferencia del ancho de banda que mide el volumen sostenido por segundo.",
     "El número de núcleos es una propiedad del CPU, no del bus de E/S.",
   ]}
 >

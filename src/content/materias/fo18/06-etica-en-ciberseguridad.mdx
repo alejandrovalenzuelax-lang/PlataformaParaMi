@@ -99,36 +99,63 @@ Si descubres de manera accidental que tu propia sesión devuelve datos de otro p
   nivel="basico"
   titulo="Evalúa si tres conductas cumplen las reglas del hacking ético"
   pista="Verifica los tres requisitos: autorización escrita/VDP, respeto al alcance y manejo mínimo sin tocar datos de terceros."
-  solucion="a) Cumple (autorizado dentro del scope, usa cuentas propias de prueba, reporte privado). b) Incumple (se salió del scope autorizado al probar el servidor de nómina). c) Incumple (no tenía autorización ni VDP y además accedió a datos reales de clientes)."
 >
   Indica si cada acción cumple los criterios del **hacking ético**: a) En un *bug bounty* que incluye `tienda.ejemplo.com`, pruebas un IDOR usando dos cuentas creadas por ti y lo reportas por la plataforma. b) El mismo *bug bounty* excluye `nomina.ejemplo.com`, pero corres un escáner allí «por si acaso». c) Sin permiso ni VDP, pruebas inyección SQL en el sitio de una tienda local y extraes 10 correos de clientes como «prueba».
+  <div slot="solucion">
+
+- **a)** Cumple (autorizado dentro del scope, usa cuentas propias de prueba, reporte privado).
+- **b)** Incumple (se salió del scope autorizado al probar el servidor de nómina).
+- **c)** Incumple (no tenía autorización ni VDP y además accedió a datos reales de clientes).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Ordena las cuatro etapas de la Divulgación Coordinada (CVD)"
   pista="Recuerda el flujo de CISA: reporte privado → confirmación/evaluación → ventana de remediación → publicación con parche."
-  solucion="1) Reporte privado por canal oficial (security.txt / VDP / CERT). 2) Confirmación, reproducción y asignación de severidad por el proveedor. 3) Ventana acordada de remediación (45–90 días) para desarrollar y distribuir el parche. 4) Publicación transparente del aviso (CVE) y guía de actualización."
 >
   Ordena correctamente estas cuatro etapas de **CVD**: (A) Publicar el aviso técnico (CVE) una vez listo el parche, (B) Esperar la ventana acordada de remediación mientras se desarrolla la corrección, (C) Enviar reporte privado por el canal oficial, (D) Confirmar y reproducir el fallo con el proveedor.
+  <div slot="solucion">
+
+1. Reporte privado por canal oficial (security.txt / VDP / CERT).
+2. Confirmación, reproducción y asignación de severidad por el proveedor.
+3. Ventana acordada de remediación (45–90 días) para desarrollar y distribuir el parche.
+4. Publicación transparente del aviso (CVE) y guía de actualización.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="¿Por qué un programa VDP incluye cláusula de «puerto seguro» (safe harbor)?"
   pista="Piensa qué freno tienen los investigadores de buena fe cuando reportan un fallo real a una empresa."
-  solucion="Sin 'safe harbor', un investigador de buena fe teme que la empresa responda a su reporte con una demanda penal por acceso no autorizado. La cláusula de puerto seguro declara por escrito que la organización no emprenderá acciones legales contra quienes reporten fallos respetando el alcance y las reglas de la VDP, incentivando reportes tempranos que protegen a los usuarios."
 >
   Explica con tus palabras qué promete la cláusula de **puerto seguro (*safe harbor*)** en una Política de Divulgación de Vulnerabilidades (VDP) y por qué mejora la seguridad real de una organización.
+  <div slot="solucion">
+
+- Sin 'safe harbor', un investigador de buena fe teme que la empresa responda a su reporte con una demanda penal por acceso no autorizado.
+- La cláusula de puerto seguro declara por escrito que la organización no emprenderá acciones legales contra quienes reporten fallos respetando el alcance y las reglas de la VDP, incentivando reportes tempranos que protegen a los usuarios.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Redacta un correo de reporte CVD sobrio y profesional"
   pista="Incluye asunto claro, componente, pasos mínimos sin datos ajenos, impacto y tono colaborativo (cero amenazas ni extorsión)."
-  solucion="Un reporte sólido contiene: Asunto: 'Reporte confidencial de vulnerabilidad de autorización en portal de constancias'. Cuerpo: 1) Descripción breve (al variar el parámetro id en /constancia?id=N se devuelve un registro ajeno sin validar sesión). 2) Alcance de mi prueba (me detuve al notar el comportamiento; no consulté ni almacené datos de terceros). 3) Riesgo (exposición de datos personales LFPDPPP). 4) Mitigación sugerida (verificar en backend que el id pertenezca al usuario autenticado). 5) Contacto para confirmar corrección."
 >
   Redacta el esquema de un correo privado de reporte responsable para el escenario `<DecisionEtica escenarioId="vulnerabilidad" />` (fallo IDOR detectado por accidente en un portal universitario).
+  <div slot="solucion">
+
+Un reporte sólido contiene: Asunto: 'Reporte confidencial de vulnerabilidad de autorización en portal de constancias'. Cuerpo:
+1. Descripción breve (al variar el parámetro id en /constancia?id=N se devuelve un registro ajeno sin validar sesión).
+2. Alcance de mi prueba (me detuve al notar el comportamiento; no consulté ni almacené datos de terceros).
+3. Riesgo (exposición de datos personales LFPDPPP).
+4. Mitigación sugerida (verificar en backend que el id pertenezca al usuario autenticado).
+5. Contacto para confirmar corrección.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -205,15 +232,15 @@ Decide cómo actuarías si detectas de forma accidental un fallo de control de a
 
 <Pregunta
   opciones={[
-    'Indicar el canal oficial de contacto, clave PGP y enlace a la política de divulgación (VDP) para reportar vulnerabilidades de forma segura.',
-    'Guardar las contraseñas de administrador del sitio.',
-    'Desactivar la política CSP del navegador.',
+    "Guardar las contraseñas de administrador del sitio.",
+    "Indicar el canal oficial de contacto, clave PGP y enlace a la política de divulgación (VDP) para reportar vulnerabilidades de forma segura.",
+    "Desactivar la política CSP del navegador.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: RFC 9116 estandariza /.well-known/security.txt para que investigadores sepan exactamente a quién y bajo qué reglas reportar un fallo.',
-    'Nunca se guardan contraseñas en archivos públicos.',
-    'security.txt no modifica la CSP.',
+    "Nunca se guardan contraseñas en archivos públicos.",
+    "Correcto: RFC 9116 estandariza /.well-known/security.txt para que investigadores sepan exactamente a quién y bajo qué reglas reportar un fallo.",
+    "security.txt no modifica la CSP.",
   ]}
 >
   ¿Para qué sirve el archivo estándar `/.well-known/security.txt` en un sitio web?
@@ -237,15 +264,15 @@ Decide cómo actuarías si detectas de forma accidental un fallo de control de a
 
 <Pregunta
   opciones={[
-    'Usar únicamente dos cuentas de prueba creadas por ti dentro del alcance autorizado, sin tocar cuentas ni datos de otras personas.',
-    'Entrar a la cuenta de un cliente real para comprobar si sus datos son verdaderos.',
-    'Ejecutar un ataque de denegación de servicio para medir la resistencia.',
+    "Ejecutar un ataque de denegación de servicio para medir la resistencia.",
+    "Entrar a la cuenta de un cliente real para comprobar si sus datos son verdaderos.",
+    "Usar únicamente dos cuentas de prueba creadas por ti dentro del alcance autorizado, sin tocar cuentas ni datos de otras personas.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: demostrar el fallo entre dos cuentas propias prueba la vulnerabilidad sin violar la privacidad de terceros.',
-    'Acceder a cuentas reales de terceros vulnera la privacidad y suele estar prohibido en toda VDP.',
-    'Las pruebas de denegación de servicio (DoS) casi siempre están prohibidas por afectar la disponibilidad del servicio.',
+    "Las pruebas de denegación de servicio (DoS) casi siempre están prohibidas por afectar la disponibilidad del servicio.",
+    "Acceder a cuentas reales de terceros vulnera la privacidad y suele estar prohibido en toda VDP.",
+    "Correcto: demostrar el fallo entre dos cuentas propias prueba la vulnerabilidad sin violar la privacidad de terceros.",
   ]}
 >
   Al demostrar un fallo de control de acceso (IDOR) dentro de un programa autorizado, ¿cómo debes construir tu prueba de concepto ética?
@@ -253,15 +280,15 @@ Decide cómo actuarías si detectas de forma accidental un fallo de control de a
 
 <Pregunta
   opciones={[
-    'Publicar un exploit funcional sin aviso previo expone de inmediato a todos los usuarios antes de que exista un parche disponible.',
-    'La divulgación inmediata siempre es más segura que la coordinada.',
-    'La divulgación coordinada prohíbe publicar el fallo incluso después de que ya existe parche.',
+    "La divulgación inmediata siempre es más segura que la coordinada.",
+    "Publicar un exploit funcional sin aviso previo expone de inmediato a todos los usuarios antes de que exista un parche disponible.",
+    "La divulgación coordinada prohíbe publicar el fallo incluso después de que ya existe parche.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: dar una ventana razonable al proveedor para parchear antes de publicar detalles explotables reduce drásticamente el daño al público.',
-    'La exposición sin parche suele derivar en explotación masiva automatizada en horas, como evidenció Log4Shell.',
-    'Al contrario: CVD culmina con la publicación transparente del aviso una vez disponible la mitigación.',
+    "La exposición sin parche suele derivar en explotación masiva automatizada en horas, como evidenció Log4Shell.",
+    "Correcto: dar una ventana razonable al proveedor para parchear antes de publicar detalles explotables reduce drásticamente el daño al público.",
+    "Al contrario: CVD culmina con la publicación transparente del aviso una vez disponible la mitigación.",
   ]}
 >
   ¿Por qué CISA recomienda la divulgación coordinada (CVD) frente a la divulgación inmediata sin aviso (*full disclosure*)?

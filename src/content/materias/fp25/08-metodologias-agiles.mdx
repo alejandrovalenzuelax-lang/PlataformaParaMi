@@ -113,36 +113,58 @@ Cada historia cabe en 1–2 días, mantiene `WIP` bajo y cumple la *Definition o
   nivel="basico"
   titulo="Aplica la Ley de Little a un tablero Kanban"
   pista="Sustituye en Cycle Time = WIP / Throughput manteniendo consistentes las unidades (tareas y semanas)."
-  solucion="a) Cycle Time = 8 / 4 = 2 semanas. b) Si reducen WIP a 4 con el mismo throughput de 4 tareas/semana: Cycle Time = 4 / 4 = 1 semana (entrega el doble de rápido por tarea)."
 >
   Un equipo entrega en promedio `4` tareas por semana (`Throughput = 4`). a) Si mantiene `WIP = 8` tareas abiertas a la vez, ¿cuál es su *cycle time* promedio? b) ¿A cuánto baja el *cycle time* si limita el `WIP` a `4`?
+  <div slot="solucion">
+
+- **a)** Cycle Time = 8 / 4 = 2 semanas.
+- **b)** Si reducen WIP a 4 con el mismo throughput de 4 tareas/semana: Cycle Time = 4 / 4 = 1 semana (entrega el doble de rápido por tarea).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Distingue Lead Time de Cycle Time en un caso real"
   pista="Lead Time cuenta desde que la tarea entra al backlog; Cycle Time cuenta solo desde que alguien la pasa a 'en curso'."
-  solucion="Lead Time = del día 1 al día 14 = 13 días (incluye los 9 días de espera en el backlog). Cycle Time = del día 10 al día 14 = 4 días (trabajo activo + revisión + integración)."
 >
   Una tarea se anota en `docs/TAREAS.md` el día 1 (`pendiente`), alguien la toma el día 10 (`en curso`), abre PR el día 12 (`en revisión`) y se integra el día 14 (`hecha`). Calcula el ***Lead Time*** y el ***Cycle Time***.
+  <div slot="solucion">
+
+- Lead Time = del día 1 al día 14 = 13 días (incluye los 9 días de espera en el backlog).
+- Cycle Time = del día 10 al día 14 = 4 días (trabajo activo + revisión + integración).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Identifica el evento correcto de Scrum para cuatro situaciones"
   pista="Recuerda los 4 eventos: Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective."
-  solucion="a) Sprint Review (inspeccionar el incremento con usuarios/interesados). b) Sprint Retrospective (mejorar el proceso y herramientas del equipo). c) Daily Scrum (coordinar bloqueos y plan de las próximas 24 horas). d) Sprint Planning (definir el objetivo y el plan del sprint que inicia)."
 >
   ¿En qué evento de Scrum corresponde abordar cada situación? a) Mostrar a Howard las nuevas lecciones desplegadas para recoger su retroalimentación. b) Acordar que a partir de mañana correrán `presupuesto:js` antes de abrir cada PR. c) Avisar que una dependencia externa bloqueó la tarea de hoy. d) Elegir qué tareas del backlog entran al siguiente sprint de 2 semanas.
+  <div slot="solucion">
+
+- **a)** Sprint Review (inspeccionar el incremento con usuarios/interesados).
+- **b)** Sprint Retrospective (mejorar el proceso y herramientas del equipo).
+- **c)** Daily Scrum (coordinar bloqueos y plan de las próximas 24 horas).
+- **d)** Sprint Planning (definir el objetivo y el plan del sprint que inicia).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Diagnostica por qué falló el uso de story points en un equipo"
   pista="Piensa en la Ley de Goodhart: 'Cuando una métrica se convierte en objetivo de evaluación individual, deja de ser una buena métrica'."
-  solucion="Al usar story points para premiar o castigar a cada desarrollador, el equipo empieza a inflar estimaciones (lo que era 2 pasa a ser 5), evita ayudar a compañeros en revisiones de PR (porque revisar no suma puntos individuales) y sacrifica pruebas para cerrar más puntos. El resultado es menor calidad real y métricas inútiles."
 >
   Una empresa decide pagar bonos a cada desarrollador según cuántos *story points* cierre individualmente cada sprint. Predice **3 consecuencias negativas** que esto provocará en la calidad y en la colaboración del equipo.
+  <div slot="solucion">
+
+- Al usar story points para premiar o castigar a cada desarrollador, el equipo empieza a inflar estimaciones (lo que era 2 pasa a ser 5), evita ayudar a compañeros en revisiones de PR (porque revisar no suma puntos individuales) y sacrifica pruebas para cerrar más puntos.
+- El resultado es menor calidad real y métricas inútiles.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -213,15 +235,15 @@ Cada historia cabe en 1–2 días, mantiene `WIP` bajo y cumple la *Definition o
 
 <Pregunta
   opciones={[
-    '3 semanas.',
-    '12 semanas.',
-    '0.33 semanas.',
+    "0.33 semanas.",
+    "12 semanas.",
+    "3 semanas.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: por la Ley de Little, Cycle Time = WIP / Throughput = 9 / 3 = 3 semanas.',
-    '12 semanas sería sumar 9 + 3, no dividir WIP entre Throughput.',
-    '0.33 semanas invierte la fórmula (Throughput / WIP).',
+    "0.33 semanas invierte la fórmula (Throughput / WIP).",
+    "12 semanas sería sumar 9 + 3, no dividir WIP entre Throughput.",
+    "Correcto: por la Ley de Little, Cycle Time = WIP / Throughput = 9 / 3 = 3 semanas.",
   ]}
 >
   Según la Ley de Little, si un equipo tiene un `WIP` promedio de `9` tareas y un `Throughput` de `3` tareas por semana, ¿cuál es su *Cycle Time* promedio?
@@ -229,15 +251,15 @@ Cada historia cabe en 1–2 días, mantiene `WIP` bajo y cumple la *Definition o
 
 <Pregunta
   opciones={[
-    'Product Owner.',
-    'Scrum Master.',
-    'Ninguno; el orden se elige al azar cada mañana.',
+    "Scrum Master.",
+    "Product Owner.",
+    "Ninguno; el orden se elige al azar cada mañana.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: el Product Owner maximiza el valor del producto y ordena el Product Backlog.',
-    'El Scrum Master facilita el proceso y elimina impedimentos, pero no define prioridades de negocio.',
-    'Elegir al azar destruye el foco en el valor para el usuario.',
+    "El Scrum Master facilita el proceso y elimina impedimentos, pero no define prioridades de negocio.",
+    "Correcto: el Product Owner maximiza el valor del producto y ordena el Product Backlog.",
+    "Elegir al azar destruye el foco en el valor para el usuario.",
   ]}
 >
   En Scrum, ¿qué rol es responsable de ordenar el *Product Backlog* para maximizar el valor entregado?
@@ -261,15 +283,15 @@ Cada historia cabe en 1–2 días, mantiene `WIP` bajo y cumple la *Definition o
 
 <Pregunta
   opciones={[
-    'Un flujo continuo de mantenimiento y tareas independientes donde las prioridades cambian con frecuencia.',
-    'Un proyecto que prohíbe limitar el trabajo en curso.',
-    'Un proyecto donde nunca se visualiza el estado de las tareas.',
+    "Un proyecto donde nunca se visualiza el estado de las tareas.",
+    "Un proyecto que prohíbe limitar el trabajo en curso.",
+    "Un flujo continuo de mantenimiento y tareas independientes donde las prioridades cambian con frecuencia.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: Kanban destaca en flujo continuo (soporte, mantenimiento, tareas por cola como TAREAS.md) gracias a sus límites WIP sin obligar a sprints cerrados.',
-    'Limitar el WIP es precisamente la esencia de Kanban.',
-    'Visualizar el flujo de trabajo es el primer principio de Kanban.',
+    "Visualizar el flujo de trabajo es el primer principio de Kanban.",
+    "Limitar el WIP es precisamente la esencia de Kanban.",
+    "Correcto: Kanban destaca en flujo continuo (soporte, mantenimiento, tareas por cola como TAREAS.md) gracias a sus límites WIP sin obligar a sprints cerrados.",
   ]}
 >
   ¿En qué escenario encaja mejor **Kanban** que **Scrum** estricto?

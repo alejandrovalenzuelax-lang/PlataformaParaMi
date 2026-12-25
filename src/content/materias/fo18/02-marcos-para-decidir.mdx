@@ -114,36 +114,62 @@ Un equipo educativo propone activar telemetría detallada de cada clic y pausa d
   nivel="basico"
   titulo="Identifica qué marco ético sustenta cada argumento"
   pista="Consecuencialismo = balance de resultados/daños; Deontología = deberes/derechos inviolables; Virtud = carácter y hábitos del profesional."
-  solucion="a) Consecuencialismo (evalúa magnitud de daño frente a costo). b) Deontología (traza un principio inviolable de respeto al consentimiento). c) Ética de la virtud (evalúa integridad y hábito profesional)."
 >
   Asocia cada frase con **consecuencialismo**, **deontología** o **ética de la virtud**: a) «Corregir esto ahora cuesta 4 horas, pero evita que 50,000 usuarios pierdan sus datos». b) «Nunca enviaremos correos publicitarios sin consentimiento explícito, sin importar cuánto aumenten las ventas». c) «Aceptar el error con honestidad frente al cliente construye el tipo de ingenieros en los que se puede confiar».
+  <div slot="solucion">
+
+- **a)** Consecuencialismo (evalúa magnitud de daño frente a costo).
+- **b)** Deontología (traza un principio inviolable de respeto al consentimiento).
+- **c)** Ética de la virtud (evalúa integridad y hábito profesional).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Desmonta tres racionalizaciones frecuentes"
   pista="Identifica qué falacia esconde cada frase y respóndela con un criterio ético concreto."
-  solucion="a) 'Todos lo hacen' (falacia ad populum): que una mala práctica sea común no la vuelve ética ni elimina el daño. b) 'Solo afecta al 2 % de usuarios': el 2 % de 100,000 personas son 2,000 personas reales con derechos (punto ciego del consecuencialismo crudo). c) 'Lo arreglamos luego': en producción las soluciones temporales se vuelven permanentes y el daño ocurre desde el día uno."
 >
   Refuta brevemente estas tres racionalizaciones típicas en equipos de software: a) «Todas las apps de la competencia lo hacen», b) «Solo afecta al 2 % de los usuarios», c) «Lanzamos hoy y lo arreglamos en el siguiente sprint».
+  <div slot="solucion">
+
+- **a)** 'Todos lo hacen' (falacia ad populum): que una mala práctica sea común no la vuelve ética ni elimina el daño.
+- **b)** 'Solo afecta al 2 % de usuarios': el 2 % de 100,000 personas son 2,000 personas reales con derechos (punto ciego del consecuencialismo crudo).
+- **c)** 'Lo arreglamos luego': en producción las soluciones temporales se vuelven permanentes y el daño ocurre desde el día uno.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Resuelve una tensión entre consecuencialismo y deontología"
   pista="Busca una tercera opción de diseño que conserve el beneficio práctico respetando el consentimiento y los derechos (como en el Ejemplo 2)."
-  solucion="Tensión: grabar pantallas automáticamente ayuda a depurar bugs más rápido (consecuencialismo), pero captura contraseñas y notas privadas sin permiso (viola deontología y privacidad). Solución integradora: cero grabación oculta; agregar un botón voluntario 'Reportar error' donde el usuario decide qué captura o log sanitizado (sin datos personales) enviar."
 >
   Un equipo propone activar grabación silenciosa de pantalla en todos los usuarios para reproducir errores más rápido. Analiza la tensión entre **consecuencialismo** y **deontología** y diseña una alternativa técnica que respete ambos.
+  <div slot="solucion">
+
+- Tensión: grabar pantallas automáticamente ayuda a depurar bugs más rápido (consecuencialismo), pero captura contraseñas y notas privadas sin permiso (viola deontología y privacidad).
+- Solución integradora: cero grabación oculta; agregar un botón voluntario 'Reportar error' donde el usuario decide qué captura o log sanitizado (sin datos personales) enviar.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Aplica el método de 5 pasos del Centro Markkula a un caso propio"
   pista="Recorre los 5 pasos: 1) Reconocer problema, 2) Hechos y actores, 3) Dos marcos éticos, 4) Decisión + prueba de publicidad, 5) Documentar prevención."
-  solucion="Un análisis completo incluye: 1) Dilema: usar datos de clientes reales en el entorno de pruebas sin anonimizar. 2) Actores: clientes (riesgo de filtración), desarrolladores (acceso innecesario), empresa (riesgo legal LFPDPPP). 3) Marcos: consecuencialismo (alto riesgo de brecha en laptops locales) y deontología (viola finalidad original del consentimiento). 4) Decisión: rechazar datos reales y generar un generador de datos sintéticos ficticios (pasa la prueba de publicidad). 5) Prevención: regla en CI y documentación de entorno."
 >
   Un compañero propone copiar la base de datos real de clientes de producción a su laptop local para depurar más rápido un reporte. Aplica los **5 pasos del Centro Markkula** para fundamentar tu decisión.
+  <div slot="solucion">
+
+Un análisis completo incluye:
+1. Dilema: usar datos de clientes reales en el entorno de pruebas sin anonimizar.
+2. Actores: clientes (riesgo de filtración), desarrolladores (acceso innecesario), empresa (riesgo legal LFPDPPP).
+3. Marcos: consecuencialismo (alto riesgo de brecha en laptops locales) y deontología (viola finalidad original del consentimiento).
+4. Decisión: rechazar datos reales y generar un generador de datos sintéticos ficticios (pasa la prueba de publicidad).
+5. Prevención: regla en CI y documentación de entorno.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -230,15 +256,15 @@ Un equipo educativo propone activar telemetría detallada de cada clic y pausa d
 
 <Pregunta
   opciones={[
-    'Preguntarte si aceptarías esa misma decisión y sus consecuencias si tú fueras el usuario afectado.',
-    'Comprobar si el código se puede revertir con git revert.',
-    'Invertir los colores de la interfaz.',
+    "Invertir los colores de la interfaz.",
+    "Comprobar si el código se puede revertir con git revert.",
+    "Preguntarte si aceptarías esa misma decisión y sus consecuencias si tú fueras el usuario afectado.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: la prueba de reversibilidad detecta de inmediato reglas asimétricas o abusivas que solo parecen razonables cuando le ocurren a otro.',
-    'Git revert es una operación de control de versiones, no un filtro ético.',
-    'Invertir colores es una prueba visual, no ética.',
+    "Invertir colores es una prueba visual, no ética.",
+    "Git revert es una operación de control de versiones, no un filtro ético.",
+    "Correcto: la prueba de reversibilidad detecta de inmediato reglas asimétricas o abusivas que solo parecen razonables cuando le ocurren a otro.",
   ]}
 >
   ¿En qué consiste la **prueba de reversibilidad** para detectar racionalizaciones antes de tomar una decisión?
@@ -246,15 +272,15 @@ Un equipo educativo propone activar telemetría detallada de cada clic y pausa d
 
 <Pregunta
   opciones={[
-    'Una alternativa de diseño que mantenga la telemetría apagada por defecto y pida consentimiento informado explícito (opt-in) o use pruebas voluntarias.',
-    'Activar la telemetría oculta porque el beneficio promedio podría ser alto.',
-    'No volver a mejorar nunca el producto.',
+    "Activar la telemetría oculta porque el beneficio promedio podría ser alto.",
+    "Una alternativa de diseño que mantenga la telemetría apagada por defecto y pida consentimiento informado explícito (opt-in) o use pruebas voluntarias.",
+    "No volver a mejorar nunca el producto.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: muchas tensiones entre consecuencialismo y deontología se resuelven con mejor diseño técnico que obtiene aprendizaje respetando la autonomía del usuario.',
-    'Activar rastreo oculto viola la deontología y el consentimiento informado.',
-    'Respetar la privacidad no impide mejorar el producto con pruebas voluntarias.',
+    "Activar rastreo oculto viola la deontología y el consentimiento informado.",
+    "Correcto: muchas tensiones entre consecuencialismo y deontología se resuelven con mejor diseño técnico que obtiene aprendizaje respetando la autonomía del usuario.",
+    "Respetar la privacidad no impide mejorar el producto con pruebas voluntarias.",
   ]}
 >
   Cuando el consecuencialismo (mejorar la app con datos de uso) choca con la deontología (no rastrear sin permiso), ¿qué solución integra ambos marcos?

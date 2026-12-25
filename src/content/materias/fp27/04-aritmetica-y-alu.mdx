@@ -110,27 +110,46 @@ La ALU ejecuta `A + (~B) + 1`:
   nivel="intermedio"
   titulo="Suma de dos números negativos en 4 bits"
   pista="En complemento a dos de 4 bits, -5 es 1011 y -4 es 1100. Calcula los acarreos C3 y C4 para evaluar V = C3 XOR C4."
-  solucion="1011 + 1100 = 1 0111. Acarreos: C1=0, C2=0, C3=0, C4=1 (bit 0: 1+0=1; bit 1: 1+0=1; bit 2: 0+1=1; bit 3: 1+1=0 con acarreo 1). Resultado de 4 bits: 0111 (+7), con C=1, Z=0, N=0 y V = C3 XOR C4 = 0 XOR 1 = 1. Hay desbordamiento con signo porque -5 + (-4) = -9 no cabe en [-8, +7]."
 >
   Suma `-5 + (-4)` (`1011 + 1100`) en una ALU de 4 bits. ¿Qué resultado de 4 bits aparece y qué banderas (`Z, N, C, V`) se encienden?
+  <div slot="solucion">
+
+- 1011 + 1100 = 1 0111.
+- Acarreos: C1=0, C2=0, C3=0, C4=1 (bit 0: 1+0=1; bit 1: 1+0=1; bit 2: 0+1=1; bit 3: 1+1=0 con acarreo 1).
+- Resultado de 4 bits: 0111 (+7), con C=1, Z=0, N=0 y V = C3 XOR C4 = 0 XOR 1 = 1.
+- Hay desbordamiento con signo porque -5 + (-4) = -9 no cabe en [-8, +7].
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Comparación con la ALU (`if (A == B)`)"
   pista="¿Qué da A - B cuando A y B son iguales, y qué bandera detecta ese resultado en un solo paso?"
-  solucion="La ALU calcula A - B (0110 - 0110 = 0110 + 1001 + 1 = 1 0000). El resultado de 4 bits es 0000, así que Z = 1 (y C = 1, N = 0, V = 0). El procesador solo necesita consultar Z = 1 para saber que A == B."
 >
   Si un programa ejecuta `if (A == B)` cuando `A = 6` (`0110`) y `B = 6` (`0110`), ¿qué operación ejecuta la ALU y qué bandera consulta la unidad de control?
+  <div slot="solucion">
+
+- La ALU calcula A - B (0110 - 0110 = 0110 + 1001 + 1 = 1 0000).
+- El resultado de 4 bits es 0000, así que Z = 1 (y C = 1, N = 0, V = 0).
+- El procesador solo necesita consultar Z = 1 para saber que A == B.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Retardo de un sumador ripple-carry de 64 bits"
   pista="En un ripple-carry de N bits, el acarreo debe cruzar secuencialmente todos los N sumadores completos en el peor caso."
-  solucion="Si cada sumador completo añade 2 niveles de compuerta para propagar el acarreo (AND + OR) y cada nivel tarda 50 ps, un sumador tarda 100 ps por bit. En 64 bits: 64 × 100 ps = 6,400 ps = 6.4 ns. Eso limitaría la frecuencia de reloj a 1 / 6.4 ns ≈ 156 MHz (muy lejos de los 3–5 GHz actuales), lo que demuestra por qué los CPUs modernos usan sumadores carry-lookahead o Kogge-Stone."
 >
   Supón que propagar el acarreo a través de un sumador completo tarda `100 ps` (`0.1 ns`). En el peor caso (`0xFFFFFFFFFFFFFFFF + 1`), ¿cuánto tardaría un sumador *ripple-carry* de 64 bits y a qué frecuencia máxima podría correr el reloj?
+  <div slot="solucion">
+
+- Si cada sumador completo añade 2 niveles de compuerta para propagar el acarreo (AND + OR) y cada nivel tarda 50 ps, un sumador tarda 100 ps por bit.
+- En 64 bits: 64 × 100 ps = 6,400 ps = 6.4 ns.
+- Eso limitaría la frecuencia de reloj a 1 / 6.4 ns ≈ 156 MHz (muy lejos de los 3–5 GHz actuales), lo que demuestra por qué los CPUs modernos usan sumadores carry-lookahead o Kogge-Stone.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -192,14 +211,14 @@ La ALU ejecuta `A + (~B) + 1`:
 
 <Pregunta
   opciones={[
-    "C = 0 y V = 1",
     "C = 1 y V = 0",
+    "C = 0 y V = 1",
     "C = 1 y V = 1",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: 0110 + 0101 = 1011. No sale acarreo del MSB (C = 0), pero dos positivos produjeron un resultado con MSB = 1 (V = 1).",
     "Eso ocurriría al sumar (-1) + 1 = 0000, no 6 + 5.",
+    "Correcto: 0110 + 0101 = 1011. No sale acarreo del MSB (C = 0), pero dos positivos produjeron un resultado con MSB = 1 (V = 1).",
     "Para tener C = 1 y V = 1 se necesitaría desbordar sumando dos negativos, como (-5) + (-4).",
   ]}
 >
@@ -224,15 +243,15 @@ La ALU ejecuta `A + (~B) + 1`:
 
 <Pregunta
   opciones={[
-    "Sumar dos números con signo distinto nunca puede causar desbordamiento con signo (V = 0)",
-    "Sumar un positivo y un negativo siempre enciende V = 1",
     "Restar dos números iguales enciende V = 1",
+    "Sumar un positivo y un negativo siempre enciende V = 1",
+    "Sumar dos números con signo distinto nunca puede causar desbordamiento con signo (V = 0)",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: el resultado siempre queda entre ambos operandos, dentro del rango representable, así que V = 0 siempre.",
-    "Al contrario: el desbordamiento con signo solo ocurre cuando ambos operandos tienen el mismo signo y el resultado cambia de signo.",
     "Restar dos números iguales da 0 (Z = 1, V = 0).",
+    "Al contrario: el desbordamiento con signo solo ocurre cuando ambos operandos tienen el mismo signo y el resultado cambia de signo.",
+    "Correcto: el resultado siempre queda entre ambos operandos, dentro del rango representable, así que V = 0 siempre.",
   ]}
 >
   ¿Qué afirmación es siempre verdadera sobre la bandera de desbordamiento con signo (`V`) al sumar dos enteros en complemento a dos?
@@ -240,14 +259,14 @@ La ALU ejecuta `A + (~B) + 1`:
 
 <Pregunta
   opciones={[
-    "Un multiplexor conectado a las salidas de los bloques internos (sumador, AND, OR, etc.)",
     "Un decodificador de disco",
+    "Un multiplexor conectado a las salidas de los bloques internos (sumador, AND, OR, etc.)",
     "Un condensador de arranque",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: las señales de control de la operación seleccionan mediante un multiplexor cuál salida pasa al bus de resultado.",
     "Los decodificadores de disco son externos al CPU.",
+    "Correcto: las señales de control de la operación seleccionan mediante un multiplexor cuál salida pasa al bus de resultado.",
     "Los condensadores regulan energía, no seleccionan operaciones lógicas.",
   ]}
 >

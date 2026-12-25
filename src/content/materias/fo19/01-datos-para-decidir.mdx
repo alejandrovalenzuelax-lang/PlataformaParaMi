@@ -87,36 +87,61 @@ Supón que un municipio de Aguascalientes planea instalar módulos de vacunació
   nivel="basico"
   titulo="Corrige tres preguntas ambiguas de negocio"
   pista="Asegúrate de que cada pregunta corregida mencione: qué medida se calcula, sobre qué grupo o lugar y en qué periodo."
-  solucion="a) '¿Cuál fue el monto promedio de compra por ticket en la Tienda de ejemplo A durante marzo de 2026?' b) '¿Qué porcentaje de alumnos de primer ingreso completó al menos 4 lecciones en sus primeras 2 semanas?' c) '¿Cuántos pedidos llegaron después del plazo prometido en cada colonia durante el último mes?'"
 >
   Reescribe estas tres preguntas vagas para que sean medibles: a) «¿Los clientes gastan suficiente?», b) «¿Los estudiantes están activos?», c) «¿Las entregas van bien?».
+  <div slot="solucion">
+
+- **a)** '¿Cuál fue el monto promedio de compra por ticket en la Tienda de ejemplo A durante marzo de 2026?'
+- **b)** '¿Qué porcentaje de alumnos de primer ingreso completó al menos 4 lecciones en sus primeras 2 semanas?'
+- **c)** '¿Cuántos pedidos llegaron después del plazo prometido en cada colonia durante el último mes?'
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Ubica cada caso en operativo, táctico o estratégico"
   pista="Fíjate en el horizonte de tiempo (hoy, este trimestre o próximos años) y en qué tan reversible es la decisión."
-  solucion="a) Operativa (ajuste del día). b) Táctica (revisión mensual/trimestral de catálogo y horarios). c) Estratégica (inversión de largo plazo en infraestructura)."
 >
   Clasifica cada decisión: a) Pedir 20 garrafones extra hoy porque subió la temperatura. b) Cambiar el horario de apertura los domingos durante la temporada de verano. c) Construir un almacén refrigerado propio para expandirse a tres estados vecinos.
+  <div slot="solucion">
+
+- **a)** Operativa (ajuste del día).
+- **b)** Táctica (revisión mensual/trimestral de catálogo y horarios).
+- **c)** Estratégica (inversión de largo plazo en infraestructura).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Asigna roles en un incidente de cifras distintas"
   pista="Recuerda los tres roles del ciclo de BI: ingeniería de datos (extracción y calidad), análisis (definición de medidas) y negocio (contexto y decisión)."
-  solucion="1) Ingeniería de datos verifica que la extracción no haya duplicado filas ni omitido un archivo del día. 2) Análisis verifica que ambos reportes usen exactamente la misma fórmula y filtros de fecha/cancelaciones. 3) Negocio confirma si hubo un evento real (como un cierre por inventario o promoción) que explique la variación."
 >
   En una reunión semanal, el reporte de ventas muestra `$48,200` y el archivo de caja muestra `$51,900`. Explica qué revisa cada uno de los tres roles del ciclo de BI (ingeniería de datos, análisis y negocio).
+  <div slot="solucion">
+
+1. Ingeniería de datos verifica que la extracción no haya duplicado filas ni omitido un archivo del día.
+2. Análisis verifica que ambos reportes usen exactamente la misma fórmula y filtros de fecha/cancelaciones.
+3. Negocio confirma si hubo un evento real (como un cierre por inventario o promoción) que explique la variación.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Diseña el ciclo completo de BI para un problema de estudio"
   pista="Recorre los 4 pasos del ciclo de BI: decisión/pregunta → datos/calidad → análisis/acción → medición posterior."
-  solucion="1) Decisión y pregunta: decidir qué materia repasar primero cada semana preguntando '¿en qué materia tuve menor porcentaje de aciertos en mis preguntas y tarjetas durante los últimos 14 días?'. 2) Datos: registros de progreso y repasos FSRS en IndexedDB, verificando que no haya sesiones vacías. 3) Acción: asignar 2 bloques extra de 25 min a la materia con menor acierto. 4) Medición posterior: tras 2 semanas comparar si el porcentaje de aciertos subió al menos 15 puntos porcentuales."
 >
   Aplica los 4 pasos del ciclo de BI a tu propio estudio en `PlataformaParaMi`: formula una pregunta medible, identifica la fuente de datos, define la acción concreta y establece cómo comprobarás en 2 semanas si la acción funcionó.
+  <div slot="solucion">
+
+1. Decisión y pregunta: decidir qué materia repasar primero cada semana preguntando '¿en qué materia tuve menor porcentaje de aciertos en mis preguntas y tarjetas durante los últimos 14 días?'.
+2. Datos: registros de progreso y repasos FSRS en IndexedDB, verificando que no haya sesiones vacías.
+3. Acción: asignar 2 bloques extra de 25 min a la materia con menor acierto.
+4. Medición posterior: tras 2 semanas comparar si el porcentaje de aciertos subió al menos 15 puntos porcentuales.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -163,13 +188,35 @@ Para el proyecto FO19, escribe una pregunta que el censo municipal de Aguascalie
   ¿Qué práctica sigue correctamente el ciclo de inteligencia de negocios (BI)?
 </Pregunta>
 
-<Pregunta opciones={["Cambiar el horario de entregas durante todo el trimestre para reducir retrasos","Confirmar si el paquete #402 ya salió de bodega","Fusionar la empresa con un competidor nacional"]} correcta={0}
-          explicacion={["Correcto: ajustar procesos y recursos en un horizonte de semanas o meses es una decisión táctica.","Confirmar un envío puntual es una actividad operativa.","Una fusión cambia el rumbo a largo plazo: es estratégica."]}>
+<Pregunta
+  opciones={[
+    "Fusionar la empresa con un competidor nacional",
+    "Confirmar si el paquete #402 ya salió de bodega",
+    "Cambiar el horario de entregas durante todo el trimestre para reducir retrasos",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Una fusión cambia el rumbo a largo plazo: es estratégica.",
+    "Confirmar un envío puntual es una actividad operativa.",
+    "Correcto: ajustar procesos y recursos en un horizonte de semanas o meses es una decisión táctica.",
+  ]}
+>
   ¿Cuál de estas opciones ejemplifica una decisión **táctica**?
 </Pregunta>
 
-<Pregunta opciones={["Porque el Censo 2020 refleja un corte pasado y no incluye horarios de demanda, presupuesto ni ubicación de competidores actuales","Porque los datos del INEGI no tienen totales municipales","Porque el análisis de datos nunca sirve para decisiones estratégicas"]} correcta={0}
-          explicacion={["Correcto: conocer el límite de una fuente y qué fuentes complementarias faltan es parte esencial de un buen análisis.","El Censo 2020 sí tiene totales municipales oficiales para los 11 municipios de Aguascalientes.","Los datos censales sí orientan decisiones estratégicas cuando se combinan con contexto operativo actual."]}>
+<Pregunta
+  opciones={[
+    "Porque los datos del INEGI no tienen totales municipales",
+    "Porque el Censo 2020 refleja un corte pasado y no incluye horarios de demanda, presupuesto ni ubicación de competidores actuales",
+    "Porque el análisis de datos nunca sirve para decisiones estratégicas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "El Censo 2020 sí tiene totales municipales oficiales para los 11 municipios de Aguascalientes.",
+    "Correcto: conocer el límite de una fuente y qué fuentes complementarias faltan es parte esencial de un buen análisis.",
+    "Los datos censales sí orientan decisiones estratégicas cuando se combinan con contexto operativo actual.",
+  ]}
+>
   Si usas el Censo 2020 de Aguascalientes para planear una nueva ruta de servicio en 2026, ¿por qué necesitas combinarlo con otras fuentes?
 </Pregunta>
 

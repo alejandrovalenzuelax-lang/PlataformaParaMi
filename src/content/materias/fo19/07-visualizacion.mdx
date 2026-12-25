@@ -95,36 +95,64 @@ Un borrador muestra los 11 municipios en una gráfica de pastel en 3D con títul
   nivel="basico"
   titulo="Elige la visualización correcta para tres preguntas"
   pista="Asocia: comparar categorías → barras; cambio en el tiempo → líneas; relación entre dos variables numéricas → dispersión."
-  solucion="a) Gráfica de líneas (evolución temporal de 12 meses). b) Gráfica de barras horizontales ordenadas desde cero (comparación de 8 categorías). c) Diagrama de dispersión (relación entre dos variables numéricas: minutos de estudio y puntaje)."
 >
   Indica qué tipo de gráfica elegirías para cada caso y por qué: a) Evolución mensual de visitas durante 12 meses. b) Comparar el número de alumnos en 8 carreras distintas. c) Explorar si hay relación entre minutos estudiados y calificación obtenida en 50 estudiantes.
+  <div slot="solucion">
+
+- **a)** Gráfica de líneas (evolución temporal de 12 meses).
+- **b)** Gráfica de barras horizontales ordenadas desde cero (comparación de 8 categorías).
+- **c)** Diagrama de dispersión (relación entre dos variables numéricas: minutos de estudio y puntaje).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Detecta qué falta en una conclusión ejecutiva"
   pista="Verifica los cuatro elementos de una conclusión rigurosa: qué medida (y unidad), dónde/grupo, cuándo (corte) y qué límite tiene."
-  solucion="A «Aguascalientes tiene casi un millón y va subiendo mucho» le faltan: 1) la cifra y unidad exacta (948,990 personas), 2) aclarar si habla del estado o del municipio, 3) el periodo y fuente (Censo 2020, INEGI), y 4) eliminar «va subiendo mucho» porque un solo corte de 2020 no demuestra tendencia."
 >
   Critica esta frase de un reporte: *«Aguascalientes tiene casi un millón y va subiendo mucho»*. Enumera qué datos obligatorios faltan y qué afirmación no tiene respaldo en un solo corte censal.
+  <div slot="solucion">
+
+A «Aguascalientes tiene casi un millón y va subiendo mucho» le faltan:
+1. la cifra y unidad exacta (948,990 personas),
+2. aclarar si habla del estado o del municipio,
+3. el periodo y fuente (Censo 2020, INEGI), y
+4. eliminar «va subiendo mucho» porque un solo corte de 2020 no demuestra tendencia.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="¿Por qué evitar la gráfica de pastel para 11 municipios?"
   pista="Piensa en percepción de ángulos frente a longitudes, uso de color y legibilidad en móvil (320 px)."
-  solucion="1) El ojo humano compara longitudes sobre un eje común mucho mejor que ángulos o áreas de 11 rebanadas. 2) Con 11 categorías necesitas 11 colores difíciles de distinguir (especialmente con daltonismo o en escala de grises). 3) En móvil de 320 px las etiquetas de 11 rebanadas se amontonan y se vuelven ilegibles, mientras las barras horizontales con texto alineado se leen limpio."
 >
   Un compañero insiste en cambiar las barras del tablero FO19 por una gráfica de pastel de 11 rebanadas. Dale **3 argumentos técnicos** (percepción visual, accesibilidad y diseño móvil) para conservar las barras ordenadas.
+  <div slot="solucion">
+
+1. El ojo humano compara longitudes sobre un eje común mucho mejor que ángulos o áreas de 11 rebanadas.
+2. Con 11 categorías necesitas 11 colores difíciles de distinguir (especialmente con daltonismo o en escala de grises).
+3. En móvil de 320 px las etiquetas de 11 rebanadas se amontonan y se vuelven ilegibles, mientras las barras horizontales con texto alineado se leen limpio.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Auditoría rápida de accesibilidad en un tablero interactivo"
   pista="Revisa teclado (Tab y flechas), dependencia del color, etiquetas visibles y región de estado (aria-live / role='status')."
-  solucion="Lista de 4 verificaciones: 1) Operar todos los filtros (`Indicador`, `Municipio`) solo con Tab y flechas sin ratón. 2) Confirmar que al cambiar un filtro se anuncia o actualiza un resumen textual (`role='status'`) legible sin ver las barras. 3) Probar en escala de grises y modo oscuro que los valores y etiquetas siguen con contraste AA. 4) Comprobar a 320 px que no hay desbordamiento horizontal."
 >
   Propón una lista de **4 pruebas concretas** para verificar que un tablero de BI es accesible para usuarios de teclado, personas con daltonismo y lectores en pantallas de 320 px.
+  <div slot="solucion">
+
+Lista de 4 verificaciones:
+1. Operar todos los filtros (`Indicador`, `Municipio`) solo con Tab y flechas sin ratón.
+2. Confirmar que al cambiar un filtro se anuncia o actualiza un resumen textual (`role='status'`) legible sin ver las barras.
+3. Probar en escala de grises y modo oscuro que los valores y etiquetas siguen con contraste AA.
+4. Comprobar a 320 px que no hay desbordamiento horizontal.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -161,8 +189,19 @@ Para la entrega del proyecto adjunta el modelo estrella, la receta ETL y una not
   ¿Qué hace accesibles las barras del tablero?
 </Pregunta>
 
-<Pregunta opciones={["Porque una línea implica continuidad u orden secuencial inexistente entre nombres de municipios","Porque las gráficas de líneas no pueden mostrar números mayores a 100","Porque los navegadores no soportan líneas en SVG"]} correcta={0}
-          explicacion={["Correcto: las gráficas de líneas son para series ordenadas (como fechas), no para categorías nominales como municipios.","Las líneas pueden mostrar cualquier escala numérica.","SVG dibuja líneas sin ningún problema."]}>
+<Pregunta
+  opciones={[
+    "Porque las gráficas de líneas no pueden mostrar números mayores a 100",
+    "Porque una línea implica continuidad u orden secuencial inexistente entre nombres de municipios",
+    "Porque los navegadores no soportan líneas en SVG",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las líneas pueden mostrar cualquier escala numérica.",
+    "Correcto: las gráficas de líneas son para series ordenadas (como fechas), no para categorías nominales como municipios.",
+    "SVG dibuja líneas sin ningún problema.",
+  ]}
+>
   ¿Por qué es un error usar una gráfica de líneas para comparar la población de los 11 municipios de Aguascalientes en 2020?
 </Pregunta>
 
@@ -171,13 +210,35 @@ Para la entrega del proyecto adjunta el modelo estrella, la receta ETL y una not
   ¿Qué codificación visual permite al lector comparar magnitudes con mayor precisión?
 </Pregunta>
 
-<Pregunta opciones={["Unidad, territorio o grupo, periodo/corte, fuente oficial y filtro activo","Solo el número redondeado en negritas","Únicamente el nombre del software usado para graficar"]} correcta={0}
-          explicacion={["Correcto: sin esos cinco datos de contexto, el lector no sabe a qué corresponde la cifra ni si es comparable con otro reporte.","Un número aislado sin unidad ni fecha se malinterpreta fácilmente.","El software usado no aporta contexto analítico al dato."]}>
+<Pregunta
+  opciones={[
+    "Únicamente el nombre del software usado para graficar",
+    "Solo el número redondeado en negritas",
+    "Unidad, territorio o grupo, periodo/corte, fuente oficial y filtro activo",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El software usado no aporta contexto analítico al dato.",
+    "Un número aislado sin unidad ni fecha se malinterpreta fácilmente.",
+    "Correcto: sin esos cinco datos de contexto, el lector no sabe a qué corresponde la cifra ni si es comparable con otro reporte.",
+  ]}
+>
   ¿Qué elementos de contexto deben acompañar siempre a una cifra o gráfica en un tablero profesional?
 </Pregunta>
 
-<Pregunta opciones={["Que el usuario pueda operar todos los filtros solo con teclado y leer el valor exacto en texto sin depender de distinguir colores ni usar hover","Que el tablero tenga animaciones rápidas en cada barra","Que solo funcione en monitores de 27 pulgadas"]} correcta={0}
-          explicacion={["Correcto: accesibilidad exige independencia del ratón, del color único y soporte para lectores de pantalla y móviles.","Las animaciones excesivas pueden molestar y deben respetar reducir movimiento.","Un tablero accesible debe funcionar desde pantallas de 320 px."]}>
+<Pregunta
+  opciones={[
+    "Que el tablero tenga animaciones rápidas en cada barra",
+    "Que el usuario pueda operar todos los filtros solo con teclado y leer el valor exacto en texto sin depender de distinguir colores ni usar hover",
+    "Que solo funcione en monitores de 27 pulgadas",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las animaciones excesivas pueden molestar y deben respetar reducir movimiento.",
+    "Correcto: accesibilidad exige independencia del ratón, del color único y soporte para lectores de pantalla y móviles.",
+    "Un tablero accesible debe funcionar desde pantallas de 320 px.",
+  ]}
+>
   ¿Qué criterio confirma que una visualización web cumple con accesibilidad básica para análisis de datos?
 </Pregunta>
 

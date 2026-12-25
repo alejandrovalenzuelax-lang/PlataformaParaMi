@@ -334,6 +334,10 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `bloque4-etica-negocio` (FI40, FO21, FA08 — 16 lecciones): en revisión (gemini)
 - **Hecho cuando:** las 95 lecciones cuentan con explicación completa (qué, por qué, cómo, cuándo NO usarlo y errores comunes), conexión con la lección anterior y siguiente, al menos 2 ejemplos paso a paso, 4 a 6 `<Ejercicio>` graduados con `slot="solucion"`, 6 a 8 `<Pregunta>` con `correcta` bien repartida y distractores realistas, práctica comprobable de 20 a 40 min, 4 a 10 tarjetas conservando las existentes, `duracion_min` realista, videos oEmbed comprobados donde falten, código y cálculos verificados en script y conservación intacta de `id`, rutas, preguntas y párrafos existentes.
 
+### G-51 · Auditoría de G-48 y G-49
+- **Estado:** en revisión (gemini)
+- **Hecho cuando:** las lecciones de G-48 y G-49 fueron auditadas resolviendo ejercicios y verificando consistencia, se dividieron en pasos las soluciones en párrafo largo usando `slot="solucion"`, se rebalanceó la posición de `correcta` en las preguntas nuevas de G-48 moviendo juntas opción y explicación sin alterar ningún enunciado, se corrigieron escapes `\$` dentro de código en línea y se agregó a `docs/temarios/MAPA.md` el orden de estudio sugerido con las horas sumadas de `duracion_min`.
+
 ## Claude — arquitectura, ruta y seguridad
 
 | Id | Tarea | Estado |

@@ -47,18 +47,18 @@ Errores frecuentes al empezar en ciberseguridad defensiva:
 
 ### Ejemplo 1: Evaluar riesgo cuantitativo (ALE) para decidir una inversión defensiva
 
-Una tienda pequeña estima que un fallo de almacenamiento sin respaldos probados causaría una pérdida única (**SLE**) de `\$40 000` MXN y tiene una probabilidad anual (**ARO**) de `0.25` (una vez cada 4 años):
+Una tienda pequeña estima que un fallo de almacenamiento sin respaldos probados causaría una pérdida única (**SLE**) de `$40 000` MXN y tiene una probabilidad anual (**ARO**) de `0.25` (una vez cada 4 años):
 
-1. **Pérdida anual esperada (**ALE = SLE × ARO**):** `40 000 × 0.25 = \$10 000` MXN/año.
-2. **Costo anual de un sistema de respaldos automáticos cifrados:** `\$2 400` MXN/año.
-3. **Decisión defensiva:** invertir `\$2 400` para evitar un riesgo anual esperado de `\$10 000` es claramente rentable (`4.17×` de relación beneficio/costo).
+1. **Pérdida anual esperada (**ALE = SLE × ARO**):** `40 000 × 0.25 = $10 000` MXN/año.
+2. **Costo anual de un sistema de respaldos automáticos cifrados:** `$2 400` MXN/año.
+3. **Decisión defensiva:** invertir `$2 400` para evitar un riesgo anual esperado de `$10 000` es claramente rentable (`4.17×` de relación beneficio/costo).
 
 ### Ejemplo 2: Mapear tres incidentes reales a la tríada CIA y su control defensivo
 
 | Incidente | Pilar afectado | Control defensivo principal |
 |---|---|---|
 | Base de clientes expuesta en un bucket público | **Confidencialidad** | Control de acceso privado por defecto + cifrado |
-| Script erróneo altera precios a `\$0` sin validación | **Integridad** | Restricciones `CHECK`, revisión de cambios y logs |
+| Script erróneo altera precios a `$0` sin validación | **Integridad** | Restricciones `CHECK`, revisión de cambios y logs |
 | Saturación de peticiones deja la tienda fuera de línea | **Disponibilidad** | *Rate limiting*, CDN y autoescalado |
 
 ## Ejercicios graduados
@@ -87,14 +87,14 @@ Una tienda pequeña estima que un fallo de almacenamiento sin respaldos probados
   pista="Calcula ALE = SLE × ARO para cada riesgo y compara cuál justifica la inversión."
 >
   Una empresa evalúa dos riesgos:
-  - **Riesgo A:** pérdida única `SLE = \$80 000`, frecuencia `ARO = 0.2` (1 vez cada 5 años).
-  - **Riesgo B:** pérdida única `SLE = \$15 000`, frecuencia `ARO = 0.5` (1 vez cada 2 años).
+  - **Riesgo A:** pérdida única `SLE = $80 000`, frecuencia `ARO = 0.2` (1 vez cada 5 años).
+  - **Riesgo B:** pérdida única `SLE = $15 000`, frecuencia `ARO = 0.5` (1 vez cada 2 años).
   Calcula el `ALE` de ambos y decide cuál atender primero con un presupuesto limitado.
 <div slot="solucion">
 
-- **Riesgo A:** `ALE = 80 000 × 0.2 = \$16 000`/año.
-- **Riesgo B:** `ALE = 15 000 × 0.5 = \$7 500`/año.
-- **Prioridad:** atender primero el **Riesgo A**, porque su exposición anual esperada es más del doble (`\$16 000` vs. `\$7 500`).
+- **Riesgo A:** `ALE = 80 000 × 0.2 = $16 000`/año.
+- **Riesgo B:** `ALE = 15 000 × 0.5 = $7 500`/año.
+- **Prioridad:** atender primero el **Riesgo A**, porque su exposición anual esperada es más del doble (`$16 000` vs. `$7 500`).
 
 </div>
 </Ejercicio>
@@ -200,7 +200,7 @@ Una tienda pequeña estima que un fallo de almacenamiento sin respaldos probados
     'Sin multiplicar por ARO se sobreestimarían eventos poco frecuentes frente a incidentes recurrentes.',
   ]}
 >
-  Si un incidente tiene una pérdida única esperada (`SLE`) de `\$80 000` y una frecuencia anual (`ARO`) de `0.2`, ¿cuál es su pérdida anual esperada (`ALE`)?
+  Si un incidente tiene una pérdida única esperada (`SLE`) de `$80 000` y una frecuencia anual (`ARO`) de `0.2`, ¿cuál es su pérdida anual esperada (`ALE`)?
 </Pregunta>
 
 <Pregunta

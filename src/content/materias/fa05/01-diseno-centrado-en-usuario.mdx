@@ -89,9 +89,15 @@ Al observar a una estudiante usando una plataforma de estudio en su celular dura
   nivel="basico"
   titulo="Convierte tres preguntas sesgadas en preguntas sobre hechos pasados"
   pista="Elimina '¿te gustaría...?', '¿verdad que...?' y '¿usarías...?' y pregunta por la última vez que la persona vivió el problema."
-  solucion="a) '¿Cómo organizaste tus apuntes para tu último examen parcial?' b) 'Muéstrame la última vez que buscaste un curso gratis en línea: ¿qué pasos seguiste y dónde te atoraste?' c) '¿Cuándo fue la última vez que olvidaste repasar un tema y qué método usabas para recordarlo?'"
 >
   Reescribe estas tres preguntas sesgadas para una entrevista real: a) «¿Te gustaría una app para organizar apuntes?», b) «¿Verdad que buscar cursos gratis en Google es frustrante?», c) «¿Usarías notificaciones diarias para repasar?».
+  <div slot="solucion">
+
+- **a)** '¿Cómo organizaste tus apuntes para tu último examen parcial?'
+- **b)** 'Muéstrame la última vez que buscaste un curso gratis en línea: ¿qué pasos seguiste y dónde te atoraste?'
+- **c)** '¿Cuándo fue la última vez que olvidaste repasar un tema y qué método usabas para recordarlo?'
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
@@ -107,18 +113,29 @@ Al observar a una estudiante usando una plataforma de estudio en su celular dura
   nivel="intermedio"
   titulo="Descubre la necesidad real detrás de una petición de solución"
   pista="Aplica la técnica de preguntar 'para qué' o 'muéstrame qué haces después' para separar el problema raíz de la solución propuesta."
-  solucion="Preguntas para indagar: 'Cuando exportes a PDF, ¿quién lo va a leer y qué hará con ese archivo?' y '¿Cómo compartes hoy ese reporte?'. Si resulta que solo necesita enviar el resumen diario por WhatsApp a su socio, un botón 'Copiar resumen del día' resuelve el problema real en 1 clic sin construir un generador complejo de PDFs."
 >
   El dueño de una ferretería ficticia te dice en entrevista: *«Necesito que el sistema exporte un PDF con gráficas cada noche»*. ¿Qué dos preguntas harías para descubrir la necesidad real antes de programar un exportador de PDF?
+  <div slot="solucion">
+
+- Preguntas para indagar: 'Cuando exportes a PDF, ¿quién lo va a leer y qué hará con ese archivo?' y '¿Cómo compartes hoy ese reporte?'.
+- Si resulta que solo necesita enviar el resumen diario por WhatsApp a su socio, un botón 'Copiar resumen del día' resuelve el problema real en 1 clic sin construir un generador complejo de PDFs.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Calcula el ahorro de prototipar antes de programar"
   pista="Compara horas invertidas en corregir un error de flujo en papel frente a reescribir frontend + API + base de datos."
-  solucion="Sin prototipo: 40 h de desarrollo inicial + 24 h de retrabajo = 64 horas totales (60 % más esfuerzo). Con prototipo y prueba: 4 h de prototipo/pruebas + 40 h de desarrollo correcto a la primera = 44 horas totales. Ahorro directo: 20 horas (31.25 % menos tiempo) y un producto mejor validado."
 >
   Un equipo tarda `40 horas` en programar una pantalla de pedidos y `24 horas` extra si debe rehacer el flujo tras lanzarla. Un prototipo en papel + 5 pruebas toma `4 horas` y detecta el fallo antes de programar. Calcula el total de horas en ambos caminos y el porcentaje de tiempo ahorrado.
+  <div slot="solucion">
+
+- Sin prototipo: 40 h de desarrollo inicial + 24 h de retrabajo = 64 horas totales (60 % más esfuerzo).
+- Con prototipo y prueba: 4 h de prototipo/pruebas + 40 h de desarrollo correcto a la primera = 44 horas totales.
+- Ahorro directo: 20 horas (31.25 % menos tiempo) y un producto mejor validado.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -187,15 +204,15 @@ Al observar a una estudiante usando una plataforma de estudio en su celular dura
 
 <Pregunta
   opciones={[
-    "Preguntarle para qué usará ese archivo y cómo resuelve hoy esa tarea, para descubrir el problema raíz",
-    "Programar de inmediato el exportador sin preguntar nada más",
     "Decirle que está equivocado y terminar la entrevista",
+    "Programar de inmediato el exportador sin preguntar nada más",
+    "Preguntarle para qué usará ese archivo y cómo resuelve hoy esa tarea, para descubrir el problema raíz",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: los usuarios suelen pedir soluciones concretas, pero indagar el «para qué» destapa soluciones más simples y efectivas.",
-    "Construir a ciegas puede desperdiciar días en una función que nadie usa realmente.",
     "Descartar al usuario sin entender su necesidad rompe la investigación.",
+    "Construir a ciegas puede desperdiciar días en una función que nadie usa realmente.",
+    "Correcto: los usuarios suelen pedir soluciones concretas, pero indagar el «para qué» destapa soluciones más simples y efectivas.",
   ]}
 >
   Un usuario entrevistado te pide una función técnica muy específica (*«agrega un botón que genere un archivo XML»*). ¿Cuál es la mejor reacción del diseñador?
@@ -203,14 +220,14 @@ Al observar a una estudiante usando una plataforma de estudio en su celular dura
 
 <Pregunta
   opciones={[
-    "El contexto real de uso: una sola mano, pantalla pequeña, brillo exterior y conexión móvil intermitente",
     "Que el monitor del programador sea 4K",
+    "El contexto real de uso: una sola mano, pantalla pequeña, brillo exterior y conexión móvil intermitente",
     "Que el logotipo tenga al menos tres degradados",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: las restricciones físicas y ambientales del usuario determinan tamaño de botones, contraste y flujo.",
     "El monitor del desarrollador no refleja el entorno del usuario final.",
+    "Correcto: las restricciones físicas y ambientales del usuario determinan tamaño de botones, contraste y flujo.",
     "Los degradados decorativos no resuelven el uso con una mano ni la legibilidad bajo el sol.",
   ]}
 >

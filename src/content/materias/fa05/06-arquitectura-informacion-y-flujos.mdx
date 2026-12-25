@@ -101,36 +101,61 @@ Una plataforma educativa tiene 9 enlaces en la barra superior móvil: `Inicio`, 
   nivel="basico"
   titulo="Elige card sorting abierto o cerrado"
   pista="Abierto = descubrir categorías y nombres desde cero; cerrado = comprobar si las categorías que ya elegiste funcionan."
-  solucion="a) Card sorting abierto (necesitas descubrir cómo nombra y agrupa el usuario las funciones desde cero). b) Card sorting cerrado (ya tienes 4 categorías fijas en el menú y quieres comprobar si los usuarios colocan cada función donde tú esperas)."
 >
   Indica si usarías ***card sorting* abierto** o **cerrado** en cada caso: a) Estás diseñando desde cero la navegación de una app nueva de finanzas personales. b) Ya tienes 4 secciones fijas en tu barra móvil y quieres confirmar si los usuarios encuentran dónde vive «Cambiar tamaño de letra».
+  <div slot="solucion">
+
+- **a)** Card sorting abierto (necesitas descubrir cómo nombra y agrupa el usuario las funciones desde cero).
+- **b)** Card sorting cerrado (ya tienes 4 categorías fijas en el menú y quieres comprobar si los usuarios colocan cada función donde tú esperas).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Redacta un estado vacío útil para `/apuntes`"
   pista="Un buen estado vacío explica por qué está vacío y ofrece el siguiente paso concreto (botón o enlace)."
-  solucion="Ejemplo: Título 'Todavía no guardas apuntes'. Cuerpo: 'Mientras lees cualquier lección, selecciona una frase importante para subrayarla y agregar una nota.' Acción principal: botón/enlace 'Ir a mis materias'."
 >
   Escribe el texto completo (título, explicación breve y acción sugerida) para el **estado vacío** de `/apuntes` cuando un estudiante entra por primera vez.
+  <div slot="solucion">
+
+- Ejemplo: Título 'Todavía no guardas apuntes'.
+- Cuerpo: 'Mientras lees cualquier lección, selecciona una frase importante para subrayarla y agregar una nota.' Acción principal: botón/enlace 'Ir a mis materias'.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Detecta 3 callejones sin salida en un flujo de compra ficticia"
   pista="Revisa si el usuario puede editar cantidades, regresar sin perder datos o recuperarse de un error de dirección."
-  solucion="Callejones sin salida detectados: 1) No hay botón 'Volver al carrito' para cambiar cantidades antes de confirmar. 2) Si falta el código postal, el sistema borra todo el formulario en vez de conservar lo escrito y llevar el foco al campo faltante. 3) En la pantalla de confirmación no hay opción 'Seguir comprando' ni 'Ver resumen del pedido'."
 >
   Un flujo de tienda ficticia solo tiene tres pantallas lineales: `Carrito → Formulario dirección → Confirmado`, sin botón de volver, borrando todo el formulario si falta un campo y sin botones de salida al final. Señala los **3 defectos estructurales** del flujo.
+  <div slot="solucion">
+
+Callejones sin salida detectados:
+1. No hay botón 'Volver al carrito' para cambiar cantidades antes de confirmar.
+2. Si falta el código postal, el sistema borra todo el formulario en vez de conservar lo escrito y llevar el foco al campo faltante.
+3. En la pantalla de confirmación no hay opción 'Seguir comprando' ni 'Ver resumen del pedido'.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Aplica la Ley de Hick para simplificar un menú de 12 opciones"
   pista="Compara log2(12 + 1) frente a log2(4 + 1) y agrupa las 12 funciones en 4 categorías claras."
-  solucion="log2(13) ≈ 3.70 bits de decisión frente a log2(5) ≈ 2.32 bits (reducción de ~37 % en complejidad de elección en el primer nivel). Agrupación propuesta en 4 destinos: 1) Estudiar (Materias, Ruta, Glosario), 2) Practicar (Repasar, Practicar, Progreso), 3) Explorar (Noticias, Cursos, Buscar), 4) Mi espacio (Apuntes, Respaldo, Ajustes)."
 >
   Compara `log2(n + 1)` para un menú plano de `12` enlaces frente a `4` categorías principales, y agrupa estas 12 secciones en 4 categorías coherentes: *Materias, Ruta, Glosario, Repasar, Practicar, Progreso, Noticias, Cursos, Buscar, Apuntes, Respaldo, Ajustes*.
+  <div slot="solucion">
+
+log2(13) ≈ 3.70 bits de decisión frente a log2(5) ≈ 2.32 bits (reducción de ~37 % en complejidad de elección en el primer nivel). Agrupación propuesta en 4 destinos:
+1. Estudiar (Materias, Ruta, Glosario),
+2. Practicar (Repasar, Practicar, Progreso),
+3. Explorar (Noticias, Cursos, Buscar),
+4. Mi espacio (Apuntes, Respaldo, Ajustes).
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -194,15 +219,15 @@ Una plataforma educativa tiene 9 enlaces en la barra superior móvil: `Inicio`, 
 
 <Pregunta
   opciones={[
-    'Card sorting abierto, para que los usuarios creen sus propios grupos y nombres sin imponer categorías previas.',
-    'Card sorting cerrado, porque ya sabes el nombre exacto de todas las secciones.',
-    'Elegir los nombres según los archivos internos de TypeScript.',
+    "Elegir los nombres según los archivos internos de TypeScript.",
+    "Card sorting cerrado, porque ya sabes el nombre exacto de todas las secciones.",
+    "Card sorting abierto, para que los usuarios creen sus propios grupos y nombres sin imponer categorías previas.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: el card sorting abierto descubre el modelo mental y el vocabulario natural de los usuarios cuando aún no hay estructura definida.',
-    'El cerrado se usa después, para validar categorías ya propuestas.',
-    'Los nombres internos del código rara vez coinciden con el vocabulario del usuario.',
+    "Los nombres internos del código rara vez coinciden con el vocabulario del usuario.",
+    "El cerrado se usa después, para validar categorías ya propuestas.",
+    "Correcto: el card sorting abierto descubre el modelo mental y el vocabulario natural de los usuarios cuando aún no hay estructura definida.",
   ]}
 >
   Estás diseñando desde cero una app nueva y quieres descubrir cómo agruparían los usuarios 18 funciones distintas. ¿Qué variante de *card sorting* conviene usar?
@@ -210,15 +235,15 @@ Una plataforma educativa tiene 9 enlaces en la barra superior móvil: `Inicio`, 
 
 <Pregunta
   opciones={[
-    'Que el tiempo para tomar una decisión aumenta logarítmicamente al aumentar el número de opciones visibles (Ley de Hick).',
-    'Que las pantallas móviles no pueden mostrar texto en español.',
-    'Que un menú nunca puede tener enlaces.',
+    "Que las pantallas móviles no pueden mostrar texto en español.",
+    "Que el tiempo para tomar una decisión aumenta logarítmicamente al aumentar el número de opciones visibles (Ley de Hick).",
+    "Que un menú nunca puede tener enlaces.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: agrupar en 4 a 6 destinos claros reduce la carga cognitiva y acelera la navegación frente a una barra saturada de 12 enlaces.',
-    'El idioma no impide mostrar menús.',
-    'Los menús sí llevan enlaces, pero organizados en grupos claros.',
+    "El idioma no impide mostrar menús.",
+    "Correcto: agrupar en 4 a 6 destinos claros reduce la carga cognitiva y acelera la navegación frente a una barra saturada de 12 enlaces.",
+    "Los menús sí llevan enlaces, pero organizados en grupos claros.",
   ]}
 >
   ¿Qué principio de usabilidad explica por qué agrupar 12 enlaces en 4 o 5 categorías claras acelera la navegación?
@@ -242,15 +267,15 @@ Una plataforma educativa tiene 9 enlaces en la barra superior móvil: `Inicio`, 
 
 <Pregunta
   opciones={[
-    'Ideal, vacío, parcial (pocos elementos), cargando y error.',
-    'Solo ideal y error.',
-    'Únicamente modo claro y modo oscuro.',
+    "Únicamente modo claro y modo oscuro.",
+    "Solo ideal y error.",
+    "Ideal, vacío, parcial (pocos elementos), cargando y error.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: contemplar los cinco estados garantiza que la interfaz se comporte bien el primer día, con 1 dato, cargando y ante fallos.',
-    'Faltan vacío, parcial y cargando, que aparecen todo el tiempo en productos reales.',
-    'Claro y oscuro son temas visuales, no los estados funcionales de datos de una pantalla.',
+    "Claro y oscuro son temas visuales, no los estados funcionales de datos de una pantalla.",
+    "Faltan vacío, parcial y cargando, que aparecen todo el tiempo en productos reales.",
+    "Correcto: contemplar los cinco estados garantiza que la interfaz se comporte bien el primer día, con 1 dato, cargando y ante fallos.",
   ]}
 >
   ¿Cuáles son los cinco estados funcionales de datos que conviene revisar en cada vista principal antes de pasar a código?

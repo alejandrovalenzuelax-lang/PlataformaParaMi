@@ -276,14 +276,14 @@ Content-Type: application/json; charset=utf-8
 
 <Pregunta
   opciones={[
-    "401 Unauthorized, para que el cliente sepa que debe volver a iniciar sesión",
     "403 Forbidden, porque el usuario ya está autenticado pero no tiene permisos para esa operación",
+    "401 Unauthorized, para que el cliente sepa que debe volver a iniciar sesión",
     "500 Internal Server Error, porque falló la validación de rol",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    "401 indica falta de credenciales válidas; usarlo aquí provoca bucles de inicio de sesión innecesarios.",
     "Correcto: 403 comunica que el servidor reconoció la identidad del cliente pero deniega el acceso al recurso.",
+    "401 indica falta de credenciales válidas; usarlo aquí provoca bucles de inicio de sesión innecesarios.",
     "500 se reserva para errores inesperados del servidor, no para reglas de autorización.",
   ]}
 >
@@ -293,14 +293,14 @@ Content-Type: application/json; charset=utf-8
 <Pregunta
   opciones={[
     "El fragmento #seccion-2 se envía al servidor en un encabezado especial",
-    "El fragmento #seccion-2 nunca viaja al servidor; solo el navegador lo usa para desplazarse al elemento",
     "El servidor recorta el HTML y solo devuelve la sección 2",
+    "El fragmento #seccion-2 nunca viaja al servidor; solo el navegador lo usa para desplazarse al elemento",
   ]}
-  correcta={1}
+  correcta={2}
   explicacion={[
     "Por especificación (RFC 9110 / RFC 3986), el fragmento se elimina antes de construir la petición HTTP.",
-    "Correcto: el fragmento es exclusivamente del lado cliente para navegar a un ancla o estado local.",
     "El servidor recibe únicamente la ruta y la cadena de consulta, nunca el fragmento.",
+    "Correcto: el fragmento es exclusivamente del lado cliente para navegar a un ancla o estado local.",
   ]}
 >
   Un usuario abre `https://sitio-ejemplo.test/guia?nivel=1#seccion-2`. ¿Cómo trata el protocolo HTTP la parte `#seccion-2`?
@@ -324,14 +324,14 @@ Content-Type: application/json; charset=utf-8
 
 <Pregunta
   opciones={[
-    "El archivo cambió y el servidor envió una copia comprimida",
     "El recurso no cambió respecto al ETag enviado por el navegador, así que puede reutilizar su copia en caché sin descargar el cuerpo",
+    "El archivo cambió y el servidor envió una copia comprimida",
     "El recurso fue borrado permanentemente del servidor",
   ]}
-  correcta={1}
+  correcta={0}
   explicacion={[
-    "Si hubiera cambiado, el servidor respondería 200 OK con el nuevo contenido y un nuevo ETag.",
     "Correcto: 304 Not Modified ahorra ancho de banda confirmando que la copia local sigue vigente.",
+    "Si hubiera cambiado, el servidor respondería 200 OK con el nuevo contenido y un nuevo ETag.",
     "Un recurso borrado permanentemente usa 404 Not Found o 410 Gone.",
   ]}
 >

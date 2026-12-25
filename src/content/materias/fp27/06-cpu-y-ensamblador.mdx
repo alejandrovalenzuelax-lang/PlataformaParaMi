@@ -129,19 +129,32 @@ Trazamos iteración por iteración:
   nivel="basico"
   titulo="¿Para qué sirve `x0` cableado a cero?"
   pista="Piensa cómo copiar un registro en otro (`mv`) o cargar una constante sin inventar instrucciones extra en la ISA."
-  solucion="Puedes hacer: addi x5, x0, 42 (carga la constante 42 en x5) y add x6, x5, x0 (copia x5 en x6). Tener x0 = 0 ahorra opcodes y simplifica el hardware del decodificador."
 >
   En RISC-V no existe una instrucción nativa de máquina `mov` ni `load_immediate` separada. Escribe cómo cargar `42` en `x5` y cómo copiar `x5` en `x6` usando solo `addi`, `add` y el registro `x0`.
+  <div slot="solucion">
+
+- Puedes hacer: addi x5, x0, 42 (carga la constante 42 en x5) y add x6, x5, x0 (copia x5 en x6).
+- Tener x0 = 0 ahorra opcodes y simplifica el hardware del decodificador.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Traza un fragmento condicional en RISC-V"
   pista="Revisa si x5 < x6 (blt = branch if less than) y recuerda seguir la etiqueta o continuar en la siguiente línea."
-  solucion="x5 = 7 y x6 = 4. Como 7 NO es menor que 4, blt NO salta. Ejecuta sub x7, x5, x6 → x7 = 7 - 4 = 3. Luego jal x0, fin salta directamente a fin:. Resultado final: x7 = 3."
 >
   Si `x5 = 7` y `x6 = 4`, ¿qué valor queda en `x7` al llegar a `fin:`?
   `blt x5, x6, menor` / `sub x7, x5, x6` / `jal x0, fin` / `menor: sub x7, x6, x5` / `fin:`
+  <div slot="solucion">
+
+- x5 = 7 y x6 = 4.
+- Como 7 NO es menor que 4, blt NO salta.
+- Ejecuta sub x7, x5, x6 → x7 = 7 - 4 = 3.
+- Luego jal x0, fin salta directamente a fin:.
+- Resultado final: x7 = 3.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
@@ -157,9 +170,14 @@ Trazamos iteración por iteración:
   nivel="reto"
   titulo="Cuenta instrucciones ejecutadas en un bucle"
   pista="Usa la estructura del Ejemplo 2: 3 instrucciones de inicialización, 4 instrucciones por cada iteración donde el cuerpo se ejecuta, más 1 beq final que sale del bucle."
-  solucion="Para sumar del 1 al 10 (limite = 11): inicialización = 3 instrucciones; 10 iteraciones completas × 4 instrucciones = 40; última evaluación beq que salta a fin = 1. Total = 3 + 40 + 1 = 44 instrucciones, y x5 termina en 10×11/2 = 55."
 >
   Modifica mentalmente el Ejemplo 2 para que sume los enteros del `1` al `10` (cambiando `limite = 11`). ¿Cuál es el valor final de `x5` y exactamente cuántas instrucciones ejecuta el CPU de principio a fin?
+  <div slot="solucion">
+
+- Para sumar del 1 al 10 (limite = 11): inicialización = 3 instrucciones; 10 iteraciones completas × 4 instrucciones = 40; última evaluación beq que salta a fin = 1.
+- Total = 3 + 40 + 1 = 44 instrucciones, y x5 termina en 10×11/2 = 55.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -230,11 +248,15 @@ Trazamos iteración por iteración:
 </Pregunta>
 
 <Pregunta
-  opciones={["0x2001", "0x2004", "0x2008"]}
-  correcta={1}
+  opciones={[
+    "0x2004",
+    "0x2001",
+    "0x2008",
+  ]}
+  correcta={0}
   explicacion={[
-    "Avanzar 1 byte partiría una instrucción de 32 bits por la mitad.",
     "Correcto: en RV32I cada instrucción mide 4 bytes (32 bits), así que PC avanza en +4.",
+    "Avanzar 1 byte partiría una instrucción de 32 bits por la mitad.",
     "0x2008 saltaría una instrucción completa.",
   ]}
 >
@@ -243,15 +265,15 @@ Trazamos iteración por iteración:
 
 <Pregunta
   opciones={[
-    "x5 queda en 15 y x0 sigue valiendo 0",
-    "x0 cambia a 15",
     "El procesador se apaga con error fatal",
+    "x0 cambia a 15",
+    "x5 queda en 15 y x0 sigue valiendo 0",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    "Correcto: en RISC-V el registro x0 está cableado físicamente a 0 y descarta cualquier escritura.",
-    "x0 nunca almacena un valor distinto de 0.",
     "Escribir en x0 es legal y se usa a propósito (por ejemplo en jal x0, etiqueta cuando no quieres guardar dirección de retorno).",
+    "x0 nunca almacena un valor distinto de 0.",
+    "Correcto: en RISC-V el registro x0 está cableado físicamente a 0 y descarta cualquier escritura.",
   ]}
 >
   ¿Qué ocurre si ejecutas `addi x0, x0, 15` seguido de `addi x5, x0, 15` en RISC-V?
@@ -259,14 +281,14 @@ Trazamos iteración por iteración:
 
 <Pregunta
   opciones={[
-    "Que la rama else seguiría ejecutando también la rama if (fall-through) y sobrescribiría el resultado",
     "Que el programa entraría en un bucle infinito",
+    "Que la rama else seguiría ejecutando también la rama if (fall-through) y sobrescribiría el resultado",
     "Que el registro x0 dejaría de valer cero",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    "Correcto: sin el salto incondicional jal x0, fin, el PC simplemente avanza hacia las instrucciones de la etiqueta iguales:.",
     "Solo habría bucle infinito si el salto apuntara hacia atrás.",
+    "Correcto: sin el salto incondicional jal x0, fin, el PC simplemente avanza hacia las instrucciones de la etiqueta iguales:.",
     "x0 siempre vale 0 independientemente de los saltos.",
   ]}
 >

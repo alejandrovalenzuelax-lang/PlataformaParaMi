@@ -92,36 +92,59 @@ Un equipo de soporte técnico fija como único KPI: *"Cerrar al menos 40 tickets
   nivel="basico"
   titulo="Distingue puntos porcentuales de variación relativa"
   pista="Puntos porcentuales = valor_final - valor_inicial. Variación relativa = (valor_final - valor_inicial) / valor_inicial × 100."
-  solucion="Diferencia en puntos porcentuales: 10% - 8% = +2 puntos porcentuales. Variación relativa: (10 - 8) / 8 = 2 / 8 = +25% (la tasa de cancelación creció una cuarta parte respecto a su nivel previo)."
 >
   La tasa de cancelación de una tienda ficticia pasó de `8 %` en enero a `10 %` en febrero. Expresa el cambio tanto en **puntos porcentuales** como en **variación porcentual relativa**.
+  <div slot="solucion">
+
+- Diferencia en puntos porcentuales: 10% - 8% = +2 puntos porcentuales.
+- Variación relativa: (10 - 8) / 8 = 2 / 8 = +25% (la tasa de cancelación creció una cuarta parte respecto a su nivel previo).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="Clasifica indicadores adelantados y rezagados"
   pista="Adelantado = predice o alerta antes de que ocurra el resultado final; rezagado = mide el resultado una vez cerrado."
-  solucion="Adelantados: a (minutos estudiados esta semana), c (cobertura de inventario antes del fin de semana). Rezagados: b (calificación final del examen ya presentado), d (ingresos totales del mes cerrado)."
 >
   Clasifica cada indicador como **adelantado** o **rezagado**: a) Minutos estudiados por día en la semana previa al examen. b) Calificación obtenida en el examen final. c) Días de cobertura de inventario el jueves por la tarde. d) Ingresos totales del mes pasado.
+  <div slot="solucion">
+
+- Adelantados: a (minutos estudiados esta semana), c (cobertura de inventario antes del fin de semana).
+- Rezagados: b (calificación final del examen ya presentado), d (ingresos totales del mes cerrado).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Calcula media, mediana y evalúa un umbral"
   pista="Ordena los 8 números de menor a mayor; como N=8 es par, la mediana es el promedio de los elementos en las posiciones 4 y 5."
-  solucion="Ordenados: 18, 20, 21, 22, 24, 25, 26, 84. Media = (18+20+21+22+24+25+26+84) / 8 = 240 / 8 = 30.0 min (supera el umbral de 25 min por el caso extremo de 84). Mediana = (22 + 24) / 2 = 23.0 min (dentro de la meta ≤ 25 min). Conviene reportar mediana + conteo de entregas > 45 min."
 >
   Una pizzería ficticia registra 8 tiempos de entrega (minutos): `22, 84, 20, 25, 18, 24, 26, 21`. Su meta es entregar en `≤ 25` minutos. Calcula la **media** y la **mediana** y explica cuál describe mejor la operación típica.
+  <div slot="solucion">
+
+- Ordenados: 18, 20, 21, 22, 24, 25, 26, 84.
+- Media = (18+20+21+22+24+25+26+84) / 8 = 240 / 8 = 30.0 min (supera el umbral de 25 min por el caso extremo de 84).
+- Mediana = (22 + 24) / 2 = 23.0 min (dentro de la meta ≤ 25 min).
+- Conviene reportar mediana + conteo de entregas > 45 min.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Diseña un par de KPIs con contrapeso para una app de estudio"
   pista="Define: 1) KPI principal con fórmula exacta y denominador, 2) KPI contrapeso que evite hacer trampa, 3) meta SMART y 4) acción si cae fuera de umbral."
-  solucion="KPI principal: Tasa de retención de tarjetas FSRS = (repasos calificados 'Bien' o 'Fácil' / total de repasos programados de la semana), meta ≥ 85 % en 4 semanas. Contrapeso: Porcentaje de días con al menos 15 min de estudio activo (meta ≥ 5 de 7 días), para evitar que la retención parezca alta solo por dejar de estudiar tarjetas nuevas. Acción: si la retención cae bajo 80 %, reducir tarjetas nuevas diarias a la mitad durante 7 días."
 >
   Propón un KPI principal y un indicador contrapeso (*guardrail*) para tu avance en `PlataformaParaMi`, incluyendo fórmula exacta, denominador, meta SMART a 4 semanas y decisión que se toma si baja del umbral.
+  <div slot="solucion">
+
+- KPI principal: Tasa de retención de tarjetas FSRS = (repasos calificados 'Bien' o 'Fácil' / total de repasos programados de la semana), meta ≥ 85 % en 4 semanas.
+- Contrapeso: Porcentaje de días con al menos 15 min de estudio activo (meta ≥ 5 de 7 días), para evitar que la retención parezca alta solo por dejar de estudiar tarjetas nuevas.
+- Acción: si la retención cae bajo 80 %, reducir tarjetas nuevas diarias a la mitad durante 7 días.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -165,13 +188,35 @@ Elige un negocio real que conozcas y redacta cinco fichas propias. Distingue met
   ¿Cuál es el denominador de turnos con faltante?
 </Pregunta>
 
-<Pregunta opciones={["Número total acumulado de visitas a la web desde que se creó hace dos años","Tasa de pedidos entregados a tiempo durante la semana actual","Días de cobertura proyectada de inventario al cierre"]} correcta={0}
-          explicacion={["Correcto: un acumulado histórico siempre sube aunque el negocio esté perdiendo clientes hoy; no orienta ninguna acción concreta.","Es una proporción comparable por periodo ligada a una acción operativa.","Es un indicador adelantado que dispara el pedido al proveedor."]}>
+<Pregunta
+  opciones={[
+    "Días de cobertura proyectada de inventario al cierre",
+    "Tasa de pedidos entregados a tiempo durante la semana actual",
+    "Número total acumulado de visitas a la web desde que se creó hace dos años",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Es un indicador adelantado que dispara el pedido al proveedor.",
+    "Es una proporción comparable por periodo ligada a una acción operativa.",
+    "Correcto: un acumulado histórico siempre sube aunque el negocio esté perdiendo clientes hoy; no orienta ninguna acción concreta.",
+  ]}
+>
   ¿Cuál de estas medidas es una **métrica de vanidad** que rara vez sirve como KPI operativo?
 </Pregunta>
 
-<Pregunta opciones={["Reducción de 3 puntos porcentuales y de 25 % relativo","Reducción de 3 % relativo y 25 puntos porcentuales","Reducción de 9 puntos porcentuales"]} correcta={0}
-          explicacion={["Correcto: 12 - 9 = 3 puntos porcentuales; y 3 / 12 = 0.25 = 25 % de reducción relativa.","Invierte los conceptos de puntos porcentuales y variación relativa.","9 % es el valor final, no la reducción."]}>
+<Pregunta
+  opciones={[
+    "Reducción de 3 % relativo y 25 puntos porcentuales",
+    "Reducción de 3 puntos porcentuales y de 25 % relativo",
+    "Reducción de 9 puntos porcentuales",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Invierte los conceptos de puntos porcentuales y variación relativa.",
+    "Correcto: 12 - 9 = 3 puntos porcentuales; y 3 / 12 = 0.25 = 25 % de reducción relativa.",
+    "9 % es el valor final, no la reducción.",
+  ]}
+>
   La tasa de merma de una cocina bajó de `12 %` a `9 %`. ¿Cómo se describe con precisión ese cambio?
 </Pregunta>
 
@@ -180,8 +225,19 @@ Elige un negocio real que conozcas y redacta cinco fichas propias. Distingue met
   Si premias únicamente «bajar el tiempo de despacho de pedidos», el equipo podría enviar pedidos incompletos por correr. ¿Cómo previene el diseño de KPIs este efecto?
 </Pregunta>
 
-<Pregunta opciones={["4 minutos (la mediana), porque un solo pedido excepcional de 19 minutos infló la media a 5.71 minutos","5.71 minutos (la media), porque ignora los valores extremos","19 minutos (el máximo), porque representa al cliente típico"]} correcta={0}
-          explicacion={["Correcto: la mediana es resistente a valores extremos y refleja mejor la espera típica; el caso de 19 min se monitorea aparte.","La media es precisamente la medida sensible a valores extremos.","El máximo describe el peor caso, no el típico."]}>
+<Pregunta
+  opciones={[
+    "19 minutos (el máximo), porque representa al cliente típico",
+    "5.71 minutos (la media), porque ignora los valores extremos",
+    "4 minutos (la mediana), porque un solo pedido excepcional de 19 minutos infló la media a 5.71 minutos",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El máximo describe el peor caso, no el típico.",
+    "La media es precisamente la medida sensible a valores extremos.",
+    "Correcto: la mediana es resistente a valores extremos y refleja mejor la espera típica; el caso de 19 min se monitorea aparte.",
+  ]}
+>
   En una muestra de 7 tiempos de espera (`2, 3, 3, 4, 4, 5, 19` minutos), ¿qué indicador describe mejor la espera típica de un cliente y por qué?
 </Pregunta>
 

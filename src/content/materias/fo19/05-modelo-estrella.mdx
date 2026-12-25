@@ -97,36 +97,59 @@ Supón que un municipio aparecía en 2010 en la región `"Norte"` y en 2020 pas�
   nivel="basico"
   titulo="Clasifica cuatro medidas en aditiva, semiaditiva o no aditiva"
   pista="Pregúntate: ¿tiene sentido sumar esta cifra entre sucursales? ¿Y sumarla entre lunes, martes y miércoles?"
-  solucion="a) Aditiva (sumable por tienda y por día). b) Semiaditiva (sumable entre tiendas en un mismo día, pero NO sumable entre lunes + martes + miércoles). c) No aditiva (razón: debe recalcularse como SUM(ganancia) / SUM(ventas)). d) Aditiva (unidades físicas vendidas)."
 >
   Clasifica cada medida de una tabla de hechos como **aditiva**, **semiaditiva** o **no aditiva**: a) `monto_ventas_mxn`, b) `unidades_en_inventario_al_cierre`, c) `margen_porcentual`, d) `cantidad_paquetes_vendidos`.
+  <div slot="solucion">
+
+- **a)** Aditiva (sumable por tienda y por día).
+- **b)** Semiaditiva (sumable entre tiendas en un mismo día, pero NO sumable entre lunes + martes + miércoles).
+- **c)** No aditiva (razón: debe recalcularse como SUM(ganancia) / SUM(ventas)).
+- **d)** Aditiva (unidades físicas vendidas).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="basico"
   titulo="¿Hecho o dimensión?"
   pista="Los hechos son conteos o cantidades numéricas del evento; las dimensiones son atributos descriptivos para filtrar y agrupar."
-  solucion="Hechos: poblacion, viviendas_habitadas. Dimensiones: nombre_municipio, entidad, anio_censal (y la clave primaria compuesta en hechos usa las claves foráneas clave_municipio y id_anio)."
 >
   Ubica cada campo en la **tabla de hechos** o en una **tabla de dimensión**: `nombre_municipio`, `poblacion`, `entidad`, `viviendas_habitadas`, `anio_censal`.
+  <div slot="solucion">
+
+- Hechos: poblacion, viviendas_habitadas.
+- Dimensiones: nombre_municipio, entidad, anio_censal (y la clave primaria compuesta en hechos usa las claves foráneas clave_municipio y id_anio).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Calcula la razón agregada correcta frente al promedio simple"
   pista="Suma numeradores por un lado, denominadores por otro, y divide al final."
-  solucion="Promedio simple erróneo: (5.0 + 3.0) / 2 = 4.0 % de defectos. Tasa real agregada: defectos totales = 50 + 3 = 53; piezas totales = 1000 + 100 = 1100; tasa real = 53 / 1100 = 4.82 %. La diferencia es casi 1 punto porcentual."
 >
   La Planta A produjo `1,000` piezas con `50` defectuosas (`5.0 %`) y la Planta B produjo `100` piezas con `3` defectuosas (`3.0 %`). Calcula la tasa real de defectos combinada y compárala contra el promedio simple de ambos porcentajes.
+  <div slot="solucion">
+
+- Promedio simple erróneo: (5.0 + 3.0) / 2 = 4.0 % de defectos.
+- Tasa real agregada: defectos totales = 50 + 3 = 53; piezas totales = 1000 + 100 = 1100; tasa real = 53 / 1100 = 4.82 %.
+- La diferencia es casi 1 punto porcentual.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Define la restricción de integridad del grano en SQL"
   pista="Si el grano es 'una fila por municipio y año censal', ¿qué combinación de columnas no puede repetirse nunca en hechos_censo?"
-  solucion="Se declara `PRIMARY KEY (clave_municipio, anio)` (o `UNIQUE (clave_municipio, anio)`) sobre `hechos_censo`, más claves foráneas `FOREIGN KEY (clave_municipio) REFERENCES dim_municipio(clave)` y `FOREIGN KEY (anio) REFERENCES dim_anio(anio)`. Así el propio motor de base de datos rechaza cualquier intento de insertar un duplicado del mismo municipio y año."
 >
   Escribe las restricciones SQL (`PRIMARY KEY` y `FOREIGN KEY`) que garantizan físicamente en `hechos_censo` que nunca puedan existir dos filas para el mismo municipio y año censal.
+  <div slot="solucion">
+
+- Se declara `PRIMARY KEY (clave_municipio, anio)` (o `UNIQUE (clave_municipio, anio)`) sobre `hechos_censo`, más claves foráneas `FOREIGN KEY (clave_municipio) REFERENCES dim_municipio(clave)` y `FOREIGN KEY (anio) REFERENCES dim_anio(anio)`.
+- Así el propio motor de base de datos rechaza cualquier intento de insertar un duplicado del mismo municipio y año.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -163,13 +186,35 @@ En el proyecto, dibuja las dos relaciones uno a muchos. Señala el lado único d
   ¿Qué conserva una dimensión tipo 2?
 </Pregunta>
 
-<Pregunta opciones={["Semiaditiva, porque puede sumarse entre municipios en un mismo año pero no sumarse entre 2010 y 2020","Aditiva en todas las dimensiones incluido el tiempo","No aditiva en ningún contexto"]} correcta={0}
-          explicacion={["Correcto: sumar la población de 2010 más la de 2020 contaría dos veces a las mismas personas; en cambio sí puedes sumar municipios dentro de un mismo censo.","Sumar población entre distintos años censales carece de sentido físico.","Dentro del mismo corte censal sí se puede sumar entre municipios."]}>
+<Pregunta
+  opciones={[
+    "No aditiva en ningún contexto",
+    "Aditiva en todas las dimensiones incluido el tiempo",
+    "Semiaditiva, porque puede sumarse entre municipios en un mismo año pero no sumarse entre 2010 y 2020",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Dentro del mismo corte censal sí se puede sumar entre municipios.",
+    "Sumar población entre distintos años censales carece de sentido físico.",
+    "Correcto: sumar la población de 2010 más la de 2020 contaría dos veces a las mismas personas; en cambio sí puedes sumar municipios dentro de un mismo censo.",
+  ]}
+>
   Si tu tabla de hechos guarda la población municipal de los censos `2010` y `2020`, ¿qué tipo de aditividad tiene la columna `poblacion`?
 </Pregunta>
 
-<Pregunta opciones={["SCD Tipo 1 (sobrescribir), porque un error tipográfico no representa un cambio histórico real del territorio","SCD Tipo 2 con dos versiones históricas del error","Eliminar el municipio del modelo"]} correcta={0}
-          explicacion={["Correcto: corregir un acento faltante en el nombre de un municipio corresponde a Tipo 1.","Conservar un error tipográfico como versión histórica ensuciaría los filtros.","Eliminar el municipio rompería los totales estatales."]}>
+<Pregunta
+  opciones={[
+    "SCD Tipo 2 con dos versiones históricas del error",
+    "SCD Tipo 1 (sobrescribir), porque un error tipográfico no representa un cambio histórico real del territorio",
+    "Eliminar el municipio del modelo",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Conservar un error tipográfico como versión histórica ensuciaría los filtros.",
+    "Correcto: corregir un acento faltante en el nombre de un municipio corresponde a Tipo 1.",
+    "Eliminar el municipio rompería los totales estatales.",
+  ]}
+>
   Detectas que el nombre de un municipio se capturó sin acento («Jesus Maria» en vez de «Jesús María»). ¿Qué tratamiento de dimensión conviene aplicar?
 </Pregunta>
 
@@ -178,8 +223,19 @@ En el proyecto, dibuja las dos relaciones uno a muchos. Señala el lado único d
   ¿Qué restricción de base de datos garantiza que el grano «una fila por municipio y año censal» nunca se viole en `hechos_censo`?
 </Pregunta>
 
-<Pregunta opciones={["Reduce la cantidad de JOIN encadenados, simplifica las consultas analíticas y suele ser más rápido de consultar en BI","Ocupa menos espacio en disco que cualquier otro esquema siempre","Prohíbe usar claves foráneas"]} correcta={0}
-          explicacion={["Correcto: mantener los atributos descriptivos directamente en cada dimensión (desnormalización controlada) hace que el esquema estrella sea claro y veloz en herramientas de BI.","El copo de nieve ahorra algo de espacio al normalizar dimensiones, a costa de más JOIN.","El esquema estrella usa claves foráneas entre hechos y dimensiones."]}>
+<Pregunta
+  opciones={[
+    "Prohíbe usar claves foráneas",
+    "Ocupa menos espacio en disco que cualquier otro esquema siempre",
+    "Reduce la cantidad de JOIN encadenados, simplifica las consultas analíticas y suele ser más rápido de consultar en BI",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El esquema estrella usa claves foráneas entre hechos y dimensiones.",
+    "El copo de nieve ahorra algo de espacio al normalizar dimensiones, a costa de más JOIN.",
+    "Correcto: mantener los atributos descriptivos directamente en cada dimensión (desnormalización controlada) hace que el esquema estrella sea claro y veloz en herramientas de BI.",
+  ]}
+>
   ¿Por qué suele preferirse un **esquema estrella** frente a un **copo de nieve** en tableros de BI como Power BI?
 </Pregunta>
 

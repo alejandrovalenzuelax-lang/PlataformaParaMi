@@ -119,27 +119,46 @@ Imagina que te piden agregar una herramienta que importe un archivo `.csv` del e
   nivel="basico"
   titulo="Relaciona controles de seguridad con riesgos concretos"
   pista="Piensa qué amenaza frena cada capa: XSS, secretos en Git, escape de sandbox o dependencias vulnerables."
-  solucion="CSP → mitiga XSS bloqueando scripts/estilos no autorizados. Gitleaks → impide filtrar llaves/tokens en commits de Git. iframe sandbox sin allow-same-origin → impide que código del editor lea IndexedDB o el DOM padre. Dependabot → alerta y actualiza paquetes npm con vulnerabilidades conocidas."
 >
   Explica en una línea qué riesgo concreto mitiga cada capa de defensa en `PlataformaParaMi`: **CSP**, **Gitleaks**, **`iframe sandbox` sin `allow-same-origin`** y **Dependabot**.
+  <div slot="solucion">
+
+- CSP → mitiga XSS bloqueando scripts/estilos no autorizados.
+- Gitleaks → impide filtrar llaves/tokens en commits de Git. iframe sandbox sin allow-same-origin → impide que código del editor lea IndexedDB o el DOM padre.
+- Dependabot → alerta y actualiza paquetes npm con vulnerabilidades conocidas.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Detecta malos olores y propón refactorización segura"
   pista="Identifica primero qué falta antes de refactorizar (pruebas) y luego qué 'code smells' hay (duplicación, números mágicos, función larga)."
-  solucion="1) Malos olores: código duplicado (cálculo repetido en 4 sitios) y números mágicos (0.16, 150000 sin constante). 2) Plan seguro: primero escribir pruebas unitarias en Vitest fijando los resultados actuales; segundo extraer la función pura y constantes nombradas en `logica.ts`; tercero sustituir los 4 usos en un PR exclusivo de refactor y correr `npm run check`."
 >
   Encuentras el mismo cálculo de IVA (`* 1.16`) y validación de tope (`150000`) copiado en 4 archivos sin pruebas unitarias. Enumera los malos olores presentes y los pasos exactos para refactorizarlo sin riesgo de regresión.
+  <div slot="solucion">
+
+1. Malos olores: código duplicado (cálculo repetido en 4 sitios) y números mágicos (0.16, 150000 sin constante).
+2. Plan seguro: primero escribir pruebas unitarias en Vitest fijando los resultados actuales; segundo extraer la función pura y constantes nombradas en `logica.ts`; tercero sustituir los 4 usos en un PR exclusivo de refactor y correr `npm run check`.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Evaluación rápida de calidad ISO/IEC 25010"
   pista="Revisa las seis características de la tabla de la lección: funcionalidad, desempeño, usabilidad/accesibilidad, fiabilidad, seguridad y mantenibilidad."
-  solucion="El sitio cumple funcionalidad básica, pero falla en: 1) Eficiencia de desempeño (1.8 MB de JS viola presupuestos móviles). 2) Usabilidad/Accesibilidad (contraste insuficiente e inoperable con teclado). 3) Seguridad (llave de API expuesta en el frontend permite abuso y cobros). 4) Fiabilidad (pantalla blanca sin manejo de errores de red). La calidad no es solo 'que funcione en mi computadora'."
 >
   Un sitio web nuevo cumple todas las funciones pedidas, pero carga `1.8 MB` de JavaScript, tiene contraste `2.1:1`, expone su llave de API en el código del navegador y muestra una pantalla blanca si se corta el Wi-Fi. Evalúalo usando las características de **ISO/IEC 25010**.
+  <div slot="solucion">
+
+El sitio cumple funcionalidad básica, pero falla en:
+1. Eficiencia de desempeño (1.8 MB de JS viola presupuestos móviles).
+2. Usabilidad/Accesibilidad (contraste insuficiente e inoperable con teclado).
+3. Seguridad (llave de API expuesta en el frontend permite abuso y cobros).
+4. Fiabilidad (pantalla blanca sin manejo de errores de red). La calidad no es solo 'que funcione en mi computadora'.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (30 minutos)
@@ -226,15 +245,15 @@ Imagina que te piden agregar una herramienta que importe un archivo `.csv` del e
 
 <Pregunta
   opciones={[
-    'Escribir primero pruebas automáticas que fijen el comportamiento actual antes de tocar la estructura interna.',
-    'Borrar el archivo original y reescribirlo todo desde cero en un solo commit sin pruebas.',
-    'Mezclar la refactorización con tres nuevas pantallas para ahorrar PRs.',
+    "Mezclar la refactorización con tres nuevas pantallas para ahorrar PRs.",
+    "Borrar el archivo original y reescribirlo todo desde cero en un solo commit sin pruebas.",
+    "Escribir primero pruebas automáticas que fijen el comportamiento actual antes de tocar la estructura interna.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: las pruebas actúan como red de seguridad para garantizar que la refactorización no alteró el comportamiento observable.',
-    'Reescribir sin pruebas suele introducir regresiones silenciosas.',
-    'Mezclar refactor con funciones nuevas dificulta la revisión y el diagnóstico de errores.',
+    "Mezclar refactor con funciones nuevas dificulta la revisión y el diagnóstico de errores.",
+    "Reescribir sin pruebas suele introducir regresiones silenciosas.",
+    "Correcto: las pruebas actúan como red de seguridad para garantizar que la refactorización no alteró el comportamiento observable.",
   ]}
 >
   ¿Cuál es el primer paso seguro antes de refactorizar un módulo crítico que hoy carece de pruebas unitarias?
@@ -242,15 +261,15 @@ Imagina que te piden agregar una herramienta que importe un archivo `.csv` del e
 
 <Pregunta
   opciones={[
-    'Defensa en profundidad: combinar múltiples capas independientes (CSP, sandbox, validación Zod, Gitleaks, CodeQL) para que un solo fallo no comprometa todo.',
-    'Confiar únicamente en que ningún usuario intentará atacar la plataforma.',
-    'Ocultar el código fuente y desactivar la CSP.',
+    "Confiar únicamente en que ningún usuario intentará atacar la plataforma.",
+    "Defensa en profundidad: combinar múltiples capas independientes (CSP, sandbox, validación Zod, Gitleaks, CodeQL) para que un solo fallo no comprometa todo.",
+    "Ocultar el código fuente y desactivar la CSP.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: si una capa falla, las siguientes contienen el daño.',
-    'La seguridad por suposición no protege contra dependencias comprometidas ni contenido externo malicioso.',
-    'La seguridad por oscuridad no sustituye controles técnicos verificables como CSP y sandbox.',
+    "La seguridad por suposición no protege contra dependencias comprometidas ni contenido externo malicioso.",
+    "Correcto: si una capa falla, las siguientes contienen el daño.",
+    "La seguridad por oscuridad no sustituye controles técnicos verificables como CSP y sandbox.",
   ]}
 >
   ¿Qué principio de seguridad explica por qué `PlataformaParaMi` combina CSP estricta, `iframe sandbox`, validación Zod, Gitleaks y CodeQL al mismo tiempo?

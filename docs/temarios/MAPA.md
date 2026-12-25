@@ -86,3 +86,43 @@ Lo que piden varias materias y no tiene materia propia (o llega tarde). Es lo qu
 - La carrera se inclina a **seguridad** (FP28, FP36, FI40, FI43, FI45) y a **fullstack** (FP26 → FP31, FP32, FP37, FP33, FP35). ML llega tarde (FI44, en el bloque 5): la ruta lo adelanta desde ahora con FO19 como puente.
 - **FP26 es la materia más crítica del bloque actual**: abre FP31 y FP32, y FP32 abre FP34.
 - **FP27 pesa en seguridad:** la explotación de memoria de FI43 parte de la pila y los registros que se ven aquí.
+
+## Orden de estudio sugerido y horas estimadas
+
+Las horas se suman directamente del campo `duracion_min` de las lecciones vigentes en el repositorio (incluyendo lectura, ejemplos resueltos, ejercicios y prácticas guiadas). El orden sugerido respeta la seriación y adelanta las bases de la ruta antes de cada bloque:
+
+1. **Ruta base en paralelo con el Bloque 1:** Fundamentos (`14` lecciones · **13.3 h**) → Seguridad (`8` lecciones · **4.9 h**) → Fullstack (`13` lecciones · **12.1 h**) → ML (`13` lecciones · **12.3 h**). *Subtotal ruta: **42.6 h**.*
+2. **Bloque 1 (actual):**
+   - `FP26` Lenguajes de programación web (`9` lecciones · **8.1 h**) — *prioritaria, abre FP31 y FP32*
+   - `FP27` Arquitectura de computadoras (`9` lecciones · **8.7 h**)
+   - `FP25` Ingeniería de software (`9` lecciones · **8.4 h**) — *abre FP29*
+   - `FO19` Analítica e inteligencia de negocios (`8` lecciones · **7.5 h**)
+   - `FA05` Prototipado (`8` lecciones · **7.4 h**)
+   - `FO18` Ética profesional y valores (`8` lecciones · **7.5 h**)
+   - *Subtotal Bloque 1: **47.6 h**.*
+3. **Bloque 2:**
+   - `FP30` Sistemas operativos (`7` lecciones · **6.7 h**)
+   - `FP31` Frameworks de programación web (`7` lecciones · **6.6 h**)
+   - `FP32` Modelado y simulación de bases de datos (`8` lecciones · **7.7 h**) — *abre FP34*
+   - `FP28` Seguridad informática e ingeniería social (`7` lecciones · **6.5 h**)
+   - `FP29` Administración de proyectos de software (`7` lecciones · **6.5 h**)
+   - `FA06` Testing (`7` lecciones · **6.7 h**)
+   - *Subtotal Bloque 2: **40.7 h**.*
+4. **Bloque 3:**
+   - `FP33` Cloud computing (`6` lecciones · **5.3 h**)
+   - `FP34` Estructura de datos y compiladores (`7` lecciones · **6.4 h**)
+   - `FP35` Desarrollo de aplicaciones móviles (`6` lecciones · **5.2 h**)
+   - `FA07` Lanzamiento de proyectos (`6` lecciones · **5.2 h**)
+   - `FI39` E-commerce e incidencia social (`5` lecciones · **4.3 h**)
+   - `FO20` Big data para negocios (`6` lecciones · **5.3 h**)
+   - *Subtotal Bloque 3: **31.7 h**.*
+5. **Bloque 4:**
+   - `FP36` Criptografía (`6` lecciones · **4.9 h**)
+   - `FP37` Backend (`6` lecciones · **5.3 h**)
+   - `FI41` Centros de datos y redes (`5` lecciones · **4.4 h**)
+   - `FI40` Ética hacking (`6` lecciones · **5.6 h**)
+   - `FO21` Marco legal de la innovación (`5` lecciones · **4.3 h**)
+   - `FA08` Métricas aplicadas (`5` lecciones · **4.7 h**)
+   - *Subtotal Bloque 4: **29.2 h**.*
+6. **Bloque 5 (borradores base, pendientes de profundización posterior):**
+   - `FA09` Comercialización (`5` lecciones · **1.5 h**), `FI42` Blockchain (`6` lecciones · **1.9 h**), `FI43` Técnicas de hackeo defensivo (`6` lecciones · **1.9 h**), `FI44` IA y ML (`7` lecciones · **2.3 h**), `FI45` Taller industria y seguridad (`5` lecciones · **1.6 h**), `FP38` Derecho informático (`6` lecciones · **1.8 h**). *Subtotal Bloque 5: **11.0 h**.*

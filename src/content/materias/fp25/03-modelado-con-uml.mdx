@@ -118,27 +118,45 @@ Dibujar esas 4 cajas y 4 transiciones hace imposible olvidar el estado `Reaprend
   nivel="basico"
   titulo="Lee las multiplicidades de un diagrama de clases"
   pista="1..* significa 'uno o muchos'; 0..* significa 'cero o muchos'."
-  solucion="Cada Materia contiene 1 o muchas Lecciones (1..*); cada Leccion pertenece exactamente a 1 Materia (1); y una Leccion puede tener 0 o muchas Notas de Howard (0..*), mientras cada Nota pertenece exactamente a 1 Leccion (1)."
 >
   En `PlataformaParaMi`, tenemos tres entidades: `Materia`, `Leccion` y `Nota`. Indica las multiplicidades (`1`, `0..*`, `1..*`) entre `Materia — Leccion` y entre `Leccion — Nota`.
+  <div slot="solucion">
+
+- Cada Materia contiene 1 o muchas Lecciones (1..*)
+- cada Leccion pertenece exactamente a 1 Materia (1)
+- y una Leccion puede tener 0 o muchas Notas de Howard (0..*), mientras cada Nota pertenece exactamente a 1 Leccion (1).
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Modela el bloque alt de respaldo en el editor web"
   pista="Usa el mismo formato textual del Ejemplo 1 con participantes: EditorWeb, IframeVistaPrevia y ScriptVistaPrevia."
-  solucion="EditorWeb -> IframeVistaPrevia: postMessage({ html, css, js }) | ScriptVistaPrevia verifica: alt [event.source === window.parent] -> renderiza HTML/CSS/JS aislado dentro del iframe; else [origen/fuente desconocida] -> ignora el mensaje sin ejecutar nada."
 >
   Escribe un diagrama de secuencia en texto (como el Ejemplo 1) para el envío de código desde el editor web hacia `public/vista-previa.html`, incluyendo el bloque `alt` que comprueba `event.source === window.parent`.
+  <div slot="solucion">
+
+- EditorWeb -> IframeVistaPrevia: postMessage(`{ html, css, js }`) | ScriptVistaPrevia verifica: alt [event.source === window.parent] -> renderiza HTML/CSS/JS aislado dentro del iframe
+- else [origen/fuente desconocida] -> ignora el mensaje sin ejecutar nada.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Detecta transiciones inválidas en un diagrama de estados"
   pista="Revisa docs/TAREAS.md y docs/EQUIPO.md: ninguna tarea puede integrarse sin pasar por revisión y CI."
-  solucion="Transiciones prohibidas que el diagrama debe excluir: 1) pendiente → hecha (se salta desarrollo y revisión). 2) en curso → hecha (se salta PR y revisión cruzada). 3) hecha → en curso sin abrir una nueva tarea/PR de corrección (oscurece el historial). Además debe existir la transición bidireccional en curso ↔ bloqueada: motivo."
 >
   Diseña el diagrama de estados para una tarea de `docs/TAREAS.md` (`pendiente`, `en curso`, `bloqueada`, `en revisión`, `hecha`) y señala **3 transiciones que deben estar prohibidas** según las reglas de `docs/EQUIPO.md`.
+  <div slot="solucion">
+
+Transiciones prohibidas que el diagrama debe excluir:
+1. pendiente → hecha (se salta desarrollo y revisión).
+2. en curso → hecha (se salta PR y revisión cruzada).
+3. hecha → en curso sin abrir una nueva tarea/PR de corrección (oscurece el historial). Además debe existir la transición bidireccional en curso ↔ bloqueada: motivo.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -223,15 +241,15 @@ Dibujar esas 4 cajas y 4 transiciones hace imposible olvidar el estado `Reaprend
 
 <Pregunta
   opciones={[
-    'Diagrama de clases, porque define entidades, atributos y relaciones estáticas.',
-    'Diagrama de secuencia, porque solo mide tiempos de CPU.',
-    'Diagrama de casos de uso, porque especifica los tipos de TypeScript.',
+    "Diagrama de casos de uso, porque especifica los tipos de TypeScript.",
+    "Diagrama de secuencia, porque solo mide tiempos de CPU.",
+    "Diagrama de clases, porque define entidades, atributos y relaciones estáticas.",
   ]}
-  correcta={0}
+  correcta={2}
   explicacion={[
-    'Correcto: el diagrama de clases se corresponde directamente con esquemas de datos como los de src/lib/esquemas.ts.',
-    'El diagrama de secuencia modela el orden de mensajes, no la estructura estática de campos.',
-    'Casos de uso describe objetivos de actores a alto nivel, no tipos de datos.',
+    "Casos de uso describe objetivos de actores a alto nivel, no tipos de datos.",
+    "El diagrama de secuencia modela el orden de mensajes, no la estructura estática de campos.",
+    "Correcto: el diagrama de clases se corresponde directamente con esquemas de datos como los de src/lib/esquemas.ts.",
   ]}
 >
   Si quieres visualizar los campos de `leccionMateria`, `recurso` y `noticia` de `src/lib/esquemas.ts` y cómo se relacionan entre sí, ¿qué diagrama UML es el más adecuado?

@@ -105,27 +105,43 @@ Cada incremento compila, pasa la CI y aporta valor comprobable sin romper las le
   nivel="basico"
   titulo="Identifica falso ágil"
   pista="Revisa qué prácticas de ingeniería (pruebas, revisión, documentación breve, incrementos) faltan en la descripción."
-  solucion="No es ágil: le faltan criterios de aceptación, pruebas automatizadas, revisión de código y una arquitectura mínima. Sin esa red de seguridad, cada cambio rápido rompe funciones anteriores y aumenta la deuda técnica."
 >
   Un equipo dice ser "100 % ágil" porque no escribe ningún documento, no tiene pruebas automáticas y sube cambios directo a producción cada tarde. ¿Por qué esta práctica contradice a la ingeniería de software ágil?
+  <div slot="solucion">
+
+- No es ágil: le faltan criterios de aceptación, pruebas automatizadas, revisión de código y una arquitectura mínima.
+- Sin esa red de seguridad, cada cambio rápido rompe funciones anteriores y aumenta la deuda técnica.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="intermedio"
   titulo="Justifica el modelo para dos proyectos opuestos"
   pista="Compara el riesgo de seguridad/regulación y la estabilidad de requisitos en cada dominio."
-  solucion="a) Software de control de frenos ABS: enfoque planificado/cascada o modelo en V con trazabilidad estricta y verificación formal, porque un fallo pone en riesgo vidas y los requisitos están regulados por normas automotrices (ISO 26262). b) App móvil para dividir gastos entre amigos: enfoque ágil e incremental, porque las necesidades reales surgen al probar el flujo con usuarios."
 >
   Elige y justifica el modelo de proceso más adecuado para: a) el firmware de frenos ABS de un automóvil, y b) una app móvil nueva para dividir gastos de viajes entre amigos.
+  <div slot="solucion">
+
+- **a)** Software de control de frenos ABS: enfoque planificado/cascada o modelo en V con trazabilidad estricta y verificación formal, porque un fallo pone en riesgo vidas y los requisitos están regulados por normas automotrices (ISO 26262).
+- **b)** App móvil para dividir gastos entre amigos: enfoque ágil e incremental, porque las necesidades reales surgen al probar el flujo con usuarios.
+
+  </div>
 </Ejercicio>
 
 <Ejercicio
   nivel="reto"
   titulo="Divide una épica en 3 incrementos con valor independiente"
   pista="Piensa en el corte vertical más pequeño que ya funcione y pueda probarse en CI antes de pasar al siguiente."
-  solucion="Incremento 1: componente de glosario estático leyendo un JSON validado con Zod + prueba unitaria de búsqueda/filtrado. Incremento 2: página /glosario con filtro por materia, navegación con teclado y prueba de accesibilidad. Incremento 3: enlaces automáticos desde las lecciones hacia el término correspondiente y soporte offline en la PWA."
 >
   Imagina que el dueño del producto pide: "Quiero un glosario interactivo con búsqueda, filtro por materia y enlaces desde cada lección". Propón 3 incrementos ordenados donde cada uno quede desplegable y verificable por sí mismo.
+  <div slot="solucion">
+
+- Incremento 1: componente de glosario estático leyendo un JSON validado con Zod + prueba unitaria de búsqueda/filtrado.
+- Incremento 2: página /glosario con filtro por materia, navegación con teclado y prueba de accesibilidad.
+- Incremento 3: enlaces automáticos desde las lecciones hacia el término correspondiente y soporte offline en la PWA.
+
+  </div>
 </Ejercicio>
 
 ## Práctica guiada (25 minutos)
@@ -228,15 +244,15 @@ Cada incremento compila, pasa la CI y aporta valor comprobable sin romper las le
 
 <Pregunta
   opciones={[
-    'Un prototipo rápido de app de recetas con usuarios que aún están descubriendo qué funciones necesitan.',
-    'El software de control de un dispositivo médico regulado cuyos requisitos legales están congelados antes de fabricar.',
-    'Un sitio personal de estudio cuyo temario cambia cada cuatrimestre.',
+    "Un prototipo rápido de app de recetas con usuarios que aún están descubriendo qué funciones necesitan.",
+    "Un sitio personal de estudio cuyo temario cambia cada cuatrimestre.",
+    "El software de control de un dispositivo médico regulado cuyos requisitos legales están congelados antes de fabricar.",
   ]}
-  correcta={1}
+  correcta={2}
   explicacion={[
-    'Un prototipo exploratorio se beneficia de iteraciones ágiles rápidas.',
-    'Correcto: cuando los requisitos son estables, críticos para la seguridad y exigen trazabilidad formal por fases, un modelo secuencial/V tiene sentido.',
-    'Un temario cambiante requiere adaptación incremental.',
+    "Un prototipo exploratorio se beneficia de iteraciones ágiles rápidas.",
+    "Un temario cambiante requiere adaptación incremental.",
+    "Correcto: cuando los requisitos son estables, críticos para la seguridad y exigen trazabilidad formal por fases, un modelo secuencial/V tiene sentido.",
   ]}
 >
   ¿En cuál de estos escenarios tiene más sentido un modelo secuencial estricto (cascada o modelo en V)?
@@ -244,15 +260,15 @@ Cada incremento compila, pasa la CI y aporta valor comprobable sin romper las le
 
 <Pregunta
   opciones={[
-    'La fase de mantenimiento y evolución (corregir defectos, adaptar requisitos y actualizar dependencias).',
-    'La creación inicial del repositorio vacío.',
-    'La elección del nombre del dominio web.',
+    "La creación inicial del repositorio vacío.",
+    "La fase de mantenimiento y evolución (corregir defectos, adaptar requisitos y actualizar dependencias).",
+    "La elección del nombre del dominio web.",
   ]}
-  correcta={0}
+  correcta={1}
   explicacion={[
-    'Correcto: en sistemas reales, mantener y evolucionar el software absorbe la mayor parte de su ciclo de vida y presupuesto.',
-    'Crear el repositorio toma minutos.',
-    'Elegir un dominio es una decisión puntual administrativa.',
+    "Crear el repositorio toma minutos.",
+    "Correcto: en sistemas reales, mantener y evolucionar el software absorbe la mayor parte de su ciclo de vida y presupuesto.",
+    "Elegir un dominio es una decisión puntual administrativa.",
   ]}
 >
   En un producto de software exitoso que vive varios años, ¿qué etapa suele consumir la mayor proporción del esfuerzo total?
