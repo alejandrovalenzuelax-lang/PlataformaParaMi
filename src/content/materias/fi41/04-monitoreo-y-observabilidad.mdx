@@ -2,7 +2,7 @@
 titulo: "Monitoreo y observabilidad: métricas, registros y alertas"
 materia: FI41
 orden: 4
-duracion_min: 20
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -31,6 +31,112 @@ Operar redes y servidores sin monitoreo es manejar de noche sin faros. La **obse
 - **Saturación** (disco al 85 %, cola de CPU llena, pool de conexiones agotado).
 
 Una alerta solo debe despertar a alguien cuando requiere **acción humana inmediata**; las alertas ruidosas que nadie atiende generan fatiga y hacen ignorar incidentes reales.
+
+## Conexión con la unidad anterior y cuándo NO crear una alerta que despierte al equipo
+
+En la **unidad 3** desplegaste VMs, contenedores y almacenamiento compartido. Aquí diseñas la **observabilidad** que vigila esas cuatro señales doradas sin ahogar al equipo en falsas alarmas.
+
+**Cuándo NO enviar una alerta crítica de madrugada:** si el síntoma no afecta al usuario ni requiere acción inmediata (por ejemplo, un pico de CPU de `82 %` que duró `10 segundos` y bajó solo, o un disco al `70 %` que tardará `3 meses` en llenarse). Registra esos eventos en un tablero para revisión en horario laboral y reserva las alertas urgentes para impacto real o riesgo inminente.
+
+## Ejemplo 1 · Presupuesto de errores (*Error Budget*) con SLO de `99.9 %`
+
+Un servicio educativo fija un **Objetivo de Nivel de Servicio (SLO)** de `99.9 %` de peticiones exitosas (sin errores `5xx`) sobre `1,000,000` peticiones mensuales:
+1. **Peticiones exitosas exigidas:** `1,000,000 × 0.999 = 999,000`.
+2. **Presupuesto de errores mensual (*error budget*):** `1,000,000 × 0.001 = 1,000` respuestas `5xx` toleradas en 30 días.
+3. Si tras un despliegue el servicio produce `300` errores `5xx` en una sola hora (`30 %` de todo el presupuesto del mes), se dispara una alerta de **tasa de consumo (*burn rate*)** y se revierte el despliegue de inmediato.
+
+## Ejemplo 2 · Correlacionar los tres pilares ante un incidente real
+
+A las 10:15 a. m. suena una alerta porque la **métrica** de latencia `p95` en `POST /api/prestamos` saltó de `45 ms` a `3,200 ms`:
+1. **Métricas** señalan el síntoma (`p95 = 3,200 ms` y saturación del *pool* de conexiones SQL al `100 %`).
+2. **Trazas** muestran que de los `3,200 ms`, `3,150 ms` se gastaron esperando una consulta SQL específica sin índice.
+3. **Logs** filtrados por `requestId` muestran el parámetro exacto y confirman que ningún dato se corrompió. Sin cualquiera de los tres pilares, diagnosticarlo tomaría horas.
+
+## Errores comunes en monitoreo y observabilidad
+
+- **Vigilar solo CPU y olvidar disco lleno y certificados por vencer:** un disco al `100 %` detiene bases de datos y logs de golpe, y un certificado vencido tumba todo el sitio aunque la CPU esté al `2 %`.
+- **No probar las alertas (alertas mudas):** un webhook de notificaciones mal configurado falla en silencio hasta el día del incidente real; haz una prueba periódica controlada.
+- **Guardar logs solo en formato texto libre sin campos clave:** buscar entre millones de líneas sin JSON estructurado ni `requestId` es lentísimo bajo presión.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Relacionar cuatro síntomas con las cuatro señales doradas"
+  pista="Latencia = tiempo de respuesta; Tráfico = volumen; Errores = fallos 5xx/timeouts; Saturación = recurso al límite."
+>
+  Asigna la señal dorada correspondiente a cada indicador:
+  1. `p99` de `/api/libros` sube de `80 ms` a `1,800 ms`.
+  2. El porcentaje de respuestas `502/503` pasa de `0.05 %` a `4.2 %`.
+  3. El volumen de disco `/var/lib/postgresql` alcanza el `92 %`.
+  4. Las peticiones entrantes pasan de `40 req/s` a `320 req/s`.
+
+<div slot="solucion">
+
+1. **Latencia.**
+2. **Errores.**
+3. **Saturación.**
+4. **Tráfico.**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el presupuesto de errores de un SLO mensual"
+  pista="Multiplica el volumen total de peticiones por (1 - SLO)."
+>
+  Tu API atiende `2,500,000` peticiones al mes con un SLO de `99.95 %` de éxito. ¿Cuántas respuestas fallidas (`5xx`) conforman tu presupuesto mensual de errores? Si en el día 4 ya llevas `1,000` errores `5xx`, ¿qué porcentaje del presupuesto del mes consumiste?
+
+<div slot="solucion">
+
+1. Presupuesto mensual: `2,500,000 × (1 − 0.9995) = 2,500,000 × 0.0005 = 1,250` errores `5xx`.
+2. Consumido en el día 4: `1,000 / 1,250 = 80.0 %` del presupuesto mensual → exige congelar cambios nuevos y estabilizar el servicio de inmediato.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Rediseñar una alerta ruidosa en una alerta accionable"
+  pista="Cambia un umbral instantáneo de causa interna (CPU) por una condición sostenida de impacto o saturación inminente."
+>
+  El equipo recibe 40 alertas diarias de *«CPU > 70 % durante 5 segundos»* y ya nadie les hace caso. Propón dos alertas accionables que reemplacen esa regla ruidosa sin perder visibilidad de fallas reales.
+
+<div slot="solucion">
+
+1. **Alerta de síntoma de usuario:** `Tasa de errores 5xx > 1 %` o `latencia p95 > 1,000 ms` sostenida durante `5 minutos` consecutivos.
+2. **Alerta de saturación predictiva:** `Espacio en disco > 85 %` o `pool de conexiones > 90 %` sostenido durante `10 minutos` (con enlace al *runbook* de acción).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Redactar una guía rápida de respuesta (runbook) de 4 pasos"
+  pista="Un runbook indica qué comprobar, cómo mitigar en minutos, dónde ver logs y cómo confirmar la recuperación."
+>
+  Escribe un *runbook* breve de 4 pasos para la alerta *«Disco de base de datos > 85 %»* en un servidor Linux de producción.
+
+<div slot="solucion">
+
+1. **Verificar qué ocupa espacio:** correr `df -h` y `du -sh /var/log/*` para distinguir crecimiento real de datos frente a logs sin rotar.
+2. **Mitigar sin perder evidencia:** rotar/comprimir logs viejos o mover respaldos temporales ya copiados a almacenamiento de objetos.
+3. **Verificar salud del motor:** comprobar `/listo` (`SELECT 1`) y que las escrituras continúan sin errores.
+4. **Corregir causa raíz:** configurar `logrotate` automático y política de retención o ampliar el volumen de bloques planificadamente.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Calcula en un archivo local `slo_ejemplo.md` el presupuesto de errores de una API con `500,000` peticiones/mes para tres niveles de SLO: `99 %`, `99.9 %` y `99.95 %`.
+2. Define 4 paneles mínimos (uno por cada señal dorada) y 2 alertas accionables con su *runbook* de 3 pasos.
+3. **Cómo comprobar tu resultado:** los presupuestos deben ser exactamente `5,000`, `500` y `250` errores/mes respectivamente.
+
+## Conexión con la siguiente lección
+
+Ya detectas y diagnosticas incidentes en minutos. En la **unidad 5 (Continuidad, respaldos y alta disponibilidad)** cerrarás FI41 calculando disponibilidad en serie y en paralelo (`99.9 %` vs. `99.99 %`), RPO/RTO y recuperación ante desastres 3-2-1.
 
 <Video youtube="3QhU9jd03a0" inicio="6:00" fin="10:30" titulo="Operación y confiabilidad en redes" canal="CrashCourse (inglés)" />
 
@@ -98,6 +204,54 @@ Una alerta solo debe despertar a alguien cuando requiere **acción humana inmedi
   ]}
 >
   ¿Por qué se centralizan los registros (logs) fuera del servidor que los genera?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "50,000 errores 5xx permitidos al mes porque 0.1 % de un millón son cincuenta mil",
+    "Ningún error en absoluto porque 99.9 % equivale a cero fallos en el año",
+    "1,000 errores 5xx permitidos al mes (0.001 × 1,000,000)",
+  ]}
+  correcta={2}
+  explicacion={[
+    "50,000 errores sobre un millón sería 5 % (SLO de 95 %), no 0.1 %.",
+    "Cero fallos sería 100 %, no 99.9 %.",
+    "Correcto: el presupuesto de errores (1 − SLO) cuantifica exactamente cuántos fallos caben antes de frenar cambios.",
+  ]}
+>
+  Con un SLO de `99.9 %` sobre `1,000,000` de peticiones mensuales, ¿cuál es tu presupuesto de errores (*error budget*)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un archivo que desactiva el firewall durante un incidente para acceder más rápido",
+    "Un script que borra los registros antiguos antes de investigar el problema",
+    "Una guía operativa paso a paso que indica cómo diagnosticar y mitigar una alerta específica",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Nunca debe desactivarse el firewall como respuesta a una alerta.",
+    "Borrar registros destruye la evidencia necesaria para encontrar la causa raíz.",
+    "Correcto: vincular cada alerta a un runbook claro reduce el tiempo medio de recuperación (MTTR).",
+  ]}
+>
+  ¿Qué es un ***runbook*** asociado a una alerta de monitoreo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Métricas indican el síntoma (latencia alta), trazas señalan el paso lento y logs aportan el contexto exacto del fallo",
+    "Métricas, trazas y logs guardan exactamente los mismos datos por triplicado",
+    "Trazas reemplazan por completo a las métricas y permiten eliminar todos los tableros",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: cada pilar responde una pregunta distinta (qué pasa, dónde ocurre y por qué falló).",
+    "Son complementarios con distinto nivel de detalle y costo de almacenamiento.",
+    "Las métricas siguen siendo la forma más barata y rápida de graficar tendencias y disparar alertas.",
+  ]}
+>
+  ¿Cómo se complementan métricas, trazas y registros durante el diagnóstico de un incidente?
 </Pregunta>
 
 <Tarjetas items={[

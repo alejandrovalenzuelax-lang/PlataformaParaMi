@@ -2,7 +2,7 @@
 titulo: "Errores comunes en criptografía aplicada"
 materia: FP36
 orden: 6
-duracion_min: 15
+duracion_min: 45
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -26,6 +26,125 @@ En el mundo real casi nadie "rompe AES-256" matemáticamente. Lo que se rompe un
 2. **Usar `Math.random()` para seguridad:** los generadores pseudoaleatorios comunes son predecibles. Para tokens, sales y nonces usa siempre el **CSPRNG** del sistema (`crypto.getRandomValues`, `node:crypto.randomBytes`, `secrets` en Python).
 3. **Subir llaves al repositorio Git:** una vez que una llave entra al historial de Git, aunque borres el archivo en el siguiente commit, sigue en el historial y debe **revocarse y rotarse**.
 4. **Olvidar la rotación y separación de llaves:** una misma llave no debería firmar sesiones, cifrar respaldos y autenticar webhooks a la vez.
+
+## Conexión con las unidades anteriores y regla de oro de FP36
+
+En las unidades 1 a 5 viste los pilares de la criptografía moderna (`AES-256-GCM`, `SHA-256`/`HMAC`, `Argon2id`/`scrypt`, `X25519`/`RSA-OAEP`, `Ed25519`/TLS 1.3). Esta última unidad resume por qué fallan los sistemas reales: casi nunca por un avance matemático contra AES, sino por **errores humanos de implementación**.
+
+**Regla de oro — cuándo NO escribir criptografía propia:** **nunca**. Usa siempre bibliotecas auditadas (`node:crypto`, Web Crypto `crypto.subtle`, `libsodium`, `cryptography` en Python) con sus parámetros recomendados por defecto.
+
+## Ejemplo 1 · Generación insegura (`Math.random`) vs. CSPRNG (`crypto.randomBytes`)
+
+- **Mal (predecible):**
+  ```javascript
+  const tokenMalo = Math.random().toString(36).slice(2); // NO usar para seguridad
+  ```
+  El estado interno de `Math.random()` (xorshift128+) puede reconstruirse tras observar unas pocas salidas consecutivas.
+- **Bien (CSPRNG del sistema operativo):**
+  ```javascript
+  import crypto from "node:crypto";
+  const tokenSeguro = crypto.randomBytes(32).toString("base64url"); // 256 bits de entropía
+  ```
+  En el navegador (Web Crypto), el equivalente estándar es `crypto.getRandomValues(new Uint8Array(32))`.
+
+## Ejemplo 2 · Plan de respuesta cuando una llave se filtra en Git
+
+Si `gitleaks` o una revisión detecta que subiste una llave en un commit:
+1. **Revoca y rota la llave inmediatamente** en el proveedor (asume que ya fue copiada por bots en segundos).
+2. **Carga la nueva llave solo por variables de entorno** o gestor de secretos, jamás en el código.
+3. **Revisa registros de acceso** para comprobar si se usó la llave filtrada antes de revocarla.
+4. **Habilita prevención automática** (como Gitleaks en CI y `.gitignore` cubriendo `.env*`).
+
+## Errores comunes adicionales en criptografía aplicada
+
+- **Reutilizar la misma llave para dos algoritmos o propósitos distintos:** si una fuga expone la llave de webhooks, no debería comprometer también las sesiones ni los respaldos cifrados.
+- **No planear la rotación de llaves (`kid` / versión de llave):** guarda un identificador de versión junto a cada dato cifrado (`v1:...`) para poder rotar a `v2` sin romper los datos antiguos.
+- **Confiar en algoritmos heredados (`MD5`, `SHA-1`, `DES`, `RC4`, `ECB`):** elimínalos al auditar cualquier proyecto.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar cuatro antipatrones criptográficos en una revisión de código"
+  pista="Revisa algoritmo, aleatoriedad, secreto en código y confusión entre codificación y cifrado."
+>
+  Señala el fallo en cada línea y escribe la alternativa segura:
+  1. `const token = Date.now().toString(16);`
+  2. `const secretoCifrado = btoa(tarjeta);`
+  3. `const hashPass = crypto.createHash("md5").update(pass).digest("hex");`
+  4. `const API_KEY = "sk_demo_12345";`
+
+<div slot="solucion">
+
+1. **`Date.now()`:** trivial de adivinar → usar `crypto.randomBytes(32).toString("base64url")`.
+2. **`btoa` (Base64):** no cifra nada (y nunca guardes tarjetas) → usar pasarela certificada o `AES-256-GCM` para datos propios.
+3. **`MD5` para contraseñas:** roto y veloz → usar `Argon2id` o `scrypt` con sal aleatoria única.
+4. **Secreto en código:** mover a variable de entorno / gestor de secretos y rotar la llave.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diseñar separación y versionado de llaves para rotación sin caída"
+  pista="Etiqueta cada registro cifrado con `v1` o `v2` para descifrar con la llave correspondiente y re-cifrar gradualmente."
+>
+  Tu sistema cifra documentos con una sola llave `KEY_V1` y necesitas rotarla a `KEY_V2` sin dejar ilegibles los 50,000 documentos ya guardados. Describe cómo hacerlo sin interrumpir el servicio.
+
+<div slot="solucion">
+
+1. Guardar cada registro con prefijo de versión (`v1:<nonce>:<cifrado>:<tag>`).
+2. Al introducir `KEY_V2`, todo documento nuevo se cifra con `v2`, mientras el lector acepta tanto `v1` como `v2`.
+3. Un proceso en segundo plano re-cifra los registros `v1` a `v2` y, una vez que quedan `0` registros en `v1`, se retira `KEY_V1`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comparar entropía de un PIN de 4 dígitos frente a un token de 256 bits"
+  pista="4 dígitos = 10^4 = 10,000 combinaciones; 256 bits = 2^256 combinaciones."
+>
+  Un enlace de restablecimiento de contraseña usa un código de `4` dígitos (`0000`–`9999`) sin límite de intentos. Explica por qué es trivial de romper y por qué un token de `32 bytes` (`256 bits`) generado con CSPRNG elimina la fuerza bruta por completo.
+
+<div slot="solucion">
+
+1. Un código de `4` dígitos solo tiene `10,000` combinaciones: un script sin *rate limiting* las prueba todas en segundos.
+2. Un token de `32 bytes` (`256 bits`) tiene `2^256 ≈ 1.15 × 10^77` combinaciones posibles, completamente inviable por fuerza bruta (además de expirar en pocos minutos y ser de un solo uso).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Generar tokens seguros con Web Crypto y Node.js"
+  pista="Usa crypto.randomBytes(32).toString('base64url') en Node y verifica que 5 llamadas seguidas producen 5 valores distintos."
+>
+  Escribe una función `generarTokenSeguro()` en Node.js que devuelva `256 bits` en formato `base64url` (seguro para URLs) y comprueba que un `Set` de `1,000` tokens generados tiene exactamente `1,000` elementos únicos.
+
+<div slot="solucion">
+
+```javascript
+import crypto from "node:crypto";
+
+const generarTokenSeguro = () => crypto.randomBytes(32).toString("base64url");
+const tokens = new Set(Array.from({ length: 1000 }, generarTokenSeguro));
+console.log("Únicos:", tokens.size, "Longitud:", [...tokens][0].length);
+// Únicos: 1000, Longitud: 43 caracteres base64url (256 bits)
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Crea `auditoria_cripto.mjs` ejecutando `generarTokenSeguro()` del ejercicio reto y revisa el historial de cualquier proyecto propio para verificar que `.gitignore` excluya `.env` y `.env.*`.
+2. Redacta una lista de 5 reglas rápidas de criptografía aplicada para tu equipo (AEAD, CSPRNG, Argon2id/scrypt, secretos fuera de Git y separación de llaves).
+3. **Cómo comprobar tu resultado:** `tokens.size` debe ser `1000`, cada token debe tener `43` caracteres `base64url` y ningún archivo `.env` debe aparecer en `git status`.
+
+## Cierre de FP36
+
+Completaste el recorrido de criptografía aplicada: del principio de Kerckhoffs a AES-GCM, hashes/HMAC/Argon2id, intercambio asimétrico, firmas/TLS 1.3 y prevención de errores de implementación. En **FP37 (Desarrollo backend)** integrarás estas primitivas dentro de una API real que crece unidad tras unidad.
 
 <Video youtube="8ZtInClXe1Q" inicio="7:00" fin="10:00" titulo="How NOT to Store Passwords! - Computerphile" canal="Computerphile (inglés)" />
 
@@ -77,6 +196,70 @@ En el mundo real casi nadie "rompe AES-256" matemáticamente. Lo que se rompe un
   ]}
 >
   ¿Cuál es la naturaleza real de Base64?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Etiquetar cada dato cifrado con la versión de llave (v1, v2) para descifrar ambas durante la transición",
+    "Borrar todos los registros antiguos de la base de datos cada vez que cambias la llave",
+    "Usar la misma llave para siempre para evitar migrar datos antiguos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el versionado de llaves permite rotar sin caída y re-cifrar gradualmente en segundo plano.",
+    "Borrar datos de producción por una rotación de llave es inaceptable.",
+    "No poder rotar llaves impide recuperarse de un compromiso o cumplir políticas de seguridad.",
+  ]}
+>
+  ¿Cómo se rota una llave de cifrado de base de datos sin dejar ilegibles los registros anteriores?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar una única llave maestra para sesiones, respaldos y webhooks para simplificar el .env",
+    "Escribir un algoritmo propio con XOR y desplazamientos para evitar dependencias externas",
+    "Usar llaves independientes por propósito y apoyarse siempre en bibliotecas estándar auditadas",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Compartir una llave entre propósitos amplifica el daño si cualquiera de los servicios se ve comprometido.",
+    "Inventar criptografía propia introduce fallos críticos.",
+    "Correcto: separar llaves limita el radio de daño y usar bibliotecas estándar evita bugs de implementación.",
+  ]}
+>
+  ¿Qué combinación resume las mejores prácticas de gestión de llaves y bibliotecas en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "crypto.randomBytes(32) en Node.js o crypto.getRandomValues() en Web Crypto",
+    "Math.random() multiplicado por Date.now() porque combina dos fuentes",
+    "Un contador autoincremental de la base de datos convertido a hexadecimal",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: ambos recurren al CSPRNG del sistema operativo con entropía criptográfica.",
+    "Combinar dos fuentes predecibles sigue siendo predecible y no es criptográficamente seguro.",
+    "Un contador secuencial permite enumerar todos los tokens activos.",
+  ]}
+>
+  ¿Qué fuente de aleatoriedad es segura para generar tokens de sesión o restablecimiento de contraseña?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque una vez que un secreto entra a Git, borrarlo en un commit nuevo no lo elimina del historial anterior",
+    "Porque Git cifra automáticamente todos los commits viejos con AES-256",
+    "Porque los proveedores de nube revocan las llaves de forma instantánea al hacer git add",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: el historial conserva la llave expuesta; la única respuesta segura es revocarla y rotarla.",
+    "Git no cifra secretos ni oculta commits antiguos.",
+    "La responsabilidad de revocar y rotar un secreto filtrado recae en el equipo desarrollador.",
+  ]}
+>
+  ¿Por qué hacer un nuevo commit borrando una API key filtrada NO basta para remediar el incidente?
 </Pregunta>
 
 <Tarjetas items={[

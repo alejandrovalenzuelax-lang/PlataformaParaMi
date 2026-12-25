@@ -2,7 +2,7 @@
 titulo: "Criptografía simétrica: AES y modos de operación"
 materia: FP36
 orden: 2
-duracion_min: 20
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -34,6 +34,131 @@ Un cifrado de bloque por sí solo cifra 16 bytes. Para mensajes más largos se n
 1. **ECB (Electronic Codebook):** cifra bloques iguales con la misma salida. Si cifras una imagen con zonas uniformes, su silueta sigue siendo visible. Nunca lo uses.
 2. **CBC (Cipher Block Chaining):** encadena cada bloque con el anterior usando un IV aleatorio, pero no incluye autenticación automática (vulnerable a *padding oracle* si se implementa sin MAC).
 3. **AES-GCM y ChaCha20-Poly1305 (AEAD):** ofrecen **confidencialidad + integridad + autenticidad** en una sola operación usando un *nonce* único por mensaje.
+
+## Conexión con la unidad anterior y por qué AEAD es el estándar
+
+En la **unidad 1** viste por qué los cifrados clásicos caen ante análisis de frecuencias. Aquí pasas a **criptografía simétrica moderna** usando exclusivamente bibliotecas auditadas (`node:crypto` o Web Crypto `crypto.subtle`).
+
+**Cuándo NO usar criptografía simétrica sola:** si necesitas intercambiar una llave por primera vez con alguien a través de internet sin haber compartido un secreto previo (ese problema lo resuelve Diffie-Hellman / criptografía asimétrica en la unidad 4), o si necesitas **firmas digitales** que cualquiera pueda verificar sin conocer tu secreto (unidad 5).
+
+## Ejemplo 1 · Por qué repetir un *nonce* en cifrado de flujo / GCM es catastrófico (juguete con XOR)
+
+*(Demostración didáctica con bytes chicos, nunca para cifrar a mano).* En un cifrado de flujo (o CTR/GCM), el texto cifrado es `C = M XOR K`, donde `K` es el flujo generado por `(llave, nonce)`. Si reutilizas el **mismo `nonce`** para cifrar dos mensajes `M1` y `M2`:
+1. `C1 = M1 XOR K` y `C2 = M2 XOR K`.
+2. Un atacante calcula `C1 XOR C2 = (M1 XOR K) XOR (M2 XOR K) = M1 XOR M2`.
+3. La clave `K` **se cancela por completo** (`K XOR K = 0`) y el atacante obtiene la combinación directa de ambos mensajes en claro (y en GCM además puede falsificar etiquetas de autenticación). Por eso cada cifrado exige un `nonce` aleatorio nuevo de `12 bytes` (`96 bits`).
+
+## Ejemplo 2 · Cifrado y descifrado real con `AES-256-GCM` en `node:crypto`
+
+```javascript
+import crypto from "node:crypto";
+
+const llave = crypto.randomBytes(32); // 256 bits
+const nonce = crypto.randomBytes(12); // 96 bits únicos por mensaje
+
+const cifrador = crypto.createCipheriv("aes-256-gcm", llave, nonce);
+const cifrado = Buffer.concat([cifrador.update("dato confidencial", "utf8"), cifrador.final()]);
+const etiqueta = cifrador.getAuthTag(); // 16 bytes de integridad y autenticidad
+
+// Descifrado: exige la misma llave, el mismo nonce y la etiqueta íntegra
+const descifrador = crypto.createDecipheriv("aes-256-gcm", llave, nonce);
+descifrador.setAuthTag(etiqueta);
+const claro = Buffer.concat([descifrador.update(cifrado), descifrador.final()]).toString("utf8");
+```
+
+Si alguien altera **un solo bit** de `cifrado` o de `etiqueta`, `descifrador.final()` lanza una excepción y rechaza el mensaje antes de que tu app use datos manipulados.
+
+## Errores comunes en criptografía simétrica
+
+- **Usar AES-CBC sin autenticación (MAC):** aunque el mensaje viaje cifrado, un atacante puede alterar bits del bloque cifrado o explotar respuestas de error de relleno (*padding oracle*). Usa siempre AEAD (`AES-256-GCM` o `ChaCha20-Poly1305`).
+- **Usar un `nonce` fijo (`Buffer.alloc(12, 0)`):** destruye toda la seguridad de GCM al segundo mensaje cifrado con la misma llave.
+- **Derivar una llave AES pasando una contraseña directamente como texto:** las contraseñas humanas tienen baja entropía; si necesitas derivar una llave desde contraseña, usa una KDF fuerte (`Argon2id` o `scrypt`, unidad 3).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar las piezas que viajan junto al texto cifrado en AES-GCM"
+  pista="Recuerda qué debe mantenerse secreto (llave) y qué puede viajar en claro junto al paquete (nonce y etiqueta)."
+>
+  Al guardar un archivo cifrado con `AES-256-GCM`, tienes cuatro elementos: `llave`, `nonce` (12 bytes), `cifrado` y `etiqueta` (16 bytes). ¿Cuáles tres se guardan juntos en el archivo y cuál debe vivir aparte en un gestor de secretos?
+
+<div slot="solucion">
+
+1. Se guardan juntos en el paquete cifrado: **`nonce` + `cifrado` + `etiqueta`** (el nonce y la etiqueta no son secretos).
+2. Vive aparte en un gestor de secretos o variable segura: la **`llave`** de 256 bits.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comprobar la cancelación de clave al reutilizar un nonce"
+  pista="Aplica XOR bit a bit: (a XOR k) XOR (b XOR k) = a XOR b."
+>
+  *(Ejemplo didáctico de juguete).* Con 1 byte de flujo `K = 10110010`, cifra `M1 = 01000001` y `M2 = 01000010` mediante XOR, y demuestra que `C1 XOR C2` es idéntico a `M1 XOR M2` sin conocer `K`.
+
+<div slot="solucion">
+
+1. `C1 = 01000001 XOR 10110010 = 11110011`.
+2. `C2 = 01000010 XOR 10110010 = 11110000`.
+3. `C1 XOR C2 = 11110011 XOR 11110000 = 00000011`.
+4. `M1 XOR M2 = 01000001 XOR 01000010 = 00000011` → idénticos; la clave `K` desapareció por completo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir entre AES-GCM y ChaCha20-Poly1305"
+  pista="Ambos son AEAD seguros; la diferencia práctica está en si el hardware tiene aceleración AES-NI."
+>
+  ¿Por qué muchos teléfonos móviles económicos y conexiones TLS modernas ofrecen `ChaCha20-Poly1305` además de `AES-256-GCM`?
+
+<div slot="solucion">
+
+1. `AES-GCM` es rapidísimo en servidores con instrucciones de CPU dedicadas (**AES-NI**), pero más lento en procesadores modestos sin aceleración AES.
+2. `ChaCha20-Poly1305` ofrece el mismo nivel de seguridad AEAD con excelente rendimiento y resistencia a ataques de tiempo en software puro.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Comprobar la detección de alteración de 1 bit en AES-256-GCM"
+  pista="Usa el código del Ejemplo 2 en Node.js, voltea un bit con `cifrado[0] ^= 1` e intenta descifrar."
+>
+  Modifica el código del Ejemplo 2 para alterar un solo bit de `cifrado` antes de descifrar y captura el error en un bloque `try/catch`, confirmando que `AES-256-GCM` rechaza datos manipulados.
+
+<div slot="solucion">
+
+```javascript
+const alterado = Buffer.from(cifrado);
+alterado[0] ^= 1; // cambia 1 solo bit
+try {
+  const d = crypto.createDecipheriv("aes-256-gcm", llave, nonce);
+  d.setAuthTag(etiqueta);
+  d.update(alterado);
+  d.final();
+} catch (err) {
+  console.log("Manipulación detectada:", err.message);
+}
+```
+
+`final()` lanza `Unsupported state or unable to authenticate data`, impidiendo entregar texto corrupto o manipulado.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `aes_gcm_demo.mjs` en Node.js con el Ejemplo 2 y el ejercicio reto.
+2. Ejecuta dos cifrados del mismo texto `"hola"` con la misma llave y dos `nonce` aleatorios distintos, imprimiendo ambos resultados en hexadecimal.
+3. **Cómo comprobar tu resultado:** ambos textos cifrados deben ser completamente distintos (seguridad semántica) y al alterar 1 bit el descifrado debe fallar con excepción.
+
+## Conexión con la siguiente lección
+
+Ya sabes cifrar datos con confidencialidad e integridad usando una llave compartida. En la **unidad 3 (Hash, HMAC y contraseñas)** estudiarás huellas irreversibles (`SHA-256`), autenticación de mensajes (`HMAC`) y por qué las contraseñas exigen funciones lentas como `Argon2id`.
 
 <Video youtube="jhXCTbFnK8o" inicio="7:00" fin="10:10" titulo="Cryptography: Crash Course Computer Science #33" canal="CrashCourse (inglés)" />
 
@@ -101,6 +226,54 @@ Un cifrado de bloque por sí solo cifra 16 bytes. Para mensajes más largos se n
   ]}
 >
   ¿Qué configuración simétrica es adecuada para cifrar respaldos en una aplicación moderna?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Lanza una excepción al verificar la etiqueta y rechaza entregar datos manipulados",
+    "Descifra el texto sin avisar cambiando únicamente la letra afectada",
+    "Reemplaza automáticamente la llave secreta por una nueva",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la etiqueta de autenticación AEAD detecta cualquier alteración de un solo bit.",
+    "Justamente eso ocurre en modos sin autenticar (como CTR/CBC solos), no en GCM.",
+    "GCM nunca genera ni reemplaza llaves por sí mismo.",
+  ]}
+>
+  ¿Qué hace `AES-256-GCM` si un atacante modifica un solo bit del texto cifrado en tránsito?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "La llave secreta de 256 bits junto al texto cifrado para facilitar el descifrado",
+    "Un nonce fijo de puros ceros para que todos los archivos tengan el mismo tamaño",
+    "El nonce único y la etiqueta de autenticación junto al texto cifrado, manteniendo la llave aparte",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Guardar la llave junto al texto cifrado equivale a dejar la llave pegada al candado.",
+    "Un nonce fijo destruye la seguridad de GCM al cifrar más de un mensaje.",
+    "Correcto: nonce y etiqueta no son secretos y se necesitan para descifrar y autenticar.",
+  ]}
+>
+  Al almacenar un respaldo cifrado con `AES-256-GCM`, ¿qué se guarda junto al texto cifrado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "AES-CBC solo con IV fijo y sin MAC porque es más corto",
+    "Cifrado XOR casero con una frase fácil de recordar",
+    "AES-256-GCM o ChaCha20-Poly1305 mediante Web Crypto o node:crypto",
+  ]}
+  correcta={2}
+  explicacion={[
+    "CBC sin MAC es vulnerable a manipulación y ataques de padding oracle.",
+    "Nunca se debe inventar criptografía propia con XOR.",
+    "Correcto: los modos AEAD en bibliotecas estándar protegen confidencialidad e integridad.",
+  ]}
+>
+  ¿Qué alternativa cumple las mejores prácticas actuales para cifrado simétrico en software?
 </Pregunta>
 
 <Tarjetas items={[

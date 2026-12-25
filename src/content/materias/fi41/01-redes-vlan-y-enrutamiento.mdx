@@ -2,7 +2,7 @@
 titulo: "Redes empresariales: OSI, subredes, VLANs y enrutamiento"
 materia: FI41
 orden: 1
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -28,6 +28,120 @@ En una red pequeña todo puede vivir en el mismo segmento plano, pero en una org
 - **Subredes (capa 3 / IP):** dividen el espacio de direcciones con prefijos CIDR (`/24`, `/26`) para asignar solo los hosts necesarios.
 - **VLANs (capa 2 / Ethernet):** separan lógicamente el tráfico sobre los mismos switches físicos (por ejemplo, VLAN 10 Administración, VLAN 20 Usuarios, VLAN 30 Servidores).
 - **Enrutamiento:** los enrutadores deciden por qué interfaz enviar cada paquete buscando la coincidencia de **prefijo más largo** (*longest prefix match*) en su tabla de rutas.
+
+## De dónde venimos y cuándo NO dejar una red plana
+
+Esta unidad abre **Taller de centros de datos y redes (FI41)**. En los servicios de FP37 y FP33 tu backend y tu base de datos corren sobre esta infraestructura física y lógica.
+
+**Cuándo NO usar una sola subred `/24` plana:** en cuanto conviven más de un perfil de confianza (por ejemplo, Wi-Fi de invitados, equipos de oficina, servidores de aplicaciones y bases de datos). Sin segmentación en **VLANs + subredes + firewall entre VLANs**, cualquier laptop infectada en la recepción puede alcanzar directamente el puerto `5432` del servidor de base de datos.
+
+## Ejemplo 1 · Subdividir `10.20.0.0/24` en cuatro subredes `/26` paso a paso
+
+Una organización necesita 4 VLANs independientes con al menos `50` equipos cada una sobre `10.20.0.0/24`:
+1. Bits de host en `/26`: `32 − 26 = 6` bits → `2^6 = 64` direcciones totales por subred.
+2. Direcciones útiles de host: `64 − 2 = 62` hosts (se restan la dirección de red y la de broadcast).
+3. Máscara de subred: `255.255.255.192` (`256 − 64 = 192`).
+4. Tabla exacta de las 4 subredes:
+
+| VLAN | Subred CIDR | Red | Rango útil (62 hosts) | Broadcast |
+|---|---|---|---|---|
+| VLAN 10 Admin | `10.20.0.0/26` | `.0` | `.1` – `.62` | `.63` |
+| VLAN 20 Usuarios | `10.20.0.64/26` | `.64` | `.65` – `.126` | `.127` |
+| VLAN 30 Servidores | `10.20.0.128/26` | `.128` | `.129` – `.190` | `.191` |
+| VLAN 40 Invitados | `10.20.0.192/26` | `.192` | `.193` – `.254` | `.255` |
+
+## Ejemplo 2 · Traza de *Longest Prefix Match* en la tabla de rutas
+
+Tu enrutador tiene tres entradas:
+- `10.20.0.128/26` → interfaz `eth2` (VLAN Servidores)
+- `10.20.0.0/16` → interfaz `eth1` (red interna general)
+- `0.0.0.0/0` → interfaz `eth0` (salida a internet)
+
+1. Llega un paquete hacia `10.20.0.140`: coincide con las 3 entradas (`/26`, `/16`, `/0`). Gana **`/26`** (prefijo más largo) → sale por `eth2`.
+2. Llega un paquete hacia `10.20.5.10`: coincide con `/16` y `/0`. Gana **`/16`** → sale por `eth1`.
+3. Llega un paquete hacia `203.0.113.5`: solo coincide con `/0` → sale por `eth0`.
+
+## Errores comunes en redes y subredes
+
+- **Asignar la dirección de red (`.64`) o broadcast (`.127`) a un servidor:** son direcciones reservadas; usarlas rompe la conectividad del host.
+- **Usar la misma VLAN sin listas de control de acceso (ACL) entre subredes:** crear VLANs separadas pero permitir todo el tráfico entre ellas sin reglas de firewall anula el aislamiento de seguridad.
+- **Olvidar configurar el puerto troncal (*trunk 802.1Q*) entre switches:** si dos switches se conectan por un puerto *access* de una sola VLAN, las demás VLANs quedan aisladas en el otro edificio.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular hosts útiles para prefijos /25, /26 y /27"
+  pista="Aplica la fórmula 2^(32 - prefijo) - 2 para cada máscara."
+>
+  Calcula el número total de direcciones y el número de hosts útiles para los prefijos `/25`, `/26` y `/27`.
+
+<div slot="solucion">
+
+1. **`/25`:** `2^7 = 128` totales → `128 − 2 = 126` hosts útiles.
+2. **`/26`:** `2^6 = 64` totales → `64 − 2 = 62` hosts útiles.
+3. **`/27`:** `2^5 = 32` totales → `32 − 2 = 30` hosts útiles.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir el prefijo CIDR mínimo para tres departamentos (VLSM)"
+  pista="Busca la menor potencia de 2 tal que 2^h - 2 >= hosts requeridos."
+>
+  Debes asignar subredes sin desperdiciar direcciones a tres áreas: Área A (`25` hosts), Área B (`55` hosts) y Área C (`10` hosts). Indica el prefijo CIDR más ajustado para cada área.
+
+<div slot="solucion">
+
+1. **Área A (`25` hosts):** `/27` (`30` útiles; `/28` solo da `14`).
+2. **Área B (`55` hosts):** `/26` (`62` útiles; `/27` solo da `30`).
+3. **Área C (`10` hosts):** `/28` (`14` útiles; `/29` solo da `6`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplicar longest prefix match en una tabla con rutas superpuestas"
+  pista="Comprueba primero con qué prefijos coincide la IP destino y luego elige el número de prefijo más alto."
+>
+  Un enrutador tiene: `192.168.0.0/16 → A`, `192.168.10.0/24 → B`, `192.168.10.128/25 → C` y `0.0.0.0/0 → D`. ¿Por qué interfaz envía paquetes destinados a `192.168.10.200`, `192.168.10.50` y `192.168.20.1`?
+
+<div slot="solucion">
+
+1. `192.168.10.200` (`.200` está en `128..255`): coincide con `/16`, `/24`, `/25` y `/0` → gana **`/25` → interfaz `C`**.
+2. `192.168.10.50` (`.50` está en `0..127`): coincide con `/16`, `/24` y `/0` → gana **`/24` → interfaz `B`**.
+3. `192.168.20.1`: coincide con `/16` y `/0` → gana **`/16` → interfaz `A`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una política de aislamiento entre cuatro VLANs"
+  pista="Define qué origen puede hablar con qué destino y en qué puerto exacto (principio de mínimo privilegio en red)."
+>
+  Sobre las 4 VLANs del Ejemplo 1 (Admin, Usuarios, Servidores web/BD e Invitados), redacta 3 reglas claras de firewall entre VLANs que protejan los servidores sin bloquear el trabajo diario.
+
+<div slot="solucion">
+
+1. **Invitados (VLAN 40):** solo salida a internet (`0.0.0.0/0` puertos 80/443/DNS); **bloqueado** todo tráfico hacia VLAN 10, 20 y 30.
+2. **Usuarios (VLAN 20):** permitido TCP `443` hacia servidores web en VLAN 30; **bloqueado** acceso directo a puertos de base de datos (`5432`) y administración (`22`).
+3. **Admin (VLAN 10):** único segmento autorizado para acceder por SSH/gestión a los equipos de VLAN 30 con autenticación fuerte.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa `<CalculadoraSubredes />` arriba con `10.20.0.0/26` y `10.20.0.64/26` para comprobar red, broadcast y rango útil (`62` hosts).
+2. Usa `<SimuladorEnrutamiento />` para probar al menos 3 IPs distintas verificando la regla de prefijo más largo.
+3. **Cómo comprobar tu resultado:** los rangos de la calculadora deben coincidir exactamente con la tabla del Ejemplo 1 (`.1–.62` y `.65–.126`).
+
+## Conexión con la siguiente lección
+
+Ya segmentaste y enrutaste la red lógica. En la **unidad 2 (Centros de datos, energía y Tiers)** pasarás a la capa física: calcularás consumo en kW, eficiencia energética (PUE), capacidad de baterías UPS y redundancia `N+1` / `2N`.
 
 <CalculadoraSubredes client:visible />
 
@@ -99,6 +213,54 @@ En una red pequeña todo puede vivir en el mismo segmento plano, pero en una org
   ]}
 >
   ¿Qué representa la entrada `0.0.0.0/0` en una tabla de rutas IPv4?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "64 hosts útiles porque todas las direcciones de un bloque /26 son asignables a servidores",
+    "30 hosts útiles porque un prefijo /26 solo deja 5 bits libres para hosts",
+    "62 hosts útiles porque 2^6 = 64 direcciones totales menos red y broadcast",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Siempre se descuentan la dirección de red y la dirección de broadcast.",
+    "30 hosts útiles corresponde a un prefijo /27, no a /26.",
+    "Correcto: 32 − 26 = 6 bits de host → 64 − 2 = 62 direcciones asignables.",
+  ]}
+>
+  ¿Cuántas direcciones IPv4 útiles para hosts ofrece una subred con prefijo `/26`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Configurar un enlace troncal (trunk 802.1Q) que etiquete las tramas de múltiples VLANs entre ambos switches",
+    "Asignar la dirección de broadcast como puerta de enlace de todos los servidores",
+    "Eliminar todas las máscaras de subred y usar solo direcciones MAC",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: un enlace trunk 802.1Q transporta múltiples VLANs etiquetadas sobre el mismo cable físico entre switches.",
+    "La dirección de broadcast nunca puede asignarse como gateway ni a ningún host.",
+    "El enrutamiento entre subredes requiere siempre direcciones IP y máscaras.",
+  ]}
+>
+  Cuando dos switches físicos en pisos distintos deben compartir tráfico de las VLANs 10, 20 y 30 por un mismo enlace, ¿qué configuración se requiere?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permitir todo el tráfico de la VLAN de invitados hacia la VLAN de servidores para facilitar pruebas",
+    "Conectar el servidor de base de datos directamente a la VLAN de Wi-Fi público",
+    "Acompañar las VLANs con reglas de firewall que restrinjan qué puertos puede alcanzar cada segmento",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Permitir todo el tráfico entre segmentos anula el propósito de seguridad de las VLANs.",
+    "Una base de datos jamás debe exponerse en una red de invitados.",
+    "Correcto: VLANs + firewall con mínimo privilegio contienen los incidentes dentro de un solo segmento.",
+  ]}
+>
+  ¿Qué complementa a las VLANs para que realmente mejoren la seguridad de la red corporativa?
 </Pregunta>
 
 <Tarjetas items={[

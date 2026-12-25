@@ -2,7 +2,7 @@
 titulo: "Seguridad en APIs: OWASP API Security Top 10"
 materia: FP37
 orden: 5
-duracion_min: 20
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -26,6 +26,143 @@ Una API expone datos estructurados directamente. Los errores más frecuentes del
 2. **API3 · Broken Object Property Level Authorization:** devolver campos sensibles (`hashContrasena`, notas internas) o aceptar campos no permitidos (`rol: "admin"`, `precio: 0`). **Defensa:** proyectar explícitamente solo los campos de salida (DTO) y validar entrada con esquema estricto.
 3. **API4 · Unrestricted Resource Consumption:** permitir pedir `?limite=1000000` o enviar miles de intentos de inicio de sesión por segundo. **Defensa:** *rate limiting*, tope máximo de paginación y límite de tamaño de cuerpo JSON.
 4. **API7 · SSRF (Server-Side Request Forgery):** dejar que el servidor descargue una URL enviada por el usuario sin restringir destinos internos (`127.0.0.1`, metadatos de nube). **Defensa:** lista blanca estricta de dominios o bloquear rangos privados.
+
+## Conexión con la unidad anterior: endurecer «API de Biblioteca Ejemplo A»
+
+En la **unidad 4** agregaste sesiones `HttpOnly` y control de roles/propiedad. Aquí aplicas la lista **OWASP API Security Top 10** a cada ruta de «API de Biblioteca Ejemplo A»: DTOs de salida para no filtrar columnas internas, limitación de peticiones (*rate limiting*) en login y búsquedas, y CORS restrictivo.
+
+**Cuándo NO usar `Access-Control-Allow-Origin: *`:** jamás combines `*` con credenciales o en una API privada; especifica exactamente los orígenes permitidos de tu frontend (por ejemplo, `https://biblioteca-ejemplo.test`). Y recuerda que CORS es una política del navegador —no bloquea a `curl` ni sustituye autenticación/autorización en el servidor.
+
+## Ejemplo 1 · DTO de salida explícito para evitar API3 (exposición de propiedades)
+
+- **Mal:** `res.json(usuario)` donde `usuario` viene directo de `SELECT * FROM usuarios` y arrastra `hash_contrasena`, `notas_internas` y `intentos_fallidos`.
+- **Bien (DTO explícito):**
+```ts
+function aUsuarioPublico(u: UsuarioDB) {
+  return { id: u.id, nombre: u.nombre, rol: u.rol };
+}
+res.json(aUsuarioPublico(usuario));
+```
+Aunque mañana agregues una columna sensible nueva a la tabla `usuarios`, el DTO explícito impide que se filtre por accidente en el JSON.
+
+## Ejemplo 2 · Limitación de peticiones (*rate limiting*) con respuesta `429 Too Many Requests`
+
+Para proteger `POST /api/login` contra fuerza bruta en «API de Biblioteca Ejemplo A»:
+1. Limita a `5` intentos fallidos por IP/cuenta cada `15 minutos`.
+2. Cuando se excede el límite, responde **`429 Too Many Requests`** con la cabecera `Retry-After: 900`.
+3. Aplica un límite más amplio (por ejemplo, `100` peticiones/minuto) a rutas de lectura como `GET /api/libros` para frenar raspado masivo o denegación de servicio.
+
+## Errores comunes en seguridad de APIs
+
+- **Creer que CORS protege tu API contra ataques directos:** CORS solo restringe qué páginas web en un navegador pueden leer respuestas; un atacante con `curl` o Python ignora CORS por completo.
+- **Permitir importar portadas de libros desde cualquier URL sin filtrar (SSRF):** si `POST /api/libros/portada` acepta `{ "url": "http://127.0.0.1:5432" }` o direcciones internas de nube, el servidor se convierte en un puente hacia tu red privada.
+- **Devolver `200 OK` en rutas administrativas solo porque se ocultó el botón en React:** el servidor siempre debe volver a validar el rol en cada endpoint.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asociar cuatro fallos con su categoría OWASP API Top 10"
+  pista="BOLA = API1 (propiedad); Propiedades/mass assignment = API3; Sin límites = API4; URL interna = API7 (SSRF)."
+>
+  Clasifica cada fallo en «API de Biblioteca Ejemplo A» como **API1 (BOLA)**, **API3**, **API4** o **API7 (SSRF)**:
+  1. `GET /api/prestamos/101` devuelve el préstamo de otro lector.
+  2. `GET /api/libros?limite=500000` tumba la RAM del servidor.
+  3. `PATCH /api/usuarios/me` acepta `{ "rol": "bibliotecario" }` en el cuerpo.
+  4. `POST /api/libros/portada` descarga una URL enviada por el usuario apuntando a `http://127.0.0.1:8080/admin`.
+
+<div slot="solucion">
+
+1. **API1 · BOLA.**
+2. **API4 · Consumo ilimitado de recursos.**
+3. **API3 · Asignación masiva / autorización a nivel de propiedad.**
+4. **API7 · SSRF.**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir un endpoint que expone columnas internas con un DTO"
+  pista="Selecciona explícitamente en SQL y en el mapeo JSON solo los campos públicos necesarios."
+>
+  `GET /api/perfil` ejecuta `SELECT * FROM usuarios WHERE id = $1` y devuelve el objeto completo, filtrando `hash_contrasena` y `token_reset`. Reescribe tanto la consulta SQL como la respuesta usando proyección explícita.
+
+<div slot="solucion">
+
+```ts
+const usuario = await db.one(
+  "SELECT id, nombre, correo, rol FROM usuarios WHERE id = $1",
+  [req.sesion.usuarioId]
+);
+res.json({ id: usuario.id, nombre: usuario.nombre, correo: usuario.correo, rol: usuario.rol });
+```
+
+Evitar `SELECT *` + usar DTO explícito crea una defensa en profundidad contra API3.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diseñar una defensa contra SSRF para carga de portadas"
+  pista="Valida esquema HTTPS únicamente, restringe a una lista blanca de dominios o resuelve la IP y bloquea rangos privados (127.0.0.0/8, 10.0.0.0/8, 169.254.169.254)."
+>
+  Si «API de Biblioteca Ejemplo A» necesita descargar imágenes de portada de libros desde un repositorio público autorizado, indica tres controles obligatorios para evitar SSRF (API7).
+
+<div slot="solucion">
+
+1. **Lista blanca estricta de dominios y esquema `https://` únicamente** (rechazar `http://`, `file://`, direcciones IP literales).
+2. **Bloquear redirecciones arbitrarias y rangos de IP privados/enlace local** (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.0.0/16`, `::1`).
+3. **Fijar timeout corto y límite de tamaño** (por ejemplo `5 segundos` y máximo `2 MB`) verificando el tipo real de imagen.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar un limitador de tasa (rate limiter) por ventana fija en memoria"
+  pista="Guarda en un Map `{ conteo, expiraEn }` por IP; si conteo > max responde 429 con Retry-After."
+>
+  Escribe un middleware sencillo `rateLimit({ max: 5, ventanaMs: 60000 })` en JavaScript para pruebas locales y verifica que la sexta petición dentro del mismo minuto recibe `429 Too Many Requests`.
+
+<div slot="solucion">
+
+```javascript
+function rateLimit({ max = 5, ventanaMs = 60_000 }) {
+  const tabla = new Map();
+  return (req, res, next) => {
+    const ahora = Date.now();
+    const clave = req.ip ?? "local";
+    const registro = tabla.get(clave);
+    if (!registro || ahora > registro.expiraEn) {
+      tabla.set(clave, { conteo: 1, expiraEn: ahora + ventanaMs });
+      return next();
+    }
+    registro.conteo += 1;
+    if (registro.conteo > max) {
+      res.setHeader("Retry-After", Math.ceil((registro.expiraEn - ahora) / 1000));
+      return res.status(429).json({ error: "Demasiadas peticiones, intenta más tarde" });
+    }
+    next();
+  };
+}
+```
+
+*(En producción con múltiples réplicas, este contador se guarda en un almacén compartido como Redis para que el límite sea global).*
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Agrega el DTO de salida, `z.strictObject` y el middleware `rateLimit` a tu servidor local de «API de Biblioteca Ejemplo A».
+2. Envía `6` peticiones seguidas a `POST /api/login` desde la terminal y verifica que la 6ª devuelva `429` con cabecera `Retry-After`.
+3. **Cómo comprobar tu resultado:** la respuesta de `GET /api/perfil` no debe contener `hash_contrasena`, y la 6ª petición de login debe devolver código `429`.
+
+## Conexión con la siguiente lección
+
+Ya endureciste «API de Biblioteca Ejemplo A» contra el OWASP API Top 10. En la **unidad 6 (Calidad, pruebas y contenedores)** cerrarás FP37 escribiendo pruebas automatizadas que garanticen que ninguna de estas barreras de seguridad se rompa en futuros cambios y empaquetando la API en un contenedor Docker mínimo.
 
 <Video youtube="-MTSQjw5DrM" inicio="0:00" fin="1:40" titulo="Diseño seguro de APIs REST" canal="Fireship (inglés)" />
 
@@ -77,6 +214,70 @@ Una API expone datos estructurados directamente. Los errores más frecuentes del
   ]}
 >
   ¿Qué controles mitigan el consumo ilimitado de recursos (API4)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "429 Too Many Requests acompañado de la cabecera Retry-After",
+    "200 OK con un arreglo vacío para no avisar al cliente",
+    "500 Internal Server Error para ocultar que existe limitación",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: 429 comunica con claridad el límite de tasa y Retry-After indica cuándo reintentar.",
+    "200 OK confunde al cliente haciéndole creer que no hay datos.",
+    "500 indica un fallo interno del servidor, no un límite de tasa controlado.",
+  ]}
+>
+  ¿Qué código HTTP y cabecera estándar debe responder una API cuando un cliente excede el *rate limit*?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permite que el servidor bloquee automáticamente peticiones enviadas desde curl o scripts de Python",
+    "Cifra los datos JSON que viajan entre el servidor y la base de datos PostgreSQL",
+    "Controla qué orígenes web en un navegador pueden leer respuestas, pero nunca sustituye la autenticación del servidor",
+  ]}
+  correcta={2}
+  explicacion={[
+    "CORS solo lo aplica el navegador; curl y scripts externos lo ignoran por completo.",
+    "CORS es una política de cabeceras HTTP, no un cifrado.",
+    "Correcto: CORS complementa la seguridad en navegadores, nunca reemplaza AuthN/AuthZ en el backend.",
+  ]}
+>
+  ¿Cuál es el alcance real de la política **CORS** en una API REST?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aceptar cualquier URL siempre que termine en .jpg o .png en el texto",
+    "Permitir peticiones a 127.0.0.1 solo si el usuario inició sesión previamente",
+    "Restringir a esquema HTTPS con lista blanca de dominios y bloquear rangos de IP internos o privados",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Una URL maliciosa puede terminar en .jpg (por ejemplo, ?x=.jpg) y seguir apuntando a la red interna.",
+    "Un usuario autenticado jamás debe poder sondear servicios internos del servidor.",
+    "Correcto: lista blanca de dominios + bloqueo de IPs privadas y timeouts cierra SSRF (API7).",
+  ]}
+>
+  ¿Qué defensa cierra adecuadamente una vulnerabilidad **SSRF (API7)** cuando un endpoint descarga una URL externa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar SELECT * en todas las consultas para no escribir los nombres de columnas",
+    "Confiar en que el frontend ocultará los campos privados que sobren en el JSON",
+    "Seleccionar columnas explícitas en SQL y mapear la respuesta a través de un DTO público",
+  ]}
+  correcta={2}
+  explicacion={[
+    "SELECT * arriesga filtrar columnas nuevas sensibles añadidas en futuras migraciones.",
+    "Cualquier usuario puede ver la respuesta JSON completa en las DevTools de red.",
+    "Correcto: proyección explícita + DTO evita fugas silenciosas de propiedades internas (API3).",
+  ]}
+>
+  ¿Qué hábito en la capa de datos y controladores evita fugas accidentales de columnas sensibles al evolucionar la base de datos?
 </Pregunta>
 
 <Tarjetas items={[

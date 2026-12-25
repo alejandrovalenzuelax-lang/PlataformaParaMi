@@ -330,7 +330,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `ml` (ruta/ml, 13 lecciones): en revisión (gemini)
   - `bloque3-tecnico` (FP33, FP34, FP35 — 19 lecciones): en revisión (gemini)
   - `bloque3-negocio` (FA07, FI39, FO20 — 17 lecciones): en revisión (gemini)
-  - `bloque4-tecnico` (FP36, FP37, FI41 — 17 lecciones): pendiente
+  - `bloque4-tecnico` (FP36, FP37, FI41 — 17 lecciones): en revisión (gemini)
   - `bloque4-etica-negocio` (FI40, FO21, FA08 — 16 lecciones): pendiente
 - **Hecho cuando:** las 95 lecciones cuentan con explicación completa (qué, por qué, cómo, cuándo NO usarlo y errores comunes), conexión con la lección anterior y siguiente, al menos 2 ejemplos paso a paso, 4 a 6 `<Ejercicio>` graduados con `slot="solucion"`, 6 a 8 `<Pregunta>` con `correcta` bien repartida y distractores realistas, práctica comprobable de 20 a 40 min, 4 a 10 tarjetas conservando las existentes, `duracion_min` realista, videos oEmbed comprobados donde falten, código y cálculos verificados en script y conservación intacta de `id`, rutas, preguntas y párrafos existentes.
 

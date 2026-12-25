@@ -2,7 +2,7 @@
 titulo: "Virtualización, hipervisores y almacenamiento en red"
 materia: FI41
 orden: 3
-duracion_min: 20
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -28,6 +28,105 @@ Ejecutar un solo servicio por servidor físico desperdicia CPU y RAM. La **virtu
 - **NAS (archivos, NFS/SMB):** carpetas compartidas por red.
 - **SAN / bloques (iSCSI, Fibre Channel):** discos virtuales de baja latencia montados como si fueran locales; ideales para bases de datos y discos de VMs que necesitan **migración en vivo** si un servidor físico requiere mantenimiento.
 - **Almacenamiento de objetos (tipo S3):** blobs inmutables accesibles por HTTP para respaldos, imágenes y archivos estáticos.
+
+## Conexión con la unidad anterior y cuándo NO sobreasignar RAM
+
+En la **unidad 2** aseguraste energía y enfriamiento de los racks. Aquí maximizas el aprovechamiento de cada servidor físico mediante **hipervisores Tipo 1**, **contenedores** y **almacenamiento compartido**.
+
+**Cuándo NO sobreasignar (*overcommit*) memoria RAM en un hipervisor:** aunque compartir CPU virtual (`vCPU`) entre VMs poco cargadas es común (`2:1` o `4:1`), asignar más RAM total a las VMs de la que existe físicamente en el servidor provoca intercambio a disco (*swapping*) severo y congela bases de datos críticas. Para cargas de producción sensibles, reserva la RAM física completa y deja margen `N + 1` en el clúster.
+
+## Ejemplo 1 · Cálculo de consolidación de VMs con margen `N + 1` en un clúster
+
+Un clúster tiene `3` servidores físicos idénticos con `64 GB` de RAM cada uno. El hipervisor Tipo 1 reserva `8 GB` de RAM por nodo para el sistema anfitrión:
+1. **RAM útil por servidor:** `64 − 8 = 56 GB`.
+2. **VMs de `4 GB` por servidor:** `⌊56 / 4⌋ = 14` VMs por nodo.
+3. **Capacidad bruta del clúster (`3` nodos):** `3 × 14 = 42` VMs.
+4. **Capacidad segura con redundancia `N + 1`** (si falla 1 servidor físico completo y sus VMs migran a los 2 restantes): `2 × 14 = 28` VMs activas como máximo. Si corrieras `40` VMs y fallara un nodo, `12` VMs no tendrían RAM donde reiniciarse.
+
+## Ejemplo 2 · Elegir entre SAN (bloques), NAS (archivos) y Objetos en una misma organización
+
+- **SAN (bloques iSCSI/NVMe-oF):** discos de VMs y bases de datos PostgreSQL que requieren baja latencia y migración en vivo entre los 3 nodos del clúster.
+- **NAS (NFS/SMB):** carpetas departamentales compartidas entre empleados.
+- **Objetos (tipo S3):** respaldos cifrados diarios, PDFs y multimedia servida por HTTP.
+
+## Errores comunes en virtualización y almacenamiento
+
+- **Usar *snapshots* de VM como si fueran respaldos:** los *snapshots* encadenan archivos de diferencias sobre el mismo almacenamiento; dejar un snapshot semanas llena el disco y degrada el rendimiento, y si falla el arreglo se pierden ambos.
+- **Mezclar tráfico de red de almacenamiento (SAN) con la red de usuarios:** un pico de descargas en la red de oficina congela los discos virtuales; dedica una VLAN o enlaces físicos separados para almacenamiento.
+- **Llenar un clúster al `95 %` sin dejar capacidad `N + 1`:** impide aplicar parches del hipervisor mediante migración en vivo sin apagar servicios.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular capacidad segura N+1 de un clúster de 4 nodos"
+  pista="Resta la reserva del hipervisor por nodo, divide entre la RAM por VM y multiplica por (nodos - 1) para tolerar la caída de 1 nodo."
+>
+  Tienes `4` servidores físicos con `128 GB` de RAM cada uno (`16 GB` reservados para el hipervisor por nodo) y cada VM usa `8 GB` de RAM. Calcula cuántas VMs caben por nodo y cuántas VMs puede alojar el clúster manteniendo tolerancia a la falla de `1` nodo (`N + 1`).
+
+<div slot="solucion">
+
+1. RAM útil por nodo: `128 − 16 = 112 GB`.
+2. VMs por nodo: `112 / 8 = 14` VMs.
+3. Capacidad segura `N + 1` (`3` nodos sobrevivientes): `3 × 14 = 42` VMs activas (de `56` brutas).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Explicar por qué falló una migración en vivo sin caída"
+  pista="Revisa dónde vivía el disco virtual de la VM (disco local vs. almacenamiento compartido SAN/NAS)."
+>
+  Un administrador intenta migrar en vivo una VM de base de datos del Nodo 1 al Nodo 2 para actualizar el hipervisor, pero la migración tarda 40 minutos copiando `500 GB` por red. ¿Qué elemento de arquitectura faltó y cómo lo resuelve el almacenamiento compartido?
+
+<div slot="solucion">
+
+1. **Qué faltó:** el disco de `500 GB` estaba en el **almacenamiento local** del Nodo 1, obligando a copiar todo el disco por red.
+2. **Solución:** colocar los discos de las VMs en almacenamiento compartido (**SAN / NAS** dedicado); así ambos nodos ven el mismo disco y la migración en vivo solo transfiere el estado de RAM en segundos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar el riesgo de usar snapshots en lugar de respaldos"
+  pista="Recuerda qué ocurre con los archivos delta y con un fallo del arreglo de almacenamiento."
+>
+  Un equipo toma un *snapshot* de la VM cada viernes antes de actualizar y nunca borra los *snapshots* viejos ni copia nada fuera del servidor. Menciona dos riesgos graves que provoca esa práctica.
+
+<div slot="solucion">
+
+1. **Degradación y llenado de disco:** acumular cadenas largas de *snapshots* hace crecer los archivos delta hasta llenar el datastore y congelar todas las VMs.
+2. **Falsa seguridad:** un *snapshot* vive en el mismo arreglo físico que la VM; si falla el almacenamiento o entra ransomware, se pierden la VM y todos sus *snapshots* juntos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Elegir arquitectura mixta de VMs + contenedores para un entorno universitario"
+  pista="Aprovecha la VM para aislar proyectos o kernels distintos y contenedores dentro para desplegar microservicios rápidos."
+>
+  Una universidad hospeda: (A) `12` microservicios Node.js de un mismo sistema escolar y (B) un laboratorio de prácticas de Linux donde cada estudiante necesita permisos `root` aislados. Propón dónde usar contenedores y dónde usar VMs sobre hipervisor Tipo 1, justificando el aislamiento.
+
+<div slot="solucion">
+
+1. **Microservicios escolares (A):** **contenedores** dentro de VMs del clúster (arranque en milisegundos, poca RAM y despliegues reproducibles).
+2. **Laboratorio con `root` por estudiante (B):** **máquinas virtuales (VMs)** sobre hipervisor Tipo 1, porque cada estudiante requiere su propio kernel aislado para que errores o experimentos como `root` no afecten al resto del clúster.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Calcula en una hoja o script local la capacidad `N + 1` de un clúster de `3` nodos de `64 GB` (`8 GB` hipervisor) alojando VMs de `4 GB`, y verifica cuánta RAM queda libre si falla el Nodo 1 estando al `60 %` de carga.
+2. Haz una tabla comparativa de 3 filas (`SAN`, `NAS`, `Objetos`) anotando protocolo, unidad de acceso y un caso real de tu carrera para cada uno.
+3. **Cómo comprobar tu resultado:** a `28` VMs (`112 GB` de RAM usados), al fallar 1 nodo quedan `2 × 56 = 112 GB` exactos en los otros dos nodos sin necesidad de apagar ninguna VM.
+
+## Conexión con la siguiente lección
+
+Ya tienes una red segmentada, energía redundante y cómputo virtualizado. En la **unidad 4 (Monitoreo y observabilidad)** pondrás sensores sobre todo ese sistema para enterarte de saturaciones, errores y latencia p95 antes de que los usuarios reporten una caída.
 
 <Video youtube="IPvYjXCsTg8" inicio="6:00" fin="11:00" titulo="Infraestructura, virtualización y redes" canal="Kunal Kushwaha (inglés)" />
 
@@ -95,6 +194,54 @@ Ejecutar un solo servicio por servidor físico desperdicia CPU y RAM. La **virtu
   ]}
 >
   ¿Qué modelo de almacenamiento encaja mejor para guardar miles de imágenes optimizadas y respaldos cifrados?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "42 VMs porque se suman los tres nodos al 100 % sin reservar margen",
+    "14 VMs porque solo puede funcionar un servidor a la vez",
+    "28 VMs para que, si falla un servidor completo, los dos restantes puedan absorber toda la carga",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Si corres 42 VMs y cae un nodo, 14 VMs no tendrán memoria para reiniciarse.",
+    "En un clúster N+1 los tres nodos trabajan activos, pero reservando la capacidad equivalente a uno.",
+    "Correcto: 2 nodos sobrevivientes × 14 VMs/nodo = 28 VMs con tolerancia N+1.",
+  ]}
+>
+  Un clúster de `3` nodos puede alojar `14` VMs por nodo. ¿Cuántas VMs activas como máximo admite si deseas tolerar la caída completa de `1` nodo (`N + 1`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aislar el tráfico de almacenamiento (SAN/iSCSI) en su propia VLAN o enlaces dedicados para evitar congestión",
+    "Conservar indefinidamente decenas de snapshots semanales en lugar de hacer respaldos externos",
+    "Sobreasignar al triple la memoria RAM física en servidores de bases de datos críticas",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: separar la red de almacenamiento evita que el tráfico de usuarios congestione los discos virtuales.",
+    "Los snapshots no sustituyen respaldos y degradan el disco al acumularse.",
+    "Sobreasignar RAM en bases de datos provoca swapping severo y caídas de rendimiento.",
+  ]}
+>
+  ¿Qué práctica mejora la estabilidad y el rendimiento de un clúster virtualizado en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los snapshots se cifran automáticamente y se envían a otra ciudad",
+    "Porque los snapshots duplican la velocidad de lectura del disco SSD",
+    "Porque viven en el mismo arreglo físico que la VM y degradan rendimiento si se acumulan",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Un snapshot permanece local en el mismo datastore; no sale del sitio.",
+    "Al contrario, cadenas largas de snapshots ralentizan las lecturas y escrituras.",
+    "Correcto: sirven como punto rápido de retorno antes de un cambio breve, jamás como reemplazo de respaldos 3-2-1.",
+  ]}
+>
+  ¿Por qué los *snapshots* de una máquina virtual NO deben tratarse como sustituto de los respaldos?
 </Pregunta>
 
 <Tarjetas items={[

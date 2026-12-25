@@ -2,7 +2,7 @@
 titulo: "Centros de datos: racks, energía, enfriamiento y niveles Tier"
 materia: FI41
 orden: 2
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -31,6 +31,107 @@ Aunque hoy despleguemos en la nube, todo servidor corre en un **rack** de 19 pul
 - **Tier II:** componentes redundantes (N+1), pero una sola ruta de distribución.
 - **Tier III:** **mantenimiento concurrente**; cualquier equipo o ruta puede mantenerse sin detener la operación.
 - **Tier IV:** **tolerante a fallos**; sobrevive automáticamente a una falla física imprevista sin caída de servicio.
+
+## Conexión con la unidad anterior y cuándo NO construir un centro de datos propio
+
+En la **unidad 1** diseñaste la segmentación de red. Ahora calculas la **energía**, el **enfriamiento** y la **redundancia física** (`N+1`, `2N`) que sostienen esos servidores sin apagones.
+
+**Cuándo NO montar un cuarto de servidores Tier III propio:** para una PyME, universidad pequeña o startup, construir doble acometida eléctrica, generadores diésel, UPS redundantes y aire acondicionado de precisión cuesta cientos de miles de dólares en capital y mantenimiento; alquilar colocación (*colocation*) o usar nube pública permite heredar esa infraestructura física pagando solo lo que usas.
+
+## Ejemplo 1 · Cálculo de carga eléctrica TI, PUE y autonomía de UPS
+
+Un cuarto de servidores pequeño tiene `10` racks con consumo promedio de `6 kW` de equipo TI por rack, y la medición total del cuarto (TI + enfriamiento + pérdidas de UPS/iluminación) marca `78 kW`:
+1. **Carga eléctrica TI:** `10 racks × 6 kW = 60 kW`.
+2. **PUE (*Power Usage Effectiveness*):** `Energía total / Energía TI = 78 kW / 60 kW = 1.30`. (Por cada `1.00 kW` que entra a los servidores, se gastan `0.30 kW` en climatización y pérdidas eléctricas).
+3. **Batería UPS para `15 minutos` (`0.25 horas`)** mientras arranca el generador, con eficiencia del inversor del `90 %` (`0.90`):
+   `Energía de batería = (60 kW × 0.25 h) / 0.90 = 15 / 0.90 = 16.67 kWh` útiles de respaldo.
+
+## Ejemplo 2 · Redundancia eléctrica `N`, `N + 1` y `2N`
+
+Si la carga TI es `60 kW` y cada módulo UPS entrega `20 kW`:
+- **`N` (sin redundancia):** `60 / 20 = 3` módulos (`60 kW`). Si falla 1 módulo, el cuarto se apaga.
+- **`N + 1` (1 módulo de respaldo):** `3 + 1 = 4` módulos (`80 kW` totales). Soporta el fallo de 1 módulo individual, pero si hay un solo tablero de distribución, el mantenimiento del tablero aún detiene la carga.
+- **`2N` (dos cadenas independientes A y B):** `2 × 3 = 6` módulos (`120 kW` totales, `3` en ruta A y `3` en ruta B). Cada cadena puede sostener sola los `60 kW` completos si cae o entra a mantenimiento toda la otra rama.
+
+## Errores comunes en cuartos de servidores
+
+- **Conectar las dos fuentes de un servidor a la misma regleta/PDU:** parece redundante en la hoja de compras, pero si se dispara ese único circuito eléctrico, ambas fuentes se apagan a la vez.
+- **Mezclar aire frío y caliente sin tapas ciegas (*blanking panels*) en los huecos vacíos del rack:** el aire caliente de atrás regresa por los huecos vacíos hacia el frente y dispara la temperatura de entrada.
+- **Dimensionar la UPS solo para el pico actual sin margen de crecimiento (`20 %–25 %`):** agregar dos servidores nuevos el próximo año sobrecarga la UPS y anula la redundancia.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular el PUE de dos centros de datos y comparar eficiencia"
+  pista="Divide potencia total de la instalación entre potencia de los equipos de TI."
+>
+  El Centro A consume `120 kW` en equipos de TI y `156 kW` totales. El Centro B consume `120 kW` en TI y `216 kW` totales. Calcula el `PUE` de ambos e indica cuántos `kW` adicionales de enfriamiento/pérdidas gasta B respecto a A.
+
+<div slot="solucion">
+
+1. **Centro A:** `PUE = 156 / 120 = 1.30` (overhead de `36 kW`).
+2. **Centro B:** `PUE = 216 / 120 = 1.80` (overhead de `96 kW`).
+3. El Centro B desperdicia **`60 kW`** adicionales cada hora para alimentar exactamente el mismo cómputo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Dimensionar módulos UPS para redundancia N+1 y 2N"
+  pista="Primero halla N = techo(carga_TI / capacidad_modulo), luego calcula N+1 y 2N."
+>
+  Una sala requiere `100 kW` de carga TI y usa módulos UPS de `25 kW`. Calcula cuántos módulos y cuántos `kW` instalados exige cada esquema: `N`, `N + 1` y `2N`.
+
+<div slot="solucion">
+
+1. **`N`:** `100 / 25 = 4` módulos (`100 kW`).
+2. **`N + 1`:** `4 + 1 = 5` módulos (`125 kW`).
+3. **`2N`:** `2 × 4 = 8` módulos (`200 kW`, repartidos en 4 en rama A y 4 en rama B).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular la autonomía mínima de baterías UPS en kWh"
+  pista="Multiplica carga TI (kW) × tiempo en horas y divide entre la eficiencia del inversor."
+>
+  Un rack crítico consume `12 kW` de TI y necesitas `20 minutos` (`1/3` de hora) de respaldo en batería con eficiencia del `80 %` (`0.80`). ¿Cuántos `kWh` útiles de batería se requieren?
+
+<div slot="solucion">
+
+1. Energía requerida por el rack en `20 min`: `12 kW × (20 / 60 h) = 4.0 kWh`.
+2. Ajustando por eficiencia del `80 %`: `4.0 / 0.80 = 5.0 kWh` útiles en baterías.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Auditar un diagrama eléctrico de rack para eliminar puntos únicos de fallo"
+  pista="Revisa si las dos fuentes del servidor llegan a dos PDU, dos UPS y dos rutas independientes."
+>
+  Un servidor de base de datos tiene doble fuente de poder (`PSU-1` y `PSU-2`), pero ambas están conectadas a la misma `PDU-A` alimentada por una sola `UPS-A`. Explica qué pasa si falla `PDU-A` y qué cambios físicos lo elevan a mantenimiento concurrente (nivel Tier III).
+
+<div slot="solucion">
+
+1. **Punto único de fallo:** si falla o entra a mantenimiento `PDU-A` o `UPS-A`, tanto `PSU-1` como `PSU-2` pierden energía simultáneamente y el servidor se apaga.
+2. **Corrección a redundancia real:** conectar `PSU-1` a `PDU-A → UPS-A` y `PSU-2` a `PDU-B → UPS-B` en circuitos independientes, cada uno dimensionado para sostener el `100 %` de la carga del rack por sí solo.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Crea un script local `energia_dc.mjs` que calcule `PUE`, módulos `N / N+1 / 2N` y `kWh` de UPS para `10` racks de `6 kW` (`78 kW` totales, `15 min`, eficiencia `0.90`).
+2. Prueba cómo mejora la factura eléctrica ficticia si mejoras el `PUE` de `1.80` a `1.30` mediante pasillo frío/caliente y paneles ciegos.
+3. **Cómo comprobar tu resultado:** tu script debe devolver `PUE = 1.30`, `N = 3 / N+1 = 4 / 2N = 6` y `16.67 kWh` de batería.
+
+## Conexión con la siguiente lección
+
+Ya aseguraste la energía, el enfriamiento y la redundancia física de los racks. En la **unidad 3 (Virtualización y almacenamiento en red)** aprovecharás al máximo cada servidor físico ejecutando múltiples máquinas virtuales y contenedores con migración en vivo.
 
 <Video youtube="IPvYjXCsTg8" inicio="0:00" fin="6:00" titulo="Computer Networking y arquitectura de infraestructura" canal="Kunal Kushwaha (inglés)" />
 
@@ -98,6 +199,54 @@ Aunque hoy despleguemos en la nube, todo servidor corre en un **rack** de 19 pul
   ]}
 >
   ¿Qué mide el indicador PUE en un centro de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "1.00 porque el enfriamiento no entra en el cálculo del PUE",
+    "0.77 porque se divide la carga TI entre la potencia total",
+    "1.30, indicando que se consumen 0.30 kW extra en enfriamiento y pérdidas por cada kW de TI",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El PUE siempre incluye enfriamiento, pérdidas de UPS e iluminación en el numerador.",
+    "El PUE siempre es ≥ 1.0 (Total / TI, nunca TI / Total).",
+    "Correcto: 78 kW / 60 kW = 1.30.",
+  ]}
+>
+  Un centro de datos consume `60 kW` en equipos de TI y `78 kW` en total. ¿Cuál es su `PUE`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "N+1 duplica por completo las dos cadenas eléctricas y 2N solo agrega un módulo extra",
+    "N+1 y 2N requieren exactamente la misma cantidad de módulos UPS",
+    "N+1 añade un componente de respaldo, mientras 2N duplica toda la cadena de alimentación de forma independiente",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Es justo al revés: 2N duplica toda la cadena y N+1 suma un módulo adicional.",
+    "Para N = 3, N+1 usa 4 módulos y 2N usa 6 módulos.",
+    "Correcto: 2N permite aislar y mantener toda una rama eléctrica completa sin apagar los servidores.",
+  ]}
+>
+  ¿Qué diferencia a la redundancia eléctrica **`N + 1`** frente a **`2N`**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Conectar las dos fuentes de un servidor a la misma regleta PDU para simplificar el cableado",
+    "Conectar cada fuente del servidor a una PDU y cadena UPS independiente (A y B) y tapar huecos con paneles ciegos",
+    "Dejar abiertos todos los espacios vacíos del rack para que el aire caliente vuelva al frente",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Conectar ambas fuentes a la misma PDU deja un punto único de fallo eléctrico.",
+    "Correcto: elimina el punto único de fallo eléctrico y evita recirculación de aire caliente.",
+    "La recirculación de aire caliente empeora el PUE y sobrecalienta los servidores.",
+  ]}
+>
+  ¿Qué combinación mejora simultáneamente la resiliencia eléctrica y la eficiencia térmica de un rack?
 </Pregunta>
 
 <Tarjetas items={[

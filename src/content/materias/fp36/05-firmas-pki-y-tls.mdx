@@ -2,7 +2,7 @@
 titulo: "Firmas digitales, PKI y TLS"
 materia: FP36
 orden: 5
-duracion_min: 20
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -35,6 +35,124 @@ Un **certificado TLS** vincula un dominio (`ejemplo.com`) con su llave pública 
 - El servidor demuestra poseer la llave privada del certificado.
 - Cliente y servidor ejecutan Diffie-Hellman efímero (ECDHE), logrando **secreto hacia adelante (*forward secrecy*)**: si la llave privada del servidor se filtrara años después, el tráfico pasado capturado sigue sin poder descifrarse.
 - El resto de la sesión viaja cifrado y autenticado con AEAD.
+
+## Conexión con la unidad anterior y cuándo NO confundir firma con cifrado
+
+En la **unidad 4** viste cómo Diffie-Hellman y RSA usan aritmética modular. Aquí cierras la brecha de autenticación con **firmas digitales**, **certificados X.509** y **TLS 1.3**.
+
+**Cuándo NO creer que una firma digital oculta el contenido:** firmar un documento garantiza **autenticidad e integridad**, pero el documento firmado suele viajar **en texto claro** (como un certificado TLS o un paquete de software firmado). Si además necesitas confidencialidad, debes cifrarlo aparte (como hace TLS 1.3 con AEAD).
+
+## Ejemplo 1 · Firma y verificación RSA a mano con números de juguete (`n = 187, e = 7, d = 23`)
+
+*(Números de juguete solo para entender la inversión de llaves; en producción usa `Ed25519` o `ECDSA P-256` vía Web Crypto / `node:crypto`).*
+Supón que el hash de juguete de un mensaje es `h = 5`:
+1. **Firmar** con la **llave privada** `(d = 23, n = 187)`:
+   `s = h^d mod n = 5^23 mod 187 = 180`.
+2. **Verificar** con la **llave pública** `(e = 7, n = 187)`:
+   `h' = s^e mod n = 180^7 mod 187 = 5`.
+3. Como `h' === h` (`5 === 5`), la firma es **válida**. Si alguien altera el mensaje y su hash cambia a `h = 6`, al verificar `180^7 mod 187 = 5 ≠ 6` y la firma queda **rechazada**.
+
+## Ejemplo 2 · Firmar y verificar con `Ed25519` real en `node:crypto`
+
+```javascript
+import crypto from "node:crypto";
+
+const { publicKey, privateKey } = crypto.generateKeyPairSync("ed25519");
+const mensaje = Buffer.from("Contrato versión 1");
+const firma = crypto.sign(null, mensaje, privateKey);
+
+const esValida = crypto.verify(null, mensaje, publicKey, firma); // true
+const alterado = crypto.verify(null, Buffer.from("Contrato versión 2"), publicKey, firma); // false
+```
+
+En cuatro líneas de `node:crypto` obtienes firmas modernas rápidas, deterministas y auditadas sin implementar ninguna fórmula a mano.
+
+## Errores comunes en PKI y TLS
+
+- **Desactivar la verificación de certificados (`rejectUnauthorized: false`) en producción:** destruye toda la autenticación de TLS y deja abierta la puerta a ataques de intermediario (MITM).
+- **Dejar vencer un certificado TLS:** tumba el sitio para todos los usuarios; usa renovación automática (ACME / Let's Encrypt o certificados administrados en CDN).
+- **Creer que «tener HTTPS» vuelve seguro a un sitio fraudulento:** un atacante también puede obtener un certificado gratuito para `banco-falso-ejemplo.test`; HTTPS prueba que hablas cifrado con ese dominio, no que el dueño sea honesto.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distinguir qué protege una firma digital y qué protege el cifrado"
+  pista="Firma = autenticidad + integridad (llave privada firma, pública verifica); Cifrado = confidencialidad."
+>
+  Una actualización de software de código abierto se publica con su firma digital `Ed25519` pero sin cifrar. ¿Puede cualquiera leer el archivo? ¿Puede un tercero modificar un byte del binario sin que el instalador lo detecte?
+
+<div slot="solucion">
+
+1. **¿Puede cualquiera leerlo?** Sí, porque la firma digital no cifra el contenido.
+2. **¿Puede alguien modificar un byte sin ser detectado?** No: al cambiar un solo byte, el hash cambia y `verify(mensaje, publicKey, firma)` devuelve `false`, bloqueando la instalación.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Trazar qué ocurre cuando falla la verificación de una firma alterada (juguete)"
+  pista="Recuerda que el receptor calcula el hash real del documento recibido y lo compara contra s^e mod n."
+>
+  *(Ejemplo didáctico de juguete).* Con la llave pública `(e = 7, n = 187)` del Ejemplo 1, recibes un documento cuyo hash real es `h = 8` acompañado de la firma `s = 180`. Calcula `180^7 mod 187` (sabiendo que da `5`) y determina el veredicto de verificación.
+
+<div slot="solucion">
+
+1. Verificación: `s^e mod n = 180^7 mod 187 = 5`.
+2. Comparación con el hash del documento recibido: `5 !== 8`.
+3. **Veredicto:** firma **inválida** (el documento fue alterado o la firma pertenece a otro documento).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evaluar el impacto de desactivar la validación de certificados TLS"
+  pista="Piensa qué ocurre en un Wi-Fi público si el cliente acepta cualquier certificado autofirmado."
+>
+  Durante una prueba local un desarrollador pone `NODE_TLS_REJECT_UNAUTHORIZED=0` y olvida quitarlo al desplegar en producción. Explica qué propiedad exacta de TLS se perdió y cómo solucionarlo sin desactivar la verificación.
+
+<div slot="solucion">
+
+1. **Qué se perdió:** la **autenticación del servidor**; un atacante en la red puede presentar un certificado autofirmado falso y leer/modificar todo el tráfico (MITM).
+2. **Solución:** eliminar esa variable de entorno y confiar únicamente en la CA local de desarrollo en el equipo de pruebas (o usar certificados válidos emitidos por una CA confiable).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Firmar y verificar un archivo JSON con Ed25519 en Node.js"
+  pista="Usa crypto.generateKeyPairSync('ed25519'), crypto.sign y crypto.verify sobre un Buffer UTF-8."
+>
+  Ejecuta el código del Ejemplo 2 en Node.js firmando `JSON.stringify({ id: 1, total: 1790 })` y comprueba que al cambiar `1790` por `1791`, `crypto.verify` devuelve `false`.
+
+<div slot="solucion">
+
+```javascript
+import crypto from "node:crypto";
+
+const { publicKey, privateKey } = crypto.generateKeyPairSync("ed25519");
+const doc = Buffer.from(JSON.stringify({ id: 1, total: 1790 }));
+const firma = crypto.sign(null, doc, privateKey);
+
+console.log("Original:", crypto.verify(null, doc, publicKey, firma)); // true
+console.log("Alterado:", crypto.verify(null, Buffer.from(JSON.stringify({ id: 1, total: 1791 })), publicKey, firma)); // false
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Ejecuta el script del ejercicio reto en Node.js para generar un par `Ed25519`, firmar un mensaje y comprobar que alterar 1 carácter invalida la firma.
+2. Inspecciona en el navegador el certificado TLS de cualquier sitio HTTPS (clic en el icono junto a la URL → Certificado) y anota: dominio emitido, Autoridad Certificadora (CA) y fecha de expiración.
+3. **Cómo comprobar tu resultado:** `Original: true` y `Alterado: false` en tu consola, y verificación de que el certificado del navegador tiene fecha vigente.
+
+## Conexión con la siguiente lección
+
+Ya conoces todas las primitivas modernas: AEAD, hashes/HMAC/Argon2id, intercambio asimétrico y firmas/TLS. En la **unidad 6 (Errores comunes en criptografía)** aprenderás a evitar los fallos reales de implementación que rompen sistemas incluso cuando usan los algoritmos correctos.
 
 <Video youtube="GSIDS_lvRv4" inicio="7:00" fin="10:00" titulo="Public Key Cryptography - Computerphile" canal="Computerphile (inglés)" />
 
@@ -86,6 +204,70 @@ Un **certificado TLS** vincula un dominio (`ejemplo.com`) con su llave pública 
   ]}
 >
   ¿Qué aporta el secreto hacia adelante (forward secrecy) en TLS 1.3?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cifra el documento para que nadie pueda leerlo sin contraseña",
+    "Sustituye al certificado TLS y elimina la necesidad de HTTPS",
+    "Prueba autenticidad e integridad del contenido, aunque el documento viaje en texto claro",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Una firma digital no cifra el documento; solo garantiza quién lo firmó y que no cambió.",
+    "TLS usa firmas digitales dentro del handshake; no son excluyentes.",
+    "Correcto: si además necesitas confidencialidad, debes combinar firma con cifrado.",
+  ]}
+>
+  ¿Qué logra exactamente una firma digital `Ed25519` aplicada sobre un archivo público?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Deja al cliente vulnerable a ataques de intermediario porque acepta certificados falsos sin verificar la CA",
+    "Hace que TLS 1.3 cifre con llaves del doble de longitud automáticamente",
+    "Renueva el certificado del servidor en cuanto detecta que está por vencer",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: desactivar la verificación de certificados anula la autenticación del servidor.",
+    "No cambia la longitud de llave; rompe la validación de identidad.",
+    "No renueva certificados; simplemente ignora si son inválidos o falsos.",
+  ]}
+>
+  ¿Qué consecuencia grave tiene dejar `NODE_TLS_REJECT_UNAUTHORIZED=0` activo en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el sitio web pertenece legalmente a un banco verificado y nunca puede ser phishing",
+    "Que la aplicación del servidor no tiene vulnerabilidades SQL ni XSS",
+    "Que el tráfico hacia ese dominio específico viaja cifrado y autenticado contra su certificado",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Cualquier dominio, incluso uno de phishing, puede obtener un certificado TLS válido para su propio nombre.",
+    "TLS protege el transporte en red, no los fallos de lógica de la aplicación.",
+    "Correcto: siempre debes verificar el nombre exacto del dominio, no solo la presencia del candado.",
+  ]}
+>
+  Si ves un candado HTTPS en un enlace recibido por correo, ¿qué puedes concluir con certeza?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Esperar a que venza el certificado para renovarlo a mano cuando se caiga el sitio",
+    "Compartir la llave privada del certificado TLS dentro del repositorio público",
+    "Automatizar la renovación de certificados (ACME/CDN) y mantener la llave privada fuera de Git",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Dejar vencer un certificado interrumpe el servicio para todos los usuarios.",
+    "Filtrar la llave privada permite suplantar el dominio y obliga a revocar el certificado.",
+    "Correcto: la renovación automatizada y el resguardo seguro de la llave privada evitan caídas y compromisos.",
+  ]}
+>
+  ¿Qué práctica operativa mantiene saludable la infraestructura TLS de un servicio web?
 </Pregunta>
 
 <Tarjetas items={[

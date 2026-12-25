@@ -2,7 +2,7 @@
 titulo: "Historia de la criptografía y principio de Kerckhoffs"
 materia: FP36
 orden: 1
-duracion_min: 20
+duracion_min: 45
 nivel: basico
 estado: borrador
 objetivos:
@@ -31,6 +31,119 @@ Durante siglos, gobiernos y ejércitos pensaron que un cifrado era seguro mientr
 ## Seguridad por oscuridad frente a revisión pública
 
 Un algoritmo secreto no recibe escrutinio de la comunidad y, si se filtra una sola vez, todo el sistema cae. Por eso estándares modernos como AES o SHA-256 son 100 % públicos y auditados por miles de especialistas.
+
+## De dónde venimos y aviso fundamental de toda la materia
+
+Esta unidad abre **Criptografía (FP36)**. A lo largo de las seis unidades harás cuentas a mano con **aritmética modular y números chicos** para entender la mecánica interna de César, Diffie-Hellman, RSA y firmas. **Aviso obligatorio:** todos los ejemplos con números pequeños son estrictamente **de juguete** (didácticos); en software real jamás programes tus propios cifrados ni uses primos chicos —usa siempre **bibliotecas criptográficas auditadas y Web Crypto (`crypto.subtle` / `node:crypto`)**.
+
+**Cuándo NO usar cifrados clásicos (César, Vigenère, XOR casero):** nunca en producción, ni siquiera «para ocultar un ID en la URL». Se rompen en milisegundos y crean una falsa sensación de seguridad.
+
+## Ejemplo 1 · Cifrado César con aritmética modular (números de juguete)
+
+Asignando `A = 0, B = 1, …, Z = 25` (`mod 26`), la regla de César con desplazamiento `k = 3` es `C = (P + 3) mod 26` y descifrado `P = (C − 3 + 26) mod 26`:
+- `H (7)` → `(7 + 3) mod 26 = 10` (`K`).
+- `O (14)` → `(14 + 3) mod 26 = 17` (`R`).
+- `L (11)` → `(11 + 3) mod 26 = 14` (`O`).
+- `A (0)` → `(0 + 3) mod 26 = 3` (`D`).
+Resultado: `"HOLA"` → `"KROD"`. Para descifrar, restas `3` módulo `26` y recuperas `"HOLA"`. **Nota:** con solo `25` desplazamientos útiles, una computadora prueba todos en menos de un microsegundo.
+
+## Ejemplo 2 · Por qué falla la seguridad por oscuridad frente a Kerckhoffs
+
+Supón que una empresa diseña su propio cifrado secreto y lo compila dentro de su aplicación móvil. En cuanto alguien descompila la app (un proceso de minutos), conoce el algoritmo completo y **todas las instalaciones de todos los clientes quedan comprometidas**. Con el principio de Kerckhoffs (algoritmo público como AES-256-GCM + llave aleatoria por usuario), conocer el código fuente no da ninguna ventaja al atacante sin la llave.
+
+## Errores comunes al empezar criptografía
+
+- **Confundir codificación con cifrado:** Base64, hexadecimal o URL-encoding NO usan llave y se revierten al instante.
+- **Pensar que «ocultar el código» protege los datos:** el código distribuido al cliente siempre puede inspeccionarse.
+- **Aplicar Vigenère o XOR repetido como «cifrado ligero»:** si la clave se repite, el análisis de frecuencias o XOR entre dos mensajes rompe el cifrado en segundos.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Cifrar y descifrar a mano con César (ejemplo de juguete)"
+  pista="Usa A=0..Z=25, suma k=5 módulo 26; si pasas de 25, resta 26."
+>
+  *(Ejemplo didáctico de juguete, nunca para uso real).* Cifra la palabra `"SOL"` con César `k = 5` usando `A=0..Z=25` (sin Ñ) y comprueba descifrando con `-5 mod 26`.
+
+<div slot="solucion">
+
+1. `S (18)`: `(18 + 5) mod 26 = 23` → `X`.
+2. `O (14)`: `(14 + 5) mod 26 = 19` → `T`.
+3. `L (11)`: `(11 + 5) mod 26 = 16` → `Q`.
+4. Cifrado: **`"XTQ"`**. Descifrado: `(23-5)=18 (S)`, `(19-5)=14 (O)`, `(16-5)=11 (L)` → `"SOL"`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Romper un cifrado César por fuerza bruta y frecuencias"
+  pista="Prueba restar el desplazamiento de la letra más común o los 25 desplazamientos sobre un mensaje corto."
+>
+  Interceptas el texto cifrado de juguete `"KROD"` sabiendo que se cifró con César en español. Si la palabra original es un saludo de 4 letras muy común que empieza con `H`, halla el desplazamiento `k` y descifra el resto.
+
+<div slot="solucion">
+
+1. `K (10)` frente a `H (7)`: `k = (10 − 7) mod 26 = 3`.
+2. Restando `3` a cada letra: `R(17)→O(14)`, `O(14)→L(11)`, `D(3)→A(0)` → **`"HOLA"`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Auditar dos propuestas bajo el principio de Kerckhoffs"
+  pista="Pregúntate qué pasa si el código fuente se publica hoy en GitHub."
+>
+  Compara estas dos propuestas para cifrar notas de usuarios:
+  - Propuesta A: algoritmo propio secreto sin revisión pública y clave fija de 6 letras.
+  - Propuesta B: AES-256-GCM usando Web Crypto (`crypto.subtle`) con llave aleatoria de 256 bits por usuario.
+  Evalúa ambas según el principio de Kerckhoffs.
+
+<div slot="solucion">
+
+1. **Propuesta A:** viola Kerckhoffs (depende del secreto del algoritmo) y tiene un espacio de llaves minúsculo; si se filtra el código, todo cae.
+2. **Propuesta B:** cumple Kerckhoffs (algoritmo público auditado, seguridad 100 % en una llave de 256 bits y biblioteca estándar Web Crypto).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar César didáctico en JavaScript para observar la fuerza bruta"
+  pista="Recorre k de 1 a 25 imprimiendo el texto desplazado y confirma lo rápido que se rompe."
+>
+  Escribe una función corta en JavaScript que reciba `"KROD"` y pruebe los 25 desplazamientos posibles en un bucle, demostrando por qué un espacio de llaves de tamaño 25 ofrece seguridad nula.
+
+<div slot="solucion">
+
+```javascript
+function probarTodosCesar(cifrado) {
+  for (let k = 1; k < 26; k++) {
+    const plano = [...cifrado]
+      .map((c) => String.fromCharCode(((c.charCodeAt(0) - 65 - k + 26) % 26) + 65))
+      .join("");
+    if (plano === "HOLA") console.log(`Encontrado con k=${k}: ${plano}`);
+  }
+}
+probarTodosCesar("KROD"); // Encontrado con k=3: HOLA
+```
+
+Con `25` llaves posibles, la fuerza bruta es instantánea; en contraste, AES-256 tiene `2^256` llaves posibles.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Usa `<CifradoClasico />` arriba para cifrar una frase en español con César y luego con Vigenère, observando cómo cambian las frecuencias de letras.
+2. Ejecuta `probarTodosCesar` en Node.js sobre una palabra cifrada por ti.
+3. **Cómo comprobar tu resultado:** tu script debe encontrar exactamente la palabra original y el desplazamiento `k` en menos de 1 milisegundo.
+
+## Conexión con la siguiente lección
+
+Ya sabes por qué la criptografía moderna exige algoritmos públicos y llaves largas. En la **unidad 2 (Criptografía simétrica)** verás cómo **AES-GCM** y **ChaCha20-Poly1305** protegen simultáneamente confidencialidad e integridad usando `node:crypto` y Web Crypto.
 
 <Video youtube="jhXCTbFnK8o" inicio="0:00" fin="7:00" titulo="Cryptography: Crash Course Computer Science #33" canal="CrashCourse (inglés)" />
 
@@ -98,6 +211,54 @@ Un algoritmo secreto no recibe escrutinio de la comunidad y, si se filtra una so
   ]}
 >
   ¿Qué práctica aplica correctamente los fundamentos de criptografía moderna en software real?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el algoritmo es seguro siempre que se ejecute en un servidor privado sin internet",
+    "Que el cifrado César con k = 13 es seguro si nadie sabe que el desplazamiento es 13",
+    "Que si el algoritmo secreto se descompila o filtra, la seguridad de todos los usuarios colapsa",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Un algoritmo débil sigue siendo vulnerable aunque corra en un servidor privado.",
+    "César solo tiene 25 desplazamientos; probarlos todos toma microsegundos.",
+    "Correcto: la seguridad por oscuridad falla de forma catastrófica en cuanto el código se inspecciona.",
+  ]}
+>
+  ¿Cuál es la falla fundamental de la «seguridad por oscuridad» en criptografía?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Implementaciones estándar auditadas como Web Crypto (crypto.subtle) o node:crypto",
+    "Un cifrado César combinado con Base64 escrito a mano para ocultar datos",
+    "Un generador propio basado en desplazamientos de texto por la fecha actual",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las bibliotecas estándar auditadas evitan errores sutiles de implementación y canales laterales.",
+    "César + Base64 se rompe al instante y no protege confidencialidad.",
+    "Inventar cifrados propios viola las reglas elementales de seguridad aplicada.",
+  ]}
+>
+  Cuando necesitas cifrar datos en una aplicación real, ¿qué debes usar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usarlos directamente en bases de datos pequeñas porque ocupan poca CPU",
+    "Reemplazar SHA-256 por Vigenère para almacenar contraseñas de usuarios",
+    "Estudiarlos solo con fines didácticos para comprender sustitución y espacio de llaves, nunca en producción",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El tamaño de la base de datos no justifica usar cifrados rotos.",
+    "Vigenère es reversible y débil; las contraseñas exigen Argon2id o bcrypt.",
+    "Correcto: son ejemplos de juguete útiles para aprender teoría, jamás para proteger datos reales.",
+  ]}
+>
+  ¿Cuál es el único uso válido de cifrados clásicos como César y Vigenère hoy en día?
 </Pregunta>
 
 <Tarjetas items={[

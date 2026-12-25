@@ -2,7 +2,7 @@
 titulo: "El servidor: Node.js, Python y el ciclo petición-respuesta"
 materia: FP37
 orden: 1
-duracion_min: 20
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -32,6 +32,134 @@ En el navegador todo corre en el dispositivo del usuario. En el **backend**, un 
 
 - **Node.js + TypeScript:** comparte tipos y esquemas (como Zod) con el frontend en React/Astro y brilla en aplicaciones con mucha entrada/salida concurrente.
 - **Python + FastAPI:** ofrece validación automática con Pydantic, documentación OpenAPI generada al vuelo e integración natural con librerías de ciencia de datos y machine learning.
+
+## Proyecto hilo conductor de FP37: «API de Biblioteca Ejemplo A»
+
+A lo largo de las seis unidades de **FP37** construirás y endurecerás una misma API en Node.js + TypeScript que crece paso a paso: **«API de Biblioteca Ejemplo A»** (`libros`, `prestamos`, `usuarios`). Aquí arrancas con el servidor HTTP, el `requestId` y el manejador centralizado de errores; en U2 agregarás REST + Zod + OpenAPI; en U3 base de datos y transacciones; en U4 sesiones y roles; en U5 defensas OWASP API; y en U6 pruebas automatizadas y contenedor Docker.
+
+**Cuándo NO montar un servidor backend propio:** si tu sitio solo entrega contenido estático o guarda notas locales del usuario (como PlataformaParaMi), levantar una API con servidor 24/7 añade costos, mantenimiento y superficie de ataque sin aportar valor.
+
+## Ejemplo 1 · Ciclo de vida de una petición con `requestId` y manejo centralizado de errores
+
+```ts
+import crypto from "node:crypto";
+
+// Middleware 1: etiqueta cada petición y mide duración
+app.use((req, res, next) => {
+  req.id = crypto.randomUUID();
+  const inicio = performance.now();
+  res.setHeader("X-Request-Id", req.id);
+  res.on("finish", () => {
+    console.log(JSON.stringify({ reqId: req.id, metodo: req.method, ruta: req.path, status: res.statusCode, ms: Math.round(performance.now() - inicio) }));
+  });
+  next();
+});
+
+// Middleware final de errores (siempre con 4 parámetros en Express)
+app.use((err, req, res, _next) => {
+  console.error(JSON.stringify({ reqId: req.id, error: err.message, stack: err.stack }));
+  res.status(err.status ?? 500).json({ error: err.publicMessage ?? "Error interno del servidor", requestId: req.id });
+});
+```
+
+Si ocurre un fallo inesperado, el usuario recibe `500` con un `requestId` limpio para soporte, y tú encuentras el `stack` exacto en los logs del servidor buscando ese `requestId`.
+
+## Ejemplo 2 · Errores operacionales (`4xx`) vs. errores de programación (`5xx`)
+
+- **Error operacional esperado:** el cliente pidió `/api/libros/999` y no existe → respondes `404 Not Found` con `{ error: "Libro no encontrado", requestId }`.
+- **Error de programación o infraestructura:** se cayó la conexión a la base de datos → respondes `500 Internal Server Error` sin filtrar el mensaje de PostgreSQL ni rutas de archivos internos.
+
+## Errores comunes en el servidor HTTP
+
+- **Olvidar el límite de tamaño del cuerpo (`express.json({ limit: "100kb" })`):** permite que una sola petición de `50 MB` agote la RAM del proceso.
+- **No manejar promesas rechazadas (`async/await`):** en versiones antiguas de Express, una excepción dentro de un controlador `async` sin `try/catch` o `next(err)` deja la petición colgada para siempre.
+- **Bloquear el bucle de eventos (*event loop*) de Node.js:** ejecutar un cálculo síncrono pesado de 3 segundos dentro de un endpoint congela a **todos** los demás usuarios simultáneos.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Trazar el orden de ejecución de tres middlewares"
+  pista="Los middlewares corren en el orden exacto en que se registran; el manejador de errores va al final."
+>
+  Tu servidor de «API de Biblioteca Ejemplo A» tiene: (A) `requestId`, (B) manejador de errores `(err, req, res, next)`, (C) `express.json({ limit: "100kb" })` y (D) rutas `/api/libros`. Indica el orden correcto de registro y explica qué falla si pones (B) antes de (D).
+
+<div slot="solucion">
+
+1. Orden correcto: **`(A) requestId` → `(C) express.json` → `(D) rutas /api/libros` → `(B) manejador de errores`**.
+2. Si registras `(B)` antes de `(D)`, los errores lanzados dentro de `/api/libros` nunca llegan al manejador centralizado y filtran trazas por defecto.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una fuga de detalles internos en una respuesta de error"
+  pista="Nunca devuelvas err.stack ni err.detail de SQL en el JSON público; deja el detalle solo en logs con requestId."
+>
+  Un endpoint devuelve `res.status(500).json({ error: err.message, stack: err.stack })` cuando falla SQL (`column "hash_clave" does not exist`). Explica qué información sensible expone y reescribe la respuesta segura.
+
+<div slot="solucion">
+
+1. **Riesgo:** expone nombres internos de columnas de la base de datos, rutas del servidor y versiones de librerías.
+2. **Respuesta segura:** registrar `err.message` y `err.stack` en logs internos etiquetados con `req.id`, y devolver al cliente `res.status(500).json({ error: "Error interno del servidor", requestId: req.id })`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar bloqueo del event loop en Node.js"
+  pista="Recuerda que Node.js ejecuta JavaScript en un solo hilo principal para todas las peticiones entrantes."
+>
+  En «API de Biblioteca Ejemplo A», un endpoint llama `crypto.scryptSync(...)` síncrono de `200 ms` en cada login. Si llegan `50` logins a la vez, ¿cuánto espera el último usuario? ¿Cómo lo resuelves en Node.js?
+
+<div slot="solucion">
+
+1. Al ser síncrono, el hilo principal se bloquea secuencialmente: `50 × 200 ms = 10,000 ms` (`10 segundos`) para el último usuario y cualquier otro endpoint (`/salud`, `/api/libros`) queda congelado.
+2. **Solución:** usar la versión **asíncrona** (`crypto.scrypt` con `promisify`), que delega el cómputo al *thread pool* de `libuv` sin bloquear el *event loop*.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Crear el servidor base de Biblioteca Ejemplo A con /salud y requestId"
+  pista="Usa node:http (sin dependencias extra) para responder GET /salud con 200 y cualquier otra ruta con 404 JSON + X-Request-Id."
+>
+  Escribe un servidor mínimo en `node:http` que asigne `X-Request-Id` a cada petición, responda `200 { "ok": true }` en `GET /salud` y `404 { "error": "Ruta no encontrada", "requestId": ... }` en cualquier otra ruta.
+
+<div slot="solucion">
+
+```javascript
+import http from "node:http";
+import crypto from "node:crypto";
+
+const server = http.createServer((req, res) => {
+  const requestId = crypto.randomUUID();
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader("X-Request-Id", requestId);
+  if (req.method === "GET" && req.url === "/salud") {
+    res.writeHead(200);
+    return res.end(JSON.stringify({ ok: true, requestId }));
+  }
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: "Ruta no encontrada", requestId }));
+});
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Crea `biblioteca_u1.mjs` con el servidor del ejercicio reto escuchando en `localhost:3000`.
+2. Prueba `GET /salud` y `GET /no-existe` desde otra terminal (o navegador) y verifica los códigos `200` y `404` junto con la cabecera `X-Request-Id`.
+3. **Cómo comprobar tu resultado:** cada petición debe devolver un UUID distinto en `X-Request-Id` y respuestas JSON válidas sin exponer trazas internas.
+
+## Conexión con la siguiente lección
+
+Ya tienes el servidor base de «API de Biblioteca Ejemplo A» con `requestId` y manejo seguro de errores. En la **unidad 2 (APIs REST, Zod y OpenAPI)** definirás las rutas de `/api/libros` y `/api/prestamos`, validarás cada entrada con Zod y documentarás el contrato con OpenAPI.
 
 <Video youtube="Oe421EPjeBE" inicio="0:00" fin="6:30" titulo="Node.js and Express.js - Full Course" canal="freeCodeCamp.org (inglés)" />
 
@@ -99,6 +227,54 @@ En el navegador todo corre en el dispositivo del usuario. En el **backend**, un 
   ]}
 >
   ¿Qué criterio técnico conviene usar al elegir entre Node.js/TypeScript y Python/FastAPI para una API?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aumentar el límite del cuerpo JSON a 500 MB para evitar rechazar peticiones",
+    "Ejecutar funciones criptográficas síncronas directamente en el hilo principal",
+    "Usar variantes asíncronas para operaciones costosas y fijar límites estrictos de tamaño de cuerpo",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Aceptar cuerpos de 500 MB facilita ataques de agotamiento de memoria.",
+    "Las operaciones síncronas largas bloquean el event loop y congelan a todos los clientes.",
+    "Correcto: mantener el event loop libre y acotar el tamaño del payload protege la disponibilidad.",
+  ]}
+>
+  ¿Qué práctica protege el rendimiento y la disponibilidad de un servidor Node.js bajo concurrencia?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Al final de la cadena, después de todas las rutas, para capturar errores lanzados en cualquier controlador",
+    "Al principio absoluto del archivo antes de express.json() para acelerar las respuestas",
+    "Dentro de cada archivo HTML del frontend en lugar del servidor",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: al colocarse al final del pipeline, captura y normaliza cualquier error propagado con next(err).",
+    "Si va antes de las rutas, nunca verá los errores que ocurran dentro de ellas.",
+    "El middleware centralizado de errores pertenece al backend, no al HTML.",
+  ]}
+>
+  ¿En qué posición del pipeline de middlewares debe registrarse el manejador centralizado de errores?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Para cifrar las contraseñas de los usuarios antes de guardarlas en la base de datos",
+    "Para reemplazar por completo los códigos de estado HTTP como 404 y 500",
+    "Para correlacionar la respuesta que vio el usuario con la traza exacta guardada en los logs del servidor",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Un requestId es un identificador público de trazabilidad, no una función criptográfica.",
+    "Los códigos HTTP siguen siendo obligatorios junto con el requestId.",
+    "Correcto: permite localizar en segundos el error interno sin exponer detalles sensibles en la respuesta.",
+  ]}
+>
+  ¿Para qué sirve incluir un `requestId` tanto en los logs internos como en la respuesta de error al cliente?
 </Pregunta>
 
 <Tarjetas items={[

@@ -2,7 +2,7 @@
 titulo: "Criptografía asimétrica: Diffie-Hellman, RSA y curvas elípticas"
 materia: FP36
 orden: 4
-duracion_min: 20
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -32,6 +32,129 @@ Si nunca te has reunido en persona con un servidor web, ¿cómo acuerdan una lla
 ## Cifrado híbrido en la práctica
 
 La criptografía asimétrica es cientos de veces más lenta que AES. Por eso TLS usa criptografía asimétrica solo al inicio (intercambio de llaves y autenticación) y luego cifra toda la conversación con **AES-GCM** o **ChaCha20-Poly1305**.
+
+## Conexión con la unidad anterior y aviso sobre números de juguete
+
+En las unidades 2 y 3 necesitabas una llave secreta ya compartida. Aquí ves la matemática que permite acordar secretos en un canal público. **Aviso obligatorio:** los primos `23`, `11` y `17` que siguen son **estrictamente números de juguete** para hacer las cuentas a mano; en producción se usan curvas elípticas auditadas (`X25519`, `P-256`) o RSA `≥ 2048–3072` bits con relleno estándar (`OAEP`), siempre mediante **Web Crypto (`crypto.subtle`) o `node:crypto`**, nunca implementados a mano.
+
+**Cuándo NO usar RSA crudo («textbook RSA»):** calcular `m^e mod n` sin relleno aleatorio (`OAEP`) es determinista y vulnerable a múltiples ataques algebraicos; jamás cifres texto real con RSA sin biblioteca estándar ni para archivos grandes (usa cifrado híbrido).
+
+## Ejemplo 1 · Diffie-Hellman a mano con números de juguete (`p = 23, g = 5`)
+
+*(Números de juguete solo para aprender; inseguros en producción).*
+- Parámetros públicos: `p = 23`, `g = 5`.
+- **Ana** elige secreto privado `a = 6` y envía `A = 5^6 mod 23`:
+  `5^2 = 25 ≡ 2 (mod 23)` → `5^6 = (5^2)^3 ≡ 2^3 = 8 (mod 23)` → envía **`A = 8`**.
+- **Beto** elige secreto privado `b = 15` y envía `B = 5^15 mod 23`:
+  `5^15 mod 23 = 19` → envía **`B = 19`**.
+- **Secreto compartido en ambos extremos:**
+  - Ana calcula `B^a mod 23 = 19^6 mod 23 = 2`.
+  - Beto calcula `A^b mod 23 = 8^15 mod 23 = 2`.
+  Ambos obtienen **`s = 2`** sin haber transmitido jamás `a = 6` ni `b = 15`.
+
+## Ejemplo 2 · RSA a mano con números de juguete (`p = 11, q = 17`)
+
+*(Números de juguete solo para aprender; en producción `p` y `q` tienen cientos de dígitos).*
+1. Módulo público: `n = 11 × 17 = 187`.
+2. Totiente de Euler: `φ(n) = (11 − 1)(17 − 1) = 10 × 16 = 160`.
+3. Exponente público: `e = 7` (coprimo con `160`).
+4. Exponente privado `d`: buscamos `7 × d ≡ 1 (mod 160)` → `7 × 23 = 161 ≡ 1 (mod 160)` → **`d = 23`**.
+5. **Cifrar** mensaje `m = 9` con llave pública `(e=7, n=187)`: `c = 9^7 mod 187 = 70`.
+6. **Descifrar** `c = 70` con llave privada `(d=23, n=187)`: `m = 70^23 mod 187 = 9`.
+
+## Errores comunes en criptografía asimétrica
+
+- **Usar Diffie-Hellman sin autenticación:** un intermediario activo (MITM) puede hacer un intercambio con Ana y otro con Beto y leer todo; siempre se combina con firmas/certificados (unidad 5).
+- **Cifrar archivos grandes directamente con RSA:** RSA solo cifra bloques pequeños (menos que el tamaño de la llave) y es muy lento; genera una llave simétrica aleatoria `AES-256-GCM` para el archivo y cifra únicamente esa llave con asimétrica (**cifrado híbrido**).
+- **Conservar RSA de `1024` bits:** está obsoleto; los estándares actuales exigen al menos `2048–3072` bits o preferiblemente curvas elípticas (`X25519` / `Ed25519`).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Comprobar que Ana y Beto llegan al mismo secreto en Diffie-Hellman (juguete)"
+  pista="Calcula g^a mod p y g^b mod p primero, luego eleva el valor recibido a tu secreto privado."
+>
+  *(Números de juguete, solo didácticos).* Con `p = 23` y `g = 5`, Ana elige `a = 4` y Beto elige `b = 3`. Calcula `A`, `B` y el secreto compartido `s` por ambos lados.
+
+<div slot="solucion">
+
+1. `A = 5^4 mod 23 = 625 mod 23 = 4` (pues `23 × 27 = 621`).
+2. `B = 5^3 mod 23 = 125 mod 23 = 10` (pues `23 × 5 = 115`).
+3. Ana: `B^a mod 23 = 10^4 mod 23 = 10,000 mod 23 = 18`.
+4. Beto: `A^b mod 23 = 4^3 mod 23 = 64 mod 23 = 18`.
+5. Secreto compartido exacto: **`s = 18`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Verificar el inverso modular `d` de una llave RSA de juguete"
+  pista="Calcula φ(n) = (p-1)(q-1) y comprueba que (e × d) mod φ(n) === 1."
+>
+  *(Números de juguete, solo didácticos).* Con `p = 5`, `q = 11` y `e = 3`: calcula `n`, `φ(n)` y verifica que `d = 27` es la llave privada válida.
+
+<div slot="solucion">
+
+1. `n = 5 × 11 = 55`.
+2. `φ(n) = (5 − 1)(11 − 1) = 4 × 10 = 40`.
+3. Comprobación: `e × d = 3 × 27 = 81`; `81 mod 40 = 1` → **`d = 27` es válido**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Explicar por qué se necesita cifrado híbrido para enviar un PDF de 20 MB"
+  pista="Compara velocidad y límite de tamaño de RSA frente a AES-256-GCM."
+>
+  Un compañero intenta cifrar un archivo PDF de `20 MB` directamente con una llave pública RSA de `2048` bits y la biblioteca lanza error de tamaño. Explica por qué ocurre y describe los 3 pasos del cifrado híbrido que lo resuelve.
+
+<div slot="solucion">
+
+1. **Por qué falla:** RSA de `2048` bits con relleno OAEP solo puede cifrar menos de ~`200 bytes` por operación y es cientos de veces más lento que AES.
+2. **Cifrado híbrido (3 pasos):** (a) generar una llave aleatoria simétrica de `256` bits, (b) cifrar el PDF de `20 MB` con `AES-256-GCM`, y (c) cifrar únicamente los `32 bytes` de la llave AES con la llave pública del destinatario.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Ejecutar exponenciación modular rápida en JavaScript (didáctico) y compararlo con Web Crypto"
+  pista="Usa BigInt para evitar pérdida de precisión y recuerda que en producción se usa crypto.subtle / node:crypto."
+>
+  Escribe `modPow(base, exp, mod)` con `BigInt` en JavaScript y comprueba las cuentas de los Ejemplos 1 y 2 (`5^6 mod 23`, `9^7 mod 187`, `70^23 mod 187`).
+
+<div slot="solucion">
+
+```javascript
+function modPow(base, exp, mod) {
+  let res = 1n, b = BigInt(base) % BigInt(mod), e = BigInt(exp), m = BigInt(mod);
+  while (e > 0n) {
+    if (e & 1n) res = (res * b) % m;
+    b = (b * b) % m;
+    e >>= 1n;
+  }
+  return Number(res);
+}
+console.log(modPow(5, 6, 23), modPow(9, 7, 187), modPow(70, 23, 187)); // 8 70 9
+```
+
+*(Solo para aprendizaje de aritmética modular; para producción usa `node:crypto` o `crypto.subtle`).*
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa `<DiffieHellman />` arriba con `p = 23, g = 5, a = 6, b = 15` y confirma que el simulador coincide con tu cálculo a mano (`A = 8, B = 19, s = 2`).
+2. Corre `modPow` del ejercicio reto en Node.js y verifica también el ejercicio básico (`A = 4, B = 10, s = 18`).
+3. **Cómo comprobar tu resultado:** ambos caminos (a mano y `modPow`) deben coincidir al 100 %, y recuerda documentar en tu código que esos primos son de juguete.
+
+## Conexión con la siguiente lección
+
+Diffie-Hellman acuerda un secreto frente a espías pasivos, pero no prueba quién está del otro lado de la conexión. En la **unidad 5 (Firmas digitales, PKI y TLS)** cerrarás el ciclo de confianza con firmas, certificados X.509 y TLS 1.3.
 
 <Video youtube="NmM9HA2MQGI" inicio="0:00" fin="7:30" titulo="Secret Key Exchange (Diffie-Hellman) - Computerphile" canal="Computerphile (inglés)" />
 <Video youtube="GSIDS_lvRv4" inicio="0:00" fin="7:00" titulo="Public Key Cryptography - Computerphile" canal="Computerphile (inglés)" />
@@ -84,6 +207,70 @@ La criptografía asimétrica es cientos de veces más lenta que AES. Por eso TLS
   ]}
 >
   ¿En qué consiste el cifrado híbrido que usan HTTPS y SSH?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los primos chicos como 11 y 17 son suficientes si se mantienen secretos en el servidor",
+    "Porque RSA sin relleno (m^e mod n) es el estándar recomendado por NIST para archivos grandes",
+    "Porque los primos pequeños se factorizan al instante y solo sirven como ejemplos de juguete",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Factorizar n = 187 toma microsegundos; los primos pequeños nunca ofrecen seguridad real.",
+    "RSA crudo sin relleno OAEP es inseguro y no se usa para archivos grandes.",
+    "Correcto: en producción se usan bibliotecas auditadas con curvas elípticas (X25519) o RSA ≥ 2048–3072 bits + OAEP.",
+  ]}
+>
+  ¿Por qué los ejemplos de RSA con `p = 11, q = 17` jamás deben llevarse a producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permite que un atacante pasivo calcule los exponentes privados con una división simple",
+    "Impide utilizar AES-GCM después de completar el intercambio de llaves",
+    "No autentica la identidad del otro extremo, quedando vulnerable a un intermediario activo (MITM)",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Con parámetros reales grandes, el logaritmo discreto es inviable para un espía pasivo.",
+    "Justamente se usa para derivar la llave de sesión que luego alimenta AES-GCM.",
+    "Correcto: Diffie-Hellman puro necesita firmas digitales y certificados (PKI) para evitar suplantación.",
+  ]}
+>
+  ¿Qué amenaza sigue abierta si usas Diffie-Hellman clásico sin firmas digitales ni certificados?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar Web Crypto (crypto.subtle) o node:crypto con algoritmos estándar como X25519 o RSA-OAEP",
+    "Escribir tu propia función modPow con primos de 4 dígitos para cifrar sesiones",
+    "Cifrar todo un video de 500 MB directamente bloque por bloque con RSA",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las bibliotecas estándar implementan parámetros seguros, rellenos y protección contra canales laterales.",
+    "Implementar criptografía propia con números chicos es completamente inseguro.",
+    "Los archivos grandes siempre se cifran con cifrado híbrido (AES-GCM + asimétrica para la llave).",
+  ]}
+>
+  ¿Qué opción debes elegir para usar criptografía asimétrica en una aplicación real?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aumenta el tamaño de la llave privada al doble en cada operación de cifrado",
+    "Impide que el destinatario pueda descifrar el mensaje con su llave privada",
+    "El mismo mensaje claro produce siempre el mismo cifrado y queda expuesto a ataques algebraicos",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El tamaño de la llave privada permanece fijo sin importar cuántos mensajes se cifren.",
+    "El destinatario sí puede descifrar, pero el esquema carece de seguridad semántica.",
+    "Correcto: sin relleno aleatorio como OAEP, RSA es determinista y vulnerable a ataques matemáticos.",
+  ]}
+>
+  ¿Por qué es peligroso usar «RSA de libro de texto» (`m^e mod n`) sin relleno aleatorio como OAEP?
 </Pregunta>
 
 <Tarjetas items={[
