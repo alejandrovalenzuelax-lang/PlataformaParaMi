@@ -2,7 +2,7 @@
 titulo: "Modelos de nube: IaaS, PaaS, SaaS y serverless"
 materia: FP33
 orden: 1
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -41,6 +41,116 @@ Hace quince años, publicar un proyecto universitario implicaba comprar o rentar
 
 <Cuidado>Serverless no significa "sin servidores": significa que el proveedor administra los servidores por ti y te cobra (o cuenta cuota) solo por ejecución real.</Cuidado>
 
+## De dónde venimos y por qué comparar por concepto
+
+Esta unidad abre **Cloud computing (FP33)**. Antes de memorizar nombres comerciales de un proveedor en particular, aprende a elegir el **concepto arquitectónico** correcto: máquina virtual (IaaS), plataforma administrada (PaaS), ejecución bajo demanda (serverless) o software listo para usar (SaaS). Si dominas la frontera de responsabilidades de cada modelo, podrás trabajar en cualquier nube sin quedar atrapado en una sola marca.
+
+**Cuándo NO usar serverless:** cuando tu carga necesita conexiones persistentes largas (por ejemplo, un servidor de videojuegos en tiempo real), procesos que corren horas sin pausa o latencia ultraestable sin arranques en frío (*cold starts*). En esos casos una VM (IaaS) o un contenedor con réplicas activas (PaaS) resulta más predecible y barato.
+
+## Ejemplo 1 · Comparación de costo por concepto (tarifas ficticias)
+
+Supón estas **tarifas ficticias** (usadas solo para comparar órdenes de magnitud, no son precios oficiales de ningún proveedor):
+- **Máquina virtual encendida 24/7 (IaaS):** `0.04 USD/hora` durante `730 horas/mes`.
+- **Función bajo demanda (Serverless):** `0.20 USD` por cada `1,000,000` de peticiones.
+
+Compara un sitio académico pequeño que recibe `50,000` peticiones al mes:
+1. **Con IaaS (VM 24/7):** `0.04 × 730 = 29.20 USD/mes`, incluso si nadie entra a las 3:00 a. m. Además, tú debes parchar Linux y renovar certificados.
+2. **Con Serverless:** `(50,000 / 1,000,000) × 0.20 = 0.01 USD/mes` (prácticamente cero, y dentro de cuotas gratuitas), sin administrar sistema operativo.
+
+## Ejemplo 2 · Elegir entre nube pública, privada e híbrida por requisitos
+
+Una clínica escolar ficticia («Clínica Ejemplo A») tiene dos cargas de trabajo: (a) expedientes médicos con regulación estricta de resguardo local y (b) un portal de citas públicas que recibe picos al inicio del semestre.
+1. Si pusiera todo en **nube privada local**, tendría que comprar servidores de sobra solo para los picos semestrales.
+2. Si pusiera todo en **nube pública**, violaría su política interna de resguardo físico de expedientes.
+3. Con **nube híbrida**, conserva los expedientes en su servidor privado local y aloja el portal de citas en nube pública (PaaS), comunicados solo con citas anónimas mediante una API cifrada.
+
+## Errores comunes al adoptar la nube
+
+- **Elegir IaaS por costumbre para un sitio estático:** pagar y parchar una VM completa para servir HTML y CSS que caben en alojamiento estático administrado (PaaS/CDN).
+- **Migrar sin rediseñar (*lift and shift* ciego):** mover una app que guarda archivos en disco local a un servicio PaaS efímero hace que esos archivos desaparezcan en cada reinicio.
+- **Ignorar el acoplamiento al proveedor (*vendor lock-in*):** usar funciones propietarias no estándar sin aislarlas tras una interfaz propia encarece cualquier migración futura.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasificar cuatro cargas por modelo de servicio"
+  pista="Pregúntate quién parchea el sistema operativo y si la carga corre 24/7 o solo por evento."
+>
+  Asigna el modelo conceptual más adecuado (IaaS, PaaS, Serverless o SaaS) a cada caso:
+  1. Enviar un correo de bienvenida solo cuando se registra un usuario nuevo.
+  2. Instalar un software contable heredado que exige una versión específica del kernel de Linux.
+  3. Usar una herramienta de gestión de tareas en el navegador sin escribir código.
+  4. Desplegar una API REST en Node.js desde Git sin administrar el sistema operativo.
+
+<div slot="solucion">
+
+1. **Serverless:** se ejecuta solo ante el evento de registro y escala a cero en reposo.
+2. **IaaS:** necesitas control directo sobre el sistema operativo y el kernel.
+3. **SaaS:** aplicación terminada operada totalmente por el proveedor.
+4. **PaaS:** entregas tu código y la plataforma gestiona el runtime, red y parches del SO.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el punto de cruce entre IaaS y Serverless (tarifas ficticias)"
+  pista="Divide el costo mensual fijo de la VM entre el costo por millón de peticiones serverless."
+>
+  Con las mismas **tarifas ficticias** del Ejemplo 1 (VM a `29.20 USD/mes` frente a Serverless a `0.20 USD` por millón de peticiones), ¿a partir de cuántos millones de peticiones al mes el costo puro de peticiones serverless supera al costo fijo de la VM?
+
+<div slot="solucion">
+
+1. Plantea la igualdad: `0.20 × M = 29.20`, donde `M` son millones de peticiones al mes.
+2. Despeja: `M = 29.20 / 0.20 = 146` millones de peticiones al mes.
+3. Conclusión: con tráfico bajo o irregular, serverless gana ampliamente; con tráfico masivo y constante, una instancia fija puede resultar más económica (siempre sumando el costo humano de administrarla).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evaluar riesgo de arranque en frío (cold start)"
+  pista="Compara el impacto de 400 ms extra en un proceso en segundo plano frente a una API interactiva con presupuesto de 100 ms."
+>
+  Tu equipo quiere mover dos procesos a funciones serverless: (A) generación de miniaturas de imágenes subidas por usuarios y (B) un motor de autocompletado que debe responder en menos de `80 ms` en cada tecla. ¿En cuál conviene serverless y en cuál no? Justifica.
+
+<div slot="solucion">
+
+1. **Proceso A (miniaturas):** ideal para **serverless**, porque es asíncrono y un *cold start* de `300–500 ms` es imperceptible para el usuario.
+2. **Proceso B (autocompletado `< 80 ms`):** NO conviene serverless puro que escale a cero, porque un arranque en frío rompería el presupuesto de latencia; conviene una instancia siempre caliente (PaaS/contenedor residente).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una matriz de decisión por concepto para un proyecto escolar"
+  pista="Evalúa costo en reposo, esfuerzo operativo, control del SO y riesgo de acoplamiento."
+>
+  Una cooperativa ficticia («Cooperativa Ejemplo B») necesita: (1) un sitio informativo estático, (2) una tarea nocturna de 10 segundos para respaldar estadísticas y (3) un correo corporativo. Propón qué modelo de nube usar en cada componente sin mencionar marcas comerciales y explica cómo reducir el acoplamiento.
+
+<div slot="solucion">
+
+1. **Sitio informativo:** PaaS de alojamiento estático con CDN (costo casi cero y mantenimiento nulo).
+2. **Tarea nocturna de 10 s:** función Serverless programada por cron (no paga 23 horas y 59 minutos de ocio).
+3. **Correo corporativo:** SaaS (operar un servidor de correo propio en IaaS exige administrar reputación de IP, DKIM, SPF y antispam).
+4. **Reducir acoplamiento:** generar el sitio con estándares web (HTML/CSS/JS) y mantener la lógica de la tarea separada del disparador específico del proveedor.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada sin tarjeta ni cuenta de pago (20 minutos)
+
+1. Abre un archivo local `arquitectura-nube.md` en tu computadora (no necesitas cuenta en ningún proveedor ni tarjeta).
+2. Toma el proyecto **PlataformaParaMi** y clasifica sus tres piezas reales —repositorio y CI, sitio estático generado (`dist/`) y almacenamiento local del estudiante (`IndexedDB`)— indicando qué modelo conceptual corresponde a cada una y quién es responsable de parchar el sistema operativo.
+3. **Cómo comprobar tu resultado:** verifica que en tu tabla el estudiante no administra ningún SO en producción, la CI ejecuta compilación efímera por evento y el sitio estático se sirve desde PaaS/CDN.
+
+## Conexión con la siguiente lección
+
+Ya sabes elegir el nivel de abstracción adecuado. En la **unidad 2 (Cómputo)** bajarás un escalón para comparar máquinas virtuales con contenedores Docker y entender por qué escalar horizontalmente exige aplicaciones sin estado local.
+
 ## Video de apoyo
 
 <Video youtube="M988_fsOSWo" inicio="0:00" fin="6:00"
@@ -66,6 +176,21 @@ Hace quince años, publicar un proyecto universitario implicaba comprar o rentar
 <Pregunta opciones={["Nube híbrida","Nube exclusivamente pública","Nube exclusivamente local sin internet"]} correcta={0}
           explicacion={["Combinar infraestructura local propia con servicios en nube pública define la nube híbrida.","Una nube pública no incluye hardware local propio.","Sin conexión a nube externa sería únicamente local (on-premises)." ]}>
   Un hospital mantiene su base de expedientes en servidores locales y usa nube pública para copias cifradas y portal web. ¿Qué modelo usa?
+</Pregunta>
+
+<Pregunta opciones={["Elegir una máquina virtual IaaS 24/7 para ahorrar dinero cuando nadie entra","Instalar manualmente un sistema operativo completo dentro del navegador del cliente","Usar una función serverless bajo demanda que escale a cero en horas sin tráfico"]} correcta={2}
+          explicacion={["Una VM encendida todo el mes cobra horas ociosas y suma mantenimiento del SO.","Los navegadores no hospedan servidores de producción para otros usuarios.","Correcto: serverless cobra solo por ejecuciones reales y elimina el mantenimiento del SO." ]}>
+  Un sitio de eventos escolares recibe 30,000 visitas al mes concentradas en dos días y casi cero el resto del tiempo. ¿Qué concepto reduce mejor costo y mantenimiento?
+</Pregunta>
+
+<Pregunta opciones={["Porque serverless solo acepta archivos de texto plano sin lógica de negocio","Porque las funciones serverless siempre cuestan más que comprar hardware propio","Porque los arranques en frío y límites de tiempo perjudican cargas persistentes de baja latencia"]} correcta={2}
+          explicacion={["Serverless ejecuta lógica completa en múltiples lenguajes.","Con tráfico esporádico suele ser mucho más barato que comprar hardware.","Correcto: conexiones persistentes o presupuestos estrictos de milisegundos encajan mejor en instancias residentes." ]}>
+  ¿Por qué NO conviene usar funciones serverless que escalan a cero para un servidor de juegos en tiempo real con conexiones persistentes?
+</Pregunta>
+
+<Pregunta opciones={["Que el proveedor actualiza el SO, pero tú sigues siendo responsable de tu código y configuración","Que al usar PaaS desaparece cualquier necesidad de revisar permisos o secretos","Que PaaS te obliga a compilar el kernel de Linux antes de cada despliegue"]} correcta={0}
+          explicacion={["En PaaS el proveedor gestiona el sistema operativo, pero la seguridad de tu código y secretos sigue siendo tuya.","Los secretos y permisos de tu aplicación siguen bajo tu responsabilidad.","Compilar el kernel nunca forma parte de PaaS." ]}>
+  Al elegir PaaS en lugar de IaaS, ¿qué cambia exactamente en tu responsabilidad operativa?
 </Pregunta>
 
 ## Tarjetas de repaso

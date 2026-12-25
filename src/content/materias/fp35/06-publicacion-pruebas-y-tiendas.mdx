@@ -2,7 +2,7 @@
 titulo: "Publicación móvil: pruebas, firma, tiendas y despliegue PWA"
 materia: FP35
 orden: 6
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -41,6 +41,107 @@ Antes de publicar una nueva versión (nativa o PWA), comprueba cuatro frentes:
 
 <Cuidado>Guarda las llaves de firma (`.keystore` y contraseñas) fuera del repositorio Git y con respaldo seguro en un gestor de contraseñas; jamás las subas a GitHub.</Cuidado>
 
+## Conexión con la unidad anterior y cierre de FP35
+
+En la **unidad 5** blindaste tu app móvil. Aquí completas el ciclo llevando una versión verificada hasta las manos del usuario final —ya sea como PWA en despliegue continuo o como paquete firmado en tiendas— sin romper los datos guardados de quienes ya la usan.
+
+**Cuándo NO lanzar a 100 % de usuarios el primer día (en tiendas):** en apps con miles de usuarios activos, publicar directamente al `100 %` significa que un bug de migración local o de un modelo de teléfono específico afectará a todos de golpe. Usa **despliegue gradual (*staged rollout*)** (`5 % → 25 % → 100 %`) monitoreando tasa de fallos (*crash-free rate*) antes de ampliar.
+
+## Ejemplo 1 · Versionado semántico (`MAYOR.MENOR.PARCHE`) + código entero (`versionCode`)
+
+En Android y en gestión de versiones móviles conviven dos identificadores:
+- **`versionName` (`1.4.2`):** legible para humanos (`1` = cambio mayor incompatible, `4` = nueva función compatible, `2` = corrección de error).
+- **`versionCode` (`14` → `15`):** entero estrictamente creciente que las tiendas usan internamente para saber qué paquete es más nuevo. Si intentas subir un AAB con el mismo `versionCode` que ya existía, la tienda lo rechaza automáticamente.
+
+## Ejemplo 2 · Migración segura de esquema local en IndexedDB (`onupgradeneeded`)
+
+Si en la versión `1` guardabas notas con `{ id, texto }` y en la versión `2` agregas `{ id, texto, etiquetas: [] }`, debes migrar los registros existentes sin borrar la base:
+1. Sube la versión de la base local de `1` a `2`.
+2. Dentro del manejador de actualización (`onupgradeneeded`), recorre los registros existentes y añade `etiquetas: []` solo donde falte, preservando intactos los `id` y el `texto`.
+3. Agrega una prueba automatizada que cree una base en formato v1, ejecute la migración a v2 y compruebe que ninguna nota se perdió.
+
+## Errores comunes al publicar apps móviles
+
+- **Perder la llave de firma (`.keystore`) o subirla a Git:** perderla te impide actualizar tu app publicada; subirla a Git permite a terceros firmar paquetes maliciosos haciéndose pasar por ti.
+- **No probar la actualización *encima* de la versión anterior:** una instalación limpia puede funcionar perfecta mientras una actualización sobre datos viejos se cierra al abrir.
+- **Ignorar el presupuesto de JavaScript y CPU móvil:** un paquete de `600 KB` que abre rápido en tu laptop con fibra puede tardar 6 segundos en parsearse en un Android de gama media.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir el nuevo número de versión semántica y versionCode"
+  pista="Corrección de bug sube PARCHE; nueva función compatible sube MENOR; cambio incompatible sube MAYOR; versionCode siempre sube en +1."
+>
+  Tu app está en `versionName = "1.2.3"` y `versionCode = 12`. Corriges un error visual sin agregar funciones ni romper compatibilidad. ¿Cuáles son los nuevos `versionName` y `versionCode`? ¿Y si en la siguiente entrega agregas un modo de repaso nuevo compatible?
+
+<div slot="solucion">
+
+1. Corrección de error: `versionName = "1.2.4"`, `versionCode = 13`.
+2. Nueva función compatible: `versionName = "1.3.0"`, `versionCode = 14`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diseñar una lista de verificación previa a publicación móvil"
+  pista="Cubre pruebas automatizadas, rendimiento/peso, accesibilidad en 320 px, migración de datos locales y modo sin conexión."
+>
+  Antes de liberar la versión `2.0.0` de una PWA educativa, enumera 5 comprobaciones técnicas obligatorias que deben pasar en verde antes de fusionar a `main`.
+
+<div slot="solucion">
+
+1. Pruebas unitarias y verificación de tipos (`npm run tipos` y `npm test`).
+2. Presupuesto de JavaScript móvil (`<= 150 KB` gzip por lección) y Lighthouse móvil (`>= 90` en rendimiento y accesibilidad).
+3. Auditoría de accesibilidad (`axe`) a `320 px` en claro y oscuro.
+4. Prueba de migración de datos locales (respaldo JSON e IndexedDB de versión anterior intactos).
+5. Prueba en modo sin conexión verificando Service Worker y caché actualizado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplicar despliegue gradual (staged rollout) ante una regresión"
+  pista="Piensa cuántos usuarios se ven afectados si detienes el rollout en el 5 % frente a publicarlo al 100 %."
+>
+  Publicas una actualización para `40,000` usuarios usando un despliegue gradual inicial del `5 %`. Dos horas después, las métricas reportan cierres inesperados en teléfonos con Android 11. ¿Cuántos usuarios como máximo recibieron la versión fallida y qué haces de inmediato?
+
+<div slot="solucion">
+
+1. Usuarios máximos alcanzados: `5 % × 40,000 = 2,000` usuarios (el `95 %`, es decir `38,000` personas, quedaron protegidas).
+2. Acción inmediata: **pausar el despliegue gradual**, reproducir y corregir el fallo en Android 11 con prueba de regresión, subir un nuevo `versionCode` y reiniciar el despliegue desde `5 %`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Planear la actualización del Service Worker sin dejar páginas rotas"
+  pista="Explica cómo el nuevo Service Worker entra en estado waiting y por qué conviene avisar al usuario o activar limpiamente al recargar."
+>
+  Si el nuevo Service Worker toma control a mitad de una sesión mientras la página ya tiene cargado un archivo JS de la versión anterior, puede fallar al cargar fragmentos dinámicos viejos. Describe cómo manejar una actualización limpia del Service Worker en una PWA.
+
+<div slot="solucion">
+
+1. El navegador descarga e instala el nuevo Service Worker en segundo plano y lo deja en estado `waiting` mientras haya pestañas abiertas con la versión anterior.
+2. Muestra un aviso discreto «Nueva versión disponible — Recargar» (o activa el nuevo SW cuando el usuario cierra y reabre la app).
+3. En el evento `activate`, elimina las cachés de versiones anteriores para liberar espacio sin tocar IndexedDB.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Ejecuta localmente el chequeo de presupuesto móvil real de PlataformaParaMi (`npm run build` y `npm run presupuesto:js`) y anota el peso máximo gzip de las lecciones de `fp35`.
+2. Revisa `src/lib/respaldo.ts` para comprobar cómo la plataforma exporta e importa el progreso del estudiante con versión de esquema.
+3. **Cómo comprobar tu resultado:** todas las páginas de `fp35` deben quedar por debajo de `150 KB` gzip y `presupuesto:js` debe terminar con código `0`.
+
+## Cierre de FP35
+
+Completaste el recorrido móvil completo: elección de plataforma (nativo, multiplataforma, PWA), ergonomía táctil accesible desde `320 px`, arquitectura sin conexión, ciclo de vida y permisos en contexto, seguridad OWASP Mobile y publicación controlada. En el siguiente bloque integrarás estas bases técnicas con negocio, comercio electrónico y analítica de datos.
+
 ## Video de apoyo
 
 <Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30"
@@ -66,6 +167,21 @@ Antes de publicar una nueva versión (nativa o PWA), comprueba cuatro frentes:
 <Pregunta opciones={["La PWA se despliega al instante tras pasar CI sin cuota ni revisión de tienda","La PWA solo se instala en escritorio","Las tiendas no piden políticas de privacidad"]} correcta={0}
           explicacion={["Publicar en la web permite iterar rápido a costo $0 manteniendo HTTPS y Service Worker.","Las PWA se instalan en teléfonos Android e iOS desde el navegador.","Las tiendas exigen declaraciones de privacidad y revisión por cada versión." ]}>
   ¿Cuál es una diferencia operativa importante entre publicar una PWA y publicar en tiendas cerradas?
+</Pregunta>
+
+<Pregunta opciones={["Liberar directamente al 100 % de usuarios para detectar todos los fallos en el primer minuto","Desactivar los reportes de cierres inesperados durante la primera semana","Liberar primero a un porcentaje pequeño (como 5 %) y pausar si aparecen fallos antes de ampliar"]} correcta={2}
+          explicacion={["Liberar al 100 % expone a toda tu base de usuarios a cualquier regresión inesperada.","Sin monitoreo de fallos no sabrías si la nueva versión rompió teléfonos reales.","Correcto: el despliegue gradual (staged rollout) limita el impacto de regresiones y permite pausar a tiempo." ]}>
+  ¿En qué consiste el despliegue gradual (*staged rollout*) al publicar una nueva versión en tiendas móviles?
+</Pregunta>
+
+<Pregunta opciones={["Borrar toda la base IndexedDB en cada actualización para simplificar el código","Mantener siempre la misma versión de esquema aunque cambien los campos guardados","Incrementar la versión del esquema y migrar los registros previos preservando los datos del usuario"]} correcta={2}
+          explicacion={["Borrar IndexedDB destruye los apuntes y el progreso del usuario.","Cambiar campos sin migrar puede lanzar excepciones al leer registros antiguos.","Correcto: migrar el esquema en onupgradeneeded y probarlo sobre datos v1 protege la continuidad." ]}>
+  ¿Cómo debe manejar una app móvil un cambio de formato en los datos guardados localmente entre la versión 1 y la versión 2?
+</Pregunta>
+
+<Pregunta opciones={["versionCode puede repetirse en cada entrega mientras cambie la fecha de compilación","versionCode es solo un texto decorativo que el usuario ve en la tienda","versionCode es un entero estrictamente creciente que las tiendas usan para validar actualizaciones"]} correcta={2}
+          explicacion={["Las tiendas rechazan cualquier paquete cuyo versionCode no sea mayor al publicado previamente.","El texto visible para el usuario es versionName (como 1.2.4).","Correcto: cada nuevo paquete subido debe incrementar versionCode de forma estricta." ]}>
+  ¿Qué papel cumple `versionCode` al publicar actualizaciones de una aplicación Android?
 </Pregunta>
 
 ## Tarjetas de repaso

@@ -2,7 +2,7 @@
 titulo: "Infraestructura como código (Terraform) y CI/CD"
 materia: FP33
 orden: 5
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -43,6 +43,129 @@ Solo cuando todo queda en verde se integra el cambio a `main`, lo que dispara el
 
 <Cuidado>Nunca guardes contraseñas ni llaves de API dentro de archivos `.tf`, `.yml` o código del repo: usa los secretos del proveedor de CI (como `GEMINI_API_KEY` en GitHub Secrets).</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO automatizar con Terraform
+
+En la **unidad 4** definiste buckets, bases y respaldos. Aquí haces que toda esa infraestructura sea **reproducible y auditable** mediante archivos declarativos (IaC) y flujos automáticos de CI/CD.
+
+**Cuándo NO usar Terraform desde el día uno:** si estás construyendo un prototipo personal de fin de semana que solo usa alojamiento estático conectado a Git (como un sitio Astro básico), introducir módulos complejos de Terraform y estado remoto agrega fricción innecesaria. Cuando el proyecto tiene múltiples ambientes (pruebas y producción), reglas de red o varios colaboradores, IaC paga su inversión de inmediato.
+
+## Ejemplo 1 · Leer un bloque declarativo conceptual de IaC y su `plan`
+
+En IaC declarativa describes **qué quieres que exista**, no los clics paso a paso:
+
+```hcl
+resource "almacenamiento_objetos" "respaldos" {
+  nombre            = "ejemplo-respaldos-2026"
+  acceso_publico    = false
+  retencion_dias    = 30
+}
+```
+
+1. **Primera ejecución (`plan`):** detecta `0` recursos actuales y `1` deseado → propone `+ crear almacenamiento_objetos.respaldos`.
+2. **Cambio en un PR (`retencion_dias = 60`):** `plan` propone `~ modificar retencion_dias: 30 -> 60` sin destruir el bucket.
+3. **Deriva manual (*configuration drift*):** si alguien cambió `acceso_publico = true` a mano en la consola web, el siguiente `plan` lo detecta y propone revertirlo a `false`.
+
+## Ejemplo 2 · Anatomía de un job seguro en GitHub Actions
+
+Observa cuatro decisiones de seguridad presentes en el CI real de este repositorio:
+
+```yaml
+permissions: {}
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test
+```
+
+- `permissions: {}` revoca permisos globales por defecto y solo concede `contents: read` donde hace falta.
+- `npm ci` respeta exactamente `package-lock.json` en lugar de resolver versiones nuevas al vuelo.
+
+## Errores comunes en IaC y CI/CD
+
+- **Subir el archivo de estado (`terraform.tfstate`) a Git:** el archivo de estado puede contener valores sensibles y provoca conflictos si dos personas aplican cambios a la vez; se guarda en un backend remoto cifrado con bloqueo (*locking*).
+- **Ejecutar `apply` sin revisar `plan`:** un cambio de nombre en una base de datos puede marcar el recurso como `-/+ destroy and recreate`, borrando datos reales si nadie leyó el plan.
+- **Usar `npm install` en vez de `npm ci` en CI:** puede instalar versiones distintas a las probadas localmente y romper la reproducibilidad.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Interpretar símbolos de salida de un plan de IaC"
+  pista="Recuerda: + crea, ~ actualiza en sitio, - destruye y -/+ destruye y vuelve a crear."
+>
+  Antes de aprobar un PR, la salida de `terraform plan` muestra:
+  `+ recurso A`, `~ recurso B`, `-/+ base_datos_principal`.
+  ¿Por qué debes detener el despliegue y revisar el tercer elemento?
+
+<div slot="solucion">
+
+1. `+` crea un recurso nuevo y `~` modifica uno existente sin borrarlo.
+2. **`-/+` en `base_datos_principal`** significa que el cambio exige **destruir la base de datos actual y crear una nueva vacía**, lo que provocaría pérdida total de datos si se aplica sin migración ni respaldo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar deriva de configuración (configuration drift)"
+  pista="Piensa qué ocurre cuando alguien cambia una regla de firewall a mano en la consola web sin actualizar el archivo IaC."
+>
+  Durante una emergencia nocturna, alguien abre un puerto en la consola web para depurar y olvida cerrarlo. Al día siguiente, el equipo corre `terraform plan`. ¿Qué mostrará el plan y por qué ese mecanismo mejora la seguridad?
+
+<div slot="solucion">
+
+1. El `plan` comparará el estado real en la nube con el código en Git y mostrará la diferencia (`~` o `-` para retirar la regla manual no declarada).
+2. Al aplicar el estado versionado, se restaura la configuración auditada y se elimina la regla temporal olvidada.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Asegurar un workflow de CI con mínimo privilegio"
+  pista="Revisa si el workflow concede permisos de escritura innecesarios o imprime variables secretas en consola."
+>
+  Un workflow de pruebas que solo corre `vitest` declara `permissions: write-all` y ejecuta `echo ${{ secrets.API_KEY }}` para depurar. Explica los dos riesgos y corrígelos.
+
+<div slot="solucion">
+
+1. **`permissions: write-all`:** otorga escritura innecesaria sobre el repositorio y paquetes; debe reemplazarse por `permissions: { contents: read }`.
+2. **`echo` de secretos:** jamás imprimas secretos en logs de CI (aunque el sistema intente enmascararlos, pueden filtrarse transformados); comprueba solo si está definida la variable sin mostrar su valor.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar las puertas de calidad de un pipeline CI/CD"
+  pista="Ordena de más rápido a más lento para fallar temprano (fail fast): tipos/lint → unitarias → build → e2e."
+>
+  Tu pipeline actual tarda `12 minutos` porque primero ejecuta pruebas end-to-end y al final revisa errores de tipos TypeScript. Reordena los cuatro pasos (`tipos`, `unitarias`, `build`, `e2e`) aplicando el principio *fail fast* y explica cuánto tiempo ahorras cuando hay un error de sintaxis.
+
+<div slot="solucion">
+
+1. Orden *fail fast*: **`tipos` (~10 s) → `unitarias` (~5 s) → `build` (~20 s) → `e2e` (~2 min)**.
+2. Si existe un error de tipos o sintaxis, el pipeline falla en ~10 segundos en vez de desperdiciar minutos corriendo pruebas e2e que ni siquiera pueden compilar.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada sin tarjeta ni cuenta de pago (20 minutos)
+
+1. Abre `.github/workflows/ci.yml` en tu copia local de **PlataformaParaMi** y lista en un apunte todos los pasos que corren antes de permitir un merge a `main`.
+2. Verifica localmente en tu terminal la secuencia *fail fast* ejecutando `npm run tipos` y luego `npm test` (todo corre local y gratis).
+3. **Cómo comprobar tu resultado:** debes identificar `permissions: {}` al inicio del archivo y confirmar que `tipos` y `test` finalizan con código de salida `0`.
+
+## Conexión con la siguiente lección
+
+Ya automatizaste despliegues y controles de calidad. En la **unidad 6 (Seguridad y costos)** cerrarás FP33 combinando permisos IAM, modelo de responsabilidad compartida y control de presupuesto para no sufrir ni brechas ni facturas sorpresa.
+
 ## Video de apoyo
 
 <Video youtube="tomUWcQ0P3k" inicio="0:00" fin="2:30"
@@ -71,6 +194,21 @@ Solo cuando todo queda en verde se integra el cambio a `main`, lo que dispara el
 <Pregunta opciones={["En un comentario dentro de ci.yml","En GitHub Settings → Secrets → Actions","En un archivo JSON dentro de public/"]} correcta={1}
           explicacion={["Cualquiera con acceso al repo vería la llave y Gitleaks bloquearía el PR.","Los secretos de Actions se inyectan de forma segura solo al ejecutarse el job.","Todo en public/ queda expuesto al navegador del usuario." ]}>
   ¿Dónde debe vivir una llave de API usada por un workflow de GitHub Actions?
+</Pregunta>
+
+<Pregunta opciones={["Que el recurso se actualizará sin interrupción ni pérdida de datos","Que Terraform ignorará el recurso durante la siguiente ejecución","Que el recurso será destruido y vuelto a crear, con riesgo de borrar datos"]} correcta={2}
+          explicacion={["La actualización en sitio se marca con ~, no con -/+.", "Terraform nunca ignora recursos listados en el plan de cambios.","Correcto: -/+ exige revisar respaldos y migración antes de aplicar." ]}>
+  En la salida de `terraform plan`, ¿qué significa el símbolo `-/+` junto a una base de datos?
+</Pregunta>
+
+<Pregunta opciones={["Porque npm ci instala siempre la última versión mayor disponible en internet","Porque npm ci instala exactamente las versiones fijadas en package-lock.json de forma reproducible","Porque npm ci omite ejecutar las pruebas unitarias para ahorrar tiempo"]} correcta={1}
+          explicacion={["npm ci nunca actualiza package-lock.json ni cambia versiones por su cuenta.","Correcto: garantiza que la CI use exactamente las mismas dependencias probadas en desarrollo.","npm ci solo instala paquetes; no controla si corren las pruebas." ]}>
+  ¿Por qué conviene ejecutar `npm ci` en lugar de `npm install` dentro de un pipeline de CI?
+</Pregunta>
+
+<Pregunta opciones={["Que dos archivos YAML tengan distinta indentación en el editor","Que los contenedores escalen horizontalmente ante un pico de tráfico","Que alguien modificó recursos a mano en la consola y ya no coinciden con el código en Git"]} correcta={2}
+          explicacion={["La indentación es un tema de sintaxis, no de estado real en la nube.","El escalado automático programado es comportamiento esperado, no deriva manual.","Correcto: el configuration drift rompe la reproducibilidad hasta que IaC reconcilia el estado." ]}>
+  ¿Qué es la deriva de configuración (*configuration drift*) en infraestructura como código?
 </Pregunta>
 
 ## Tarjetas de repaso

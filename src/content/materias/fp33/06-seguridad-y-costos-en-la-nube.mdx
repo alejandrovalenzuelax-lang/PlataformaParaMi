@@ -2,7 +2,7 @@
 titulo: "Seguridad y costos: IAM, responsabilidad compartida y niveles gratuitos"
 materia: FP33
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -46,6 +46,118 @@ Todas las cuotas del siguiente simulador fueron verificadas el **2026-12-09** co
 
 <Cuidado>Incluso en niveles "Always Free" (como Google Cloud Run), configurar instancias mínimas activas todo el mes (`min-instances > 0`) o exceder 1 GB de salida puede disparar cobros si hay tarjeta vinculada.</Cuidado>
 
+## Conexión con la unidad anterior y cierre de FP33
+
+En la **unidad 5** automatizaste tus despliegues con CI/CD. Ahora cierras FP33 respondiendo las dos preguntas que más duelen en producción: **¿quién tiene permiso para tocar qué?** y **¿cuánto nos costará si el tráfico o los builds crecen de repente?**
+
+**Cuándo NO vincular una tarjeta de crédito al aprender:** mientras practicas en la universidad, prioriza entornos locales (Docker/Node), repositorios públicos con cuotas abiertas y simuladores como `<CalculadoraNube />`. Si algún proyecto exige cuenta en la nube, activa primero autenticación multifactor (MFA), alertas de presupuesto en `1 USD` y topes duros de gasto antes de crear el primer recurso.
+
+## Ejemplo 1 · Estimar consumo mensual de CI y posible exceso (tarifas ficticias)
+
+Un equipo privado tiene una cuota incluida de `2,000 minutos/mes` y una **tarifa ficticia de excedente** de `0.008 USD/min`. Cada Pull Request ejecuta un workflow de `8 minutos`:
+1. **Escenario normal (`25 PRs/semana` durante `4 semanas` = `100 PRs`):**
+   `100 × 8 = 800 minutos/mes` (`40 %` de la cuota → costo extra `0.00 USD`).
+2. **Escenario con muchos reintentos (`350 PRs/mes`):**
+   `350 × 8 = 2,800 minutos/mes`. Excedente: `2,800 - 2,000 = 800 minutos`.
+   Costo ficticio del excedente: `800 × 0.008 = 6.40 USD`.
+   Activar cancelación automática de corridas obsoletas (`concurrency: cancel-in-progress: true`) ahorra cientos de minutos al mes.
+
+## Ejemplo 2 · Auditar una política IAM con mínimo privilegio
+
+Compara una política peligrosa frente a una política acotada para un servicio que solo necesita leer archivos de un *bucket* de facturas:
+- **Mal:** `accion: "*"`, `recurso: "*"` (si se filtra la credencial, un atacante puede borrar bases de datos y crear máquinas mineras).
+- **Bien:** `accion: ["objeto:leer"]`, `recurso: "bucket/facturas-ejemplo/*"`. Si esa credencial se compromete, el daño queda confinado y es fácil revocarla y rotarla.
+
+## Errores comunes de seguridad y presupuesto en la nube
+
+- **Usar la cuenta raíz (*root*) para el trabajo diario:** la cuenta raíz tiene poder irrestricto; protégela con MFA, guárdala bajo llave y trabaja con roles acotados.
+- **Olvidar recursos huérfanos tras pruebas:** discos no montados, IPs elásticas sin asignar y bases de datos de prueba olvidadas siguen sumando horas todo el mes.
+- **No etiquetar recursos (*tags*) por proyecto y dueño:** cuando llega una factura alta sin etiquetas (`proyecto`, `ambiente`), nadie sabe qué recurso se puede apagar sin romper producción.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asignar responsabilidades en el modelo compartido"
+  pista="Infraestructura física y virtualización = proveedor; datos, código, permisos IAM y secretos = cliente."
+>
+  Indica si cada tarea corresponde al **proveedor de nube** o al **cliente (tú)**:
+  1. Cambiar un disco duro físico dañado en el centro de datos.
+  2. Configurar que un bucket de facturas no sea público.
+  3. Rotar una llave de API filtrada accidentalmente.
+  4. Proteger la seguridad física de los racks y el suministro eléctrico.
+
+<div slot="solucion">
+
+1. **Proveedor de nube** (hardware físico).
+2. **Cliente** (configuración de acceso y datos).
+3. **Cliente** (gestión de secretos de la aplicación).
+4. **Proveedor de nube** (centro de datos físico).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular consumo de cuota gratuita y margen de seguridad (tarifas ficticias)"
+  pista="Multiplica peticiones diarias por 30 días y compáralo con la cuota mensual; si excede, multiplica solo el excedente por la tarifa ficticia."
+>
+  Un servicio serverless ficticio incluye `1,000,000` de peticiones gratis al mes y cobra una **tarifa ficticia** de `0.25 USD` por cada millón adicional. Tu app recibe `50,000` peticiones al día durante `30 días`. ¿Supera la cuota gratuita? ¿Cuánto pagaría ese mes?
+
+<div slot="solucion">
+
+1. Peticiones mensuales: `50,000 × 30 = 1,500,000`.
+2. Excedente sobre la cuota gratuita: `1,500,000 - 1,000,000 = 500,000` (`0.5` millones).
+3. Costo ficticio: `0.5 × 0.25 = 0.125 USD` (~`0.13 USD`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Recortar una política IAM demasiado permisiva"
+  pista="Limita tanto las acciones permitidas como el recurso exacto al que puede acceder."
+>
+  Un script nocturno solo sube un archivo `resumen-YYYY-MM-DD.json` a la carpeta `reportes/` de un bucket. Actualmente usa una credencial con permisos `administrador` sobre toda la cuenta. Describe cómo reescribirías esa política aplicando mínimo privilegio.
+
+<div slot="solucion">
+
+1. Crear una identidad dedicada únicamente al script nocturno (sin compartirla con humanos).
+2. Conceder solo la acción `objeto:escribir` (sin permiso de borrar todo el bucket ni leer otros buckets).
+3. Restringir el recurso exclusivamente a `bucket-reportes/reportes/*` y activar expiración/rotación periódica de la credencial.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Simular escenarios de crecimiento sin tarjeta en CalculadoraNube"
+  pista="Usa el simulador interactivo de esta misma lección y compara el escenario base contra un pico de 10× tráfico y 3× minutos de CI."
+>
+  Usa `<CalculadoraNube />` arriba para evaluar dos escenarios de un proyecto estudiantil:
+  - Escenario A: sitio estático + repositorio público con `500` minutos/mes de CI.
+  - Escenario B: repositorio privado con `2,500` minutos/mes de CI y tráfico con salida de datos significativa.
+  Anota qué alertas y medidas de contención configurarías antes de pasar del Escenario A al B.
+
+<div slot="solucion">
+
+1. **Escenario A:** permanece dentro de cuotas gratuitas sin riesgo de cobro al usar repositorio público y contenido estático.
+2. **Escenario B:** al superar `2,000` minutos en repositorio privado o cuotas de salida, se agota el nivel gratuito.
+3. **Medidas antes de crecer:** activar `concurrency: cancel-in-progress: true` en CI, cachear dependencias, configurar alertas de presupuesto al `50 %`, `80 %` y `100 %` de la cuota y etiquetar cada recurso por proyecto.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada sin tarjeta ni cuenta de pago (25 minutos)
+
+1. Usa el simulador `<CalculadoraNube />` de esta página y registra en una tabla local tres configuraciones distintas (tráfico bajo, medio y alto) anotando qué límite se alcanza primero en cada una.
+2. Crea una lista de verificación `checklist-nube-segura.md` con 6 controles obligatorios antes de abrir cualquier proyecto en la nube (MFA en root, mínimo privilegio IAM, sin secretos en Git, alertas de presupuesto, buckets privados y política de borrado de recursos de prueba).
+3. **Cómo comprobar tu resultado:** verifica que ningún punto de tu lista requiera tarjeta ni credenciales reales y que cubra tanto seguridad (IAM/secretos) como control de costos (alertas/etiquetas).
+
+## Cierre de FP33
+
+Completaste el mapa de Cloud computing: modelos por concepto, contenedores y escalado, redes privadas y CDN, almacenamiento y *egress*, IaC con CI/CD, y seguridad IAM con control de presupuesto. Tu siguiente paso en el bloque técnico es **FP34 (Estructuras de datos y compiladores)**, donde verás qué ocurre dentro del código y las herramientas que ejecutan tus aplicaciones.
+
 ## Video de apoyo
 
 <Video youtube="R8_veQiYBjI" inicio="0:00" fin="14:00"
@@ -71,6 +183,21 @@ Todas las cuotas del siguiente simulador fueron verificadas el **2026-12-09** co
 <Pregunta opciones={["Configurar alertas de presupuesto y revisar límites antes de activar servicios","Desactivar las notificaciones de facturación","Dejar instancias de prueba encendidas sin apagarlas"]} correcta={0}
           explicacion={["Las alertas tempranas evitan sorpresas si un bucle o pico de tráfico dispara el consumo.","Apagar alertas oculta cobros hasta fin de mes.","Recursos ociosos encendidos consumen cuota o dinero continuamente." ]}>
   ¿Qué hábito básico evita facturas sorpresa al practicar en proveedores de nube?
+</Pregunta>
+
+<Pregunta opciones={["Compartir la cuenta raíz con todos los compañeros para ahorrar tiempo","Otorgar permisos de lectura y escritura global a todos los scripts de CI","Usar identidades dedicadas con permisos exactos sobre un solo recurso y MFA en root"]} correcta={2}
+          explicacion={["Compartir la cuenta raíz impide auditar y convierte cualquier error en compromiso total.","Permisos globales violan el principio de mínimo privilegio.","Correcto: aislar identidades y acotar acciones limita drásticamente el radio de daño." ]}>
+  ¿Qué práctica aplica correctamente IAM en un proyecto de equipo?
+</Pregunta>
+
+<Pregunta opciones={["Dejar las pruebas de carga corriendo toda la semana sin etiquetas ni alertas","Desactivar los respaldos automáticos de producción para ahorrar centavos","Etiquetar recursos por proyecto y cancelar corridas obsoletas en CI automáticamente"]} correcta={2}
+          explicacion={["Dejar pruebas encendidas sin control genera consumo ocioso continuo.","Eliminar respaldos pone en riesgo la continuidad del proyecto.","Correcto: etiquetar permite detectar recursos huérfanos y cancelar corridas viejas ahorra minutos de CI." ]}>
+  ¿Qué combinación ayuda a mantener controlados los costos y cuotas mensuales en la nube?
+</Pregunta>
+
+<Pregunta opciones={["El proveedor de nube corrige automáticamente cualquier bucket dejado público por el cliente","El cliente es responsable de configurar permisos, secretos y datos dentro de la nube","La responsabilidad compartida solo aplica a empresas con servidores propios locales"]} correcta={1}
+          explicacion={["El proveedor ofrece herramientas y alertas, pero no decide las políticas de acceso de tus datos.","Correcto: proteger tus configuraciones IAM, secretos y datos siempre es responsabilidad tuya.","El modelo aplica a cualquier cliente de nube pública, desde estudiantes hasta grandes empresas." ]}>
+  ¿Qué afirmación describe correctamente el modelo de responsabilidad compartida?
 </Pregunta>
 
 ## Tarjetas de repaso

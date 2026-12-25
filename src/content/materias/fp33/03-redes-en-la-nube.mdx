@@ -2,7 +2,7 @@
 titulo: "Redes en la nube: VPC, balanceadores, DNS y CDN"
 materia: FP33
 orden: 3
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -35,6 +35,112 @@ Cuando abres esta plataforma desde Aguascalientes, tu celular no viaja hasta un 
 
 <Cuidado>Configurar un TTL (tiempo de vida) muy largo en DNS antes de una migración hace que muchos usuarios sigan apuntando al servidor viejo durante horas.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO cachear en CDN
+
+En la **unidad 2** preparaste réplicas sin estado listas para crecer. Ahora diseñas el camino que recorre cada petición desde el celular hasta esas réplicas: **DNS → CDN → Balanceador de carga → Subred privada**.
+
+**Cuándo NO cachear una respuesta en CDN:** nunca cachees respuestas personalizadas con datos privados de un usuario (como `/api/mi-perfil` o encabezados con `Set-Cookie`) con encabezados `Cache-Control: public`. Si una CDN guarda una respuesta privada por error, ¡el siguiente visitante podría recibir los datos de otra persona! Usa `Cache-Control: private, no-store` para respuestas autenticadas.
+
+## Ejemplo 1 · Impacto de la tasa de aciertos (*hit ratio*) de una CDN en carga y latencia
+
+Un portal educativo recibe `100,000` peticiones diarias. La CDN responde en `25 ms` cuando tiene el archivo en caché (*cache hit*) y el servidor origen tarda `185 ms` (*cache miss*). Si logras un *hit ratio* del `90 %`:
+1. **Peticiones que realmente llegan al origen:** `100,000 × (1 - 0.90) = 10,000` (el origen absorbe 10 veces menos carga).
+2. **Latencia promedio percibida:** `0.90 × 25 ms + 0.10 × 185 ms = 22.5 + 18.5 = 41.0 ms` (frente a `185 ms` sin CDN).
+
+## Ejemplo 2 · Plan de migración DNS sin caída cambiando el TTL
+
+Vas a migrar un sitio desde la IP vieja `198.51.100.10` a la nueva `203.0.113.20` (rangos de documentación RFC 5737) y tu registro `A` tiene `TTL = 86400` segundos (24 horas):
+1. **48 horas antes:** bajas el `TTL` a `300` segundos (5 minutos) manteniendo la IP vieja. Así las cachés viejas expiran antes del cambio.
+2. **Momento del cambio:** actualizas el registro `A` a `203.0.113.20`. En ~5 minutos casi todo el tráfico migra.
+3. **Verificado estable:** vuelves a subir el `TTL` a `3600` segundos para ahorrar consultas DNS.
+
+## Errores comunes en redes en la nube
+
+- **Abrir el puerto `5432` (PostgreSQL) o `3306` (MySQL) a `0.0.0.0/0`:** equivale a invitar ataques de fuerza bruta desde todo internet; la base vive en subred privada y solo acepta tráfico del grupo de seguridad del backend.
+- **No configurar chequeos de salud (*health checks*) en el balanceador:** si una réplica se congela pero el proceso sigue vivo, el balanceador seguirá enviándole usuarios si no verifica periódicamente un endpoint `/salud`.
+- **Olvidar renovar certificados TLS o no redirigir HTTP → HTTPS:** sin redirección automática a HTTPS, las primeras peticiones viajan en texto plano.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Trazar el recorrido de una petición HTTPS en orden"
+  pista="Piensa primero en traducir el nombre a IP, luego revisar el borde cercano, luego repartir tráfico y finalmente consultar datos."
+>
+  Ordena estos cuatro componentes desde el celular del usuario hasta los datos guardados:
+  `(A) Base de datos en subred privada`, `(B) Resolución DNS`, `(C) Balanceador de carga en subred pública`, `(D) Nodo CDN de borde`.
+
+<div slot="solucion">
+
+Orden correcto: **`(B) Resolución DNS` → `(D) Nodo CDN de borde` → `(C) Balanceador de carga en subred pública` → `(A) Base de datos en subred privada`** (pasando por el backend autorizado).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular reducción de carga y latencia con una CDN"
+  pista="Multiplica el hit ratio por la latencia de caché y el miss ratio por la latencia del origen."
+>
+  Una plataforma atiende `80,000` peticiones al día. Sin CDN, cada petición tarda `200 ms` en el origen. Con CDN al `80 %` de aciertos (`hit = 20 ms`), ¿cuántas peticiones diarias llegan al origen y cuál es la nueva latencia promedio?
+
+<div slot="solucion">
+
+1. Peticiones al origen: `80,000 × (1 - 0.80) = 16,000` peticiones/día.
+2. Latencia promedio: `0.80 × 20 ms + 0.20 × 200 ms = 16 + 40 = 56 ms` (3.5 veces más rápido en promedio).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Auditar una regla de firewall dentro de una VPC"
+  pista="Aplica el principio de mínimo privilegio: solo el balanceador escucha 443 público y solo el backend alcanza el puerto de la base."
+>
+  Un compañero configura tres reglas de entrada en su VPC:
+  - Regla 1: Balanceador acepta TCP `443` desde `0.0.0.0/0`.
+  - Regla 2: Backend acepta TCP `3000` desde `0.0.0.0/0`.
+  - Regla 3: Base de datos acepta TCP `5432` desde `0.0.0.0/0`.
+  ¿Cuál regla es correcta y cómo corregirías las otras dos?
+
+<div slot="solucion">
+
+1. **Regla 1:** correcta (el balanceador público atiende HTTPS desde internet).
+2. **Regla 2 (corregir):** restringir TCP `3000` únicamente al grupo de seguridad del **balanceador**.
+3. **Regla 3 (corregir):** mover la base a subred privada y restringir TCP `5432` únicamente al grupo de seguridad del **backend**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Prevenir filtración de caché en CDN mediante encabezados HTTP"
+  pista="Distingue activos estáticos con hash inmutable de respuestas JSON privadas de un usuario autenticado."
+>
+  Escribe el valor recomendado del encabezado `Cache-Control` para:
+  1. `/assets/app.8f3a2c.js` (archivo estático con hash en el nombre).
+  2. `/api/v1/perfil` (datos personales del usuario autenticado).
+  3. `/index.html` (página pública que cambia en cada despliegue).
+
+<div slot="solucion">
+
+1. `/assets/app.8f3a2c.js`: `public, max-age=31536000, immutable` (puede vivir un año en CDN y navegador porque el hash cambia cuando cambia el archivo).
+2. `/api/v1/perfil`: `private, no-store` (jamás debe guardarse en caché compartida de CDN).
+3. `/index.html`: `public, max-age=0, must-revalidate` (permite validar rápidamente si hubo un despliegue nuevo).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada sin tarjeta ni cuenta de pago (20 minutos)
+
+1. Abre tu terminal local (no requiere cuenta de nube) y ejecuta `nslookup example.com` (o `dig example.com` si lo tienes) para observar qué registros `A`/`AAAA` devuelve el DNS.
+2. Inspecciona en las DevTools de tu navegador (pestaña Red / Network) las cabeceras de respuesta (`cache-control`, `content-type`) de cualquier sitio estático público o de tu compilación local de PlataformaParaMi (`npm run preview`).
+3. **Cómo comprobar tu resultado:** anota la IP devuelta por `nslookup` y verifica que las rutas estáticas con hash usen caché larga mientras los endpoints privados no usen `public`.
+
+## Conexión con la siguiente lección
+
+Ya protegiste y aceleraste el tráfico de red hacia tu aplicación. En la **unidad 4 (Almacenamiento y bases de datos)** elegirás dónde guardar archivos pesados, discos rápidos y registros transaccionales sin caer en la trampa de los costos de salida (*egress*).
+
 ## Video de apoyo
 
 <Video youtube="mpQZVYPuDGU" inicio="0:00" fin="6:30"
@@ -60,6 +166,21 @@ Cuando abres esta plataforma desde Aguascalientes, tu celular no viaja hasta un 
 <Pregunta opciones={["Qué tanto tiempo puede guardarse en caché una respuesta DNS","La velocidad máxima de la CPU","El número máximo de contenedores"]} correcta={0}
           explicacion={["TTL (Time To Live) define los segundos que los resolvers conservan un registro antes de volver a consultar.","No mide CPU.","No limita contenedores." ]}>
   ¿Qué controla el parámetro TTL de un registro DNS?
+</Pregunta>
+
+<Pregunta opciones={["Que el navegador comprimirá el JSON al doble de velocidad en móviles","Que la CDN bloqueará automáticamente todo el tráfico HTTPS del sitio","Que la CDN podría servir los datos privados de un usuario a otro visitante"]} correcta={2}
+          explicacion={["Cache-Control no cambia el algoritmo de compresión de red.","Al contrario, public autoriza a nodos intermedios a guardar la respuesta.","Correcto: las rutas autenticadas deben llevar Cache-Control: private, no-store." ]}>
+  ¿Qué riesgo grave ocurre si devuelves `Cache-Control: public, max-age=3600` en un endpoint autenticado como `/api/mi-perfil`?
+</Pregunta>
+
+<Pregunta opciones={["Subir el TTL a 7 días justo antes de cambiar la dirección IP","Apagar el servidor viejo antes de crear el nuevo registro DNS","Bajar el TTL a unos pocos minutos con anticipación antes del cambio de IP"]} correcta={2}
+          explicacion={["Un TTL alto alarga durante días la transición entre servidores.","Apagar el servidor viejo antes de propagar deja a los usuarios sin servicio.","Correcto: reducir el TTL previamente permite que los resolvers adopten la nueva IP en minutos." ]}>
+  ¿Qué paso previo reduce el tiempo de transición al migrar un dominio hacia una nueva dirección IP?
+</Pregunta>
+
+<Pregunta opciones={["Enviar tráfico a una réplica congelada solo cuando la CPU esté al 100 %","Verificar periódicamente un endpoint de salud y retirar réplicas que dejen de responder","Reemplazar el DNS del dominio cada vez que un usuario recarga la página"]} correcta={1}
+          explicacion={["El balanceador debe evitar enviar tráfico a réplicas caídas, no saturarlas más.","Correcto: los health checks permiten sacar automáticamente una instancia enferma del pool.","El balanceador enruta tráfico interno sin modificar los registros DNS públicos." ]}>
+  ¿Para qué sirven los chequeos de salud (*health checks*) configurados en un balanceador de carga?
 </Pregunta>
 
 ## Tarjetas de repaso

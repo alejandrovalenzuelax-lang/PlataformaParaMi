@@ -2,7 +2,7 @@
 titulo: "Grafos y tablas hash: recorridos, rutas cortas y colisiones"
 materia: FP34
 orden: 4
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -47,6 +47,139 @@ Abre la pestaña **Tabla hash** e inserta varias claves para ver a qué cubeta c
 
 <Cuidado>El algoritmo de Dijkstra falla si existen aristas con pesos negativos; en esos casos se requiere otro algoritmo como Bellman-Ford.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar una tabla hash
+
+En la **unidad 3** trabajaste con árboles y montículos (`min-heap`). Aquí combinas el `min-heap` con **grafos** para implementar Dijkstra, y estudias la **tabla hash** que usarás como tabla de símbolos del compilador en la unidad 7.
+
+**Cuándo NO usar una tabla hash:** cuando necesitas iterar elementos en orden alfabético/numérico o hacer consultas de rango («todos los registros entre `2026-01` y `2026-03`»), porque el hash desordena las claves a propósito; en esos casos conviene un árbol balanceado (como un árbol B en bases de datos).
+
+## Ejemplo 1 · Traza a mano de Dijkstra (`O((V + E) log V)`)
+
+Considera un grafo dirigido con pesos positivos: `A → B (2)`, `A → C (5)`, `B → C (1)`, `B → D (6)`, `C → D (2)`. Buscamos la ruta más corta desde `A`:
+
+| Paso | Nodo extraído (menor distancia) | Distancias actualizadas (`A, B, C, D`) |
+|---|---|---|
+| Inicio | — | `A=0, B=∞, C=∞, D=∞` |
+| 1 | `A (0)` | `B = min(∞, 0+2) = 2`, `C = min(∞, 0+5) = 5` |
+| 2 | `B (2)` | `C = min(5, 2+1) = 3` (mejora), `D = min(∞, 2+6) = 8` |
+| 3 | `C (3)` | `D = min(8, 3+2) = 5` (mejora) |
+| 4 | `D (5)` | Sin vecinos por mejorar → fin |
+
+Ruta más corta `A → D`: **`A → B → C → D`** con costo total **`5`**. **Caso límite:** si un nodo `Z` no es alcanzable desde `A`, su distancia permanece en `∞`.
+
+## Ejemplo 2 · Función hash, módulo y colisiones a mano
+
+Con una función hash didáctica `h(clave) = (suma de códigos ASCII) % 7`:
+1. `"FP34"` → códigos `F(70) + P(80) + 3(51) + 4(52) = 253` → `253 % 7 = 1` (cubeta `1`).
+2. Si otra clave también produce cubeta `1`, ocurre una **colisión** y se agrega a la lista encadenada de la cubeta `1`.
+3. **Caso límite (degeneración):** si todas las `n` claves caen en la misma cubeta (mala función hash o ataque de *hash flooding*), la búsqueda se degrada de `O(1)` promedio a **`O(n)`** en peor caso. Por eso los lenguajes modernos redimensionan al superar un factor de carga (`~0.75`) y usan funciones hash bien distribuidas.
+
+## Errores comunes con grafos y tablas hash
+
+- **Olvidar el conjunto `visitados` en BFS/DFS:** si el grafo tiene un ciclo (`A → B → A`), sin `visitados` el recorrido entra en bucle infinito hasta agotar la pila o la memoria.
+- **Usar Dijkstra con aristas negativas:** una vez que Dijkstra cierra un nodo asumiendo que encontró su camino óptimo, una arista negativa posterior puede invalidarlo silenciosamente.
+- **Mutar un objeto usado como clave después de insertarlo:** cambia su hash y hace imposible volver a encontrarlo en la tabla.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Trazar BFS y marcar visitados en un grafo con ciclo"
+  pista="Usa una cola FIFO y agrega cada vecino a visitados en el instante en que lo encolas (no al sacarlo) para evitar duplicados en cola."
+>
+  Dado el grafo no dirigido con aristas `A-B`, `A-C`, `B-D`, `C-D`, `D-E`, traza BFS empezando en `A` (visitando vecinos en orden alfabético). ¿Qué orden de visita produce y cuál es la distancia en saltos de `A` a `E`?
+
+<div slot="solucion">
+
+1. Cola inicial `[A]`, `visitados = {A}` (`dist[A] = 0`).
+2. Saca `A`: encola `B` (`dist=1`) y `C` (`dist=1`). Cola: `[B, C]`.
+3. Saca `B`: encola `D` (`dist=2`). Cola: `[C, D]`.
+4. Saca `C`: `D` ya está en `visitados`, no se reencola. Cola: `[D]`.
+5. Saca `D`: encola `E` (`dist=3`). Cola: `[E]`.
+6. Saca `E`: fin. Orden: **`A, B, C, D, E`**; distancia mínima `A → E` = **`3` saltos**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comprobar por qué Dijkstra falla con un peso negativo"
+  pista="Traza el grafo A→B (2), A→C (5), C→B (-4) siguiendo la regla de Dijkstra de cerrar primero el nodo de menor distancia."
+>
+  En el grafo dirigido `A → B (2)`, `A → C (5)` y `C → B (-4)`, muestra qué distancia incorrecta asigna Dijkstra estándar a `B` frente al costo real del camino `A → C → B`.
+
+<div slot="solucion">
+
+1. Desde `A (0)`, Dijkstra actualiza `B = 2` y `C = 5`.
+2. Extrae y **cierra** `B` con distancia `2` (por ser el mínimo actual).
+3. Luego extrae `C (5)` y descubre `C → B (-4)` con costo `5 + (-4) = 1 < 2`, pero `B` ya fue cerrado.
+4. Dijkstra reporta `2` cuando el camino real más corto vale **`1`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular factor de carga y cubetas en una tabla hash"
+  pista="Factor de carga α = n_elementos / n_cubetas; cuando α supera 0.75 conviene duplicar cubetas y reinsertar (rehash)."
+>
+  Una tabla hash tiene `8` cubetas y actualmente guarda `6` claves. ¿Cuál es su factor de carga `α`? Si se insertan `2` claves más, ¿qué operación debe ejecutar la tabla y qué complejidad tiene ese paso puntual?
+
+<div slot="solucion">
+
+1. Factor de carga actual: `α = 6 / 8 = 0.75`.
+2. Al insertar `2` claves más (`α = 8 / 8 = 1.0`), la tabla debe hacer **rehash** (crear `16` cubetas y recalcular `hash(k) % 16` para todas las claves existentes).
+3. El *rehash* cuesta `O(n)` en ese instante, pero como ocurre cada vez que se duplica el tamaño, el costo **amortizado** de insertar sigue siendo `O(1)`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar BFS con reconstrucción de camino más corto en JavaScript"
+  pista="Guarda un objeto `padre[vecino] = actual` cuando descubras cada nodo y reconstruye el camino desde destino hasta origen."
+>
+  Escribe `caminoMasCorto(grafo, origen, destino)` usando BFS y pruébalo con el grafo `A-B`, `A-C`, `B-D`, `C-D`, `D-E` desde `A` hasta `E`.
+
+<div slot="solucion">
+
+```javascript
+function caminoMasCorto(grafo, origen, destino) {
+  const cola = [origen];
+  const padre = { [origen]: null };
+  let frente = 0;
+  while (frente < cola.length) {
+    const u = cola[frente++];
+    if (u === destino) break;
+    for (const v of grafo[u] ?? []) {
+      if (!(v in padre)) {
+        padre[v] = u;
+        cola.push(v);
+      }
+    }
+  }
+  if (!(destino in padre)) return null;
+  const camino = [];
+  for (let cur = destino; cur !== null; cur = padre[cur]) camino.push(cur);
+  return camino.reverse();
+}
+```
+
+Devuelve `["A", "B", "D", "E"]` en `O(V + E)` y maneja el caso límite de destino inalcanzable devolviendo `null`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `grafos_hash.mjs` implementando `caminoMasCorto` (BFS) y una función `cubeta(clave, m)` con suma ASCII módulo `m`.
+2. Abre `<EstructurasDatos />` en la pestaña **Tabla hash** e inserta 5 claves distintas observando cuándo se produce una colisión y cómo se encadena.
+3. **Cómo comprobar tu resultado:** `caminoMasCorto` de `A` a `E` debe devolver un arreglo de longitud `4` (`3` saltos) y `cubeta("FP34", 7)` debe devolver `1`.
+
+## Conexión con la siguiente lección
+
+Ya dominas las estructuras que sostienen un compilador: arreglos, pilas, árboles y tablas hash. A partir de la **unidad 5 (Análisis léxico)** darás el salto a construir un compilador paso a paso para nuestro lenguaje pequeño **MiniCalc**, empezando por convertir texto plano en tokens.
+
 ## Video de apoyo
 
 <Video youtube="tWVWeAqZ0WU" inicio="0:00" fin="15:00"
@@ -72,6 +205,21 @@ Abre la pestaña **Tabla hash** e inserta varias claves para ver a qué cubeta c
 <Pregunta opciones={["O(1) promedio","O(n²)","O(2^n)"]} correcta={0}
           explicacion={["Con buena función hash y factor de carga controlado, buscar toma tiempo constante promedio.","O(n²) sería extremadamente lento para búsquedas por clave.","O(2^n) es exponencial." ]}>
   ¿Cuál es el tiempo promedio de búsqueda en una tabla hash bien dimensionada?
+</Pregunta>
+
+<Pregunta opciones={["Que el algoritmo encuentra una ruta más corta en la mitad del tiempo","Que el grafo se convierte automáticamente en un árbol binario balanceado","Que el algoritmo cae en un bucle infinito al revisitar el mismo ciclo sin parar"]} correcta={2}
+          explicacion={["Sin registrar visitados, el algoritmo repite nodos indefinidamente.","Omitir visitados no transforma la estructura del grafo.","Correcto: llevar un conjunto de visitados garantiza visitar cada vértice como máximo una vez en O(V + E)." ]}>
+  ¿Qué ocurre si ejecutas BFS o DFS sobre un grafo con ciclos olvidando registrar los nodos `visitados`?
+</Pregunta>
+
+<Pregunta opciones={["O(1) garantizado incluso si todas las claves caen en una sola cubeta","O(log n), porque las cubetas siempre se mantienen balanceadas como un AVL","O(n), porque la búsqueda debe recorrer linealmente toda la cadena de colisiones"]} correcta={2}
+          explicacion={["Si todas las claves colisionan en una cubeta, el tiempo constante se pierde por completo.","Con encadenamiento simple por lista, la cubeta es lineal y no un árbol balanceado.","Correcto: por eso importan tanto una buena función hash como redimensionar (rehash) a tiempo." ]}>
+  ¿A qué complejidad se degrada la búsqueda en una tabla hash con encadenamiento simple si todas las `n` claves colisionan en la misma cubeta?
+</Pregunta>
+
+<Pregunta opciones={["Cuando solo necesitas buscar usuarios por ID exacto en O(1)","Cuando necesitas guardar un conjunto de nodos ya visitados en BFS","Cuando necesitas consultar claves por rango ordenado (por ejemplo, fechas entre enero y marzo)"]} correcta={2}
+          explicacion={["La búsqueda exacta por ID es el caso ideal de una tabla hash.","Un Set basado en hash es ideal para comprobar pertenencia en O(1).","Correcto: las tablas hash dispersan el orden; para rangos ordenados conviene un árbol balanceado." ]}>
+  ¿En qué escenario conviene preferir un árbol balanceado en lugar de una tabla hash?
 </Pregunta>
 
 ## Tarjetas de repaso

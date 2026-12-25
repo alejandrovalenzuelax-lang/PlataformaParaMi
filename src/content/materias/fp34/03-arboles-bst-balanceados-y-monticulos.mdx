@@ -2,7 +2,7 @@
 titulo: "Árboles: binarios de búsqueda, balanceados y montículos"
 materia: FP34
 orden: 3
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -43,6 +43,136 @@ Un **montículo (*min-heap* o *max-heap*)** mantiene una regla distinta: el padr
 
 <Cuidado>Un BST sin mecanismo de balanceo no garantiza `O(log n)` en el peor caso; basta insertar claves en orden creciente para degradarlo a `O(n)`.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar un BST
+
+En la **unidad 2** viste pilas y colas; ahora pasas a **árboles**, donde cada nodo ramifica en hijos. Además de acelerar búsquedas, el recorrido **postorden** de un árbol es la base exacta de cómo el compilador evalúa un AST en la unidad 6 y 7.
+
+**Cuándo NO usar un BST:** si solo necesitas buscar por clave exacta (`"FP34"`) y nunca necesitas ordenar claves ni consultar rangos (`"todas las claves entre 10 y 50"`), una **tabla hash** (unidad 4) te da `O(1)` promedio en vez de `O(log n)`.
+
+## Ejemplo 1 · Traza a mano de inserción y recorridos en un BST
+
+Inserta en orden las claves `[8, 3, 10, 1, 6, 14]`:
+1. `8` es la raíz.
+2. `3 < 8` → hijo izquierdo de `8`.
+3. `10 > 8` → hijo derecho de `8`.
+4. `1 < 8` y `1 < 3` → hijo izquierdo de `3`.
+5. `6 < 8` y `6 > 3` → hijo derecho de `3`.
+6. `14 > 8` y `14 > 10` → hijo derecho de `10`.
+
+Recorridos resultantes:
+- **Inorden (izq, raíz, der):** `1, 3, 6, 8, 10, 14` (orden ascendente exacto).
+- **Preorden (raíz, izq, der):** `8, 3, 1, 6, 10, 14`.
+- **Postorden (izq, der, raíz):** `1, 6, 3, 14, 10, 8`.
+- **Caso límite:** un árbol binario completo de `4` niveles (`h = 3`) aloja `1 + 2 + 4 + 8 = 15` nodos y cualquier búsqueda toma como máximo `4` comparaciones; en contraste, insertar `[1, 3, 6, 8, 10, 14]` ya ordenados crea una cadena de altura `5` (`O(n)`).
+
+## Ejemplo 2 · Representación de un `min-heap` en un arreglo contiguo
+
+Un montículo binario completo no necesita punteros; se guarda en un arreglo con fórmulas de índice `O(1)` (base `0`):
+- Padre de `i`: `⌊(i - 1) / 2⌋`
+- Hijo izquierdo de `i`: `2i + 1`
+- Hijo derecho de `i`: `2i + 2`
+
+Traza sobre el `min-heap` `[2, 5, 4, 9, 8]`:
+- El índice `1` tiene valor `5`. Sus hijos son `2(1)+1 = 3` (valor `9`) y `2(1)+2 = 4` (valor `8`), ambos `≥ 5`.
+- Si insertamos `1` al final (`[2, 5, 4, 9, 8, 1]`, índice `5`), flota hacia arriba (*sift-up*): compara con su padre `⌊(5-1)/2⌋ = 2` (valor `4`) → intercambia → `[2, 5, 1, 9, 8, 4]`; compara con su nuevo padre `0` (valor `2`) → intercambia → **`[1, 5, 2, 9, 8, 4]`**. Total: `O(log n)` pasos.
+
+## Errores comunes con árboles y montículos
+
+- **Confundir `min-heap` con BST:** un `min-heap` NO devuelve elementos ordenados con recorrido inorden; solo garantiza que el mínimo está en la raíz (`indice 0`).
+- **Olvidar el caso de eliminar un nodo con dos hijos en un BST:** no basta desconectarlo; debes reemplazarlo por su **sucesor inorden** (el menor del subárbol derecho) o su predecesor inorden.
+- **No validar árbol vacío (`nodo === null`):** en funciones recursivas de árboles, omitir el caso base `if (!nodo) return;` dispara `TypeError` al llegar a las hojas.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Obtener los tres recorridos de un árbol de expresión"
+  pista="Inorden: izq-raíz-der; Preorden: raíz-izq-der; Postorden: izq-der-raíz."
+>
+  Dado un árbol con raíz `'+'`, hijo izquierdo `'3'` e hijo derecho `'*'` (cuyos hijos son `'4'` y `'2'`), escribe los recorridos **inorden**, **preorden** y **postorden**.
+
+<div slot="solucion">
+
+1. **Inorden:** `3 + 4 * 2`
+2. **Preorden:** `+ 3 * 4 2`
+3. **Postorden:** `3 4 2 * +` (exactamente el orden que ejecuta una VM de pila).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Trazar inserción y extracción del mínimo en un min-heap"
+  pista="Al extraer el mínimo, mueve el último elemento a la raíz y bájalo intercambiando con el hijo menor (sift-down)."
+>
+  Partiendo del `min-heap` `[2, 5, 4, 9, 8]`, traza a mano `extraerMin()` paso por paso hasta restaurar la invariante del montículo.
+
+<div slot="solucion">
+
+1. Guarda el mínimo `2` (índice `0`).
+2. Mueve el último elemento (`8`) a la raíz: `[8, 5, 4, 9]`.
+3. Compara `8` con sus hijos `5` (índice `1`) y `4` (índice `2`). El hijo menor es `4`. Como `8 > 4`, intercambia: `[4, 5, 8, 9]`.
+4. `8` queda en índice `2` (ya sin hijos) → invariante restaurada. Devuelve `2` y el montículo queda en **`[4, 5, 8, 9]`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular altura mínima y máxima de un BST con 15 nodos"
+  pista="Mínima cuando cada nivel está lleno (1 + 2 + 4 + 8); máxima cuando los nodos se insertan ordenados en cadena."
+>
+  Para un BST con `15` claves distintas, ¿cuál es su altura mínima (árbol perfectamente balanceado) y su altura máxima (degenerado)? (Considerando que la raíz está en altura `0`).
+
+<div slot="solucion">
+
+1. **Altura mínima:** `3` (`4` niveles: `1 + 2 + 4 + 8 = 15` nodos), búsqueda en máximo `4` comparaciones (`O(log n)`).
+2. **Altura máxima:** `14` (una cadena lineal de `15` nodos), búsqueda en hasta `15` comparaciones (`O(n)`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar inserción y recorrido inorden de un BST en JavaScript"
+  pista="Usa recursión con caso base `if (!nodo) return { valor, izq: null, der: null }` y verifica que inorden devuelva el arreglo ordenado."
+>
+  Escribe las funciones `insertar(raiz, valor)` e `inorden(raiz, salida = [])` para un BST en JavaScript y comprueba que al insertar `[8, 3, 10, 1, 6, 14]` devuelve `[1, 3, 6, 8, 10, 14]`.
+
+<div slot="solucion">
+
+```javascript
+function insertar(raiz, valor) {
+  if (!raiz) return { valor, izq: null, der: null };
+  if (valor < raiz.valor) raiz.izq = insertar(raiz.izq, valor);
+  else if (valor > raiz.valor) raiz.der = insertar(raiz.der, valor);
+  return raiz;
+}
+
+function inorden(nodo, out = []) {
+  if (!nodo) return out;
+  inorden(nodo.izq, out);
+  out.push(nodo.valor);
+  inorden(nodo.der, out);
+  return out;
+}
+```
+
+Caso límite: si se inserta un valor duplicado, `else if` evita crear nodos repetidos.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `arboles_practica.mjs` con `insertar`, `inorden` y una función `altura(nodo)` que devuelva `-1` si el nodo es nulo y `1 + Math.max(altura(izq), altura(der))` en otro caso.
+2. Inserta los números del `1` al `15` primero en orden ascendente y luego en orden balanceado (`[8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15]`) y compara `altura(raiz)` en ambos casos.
+3. **Cómo comprobar tu resultado:** la inserción ordenada debe dar altura `14`, mientras la balanceada debe dar exactamente altura `3`, y ambos recorridos `inorden` deben imprimir `[1..15]`.
+
+## Conexión con la siguiente lección
+
+Los árboles modelan jerarquías sin ciclos. Pero cuando existen conexiones arbitrarias (redes, dependencias, mapas) necesitas **grafos**, y cuando buscas claves exactas en `O(1)` promedio necesitas **tablas hash**: ambos son el tema de la **unidad 4**.
+
 ## Video de apoyo
 
 <Video youtube="fAAZixBzIAI" inicio="0:00" fin="15:00"
@@ -68,6 +198,21 @@ Un **montículo (*min-heap* o *max-heap*)** mantiene una regla distinta: el padr
 <Pregunta opciones={["Montículo (min-heap)","Lista enlazada sin orden","Pila simple"]} correcta={0}
           explicacion={["Un min-heap extrae el elemento más prioritario en O(log n) e inserta en O(log n).","Buscar el mínimo en lista sin orden cuesta O(n).","Una pila solo expone el último elemento insertado." ]}>
   ¿Qué estructura respalda eficientemente una cola de prioridad donde siempre extraes la tarea más urgente?
+</Pregunta>
+
+<Pregunta opciones={["Porque el recorrido inorden de un min-heap siempre imprime todos los datos ordenados","Porque un min-heap requiere punteros dobles obligatorios en memoria dinámica","Porque un min-heap solo garantiza que el mínimo esté en la raíz, no orden entre hermanos"]} correcta={2}
+          explicacion={["El recorrido inorden de un min-heap NO produce orden ascendente.","Un min-heap binario se representa normalmente en un arreglo simple sin punteros.","Correcto: la invariante del heap solo exige padre ≤ hijos, lo que basta para colas de prioridad." ]}>
+  ¿Cuál es la diferencia fundamental entre un `min-heap` y un árbol binario de búsqueda (BST)?
+</Pregunta>
+
+<Pregunta opciones={["2i + 1 y 2i + 2 respectivamente, con padre en floor((i - 1) / 2)","i - 1 e i + 1 respectivamente, con padre en i / 3","No se puede almacenar un montículo binario dentro de un arreglo"]} correcta={0}
+          explicacion={["Correcto: esas fórmulas aritméticas permiten navegar un montículo completo en O(1) sin punteros.","i - 1 e i + 1 corresponden a vecinos lineales, no a niveles de un árbol binario.","Un arreglo contiguo es precisamente la representación estándar de un heap binario." ]}>
+  En un montículo binario guardado en un arreglo base `0`, ¿en qué índices viven los hijos izquierdo y derecho del nodo `i`?
+</Pregunta>
+
+<Pregunta opciones={["Borrar también todo el subárbol derecho completo para evitar conflictos","Dejar un hueco vacío sin reconectar ninguno de sus dos hijos","Reemplazarlo por su sucesor inorden (el menor del subárbol derecho) o predecesor inorden"]} correcta={2}
+          explicacion={["Borrar todo el subárbol derecho perdería datos válidos del árbol.","Dejar huecos rompería la conectividad y la invariante del BST.","Correcto: el sucesor inorden conserva exactamente la propiedad izquierdo < nodo < derecho." ]}>
+  Al eliminar un nodo que tiene **dos hijos** en un BST, ¿cómo se preserva la invariante de búsqueda?
 </Pregunta>
 
 ## Tarjetas de repaso
