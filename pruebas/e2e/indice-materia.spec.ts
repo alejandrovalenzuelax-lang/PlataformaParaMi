@@ -18,9 +18,8 @@ test('el índice de materia muestra la acción principal y el inicio de la prime
   expect(cajaCta!.y + cajaCta!.height).toBeLessThanOrEqual(812);
   expect(cajaPrimera!.y).toBeLessThan(812);
 
-  // Presentación, proyecto y temario siguen disponibles y accesibles al expandir
+  // Presentación, proyecto y temario siguen disponibles y accesibles abajo de las lecciones
   const presentacion = page.getByText('Presentación, proyecto final y criterios');
   await expect(presentacion).toBeVisible();
-  await presentacion.click();
   await expect(page.getByRole('heading', { name: 'Proyecto final' })).toBeVisible();
 });
