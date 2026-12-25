@@ -2,7 +2,7 @@
 titulo: "Datos personales y comercio electrónico en México"
 materia: FO21
 orden: 5
-duracion_min: 18
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -10,12 +10,15 @@ objetivos:
   - "Explicar los cuatro derechos ARCO (Acceso, Rectificación, Cancelación y Oposición)."
   - "Aplicar buenas prácticas de transparencia en comercio electrónico (precios totales, contacto, devoluciones)."
 fuentes:
-  - titulo: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20/03/2025)"
+  - titulo: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (publicada DOF 20/03/2025, última reforma DOF 14/11/2025)"
     autor: "Cámara de Diputados"
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
   - titulo: "Secretaría Anticorrupción y Buen Gobierno"
     autor: "Gobierno de México"
     url: "https://www.gob.mx/buengobierno"
+  - titulo: "Ley Federal de Protección al Consumidor (última reforma DOF 23/12/2025)"
+    autor: "Cámara de Diputados"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
   - titulo: "PROFECO — Comercio electrónico"
     autor: "Gobierno de México"
     url: "https://www.gob.mx/profeco"
@@ -24,6 +27,10 @@ fuentes:
 > **Aviso importante:** Contenido educativo general; **no constituye asesoría legal**.
 
 ## Si tu sitio tiene un formulario de contacto, ya tratas datos personales
+
+En las cuatro lecciones anteriores cubrimos marcas (IMPI), derechos de autor (INDAUTOR), contratos y obligaciones fiscales (SAT y LGSM). Cerramos **FO21** con las dos obligaciones que impactan directamente cada pantalla que diseñas y publicas en internet: **protección de datos personales** y **transparencia en comercio electrónico**.
+
+En México, el marco legal de datos personales en posesión de particulares se renovó con la **Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)** publicada en el **DOF el 20/03/2025** (con última reforma en el **DOF el 14/11/2025**). Un punto crucial que debes conocer para no citar normas obsoletas: **el INAI ya no existe**; sus atribuciones en materia de protección de datos pasaron a la **Secretaría Anticorrupción y Buen Gobierno**. Por su parte, los derechos de los consumidores en tiendas en línea se rigen por la **Ley Federal de Protección al Consumidor (LFPC)** (última reforma **DOF 23/12/2025**) y la vigilancia de **PROFECO**.
 
 Pedir nombre, correo y teléfono en una página web ya implica obligaciones de transparencia y cuidado. En México, la protección de datos en posesión de particulares exige:
 
@@ -34,6 +41,108 @@ Pedir nombre, correo y teléfono en una página web ya implica obligaciones de t
    - **Cancelación:** solicitar su eliminación cuando ya no sean necesarios.
    - **Oposición:** negarse a usos específicos (como correos promocionales).
 3. **Transparencia en comercio electrónico (PROFECO):** mostrar precios totales en MXN (incluyendo impuestos y costos de envío claros antes de pagar), identidad del proveedor, medios de contacto reales, políticas de cancelación/devolución y medidas de seguridad en el pago.
+
+### Por qué la privacidad desde el diseño reduce riesgo y cuándo NO recolectar datos sensibles
+
+- **Privacidad desde el diseño (*privacy by design*):** cada campo adicional que pides en un formulario es un dato que debes proteger, resguardar y poder borrar cuando el titular ejerza su derecho de cancelación. Si solo necesitas un correo para responder una cotización, no pidas domicilio, fecha de nacimiento ni RFC.
+- **Cuándo NO recolectar datos personales sensibles sin justificación y asesoría legal:** datos de salud, origen étnico, creencias religiosas, afiliación sindical o datos biométricos exigen medidas de seguridad reforzadas y consentimiento expreso; un sitio comercial común no debería recabarlos.
+
+### Errores comunes en sitios web mexicanos
+
+1. **Copiar avisos de privacidad viejos que aún mencionan al INAI:** muchos sitios de internet siguen copiando plantillas anteriores a 2025 con referencias legales derogadas o con datos de otra empresa.
+2. **Pre-marcar casillas de publicidad como obligatorias:** las finalidades secundarias (mercadotecnia, boletines) deben separarse de las primarias para que el usuario pueda rechazarlas sin perder el servicio contratado.
+3. **Esconder costos de envío o impuestos hasta después de cobrar:** viola los principios de transparencia comercial de la LFPC y dispara cancelaciones, contracargos y quejas ante PROFECO.
+
+### Ejemplo resuelto 1: Revisar un formulario de cotización bajo minimización (nivel básico)
+
+**Situación:** Un negocio local ficticio (*Imprenta Ejemplo*) quiere poner un formulario de cotización que pide: nombre completo, correo, teléfono, fecha de nacimiento, CURP, domicilio particular y fotografía de identificación oficial.
+
+**Depuración paso a paso:**
+1. **Identifica la finalidad primaria:** elaborar y enviar una cotización de impresión.
+2. **Elimina campos desproporcionados:** fecha de nacimiento, CURP, domicilio particular e identificación oficial no son necesarios para cotizar.
+3. **Formulario corregido:** nombre, correo o teléfono de contacto y descripción del pedido, acompañado de un enlace visible al **Aviso de Privacidad** antes del botón de envío y una casilla opcional (desmarcada) si el cliente desea recibir promociones (finalidad secundaria).
+
+### Ejemplo resuelto 2: Atender una solicitud ARCO de cancelación y oposición (nivel intermedio)
+
+**Situación:** Un cliente de la tienda ficticia *Café Grano Ejemplo* escribe al correo indicado en el aviso de privacidad solicitando: (1) dejar de recibir correos promocionales y (2) eliminar su cuenta inactiva.
+
+**Flujo técnico-administrativo paso a paso:**
+1. **Verificar identidad del solicitante** por el mecanismo descrito en el aviso de privacidad (sin pedir datos excesivos).
+2. **Atender Oposición de inmediato:** marcar la preferencia de mercadotecnia como `false` y dar de baja el correo de listas promocionales.
+3. **Atender Cancelación con cuidado legal:** eliminar o anonimizar los datos que ya no son necesarios para el servicio, considerando que ciertos comprobantes fiscales (CFDI) tienen plazos legales de conservación tributaria que el negocio debe mantener bloqueados solo para cumplimiento fiscal (confirmando plazos con abogado y contador).
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Separar finalidades primarias de secundarias en una tienda en línea"
+  nivel="basico"
+  pista="Pregúntate: si el cliente rechaza esta finalidad, ¿aún puedo entregarle el producto que compró?"
+>
+  Clasifica cada finalidad de *Tienda Ejemplo* como **primaria** o **secundaria**: (a) usar el domicilio para enviar el paquete comprado; (b) enviar cupones semanales de promociones por correo; (c) emitir el CFDI solicitado por el cliente; (d) elaborar perfiles publicitarios para ofertas de terceros.
+  <div slot="solucion">
+
+- **(a) Primaria:** indispensable para entregar el pedido.
+- **(b) Secundaria:** mercadotecnia opcional; el titular puede oponerse.
+- **(c) Primaria:** necesaria para cumplir la obligación de facturación solicitada.
+- **(d) Secundaria:** publicidad no indispensable para concretar la compra.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Detectar referencias obsoletas en un aviso de privacidad"
+  nivel="intermedio"
+  pista="Recuerda qué ley rige en México desde marzo de 2025 y qué autoridad sustituyó al organismo anterior."
+>
+  Revisas el sitio de un cliente ficticio y su aviso de privacidad dice: *"Conforme a la ley de 2010, usted puede acudir al INAI..."*. ¿Qué dos correcciones debes señalar para que su abogado actualice el documento?
+  <div slot="solucion">
+
+1. **Actualizar la referencia legal:** sustituir la referencia derogada de 2010 por la **LFPDPPP vigente publicada en el DOF el 20/03/2025** (con su última reforma vigente, **DOF 14/11/2025**).
+2. **Actualizar la autoridad competente:** **el INAI ya no existe**; la autoridad federal encargada de la protección de datos personales en posesión de particulares es la **Secretaría Anticorrupción y Buen Gobierno** (`https://www.gob.mx/buengobierno`).
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Auditar una pantalla de checkout bajo criterios de PROFECO"
+  nivel="intermedio"
+  pista="Revisa precios, impuestos, envío, identidad del vendedor y política de devoluciones antes del botón de pago."
+>
+  Una tienda ficticia muestra en su carrito: `Total: $499` y solo después de confirmar la compra agrega `$120` de envío y `$80` de IVA, sin enlace a política de devoluciones ni correo de soporte. Señala cuatro fallas de transparencia que deben corregirse.
+  <div slot="solucion">
+
+1. **Precio total incompleto antes de pagar:** debe mostrarse en MXN el desglose claro de subtotal, impuestos y envío antes de que el usuario confirme el pago.
+2. **Cargos sorpresa posteriores:** nunca deben añadirse montos no informados previamente.
+3. **Ausencia de política de cancelación y devoluciones:** debe estar accesible y redactada en lenguaje claro antes de comprar.
+4. **Falta de identidad y contacto real del proveedor:** debe mostrarse razón social o nombre comercial, domicilio y medios reales de atención al cliente.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diseñar soporte técnico para derechos ARCO en una base de datos"
+  nivel="reto"
+  pista="Piensa en columnas y endpoints administrativos que faciliten exportar, corregir, bloquear o eliminar datos sin romper facturas históricas."
+>
+  Diseña el esquema lógico mínimo (campos o acciones) que debe tener una aplicación web para responder en tiempo a solicitudes de Acceso, Rectificación, Cancelación y Oposición.
+  <div slot="solucion">
+
+1. **Acceso:** función administrativa de exportación (JSON/CSV) que reúna los datos personales asociados a un `usuario_id`.
+2. **Rectificación:** flujo autenticado y auditado para corregir nombre, correo o teléfono con registro de fecha de actualización.
+3. **Oposición:** banderas explícitas de consentimiento por finalidad secundaria (por ejemplo, `acepta_boletin: boolean`, `fecha_actualizacion_consentimiento`) respetadas automáticamente por el sistema de envíos.
+4. **Cancelación:** proceso de borrado o anonimización del perfil del usuario (`nombre = 'Usuario eliminado'`, borrado de teléfono y dirección) manteniendo intacta la integridad referencial y los registros mínimos bloqueados que la ley fiscal exige conservar por un plazo legal.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Auditoría de privacidad y comercio digital en un sitio propio
+
+1. Abre una aplicación o maqueta de tienda propia (o diseña el flujo de contacto y carrito de un proyecto ficticio).
+2. Revisa dos listas de verificación:
+   - **Datos personales (LFPDPPP 2025):** ¿el formulario pide solo lo necesario?, ¿el enlace al aviso de privacidad aparece antes del botón de envío?, ¿se distinguen finalidades primarias de secundarias?, ¿existe un medio claro para derechos ARCO sin referencias obsoletas al INAI?
+   - **Comercio digital (LFPC / PROFECO):** ¿el precio final en MXN incluye impuestos y envío antes de pagar?, ¿hay datos de contacto reales y política de devoluciones visible?
+3. Documenta los hallazgos en `auditoria-privacidad-ejemplo.md` marcando qué cambios técnicos te corresponden como desarrollador y qué textos legales debe redactar o validar un abogado.
+4. **Cómo comprobar tu resultado:** cada formulario revisado debe quedar con el número mínimo de campos estrictamente necesarios y con separación explícita entre consentimiento primario y secundario. Recuerda que este ejercicio es académico y no sustituye asesoría legal profesional.
 
 ## Practica lo aprendido
 
@@ -99,6 +208,54 @@ Pedir nombre, correo y teléfono en una página web ya implica obligaciones de t
   ]}
 >
   ¿Cómo aplica un desarrollador el principio de proporcionalidad/minimización al diseñar un formulario web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El INAI, porque continúa recibiendo quejas de particulares bajo la ley de 2010",
+    "El IMPI, ya que administra tanto marcas como avisos de privacidad",
+    "La Secretaría Anticorrupción y Buen Gobierno, conforme a la LFPDPPP publicada en el DOF el 20 de marzo de 2025",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El INAI se extinguió en 2025; citarlo en avisos nuevos es un error desactualizado.",
+    "El IMPI atiende propiedad industrial (marcas y patentes), no protección de datos personales.",
+    "Correcto: la LFPDPPP de 2025 asignó las funciones de protección de datos a la Secretaría Anticorrupción y Buen Gobierno.",
+  ]}
+>
+  Tras la reforma y nueva LFPDPPP de 2025 en México, ¿qué autoridad sustituyó al extinto INAI en materia de protección de datos personales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Borrar también todas las facturas fiscales históricas sin consultar plazos legales de conservación",
+    "Ignorar la solicitud porque el usuario aceptó términos generales hace dos años",
+    "Oponerse de inmediato a usos promocionales y eliminar o anonimizar los datos innecesarios, manteniendo bloqueados solo los registros que deban conservarse por obligación legal",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Destruir comprobantes fiscales dentro de su periodo legal de conservación puede generar incumplimientos ante el SAT.",
+    "Los derechos ARCO pueden ejercerse en cualquier momento aunque el titular haya aceptado el aviso previamente.",
+    "Correcto: el diseño técnico debe permitir cancelar/anonimizar datos del perfil sin violar obligaciones legales de conservación documental.",
+  ]}
+>
+  Un usuario ejerce sus derechos de Oposición a publicidad y Cancelación de cuenta en tu tienda en línea, pero tiene facturas recientes emitidas. ¿Cuál es el manejo correcto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Pedir la CURP y fotografía de identificación en el formulario de suscripción al boletín para mayor seguridad",
+    "Separar en el formulario la finalidad primaria del servicio de la casilla opcional para boletines promocionales y enlazar el aviso antes de enviar",
+    "Ocultar los costos de envío hasta el correo posterior al cargo en tarjeta",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Recabar documentos oficiales para un simple boletín viola el principio de proporcionalidad y minimización.",
+    "Correcto: poner el aviso a disposición antes de recabar datos y permitir rechazar fines secundarios cumple la LFPDPPP.",
+    "Ocultar costos antes de pagar contraviene la transparencia comercial exigida por la LFPC y PROFECO.",
+  ]}
+>
+  ¿Qué diseño de formulario de registro en una tienda en línea mexicana respeta la LFPDPPP 2025 y la transparencia comercial?
 </Pregunta>
 
 <Tarjetas items={[

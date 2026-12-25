@@ -2,7 +2,7 @@
 titulo: "Evaluación web defensiva en laboratorios locales"
 materia: FI40
 orden: 5
-duracion_min: 20
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -20,13 +20,160 @@ fuentes:
 
 ## Practicar en un laboratorio local controlado
 
+En las lecciones anteriores aprendimos el marco legal, la metodología (PTES y OWASP WSTG), el inventario pasivo y la priorización con CVE/CVSS. Ahora llevamos esos conceptos a la práctica defensiva sobre aplicaciones web en un entorno **100 % propio y aislado**, antes de aprender a redactar el informe final y plan de remediación en la última lección.
+
 Para aprender a defender aplicaciones web reales conviene ver cómo fallan los controles en un entorno **propio y aislado**, como **OWASP Juice Shop** ejecutándose localmente en `localhost` (por ejemplo, en un contenedor Docker sin exposición a internet).
+
+### Por qué practicar defensa en código y cuándo NO usar filtros artesanales
+
+- **Por qué existe el laboratorio local:** leer sobre inyección SQL, XSS o control de acceso roto en abstracto no basta para reconocer el patrón inseguro cuando revisas un *pull request*. Ver el fallo en un entorno legal local te entrena a detectar la causa raíz en el código.
+- **Cuándo NO escribir filtros propios con listas negras:** intentar bloquear palabras como `SELECT`, `<script>` o `--` con expresiones regulares caseras falla sistemáticamente porque hay decenas de variantes válidas y además rompe entradas legítimas (por ejemplo, apellidos con apóstrofo como `O'Connor`). Siempre se usan **mecanismos estructurales**: consultas parametrizadas, escape contextual del framework, CSP y verificación de autorización en el servidor.
+
+### Errores comunes al corregir fallas web
+
+1. **Validar solo en el navegador (frontend):** cualquier cliente puede enviar una petición HTTP directa al servidor saltándose la interfaz. La validación y la autorización siempre viven en el servidor.
+2. **Confiar en el ID que envía el usuario para modificar un recurso:** si una ruta `PUT /api/pedidos/42` no comprueba que el pedido `42` pertenece al usuario autenticado, existe una falla de control de acceso a nivel de objeto (BOLA/IDOR).
+3. **Dejar un laboratorio vulnerable escuchando en `0.0.0.0` en una red compartida:** al levantar OWASP Juice Shop en Docker, enlaza el puerto únicamente a `127.0.0.1` (`-p 127.0.0.1:3000:3000`) para que nadie más en tu red local pueda acceder.
 
 ## Tres familias críticas que toda auditoría web revisa
 
 1. **Inyección (SQL / comandos):** se origina cuando se concatenan entradas del usuario con instrucciones ejecutables. **Defensa definitiva:** consultas parametrizadas (*prepared statements*), validación estricta de tipos y mínimo privilegio en la base de datos.
 2. **Cross-Site Scripting (XSS):** ocurre al insertar datos no confiables como HTML o JavaScript ejecutable (`innerHTML`, `dangerouslySetInnerHTML`). **Defensa definitiva:** escape contextual automático, `textContent`, y una política **CSP** estricta sin scripts ni estilos en línea (como la que verifica `csp.spec.ts` en esta misma plataforma).
 3. **Autenticación y control de acceso rotos:** contraseñas débiles, sesiones sin expiración o rutas que no comprueban si el usuario autenticado es dueño del recurso solicitado. **Defensa definitiva:** `Argon2id`/`bcrypt`, cookies `HttpOnly` + `Secure` + `SameSite`, y autorización en el servidor en cada petición.
+
+### Ejemplo resuelto 1: Corregir concatenación SQL a consulta parametrizada (nivel básico)
+
+**Patrón vulnerable detectado en revisión de código (Node.js + SQLite/PostgreSQL):**
+
+```ts
+// ❌ Inseguro: concatena la entrada directamente en la consulta SQL
+const sql = `SELECT id, nombre FROM productos WHERE categoria = '${categoria}'`;
+const filas = await db.query(sql);
+```
+
+**Corrección defensiva paso a paso:**
+1. **Separa la estructura SQL de los datos** usando un marcador de posición (`$1` en PostgreSQL o `?` en SQLite).
+2. **Valida el tipo y longitud** de `categoria` antes de consultar.
+3. **Código corregido:**
+
+```ts
+// ✅ Seguro: el motor trata el parámetro estrictamente como dato literal
+if (typeof categoria !== 'string' || categoria.length > 50) {
+  throw new Error('Categoría inválida');
+}
+const filas = await db.query(
+  'SELECT id, nombre FROM productos WHERE categoria = $1',
+  [categoria]
+);
+```
+
+### Ejemplo resuelto 2: Cerrar una falla de control de acceso a nivel de objeto (nivel intermedio)
+
+**Situación:** En la API de *Taller Ejemplo*, el endpoint `GET /api/ordenes/:id` consulta la orden por su `id`, pero no comprueba si la orden pertenece al taller del usuario autenticado.
+
+**Corrección defensiva en el servidor paso a paso:**
+1. **Obtén el usuario exclusivamente desde la sesión verificada en el servidor** (`req.usuario.tallerId`), nunca desde un campo enviado por el cliente.
+2. **Filtra por pertenencia directamente en la consulta** (defensa en profundidad):
+
+```ts
+// ✅ Verifica pertenencia del recurso en el servidor y en la propia consulta
+const orden = await db.query(
+  'SELECT id, descripcion, total FROM ordenes WHERE id = $1 AND taller_id = $2',
+  [ordenId, req.usuario.tallerId]
+);
+if (orden.rows.length === 0) {
+  return res.status(404).json({ error: 'Orden no encontrada' });
+}
+```
+
+3. **Agrega una prueba automatizada de regresión:** un test que autentique al `usuarioA`, solicite una orden de `usuarioB` y verifique que el servidor responde `404` o `403`.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Detectar y corregir un patrón propenso a XSS en el DOM"
+  nivel="basico"
+  pista="Sustituye la inserción de HTML crudo por una API que trate la cadena como texto plano."
+>
+  En un componente de comentarios en JavaScript aparece: `contenedor.innerHTML = comentarioUsuario;`. Explica por qué es riesgoso y escribe la versión segura.
+  <div slot="solucion">
+
+- **Por qué es riesgoso:** `innerHTML` interpreta etiquetas HTML y atributos ejecutables presentes en `comentarioUsuario`, habilitando Cross-Site Scripting (XSS).
+- **Versión segura:**
+
+```js
+contenedor.textContent = comentarioUsuario;
+```
+
+`textContent` inserta la cadena como texto literal sin analizarla como HTML.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Revisar configuración segura de cookies de sesión"
+  nivel="intermedio"
+  pista="Recuerda los tres atributos defensivos estándar para cookies de autenticación en HTTPS."
+>
+  Una aplicación emite la cabecera `Set-Cookie: sesion=abc123; Path=/`. Indica qué tres atributos defensivos faltan y qué protege cada uno.
+  <div slot="solucion">
+
+1. **`HttpOnly`:** impide que JavaScript en el navegador lea la cookie mediante `document.cookie`, reduciendo el impacto de un XSS.
+2. **`Secure`:** garantiza que el navegador solo envíe la cookie a través de conexiones cifradas HTTPS.
+3. **`SameSite=Lax` (o `Strict`):** restringe el envío automático de la cookie en peticiones iniciadas desde sitios externos, mitigando CSRF.
+
+Cabecera corregida: `Set-Cookie: sesion=abc123; Path=/; HttpOnly; Secure; SameSite=Lax`.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Corregir control de acceso roto en un endpoint de actualización"
+  nivel="intermedio"
+  pista="No confíes en `req.body.usuarioId` ni en que el botón solo se muestre al dueño."
+>
+  El endpoint `PATCH /api/perfil` recibe `{ usuarioId, correo, rol }` del cuerpo JSON y actualiza directamente esas tres columnas en la base de datos. Identifica dos fallas de autorización y describe cómo corregirlas.
+  <div slot="solucion">
+
+1. **Falla 1 (suplantación de usuario):** usa `req.body.usuarioId` en lugar de `req.sesion.usuarioId`. **Corrección:** ignorar cualquier `usuarioId` del cuerpo y tomar siempre el identificador de la sesión autenticada en el servidor.
+2. **Falla 2 (asignación masiva / escalada de privilegios):** permite modificar el campo `rol` desde una petición de perfil. **Corrección:** aplicar una lista blanca estricta de campos editables (por ejemplo, solo `correo`), rechazando o ignorando `rol`.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Escribir una prueba de regresión defensiva para autorización"
+  nivel="reto"
+  pista="Una buena prueba defensiva verifica tanto el caso legítimo (200) como el acceso cruzado no autorizado (403 o 404)."
+>
+  Diseña en pseudocódigo o TypeScript (estilo Vitest) una prueba automatizada que verifique que un usuario autenticado con `id = 10` puede leer su propia factura (`facturaId = 101`), pero recibe `403` o `404` al pedir la factura de otro usuario (`facturaId = 202`).
+  <div slot="solucion">
+
+```ts
+import { describe, it, expect } from 'vitest';
+
+describe('Control de acceso en /api/facturas/:id', () => {
+  it('permite leer la factura propia y bloquea la de otro usuario', async () => {
+    const resPropia = await obtenerFactura({ usuarioId: 10, facturaId: 101 });
+    expect(resPropia.status).toBe(200);
+
+    const resAjena = await obtenerFactura({ usuarioId: 10, facturaId: 202 });
+    expect([403, 404]).toContain(resAjena.status);
+  });
+});
+```
+
+Integrar esta prueba en la CI evita que un cambio futuro vuelva a introducir el fallo de autorización.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): Auditoría de código defensiva en tu propio proyecto
+
+1. Selecciona una aplicación web propia (o un repositorio de práctica local) y busca en el código fuente tres patrones de riesgo: uso de `innerHTML` / `set:html` / `dangerouslySetInnerHTML`, concatenación de cadenas en consultas SQL y rutas que reciban un `:id` sin verificar dueño.
+2. Revisa también cómo se configuran las cookies de sesión (si aplica) y si existe una política CSP.
+3. Elige uno de los hallazgos (o un endpoint de práctica creado en local), corrígelo usando consultas parametrizadas, `textContent` o validación de pertenencia en el servidor, y escribe una prueba unitaria en Vitest que valide el comportamiento defensivo.
+4. **Cómo comprobar tu resultado:** ejecuta tus pruebas con `npm test` y confirma que tanto el flujo legítimo como el rechazo de entradas o accesos no autorizados pasan en verde. Si quieres practicar además con **OWASP Juice Shop**, ejecútalo únicamente enlazado a `127.0.0.1` (`localhost`) y apágalo al terminar tu sesión de estudio.
 
 <Video youtube="fNzpcB7ODxQ" inicio="0:00" fin="6:00" titulo="Ethical Hacking - Introducción a laboratorios seguros" canal="The Cyber Mentors (inglés)" />
 
@@ -78,6 +225,70 @@ Para aprender a defender aplicaciones web reales conviene ver cómo fallan los c
   ]}
 >
   ¿Qué medida previene la falla de control de acceso roto en una aplicación web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar innerHTML después de borrar únicamente la palabra script con replace()",
+    "Permitir scripts en línea en la CSP para no romper componentes antiguos",
+    "Insertar texto no confiable con textContent o escape automático del framework y mantener una CSP estricta",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Los filtros simples por palabras clave se evaden con otras etiquetas o eventos HTML.",
+    "Permitir scripts en línea debilita el propósito principal de la política CSP.",
+    "Correcto: el escape contextual o textContent combinado con una CSP estricta bloquea la ejecución de XSS.",
+  ]}
+>
+  ¿Qué combinación de controles ofrece la defensa más sólida frente a Cross-Site Scripting (XSS)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Guardar el rol del usuario en localStorage para que el servidor no tenga que consultar la base de datos",
+    "Aceptar todas las propiedades del cuerpo JSON y pasarlas directo al ORM para ahorrar código",
+    "Aplicar una lista blanca explícita de campos permitidos en el servidor e ignorar propiedades privilegiadas como rol",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El almacenamiento en el navegador puede modificarse libremente desde las herramientas de desarrollo.",
+    "Pasar el objeto completo sin filtrar provoca asignación masiva y posible escalada de privilegios.",
+    "Correcto: definir explícitamente qué campos puede modificar cada endpoint impide alterar atributos sensibles.",
+  ]}
+>
+  ¿Cómo previenes una falla de asignación masiva (mass assignment) en un endpoint que actualiza el perfil de un usuario?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Exponer el puerto del contenedor en 0.0.0.0 para que cualquiera en la red Wi-Fi pueda probarlo",
+    "Enlazar el puerto únicamente a 127.0.0.1 (localhost) y detener el contenedor al terminar la práctica",
+    "Conectar el laboratorio local a una copia de la base de datos de clientes reales para hacerlo más realista",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Exponer una aplicación intencionalmente vulnerable a la red local crea un riesgo innecesario en tu equipo.",
+    "Correcto: enlazarlo solo a 127.0.0.1 asegura que únicamente tu máquina acceda al laboratorio local.",
+    "Nunca deben usarse datos reales de personas en un entorno de prácticas vulnerable.",
+  ]}
+>
+  Al ejecutar un laboratorio educativo como OWASP Juice Shop en Docker, ¿qué práctica mantiene aislado tu equipo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el atributo HttpOnly cifra el tráfico de red incluso si el sitio usa HTTP sin TLS",
+    "Que el atributo SameSite reemplaza por completo la necesidad de autenticación en la API",
+    "Que HttpOnly bloquea la lectura de la cookie desde JavaScript, Secure exige HTTPS y SameSite reduce el envío automático entre sitios",
+  ]}
+  correcta={2}
+  explicacion={[
+    "HttpOnly no cifra el tráfico de red; para proteger el transporte se requiere HTTPS y el atributo Secure.",
+    "SameSite mitiga CSRF, pero cada endpoint sigue necesitando autenticación y autorización en el servidor.",
+    "Correcto: los tres atributos cumplen funciones complementarias para proteger la sesión del usuario.",
+  ]}
+>
+  ¿Qué combinación describe correctamente el papel de los atributos `HttpOnly`, `Secure` y `SameSite` en una cookie de sesión?
 </Pregunta>
 
 <Tarjetas items={[

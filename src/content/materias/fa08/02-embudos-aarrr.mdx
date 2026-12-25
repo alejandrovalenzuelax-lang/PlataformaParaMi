@@ -2,7 +2,7 @@
 titulo: "Embudos AARRR: de la visita a la recomendación"
 materia: FA08
 orden: 2
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -19,6 +19,8 @@ import EmbudoAarrr from '../../../componentes/interactivos/embudo-aarrr/EmbudoAa
 
 ## Por qué arreglar la cubeta rota antes de abrir más la llave
 
+En la lección anterior definimos la Métrica Norte y la tasa de activación de **TallerNube**. Ahora conectamos todas las etapas del recorrido del usuario mediante el **embudo AARRR** —midiendo cada conversión paso a paso con su fórmula, numerador, denominador y riesgo de malinterpretación—, antes de traducir ese volumen de clientes en dinero y rentabilidad en la lección de unidad económica (unidad 3).
+
 El marco **AARRR** (popularizado por Dave McClure) divide el viaje del cliente en cinco etapas medibles:
 
 1. **Adquisición:** cómo llegan las personas (búsqueda orgánica, recomendación, prospección directa).
@@ -32,6 +34,128 @@ El marco **AARRR** (popularizado por Dave McClure) divide el viaje del cliente e
 ## El orden de prioridad suele ser inverso al intuido
 
 Invertir fuerte en anuncios (Adquisición) cuando la Activación o la Retención están rotas solo quema presupuesto más rápido. Primero asegura que quienes llegan entiendan el valor y se queden.
+
+### Métricas paso a paso del embudo de TallerNube (un mes ficticio)
+
+Supón que en un mes llegan `10,000` visitantes al sitio de *TallerNube*, `600` se registran, `210` se activan, `126` siguen retenidos al día 30 y `63` pasan a plan de pago (`18` de ellos refieren a otro taller):
+
+1. **Tasa de registro (Adquisición → Registro):**
+   - **Fórmula:** `(Registros ÷ Visitantes) × 100`
+   - **Numerador / Denominador:** `600` registros ÷ `10,000` visitantes = **`6 %`**.
+   - **Cómo se malinterpreta:** una tasa baja (`1 %`) no siempre significa mala portada; puede deberse a tráfico masivo irrelevante (por ejemplo, un artículo viral que no leen dueños de talleres).
+2. **Tasa de activación (Registro → Activado):**
+   - **Fórmula:** `(Activados ÷ Registros) × 100`
+   - **Numerador / Denominador:** `210` activados ÷ `600` registros = **`35 %`**.
+   - **Cómo se malinterpreta:** celebrar un aumento de registros sin mirar esta tasa oculta que la mayoría abandona antes de experimentar el producto.
+3. **Tasa de retención a 30 días (Activado → Retenido 30 d):**
+   - **Fórmula:** `(Retenidos a 30 días ÷ Activados de la misma cohorte) × 100`
+   - **Numerador / Denominador:** `126` retenidos ÷ `210` activados = **`60 %`**.
+   - **Cómo se malinterpreta:** medir retención sobre usuarios activos totales del mes mezcla cohortes nuevas y viejas y esconde si los clientes recientes abandonan más rápido.
+4. **Tasa de monetización (Retenido → Pago):**
+   - **Fórmula:** `(Clientes de pago ÷ Retenidos) × 100`
+   - **Numerador / Denominador:** `63` pagos ÷ `126` retenidos = **`50 %`**.
+   - **Cómo se malinterpreta:** si subes esta tasa poniendo un muro de pago demasiado agresivo en el día 1, puede bajar drásticamente la activación y reducir los clientes pagos totales.
+5. **Conversión global de extremo a extremo:**
+   - **Fórmula:** `(Clientes de pago ÷ Visitantes) × 100`
+   - **Numerador / Denominador:** `63 ÷ 10,000 = 0.63 %`.
+   - **Comprobación multiplicativa:** `0.06 × 0.35 × 0.60 × 0.50 = 0.0063 = 0.63 %`.
+
+### Cuándo NO usar un embudo lineal rígido y errores comunes
+
+- **Cuándo NO forzar un embudo lineal:** en productos B2B con ventas consultivas largas o productos donde el usuario regresa varias veces antes de registrarse, el recorrido real tiene idas y vueltas; aun así, las tasas por etapa sirven como diagnóstico si se respetan las ventanas de tiempo.
+- **Errores comunes:** comparar etapas sin ventana temporal cerrada (un visitante del día 30 aún no ha tenido 30 días para retenerse) o mirar solo el embudo agregado sin segmentar por canal (búsqueda orgánica frente a anuncios).
+
+### Ejemplo resuelto 1: Impacto multiplicativo de mejorar una sola etapa (nivel básico)
+
+**Situación:** En *TallerNube*, el equipo mejora el proceso de bienvenida (*onboarding*) y sube la **Activación** de `35 %` a `45 %`, manteniendo iguales el tráfico (`10,000`), registro (`6 %` = `600`), retención (`60 %`) y conversión a pago (`50 %`).
+
+**Cálculo paso a paso:**
+1. **Nuevos activados:** `600 × 0.45 = 270` (antes `210`).
+2. **Nuevos retenidos a 30 días:** `270 × 0.60 = 162` (antes `126`).
+3. **Nuevos clientes de pago:** `162 × 0.50 = 81` (antes `63`).
+4. **Ganancia neta:** `81 − 63 = +18 clientes de pago` (`+28.57 %` más ingresos recurrentes) sin gastar un solo peso extra en anuncios.
+
+### Ejemplo resuelto 2: Comparar dos canales de adquisición por embudo completo (nivel intermedio)
+
+**Situación:** *TallerNube* compara dos canales que trajeron `1,000` visitantes cada uno:
+- **Canal A (anuncio genérico):** `100` registros (`10 %`), pero solo `10` se activan (`10 %`) y `2` pagan (`0.20 %` global).
+- **Canal B (búsqueda orgánica especializada):** `40` registros (`4 %`), `24` se activan (`60 %`) y `10` pagan (`1.00 %` global).
+
+**Conclusión paso a paso:**
+1. Si solo miraras la primera etapa (`Registros`), Canal A parecería 2.5 veces mejor (`100` frente a `40`).
+2. Al seguir el embudo hasta el pago, Canal B genera **5 veces más clientes reales** (`10` frente a `2`) con mucho menor desperdicio de soporte.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Calcular la conversión global por dos caminos"
+  nivel="basico"
+  pista="Calcula primero clientes finales ÷ visitantes iniciales, y comprueba multiplicando las tasas intermedias en forma decimal."
+>
+  Un producto ficticio tiene `5,000` visitantes, `250` registros, `100` activados y `20` clientes de pago. Calcula cada tasa intermedia y verifica la conversión global de dos maneras.
+  <div slot="solucion">
+
+1. **Tasas intermedias:**
+   - Registro: `250 ÷ 5,000 = 5 %` (`0.05`).
+   - Activación: `100 ÷ 250 = 40 %` (`0.40`).
+   - Pago sobre activados: `20 ÷ 100 = 20 %` (`0.20`).
+2. **Conversión global directa:** `20 ÷ 5,000 = 0.004 = 0.40 %`.
+3. **Comprobación multiplicativa:** `0.05 × 0.40 × 0.20 = 0.004 = 0.40 %`. Coinciden exactamente.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Identificar el cuello de botella prioritario"
+  nivel="intermedio"
+  pista="Observa dónde se pierde la mayor proporción de usuarios que ya mostraron interés real."
+>
+  En una app de reservas ficticia: `10 %` de los visitantes se registran, `15 %` de los registrados completan su primera reserva (activación), `70 %` de los activados vuelven al mes siguiente y `40 %` pagan suscripción. ¿Qué etapa atacarías primero y por qué?
+  <div slot="solucion">
+
+1. **Etapa prioritaria: Activación (`15 %`).** El `85 %` de quienes ya se tomaron la molestia de crear cuenta abandona antes de completar su primera reserva.
+2. **Por qué:** la retención (`70 %`) y la monetización (`40 %`) ya demuestran que quienes logran probar el valor sí se quedan y pagan; subir la activación multiplica directamente el resto del embudo.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Simular una mejora de retención frente a duplicar tráfico"
+  nivel="intermedio"
+  pista="Calcula cuántos clientes pagos produce duplicar visitantes frente a duplicar la retención, y considera el costo."
+>
+  Partiendo del embudo base de *TallerNube* (`10,000` visitantes → `600` registros → `210` activados → `126` retenidos → `63` pagos), calcula cuántos pagos obtendrías si la retención a 30 días sube de `60 %` a `75 %` (con los demás porcentajes constantes).
+  <div slot="solucion">
+
+1. **Visitantes, registros y activados iguales:** `210` activados.
+2. **Nuevos retenidos (75 %):** `210 × 0.75 = 157.5` (`≈ 158` talleres retenidos).
+3. **Nuevos pagos (50 %):** `157.5 × 0.50 = 78.75` (`≈ 79` clientes de pago), es decir, `~16` clientes adicionales cada mes (`+25 %`) de forma permanente sin incrementar el gasto en anuncios.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Evitar el error de cohorte incompleta al reportar el mes"
+  nivel="reto"
+  pista="Piensa cuántos días lleva registrado un usuario que creó su cuenta el día 29 del mes."
+>
+  Un analista calcula la "retención a 30 días de enero" el día 1 de febrero dividiendo todos los usuarios de enero que siguen activos entre todos los registrados en enero. Explica qué sesgo introduce ese cálculo y cómo corregirlo.
+  <div slot="solucion">
+
+1. **Sesgo:** quienes se registraron el 28, 29 o 31 de enero apenas llevan 1 a 4 días en la plataforma y todavía no han cumplido 30 días; mezclarlos con quienes entraron el 1 de enero infla artificialmente la retención aparente (o impide saber si realmente superan el día 30).
+2. **Corrección:** medir la retención a 30 días de la cohorte de enero únicamente cuando todos los usuarios de esa cohorte hayan cumplido al menos 30 días (es decir, al cierre de febrero), o medir por cohortes semanales maduras.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Diagnostica un embudo en el simulador
+
+1. Usa el componente interactivo `<EmbudoAarrr />` de esta lección con las cifras base de *TallerNube* (`10,000` visitantes, `6 %` registro, `35 %` activación, `60 %` retención, `50 %` pago).
+2. Prueba dos escenarios en tu cuaderno:
+   - **Escenario A:** subir Adquisición (`+20 %` visitantes).
+   - **Escenario B:** subir Activación en `10` puntos porcentuales (de `35 %` a `45 %`).
+3. Anota para cada escenario: nuevos clientes pagos, variación porcentual y cuál requiere menos presupuesto recurrente mes a mes.
+4. **Cómo comprobar tu resultado:** comprueba a mano multiplicando las tasas decimales que en el Escenario B pasas de `63` a `81` clientes pagos (`+28.57 %`), superando al Escenario A (`63 × 1.20 ≈ 76` clientes) sin pagar cada mes por más tráfico.
 
 ## Practica lo aprendido
 
@@ -97,6 +221,54 @@ Invertir fuerte en anuncios (Adquisición) cuando la Activación o la Retención
   ]}
 >
   ¿Cuál es la forma correcta de medir la Retención en un producto digital?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Elegir Canal A porque produjo 2.5 veces más registros en la primera etapa del embudo",
+    "Dividir el presupuesto por igual sin analizar cuántos usuarios de cada canal terminan pagando",
+    "Priorizar Canal B porque su conversión completa hasta clientes de pago es cinco veces superior y genera menos fricción en activación",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Optimizar solo registros sin revisar activación y pago premia tráfico de baja intención.",
+    "Ignorar la conversión final desperdicia presupuesto en el canal menos rentable.",
+    "Correcto: evaluar canales por el embudo completo hasta retención y pago revela qué fuente trae clientes reales.",
+  ]}
+>
+  Con `1,000` visitas cada uno, Canal A genera `100` registros y `2` clientes de pago, mientras Canal B genera `40` registros y `10` clientes de pago. ¿Qué decisión respalda el análisis AARRR?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Pasan de 63 a 65 clientes porque mejorar activación no afecta las etapas posteriores",
+    "Pasan de 63 a 126 clientes porque se duplica automáticamente el tráfico",
+    "Pasan de 63 a 81 clientes de pago (+18 clientes, +28.57 %) gracias al efecto multiplicativo del embudo",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Al ser etapas encadenadas, subir los usuarios activados alimenta directamente a retención y pago.",
+    "Mejorar la activación no cambia el tráfico de entrada; actúa sobre los registrados existentes.",
+    "Correcto: 600 × 0.45 = 270 activados; 270 × 0.60 = 162 retenidos; 162 × 0.50 = 81 clientes de pago.",
+  ]}
+>
+  En el embudo de *TallerNube* (`600` registros, `35 %` activación, `60 %` retención, `50 %` pago → `63` pagos), ¿qué ocurre si mejoras la activación al `45 %` manteniendo lo demás igual?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que un producto solo puede tener una tasa de conversión global por encima del 50 %",
+    "Que evaluar la retención a 30 días antes de que toda la cohorte cumpla 30 días sesga el resultado al mezclar usuarios recién llegados",
+    "Que el denominador de retención siempre debe incluir a los visitantes que nunca se registraron",
+  ]}
+  correcta={1}
+  explicacion={[
+    "En la mayoría de productos web, las tasas globales visitante→pago están alrededor de décimas o pocos puntos porcentuales.",
+    "Correcto: las métricas basadas en ventanas temporales exigen esperar a que la cohorte madure para no distorsionar la tasa.",
+    "La retención mide qué proporción de usuarios registrados o activados regresa, no visitantes anónimos que nunca crearon cuenta.",
+  ]}
+>
+  ¿Qué error metodológico debes evitar al reportar la retención a 30 días de una cohorte mensual?
 </Pregunta>
 
 <Tarjetas items={[

@@ -2,7 +2,7 @@
 titulo: "Contratos de software: servicios, confidencialidad y licencias"
 materia: FO21
 orden: 3
-duracion_min: 18
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -10,9 +10,12 @@ objetivos:
   - "Explicar qué cubre un acuerdo de confidencialidad (NDA) y sus excepciones estándar."
   - "Prevenir conflictos de alcance, pagos y propiedad intelectual mediante acuerdos escritos claros."
 fuentes:
-  - titulo: "Ley Federal del Derecho de Autor (texto vigente)"
+  - titulo: "Ley Federal del Derecho de Autor (última reforma DOF 18/12/2026)"
     autor: "Cámara de Diputados"
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+  - titulo: "Ley Federal de Protección al Consumidor (última reforma DOF 23/12/2025)"
+    autor: "Cámara de Diputados"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf"
   - titulo: "PROFECO — Procuraduría Federal del Consumidor"
     autor: "Gobierno de México"
     url: "https://www.gob.mx/profeco"
@@ -22,7 +25,20 @@ fuentes:
 
 ## Trabajar "de palabra" siempre sale caro
 
+En la lección anterior vimos cómo los derechos patrimoniales de un programa de computación se transmiten o licencian por escrito bajo la **LFDA** (última reforma **DOF 18/12/2026**). Ahora traducimos ese marco a la práctica diaria del desarrollador independiente o estudio de software: **contratos de servicios, acuerdos de confidencialidad (NDA) y control de cambios**, considerando además la transparencia hacia el cliente cuando aplica la **Ley Federal de Protección al Consumidor (LFPC)** (última reforma **DOF 23/12/2025**). En la siguiente lección conectaremos estos contratos con la facturación y las figuras fiscales para emprender en México.
+
 Un buen contrato no existe porque desconfíes de tu cliente: existe para que **ambas partes entiendan exactamente lo mismo** antes de escribir la primera línea de código.
+
+### Por qué funciona un contrato claro y cuándo NO firmar una plantilla genérica
+
+- **Por qué existe:** reduce malentendidos sobre entregas, plazos, pagos, propiedad del código y soporte posterior. Cuando el alcance está escrito en un anexo técnico, cualquier petición extra se conversa con serenidad como un cambio cotizable, no como un conflicto personal.
+- **Cuándo NO firmar sin revisión legal:** cuando un cliente corporativo te envía un contrato de 25 páginas con cláusulas de responsabilidad ilimitada, no competencia excesiva (que te prohíba trabajar en tu propio oficio durante años) o cesión de todo tu código previo sin excepción. Esos casos requieren revisión de un abogado antes de estampar tu firma.
+
+### Errores comunes al contratar desarrollo de software
+
+1. **Confundir cotización con contrato:** una cotización lista precios, pero suele omitir propiedad intelectual, criterios de aceptación, garantía acotada, confidencialidad y qué pasa si el cliente tarda semanas en entregar textos o logos.
+2. **Dejar abierta la fecha de aceptación:** si el contrato no fija un plazo para que el cliente revise cada entrega (por ejemplo, 5 días hábiles), el proyecto y el pago final pueden quedar congelados indefinidamente.
+3. **No pactar dependencia de insumos del cliente:** si el cliente tarda 3 semanas en entregar sus fotos o accesos al dominio, la fecha de entrega debe recorrerse proporcionalmente sin penalizar al desarrollador.
 
 ## Seis cláusulas indispensables en prestación de servicios de software
 
@@ -32,6 +48,96 @@ Un buen contrato no existe porque desconfíes de tu cliente: existe para que **a
 4. **Confidencialidad (NDA):** obligación de resguardar información sensible del cliente (con excepciones estándar para información que ya era pública).
 5. **Aceptación y garantía acotada:** plazo razonable (por ejemplo, 15 o 30 días) para corregir defectos del alcance acordado sin convertirlo en soporte infinito gratis.
 6. **Limitación de responsabilidad y terminación:** qué ocurre si alguna parte cancela anticipadamente.
+
+### Ejemplo resuelto 1: Estructurar hitos de pago y entregables verificables (nivel básico)
+
+**Situación:** Desarrollas un sitio web con catálogo informativo para el negocio ficticio *Panadería Horno Sur* por un total de `$18,000 MXN` en 4 semanas.
+
+**Estructura de pagos ligada a hitos verificables:**
+1. **Hito 1 — Firma y arranque (40 % = `$7,200 MXN`):** se cubre antes de iniciar diseño y programación; el cliente entrega logotipo, textos y lista de productos.
+2. **Hito 2 — Versión funcional en entorno de pruebas (30 % = `$5,400 MXN`):** el cliente revisa el sitio en una URL de *staging* y tiene 5 días hábiles para reportar ajustes dentro del alcance.
+3. **Hito 3 — Publicación y cierre (30 % = `$5,400 MXN`):** despliegue en dominio del cliente, entrega de accesos y transmisión de derechos patrimoniales del código a la medida contra liquidación total.
+
+*(Comprobación: `$7,200 + $5,400 + $5,400 = $18,000 MXN` = 100 %.)*
+
+### Ejemplo resuelto 2: Responder profesionalmente a un cambio fuera de alcance (nivel intermedio)
+
+**Situación:** En la semana 3 del proyecto de *Panadería Horno Sur*, el cliente pide por mensaje: *"Oye, agrégale también un módulo de cobro con tarjeta y facturación automática para el viernes"*.
+
+**Manejo paso a paso usando el contrato:**
+1. **Confirmar con el anexo de alcance:** verificas que el contrato cubre catálogo informativo y botón de pedido por mensaje, y excluye pasarela de pagos y facturación automática.
+2. **Responder con claridad y sin fricción:** agradeces la idea, confirmas que el sitio actual se entrega a tiempo conforme al alcance pactado, y propones cotizar la fase 2 (pagos y facturación) como un **anexo de cambio** con nuevo costo y calendario.
+3. **Proteger el cierre del proyecto actual:** así evitas retrasar el cobro del hito final y mantienes una relación profesional de largo plazo.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Identificar excepciones estándar de un NDA"
+  nivel="basico"
+  pista="Un NDA no puede prohibirte hablar de información que ya era pública o que desarrollaste de forma independiente sin usar los datos del cliente."
+>
+  Menciona tres excepciones habituales que conviene incluir en un acuerdo de confidencialidad (NDA) para que sea equilibrado y realista.
+  <div slot="solucion">
+
+1. **Información de dominio público:** datos que ya eran públicos antes de la firma o que se vuelven públicos sin incumplimiento de la parte receptora.
+2. **Conocimiento previo o desarrollo independiente:** información que ya poseías legalmente antes del proyecto o desarrollada sin usar la información confidencial del cliente.
+3. **Requerimiento legal obligatorio:** divulgación exigida por orden judicial o autoridad competente (notificando a la otra parte si la ley lo permite).
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Calcular pagos por hitos y cláusula de cancelación anticipada"
+  nivel="intermedio"
+  pista="Multiplica el monto total por cada porcentaje y verifica que sumen 100 %; define qué cubre el anticipo si el cliente cancela a mitad de obra."
+>
+  Un proyecto ficticio de tienda en línea se cotiza en `$30,000 MXN` con esquema `40 % / 30 % / 30 %`. Calcula el monto de cada hito y explica qué debe especificar la cláusula de terminación anticipada si el cliente decide pausar el proyecto después de aprobar el Hito 2.
+  <div slot="solucion">
+
+- **Hito 1 (40 %):** `$12,000 MXN`.
+- **Hito 2 (30 %):** `$9,000 MXN`.
+- **Hito 3 (30 %):** `$9,000 MXN`.
+- **Comprobación:** `$12,000 + $9,000 + $9,000 = $30,000 MXN`.
+- **Terminación anticipada:** la cláusula debe indicar que los pagos por hitos ya ejecutados y aprobados (`$21,000 MXN`) no son reembolsables porque cubren horas y entregables ya realizados, y que se entregará el avance correspondiente al trabajo efectivamente pagado.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Separar garantía acotada de mantenimiento mensual"
+  nivel="intermedio"
+  pista="Distingue entre un error en algo que tú programaste según el alcance frente a cambios nuevos o actualizaciones de terceros."
+>
+  Clasifica cada solicitud posterior a la entrega como **cubierta por garantía (30 días)** o **mantenimiento / mejora aparte**: (a) el formulario de contacto del alcance original lanza error 500 al enviarse; (b) el cliente quiere agregar una sección nueva de blog con comentarios; (c) el cliente pide cambiar precios y fotos cada mes.
+  <div slot="solucion">
+
+- **(a) Garantía:** es un defecto de funcionamiento dentro del alcance original pactado.
+- **(b) Mejora aparte (nueva cotización):** agrega funcionalidad nueva que no estaba en el alcance firmado.
+- **(c) Mantenimiento mensual (póliza o cobro por hora):** son actualizaciones operativas continuas del negocio.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Detectar cláusulas abusivas en un borrador de contrato"
+  nivel="reto"
+  pista="Busca desproporciones en responsabilidad económica, plazos de revisión y propiedad de herramientas previas."
+>
+  Un cliente ficticio te envía un contrato con tres cláusulas: (1) responsabilidad ilimitada del desarrollador por cualquier pérdida comercial indirecta; (2) el cliente puede tardar "el tiempo que considere" en aprobar el sitio y solo pagará tras su aprobación; (3) todo el código, incluidas tus librerías previas, pasa al cliente aunque no haya pagado. Propón cómo renegociar cada una con ayuda de tu abogado.
+  <div slot="solucion">
+
+1. **Limitación de responsabilidad:** proponer topar la responsabilidad contractual al monto efectivamente pagado bajo el contrato y excluir daños indirectos o lucro cesante (sujeto a revisión legal).
+2. **Plazo de aceptación:** fijar un límite concreto (por ejemplo, 5 a 10 días hábiles) para reportar observaciones del alcance; vencido el plazo sin respuesta, el hito se tiene por aceptado o se reprograma con ajuste de calendario.
+3. **Propiedad intelectual condicionada y *background IP*:** condicionar la cesión o licencia de derechos patrimoniales del código a la medida a la liquidación total del precio, excluyendo explícitamente tus utilidades genéricas previas (*background IP*).
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Redacta un anexo de alcance anti-malentendidos
+
+1. Toma el caso de un sitio web para un negocio local ficticio (por ejemplo, *Taller Mecánico Ejemplo*).
+2. Redacta un archivo `anexo-alcance-ejemplo.md` con 5 secciones: **1. Qué SÍ incluye** (lista numerada de 5 entregables concretos), **2. Qué NO incluye** (al menos 4 exclusiones explícitas como redacción de textos, fotografía, pasarela de pagos o SEO mensual), **3. Insumos que entrega el cliente y fecha límite**, **4. Hitos de pago (40/30/30)** y **5. Plazo de garantía (30 días) frente a mantenimiento**.
+3. **Cómo comprobar tu resultado:** revisa cada punto de "Qué SÍ incluye" y pregúntate si dos personas distintas podrían saber con un simple "sí o no" si ese entregable se cumplió. Recuerda llevar tu plantilla final con un abogado antes de usarla con clientes reales.
 
 ## Practica lo aprendido
 
@@ -97,6 +203,54 @@ Un buen contrato no existe porque desconfíes de tu cliente: existe para que **a
   ]}
 >
   ¿Cómo se manejan de manera profesional la garantía y el mantenimiento posterior a la entrega?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aceptar el cambio gratis para no incomodar al cliente aunque retrase el proyecto un mes",
+    "Cancelar unilateralmente el contrato y borrar el código del servidor de pruebas",
+    "Confirmar qué cubre el anexo de alcance firmado y cotizar la funcionalidad nueva como un anexo de cambio con costo y plazo propios",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Absorber cambios grandes sin cotizar vuelve inviable el proyecto y acostumbra a trabajar sin límites claros.",
+    "Cancelar sin diálogo ni procedimiento contractual daña la relación y puede generar incumplimiento.",
+    "Correcto: el control de cambios protege la entrega actual y abre una nueva oportunidad comercial transparente.",
+  ]}
+>
+  A mitad de un proyecto con alcance firmado, el cliente solicita agregar un módulo nuevo de facturación que no figuraba en la cotización. ¿Cómo se gestiona profesionalmente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque impide que el desarrollador entregue el código fuente incluso después de recibir el pago completo",
+    "Porque sustituye la necesidad de emitir facturas ante el SAT",
+    "Porque evita que el proyecto y el pago final queden bloqueados indefinidamente si el cliente no responde a la entrega",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El plazo de aceptación no retiene el código tras el pago; simplemente ordena el tiempo de revisión.",
+    "La facturación fiscal es independiente de los plazos de revisión técnica.",
+    "Correcto: fijar días hábiles para revisar y aprobar entregables da certeza de cierre a ambas partes.",
+  ]}
+>
+  ¿Por qué conviene incluir un plazo concreto de revisión y aceptación para cada hito entregado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque un NDA prohíbe al desarrollador volver a programar en el mismo lenguaje durante cinco años",
+    "Porque delimita que información ya pública, previamente conocida o requerida por autoridad no se considera incumplimiento",
+    "Porque elimina la obligación de firmar un contrato de prestación de servicios",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un NDA protege información confidencial específica, no prohíbe usar lenguajes de programación públicos.",
+    "Correcto: las excepciones estándar hacen que el acuerdo de confidencialidad sea razonable y jurídicamente sostenible.",
+    "El NDA complementa al contrato de servicios; no fija alcance, precios ni entregas.",
+  ]}
+>
+  ¿Por qué es importante incluir excepciones estándar dentro de un acuerdo de confidencialidad (NDA)?
 </Pregunta>
 
 <Tarjetas items={[
