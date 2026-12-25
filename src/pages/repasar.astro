@@ -1,29 +1,35 @@
 ---
 import Base from '../disenos/Base.astro';
 
-const respuestas = ['Otra vez', 'Difícil', 'Bien', 'Fácil'];
+const respuestas = [
+  { etiqueta: 'Otra vez', clase: 'btn btn-secundario w-full hover:border-error hover:bg-error-suave hover:text-error' },
+  { etiqueta: 'Difícil', clase: 'btn btn-secundario w-full hover:border-aviso hover:bg-aviso-suave hover:text-aviso' },
+  { etiqueta: 'Bien', clase: 'btn btn-secundario w-full hover:border-acento hover:bg-seleccion hover:text-acento' },
+  { etiqueta: 'Fácil', clase: 'btn btn-secundario w-full hover:border-exito hover:bg-exito-suave hover:text-exito' },
+];
 ---
 
 <Base titulo="Repasar">
   <section data-repaso class="max-w-lectura">
-    <p data-total-repaso role="status" class="text-sm font-medium text-secundario"></p>
+    <p data-total-repaso role="status" class="text-base font-medium text-secundario"></p>
 
     <div data-tarjeta-repaso hidden class="tarjeta mt-5 p-6 sm:p-8">
-      <h2 data-frente-repaso tabindex="-1" class="text-xl font-semibold leading-snug text-texto sm:text-2xl"></h2>
-      <p data-reverso-repaso hidden class="mt-4 border-t border-borde pt-4 whitespace-pre-wrap text-base leading-relaxed text-texto"></p>
+      <p class="text-xs font-medium text-secundario">Tarjeta de memoria activa</p>
+      <h2 data-frente-repaso tabindex="-1" class="mt-2 text-xl font-semibold leading-snug text-texto sm:text-2xl"></h2>
+      <p data-reverso-repaso hidden class="mt-5 border-t border-borde pt-5 whitespace-pre-wrap text-base leading-relaxed text-texto"></p>
 
       <button type="button" data-voltear-repaso class="btn btn-primario mt-6">
         Mostrar respuesta
       </button>
 
       <div data-respuestas-repaso hidden class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {respuestas.map((respuesta) => (
+        {respuestas.map(({ etiqueta, clase }) => (
           <button
             type="button"
-            data-calificacion={respuesta}
-            class="btn btn-secundario w-full"
+            data-calificacion={etiqueta}
+            class={clase}
           >
-            {respuesta}
+            {etiqueta}
           </button>
         ))}
       </div>
