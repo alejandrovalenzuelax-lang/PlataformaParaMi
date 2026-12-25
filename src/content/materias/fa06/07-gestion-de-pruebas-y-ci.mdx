@@ -2,7 +2,7 @@
 titulo: "Gestión de pruebas y automatización en CI"
 materia: FA06
 orden: 7
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -40,6 +40,114 @@ Un reporte vago como «la página de examen no sirve» hace perder horas. Un bue
 ## Automatización en GitHub Actions
 
 Conectar `npm run check` en `.github/workflows/ci.yml` hace que cada PR ejecute tipos, pruebas unitarias, compilación, Playwright, accesibilidad, presupuesto de JS y comprobación de enlaces automáticamente antes de permitir el merge.
+
+## Métricas de QA que sí guían decisiones y errores comunes
+
+Medir «cuántos bugs reportó cada tester» destruye la colaboración y fomenta reportes triviales. En cambio, existen tres métricas objetivas que ayudan a mejorar el proceso:
+
+- **Eficiencia de Remoción de Defectos (`DRE`):** `DRE = (Defectos detectados antes de producción / Total de defectos) × 100`. Un `DRE ≥ 90 %` indica que tu proceso de pruebas y revisión detiene la gran mayoría de los fallos antes de que lleguen a usuarios.
+- **Tasa de escape de defectos:** `100 % - DRE` (porcentaje de defectos que llegaron a producción).
+- **Densidad de defectos por módulo:** defectos por cada mil líneas de código (`KLOC`) o por módulo, para identificar dónde se agrupan los fallos (Principio 4) y priorizar refactorización.
+
+Errores frecuentes en gestión de pruebas y CI:
+
+- **Ignorar o silenciar pruebas intermitentes (*flaky*) con «recorre la CI hasta que salga verde»:** una suite en la que nadie confía termina ignorándose cuando reporta un fallo real; toda prueba *flaky* debe diagnosticarse y repararse (o ponerse en cuarentena con ticket prioritario).
+- **Mezclar severidad con prioridad:** un error tipográfico en el título principal de la portada tiene **severidad baja** (no rompe funcionalidad), pero **prioridad alta** si mañana es el lanzamiento público; a la inversa, un crash en una función obsoleta que nadie usa puede tener **severidad alta** pero **prioridad baja**.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular DRE y tasa de escape en un ciclo de lanzamiento
+
+Durante un lanzamiento, el equipo detecta y corrige `36` defectos en desarrollo/CI/QA, y durante el primer mes en producción los usuarios reportan `4` defectos nuevos:
+
+1. **Total de defectos:** `36 + 4 = 40`.
+2. **DRE:** `(36 / 40) × 100 = 90 %`.
+3. **Tasa de escape:** `(4 / 40) × 100 = 10 %`.
+4. **Acción:** por cada uno de los `4` defectos escapados se escribe una **prueba de regresión** en Vitest o Playwright para evitar que vuelva a escapar.
+
+### Ejemplo 2: Clasificar cuatro defectos en la matriz Severidad × Prioridad
+
+| Defecto | Severidad | Prioridad | Motivo |
+|---|---|---|---|
+| Fallo al cobrar pedidos en caja | **Alta** | **Alta** | Bloquea el flujo principal de ingresos |
+| Falta de ortografía en el nombre de la empresa en portada | **Baja** | **Alta** | No rompe código, pero daña imagen en lanzamiento |
+| Crash en un botón de exportación antiguo usado 1 vez al año | **Alta** | **Baja** | Impacto técnico grave, pero uso muy raro y existe alternativa |
+| Alineación de 2 px desfasada en una página interna de ayuda | **Baja** | **Baja** | Estético menor sin impacto operativo |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular DRE y tasa de escape de defectos"
+  pista="DRE = (D_antes / (D_antes + D_prod)) × 100."
+>
+  En una versión se detectaron `45` defectos antes de publicar y `5` defectos en producción. Calcula el **DRE** y la **tasa de escape** en porcentaje.
+<div slot="solucion">
+
+- Total de defectos: `45 + 5 = 50`.
+- **DRE:** `(45 / 50) × 100 = 90 %`.
+- **Tasa de escape:** `(5 / 50) × 100 = 10 %`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Reescribir un reporte de defecto vago en uno reproducible"
+  pista="Incluye título claro, pasos numerados, resultado esperado, resultado actual y entorno."
+>
+  Transforma el reporte vago *«El simulador de subredes se trabó en mi cel»* en un reporte profesional completo y reproducible.
+<div slot="solucion">
+
+- **Título:** «Calculadora de subredes muestra NaN al borrar completamente el campo de prefijo CIDR».
+- **Entorno:** Chrome Android 131, ancho 360 px, tema oscuro.
+- **Pasos para reproducir:**
+  1. Abrir `/ruta/fundamentos/08-redes-del-cable-a-http/`.
+  2. Desplazarse a `<CalculadoraSubredes />` y borrar el campo prefijo dejándolo vacío.
+- **Resultado esperado:** mostrar aviso de validación (`Prefijo entre 0 y 32`) manteniendo el último cálculo válido.
+- **Resultado actual:** la tabla muestra `NaN` en hosts usables.
+- **Severidad / Prioridad:** Media / Media.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Definir compuertas de calidad escalonadas en CI"
+  pista="Pon primero las verificaciones más rápidas (segundos) para fallar rápido antes de lanzar navegadores (minutos)."
+>
+  Tienes estos 4 pasos en GitHub Actions: `Playwright E2E (6 min)`, `astro check (10 s)`, `Vitest (3 s)` y `astro build (5 s)`. ¿En qué orden los ejecutas y por qué?
+<div slot="solucion">
+
+1. **`Vitest (3 s)`** y **`astro check (10 s)`** primero (retroalimentación inmediata en segundos si hay un error lógico o de tipos).
+2. **`astro build (5 s)`** + `presupuesto:js`.
+3. **`Playwright E2E (6 min)`** y **Lighthouse** al final, solo si el proyecto compiló y pasó unitarias.
+
+Este orden (*fail fast*) ahorra minutos de cómputo en CI y devuelve errores al desarrollador casi al instante.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una política contra pruebas intermitentes (flaky)"
+  pista="Evita tanto «recorrer hasta que pase» como borrar la prueba sin investigar."
+>
+  Una prueba E2E falla 1 de cada 5 veces en CI sin que haya cambiado el código. Propón un protocolo de 3 pasos para que el equipo no pierda confianza en la CI ni oculte un fallo real.
+<div slot="solucion">
+
+1. **Capturar traza automática (`trace: 'on-first-retry'` en Playwright):** guardar video, red y DOM exacto del fallo para diagnosticar la causa raíz (espera faltante, estado compartido o animación).
+2. **Corregir la causa o aislar con ticket prioritario:** reemplazar esperas fijas por aserciones *web-first* o aislar fixtures; si bloquea a todo el equipo, abrir un Issue prioritario con fecha límite de arreglo en el mismo Sprint.
+3. **Verificar estabilidad en repetición (`--repeat-each=10`):** confirmar que pasa 10 veces seguidas antes de cerrar el ticket.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `.github/workflows/ci.yml` y `package.json` en este repositorio y observa el orden exacto de comandos de `npm run check` (`tipos`, `test`, `build`, `presupuesto:js`, `e2e`).
+2. Revisa el ejemplo de reporte de defecto del Ejercicio 2 y verifica cómo encaja con la plantilla de PR del proyecto (`Qué cambia`, `Cómo se probó`, `Qué falta`).
+3. **Criterio de comprobación:** puedes calcular `DRE` y tasa de escape de memoria y explicar el principio *fail fast* aplicado al pipeline real de PlataformaParaMi.
 
 <Video youtube="R8_veQiYBjI" inicio="0:00" fin="14:00" titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker" canal="TechWorld with Nana (inglés)" />
 
@@ -91,6 +199,70 @@ Conectar `npm run check` en `.github/workflows/ci.yml` hace que cada PR ejecute 
   ]}
 >
   ¿Qué práctica mantiene sana la rama principal de un repositorio?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'DRE = 90 % y tasa de escape = 10 %, porque 45 de 50 defectos totales se detuvieron antes de producción.',
+    'DRE = 45 % y tasa de escape = 55 %, porque se resta directamente cinco a cincuenta.',
+    'DRE = 100 % porque solo los defectos críticos cuentan dentro del denominador total.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 45 / (45 + 5) = 90 % removidos antes de producción y 5 / 50 = 10 % escapados.',
+    'El cálculo correcto divide 45 entre 50 (0.90 = 90 %), no toma 45 como porcentaje.',
+    'Todos los defectos detectados antes y después de liberar entran en el denominador de DRE.',
+  ]}
+>
+  Si el equipo detectó `45` defectos antes de publicar y los usuarios reportaron `5` en producción, ¿cuáles son la **Eficiencia de Remoción de Defectos (DRE)** y la **tasa de escape**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Severidad alta y prioridad baja, porque el error bloquea toda la base de datos de usuarios.',
+    'Severidad baja y prioridad baja, porque las faltas de ortografía nunca importan en un lanzamiento.',
+    'Severidad baja (no rompe funcionalidad técnica) pero prioridad alta (afecta la imagen en un lanzamiento inmediato).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Un error de texto no bloquea la base de datos; su severidad técnica es baja.',
+    'Antes de un lanzamiento público, equivocar el nombre de la empresa en portada sí es urgente de corregir.',
+    'Correcto: es el ejemplo clásico de por qué severidad (impacto técnico) y prioridad (urgencia) se evalúan por separado.',
+  ]}
+>
+  El nombre de la empresa aparece mal escrito en el título principal de la portada un día antes del lanzamiento público. ¿Cómo se clasifica en severidad y prioridad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ejecutar primero las verificaciones más rápidas (Vitest, astro check) y al final las más lentas (Playwright, Lighthouse) para fallar rápido.',
+    'Ejecutar primero las pruebas más lentas de diez minutos y dejar la revisión de sintaxis para el último paso.',
+    'Ejecutar las pruebas solo después de fusionar el código a la rama main para ahorrar tiempo en el PR.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el principio fail fast da retroalimentación en segundos y ahorra minutos de ejecución en CI.',
+    'Correr lo más lento primero desperdicia tiempo y cómputo cuando hay un simple error de tipos.',
+    'Probar después del merge rompe la rama principal para todo el equipo.',
+  ]}
+>
+  ¿Qué orden de pasos aplica correctamente el principio ***fail fast*** en un flujo de GitHub Actions?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Pulsar «Re-run jobs» cinco veces hasta que salga en verde sin investigar jamás por qué falló.',
+    'Borrar permanentemente todas las pruebas E2E del repositorio para que la CI nunca vuelva a ponerse roja.',
+    'Capturar trazas del fallo, corregir la causa raíz (esperas o aislamiento) y validar repitiendo varias ejecuciones seguidas.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Ignorar pruebas flaky destruye la confianza del equipo y acaba ocultando regresiones reales.',
+    'Borrar pruebas E2E deja sin protección los flujos críticos de usuario.',
+    'Correcto: diagnosticar con trazas y verificar estabilidad con --repeat-each resuelve la intermitencia de raíz.',
+  ]}
+>
+  ¿Cuál es la respuesta profesional ante una prueba E2E intermitente (*flaky*) que falla 1 de cada 5 ejecuciones en CI?
 </Pregunta>
 
 ## Tarjetas para repasar

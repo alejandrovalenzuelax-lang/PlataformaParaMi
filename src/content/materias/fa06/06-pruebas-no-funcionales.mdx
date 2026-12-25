@@ -2,7 +2,7 @@
 titulo: "Pruebas no funcionales: rendimiento, accesibilidad y seguridad"
 materia: FA06
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -35,6 +35,116 @@ Sin un presupuesto medible, las páginas engordan poco a poco con cada librería
 ## Verificaciones básicas de seguridad
 
 Automatizar controles defensivos ahorra descuidos humanos: comprobar que la **Content-Security-Policy (CSP)** no tenga violaciones ni estilos/scripts en línea inseguros, escanear commits en busca de secretos accidentales (como Gitleaks) y revisar vulnerabilidades conocidas en dependencias.
+
+## Tipos de pruebas de rendimiento y Core Web Vitals
+
+En pruebas no funcionales de rendimiento conviene distinguir tres tipos de pruebas de servidor y tres métricas web del navegador (**Core Web Vitals**):
+
+- **Prueba de carga (*load testing*):** mide comportamiento bajo el tráfico esperado normal y pico (ej. 100 usuarios concurrentes).
+- **Prueba de estrés (*stress testing*):** sube la carga más allá del límite esperado para descubrir **dónde y cómo** falla el sistema (si degrada limpio con `503` o se corrompe).
+- **Prueba de resistencia (*soak testing*):** mantiene carga moderada durante horas para detectar **fugas de memoria** lentas o agotamiento de conexiones.
+
+En frontend, Google define tres **Core Web Vitals** clave:
+- **LCP (*Largest Contentful Paint*):** velocidad de carga del contenido principal (meta `≤ 2.5 s`).
+- **INP (*Interaction to Next Paint*):** rapidez de respuesta tras un clic o tecla (meta `≤ 200 ms`).
+- **CLS (*Cumulative Layout Shift*):** estabilidad visual sin saltos bruscos (meta `≤ 0.1`).
+
+Errores frecuentes en pruebas no funcionales:
+
+- **Reportar solo el promedio de latencia:** si 95 peticiones tardan `40 ms` y 5 tardan `4000 ms`, el promedio parece sano (`238 ms`), pero el **`p95` / `p99`** revela que 1 de cada 20 usuarios espera **4 segundos**.
+- **Confiar solo en `axe-core` sin probar con teclado ni zoom al 200 %:** `axe-core` no detecta trampas lógicas de foco ni órdenes de lectura confusos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular media vs. percentil `p95` en 20 peticiones
+
+Latencias ordenadas de 20 peticiones (en ms):
+`[30, 32, 35, 35, 38, 40, 40, 42, 44, 45, 46, 48, 50, 52, 55, 58, 60, 65, 70, 2000]`
+
+1. **Promedio (media):** suma total `2885 / 20 = 144.25 ms` (engañosa: parece muy rápida).
+2. **Mediana (`p50`):** entre posición 10 (`45`) y 11 (`46`) = **`45.5 ms`**.
+3. **Percentil `p95` (posición `0.95 × 20 = 19`):** **`70 ms`**, mientras **`p99` / máximo** llega a **`2000 ms`** (un pico severo de 2 segundos que el promedio ocultó).
+
+### Ejemplo 2: Verificar los cuatro frentes no funcionales en PlataformaParaMi
+
+| Dimensión | Herramienta en el repo | Umbral objetivo |
+|---|---|---|
+| Accesibilidad | `@axe-core/playwright` (claro, oscuro, 320 px) | `0` violaciones `serious` o `critical` |
+| Peso de JS | `npm run presupuesto:js` | `≤ 150 KB` gzip por lección |
+| Rendimiento móvil | Lighthouse CI | `≥ 0.90` en rendimiento y accesibilidad |
+| Seguridad cliente | `csp.spec.ts` + Gitleaks | `0` violaciones CSP y `0` secretos |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asociar cada prueba de rendimiento con el fallo que descubre"
+  pista="Carga = tráfico esperado; Estrés = punto de ruptura; Resistencia (soak) = fugas a largo plazo."
+>
+  ¿Qué tipo de prueba de rendimiento (`Carga`, `Estrés` o `Resistencia/Soak`) elegirías para detectar:
+  a) Una fuga de memoria que solo tumba el servidor después de 8 horas continuas operando.
+  b) Si la API responde bajo `200 ms` (`p95`) con los `150` usuarios esperados el día de inscripciones.
+  c) En qué número de usuarios simultáneos se satura la base de datos y si el sistema se recupera solo después.
+<div slot="solucion">
+
+- a) **Prueba de resistencia (*soak testing*).**
+- b) **Prueba de carga (*load testing*).**
+- c) **Prueba de estrés (*stress testing*).**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el efecto de un pico extremo en el promedio vs. mediana"
+  pista="Suma los 10 valores para la media y toma el promedio de los valores 5.º y 6.º para la mediana."
+>
+  Tienes 10 tiempos de respuesta ordenados (en ms): `[20, 22, 24, 25, 26, 28, 30, 32, 35, 1000]`. Calcula la **mediana (`p50`)**, el **promedio** y explica qué revela comparar ambos números.
+<div slot="solucion">
+
+- **Mediana (`p50`):** `(26 + 28) / 2 = 27 ms`.
+- **Promedio:** `1242 / 10 = 124.2 ms`.
+- **Interpretación:** el promedio es **`4.6×`** mayor que la mediana debido a un único pico extremo (`1000 ms`, `p90+`), confirmando que el promedio por sí solo distorsiona la lectura de latencia.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar un salto visual (CLS) y cómo corregirlo"
+  pista="Cuando una imagen carga sin width y height (o aspect-ratio), empuja hacia abajo todo el texto debajo."
+>
+  Un artículo obtiene buena nota en LCP (`1.4 s`), pero falla en **CLS (`0.32`, meta `≤ 0.1`)** porque al cargar una foto de portada todo el párrafo salta 280 px hacia abajo. ¿Cuál es la causa y cómo lo corriges en HTML/CSS?
+<div slot="solucion">
+
+- **Causa:** el navegador no conocía el tamaño de la imagen antes de descargarla, así que primero reservó `0 px` de alto y luego reacomodó toda la página (*layout shift*).
+- **Corrección:** declarar explícitamente `width` y `height` (o `aspect-ratio`) en la etiqueta `<img>` para reservar el espacio exacto desde el primer pintado, bajando CLS cerca de `0.00`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Complementar axe-core con una lista manual de 4 pruebas de accesibilidad"
+  pista="Piensa en cosas que requieren juicio humano: orden de Tab, texto alternativo con sentido, zoom 200 % y mensajes de error claros."
+>
+  `axe-core` reporta `0` violaciones en tu página de formulario, pero un usuario con teclado no puede cerrarlo. Propón `4` comprobaciones manuales rápidas que atrapen fallos invisibles para herramientas automáticas.
+<div slot="solucion">
+
+1. **Navegación completa solo con teclado (`Tab`, `Shift+Tab`, `Enter`, `Escape`):** confirmar que no hay trampas de foco y que los modales devuelven el foco al cerrarse.
+2. **Calidad semántica de `alt` y encabezados:** comprobar que el texto alternativo describe realmente la imagen y que `h1 → h2 → h3` sigue orden lógico.
+3. **Zoom / letra Muy grande a `360 px`:** comprobar que no aparece scroll horizontal indeseado ni controles solapados.
+4. **Anuncios de error y estado:** comprobar que los avisos de error son comprensibles y usan `role="alert"` o `aria-live`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `pruebas/e2e/accesibilidad.spec.ts` y `scripts/presupuesto-js.mjs` (o el script de `presupuesto:js` en `package.json`) en este repositorio.
+2. Ejecuta `npm run presupuesto:js` y revisa el peso real de las lecciones de `FA06` (`~31.6 KB` sin interactivo, `~105 KB` con `<DisenadorCasosPrueba />`).
+3. Abre una lección en Chrome DevTools → pestaña **Lighthouse** (modo móvil) y observa sus métricas **LCP**, **CLS** y **Accesibilidad**.
+4. **Criterio de comprobación:** identificas los tres Core Web Vitals y verificas que todas las lecciones de `FA06` cumplen holgadamente el límite de `150 KB` gzip.
 
 <Video youtube="r9HdJ8P6GQI" inicio="24:00" fin="32:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
 
@@ -86,6 +196,70 @@ Automatizar controles defensivos ahorra descuidos humanos: comprobar que la **Co
   ]}
 >
   ¿Por qué sirve fijar un presupuesto de JavaScript en integración continua?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Una prueba de resistencia (soak testing), que mantiene carga sostenida durante horas para revelar fugas lentas de memoria.',
+    'Una prueba unitaria de cinco milisegundos sobre una función matemática pura.',
+    'Una prueba de ortografía sobre los textos estáticos del pie de página.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el soak testing expone degradación progresiva, fugas de RAM y agotamiento de descriptores o conexiones.',
+    'Una prueba unitaria corta nunca detecta fugas que solo se manifiestan tras horas de ejecución.',
+    'La ortografía no guarda relación con consumo de memoria en servidor.',
+  ]}
+>
+  ¿Qué tipo de prueba no funcional está diseñada específicamente para detectar una fuga de memoria lenta que solo falla tras 8 horas de operación continua?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'LCP mide la cantidad de cookies guardadas; CLS mide el peso en megabytes de la base de datos.',
+    'INP mide el contraste de colores; LCP mide el número de pruebas unitarias aprobadas.',
+    'LCP mide la carga del elemento principal, INP mide la rapidez de respuesta a interacciones y CLS mide saltos visuales inesperados.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Ni LCP ni CLS miden cookies ni tamaño de bases de datos.',
+    'El contraste es accesibilidad, no INP; LCP no cuenta pruebas unitarias.',
+    'Correcto: son los tres Core Web Vitals que miden carga percibida, interactividad y estabilidad visual.',
+  ]}
+>
+  ¿Qué mide cada uno de los tres **Core Web Vitals** (`LCP`, `INP` y `CLS`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Declarar width y height (o aspect-ratio) en las imágenes para reservar su espacio desde el primer pintado.',
+    'Quitar las etiquetas alt de todas las imágenes para reducir diez bytes de HTML.',
+    'Aumentar el tiempo de caché de DNS a un año completo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: reservar el espacio de imágenes y contenedores dinámicos evita que el contenido salte al cargar (CLS bajo).',
+    'Quitar alt destruye la accesibilidad y no evita saltos de diseño.',
+    'El TTL de DNS no afecta los saltos de layout durante el pintado.',
+  ]}
+>
+  ¿Qué medida sencilla corrige un puntaje malo de **CLS (*Cumulative Layout Shift*)** causado por imágenes que empujan el texto al terminar de descargarse?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El promedio es siempre mayor que el percentil 99 en cualquier conjunto de mediciones.',
+    'Los percentiles p95 y p99 únicamente funcionan cuando el servidor tiene cero errores.',
+    'Un solo pico extremo (como 1000 ms) distorsiona el promedio, mientras p50, p95 y p99 muestran la experiencia real.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El promedio nunca puede ser mayor que el máximo y suele quedar muy por debajo de p99 cuando hay picos.',
+    'Los percentiles de latencia se calculan siempre, y se reportan junto con la tasa de errores.',
+    'Correcto: comparar p50, p95 y p99 muestra tanto la experiencia típica como la de los usuarios más lentos.',
+  ]}
+>
+  ¿Por qué los reportes profesionales de pruebas de carga muestran `p50`, `p95` y `p99` en lugar de reportar únicamente el promedio?
 </Pregunta>
 
 ## Tarjetas para repasar
