@@ -1,6 +1,96 @@
 {
   "noticias": [
     {
+      "titulo": "¿Quién cuidará de una población cada vez más longeva en México?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-25T01:22:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Hugo Boscán cuida en Puebla, México, a dos adultos mayores que requieren atención especial las 24 horas del día. Es cuidador profesional, y cada vez más familias recurren a servicios como los suyos ante la dificultad de conciliar el trabajo con el cuidado de sus mayores. Para…",
+      "url": "https://www.france24.com/es/video/20261225-qui%C3%A9n-cuidar%C3%A1-de-una-poblaci%C3%B3n-cada-vez-m%C3%A1s-longeva-en-m%C3%A9xico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/7f8fe122-fffe-11f1-afbc-93f4f5b28d02/w:1024/p:16x9/ES-20261224-173937-174151-CS.jpg",
+        "alt": "Imagen de la nota: ¿Quién cuidará de una población cada vez más longeva en México?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261225-qui%C3%A9n-cuidar%C3%A1-de-una-poblaci%C3%B3n-cada-vez-m%C3%A1s-longeva-en-m%C3%A9xico",
+            "titulo": "¿Quién cuidará de una población cada vez más longeva en México?",
+            "extracto": "Hugo Boscán cuida en Puebla, México, a dos adultos mayores que requieren atención especial las 24 horas del día. Es cuidador profesional, y cada vez más familias recurren a servicios como los suyos ante la dificultad de conciliar el trabajo con el cuidado de sus mayores. Para…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Familia del mexicano muerto bajo custodia del ICE espera repatriación de su cuerpo",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T23:38:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Ricardo Rojas Morales, originario de Celaya, Guanajuato, falleció en un hospital de Knoxville, Estados Unidos; sus restos podrían llegar a México durante los primeros días de enero.",
+      "url": "https://www.excelsior.com.mx/nacional/migrante-mexicano-muerto-ice-celaya",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2da9a8e3a03.jpeg",
+        "alt": "Imagen de la nota: Familia del mexicano muerto bajo custodia del ICE espera repatriación de su cuerpo",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/migrante-mexicano-muerto-ice-celaya",
+            "titulo": "Familia del mexicano muerto bajo custodia del ICE espera repatriación de su cuerpo",
+            "extracto": "Ricardo Rojas Morales, originario de Celaya, Guanajuato, falleció en un hospital de Knoxville, Estados Unidos; sus restos podrían llegar a México durante los primeros días de enero."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Clara Brugada llama a evitar el uso de pirotecnia en la CDMX durante estas fiestas",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-24T23:18:25.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La jefa de Gobierno de la Ciudad de México, Clara Brugada, exhortó en redes sociales a no usar pirotecnia ni fuegos artificiales para prevenir quemaduras, incendios y proteger a los animales.",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/clara-brugada-llama-evitar-uso-pirotecnia-cdmx-fiestas",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/17/6b2448a33d95a.r_d.1075-915-0.jpeg",
+        "alt": "Imagen de la nota: Clara Brugada llama a evitar el uso de pirotecnia en la CDMX durante estas fiestas",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/clara-brugada-llama-evitar-uso-pirotecnia-cdmx-fiestas",
+            "titulo": "Clara Brugada llama a evitar el uso de pirotecnia en la CDMX durante estas fiestas",
+            "extracto": "La jefa de Gobierno de la Ciudad de México, Clara Brugada, exhortó en redes sociales a no usar pirotecnia ni fuegos artificiales para prevenir quemaduras, incendios y proteger a los animales."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Embajador de EU destaca decomiso de más de 600 toneladas de drogas en México; resalta cooperación contra el narcotráfico",
       "fuente": "El Universal (Nación)",
       "fecha": "2026-12-24T22:45:09.000Z",
@@ -41,13 +131,17 @@
         {
           "fuente": "El Sol de México",
           "url": "https://oem.com.mx/elsoldemexico/mexico/extraditan-a-mexico-a-sacerdote-de-los-legionarios-de-cristo-acusado-de-abuso-sexual-infantil-agravado-33723187"
+        },
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/espana-extradita-a-mexico-a-francisco-n-religioso-acusado-de-abuso-sexual-infantil-en-jalisco"
         }
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://www.eluniversal.com.mx/resizer/v2/JLLJWAOQRZGWHKGD6BKQPAGOQU.png?auth=46989560b741cfb535b62a04b5a3ed303dae0be957f4eda534a3acf22087cbe6&smart=true&width=500",
-        "alt": "Entregan a México a Francisco Javier González Bustillo por presunto abuso sexual infantil agravado (24/12/2026). Foto: X @FGRMexico",
-        "credito": "El Universal (Nación)"
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/EeOcNYp3A38tYnqCgfP6_8sEbHI=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/QZ2YDC7BGNF23G6TTTWZ2XD3BA.jpeg",
+        "alt": "La FGR informó que el acusado será puesto a disposición de un juez en Jalisco para continuar el proceso penal en su contra.",
+        "credito": "El Financiero (Nacional)"
       },
       "contraste": {
         "se_sabe": [],
@@ -66,6 +160,12 @@
             "url": "https://oem.com.mx/elsoldemexico/mexico/extraditan-a-mexico-a-sacerdote-de-los-legionarios-de-cristo-acusado-de-abuso-sexual-infantil-agravado-33723187",
             "titulo": "Extraditan a México a sacerdote de Los Legionarios de Cristo acusado de abuso sexual infantil agravado",
             "extracto": "La defensa del sacerdote aseguró que no se encontraba en el colegio de Jalisco durante las fechas señaladas por la denuncia de abuso sexual infantil agravado."
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/espana-extradita-a-mexico-a-francisco-n-religioso-acusado-de-abuso-sexual-infantil-en-jalisco",
+            "titulo": "España extradita a México a Francisco ‘N’, religioso acusado de abuso sexual infantil en Jalisco",
+            "extracto": "La FGR confirmó la extradición de un religioso detenido en España por presunto abuso sexual infantil agravado contra un menor en Jalisco."
           }
         ]
       }
@@ -107,7 +207,12 @@
       "categoria": "mexico-mundo",
       "resumen": "La presidenta desea felices fiestas a los mexicanos, incluidos los migrantes, en un mensaje en compañía de su esposo, Jesús María Tarriba",
       "url": "https://elpais.com/mexico/2026-12-24/claudia-sheinbaum-proclama-en-nochebuena-el-amor-a-la-familia-al-projimo-y-a-mexico.html",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/detras-del-mensaje-navideno-de-claudia-sheinbaum-como-es-la-decoracion-de-palacio-nacional"
+        }
+      ],
       "relevancia": 15,
       "imagen": {
         "url": "https://imagenes.elpais.com/resizer/v2/2CTHBOSLCVB3JJHYZAYQZ3I6E4.jpg?auth=4b15d28b0499cc0c04a7b041713dfa57d3a676e21f359912ef1c36ba045a8f15",
@@ -115,7 +220,6 @@
         "credito": "El País México"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -126,6 +230,12 @@
             "url": "https://elpais.com/mexico/2026-12-24/claudia-sheinbaum-proclama-en-nochebuena-el-amor-a-la-familia-al-projimo-y-a-mexico.html",
             "titulo": "Claudia Sheinbaum proclama en Nochebuena el “amor a la familia, al prójimo y a México”",
             "extracto": "La presidenta desea felices fiestas a los mexicanos, incluidos los migrantes, en un mensaje en compañía de su esposo, Jesús María Tarriba"
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/detras-del-mensaje-navideno-de-claudia-sheinbaum-como-es-la-decoracion-de-palacio-nacional",
+            "titulo": "Detrás del mensaje navideño de Claudia Sheinbaum: ¿Cómo es la decoración de Palacio Nacional?",
+            "extracto": "La presidenta Claudia Sheinbaum presumió el árbol de Navidad de Palacio Nacional, hecho con artesanías de Puebla."
           }
         ]
       }
@@ -355,9 +465,9 @@
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2d35cf08b79.jpeg",
-        "alt": "Imagen de la nota: Peso cae en víspera de Navidad; precio de dólar hoy 24 de diciembre de 2026",
-        "credito": "Excélsior"
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/WEGp1krXaQvg9B8IfV8lax4a6Ts=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/A23PPJYWKFHLTFN4LCZQSYTA4A.png",
+        "alt": "Carreteras que entran y salen de la CDMX reportan accidentes y cierres este 24 de diciembre.",
+        "credito": "El Financiero (Nacional)"
       },
       "contraste": {
         "se_sabe": [],
@@ -1220,7 +1330,307 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
             "titulo": "Open-source AI backers are organizing for a Washington fight",
-            "extracto": "Article URL: https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight Comments URL: https://news.ycombinator.com/item?id=51027595 Points: 727 # Comments: 275"
+            "extracto": "Article URL: https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight Comments URL: https://news.ycombinator.com/item?id=51027595 Points: 1310 # Comments: 453"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Taybeh, el último pueblo enteramente cristiano de Cisjordania que vive bajo los ataques de colonos judíos",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-25T04:58:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "\"Queremos permanecer en nuestra tierra y practicar nuestra fe sin miedo\", dice a BBC Mundo el sacerdote Bashar Fawadleh desde Taybeh, el pueblo en el que, según expertos bíblicos, se refugió Jesús con sus discípulos.",
+      "url": "https://www.bbc.com/mundo/articles/c6jeqjzv0k2no",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/733d/live/a49b50d0-fd71-11f1-877b-65256a03e0ed.jpg",
+        "alt": "Imagen de la nota: Taybeh, el último pueblo enteramente cristiano de Cisjordania que vive bajo los ataques de colonos judíos",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c6jeqjzv0k2no",
+            "titulo": "Taybeh, el último pueblo enteramente cristiano de Cisjordania que vive bajo los ataques de colonos judíos",
+            "extracto": "\"Queremos permanecer en nuestra tierra y practicar nuestra fe sin miedo\", dice a BBC Mundo el sacerdote Bashar Fawadleh desde Taybeh, el pueblo en el que, según expertos bíblicos, se refugió Jesús con sus discípulos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Jugoso lomo de cerdo a la cerveza, una receta rápida en sartén para las fiestas",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-25T03:29:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Olvídate de prender el horno y complicarte con preparaciones que requieren técnicas específicas de cocina. Este lomo de cerdo a la cerveza no solo es muy...",
+      "url": "https://www.excelsior.com.mx/recetas/jugoso-lomo-cerdo-cerveza-receta-rapida-sarten-para-fiestas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2de2aac7864.jpeg",
+        "alt": "Imagen de la nota: Jugoso lomo de cerdo a la cerveza, una receta rápida en sartén para las fiestas",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/recetas/jugoso-lomo-cerdo-cerveza-receta-rapida-sarten-para-fiestas",
+            "titulo": "Jugoso lomo de cerdo a la cerveza, una receta rápida en sartén para las fiestas",
+            "extracto": "Olvídate de prender el horno y complicarte con preparaciones que requieren técnicas específicas de cocina. Este lomo de cerdo a la cerveza no solo es muy..."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Le estalla cohete en la mano en vísperas de Nochebuena; pierde 3 dedos",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-25T02:57:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Pablo López Morales perdió tres dedos de la mano derecha al estallarle un cohete de mecha corta en Las Palmas.",
+      "url": "https://www.excelsior.com.mx/nacional/le-estalla-cohete-mano-visperas-nochebuena-pierde-3-dedos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2ddb2a55b5d.jpeg",
+        "alt": "Imagen de la nota: Le estalla cohete en la mano en vísperas de Nochebuena; pierde 3 dedos",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/le-estalla-cohete-mano-visperas-nochebuena-pierde-3-dedos",
+            "titulo": "Le estalla cohete en la mano en vísperas de Nochebuena; pierde 3 dedos",
+            "extracto": "Pablo López Morales perdió tres dedos de la mano derecha al estallarle un cohete de mecha corta en Las Palmas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Trump descarta vetar proyecto que restringe las exportaciones de chips",
+      "fuente": "DW Español",
+      "fecha": "2026-12-25T01:31:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "\"Creo que es un proyecto de ley que puede causar muchos problemas, pero lo voy a firmar. No voy a vetarlo\", declaró el mandatario a la cadena NBC News.",
+      "url": "https://www.dw.com/es/trump-descarta-vetar-proyecto-que-restringe-las-exportaciones-de-chips/a-80293708",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80238149_6.jpg",
+        "alt": "Donald Trump, presidente de EE.UU. (Archivo: 15.12.2026)",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/trump-descarta-vetar-proyecto-que-restringe-las-exportaciones-de-chips/a-80293708",
+            "titulo": "Trump descarta vetar proyecto que restringe las exportaciones de chips",
+            "extracto": "\"Creo que es un proyecto de ley que puede causar muchos problemas, pero lo voy a firmar. No voy a vetarlo\", declaró el mandatario a la cadena NBC News."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Gigantes al son de la marimba anuncian la Navidad en Antigua Guatemala",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-25T01:25:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las fiestas decembrinas se viven en Antigua Guatemala con gigantes y cabezudos que anuncian la Navidad. Los personajes, de más de tres metros de altura, desfilan durante siete horas, pregonando al son de la marimba la tradición católica del nacimiento del Niño Jesús. Mientras…",
+      "url": "https://www.france24.com/es/video/20261225-gigantes-al-son-de-la-marimba-anuncian-la-navidad-en-antigua-guatemala",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/38e03328-0001-11f2-9fb7-b345180e84f4/w:1024/p:16x9/ES-20261224-191210-191405-CS.jpg",
+        "alt": "Imagen de la nota: Gigantes al son de la marimba anuncian la Navidad en Antigua Guatemala",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261225-gigantes-al-son-de-la-marimba-anuncian-la-navidad-en-antigua-guatemala",
+            "titulo": "Gigantes al son de la marimba anuncian la Navidad en Antigua Guatemala",
+            "extracto": "Las fiestas decembrinas se viven en Antigua Guatemala con gigantes y cabezudos que anuncian la Navidad. Los personajes, de más de tres metros de altura, desfilan durante siete horas, pregonando al son de la marimba la tradición católica del nacimiento del Niño Jesús. Mientras…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bangladesh: Sheikh Hasina planea volver del exilio pese a estar condenada a muerte",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-25T01:23:55.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La depuesta primera ministra Sheikh Hasina planearía regresar a Bangladesh este 26 de diciembre, tras más de dos años en India, adonde huyó en 2024 en medio de protestas masivas. El posible retorno de la exmandataria, condenada a muerte por crímenes de lesa humanidad, ha…",
+      "url": "https://www.france24.com/es/video/20261225-bangladesh-sheikh-hasina-planea-volver-del-exilio-pese-a-estar-condenada-a-muerte",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/d29b970c-ffff-11f1-ba9e-dda51d11c6f2/w:1024/p:16x9/ES-20261224-190501-190653-CS.jpg",
+        "alt": "Imagen de la nota: Bangladesh: Sheikh Hasina planea volver del exilio pese a estar condenada a muerte",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261225-bangladesh-sheikh-hasina-planea-volver-del-exilio-pese-a-estar-condenada-a-muerte",
+            "titulo": "Bangladesh: Sheikh Hasina planea volver del exilio pese a estar condenada a muerte",
+            "extracto": "La depuesta primera ministra Sheikh Hasina planearía regresar a Bangladesh este 26 de diciembre, tras más de dos años en India, adonde huyó en 2024 en medio de protestas masivas. El posible retorno de la exmandataria, condenada a muerte por crímenes de lesa humanidad, ha…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cómo tener un traductor y diccionario sin conexión con la IA local de Google",
+      "fuente": "El Economista",
+      "fecha": "2026-12-25T00:59:44.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La aplicación Google AI Edge Gallery permite instalar los modelos Gemma 4 E2B y E4B de forma local en Android e iOS.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/traductor-diccionario-conexion-ia-local-google-20261224-850688.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/03/17/69b9bfd292366.webp",
+        "alt": "Imagen de la nota: Cómo tener un traductor y diccionario sin conexión con la IA local de Google",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/traductor-diccionario-conexion-ia-local-google-20261224-850688.html",
+            "titulo": "Cómo tener un traductor y diccionario sin conexión con la IA local de Google",
+            "extracto": "La aplicación Google AI Edge Gallery permite instalar los modelos Gemma 4 E2B y E4B de forma local en Android e iOS."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Antes de sacar el trineo: ¿En qué estados la Magna supera los 24 pesos por litro esta Nochebuena?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-25T00:35:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los precios más elevados se observan en algunas regiones del norte y sureste del país.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/antes-de-sacar-el-trineo-en-que-estados-la-magna-supera-los-24-pesos-por-litro-esta-nochebuena",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/3cdvcMHtTtCgeCAzOYH5b28bx5E=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/CHOPXNVBIVGDPLKBPK4PZWG7B4.jpg",
+        "alt": "El precio de la gasolina Magna ya supera los 24 pesos por litro en más de 15% de las estaciones del país (Foto: ESTRELLA JOSENTO /CUARTOSCURO)",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/antes-de-sacar-el-trineo-en-que-estados-la-magna-supera-los-24-pesos-por-litro-esta-nochebuena",
+            "titulo": "Antes de sacar el trineo: ¿En qué estados la Magna supera los 24 pesos por litro esta Nochebuena?",
+            "extracto": "Los precios más elevados se observan en algunas regiones del norte y sureste del país."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "León XIV espera que la \"paz de la Navidad\" se extienda por el mundo",
+      "fuente": "DW Español",
+      "fecha": "2026-12-25T00:01:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El papa inauguró la Navidad, su segunda como papa y menos de tres meses después de su operación de pulmón, con la tradicional misa del gallo en la basílica de San Pedro.",
+      "url": "https://www.dw.com/es/le%C3%B3n-xiv-espera-que-la-paz-de-la-navidad-se-extienda-por-el-mundo/a-80293702",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80293653_6.jpg",
+        "alt": "El papa León XIV celebra la Misa de Navidad en la Nochebuena en la Basílica de San Pedro, en el Vaticano. (24.12.2026)",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/le%C3%B3n-xiv-espera-que-la-paz-de-la-navidad-se-extienda-por-el-mundo/a-80293702",
+            "titulo": "León XIV espera que la \"paz de la Navidad\" se extienda por el mundo",
+            "extracto": "El papa inauguró la Navidad, su segunda como papa y menos de tres meses después de su operación de pulmón, con la tradicional misa del gallo en la basílica de San Pedro."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los bancos canadienses intentan aliviar la preocupación por la escasez de efectivo tras advertencia de un ciberataque",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-24T23:59:07.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Algunos canadienses han reportado problemas para retirar efectivo después de que Ottawa aconsejara a los residentes que tuvieran efectivo a mano en caso de que un ciberataque afectara la banca en línea",
+      "url": "https://www.bbc.com/mundo/articles/cmkggd4x4n57o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg",
+        "alt": "Imagen de la nota: Los bancos canadienses intentan aliviar la preocupación por la escasez de efectivo tras advertencia de un ciberataque",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cmkggd4x4n57o",
+            "titulo": "Los bancos canadienses intentan aliviar la preocupación por la escasez de efectivo tras advertencia de un ciberataque",
+            "extracto": "Algunos canadienses han reportado problemas para retirar efectivo después de que Ottawa aconsejara a los residentes que tuvieran efectivo a mano en caso de que un ciberataque afectara la banca en línea"
           }
         ]
       }
@@ -1546,6 +1956,31 @@
             "url": "https://www.elfinanciero.com.mx/nacional/2026/12/24/regalo-de-navidad-para-asegurados-en-que-te-beneficiara-la-nueva-ley-de-seguros-medicos",
             "titulo": "Regalo de Navidad para asegurados: ¿En qué te beneficiará la nueva Ley de seguros médicos?",
             "extracto": "La nueva Ley de Seguros contempla mayor protección para las personas de 60 años o más."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Backdoor in upstream anacron since Dec 2025",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-24T19:48:05.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://www.openwall.com/lists/oss-security/2026/12/24/12 Comments URL: https://news.ycombinator.com/item?id=51041924 Points: 438 # Comments: 117",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+            "titulo": "Backdoor in upstream anacron since Dec 2025",
+            "extracto": "Article URL: https://www.openwall.com/lists/oss-security/2026/12/24/12 Comments URL: https://news.ycombinator.com/item?id=51041924 Points: 438 # Comments: 117"
           }
         ]
       }
@@ -2155,7 +2590,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
             "titulo": "Jensen Huang says Nvidia will now be a frontier AI model company",
-            "extracto": "Article URL: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda Comments URL: https://news.ycombinator.com/item?id=51036170 Points: 1021 # Comments: 627"
+            "extracto": "Article URL: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda Comments URL: https://news.ycombinator.com/item?id=51036170 Points: 1152 # Comments: 707"
           }
         ]
       }
@@ -2779,6 +3214,10 @@
         {
           "fuente": "RFI Español",
           "url": "https://www.rfi.fr/es/europa/20261224-ante-una-fr%C3%A1gil-tregua-navide%C3%B1a-los-ucranianos-prefieren-mantener-la-prudencia"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261225-rusia-y-ucrania-mantienen-en-gran-medida-la-tregua-de-navidad-pese-a-denuncias-cruzadas"
         }
       ],
       "relevancia": 5,
@@ -3060,31 +3499,6 @@
             "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
             "titulo": "A Sonnet for Another Machine",
             "extracto": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control."
-          }
-        ]
-      }
-    },
-    {
-      "titulo": "We are entering the software singularity",
-      "fuente": "Hacker News (más de 300 puntos)",
-      "fecha": "2026-12-22T00:22:44.000Z",
-      "categoria": "ia",
-      "resumen": "Article URL: https://borischerny.com/ai/2026/12/21/software-singularity.html Comments URL: https://news.ycombinator.com/item?id=50999769 Points: 567 # Comments: 834",
-      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-      "tambien_en": [],
-      "relevancia": 1,
-      "contraste": {
-        "estado": "una sola fuente",
-        "se_sabe": [],
-        "difieren": [],
-        "sin_confirmar": [],
-        "para_pensar": [],
-        "como_lo_cuenta": [
-          {
-            "fuente": "Hacker News (más de 300 puntos)",
-            "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-            "titulo": "We are entering the software singularity",
-            "extracto": "Article URL: https://borischerny.com/ai/2026/12/21/software-singularity.html Comments URL: https://news.ycombinator.com/item?id=50999769 Points: 780 # Comments: 1132"
           }
         ]
       }
