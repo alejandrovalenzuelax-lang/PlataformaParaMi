@@ -2,7 +2,7 @@
 titulo: "El problema social: diagnóstico comunitario y objetivos de impacto"
 materia: FI39
 orden: 1
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -41,6 +41,116 @@ Un buen diagnóstico social responde cuatro preguntas junto con las personas que
 
 <Cuidado>Nunca inventes cifras de impacto ni prometas ventas garantizadas a una comunidad; acuerda metas realistas y formas transparentes de medirlas juntos.</Cuidado>
 
+## Caso hilo conductor de toda la materia: «Cooperativa Artesanal Ejemplo A»
+
+A lo largo de las cinco unidades de **FI39** acompañarás un mismo caso ficticio con números que cuadran de principio a fin: **«Cooperativa Artesanal Ejemplo A»**, integrada por `8` familias artesanas que hoy venden en ferias de fin de semana un promedio de `20,000 MXN/mes`.
+- **Problema observado:** entre lunes y viernes no tienen canal de pedidos y pierden ventas por falta de inventario actualizado.
+- **Meta de impacto acordada (trimestre 1):** sumar `5,000 MXN/mes` adicionales en ventas en línea (`25,000 MXN/mes` totales, `+25 %`), lo que representa un ingreso bruto adicional promedio de `625 MXN/mes` por familia sin contratar rentas mensuales caras.
+
+**Cuándo NO construir una tienda a la medida desde cero:** si la cooperativa vende menos de `5` piezas al mes o nadie tiene tiempo ni internet para actualizar inventario, programar un backend propio solo crea una carga técnica que quedará abandonada. Primero valida la operación con un catálogo sencillo y pedidos controlados.
+
+## Ejemplo 1 · Matriz de diagnóstico participativo para «Cooperativa Artesanal Ejemplo A»
+
+| Dimensión | Situación actual observada | Restricción real | Decisión de diseño |
+|---|---|---|---|
+| **Producción** | `12` bolsas tejidas, `20` cafés y `6` caminos de mesa/mes | Piezas hechas a mano, no reponibles en 1 día | Inventario estricto sin permitir sobreventa |
+| **Operación** | 1 persona dedica `2 horas` cada miércoles desde celular | Sin computadora propia en el taller | Panel y flujo 100 % usable desde celular en `320 px` |
+| **Presupuesto** | `0 MXN/mes` para servidores fijos | No pueden pagar rentas altas de nube | Alojamiento gratuito/bajo costo y comisión solo por venta |
+
+## Ejemplo 2 · Separar actividad, entregable técnico y resultado de impacto
+
+- **Actividad:** reunirnos 2 horas con la representante de la cooperativa.
+- **Entregable técnico:** tienda publicada con catálogo de 3 líneas, carrito con inventario y aviso de privacidad.
+- **Resultado de impacto:** pasar de `20,000` a `25,000 MXN/mes` (`+25 %`) con `0` pedidos cancelados por falta de existencias durante el primer trimestre.
+
+## Errores comunes en proyectos de impacto social
+
+- **Solucionismo tecnológico:** imponer una app móvil compleja cuando la cooperativa se coordina mejor con un catálogo web liviano y entregas programadas.
+- **No acordar quién será dueño del dominio y las cuentas:** si el dominio queda a nombre personal del estudiante, al graduarse el proyecto queda bloqueado.
+- **Medir solo visitas web como si fueran impacto social:** `10,000` visitas sin ventas ni pedidos entregados no mejoran el ingreso de ninguna familia.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distinguir entregable técnico de objetivo de impacto"
+  pista="El entregable describe qué software construiste; el impacto describe qué mejoró en la vida o ingresos de la comunidad."
+>
+  Clasifica cada frase como **entregable técnico** u **objetivo de impacto**:
+  1. «Implementar validación de inventario en transacciones SQL».
+  2. «Reducir de 6 a 0 los pedidos cancelados por falta de existencias cada mes».
+  3. «Aumentar en `5,000 MXN/mes` las ventas directas de las 8 familias artesanas».
+  4. «Publicar el aviso de privacidad con correo de contacto ARCO».
+
+<div slot="solucion">
+
+1. **Entregable técnico.**
+2. **Objetivo de impacto** (mejora medible en la operación y confianza).
+3. **Objetivo de impacto** (beneficio económico directo para la comunidad).
+4. **Entregable técnico** (y cumplimiento de confianza).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular impacto económico promedio por familia y comprobar viabilidad"
+  pista="Divide el incremento mensual de ventas entre el número de familias y descuenta el costo de materiales para estimar ingreso neto."
+>
+  Si «Cooperativa Artesanal Ejemplo A» logra `5,000 MXN/mes` en ventas en línea adicionales y el costo de insumos (hilo, grano, empaque) representa el `40 %` de la venta (`2,000 MXN`), ¿cuánto ingreso neto adicional queda en total y cuánto corresponde en promedio a cada una de las `8` familias?
+
+<div slot="solucion">
+
+1. Ingreso neto adicional total: `5,000 − 2,000 = 3,000 MXN/mes`.
+2. Promedio por familia (`8` familias): `3,000 / 8 = 375 MXN/mes` netos adicionales (sobre `625 MXN` brutos por familia).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar un riesgo de sostenibilidad antes de empezar a programar"
+  pista="Revisa si la solución propuesta exige un costo mensual fijo superior al ingreso neto esperado o requiere conocimientos que la organización no tiene."
+>
+  Un equipo propone hospedar la tienda de una cooperativa pequeña en un servidor que cuesta `1,200 MXN/mes` fijos y requiere editar archivos YAML por SSH para cambiar precios. Señala los dos fallos de sostenibilidad y propón una alternativa realista.
+
+<div slot="solucion">
+
+1. **Costo fijo desproporcionado:** `1,200 MXN/mes` consume el `40 %` del ingreso neto adicional (`3,000 MXN`) aunque no haya ventas.
+2. **Barrera técnica:** exigir SSH y YAML bloquea a la cooperativa en cuanto termina el semestre.
+3. **Alternativa:** alojamiento estático/serverless de costo casi nulo y actualización sencilla desde formulario web o archivo guiado con capacitación documentada.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una ficha de diagnóstico de 1 página para una organización real"
+  pista="Incluye problema, capacidad operativa semanal, canales actuales, riesgo principal de abandono y 2 metas medibles."
+>
+  Redacta la estructura de una ficha de diagnóstico participativo para una organización social ficticia de tu elección (por ejemplo, una red de productores de miel local), dejando explícito qué datos debes medir antes de lanzar (línea base) para poder comprobar el impacto 90 días después.
+
+<div slot="solucion">
+
+Estructura mínima verificable:
+1. **Línea base (antes de lanzar):** ventas mensuales actuales en MXN, pedidos cancelados por mes y horas semanales dedicadas a pedidos.
+2. **Restricciones operativas:** dispositivo disponible (celular), presupuesto máximo mensual y persona responsable.
+3. **Alcance acordado:** catálogo con inventario real y entregas en punto fijo.
+4. **Metas a 90 días:** incremento porcentual de ventas respecto a la línea base y tasa de pedidos surtidos sin incidencias.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Crea un documento `diagnostico-cooperativa.md` tomando como modelo a «Cooperativa Artesanal Ejemplo A» (o una organización comunitaria real que conozcas) y completa los 4 puntos del diagnóstico participativo.
+2. Separa en dos columnas tus **entregables técnicos** y tus **metas de impacto** con línea base numérica.
+3. **Cómo comprobar tu resultado:** verifica que ninguna meta de impacto sea una característica técnica y que todas tengan una cifra de partida y un plazo (por ejemplo, 90 días).
+
+## Conexión con la siguiente lección
+
+Ya conoces el catálogo, las existencias reales (`12` bolsas, `20` cafés, `6` caminos de mesa) y las restricciones de «Cooperativa Artesanal Ejemplo A». En la **unidad 2 (Catálogo, carrito e inventario)** modelarás las compras, cupones, IVA, envío y descuento atómico de inventario en el servidor.
+
 ## Video de apoyo
 
 <Video youtube="guvsH5OFizE" inicio="0:00" fin="8:30"
@@ -66,6 +176,21 @@ Un buen diagnóstico social responde cuatro preguntas junto con las personas que
 <Pregunta opciones={["Dejar una solución de bajo costo operativo y con capacitación práctica","Depender de licencias mensuales caras sin plan de pago","No documentar cómo cambiar precios ni existencias"]} correcta={0}
           explicacion={["Costos controlados y capacitación aseguran autonomía de la organización.","Costos altos sin fuente de financiamiento cierran el proyecto rápido.","Sin documentación la cooperativa queda bloqueada." ]}>
   ¿Qué favorece la continuidad de una tienda en línea para una causa social?
+</Pregunta>
+
+<Pregunta opciones={["Medir únicamente cuántas líneas de código escribió el equipo estudiantil","Entregar la aplicación sin registrar la línea base de ventas anteriores","Definir una línea base previa y comparar ventas e incidencias 90 días después"]} correcta={2}
+          explicacion={["Las líneas de código no miden si la comunidad obtuvo algún beneficio.","Sin línea base es imposible demostrar cuánto cambió realmente el proyecto.","Correcto: comparar contra el punto de partida permite evaluar el impacto con honestidad." ]}>
+  ¿Cómo puedes comprobar de forma rigurosa si la tienda realmente generó impacto social?
+</Pregunta>
+
+<Pregunta opciones={["Registrar el dominio y las cuentas a nombre personal del estudiante para ir más rápido","Elegir servidores con renta mensual fija alta aunque aún no existan ventas","Registrar dominio y cuentas a nombre de la organización y documentar cómo operarlas"]} correcta={2}
+          explicacion={["Poner cuentas a nombre del estudiante deja a la cooperativa bloqueada al terminar el curso.","Los costos fijos altos pueden absorber el ingreso de una organización pequeña.","Correcto: titularidad propia de la organización y capacitación garantizan continuidad." ]}>
+  ¿Qué decisión desde la unidad 1 protege la autonomía de la cooperativa después del semestre?
+</Pregunta>
+
+<Pregunta opciones={["Construir una solución compleja sin validar primero si la organización puede operarla cada semana","Consultar a los integrantes de la cooperativa sobre su tiempo y dispositivos disponibles","Acordar metas realistas en lugar de prometer ventas garantizadas"]} correcta={0}
+          explicacion={["Correcto: el solucionismo tecnológico crea herramientas sofisticadas que nadie logra mantener.","Conocer la capacidad operativa real es la base del diagnóstico participativo.","Acordar metas honestas construye confianza duradera con la comunidad." ]}>
+  ¿Cuál de estas prácticas refleja **solucionismo tecnológico** y suele condenar al fracaso un proyecto social?
 </Pregunta>
 
 ## Tarjetas de repaso

@@ -2,7 +2,7 @@
 titulo: "Finanzas básicas: costos, precio y punto de equilibrio"
 materia: FA07
 orden: 5
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -52,6 +52,114 @@ Ajusta los costos fijos, el costo variable, el precio y la meta mensual en la ca
 
 <Cuidado>Recuerda incluir tu propio tiempo de soporte y cambios posteriores dentro del cálculo: un precio demasiado bajo te deja sin margen para atender bien al cliente.</Cuidado>
 
+## Conexión con la unidad anterior y estado de resultados de «Sitios Locales Ejemplo A»
+
+En la **unidad 4** proyectaste `5` cierres mensuales a `3,500 MXN` (`17,500 MXN` de ingresos). Aquí comprobamos si ese precio realmente sostiene el negocio y cuánto dinero libre queda al final del mes.
+
+**Cuándo NO bajar el precio para competir:** si tu margen de contribución se reduce a la mitad, necesitas el **doble** de clientes y el doble de horas de soporte solo para empatar tus costos fijos. En servicios técnicos, competir por precio bajo suele llevar al agotamiento y mala calidad; compite por velocidad de entrega y claridad.
+
+## Ejemplo 1 · Punto de equilibrio y utilidad mensual de «Sitios Locales Ejemplo A»
+
+Datos coherentes de nuestro proyecto:
+- **Precio por sitio (`P`):** `3,500 MXN`.
+- **Costo variable unitario (`CV`):** `500 MXN` (dominio anual y herramientas específicas del cliente).
+- **Margen de contribución (`MC`):** `3,500 − 500 = 3,000 MXN` por sitio (`85.7 %` de margen).
+- **Costos fijos mensuales (`CF`):** `6,000 MXN` (internet, transporte, software base y fondo de equipo).
+
+**Cálculo paso a paso:**
+1. **Punto de equilibrio en unidades:** `CF / MC = 6,000 / 3,000 = 2 sitios/mes`.
+2. **Punto de equilibrio en pesos:** `2 × 3,500 = 7,000 MXN/mes`.
+3. **Escenario meta (`5 sitios/mes`):**
+   - Ingresos: `5 × 3,500 = 17,500 MXN`.
+   - Costos variables totales: `5 × 500 = 2,500 MXN`.
+   - Costos totales (`CF + CV_total`): `6,000 + 2,500 = 8,500 MXN`.
+   - **Utilidad mensual antes de impuestos:** `17,500 − 8,500 = 9,000 MXN`.
+
+## Ejemplo 2 · Flujo de caja (*cash flow*) vs. utilidad contable
+
+Supón que vendes `5` sitios este mes (`17,500 MXN`), pero aceptas que todos paguen «a 60 días» mientras tus costos fijos (`6,000 MXN`) y dominios (`2,500 MXN`) se pagan **hoy**. Contablemente tuviste `9,000 MXN` de utilidad, pero en tu cuenta bancaria tienes **`-8,500 MXN`** y quiebras por falta de liquidez. Cobrar `50 %` de anticipo (`1,750 MXN` al cerrar) mantiene tu flujo de caja positivo desde el día uno.
+
+## Errores comunes en finanzas iniciales
+
+- **Confundir ingresos con utilidad:** gastar los `17,500 MXN` facturados olvidando separar `2,500 MXN` de dominios, `6,000 MXN` de gastos fijos y la reserva fiscal.
+- **No contar tu propio tiempo como costo:** si un sitio de `3,500 MXN` te toma `50 horas` porque no estandarizaste plantillas, tu tarifa efectiva cae a `60 MXN/hora` tras restar `CV`.
+- **Ignorar la reserva para renovaciones e impuestos:** apartar un porcentaje fijo desde cada cobro evita sorpresas al cierre fiscal.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular margen y punto de equilibrio con datos nuevos"
+  pista="Resta CV a P para obtener MC, luego divide CF entre MC y redondea hacia arriba."
+>
+  Un taller ficticio de mantenimiento de computadoras tiene `CF = 4,800 MXN/mes`, `CV = 200 MXN` por servicio y cobra `P = 800 MXN`. Calcula: (1) margen de contribución, (2) punto de equilibrio en servicios y (3) utilidad si realiza `12` servicios en el mes.
+
+<div slot="solucion">
+
+1. Margen de contribución: `800 − 200 = 600 MXN`.
+2. Punto de equilibrio: `4,800 / 600 = 8 servicios/mes` (`6,400 MXN`).
+3. Utilidad con `12` servicios: `(12 − 8) × 600 = 2,400 MXN` (comprobación: ingresos `9,600` − costos totales `4,800 + 2,400 = 7,200` = `2,400 MXN`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Analizar el impacto de ofrecer un descuento del 20 %"
+  pista="Calcula el nuevo precio, el nuevo margen unitario y cuántas unidades adicionales se requieren para lograr la misma utilidad de 9,000 MXN."
+>
+  En «Sitios Locales Ejemplo A» (`CF = 6,000`, `CV = 500`, `P = 3,500`), alguien sugiere dar `20 %` de descuento (`P_nuevo = 2,800 MXN`). ¿Cuántos sitios al mes necesitarías vender ahora para igualar la misma utilidad de `9,000 MXN` que lograste con `5` sitios?
+
+<div slot="solucion">
+
+1. Nuevo margen: `2,800 − 500 = 2,300 MXN`.
+2. Margen total necesario para cubrir `CF` + utilidad deseada: `6,000 + 9,000 = 15,000 MXN`.
+3. Unidades necesarias: `⌈15,000 / 2,300⌉ = ⌈6.52⌉ = 7 sitios/mes`. Un descuento del `20 %` obliga a entregar **`40 %` más trabajo** (`7` sitios en vez de `5`) para ganar casi lo mismo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular tu tarifa efectiva por hora"
+  pista="Divide el margen de contribución unitario (P - CV) entre las horas reales dedicadas al cliente (incluyendo visita, armado y soporte)."
+>
+  Si un sitio de `3,500 MXN` (`CV = 500`, `MC = 3,000 MXN`) te toma `15 horas` totales entre visita, diseño, publicación y soporte, ¿cuál es tu margen por hora? ¿Y si por falta de alcance escrito te toma `50 horas`?
+
+<div slot="solucion">
+
+1. En `15 horas`: `3,000 / 15 = 200 MXN/hora`.
+2. En `50 horas`: `3,000 / 50 = 60 MXN/hora` (menos de un tercio). Por eso estandarizar plantillas y acotar revisiones protege la rentabilidad real.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Modelar un plan de mantenimiento recurrente junto al paquete inicial"
+  pista="Suma el ingreso único de sitios nuevos más el ingreso recurrente mensual de clientes acumulados."
+>
+  Además del paquete inicial (`3,500 MXN`, `CV = 500`), ofreces mantenimiento opcional de `400 MXN/mes` (`CV = 50 MXN/mes` de tiempo/herramientas). Si ya tienes `10` clientes en mantenimiento y cierras `4` sitios nuevos en el mes (`CF = 6,000 MXN`), calcula el margen mensual total y la utilidad neta.
+
+<div slot="solucion">
+
+1. Margen por `4` sitios nuevos: `4 × (3,500 − 500) = 12,000 MXN`.
+2. Margen por `10` mantenimientos recurrentes: `10 × (400 − 50) = 3,500 MXN`.
+3. Margen total: `15,500 MXN`; utilidad neta tras `CF = 6,000`: **`9,500 MXN`**, y además los mantenimientos ya cubren más de la mitad de tus costos fijos desde el día 1 del mes.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Abre la calculadora financiera de `<LeanCanvas />` en esta lección e introduce `CF = 6,000`, `CV = 500`, `P = 3,500` y `meta = 5`.
+2. Verifica que el punto de equilibrio sea `2` unidades y la utilidad proyectada `9,000 MXN`; luego prueba el escenario de descuento (`P = 2,800`) y anota la diferencia.
+3. **Cómo comprobar tu resultado:** ambos caminos (fórmula a mano y calculadora interactiva) deben coincidir exactamente en `2` unidades de equilibrio y `9,000 MXN` de utilidad a `5` unidades.
+
+## Conexión con la siguiente lección
+
+Ya tienes problema validado, embudo probado y finanzas que cuadran peso por peso. En la **unidad 6 (Pitch, fondos y convocatorias)** empaquetarás toda esta evidencia de «Sitios Locales Ejemplo A» en una presentación sobria de 3 minutos lista para clientes o convocatorias estudiantiles.
+
 ## Video de apoyo
 
 <Video youtube="lJjILQu2xM8" inicio="0:00" fin="6:00"
@@ -77,6 +185,21 @@ Ajusta los costos fijos, el costo variable, el precio y la meta mensual en la ca
 <Pregunta opciones={["Precio menos costos fijos","Precio unitario menos costo variable unitario","Ingresos totales entre número de meses"]} correcta={1}
           explicacion={["Los costos fijos se dividen entre el margen, no se restan al precio unitario.","El margen de contribución mide cuánto aporta cada venta a cubrir costos fijos y utilidad.","Eso daría un ingreso promedio mensual, no el margen por unidad."]}>
   ¿Cómo se calcula el margen de contribución unitario?
+</Pregunta>
+
+<Pregunta opciones={["Que el negocio siempre tendrá dinero suficiente en banco si muestra utilidad en papel","Que el punto de equilibrio desaparece cuando vendes a crédito a 60 días","Que puedes tener utilidad contable y aun así quedarte sin efectivo si cobras tarde y pagas hoy"]} correcta={2}
+          explicacion={["La utilidad contable no garantiza liquidez inmediata en la cuenta bancaria.","El punto de equilibrio sigue existiendo, pero la liquidez depende de cuándo entra el efectivo.","Correcto: cobrar 50 % de anticipo evita asfixiar el flujo de caja mientras pagas gastos fijos y variables." ]}>
+  ¿Qué riesgo revela la diferencia entre **utilidad contable** y **flujo de caja (*cash flow*)**?
+</Pregunta>
+
+<Pregunta opciones={["Exige vender muchos más sitios al mes para obtener la misma utilidad porque el descuento sale íntegro del margen","Reduce automáticamente tus costos fijos mensuales en un 20 %","Aumenta el margen de contribución unitario en cada venta"]} correcta={0}
+          explicacion={["Correcto: bajar el precio de 3,500 a 2,800 recorta el margen de 3,000 a 2,300 y exige pasar de 5 a 7 sitios.","Los costos fijos no bajan porque otorgues un descuento al cliente.","El descuento reduce el margen unitario, nunca lo aumenta." ]}>
+  ¿Por qué dar un descuento del `20 %` en un servicio técnico suele exigir mucho más del `20 %` de volumen extra para empatar la misma ganancia?
+</Pregunta>
+
+<Pregunta opciones={["9,000 MXN de pérdida neta porque los costos fijos superan las ventas","17,500 MXN de utilidad neta porque todos los ingresos son ganancia libre","9,000 MXN de utilidad mensual tras restar 6,000 fijos y 2,500 variables"]} correcta={2}
+          explicacion={["Con 5 sitios los ingresos (17,500) superan ampliamente los costos totales (8,500).","Ignorar costos fijos y variables confunde facturación con utilidad.","Correcto: 17,500 − (6,000 + 5×500) = 9,000 MXN de utilidad." ]}>
+  En «Sitios Locales Ejemplo A» (`P = 3,500`, `CV = 500`, `CF = 6,000`), ¿qué resultado financiero produce vender `5` sitios en un mes?
 </Pregunta>
 
 ## Tarjetas de repaso

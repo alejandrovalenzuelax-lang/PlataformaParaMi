@@ -2,7 +2,7 @@
 titulo: "Almacenamiento: data lake, data warehouse y formatos (CSV y Parquet)"
 materia: FO20
 orden: 2
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -44,6 +44,113 @@ En un **CSV**, los valores se guardan como texto separados por comas, renglón p
 
 <Cuidado>Usa CSV para intercambiar tablas pequeñas legibles por humanos; usa Parquet cuando almacenas datasets analíticos grandes que se consultan repetidamente.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar Parquet
+
+En la **unidad 1** calculaste que «Comercializadora Ejemplo C» genera `2.19 GB/año` en CSV (`0.55 GB/año` en Parquet). Aquí aplicas **particionamiento** + **almacenamiento columnar** para ver cuánto baja la lectura de disco y el costo real de consulta.
+
+**Cuándo NO usar Parquet:** si necesitas actualizar o borrar una sola fila mil veces por segundo (como el inventario en vivo de una tienda al confirmar pedidos en FI39), Parquet es ineficiente porque está diseñado para escritura por bloques y lectura analítica; para transacciones en vivo usa una base relacional OLTP (PostgreSQL/SQLite) y exporta a Parquet para analítica.
+
+## Ejemplo 1 · Particiones por fecha + poda de columnas en «Comercializadora Ejemplo C»
+
+La tabla de ventas tiene `20` columnas y `1` año completo (`2.19 GB` en CSV; `0.5475 GB` = `547.5 MB` en Parquet). Un analista quiere sumar ventas por tienda únicamente de **marzo** usando solo `3` columnas (`fecha`, `tienda_id`, `total`):
+1. **Sin particionar, en CSV completo:** debe escanear los **`2,190 MB`** completos (`100 %`).
+2. **Particionado por `anio=2026/mes=03/` en Parquet (`12` particiones mensuales):**
+   - Cada partición mensual pesa `547.5 / 12 = 45.625 MB`. La **poda de particiones** (*partition pruning*) salta los otros 11 meses sin abrirlos.
+   - Al ser columnar, solo lee `3` de las `20` columnas: `45.625 × (3 / 20) = 6.84 MB`.
+3. **Factor de reducción:** `2,190 MB / 6.84375 MB = 320×` menos datos escaneados.
+
+## Ejemplo 2 · Impacto en el costo de consulta (tarifa ficticia)
+
+Supón un motor analítico en la nube con **tarifa ficticia** de `5.00 USD` por cada `TB` (`1,000 GB` decimales) escaneado y `100` consultas mensuales como la anterior:
+1. **Sobre CSV completo (`2.19 GB` por consulta):**
+   `100 × 2.19 GB = 219 GB = 0.219 TB` → `0.219 × 5.00 = 1.10 USD/mes` (y en 500 tiendas serían `110 USD/mes`).
+2. **Sobre Parquet particionado (`6.84 MB` por consulta):**
+   `100 × 0.00684 GB = 0.684 GB = 0.000684 TB` → `0.000684 × 5.00 = 0.0034 USD/mes` (prácticamente cero).
+
+## Errores comunes en data lakes y particionamiento
+
+- **El problema de los archivos diminutos (*small files problem*):** particionar por `anio/mes/dia/hora/minuto` crea cientos de miles de archivos de `2 KB` donde abrir cada archivo tarda más que leer los datos. Objetivo habitual: archivos Parquet entre `64 MB` y `256 MB`.
+- **Escribir `SELECT *` sobre tablas columnares:** pide las `20` o `100` columnas y anula la principal ventaja de Parquet; selecciona siempre solo las columnas que necesitas.
+- **No separar capas Bronce, Plata y Oro:** sobreescribir el archivo crudo (Bronce) impide reprocesar si descubres un error en tu regla de limpieza semanas después.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir entre CSV, Parquet y tabla SQL transaccional"
+  pista="SQL OLTP para escrituras frecuentes fila por fila; Parquet para consultas analíticas grandes; CSV para intercambio chico legible."
+>
+  Asigna el formato/almacenamiento más adecuado a cada caso:
+  1. Descontar `1` unidad de inventario al confirmar cada compra de una tienda web.
+  2. Guardar `5 años` de tickets históricos de `25` tiendas para reportes analíticos mensuales.
+  3. Enviar a una dependencia local una tabla de `11` municipios para revisión rápida en texto.
+
+<div slot="solucion">
+
+1. **Base relacional transaccional (SQL OLTP).**
+2. **Apache Parquet particionado por año/mes** en data lake/warehouse.
+3. **CSV** (chico, universal y legible por humanos).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular datos escaneados con poda de particiones y columnas"
+  pista="Divide el tamaño total entre el número de particiones y luego multiplica por (columnas_leidas / columnas_totales)."
+>
+  Una tabla analítica en Parquet pesa `240 GB` repartidos equitativamente en `24` particiones mensuales (`2 años`) y tiene `40` columnas de tamaño similar. Una consulta filtra `1` solo mes y selecciona `4` columnas. ¿Cuántos GB escanea aproximadamente?
+
+<div slot="solucion">
+
+1. Peso de `1` partición mensual: `240 / 24 = 10 GB`.
+2. Lectura de `4` de `40` columnas (`10 %`): `10 × (4 / 40) = 1.0 GB` (en lugar de `240 GB`, `240×` menos).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diagnosticar el problema de archivos diminutos"
+  pista="Calcula cuántos archivos al año se generan si particionas por tienda y por hora para 25 tiendas."
+>
+  Un equipo particiona los tickets de «Comercializadora Ejemplo C» (`547.5 MB/año` en Parquet) por `tienda/anio/mes/dia/hora` (`25` tiendas × `365` días × `24` horas). Calcula cuántos archivos genera al año y el tamaño promedio en KB de cada archivo. ¿Por qué es un antipatrón?
+
+<div slot="solucion">
+
+1. Número de archivos/año: `25 × 365 × 24 = 219,000` archivos.
+2. Tamaño promedio por archivo: `547,500 KB / 219,000 = 2.5 KB` por archivo.
+3. **Antipatrón (*small files*):** abrir y leer metadatos de `219,000` archivos diminutos vuelve lentísimas las consultas; particionar solo por `anio/mes` deja `12` archivos saludables de `~45.6 MB`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calcular el ahorro mensual con una tarifa ficticia de escaneo"
+  pista="Multiplica los GB escaneados por consulta × consultas/mes ÷ 1000 para pasar a TB y multiplica por 5.00 USD/TB."
+>
+  Sobre la tabla de `240 GB` del ejercicio intermedio (tarifa ficticia `5.00 USD / TB`), un equipo ejecuta `500` consultas al mes. Compara el costo mensual ficticio de hacer `SELECT *` sin filtrar partición (`240 GB/consulta`) frente a consultar `1` mes y `4` columnas (`1 GB/consulta`).
+
+<div slot="solucion">
+
+1. **Sin podar (`240 GB/consulta`):** `500 × 240 GB = 120,000 GB = 120 TB` → `120 × 5.00 = 600.00 USD/mes`.
+2. **Con partición + columnas (`1 GB/consulta`):** `500 × 1 GB = 500 GB = 0.5 TB` → `0.5 × 5.00 = 2.50 USD/mes`.
+3. **Ahorro:** `597.50 USD/mes` (`99.6 %` menos costo) solo por diseñar bien las particiones y evitar `SELECT *`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada con datos chicos (20 minutos)
+
+1. Crea un script local `particiones_costo.py` que replique los cálculos de los Ejemplos 1 y 2 para `25` y `250` tiendas.
+2. Si tienes `pandas` y `pyarrow` instalados, convierte `public/datos/ml/censo-aguascalientes-2020.csv` a `.parquet` en una carpeta temporal y compara su lectura seleccionando solo `["municipio", "poblacion"]`.
+3. **Cómo comprobar tu resultado:** tu script debe confirmar que `2,190 MB / 6.84375 MB = 320` exacto y que el costo ficticio cae de `1.10 USD/mes` a `0.0034 USD/mes`.
+
+## Conexión con la siguiente lección
+
+Ya sabes almacenar y particionar datos para leer 320 veces menos disco. En la **unidad 3 (Procesamiento por lotes, flujo y Spark)** elegirás cuándo procesar esos archivos de noche en lotes frente a procesarlos segundo a segundo en flujo.
+
 ## Video de apoyo
 
 <Video youtube="J326LIUrZM8" inicio="0:00" fin="12:00"
@@ -69,6 +176,21 @@ En un **CSV**, los valores se guardan como texto separados por comas, renglón p
 <Pregunta opciones={["Un data lake muy rápido","Un data lake sin catálogo, limpieza ni control de versiones","Un formato columnar comprimido"]} correcta={1}
           explicacion={["La velocidad no es el problema descrito.","Cuando se ingieren datos sin gobierno ni documentación, nadie puede confiar en ellos.","El formato columnar ayuda al orden y rendimiento." ]}>
   ¿A qué se refiere el término "pantano de datos" (data swamp)?
+</Pregunta>
+
+<Pregunta opciones={["Acelera la lectura al dividir el archivo en millones de piezas de 2 KB","Reduce la cantidad de metadatos que el motor debe leer antes de consultar","Genera cientos de miles de archivos diminutos cuya apertura vuelve lentísimas las consultas"]} correcta={2}
+          explicacion={["Los archivos de 2 KB degradan severamente el rendimiento de lectura.","Al contrario, multiplica exponencialmente los metadatos y llamadas al almacenamiento.","Correcto: el problema de archivos pequeños (small files) se evita particionando con granularidad adecuada." ]}>
+  ¿Qué problema aparece si sobreparticionas un dataset mediano en carpetas por `tienda/día/hora/minuto`?
+</Pregunta>
+
+<Pregunta opciones={["Porque SELECT * es un error de sintaxis en motores que leen archivos Parquet","Porque Parquet solo puede almacenar exactamente tres columnas por archivo","Porque SELECT * obliga a leer todas las columnas y anula el ahorro del formato columnar"]} correcta={2}
+          explicacion={["SELECT * es sintácticamente válido, pero muy costoso en tablas anchas.","Parquet soporta cientos de columnas sin problema.","Correcto: seleccionar solo las columnas necesarias aprovecha la poda columnar y baja costos." ]}>
+  ¿Por qué conviene evitar `SELECT *` cuando consultas tablas analíticas guardadas en Parquet?
+</Pregunta>
+
+<Pregunta opciones={["Usar Parquet directamente para actualizar existencias fila por fila cada segundo","Sobreescribir la capa Bronce cruda en cada limpieza para ahorrar unos megabytes","Usar una base OLTP para transacciones en vivo y exportar a Parquet particionado para analítica"]} correcta={2}
+          explicacion={["Parquet está optimizado para lectura por bloques, no para actualizaciones puntuales frecuentes.","Sobreescribir los datos crudos impide reprocesar si se corrige un error de limpieza.","Correcto: separar OLTP (transacciones) de OLAP en Parquet (analítica) aprovecha lo mejor de ambos." ]}>
+  ¿Qué arquitectura de almacenamiento combina correctamente las ventas en vivo de una tienda y su analítica histórica?
 </Pregunta>
 
 ## Tarjetas de repaso

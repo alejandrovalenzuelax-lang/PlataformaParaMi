@@ -2,7 +2,7 @@
 titulo: "Modelo de negocio y Lean Canvas"
 materia: FA07
 orden: 2
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -47,6 +47,112 @@ Usa el caso precargado del servicio de sitios web locales (ejemplo A) o cambia l
 
 <Cuidado>Llenar "Canales" con "redes sociales y boca en boca" sin decir cómo conseguirás a los primeros cinco clientes es una señal de que falta bajar a tierra el plan.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO basta el Lean Canvas
+
+En la **unidad 1** definiste el problema y los `40` negocios de la playa de desembarco de **«Sitios Locales Ejemplo A»**. Ahora traduces esas ideas en un **Lean Canvas** con hipótesis concretas y medibles.
+
+**Cuándo NO usar solo un Lean Canvas:** cuando solicitas un crédito bancario formal o un permiso regulatorio que exige estados financieros proyectados, contratos legales y flujo de efectivo detallado; el Lean Canvas sirve para alinear y probar hipótesis rápido en etapa temprana, no reemplaza la contabilidad formal.
+
+## Ejemplo 1 · Lean Canvas aterrizado para «Sitios Locales Ejemplo A»
+
+- **Problema:** 7 de cada 10 negocios de la zona no tienen sitio propio y pierden clientes que buscan horario y ubicación en celular.
+- **Segmentos:** 40 negocios de comida y servicios en 6 cuadras.
+- **Propuesta única:** sitio rápido en celular entregado en 7 días por `3,500 MXN` sin renta mensual de servidor.
+- **Canales:** visitas presenciales con demo cargada en el teléfono + referencias de negocios vecinos.
+- **Ingresos:** `3,500 MXN` por entrega (`5` clientes/mes meta = `17,500 MXN/mes`).
+- **Costos:** fijos `6,000 MXN/mes` (internet, transporte, herramientas base) + variable `500 MXN/sitio` (dominio y setup).
+- **Métricas clave:** tasa de visita → demo (`30 %`) y tasa de demo → cierre (`41.7 %`).
+
+## Ejemplo 2 · Distinguir hipótesis más riesgosa (*riskiest assumption*)
+
+De los 9 bloques, no todos tienen el mismo riesgo. En «Sitios Locales Ejemplo A», la **técnica** (hacer una página rápida en Astro) tiene riesgo bajo porque ya sabes programarla; la **hipótesis más riesgosa** es comercial: *«¿realmente 5 dueños al mes pagarán 3,500 MXN en lugar de seguir usando solo su red social gratuita?»*. Tu primera semana debe atacar esa hipótesis, no diseñar un logotipo.
+
+## Errores comunes al llenar un Lean Canvas
+
+- **Confundir «Ventaja difícil de copiar» con una característica cualquiera:** poner «código limpio» o «buen servicio» no es ventaja injusta; cercanía presencial el mismo día y referencias directas en la misma colonia sí lo son.
+- **Llenar el lienzo una vez y guardarlo en una carpeta:** cada 10 entrevistas el lienzo debe tener tachones y versiones (`v1`, `v2`, `v3`).
+- **Omitir el costo de adquirir clientes (CAC) en el bloque de canales:** si pagas `1,500 MXN` en anuncios para cerrar un sitio de `3,500 MXN`, tu margen se derrumba.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ubicar seis elementos en su bloque correcto del Lean Canvas"
+  pista="Diferencia cómo llegas al cliente (Canales), cuánto entra (Ingresos), cuánto sale (Costos) y qué mides (Métricas)."
+>
+  Asigna cada elemento a su bloque del Lean Canvas:
+  1. Pago único de `3,500 MXN` por sitio.
+  2. Visitas presenciales con demo en celular.
+  3. Costo de `500 MXN` de dominio y herramientas por cliente.
+  4. Porcentaje de demos que firman anticipo.
+
+<div slot="solucion">
+
+1. **Fuentes de ingreso.**
+2. **Canales.**
+3. **Estructura de costos (variable).**
+4. **Métricas clave.**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Identificar la hipótesis más riesgosa antes de programar"
+  pista="La hipótesis más riesgosa es aquella que, si resulta falsa, hace que todo el proyecto pierda sentido aunque el código sea perfecto."
+>
+  Un equipo planea una app para que papelerías de barrio administren inventario por voz. Tienen tres dudas: (A) si el botón debe ser azul o verde, (B) si los dueños realmente quieren dictar inventario por voz frente a clientes y (C) qué librería de íconos usar. ¿Cuál es la hipótesis más riesgosa y cómo probarla en 2 días sin programar la app?
+
+<div slot="solucion">
+
+1. **Hipótesis más riesgosa:** **(B)** —si los dueños sienten incómodo o lento dictar inventario en voz alta en su local, nadie usará la app.
+2. **Prueba en 2 días:** observar y entrevistar a `8` dueños de papelerías y hacer una prueba simulada con la grabadora de voz del teléfono para ver si realmente lo usarían en horas pico.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar métricas de vanidad y reemplazarlas por métricas accionables"
+  pista="Una métrica accionable conecta directamente con decisiones de producto, ventas o retención."
+>
+  Reemplaza cada métrica de vanidad por una métrica accionable para «Sitios Locales Ejemplo A»:
+  1. «300 vistas en nuestra publicación de presentación».
+  2. «150 horas programando plantillas».
+
+<div slot="solucion">
+
+1. Reemplazo: **«Número de dueños locales que agendaron demo de 5 minutos esta semana»** (mide interés real de compra).
+2. Reemplazo: **«Tiempo promedio en días desde anticipo hasta entrega aprobada por el cliente»** (mide eficiencia operativa real).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Modelar en el interactivo LeanCanvas un ajuste de precios y canales"
+  pista="Usa el interactivo `<LeanCanvas />` de esta página e ingresa CF=6000, CV=500, P=3500 y meta=5."
+>
+  Carga en `<LeanCanvas />` los números de «Sitios Locales Ejemplo A» (`CF = 6,000`, `CV = 500`, `P = 3,500`, `meta = 5`). Luego prueba qué ocurre si bajas el precio a `2,000 MXN` manteniendo los mismos costos. ¿Cuántos sitios extra tendrías que vender solo para llegar al punto de equilibrio?
+
+<div slot="solucion">
+
+1. A `3,500 MXN`: margen = `3,000 MXN` → equilibrio en `6,000 / 3,000 = 2 sitios/mes`.
+2. A `2,000 MXN`: margen = `1,500 MXN` → equilibrio en `6,000 / 1,500 = 4 sitios/mes` (**el doble de trabajo** solo para quedar en ceros).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Abre `<LeanCanvas />` arriba y llena los 9 bloques para «Sitios Locales Ejemplo A» (o tu propia idea de proyecto) guardando una copia local de tus hipótesis en `lean-canvas-v1.md`.
+2. Subraya cuál de los 9 bloques contiene tu **hipótesis más riesgosa** y anota en 2 líneas cómo la probarías esta semana.
+3. **Cómo comprobar tu resultado:** verifica que ningún bloque diga frases genéricas («redes sociales», «ser los mejores») y que el bloque de costos separe fijos y variables en MXN.
+
+## Conexión con la siguiente lección
+
+Ya tienes todas las hipótesis de «Sitios Locales Ejemplo A» en una sola hoja. En la **unidad 3 (Validación, MVP y entrevistas)** saldrás a probar tu hipótesis más riesgosa con una demo mínima y entrevistas libres de sesgo de cortesía.
+
 ## Video de apoyo
 
 <Video youtube="C27RVio2rOs" inicio="0:00" fin="10:00"
@@ -72,6 +178,21 @@ Usa el caso precargado del servicio de sitios web locales (ejemplo A) o cambia l
 <Pregunta opciones={["Reemplazar las conversaciones con clientes","Resumir hipótesis críticas en una página para probarlas y ajustarlas","Asegurar financiamiento bancario automático"]} correcta={1}
           explicacion={["El lienzo guía las entrevistas, nunca las sustituye.","Su valor está en hacer visibles los supuestos más riesgosos para validarlos.","Ningún lienzo garantiza crédito sin tracción o garantías."]}>
   ¿Cuál es el propósito principal del Lean Canvas frente a un plan extenso?
+</Pregunta>
+
+<Pregunta opciones={["El color exacto de los botones de la página de inicio","Qué editor de código utilizará el equipo para programar el sitio","Si los dueños locales realmente pagarán 3,500 MXN frente a seguir usando solo redes gratuitas"]} correcta={2}
+          explicacion={["El color de botones es un detalle menor que se ajusta en minutos.","El editor de código no afecta la disposición de pago del cliente.","Correcto: la disposición real de pago es la hipótesis más riesgosa que puede invalidar todo el negocio." ]}>
+  En «Sitios Locales Ejemplo A», ¿cuál representa la **hipótesis más riesgosa** que debe probarse primero?
+</Pregunta>
+
+<Pregunta opciones={["Atención presencial el mismo día y referencias directas de negocios vecinos en la misma zona","Afirmar que la página está programada con código limpio y moderno","Escribir 'mejor servicio al cliente' sin explicar cómo se sostiene"]} correcta={0}
+          explicacion={["Correcto: la presencia física local y las referencias vecinales son difíciles de replicar desde fuera.","Cualquier desarrollador puede escribir código limpio; no es una ventaja difícil de copiar.","Las frases genéricas sin respaldo operativo no constituyen una ventaja real." ]}>
+  ¿Cuál opción describe mejor una **ventaja difícil de copiar** en el Lean Canvas de un servicio local?
+</Pregunta>
+
+<Pregunta opciones={["Dejarlo congelado sin cambios desde el primer día como contrato definitivo","Omitir el bloque de estructura de costos hasta el segundo año de operación","Iterarlo en versiones (v1, v2, v3) conforme las entrevistas confirman o refutan hipótesis"]} correcta={2}
+          explicacion={["Un lienzo congelado ignora el aprendizaje real obtenido en la calle.","Omitir costos impide saber si el precio cubre siquiera el punto de equilibrio.","Correcto: el Lean Canvas es un documento vivo que evoluciona con la evidencia de campo." ]}>
+  ¿Cómo debe evolucionar tu Lean Canvas durante las primeras semanas de validación?
 </Pregunta>
 
 ## Tarjetas de repaso

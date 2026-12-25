@@ -2,7 +2,7 @@
 titulo: "Gobierno de datos: calidad, privacidad y ética"
 materia: FO20
 orden: 6
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -40,6 +40,117 @@ Un tablero bonito con datos desactualizados, columnas sin definición o nombres 
 
 <Cuidado>Nunca subas archivos con teléfonos, correos, direcciones reales o datos financieros de clientes a un repositorio de código ni a herramientas públicas de análisis.</Cuidado>
 
+## Conexión con la unidad anterior y cierre de FO20
+
+En las unidades 1 a 5 recorriste todo el flujo analítico de «Comercializadora Ejemplo C»: volumen, particiones Parquet, procesamiento por lotes/flujo, agregaciones en `pandas` y casos de negocio. Aquí cierras **FO20** instalando las barreras que mantienen esos datos **confiables, privados y éticos** en el tiempo.
+
+**Cuándo NO compartir un dataset «anonimizado» al público:** cuando contiene combinaciones de cuasi-identificadores (código postal + fecha de nacimiento + monto exacto + hora) que permiten reidentificar individuos únicos (`k = 1`). Antes de publicar o compartir datos externos, agrupa en rangos amplios (por ejemplo, grupo de edad y municipio) y aplica controles de **k-anonimato** (que cada combinación pertenezca al menos a `k` personas distintas).
+
+## Ejemplo 1 · Cuatro pruebas automáticas de calidad (*data quality checks*) antes de publicar
+
+Antes de actualizar la capa Oro de «Comercializadora Ejemplo C» (o nuestro CSV del INEGI), un script automático valida cuatro contratos:
+1. **Integridad de filas:** `assert len(df) == 11` (para Aguascalientes) o variación diaria esperada dentro de `±30 %` en ventas.
+2. **Llaves únicas sin nulos:** `assert df["clave"].notna().all() and df["clave"].is_unique`.
+3. **Rangos válidos:** `assert (df["poblacion"] > 0).all() and (df["viviendas_habitadas"] > 0).all()`.
+4. **Conciliación de totales:** `assert int(df["poblacion"].sum()) == 1425607`.
+Si falla cualquier aserción, el pipeline detiene la publicación antes de contaminar el tablero de dirección.
+
+## Ejemplo 2 · Cómo un eje vertical truncado engaña en un reporte de negocio
+
+Compara dos tiendas cuyas entregas a tiempo fueron `94 %` y `96 %`:
+- **Gráfico engañoso:** eje Y empieza en `93 %` y termina en `97 %`. La barra de `96 %` se dibuja **3 veces más alta** que la de `94 %`, exagerando visualmente una diferencia de apenas `2` puntos porcentuales.
+- **Gráfico honesto:** en gráficos de barras, el eje Y siempre arranca en `0 %` y las etiquetas muestran los valores exactos y el tamaño de muestra (`n`).
+
+## Errores comunes en gobierno de datos
+
+- **No documentar la fuente ni la fecha de extracción:** seis meses después nadie sabe si los datos de población son de 2010 o 2020 ni si están vigentes.
+- **Dejar un archivo con correos o teléfonos reales en una carpeta compartida o repo de pruebas:** los datos de desarrollo siempre deben ser **sintéticos o ficticios** («Cliente Ejemplo 1»).
+- **Culpar a «los datos» cuando una decisión discrimina:** los datos reflejan decisiones históricas; auditar subgrupos y documentar límites es responsabilidad humana del equipo.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Escribir las cuatro entradas básicas de un diccionario de datos"
+  pista="Para cada columna especifica: nombre, tipo de dato, unidad/formato y regla de validez."
+>
+  Redacta el diccionario de datos para las cuatro columnas de `censo-aguascalientes-2020.csv`: `clave`, `municipio`, `poblacion` y `viviendas_habitadas`.
+
+<div slot="solucion">
+
+- `clave`: texto (`str`) de 5 dígitos con cero inicial preservado, única y no nula.
+- `municipio`: texto (`str`), nombre oficial del municipio, no nulo.
+- `poblacion`: entero (`int`), habitantes totales (`> 0`).
+- `viviendas_habitadas`: entero (`int`), viviendas particulares habitadas (`> 0` y `< poblacion`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar riesgo de reidentificación en una tabla sin nombres"
+  pista="Revisa si la combinación de fecha de nacimiento + código postal + departamento deja registros únicos (k = 1)."
+>
+  Una empresa publica una tabla de encuestas «anónima» sin nombres ni correos, pero incluye `sucursal`, `puesto`, `anio_nacimiento` y `antiguedad_anios`. En la Sucursal 4 solo hay un gerente nacido en `1984`. Explica por qué la tabla NO es anónima y qué dos cambios reducen el riesgo.
+
+<div slot="solucion">
+
+1. **Riesgo:** la combinación `sucursal + puesto + anio_nacimiento` actúa como cuasi-identificador único (`k = 1`) y revela exactamente quién contestó la encuesta.
+2. **Mitigación:** generalizar columnas en rangos amplios (por ejemplo, `rango_edad` en bloques de 10 años, eliminar `sucursal` exacta o agrupar por región) y exigir que cada combinación tenga al menos `k ≥ 5` personas antes de publicar.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir un gráfico engañoso en un reporte ejecutivo"
+  pista="Verifica el punto de inicio del eje Y en barras y si falta el tamaño de muestra."
+>
+  Un reporte muestra un gráfico de barras donde las ventas de la Tienda A (`102,000 MXN`) parecen cuatro veces mayores que las de la Tienda B (`99,000 MXN`) porque el eje Y empieza en `98,000 MXN`. Explica qué distorsión visual genera y cómo corregirlo.
+
+<div slot="solucion">
+
+1. **Distorsión:** truncar el eje Y en `98,000` hace que una diferencia real de apenas `+3 %` (`3,000 MXN`) parezca una ventaja del `400 %`.
+2. **Corrección:** iniciar el eje Y en `0` para gráficos de barras y anotar las cifras exactas y la variación porcentual (`+3.0 %`) de forma transparente.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar un verificador automático de calidad de datos en Python"
+  pista="Comprueba conteo de filas, claves únicas, valores positivos y suma total exacta antes de autorizar la publicación."
+>
+  Escribe un script `validar_calidad_inegi.py` que cargue `public/datos/ml/censo-aguascalientes-2020.csv` y ejecute las 4 aserciones del Ejemplo 1, imprimiendo `"Calidad OK"` solo si todas pasan.
+
+<div slot="solucion">
+
+```python
+import pandas as pd
+
+df = pd.read_csv("public/datos/ml/censo-aguascalientes-2020.csv", dtype={"clave": str})
+assert len(df) == 11, "Se esperaban 11 municipios"
+assert df["clave"].notna().all() and df["clave"].is_unique, "Claves inválidas o duplicadas"
+assert (df["poblacion"] > 0).all() and (df["viviendas_habitadas"] > 0).all(), "Valores no positivos"
+assert int(df["poblacion"].sum()) == 1425607, "Total estatal descuadrado"
+print("Calidad OK")
+```
+
+Integrar este tipo de chequeo en el pipeline detiene automáticamente datos corruptos antes de llegar al tablero.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada con datos chicos (20 minutos)
+
+1. Ejecuta `validar_calidad_inegi.py` sobre `public/datos/ml/censo-aguascalientes-2020.csv` y verifica que imprima `"Calidad OK"`.
+2. Crea un archivo `linaje-ejemplo.md` documentando para ese CSV: fuente oficial (INEGI), fecha de descarga, diccionario de 4 columnas y las 4 reglas de calidad que valida tu script.
+3. **Cómo comprobar tu resultado:** prueba cambiar temporalmente el valor esperado de `1425607` por `1425600` para confirmar que tu prueba realmente falla cuando los datos no cuadran, y luego restaura `1425607`.
+
+## Cierre de FO20
+
+Completaste todo el bloque 3 (técnico y de negocio): desde la nube, estructuras de datos, compiladores y desarrollo móvil hasta emprendimiento, comercio electrónico social y big data con gobierno ético. En el bloque 4 elevarás el nivel hacia criptografía, desarrollo backend robusto, infraestructura de redes y ética/marco legal digital.
+
 ## Video de apoyo
 
 <Video youtube="E91bGT9BjYk" inicio="0:00" fin="4:00"
@@ -65,6 +176,21 @@ Un tablero bonito con datos desactualizados, columnas sin definición o nombres 
 <Pregunta opciones={["Comprobar conteos, claves y totales esperados antes de publicar","Omitir pruebas si el archivo abrió sin error","Redondear todos los números a cero"]} correcta={0}
           explicacion={["Las pruebas de conciliación detectan filas perdidas o tipos corruptos a tiempo.","Un archivo puede abrir sin error y tener datos incompletos o desplazados.","Alterar cifras destruye la integridad del análisis." ]}>
   ¿Qué control de calidad conviene automatizar antes de actualizar un tablero?
+</Pregunta>
+
+<Pregunta opciones={["Porque el eje Y truncado solo afecta a tablas de texto y no a gráficos de barras","Porque iniciar el eje Y en cero impide mostrar diferencias porcentuales en etiquetas","Porque truncar el eje Y en un gráfico de barras exagera visualmente diferencias mínimas"]} correcta={2}
+          explicacion={["Los gráficos de barras codifican magnitud mediante longitud; cortar el eje distorsiona esa proporción.","Siempre puedes iniciar en cero y anotar la variación porcentual exacta encima de cada barra.","Correcto: una diferencia de 2 % puede verse como 300 % si el eje Y no parte de cero." ]}>
+  ¿Por qué se considera engañoso iniciar el eje vertical por encima de cero en un gráfico de barras?
+</Pregunta>
+
+<Pregunta opciones={["Usar datos sintéticos o ficticios generados para pruebas en lugar de exportar clientes reales","Copiar la tabla de producción completa con teléfonos y correos al repositorio de desarrollo","Quitar únicamente la columna de nombre y publicar el archivo en internet"]} correcta={0}
+          explicacion={["Correcto: trabajar con datos ficticios elimina el riesgo de filtrar información personal en desarrollo.","Copiar datos reales de clientes a repositorios o laptops personales viola la privacidad.","Quitar solo el nombre no evita la reidentificación por cuasi-identificadores." ]}>
+  ¿Qué práctica protege la privacidad de los clientes cuando necesitas datos para probar un pipeline de análisis?
+</Pregunta>
+
+<Pregunta opciones={["Que el archivo tenga exactamente k columnas numéricas en formato CSV","Que todos los datos se borren automáticamente después de k días de creados","Que cada combinación de cuasi-identificadores corresponda al menos a k personas distintas"]} correcta={2}
+          explicacion={["k-anonimato se refiere a indistinguibilidad de individuos, no al número de columnas.","La retención temporal es otra buena práctica, distinta de k-anonimato.","Correcto: exigir k personas por grupo evita aislar registros únicos (k = 1) fácilmente reidentificables." ]}>
+  ¿Qué busca garantizar la técnica de **k-anonimato** antes de compartir un conjunto de datos?
 </Pregunta>
 
 ## Tarjetas de repaso

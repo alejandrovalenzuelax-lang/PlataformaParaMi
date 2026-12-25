@@ -2,7 +2,7 @@
 titulo: "Validación: MVP, experimentos y entrevistas"
 materia: FA07
 orden: 3
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -45,6 +45,109 @@ Antes de salir a probar, escribe tu experimento en tres líneas:
 2. **Acción:** visitar 10 negocios en una zona definida con una maqueta funcional cargada en el teléfono.
 3. **Decisión:** si menos de 2 muestran interés real, ajustar la oferta, el segmento o el canal antes de construir más.
 
+## Conexión con la unidad anterior y cuándo NO construir código todavía
+
+En la **unidad 2** identificaste la hipótesis más riesgosa de **«Sitios Locales Ejemplo A»**: confirmar si los dueños locales realmente aceptan una demo y pagan `3,500 MXN`. Antes de construir un generador automático de sitios, validas esa hipótesis con un **MVP de conserje** (haciendo la entrega manualmente con una plantilla limpia).
+
+**Cuándo NO usar un MVP «a medias»:** en productos que manejan seguridad física, salud o dinero real de terceros; mínimo significa *alcance reducido*, jamás *inseguro o roto*.
+
+## Ejemplo 1 · Experimento real de validación en 10 negocios locales
+
+- **Hipótesis:** al menos `3` de `10` negocios visitados aceptarán una demo de 5 minutos (`30 %`) y al menos `1` pagará `50 %` de anticipo (`1,750 MXN`) de nuestro paquete de `3,500 MXN`.
+- **Ejecución:** visitas `10` negocios con una plantilla cargada en tu celular para «Fonda Ejemplo A».
+- **Resultado hipotético observado:** `4` aceptan ver la demo (`40 %`), `2` piden cotización formal y `1` entrega anticipo de `1,750 MXN` con fecha de entrega a 7 días.
+- **Conclusión:** la hipótesis se valida sin haber construido panel administrativo ni sistema de pagos complejo.
+
+## Ejemplo 2 · Guion de 4 preguntas basadas en hechos pasados (*The Mom Test*)
+
+1. *«La semana pasada, ¿cuántos clientes nuevos te preguntaron por WhatsApp o teléfono dónde queda tu local o a qué hora cierras?»*
+2. *«¿Cómo compartes hoy tu lista de precios o menú cuando alguien te lo pide?»*
+3. *«En los últimos 6 meses, ¿cuánto gastaste en volantes, lonas o publicidad local y qué resultado te dio?»*
+4. *«Si te enseño en mi teléfono un ejemplo de cómo se vería tu negocio con mapa y horarios, ¿qué le quitarías o cambiarías?»*
+
+Nota que ninguna pregunta pide opinión amable sobre tu idea ni pregunta «¿me comprarías?».
+
+## Errores comunes al validar un MVP
+
+- **Mostrar la demo y ponerse a defenderla cuando el cliente duda:** si el dueño dice «no veo el botón de llamar», agradécele y corrígelo, no le expliques por qué tú creías que sí se veía.
+- **Aceptar «luego te marco» como validación:** el único compromiso real es tiempo agendado concreto, entrega de fotos/menú para armar la página o anticipo pagado.
+- **Entrevistar solo a 2 personas y concluir que todo está validado:** dos casos pueden ser pura coincidencia; busca patrones repetidos en al menos `10` a `15` conversaciones del mismo segmento.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Corregir preguntas con sesgo de cortesía"
+  pista="Cambia el verbo de futuro hipotético ('¿usarías?') a pasado concreto ('¿cuándo fue la última vez que...?')."
+>
+  Reescribe estas dos preguntas sesgadas en preguntas sobre hechos pasados:
+  1. «¿Te gustaría tener un sitio web súper rápido para tu estética?»
+  2. «¿Pagarías 3,500 pesos por una página con tu mapa?»
+
+<div slot="solucion">
+
+1. «La última vez que una clienta nueva encontró tu estética, ¿cómo supo tu dirección y horarios?»
+2. «¿Cuánto has invertido en los últimos seis meses en atraer clientas nuevas (tarjetas, anuncios, rótulos) y qué te funcionó mejor?»
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Definir qué entra y qué queda fuera del MVP"
+  pista="Conserva solo lo indispensable para que el cliente local resuelva su dolor en 7 días."
+>
+  Para «Sitios Locales Ejemplo A», clasifica estas 6 funciones en **Entra en el MVP (semana 1)** o **Después de validar (v2)**:
+  (a) Horario y botón directo de llamada, (b) Mapa con enlace a ruta, (c) Blog semanal con editor propio, (d) Lista de servicios y precios orientativos, (e) Sistema de puntos de lealtad con app móvil, (f) Formulario de contacto simple.
+
+<div slot="solucion">
+
+- **Entra en el MVP:** **(a)** horario/llamada, **(b)** mapa, **(d)** servicios/precios y **(f)** contacto simple.
+- **Después de validar (v2):** **(c)** blog con editor propio y **(e)** app de puntos de lealtad (complejidad innecesaria antes de comprobar demanda).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Interpretar resultados de un experimento con criterio previo"
+  pista="Compara el resultado obtenido contra el umbral acordado antes de salir, y detecta en qué paso se frenó el embudo."
+>
+  Saliste a visitar `15` negocios locales: `6` aceptaron ver tu demo (`40 %`), pero `0` aceptaron pagar `3,500 MXN` en una sola exhibición porque dijeron que era mucho desembolso de golpe. ¿Falló el problema o falló la estructura de cobro? Propón un ajuste de experimento.
+
+<div slot="solucion">
+
+1. **Diagnóstico:** el interés (`40 %` de demos) muestra que el problema existe, pero la barrera está en el pago completo por adelantado.
+2. **Siguiente experimento:** probar `50 %` de anticipo (`1,750 MXN`) y `50 %` contra entrega aprobada en 7 días sobre otros `10` negocios, midiendo cuántos cierran.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una prueba de conserje (Wizard of Oz / Concierge MVP)"
+  pista="Explica cómo entregar el valor manualmente al primer cliente antes de programar automatizaciones."
+>
+  Antes de programar un panel de autogestión donde los negocios puedan editar su menú en línea, ¿cómo validarías en 1 semana si realmente actualizan su menú cada semana?
+
+<div slot="solucion">
+
+1. **MVP de conserje:** entrega el sitio estático y ofrece a los primeros `5` clientes: *«Cuando cambie un precio o platillo, mándame un mensaje y lo actualizo en menos de 24 horas durante el primer mes»*.
+2. **Aprendizaje:** registra cuántas veces piden cambios realmente. Si en un mes solo piden `1` cambio, construir un panel complejo habría sido desperdicio; si piden `3` cambios por semana, entonces sí se justifica programarlo.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Redacta un guion de `5` preguntas abiertas sobre hechos pasados para validar «Sitios Locales Ejemplo A» (o tu proyecto de FA07) y haz una simulación cronometrada de 5 minutos con un compañero cuidando hablar menos del `30 %` del tiempo.
+2. Define tu experimento en el formato *Hipótesis → Acción → Umbral de decisión*.
+3. **Cómo comprobar tu resultado:** revisa cada una de tus 5 preguntas y verifica que ninguna contenga las palabras «¿te gustaría?», «¿usarías?» ni «¿pagarías?».
+
+## Conexión con la siguiente lección
+
+Ya validaste que el problema duele y que tu MVP entrega valor real. En la **unidad 4 (Plan de lanzamiento y primeros usuarios)** diseñarás tu página de aterrizaje enfocada en una sola acción y medirás el embudo completo de `40` visitas → `12` demos → `5` clientes.
+
 ## Video de apoyo
 
 <Video youtube="1hHMwLxN6EM" inicio="0:00" fin="10:00"
@@ -73,6 +176,21 @@ Antes de salir a probar, escribe tu experimento en tres líneas:
 <Pregunta opciones={["Un amigo dice que la idea está padre","Un cliente firma un compromiso o paga un anticipo por la entrega","El proyecto recibe muchos clics de prueba propios"]} correcta={1}
           explicacion={["Los elogios sin compromiso no predicen compras reales.","Un anticipo o compromiso concreto confirma disposición real de pago.","El tráfico propio no representa demanda del mercado."]}>
   ¿Cuál es la evidencia más sólida de validación comercial?
+</Pregunta>
+
+<Pregunta opciones={["Programar un panel de autogestión completo antes de hablar con el primer negocio","Preguntar por encuesta en línea si a la gente le gustaría editar su menú algún día","Entregar el servicio de forma manual al principio para medir la demanda real antes de automatizar"]} correcta={2}
+          explicacion={["Programar todo antes de validar arriesga meses de código innecesario.","Las encuestas hipotéticas sufren sesgo de cortesía y no miden uso real.","Correcto: un MVP de conserje prueba el comportamiento real del cliente con mínima inversión técnica." ]}>
+  ¿En qué consiste un **MVP de conserje** (*concierge MVP*)?
+</Pregunta>
+
+<Pregunta opciones={["Explicar con detalle técnico por qué tu solución es mejor que lo que hace hoy","Hablar el 80 % de la reunión para convencer al cliente de que necesita tu producto","Escuchar hechos concretos sobre cómo resuelve hoy el problema y anotar objeciones"]} correcta={2}
+          explicacion={["Discutir o defender tu idea pone a la defensiva al entrevistado y oculta la verdad.","Hablar demasiado convierte la entrevista de descubrimiento en un discurso de venta.","Correcto: escuchar más del 70 % del tiempo revela el dolor real y las barreras de adopción." ]}>
+  Durante una entrevista de validación con un dueño de negocio, ¿qué actitud produce información más útil?
+</Pregunta>
+
+<Pregunta opciones={["Conservar solo lo indispensable para entregar la promesa principal y postergar funciones secundarias","Recortar las pruebas de calidad y publicar un sitio roto que no carga en celular","Eliminar la fecha de entrega y el precio para evitar compromisos"]} correcta={0}
+          explicacion={["Correcto: un MVP acota el alcance sin sacrificar la calidad ni la utilidad de la promesa central.","Publicar algo roto destruye la confianza y no valida el valor real.","Ocultar precio y plazo impide comprobar si el cliente realmente pagaría." ]}>
+  ¿Qué criterio separa correctamente qué entra en el MVP de «Sitios Locales Ejemplo A» y qué queda para la versión 2?
 </Pregunta>
 
 ## Tarjetas de repaso
