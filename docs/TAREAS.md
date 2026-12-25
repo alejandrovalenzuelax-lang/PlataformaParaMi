@@ -320,7 +320,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
   - `FP31` (Frameworks de programación web): en revisión (gemini)
   - `FP32` (Modelado y simulación de bases de datos): en revisión (gemini)
   - `FP28` (Seguridad informática e ingeniería social): en revisión (gemini)
-  - `FP29` (Administración de proyectos de software): pendiente
+  - `FP29` (Administración de proyectos de software): en revisión (gemini)
   - `FA06` (Testing): pendiente
 - **Hecho cuando:** cada lección de `ruta/fundamentos` y de las 6 materias del bloque 2 cuenta con explicación completa, al menos 2 ejemplos resueltos paso a paso, 4 a 6 `<Ejercicio>` con `slot="solucion"` estructurado cuando hay varios pasos o código, 6 a 8 `<Pregunta>` con `correcta` bien distribuida y opciones de largo parecido, práctica comprobable de 20 a 40 min, `duracion_min` realista, 1 o 2 videos comprobados con oEmbed donde falten, soluciones verificadas ejecutando código/cálculos y conservación intacta de `id`, rutas, preguntas y párrafos existentes.
 

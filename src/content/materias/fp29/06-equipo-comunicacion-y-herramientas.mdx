@@ -2,7 +2,7 @@
 titulo: "Equipo, comunicación y herramientas"
 materia: FP29
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -29,6 +29,111 @@ Para proteger el tiempo de concentración técnica:
 ## GitHub Projects y trazabilidad
 
 En equipos de software, mantener el tablero pegado al código (GitHub Issues + GitHub Projects + PRs) evita duplicar capturas en herramientas desconectadas: cada PR enlaza a su Issue o tarea, muestra su estado de CI y deja historial automático de qué se entregó y por qué.
+
+## Canales de comunicación y Ley de Brooks
+
+A medida que un equipo crece, la coordinación no crece de forma lineal, sino **cuadrática**. El número de canales posibles de comunicación entre `n` personas es:
+
+`Canales = n × (n - 1) / 2`
+
+- Con `n = 4` personas: `4 × 3 / 2 = 6` canales (fácil coordinarse).
+- Con `n = 10` personas: `10 × 9 / 2 = 45` canales (`7.5×` más rutas de malentendidos).
+
+Por eso la **Ley de Brooks** advierte que *«añadir más personas a un proyecto de software atrasado lo atrasa todavía más»*: los nuevos integrantes consumen tiempo de los veteranos para ponerse al día y disparan los canales de comunicación.
+
+Errores frecuentes al coordinar equipos técnicos:
+
+- **Asignar dos personas como `A` (Accountable) en RACI:** cuando «ambos deciden», nadie se hace responsable final y los conflictos se estancan.
+- **Tomar decisiones de arquitectura en chat efímero sin ADR:** tres meses después nadie recuerda por qué se eligió Astro + Prism en vez de Shiki, y alguien revierte la decisión rompiendo la CSP.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Crecimiento cuadrático de canales de comunicación
+
+Un equipo de `5` personas duplica su tamaño a `10` personas a dos semanas de la entrega:
+
+1. **Antes (`n = 5`):** `5 × 4 / 2 = 10` canales.
+2. **Después (`n = 10`):** `10 × 9 / 2 = 45` canales (**`35` canales nuevos**, un aumento de `4.5×` en coordinación).
+3. **Lección práctica:** en vez de meter cinco personas a último minuto, conviene recortar alcance de baja prioridad (`Could`) o extender la fecha con transparencia.
+
+### Ejemplo 2: Matriz RACI para el lanzamiento de una nueva lección en PlataformaParaMi
+
+| Actividad | Autor (Gemini) | Revisor técnico (Claude) | Dueño del producto (Howard) |
+|---|---|---|---|
+| Redactar lección y pruebas | **R** | C | I |
+| Revisar código, CI y calidad | C | **R** | I |
+| Aprobar publicación a `main` | I | C | **A** |
+
+Cada fila tiene **exactamente una `A`** (aprobador final) y al menos una **`R`** (quien ejecuta).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular canales de comunicación al crecer un equipo"
+  pista="Usa la fórmula n(n - 1) / 2."
+>
+  Un equipo pasa de `6` personas a `12` personas. ¿Cuántos canales de comunicación tenía antes, cuántos tiene después y cuántos canales nuevos se agregaron?
+<div slot="solucion">
+
+- Con `6` personas: `6 × 5 / 2 = 15` canales.
+- Con `12` personas: `12 × 11 / 2 = 66` canales.
+- **Canales nuevos:** `66 - 15 = 51` canales adicionales (más de `4×` la complejidad de coordinación).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una matriz RACI defectuosa"
+  pista="Cada fila debe tener exactamente una A (Accountable) y al menos una R (Responsible)."
+>
+  Detecta los dos errores en esta matriz RACI:
+  - Fila 1 (Desplegar a producción): `Ana = A`, `Luis = A`, `Sofía = I`.
+  - Fila 2 (Actualizar documentación): `Ana = C`, `Luis = I`, `Sofía = A`.
+<div slot="solucion">
+
+1. **Fila 1 tiene dos `A` (`Ana` y `Luis`) y ninguna `R`:** hay ambigüedad sobre quién aprueba y nadie asignado a ejecutar el despliegue.
+2. **Fila 2 no tiene ninguna `R`:** nadie es responsable de redactar la documentación aunque `Sofía` la apruebe.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Redactar un mini-ADR (Architecture Decision Record)"
+  pista="Un ADR útil tiene 4 bloques cortos: Contexto, Decisión, Consecuencias y Alternativas descartadas."
+>
+  Redacta un ADR de 4 puntos documentando la decisión: *«Usar SQLite local en desarrollo y PostgreSQL en producción con consultas SQL estándar parametrizadas»*.
+<div slot="solucion">
+
+- **Contexto:** el equipo necesita un entorno local sin configuración pesada, pero producción requiere concurrencia multiusuario y MVCC.
+- **Decisión:** usar SQLite en pruebas locales y PostgreSQL en producción restringiendo las consultas a SQL estándar parametrizado.
+- **Alternativas descartadas:** instalar PostgreSQL manual en cada equipo de pruebas lentificaba el arranque.
+- **Consecuencias:** arranque local en segundos; requiere mantener pruebas de integración contra PostgreSQL en CI para detectar diferencias de dialecto.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Aplicar la Ley de Brooks ante un atraso a dos semanas del cierre"
+  pista="Piensa en el costo de onboarding + aumento de canales de comunicación frente a priorizar alcance MoSCoW."
+>
+  Tu equipo de `3` desarrolladores va `1` semana atrasado a `2` semanas de lanzar. Un gerente sugiere sumar `4` desarrolladores nuevos mañana mismo para terminar a tiempo. Argumenta usando la **Ley de Brooks** y canales de comunicación por qué es contraproducente y propón una alternativa sana.
+<div slot="solucion">
+
+- Sumar `4` personas pasa los canales de `3` (`3×2/2`) a `21` (`7×6/2`, `7×` más coordinación) y los 3 veteranos perderían varios días explicando el repositorio, retrasando aún más la entrega (**Ley de Brooks**).
+- **Alternativa sana:** recortar historias `Could` a Fase 2 con acuerdo del cliente, reducir el WIP para terminar lo crítico (`Must`) y automatizar pruebas para evitar retrabajo.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `docs/EQUIPO.md` y `docs/ARQUITECTURA.md` §9 (decisiones) en este repositorio.
+2. Construye una pequeña matriz RACI de 3 filas basada en cómo colaboran los roles descritos en `docs/EQUIPO.md`, verificando que cada fila tenga exactamente una `A` y al menos una `R`.
+3. **Criterio de comprobación:** tu tabla RACI cumple ambas reglas de validez y puedes explicar cómo un ADR escrito evita repetir debates técnicos.
 
 <Video youtube="9TycLR0TqFA" inicio="0:00" fin="5:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
 
@@ -80,6 +185,70 @@ En equipos de software, mantener el tablero pegado al código (GitHub Issues + G
   ]}
 >
   ¿Qué ventaja ofrece gestionar tareas en GitHub Projects junto al repositorio de código?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '12 canales en total, porque cada persona solo necesita hablar con una pareja asignada.',
+    '66 canales en total, usando la fórmula n(n - 1) / 2 = 12 × 11 / 2.',
+    '144 canales en total, multiplicando el número de personas por sí mismo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En un equipo colaborativo, cualquier par de integrantes puede necesitar coordinarse.',
+    'Correcto: 12 × 11 / 2 = 66 canales posibles (frente a 15 con 6 personas).',
+    'n² contaría cada par dos veces y también a cada persona consigo misma.',
+  ]}
+>
+  ¿Cuántos canales de comunicación posibles existen en un equipo de `12` personas según la fórmula `n(n - 1) / 2`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que duplicar el equipo siempre reduce exactamente a la mitad el tiempo restante de un proyecto.',
+    'Que ningún proyecto de software puede tener más de cinco desarrolladores en ninguna circunstancia.',
+    'Que añadir personas a un proyecto atrasado suele atrasarlo más por el costo de incorporación y coordinación.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El desarrollo de software no es divisible sin fricción como cavar una zanja; requiere comunicación intensa.',
+    'Existen proyectos grandes bien divididos en equipos pequeños autónomos; la ley trata sobre añadir gente tarde a un proyecto atrasado.',
+    'Correcto: el tiempo de onboarding y el salto cuadrático de canales frenan a los veteranos en el corto plazo.',
+  ]}
+>
+  ¿Qué advierte la **Ley de Brooks** en administración de proyectos de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Registrar por escrito el contexto, la decisión técnica tomada y sus consecuencias para preservar la memoria del equipo.',
+    'Reemplazar el archivo package.json para instalar librerías sin conexión a internet.',
+    'Medir el número de horas que cada persona pasa conectada al chat del equipo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un ADR (Architecture Decision Record) evita que meses después se repitan discusiones o se rompan decisiones clave.',
+    'Un ADR es documentación de arquitectura, no un gestor de paquetes.',
+    'No mide presencia en chat; documenta decisiones técnicas duraderas.',
+  ]}
+>
+  ¿Para qué sirve escribir un **ADR (*Architecture Decision Record*)** como la sección de decisiones en `docs/ARQUITECTURA.md`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'No tiene ningún defecto porque tener dos aprobadores duplica la velocidad de decisión.',
+    'Es válida siempre que las tres personas tengan el mismo salario.',
+    'Incumple las dos reglas básicas: tiene dos aprobadores (A) en conflicto y ninguna persona responsable de ejecutar (R).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Dos aprobadores (A) generan bloqueos y difusión de responsabilidad.',
+    'La validez de RACI depende de roles claros, no de salarios.',
+    'Correcto: toda fila de RACI necesita exactamente una A y al menos una R.',
+  ]}
+>
+  En una matriz RACI, la fila «Desplegar a producción» marca `Ana = A`, `Luis = A` y `Sofía = I`. ¿Qué error tiene?
 </Pregunta>
 
 ## Tarjetas para repasar
