@@ -2,7 +2,7 @@
 titulo: "Figuras para emprender y obligaciones fiscales básicas en México"
 materia: FO21
 orden: 4
-duracion_min: 18
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -10,6 +10,9 @@ objetivos:
   - "Reconocer obligaciones fiscales básicas en México (RFC, e.firma, CFDI, declaraciones periódicas)."
   - "Identificar cuándo conviene consultar a un contador público titulado antes de facturar o sumar socios."
 fuentes:
+  - titulo: "Ley General de Sociedades Mercantiles (última reforma DOF 26/12/2025)"
+    autor: "Cámara de Diputados"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf"
   - titulo: "Servicio de Administración Tributaria (SAT)"
     autor: "Gobierno de México"
     url: "https://www.gob.mx/sat"
@@ -19,7 +22,20 @@ fuentes:
 
 ## Facturar bien abre las puertas a clientes formales
 
+En la lección anterior definimos cómo estructurar contratos, hitos de pago y entregas. Para cobrar esos proyectos a negocios formales en México necesitas dar el siguiente paso: **entender las figuras para operar legalmente y tus obligaciones fiscales básicas** (sociedades mercantiles reguladas por la **Ley General de Sociedades Mercantiles — LGSM**, última reforma **DOF 26/12/2025**, y cumplimiento ante el **SAT**). En la quinta y última unidad cerraremos el bloque legal con datos personales (LFPDPPP 2025) y comercio electrónico.
+
 Muchos negocios locales y empresas medianas solo pueden contratarte si emites factura electrónica (**CFDI**). Empezar ordenado desde tu primer proyecto evita multas y te permite separar tus finanzas personales de las de tu negocio.
+
+### Por qué elegir la figura adecuada a tu etapa y cuándo NO constituir sociedad todavía
+
+- **Por qué importa:** constituir una sociedad mercantil implica contabilidad más compleja, actas de asamblea, declaraciones de persona moral y costos fijos mensuales de contador. Cuando estás validando tus primeros clientes como desarrollador independiente, empezar como **Persona Física** formalmente registrada ante el SAT reduce fricción y costos fijos.
+- **Cuándo SÍ evaluar una sociedad (S.A.S., S.A. de C.V. o S. de R.L. de C.V.):** cuando incorporas socios reales con porcentajes de participación, recibes inversión externa, firmas contratos corporativos que exigen persona moral o necesitas separar claramente el patrimonio personal del riesgo empresarial (siempre validando con abogado y contador público titulado).
+
+### Errores comunes al iniciar fiscalmente en México
+
+1. **Gastar el IVA cobrado como si fuera ganancia propia:** si facturas `$10,000 MXN + 16 % IVA = $11,600 MXN`, esos `$1,600 MXN` de IVA no son ingreso tuyo; se apartan para enterarlos al SAT tras el cálculo con tu contador.
+2. **No revisar el Buzón Tributario ni mantener actualizada la e.firma:** dejar vencer tu e.firma o ignorar notificaciones del SAT puede bloquear la emisión de facturas o generar multas evitables.
+3. **Constituir una sociedad "con un amigo al 50/50" sin acuerdos claros:** sin reglas escritas sobre aportaciones, trabajo, salida de socios y propiedad del código, un empate 50/50 puede paralizar la empresa.
 
 ## Opciones comunes al comenzar en México
 
@@ -33,6 +49,91 @@ Muchos negocios locales y empresas medianas solo pueden contratarte si emites fa
 - Cuenta bancaria separada para ingresos y gastos del negocio.
 - Emisión de **CFDI** por cada cobro y control de gastos deducibles.
 - Declaraciones mensuales y anual en tiempo con apoyo de un contador.
+
+### Ejemplo resuelto 1: Separar flujo de efectivo e impuestos al cobrar un proyecto (nivel básico)
+
+**Situación:** Un desarrollador independiente ficticio factura un proyecto web por `$15,000 MXN` de honorarios más IVA del 16 % (tasa general en México, ejemplo ilustrativo sin considerar retenciones específicas que dependen del régimen y tipo de cliente).
+
+**Desglose paso a paso:**
+1. **Subtotal (honorarios):** `$15,000 MXN`.
+2. **IVA (16 %):** `$15,000 × 0.16 = $2,400 MXN`.
+3. **Total recibido en cuenta bancaria del negocio:** `$15,000 + $2,400 = $17,400 MXN`.
+4. **Disciplina financiera:** apartar de inmediato los `$2,400 MXN` de IVA (más la provisión de ISR que indique tu contador según tu régimen vigente) antes de decidir cuánto puedes retirar para gastos personales.
+
+### Ejemplo resuelto 2: Comparar Persona Física frente a S.A. de C.V. en dos escenarios (nivel intermedio)
+
+- **Escenario A:** Sofía (ficticia) trabaja sola creando sitios web para comercios locales y espera facturar 2 proyectos al mes durante su primer año. **Decisión típica:** iniciar como **Persona Física** ante el SAT con asesoría de contador, evitando gastos notariales y administrativos innecesarios.
+- **Escenario B:** Tres socios ficticios (diseño, ingeniería y ventas) lanzan una plataforma SaaS B2B y un inversionista ángel quiere aportar capital a cambio de participación accionaria. **Decisión típica:** evaluar con abogado y contador una **S.A. de C.V.** (o **S.A.P.I.** si aplica inversión) conforme a la LGSM, con estatutos y pacto de socios claros.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Identificar documentos básicos para facturar en México"
+  nivel="basico"
+  pista="Piensa en los tres elementos indispensables ante el SAT para identificarte, firmar digitalmente y emitir comprobantes."
+>
+  Explica brevemente qué función cumple cada uno: (a) RFC, (b) e.firma y (c) CFDI.
+  <div slot="solucion">
+
+- **(a) RFC (Registro Federal de Contribuyentes):** clave única que te identifica como contribuyente ante el SAT.
+- **(b) e.firma:** firma electrónica avanzada emitida por el SAT para autenticarte en trámites, sellar documentos y generar certificados de sello digital.
+- **(c) CFDI (Comprobante Fiscal Digital por Internet):** factura electrónica oficial que respalda cada ingreso o gasto.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Calcular subtotal, IVA y provisión de flujo"
+  nivel="intermedio"
+  pista="Calcula el 16 % sobre el subtotal y recuerda que el IVA trasladado se aparta, no es utilidad neta."
+>
+  Facturas un servicio de mantenimiento web ficticio con subtotal de `$8,500 MXN` más 16 % de IVA (caso ilustrativo sin retenciones). Calcula: (1) monto de IVA, (2) total cobrado al cliente y (3) cuánto queda disponible antes de gastos e ISR si apartas íntegro el IVA.
+  <div slot="solucion">
+
+1. **IVA (16 %):** `$8,500 × 0.16 = $1,360 MXN`.
+2. **Total cobrado:** `$8,500 + $1,360 = $9,860 MXN`.
+3. **Disponible antes de gastos e ISR:** `$8,500 MXN` (los `$1,360 MXN` de IVA se reservan para la declaración mensual conforme a las indicaciones de tu contador).
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Evaluar cuándo migrar de Persona Física a Sociedad Mercantil"
+  nivel="intermedio"
+  pista="Considera socios, inversión externa, responsabilidad patrimonial y exigencias de clientes corporativos."
+>
+  Menciona tres señales concretas que indican que un proyecto tecnológico que inició como Persona Física debería consultar a un abogado y a un contador sobre migrar a una sociedad mercantil bajo la LGSM.
+  <div slot="solucion">
+
+1. **Incorporación de socios o inversionistas:** se necesita repartir participación accionaria y reglas formales de gobierno corporativo.
+2. **Exigencia de clientes empresariales o licitaciones:** algunos contratos grandes requieren contratar con una persona moral constituida.
+3. **Crecimiento de riesgo operativo y equipo:** contratar personal, adquirir activos relevantes o superar los topes del régimen simplificado de persona física.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diseñar una rutina mensual de orden administrativo"
+  nivel="reto"
+  pista="Combina cuenta bancaria separada, respaldo de CFDI, revisión del Buzón Tributario y calendario con contador."
+>
+  Crea una lista de verificación mensual de 4 pasos para que un desarrollador independiente en México mantenga sus finanzas y cumplimiento fiscal ordenados sin dejarlo para último momento.
+  <div slot="solucion">
+
+1. **Conciliar ingresos y emitir CFDI en tiempo:** verificar que cada depósito en la cuenta del negocio tenga su factura emitida y registrada.
+2. **Recopilar CFDI de gastos estrictamente indispensables:** pedir factura con tus datos fiscales correctos por hosting, dominio, software y equipo necesario para tu actividad (validando deducibilidad con tu contador).
+3. **Revisar Buzón Tributario y vigencia de e.firma/CSD:** comprobar al menos una vez al mes que no existan avisos pendientes ni certificados próximos a vencer.
+4. **Enviar información al contador y apartar impuestos:** entregar estados de cuenta y comprobantes antes de la fecha límite mensual y mantener el fondo apartado para declaraciones.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Hoja de control financiero-fiscal para un negocio ficticio
+
+1. Crea una hoja de cálculo o archivo `control-mensual-ejemplo.md` para un mes ficticio de tu servicio de desarrollo web con 3 cobros (por ejemplo, `$12,000`, `$8,000` y `$5,000 MXN` de subtotal) y 3 gastos operativos (hosting `$400`, dominio `$350`, contador `$1,200 MXN`).
+2. Calcula para cada cobro el IVA (16 %), el total depositado y el total mensual de subtotales frente a IVA apartado.
+3. Agrega una sección de **Preguntas para mi primera consulta con un contador público titulado** (al menos 5 preguntas: régimen aplicable según tus ingresos y actividades, retenciones al facturar a personas morales, gastos deducibles, obligaciones mensuales/anuales y fechas límite).
+4. **Cómo comprobar tu resultado:** verifica que la suma de subtotales coincida (`$25,000 MXN`), que el IVA del 16 % sea exacto (`$4,000 MXN`) y que no confundas el total depositado (`$29,000 MXN`) con tu utilidad real. Recuerda: este ejercicio es educativo y no sustituye asesoría fiscal profesional.
 
 ## Practica lo aprendido
 
@@ -98,6 +199,54 @@ Muchos negocios locales y empresas medianas solo pueden contratarte si emites fa
   ]}
 >
   ¿Cuál es la práctica más segura ante dudas sobre impuestos, regímenes o deducciones en México?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Considerar los $1,600 de IVA como ganancia neta adicional para gastar de inmediato",
+    "Omitir el desglose del IVA en la factura para cobrar menos al cliente",
+    "Apartar el IVA trasladado en tu control financiero porque corresponde enterarlo al SAT conforme al cálculo con tu contador",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Gastar el IVA cobrado genera problemas graves de liquidez al presentar la declaración mensual.",
+    "Los impuestos aplicables se determinan conforme a la ley fiscal, no a discreción del emisor.",
+    "Correcto: separar el IVA cobrado desde el primer día evita descuadres en las declaraciones mensuales.",
+  ]}
+>
+  Cobras un proyecto web con subtotal de `$10,000 MXN` más `$1,600 MXN` de IVA (16 %). ¿Cómo debes tratar esos `$1,600 MXN` en tu administración?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un tipo de certificado de seguridad SSL para servidores web",
+    "Un régimen exclusivo para empleados que no pueden facturar proyectos",
+    "Una sociedad mercantil prevista en la LGSM que puede constituirse en línea con menos trámites iniciales, sujeta a topes y reglas específicas",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Los certificados SSL/TLS son técnicos de red y no tienen relación con la S.A.S.",
+    "La S.A.S. es una persona moral (sociedad mercantil), no un régimen de salarios.",
+    "Correcto: la Sociedad por Acciones Simplificada está regulada por la LGSM y facilita el arranque societario bajo límites legales específicos.",
+  ]}
+>
+  ¿Qué es una S.A.S. (Sociedad por Acciones Simplificada) en México?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que ya no es necesario emitir CFDI porque se trata de una sociedad",
+    "Que la incorporación de socios o inversión externa exige reglas claras de participación y gobierno societario bajo la LGSM",
+    "Que el trámite ante fedatario público sustituye el registro ante el SAT",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Las personas morales tienen obligaciones estrictas de facturación CFDI y contabilidad.",
+    "Correcto: sumar socios o capital externo es una de las razones principales para constituir una sociedad con estatutos formales.",
+    "Toda sociedad mercantil también debe inscribirse en el RFC y cumplir obligaciones ante el SAT.",
+  ]}
+>
+  ¿Cuál es una razón legítima para evaluar la constitución de una S.A. de C.V. o S. de R.L. de C.V. con abogado y contador?
 </Pregunta>
 
 <Tarjetas items={[

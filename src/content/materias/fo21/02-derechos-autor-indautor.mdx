@@ -2,7 +2,7 @@
 titulo: "Derechos de autor y registro de software ante INDAUTOR"
 materia: FO21
 orden: 2
-duracion_min: 18
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -10,7 +10,7 @@ objetivos:
   - "Diferenciar derechos morales de derechos patrimoniales y su impacto al programar para un cliente."
   - "Describir para qué sirve el registro de obra ante INDAUTOR como medio de prueba."
 fuentes:
-  - titulo: "Ley Federal del Derecho de Autor (texto vigente)"
+  - titulo: "Ley Federal del Derecho de Autor (última reforma DOF 18/12/2026)"
     autor: "Cámara de Diputados"
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
 ---
@@ -19,14 +19,119 @@ fuentes:
 
 ## Tu código es una obra protegida desde que se fija
 
+En la lección anterior vimos cómo el IMPI protege signos distintivos (marcas) e invenciones industriales bajo la LFPPI. Ahora damos el paso hacia el activo central de cualquier desarrollador: **el código fuente y la documentación**, regulados en México por la **Ley Federal del Derecho de Autor (LFDA)** (última reforma publicada en el **DOF el 18/12/2026**). Comprender qué derechos nacen al programar y cómo se transmiten o licencian prepara directamente el terreno para redactar contratos de servicios en la siguiente lección.
+
 En México, los **programas de computación** están protegidos bajo la Ley Federal del Derecho de Autor en los mismos términos que las obras literarias (se protege la expresión concreta del código, no la idea general abstracta).
 
 - **Derechos morales:** reconocen la autoría de quien creó la obra; en México son inalienables e irrenunciables.
 - **Derechos patrimoniales:** permiten explotar, reproducir, distribuir o licenciar el software; estos **sí** pueden cederse o licenciarse por escrito (por ejemplo, en un contrato con un cliente o empleador).
 
+### Por qué importa entender obra por encargo, licencias OSS y cuándo NO copiar código
+
+- **Obra por encargo y relación laboral:** en México, cuando desarrollas software bajo contrato escrito de obra por encargo o relación laboral, la titularidad de los **derechos patrimoniales** depende de lo estipulado conforme a la LFDA y al contrato. Dejarlo sin escrito abre la puerta a conflictos sobre quién puede revender, modificar o mantener el sistema.
+- **Licencias de código abierto (OSS):** usar librerías abiertas no significa "hacer lo que quieras sin reglas".
+  - **Permisivas (`MIT`, `Apache-2.0`, `BSD`):** permiten uso comercial y modificación, exigiendo conservar el aviso de copyright y el texto de licencia (y en `Apache-2.0`, declarar cambios y respetar la cláusula de patentes).
+  - **Copyleft (`GPL`, `AGPL`):** si distribuyes (o en `AGPL`, operas en red) una obra derivada, exigen liberar el código derivado bajo la misma licencia compatible.
+- **Cuándo NO copiar código encontrado en internet:** si un repositorio público en GitHub **no incluye archivo `LICENSE`**, legalmente rige *"todos los derechos reservados"*: puedes verlo, pero no tienes permiso para copiarlo ni incorporarlo en un proyecto comercial.
+
+### Errores comunes con derechos de autor en software
+
+1. **Creer que registrar ante INDAUTOR es obligatorio para tener protección:** el derecho nace al fijar la obra en un soporte material o digital; el registro es un medio probatorio con fecha cierta, no el origen del derecho.
+2. **Mezclar dependencias `GPL` en un proyecto propietario cerrado sin revisión:** puede obligar a reescribir componentes o incumplir la licencia frente al cliente.
+3. **Borrar encabezados de licencia al minificar o copiar utilidades:** incumple incluso las licencias más permisivas como MIT.
+
 ## Para qué sirve registrar ante INDAUTOR
 
 Aunque el derecho de autor nace al crear y fijar la obra, tramitar el **certificado de registro ante INDAUTOR** ofrece una prueba formal con fecha cierta ante disputas, inversionistas, licitaciones o clientes corporativos.
+
+### Ejemplo resuelto 1: Evaluar compatibilidad de licencias en un proyecto comercial (nivel básico)
+
+**Situación:** Estás desarrollando un sitio web comercial cerrado para *Panadería Ejemplo* y quieres instalar tres paquetes:
+- Paquete A: licencia `MIT`.
+- Paquete B: licencia `Apache-2.0`.
+- Paquete C: repositorio público en GitHub sin archivo `LICENSE`.
+
+**Evaluación paso a paso:**
+1. **Paquete A (`MIT`):** apto para uso comercial; conserva su aviso de copyright y licencia (por ejemplo, en el archivo de avisos o `node_modules`).
+2. **Paquete B (`Apache-2.0`):** apto para uso comercial; conserva el archivo `LICENSE` y `NOTICE` si existe.
+3. **Paquete C (sin licencia):** **no lo incorpores**; sin licencia explícita no tienes autorización legal para copiarlo ni redistribuirlo. Busca una alternativa con licencia abierta clara o contacta al autor por permiso escrito.
+
+### Ejemplo resuelto 2: Separar derechos morales y patrimoniales en una entrega a cliente (nivel intermedio)
+
+**Situación:** Desarrollas un sistema de inventario a la medida para *Ferretería Ejemplo* bajo un contrato de obra por encargo y surge la duda: *"Si cedo los derechos al cliente, ¿puedo decir que yo no fui el autor?"*
+
+**Análisis bajo la LFDA paso a paso:**
+1. **Derechos morales:** permanecen vinculados a la persona física autora y en México son inalienables e irrenunciables (no se venden ni se transfieren).
+2. **Derechos patrimoniales:** son los que se transmiten o licencian por escrito en el contrato (reproducción, distribución, modificación y explotación comercial del software entregado).
+3. **Buena práctica:** el contrato especifica con claridad qué derechos patrimoniales se transmiten (o bajo qué licencia se entregan) al liquidarse el pago, y reserva aparte cualquier librería genérica previa del desarrollador.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Clasificar licencias de código abierto en un proyecto"
+  nivel="basico"
+  pista="Separa licencias permisivas (solo piden atribución) de licencias copyleft (piden compartir derivados bajo licencia compatible)."
+>
+  Clasifica cada licencia como permisiva, copyleft o sin permiso automático: (a) `MIT`; (b) `GPL-3.0`; (c) un fragmento de 200 líneas de un repositorio público sin archivo `LICENSE`.
+  <div slot="solucion">
+
+- **(a) `MIT`:** licencia permisiva; permite uso comercial conservando el aviso de copyright y el texto de la licencia.
+- **(b) `GPL-3.0`:** licencia copyleft fuerte; si distribuyes una obra derivada, debes compartir el código fuente bajo licencia compatible.
+- **(c) Sin archivo `LICENSE`:** sin permiso automático ("todos los derechos reservados"); no debe copiarse en proyectos comerciales sin autorización escrita del titular.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diferenciar idea de expresión protegida en software"
+  nivel="intermedio"
+  pista="Recuerda qué protege la LFDA: el código concreto escrito, no el concepto general de negocio."
+>
+  Una empresa ficticia lanza una app para agendar citas de estética canina y demanda a un competidor que programó su propia app desde cero con código, diseño y base de datos distintos, alegando que "la idea de citas para mascotas es suya". ¿El derecho de autor protege la idea general?
+  <div slot="solucion">
+
+1. **No:** la LFDA protege la **expresión original fijada** (código fuente, código objeto, documentación e interfaz concreta), no las ideas abstractas ni los modelos de negocio generales.
+2. Si el competidor escribió su propio código original sin copiar el código fuente ni la interfaz protegida, no hay infracción de derechos de autor (aunque siempre habría que revisar aparte que no copie la marca comercial registrada en el IMPI).
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Revisar una cláusula de cesión de derechos mal redactada"
+  nivel="intermedio"
+  pista="Revisa si la frase confunde derechos morales con patrimoniales o si omite la condición de pago."
+>
+  Un borrador de contrato dice: *"El desarrollador vende sus derechos morales y entrega todo su código previo desde el día 1 antes de cualquier pago"*. Señala tres problemas legales o prácticos en esa redacción.
+  <div slot="solucion">
+
+1. **Derechos morales no se venden:** en México los derechos morales son inalienables e irrenunciables según la LFDA; lo que se negocia por escrito son los **derechos patrimoniales**.
+2. **Pérdida de herramientas previas (*background IP*):** entregar "todo su código previo" impediría al desarrollador reutilizar sus propias utilidades genéricas en otros proyectos.
+3. **Sin condición de liquidación de pago:** transferir derechos patrimoniales antes de recibir el pago completo deja al desarrollador desprotegido ante un impago.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Auditar licencias de dependencias antes de entregar a un cliente"
+  nivel="reto"
+  pista="Piensa en un procedimiento repetible usando `package.json` y los archivos `LICENSE` instalados."
+>
+  Propón un procedimiento de 3 pasos para generar un inventario de licencias de terceros antes de entregar un proyecto Node.js comercial a un cliente, e indica qué señales de alerta debes escalar a un abogado.
+  <div slot="solucion">
+
+1. **Listar dependencias de producción:** revisar `package.json` y `package-lock.json` para identificar cada librería que llega al producto entregado y su campo `license` (SPDX).
+2. **Verificar alertas de licencia:** marcar cualquier paquete con licencia `GPL`/`AGPL`, licencias personalizadas (`SEE LICENSE IN ...`) o sin licencia declarada (`UNLICENSED` o vacío).
+3. **Incluir archivo de avisos (`THIRD-PARTY-NOTICES.txt`):** recopilar los avisos de copyright de las librerías permisivas usadas y escalar a revisión legal cualquier dependencia con copyleft o términos ambiguos antes del lanzamiento.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Auditoría de licencias en un proyecto local
+
+1. Abre uno de tus proyectos locales con `package.json` y revisa las licencias de al menos 10 dependencias directas consultando su campo `license` o el archivo `LICENSE` dentro de `node_modules/<paquete>/`.
+2. Crea una tabla en tu cuaderno con columnas: `Paquete`, `Licencia SPDX`, `Tipo (Permisiva / Copyleft / Otra)` y `Obligación mínima`.
+3. Redacta un archivo breve `AVISO-LICENCIAS-EJEMPLO.md` que explique cómo cumplirías la atribución si entregaras ese software a un cliente comercial.
+4. **Cómo comprobar tu resultado:** confirma que ningún paquete en tu tabla aparece sin licencia verificada y que cada licencia `MIT` o `Apache-2.0` incluye su obligación concreta de conservar avisos de copyright. Recuerda que ante dudas de compatibilidad comercial, el dictamen definitivo corresponde a un abogado especialista.
 
 ## Practica lo aprendido
 
@@ -92,6 +197,54 @@ Aunque el derecho de autor nace al crear y fijar la obra, tramitar el **certific
   ]}
 >
   ¿Qué hábito técnico protege a un equipo frente a conflictos de derechos de autor al usar dependencias de terceros?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Copiar el repositorio libremente porque estar visible en internet equivale a estar en dominio público",
+    "Cambiar el nombre de las variables para que el código ya no requiera licencia",
+    "No incorporarlo sin permiso escrito del autor, porque la ausencia de archivo LICENSE implica todos los derechos reservados",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Que un repositorio sea públicamente visible no otorga licencia para copiarlo o comercializarlo.",
+    "Renombrar variables no elimina la copia de la expresión original ni evita una infracción.",
+    "Correcto: sin una licencia explícita (como MIT o Apache-2.0), el código público conserva todos los derechos reservados.",
+  ]}
+>
+  Encuentras en GitHub una librería pública ideal para el proyecto comercial de un cliente, pero el repositorio no contiene archivo `LICENSE`. ¿Qué debes hacer?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que puedes venderla en un producto cerrado sin cumplir ninguna condición de código fuente",
+    "Que automáticamente transfiere la marca registrada del proyecto al usuario final",
+    "Que al distribuir una obra derivada debes poner a disposición el código fuente bajo una licencia compatible (copyleft)",
+  ]}
+  correcta={2}
+  explicacion={[
+    "La licencia GPL no permite redistribuir obras derivadas de forma cerrada incumpliendo sus condiciones de código fuente.",
+    "Las licencias de código abierto regulan derechos de autor (y a veces patentes), no marcas registradas.",
+    "Correcto: las licencias copyleft como GPL buscan preservar las libertades de acceso al código en las obras derivadas distribuidas.",
+  ]}
+>
+  ¿Qué distingue principalmente a una licencia copyleft como `GPL-3.0` frente a una licencia permisiva como `MIT`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El derecho de autor sobre el código solo existe después de obtener el certificado de INDAUTOR",
+    "El derecho nace al fijar la obra original, y el registro ante INDAUTOR fortalece la prueba con fecha cierta",
+    "El registro ante INDAUTOR prohíbe que otros desarrolladores creen programas del mismo sector",
+  ]}
+  correcta={1}
+  explicacion={[
+    "En México el derecho de autor nace desde la fijación de la obra, sin requerir registro previo para existir.",
+    "Correcto: el registro ante INDAUTOR tiene valor declarativo y probatorio muy útil ante disputas o licitaciones.",
+    "El derecho de autor no otorga monopolio sobre un sector o idea de negocio, solo sobre la expresión original.",
+  ]}
+>
+  ¿Cuál es la relación exacta entre el nacimiento del derecho de autor y el registro ante INDAUTOR en México?
 </Pregunta>
 
 <Tarjetas items={[

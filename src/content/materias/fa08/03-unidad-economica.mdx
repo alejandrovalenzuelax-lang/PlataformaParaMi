@@ -2,7 +2,7 @@
 titulo: "Unidad económica: CAC, LTV, churn y margen bruto"
 materia: FA08
 orden: 3
-duracion_min: 20
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -17,6 +17,8 @@ fuentes:
 
 ## Las matemáticas detrás de cada cliente
 
+En la lección anterior vimos cómo el embudo AARRR de **TallerNube** convierte visitantes en clientes de pago. Ahora damos el paso financiero indispensable: calcular **cuánto cuesta conseguir cada cliente, cuánto deja en margen real y en cuántos meses se recupera la inversión**, antes de aprender a diseñar experimentos A/B con rigor estadístico en la unidad 4.
+
 La **unidad económica** responde una pregunta brutalmente honesta: **¿ganas más dinero con un cliente a lo largo de su relación contigo de lo que te costó conseguirlo y atenderlo?**
 
 - **CAC (Costo de Adquisición de Cliente):** `Gasto total en marketing y ventas / Clientes nuevos pagadores`.
@@ -26,6 +28,129 @@ La **unidad económica** responde una pregunta brutalmente honesta: **¿ganas m�
 - **Meses de recuperación (*CAC Payback*):** `CAC / (ARPU mensual × Margen bruto)`.
 
 Como regla práctica sana en suscripciones, suele buscarse **LTV / CAC ≥ 3** y una recuperación del CAC en **≤ 12 meses**.
+
+### Fichas completas de unidad económica para TallerNube
+
+Todas las cifras siguientes corresponden al trimestre ficticio de **TallerNube**:
+
+1. **CAC (Costo de Adquisición de Cliente):**
+   - **Fórmula:** `CAC = Gasto total en marketing y ventas ÷ Clientes nuevos de pago`
+   - **Numerador / Denominador:** `$180,000 MXN` en marketing y ventas ÷ `60` talleres nuevos = **`$3,000 MXN`**.
+   - **Cómo se malinterpreta:** incluir solo anuncios pagados y olvidar sueldos de ventas, comisiones o herramientas hace que el CAC parezca artificialmente bajo ("CAC de anuncios" frente a CAC real completo).
+2. **Margen bruto (%):**
+   - **Fórmula:** `Margen bruto = (ARPU − Costo directo por cliente) ÷ ARPU`
+   - **Numerador / Denominador:** `($1,000 − $200) ÷ $1,000 = $800 ÷ $1,000` = **`80 %` (`0.80`)**.
+   - **Cómo se malinterpreta:** omitir soporte directo o comisiones de pasarela infla el margen bruto y hace creer que el negocio tiene más caja disponible de la real.
+3. **Churn mensual de clientes:**
+   - **Fórmula:** `Churn mensual = Cancelaciones del mes ÷ Clientes activos al inicio del mes`
+   - **Numerador / Denominador:** `10` talleres que cancelaron ÷ `200` talleres activos al inicio del mes = **`5 %` (`0.05`)**. Vida esperada aproximada = `1 ÷ 0.05 = 20 meses`.
+   - **Cómo se malinterpreta:** usar como denominador los clientes al *final* del mes (incluyendo nuevos ingresos) maquilla el churn real cuando el negocio está adquiriendo muchos clientes nuevos.
+4. **LTV (Valor de Vida del Cliente):**
+   - **Fórmula:** `LTV = (ARPU × Margen bruto) ÷ Churn mensual`
+   - **Numerador / Denominador:** `($1,000 × 0.80) ÷ 0.05 = $800 ÷ 0.05` = **`$16,000 MXN`**.
+   - **Comprobación por segundo camino:** ganancia bruta mensual (`$800`) × vida promedio (`20 meses`) = **`$16,000 MXN`**.
+   - **Cómo se malinterpreta:** olvidar multiplicar por el margen bruto daría `$1,000 ÷ 0.05 = $20,000 MXN`, sobrestimando el LTV en `$4,000 MXN` (`+25 %`).
+5. **Relación LTV / CAC y CAC Payback:**
+   - **LTV / CAC:** `$16,000 ÷ $3,000` = **`5.33×`** (saludable, `≥ 3×`).
+   - **CAC Payback:** `$3,000 ÷ ($1,000 × 0.80) = $3,000 ÷ $800` = **`3.75 meses`** (saludable, `≤ 12 meses`).
+   - **Cómo se malinterpreta:** presumir un `LTV / CAC = 5×` con apenas 2 meses de operación histórica y `churn = 0 %` inventado; la fórmula simple `1 ÷ churn` falla cuando todavía no existe suficiente historia real de cancelaciones.
+
+### Cuándo NO usar la fórmula simple de LTV y errores comunes
+
+- **Cuándo NO usar `ARPU × Margen ÷ Churn`:** en los primeros 2 o 3 meses de vida de una startup (cuando la muestra de cancelaciones es diminuta) o en negocios de compra única no recurrente (donde conviene sumar la contribución promedio real por cohorte en 12 meses).
+- **Error común:** confundir **churn de clientes** con **churn de ingresos (MRR)** cuando hay planes de distinto precio; si cancelan 5 clientes del plan caro y entran 5 del plan barato, el churn de clientes parece estable pero los ingresos se desploman.
+
+### Ejemplo resuelto 1: Sensibilidad del LTV cuando sube el churn (nivel básico)
+
+**Situación:** En *TallerNube* (`ARPU = $1,000`, `Margen = 80 %`, `CAC = $3,000`), un problema de estabilidad hace subir el churn mensual del `5 %` al `10 %`.
+
+**Cálculo paso a paso:**
+1. **Nueva vida promedio:** `1 ÷ 0.10 = 10 meses` (se corta a la mitad).
+2. **Nuevo LTV:** `($1,000 × 0.80) ÷ 0.10 = $800 ÷ 0.10 = $8,000 MXN` (antes `$16,000`).
+3. **Nueva relación LTV / CAC:** `$8,000 ÷ $3,000 = 2.67×` (cae por debajo del umbral sano de `3×`).
+4. **Conclusión:** resolver el churn suele ser la palanca financiera más potente del negocio.
+
+### Ejemplo resuelto 2: Detectar un problema de liquidez aunque LTV/CAC sea alto (nivel intermedio)
+
+**Situación:** Un servicio ficticio tiene `ARPU = $400 MXN`, `Margen = 75 %` (`$300/mes`), `Churn = 2 %` (vida `50 meses`), `LTV = $300 × 50 = $15,000 MXN`, pero su `CAC = $4,500 MXN`.
+
+**Cálculo paso a paso:**
+1. **LTV / CAC:** `$15,000 ÷ $4,500 = 3.33×` (parece sano).
+2. **CAC Payback:** `$4,500 ÷ $300 = 15 meses`.
+3. **Riesgo real:** aunque la relación LTV/CAC supera `3×`, necesitas **15 meses** solo para recuperar el efectivo invertido en adquirir cada cliente. Si creces rápido sin capital externo, te puedes quedar sin liquidez antes de recuperar el CAC.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Calcular CAC completo frente a CAC incompleto"
+  nivel="basico"
+  pista="Suma todos los gastos de marketing y ventas del periodo en el numerador, no solo los anuncios."
+>
+  En un trimestre, una empresa ficticia gastó `$45,000 MXN` en anuncios, `$75,000 MXN` en sueldos y comisiones de ventas y `$15,000 MXN` en herramientas de CRM, logrando `45` clientes nuevos de pago. Calcula el CAC completo y compáralo con el error de contar solo anuncios.
+  <div slot="solucion">
+
+1. **Gasto total de adquisición:** `$45,000 + $75,000 + $15,000 = $135,000 MXN`.
+2. **CAC completo:** `$135,000 ÷ 45 = $3,000 MXN`.
+3. **Error si solo contaras anuncios:** `$45,000 ÷ 45 = $1,000 MXN` (subestima el costo real en `$2,000 MXN` por cliente, un error de 3×).
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Calcular LTV con y sin margen bruto y CAC Payback"
+  nivel="intermedio"
+  pista="Multiplica ARPU por margen bruto antes de dividir entre el churn mensual; usa ese mismo margen mensual para el Payback."
+>
+  Un SaaS ficticio cobra `ARPU = $1,200 MXN/mes`, tiene costos directos por cliente de `$300 MXN/mes`, `Churn = 6 %` mensual (`0.06`) y `CAC = $4,500 MXN`. Calcula: (1) margen bruto en % y pesos, (2) LTV real, (3) LTV/CAC y (4) CAC Payback en meses.
+  <div slot="solucion">
+
+1. **Margen bruto:** `$1,200 − $300 = $900 MXN/mes` → `$900 ÷ $1,200 = 75 %`.
+2. **LTV real:** `$900 ÷ 0.06 = $15,000 MXN`. (Comprobación: vida promedio `1 ÷ 0.06 = 16.67 meses`; `16.67 × $900 = $15,000 MXN`.)
+3. **LTV / CAC:** `$15,000 ÷ $4,500 = 3.33×`.
+4. **CAC Payback:** `$4,500 ÷ $900 = 5 meses`.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Evaluar el impacto de aumentar el precio o bajar el churn"
+  nivel="intermedio"
+  pista="Calcula el nuevo LTV y Payback tras el cambio y compáralos con la situación inicial."
+>
+  Con los datos de *TallerNube* (`ARPU = $1,000`, `Margen = 80 %`, `Churn = 5 %`, `CAC = $3,000`, `LTV = $16,000`), calcula el nuevo LTV y la nueva relación LTV/CAC si logran bajar el churn de `5 %` a `4 %` (`0.04`).
+  <div slot="solucion">
+
+1. **Margen bruto mensual:** `$1,000 × 0.80 = $800 MXN`.
+2. **Nuevo LTV:** `$800 ÷ 0.04 = $20,000 MXN` (`+$4,000 MXN` por cliente, `+25 %`).
+3. **Nueva relación LTV / CAC:** `$20,000 ÷ $3,000 = 6.67×`.
+4. **Observación:** el CAC Payback sigue siendo `3.75 meses`, pero cada cliente genera `$4,000 MXN` extra de margen a lo largo de su vida.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diagnosticar un negocio con dos planes (churn de clientes frente a churn de ingresos)"
+  nivel="reto"
+  pista="Calcula por separado el porcentaje de clientes perdidos y el porcentaje de ingreso mensual recurrente (MRR) perdido."
+>
+  Una plataforma ficticia inicia el mes con `100` clientes: `80` en el Plan Básico (`$500/mes`) y `20` en el Plan Pro (`$3,000/mes`). Durante el mes cancelan `4` clientes del Plan Pro y `0` del Plan Básico. Calcula el churn de clientes y el churn de MRR, y explica por qué reportar solo el primero engañaría a dirección.
+  <div slot="solucion">
+
+1. **MRR inicial:** `(80 × $500) + (20 × $3,000) = $40,000 + $60,000 = $100,000 MXN`.
+2. **Churn de clientes:** `4 ÷ 100 = 4 %`.
+3. **MRR perdido:** `4 × $3,000 = $12,000 MXN`.
+4. **Churn de MRR:** `$12,000 ÷ $100,000 = 12 %`.
+5. **Lectura crítica:** reportar solo "4 % de churn de clientes" oculta que en realidad se perdió el **12 % de los ingresos mensuales** porque cancelaron los clientes más valiosos.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): Modelo de unidad económica en hoja de cálculo o Node.js
+
+1. Crea una hoja de cálculo o un script corto (`unidad-economica.mjs`) que reciba `gastoAdquisicion`, `nuevosClientes`, `arpu`, `costoDirecto` y `churnMensual`.
+2. Calcula e imprime automáticamente: `CAC`, `Margen bruto (%)`, `Vida promedio (meses)`, `LTV`, `LTV/CAC` y `CAC Payback (meses)`.
+3. Prueba tres escenarios: (a) el caso base de *TallerNube*, (b) el caso con churn al `10 %` y (c) un escenario propio de tu servicio web o SaaS ficticio.
+4. **Cómo comprobar tu resultado:** verifica que para *TallerNube* obtienes exactamente `CAC = $3,000`, `Margen = 80 %`, `LTV = $16,000`, `LTV/CAC = 5.33×` y `Payback = 3.75 meses`, y que si duplicas el churn a `10 %`, el LTV cae exactamente a la mitad (`$8,000`).
 
 ## Practica lo aprendido
 
@@ -91,6 +216,54 @@ Como regla práctica sana en suscripciones, suele buscarse **LTV / CAC ≥ 3** y
   ]}
 >
   ¿Por qué se incluye el margen bruto al calcular el LTV y los meses de recuperación del CAC?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el negocio recuperará el costo de adquisición en menos de un mes gracias al margen alto",
+    "Que el LTV está mal calculado porque LTV/CAC nunca puede superar 3× si el payback pasa de 12 meses",
+    "Que aunque el cliente es rentable a largo plazo, recuperar el efectivo invertido en adquirirlo tarda demasiado y puede generar problemas de liquidez al crecer",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Un payback de 15 meses indica una recuperación lenta, no inferior a un mes.",
+    "Sí puede existir LTV/CAC ≥ 3× junto con un payback largo cuando el churn es muy bajo pero el CAC inicial es elevado.",
+    "Correcto: un CAC Payback largo presiona el flujo de efectivo aunque la relación LTV/CAC se vea saludable.",
+  ]}
+>
+  Un SaaS presenta `LTV / CAC = 3.33×`, pero su `CAC Payback` es de `15 meses`. ¿Qué alerta financiera señala esta combinación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los clientes del Plan Básico y del Plan Pro aportan exactamente los mismos ingresos mensuales",
+    "Porque el churn de clientes siempre es numéricamente mayor que el churn de ingresos",
+    "Porque si cancelan pocos clientes pero pertenecen al plan más caro, el churn de clientes parece bajo mientras la caída real de ingresos (churn de MRR) es grave",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Cuando existen planes con precios muy diferentes, cada cliente aporta un monto distinto de MRR.",
+    "Si cancelan clientes de alto valor, el churn de MRR puede ser mucho mayor que el churn de clientes.",
+    "Correcto: medir ambos indicadores evita subestimar la pérdida de ingresos cuando hay distintos niveles de precio.",
+  ]}
+>
+  ¿Por qué una empresa con varios planes de suscripción debe vigilar el churn de ingresos (MRR) además del churn de clientes?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que incluye todos los costos directos e indirectos de la empresa",
+    "Que subestima el costo real de adquisición al omitir sueldos de ventas, comisiones y herramientas comerciales",
+    "Que sobreestima el CAC haciendo que el negocio parezca menos rentable de lo que es",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Contar solo la pauta publicitaria deja fuera costos comerciales fundamentales.",
+    "Correcto: un CAC incompleto hace creer que adquirir clientes es más barato de lo que realmente cuesta.",
+    "Omitir gastos reduce artificialmente el numerador, subestimando el CAC en lugar de sobrestimarlo.",
+  ]}
+>
+  ¿Cuál es el error principal de calcular el CAC dividiendo únicamente el gasto en anuncios digitales entre los nuevos clientes?
 </Pregunta>
 
 <Tarjetas items={[

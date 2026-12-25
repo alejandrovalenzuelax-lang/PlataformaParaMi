@@ -2,7 +2,7 @@
 titulo: "Reconocimiento pasivo e información pública (OSINT)"
 materia: FI40
 orden: 3
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -20,7 +20,22 @@ fuentes:
 
 ## No puedes defender lo que no sabes que tienes expuesto
 
+En la lección anterior ubicamos la **recolección de inteligencia** como la segunda fase de PTES. Antes de analizar vulnerabilidades (siguiente lección), todo equipo defensivo necesita construir un inventario fiel de lo que cualquier observador externo puede ver de su organización. En muchas brechas reales, el punto de entrada no es el servidor principal bien mantenido, sino un subdominio de pruebas olvidado hace dos años.
+
 En la fase de reconocimiento defensivo se mapea la **superficie de ataque**: qué dominios, servicios, tecnologías y metadatos son visibles desde internet.
+
+### Por qué funciona el enfoque defensivo con OSINT y cuándo NO usarlo
+
+El inventario basado en fuentes abiertas (**OSINT**) permite auditar tu propia exposición sin generar carga en tus servidores ni alterar registros de producción. Sin embargo, conviene recordar dos límites:
+
+- **Cuándo NO realizar reconocimiento activo:** nunca envíes consultas dirigidas de descubrimiento de rutas o puertos a infraestructura sin autorización escrita y vigente en las RoE.
+- **Cuándo OSINT por sí solo no basta:** la información pública puede estar desactualizada (por ejemplo, un certificado vencido de un servidor ya apagado); por eso el equipo dueño del sistema siempre cruza el inventario OSINT contra su inventario interno de nube y DNS.
+
+### Errores comunes en la gestión de superficie expuesta
+
+1. **Dejar entornos de pruebas en DNS público sin autenticación:** un subdominio `dev.` o `staging.` con datos de prueba realistas aparece de inmediato en los registros públicos de transparencia de certificados (CT logs).
+2. **Olvidar registros `SPF` y `DMARC` en dominios secundarios:** incluso un dominio que "no envía correos" debe declarar `v=spf1 -all` y una política `DMARC` para dificultar la suplantación de identidad.
+3. **Publicar documentos con metadatos internos:** archivos PDF o presentaciones subidos al sitio público a veces conservan nombres de usuarios locales, rutas de red o versiones exactas de software.
 
 ## Reconocimiento pasivo frente a activo
 
@@ -33,6 +48,102 @@ Revisar tu propia huella pública suele revelar problemas fáciles de corregir a
 - Subdominios olvidados (*shadow IT*) o servidores de pruebas expuestos a internet.
 - Metadatos innecesarios en documentos PDF publicados.
 - Cabeceras HTTP que anuncian versiones exactas obsoletas de servidor o framework.
+
+### Ejemplo resuelto 1: Interpretar registros DNS defensivos propios (nivel básico)
+
+**Situación:** Revisas los registros públicos `TXT` de tu dominio ficticio `taller-ejemplo.invalid`:
+
+```text
+taller-ejemplo.invalid.   TXT "v=spf1 include:_spf.proveedor-correo.invalid -all"
+_dmarc.taller-ejemplo.invalid. TXT "v=DMARC1; p=none; rua=mailto:dmarc@taller-ejemplo.invalid"
+```
+
+**Análisis paso a paso:**
+1. **SPF (`-all`):** declara explícitamente qué proveedor puede enviar correo a nombre del dominio y marca un rechazo estricto (`-all`) para cualquier otro remitente.
+2. **DMARC (`p=none`):** actualmente está solo en modo monitoreo (recibe reportes en `rua`, pero no rechaza correos suplantados).
+3. **Acción defensiva:** tras revisar los reportes durante unas semanas y confirmar que todo correo legítimo pasa SPF/DKIM, migrar gradualmente de `p=none` a `p=quarantine` y luego a `p=reject`.
+
+### Ejemplo resuelto 2: Cruzar CT logs contra el inventario interno (nivel intermedio)
+
+**Situación:** Al consultar los registros públicos de transparencia de certificados de `editorial-ejemplo.invalid`, aparecen cuatro nombres emitidos en el último año:
+- `www.editorial-ejemplo.invalid` (sitio oficial en producción).
+- `api.editorial-ejemplo.invalid` (API oficial en producción).
+- `promo2024.editorial-ejemplo.invalid` (campaña ya terminada, sigue resolviendo en DNS a un servidor antiguo).
+- `staging-db.editorial-ejemplo.invalid` (entorno de pruebas creado por un equipo externo).
+
+**Plan de reducción de superficie paso a paso:**
+1. **Confirmar propiedad interna:** contactar a infraestructura para validar los dos subdominios no documentados.
+2. **Retirar activos obsoletos:** apagar el servidor de `promo2024` y eliminar su registro DNS para evitar riesgos de *subdomain takeover* (secuestro de subdominio apuntando a un servicio dado de baja).
+3. **Aislar entornos de pruebas:** mover `staging-db` detrás de una red privada (VPN o acceso autenticado) y retirarlo del DNS público.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Distinguir fuentes pasivas de acciones activas"
+  nivel="basico"
+  pista="Pregúntate si los paquetes de red llegan directamente al servidor del objetivo o solo a bases públicas de terceros."
+>
+  Clasifica cada acción como reconocimiento pasivo (OSINT) o activo: (a) revisar los registros DNS `MX` y `TXT` públicos de tu dominio; (b) revisar las cabeceras HTTP enviadas directamente por un servidor propio en `localhost`; (c) consultar registros públicos de transparencia de certificados (CT logs).
+  <div slot="solucion">
+
+- **(a) Pasivo (OSINT):** se consulta la infraestructura pública de DNS sin enviar tráfico de aplicación al servidor objetivo.
+- **(b) Activo:** implica conectar directamente con el servidor HTTP para inspeccionar su respuesta (por eso en sistemas ajenos exige permiso por escrito).
+- **(c) Pasivo (OSINT):** los CT logs son bitácoras públicas mantenidas por autoridades y operadores independientes.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Auditar cabeceras HTTP en tu propio servidor local"
+  nivel="intermedio"
+  pista="Busca tanto información excesiva que no necesitas publicar como cabeceras defensivas ausentes."
+>
+  Un servidor propio en `localhost` responde con estas cabeceras:
+  `Server: OldHTTPd/2.2.15`, `X-Powered-By: FrameworkDemo/1.4`, sin `Content-Security-Policy` ni `X-Content-Type-Options`. ¿Qué tres mejoras defensivas aplicarías?
+  <div slot="solucion">
+
+1. **Reducir divulgación innecesaria de versiones:** suprimir `X-Powered-By` y configurar `Server` sin número de versión exacto (y, sobre todo, actualizar el software si la versión está fuera de soporte).
+2. **Agregar `X-Content-Type-Options: nosniff`:** impide que el navegador adivine el tipo MIME y ejecute archivos subidos como scripts.
+3. **Definir una `Content-Security-Policy` (CSP) estricta:** restringe orígenes permitidos de scripts y estilos para reducir el impacto de XSS.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Prevenir secuestro de subdominio (subdomain takeover)"
+  nivel="intermedio"
+  pista="Piensa qué ocurre cuando un registro DNS CNAME apunta a un servicio en la nube que tu empresa ya canceló."
+>
+  Al auditar el DNS de `tienda-ejemplo.invalid`, encuentras `blog.tienda-ejemplo.invalid CNAME tienda-ejemplo.hosting-externo.invalid`, pero la cuenta en ese proveedor de blog se canceló hace meses. ¿Cuál es el riesgo y cuál es la corrección exacta?
+  <div slot="solucion">
+
+- **Riesgo:** un registro DNS "colgante" (*dangling CNAME*) permite que otra persona reclame el nombre disponible en el proveedor externo y sirva contenido malicioso bajo tu subdominio legítimo `blog.tienda-ejemplo.invalid`.
+- **Corrección exacta:** eliminar de inmediato el registro `CNAME` obsoleto de tu zona DNS y establecer como procedimiento obligatorio borrar los registros DNS antes o al mismo tiempo que se da de baja un servicio externo.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diseñar una política defensiva de inventario continuo"
+  nivel="reto"
+  pista="Piensa en cómo evitar que los subdominios olvidados vuelvan a aparecer seis meses después."
+>
+  Propón un proceso mensual ligero (3 pasos) para que un equipo de 4 personas mantenga controlada la superficie expuesta de su dominio propio sin depender de herramientas costosas.
+  <div slot="solucion">
+
+1. **Exportar y comparar la zona DNS:** cada mes, exportar los registros DNS activos y compararlos contra el inventario oficial de servicios en producción (idealmente gestionado como código en Git).
+2. **Revisar cabeceras y certificados propios:** comprobar fechas de vencimiento TLS, validez de `SPF`/`DMARC` y presencia de cabeceras defensivas (`CSP`, `Strict-Transport-Security`, `X-Content-Type-Options`) en un entorno de CI o script programado.
+3. **Dar de baja y documentar responsables:** exigir que cada subdominio nuevo tenga un responsable asignado y fecha de revisión; cualquier registro sin dueño o sin uso se retira en la ventana mensual.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Inventario defensivo de un proyecto propio
+
+1. Inicia un servidor local de uno de tus proyectos (por ejemplo, `npm run preview` de esta plataforma en `localhost:4321`).
+2. Inspecciona las cabeceras HTTP de respuesta usando las herramientas de desarrollo del navegador (pestaña *Network* / *Red*) o `curl -I http://localhost:4321`.
+3. Crea una tabla en tu cuaderno con 4 columnas: `Cabecera`, `Valor observado`, `Propósito defensivo` y `Estado (Correcto / Por mejorar)`.
+4. **Cómo comprobar tu resultado:** verifica si aparecen cabeceras que revelen versiones internas innecesarias y confirma si existen `Content-Security-Policy` y `X-Content-Type-Options`. Si falta alguna en tu proyecto propio, anota el archivo de configuración donde se definiría al desplegar.
 
 <Video youtube="3Kq1MIfTWCE" inicio="7:00" fin="13:00" titulo="Full Ethical Hacking Course - Reconocimiento conceptual" canal="freeCodeCamp.org (inglés)" />
 
@@ -84,6 +195,70 @@ Revisar tu propia huella pública suele revelar problemas fáciles de corregir a
   ]}
 >
   ¿Cuál es la mejor acción defensiva a partir de los hallazgos de un inventario de superficie expuesta?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque ocultar la versión en la cabecera Server corrige automáticamente una vulnerabilidad crítica del servidor",
+    "Porque los registros SPF y DMARC cifran el contenido del correo electrónico de extremo a extremo",
+    "Porque eliminar registros DNS colgantes (dangling CNAME) evita que un tercero reclame un servicio dado de baja bajo tu subdominio",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Ocultar la versión reduce ruido, pero nunca sustituye actualizar un servidor vulnerable.",
+    "SPF y DMARC autentican al remitente para prevenir suplantación; no cifran el cuerpo del mensaje.",
+    "Correcto: borrar registros CNAME que apuntan a servicios cancelados previene el secuestro de subdominios.",
+  ]}
+>
+  ¿Por qué limpiar registros DNS obsoletos es una medida defensiva de alto impacto tras un inventario?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Dejarla en p=none indefinidamente para que todos los correos falsos lleguen a la bandeja principal",
+    "Eliminar el registro SPF para evitar conflictos con DMARC",
+    "Monitorear primero los reportes con p=none y, una vez validados los remitentes legítimos, avanzar a p=quarantine y p=reject",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Con p=none únicamente se observan reportes; no se bloquean correos suplantados.",
+    "SPF y DKIM trabajan junto con DMARC para verificar la autenticidad del remitente.",
+    "Correcto: el despliegue gradual evita bloquear correos legítimos propios mientras endurece la protección contra suplantación.",
+  ]}
+>
+  Tu dominio propio tiene actualmente una política DMARC configurada en `p=none`. ¿Cuál es la evolución defensiva recomendada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los archivos PDF no pueden contener texto ni enlaces externos",
+    "Porque los metadatos de un documento publicado pueden revelar usuarios internos, rutas de red o versiones de herramientas usadas",
+    "Porque limpiar metadatos cifra el archivo con contraseña automáticamente",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Los PDF sí contienen texto y enlaces; el riesgo aquí está en los metadatos incrustados.",
+    "Correcto: revisar y limpiar metadatos antes de publicar documentos evita filtrar contexto interno innecesario.",
+    "Quitar metadatos no cifra el archivo; simplemente elimina información oculta del autor y del software.",
+  ]}
+>
+  ¿Por qué los equipos defensivos revisan los metadatos de documentos públicos (PDF, presentaciones) antes de subirlos a su sitio web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque el navegador solicita permiso al usuario antes de cargar cualquier cabecera HTTP",
+    "Porque permite inventariar únicamente servidores apagados sin revisar configuración",
+    "Porque en entornos de prueba propios permite confirmar que las cabeceras defensivas (como CSP y X-Content-Type-Options) están activas y no se filtran versiones obsoletas",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Las cabeceras HTTP se intercambian automáticamente entre servidor y navegador sin preguntar al usuario.",
+    "Inspeccionar cabeceras requiere que el servicio responda; sirve para validar configuración activa.",
+    "Correcto: verificar tus propias cabeceras HTTP en local o staging valida que las defensas del servidor estén realmente aplicadas.",
+  ]}
+>
+  ¿Qué beneficio práctico obtiene un desarrollador al inspeccionar las cabeceras HTTP de su propia aplicación en entorno local?
 </Pregunta>
 
 <Tarjetas items={[

@@ -2,7 +2,7 @@
 titulo: "Metodología de pruebas: PTES y OWASP WSTG"
 materia: FI40
 orden: 2
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -17,7 +17,21 @@ fuentes:
 
 ## Por qué una metodología evita resultados improvisados
 
+En la lección anterior definimos el marco ético, el permiso por escrito y las Reglas de Enfrentamiento (RoE). Una vez que tienes autorización formal, surge la pregunta práctica: **¿por dónde empiezas y cómo sabes que no dejaste sin revisar una zona crítica?** Esta lección responde con dos estándares abiertos —PTES y OWASP WSTG— que preparan el terreno para las fases de reconocimiento pasivo y análisis de vulnerabilidades de las próximas lecciones.
+
 Una prueba de seguridad profesional no consiste en "correr una herramienta al azar y ver qué sale". Seguir una metodología reproducible garantiza cobertura sistemática, trazabilidad y valor real para el equipo de ingeniería.
+
+### Cómo funcionan PTES y OWASP WSTG juntos
+
+- **PTES** organiza el **ciclo completo del proyecto** de principio a fin: desde la interacción previa hasta el reporte y cierre.
+- **OWASP WSTG** baja al detalle de **qué controles revisar dentro de una aplicación web**: gestión de identidad, autenticación, autorización, manejo de sesiones, validación de entradas, manejo de errores y configuración de despliegue.
+- **Cuándo NO basta una prueba puntual de caja negra:** cuando el equipo tiene pocos días y necesita detectar errores de autorización entre roles, lógica de negocio o flujos de pago. En esos casos, una revisión de **caja gris** o **caja blanca** (combinada con revisión de código) entrega resultados mucho más profundos.
+
+### Errores comunes al aplicar una metodología
+
+1. **Saltarse el modelado de amenazas:** revisar todas las páginas por igual hace que se pierda tiempo en páginas estáticas mientras quedan sin revisar endpoints críticos de administración o cambio de contraseña.
+2. **Confiar ciegamente en un escáner automático:** los escáneres detectan patrones conocidos, pero no entienden reglas de negocio (por ejemplo, si un usuario estándar puede aprobar su propio reembolso) y generan falsos positivos que deben verificarse manualmente.
+3. **No documentar lo que SÍ funcionó bien:** un informe útil también indica qué controles resistieron las pruebas, para dar trazabilidad de cobertura.
 
 ## Fases generales de PTES (Penetration Testing Execution Standard)
 
@@ -33,6 +47,102 @@ Una prueba de seguridad profesional no consiste en "correr una herramienta al az
 - **Caja negra:** sin información interna previa (simula a un observador externo, pero consume mucho tiempo descubriendo rutas).
 - **Caja gris:** con cuentas de prueba y documentación parcial; suele ofrecer la mejor relación costo-beneficio.
 - **Caja blanca:** con acceso al código fuente y arquitectura; permite detectar fallas profundas de autorización y lógica desde el origen.
+
+### Ejemplo resuelto 1: Elegir enfoque según presupuesto de tiempo (nivel básico)
+
+**Situación:** Un equipo pequeño construyó una API interna de inventario para *Ferretería Ejemplo Centro* y dispone de solo 3 días de evaluación autorizada antes de liberar una versión mayor.
+
+**Decisión paso a paso:**
+1. **Evalúa caja negra:** 1 o 2 días se irían descubriendo endpoints y parámetros sin garantía de encontrar rutas internas.
+2. **Evalúa caja gris/blanca:** el cliente entrega la especificación OpenAPI, el diagrama de roles (almacén, compras, administración) y tres cuentas de prueba en *staging*.
+3. **Resultado:** desde la primera hora el evaluador verifica autorización entre roles, expiración de sesiones y validación de entradas con las listas de OWASP WSTG.
+
+### Ejemplo resuelto 2: Priorizar con modelado de amenazas en una matriz simple (nivel intermedio)
+
+**Situación:** En la evaluación de *Plataforma Cursos Ejemplo*, identificas tres módulos candidatos a revisión profunda en un día:
+- Módulo A: página informativa pública de preguntas frecuentes.
+- Módulo B: endpoint de descarga de constancias por identificador de usuario.
+- Módulo C: panel de administración de becas con cambio de roles.
+
+**Priorización con `Riesgo = Probabilidad (1-5) × Impacto (1-5)`:**
+1. **Módulo C (panel de administración):** Probabilidad `4`, Impacto `5` → `4 × 5 = 20` (**Crítico**, revisar primero).
+2. **Módulo B (descarga de constancias):** Probabilidad `3`, Impacto `4` → `3 × 4 = 12` (**Alto**, revisar segundo: riesgo de acceso a documentos de otro usuario).
+3. **Módulo A (preguntas frecuentes estáticas):** Probabilidad `1`, Impacto `2` → `1 × 2 = 2` (**Bajo**, revisión breve de cabeceras al final).
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Ubicar una actividad en la fase correcta de PTES"
+  nivel="basico"
+  pista="Piensa en si la actividad ocurre antes de tocar el sistema, al priorizar riesgos o al cerrar el proyecto."
+>
+  Clasifica cada actividad en su fase de PTES: (a) firmar las RoE y definir ventana horaria; (b) decidir que el flujo de restablecimiento de contraseña es el activo más crítico; (c) re-probar un parche aplicado por el equipo.
+  <div slot="solucion">
+
+- **(a) Interacción previa:** fija alcance, permisos, horarios y contactos antes de iniciar.
+- **(b) Modelado de amenazas:** prioriza los activos y flujos según su impacto de negocio.
+- **(c) Reporte y remediación (cierre / re-verificación):** valida que la corrección realmente eliminó la debilidad.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Seleccionar categorías de OWASP WSTG para una app con roles"
+  nivel="intermedio"
+  pista="Piensa en los tres momentos de una sesión: quién eres, cómo se mantiene tu sesión y qué te deja hacer el servidor."
+>
+  Una aplicación escolar ficticia tiene perfiles de estudiante, docente y dirección. Selecciona tres categorías de OWASP WSTG prioritarias y explica qué control defensivo verificarías en cada una.
+  <div slot="solucion">
+
+1. **Pruebas de autenticación (WSTG-ATHN):** verificar bloqueo ante intentos repetidos, política segura de contraseñas y flujo seguro de recuperación de cuenta.
+2. **Pruebas de gestión de sesiones (WSTG-SESS):** confirmar que las cookies de sesión llevan `HttpOnly`, `Secure` y `SameSite`, y que la sesión se invalida al cerrar sesión.
+3. **Pruebas de autorización (WSTG-ATHZ):** comprobar en el servidor que un estudiante no puede consultar ni modificar calificaciones de otro estudiante ni invocar rutas exclusivas de dirección.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Calcular prioridades con matriz Probabilidad × Impacto"
+  nivel="intermedio"
+  pista="Multiplica probabilidad por impacto para cada escenario y ordena de mayor a menor."
+>
+  Evalúa tres hallazgos potenciales en *Clínica Ejemplo*: (1) fuga de reportes médicos por parámetro predecible (Probabilidad 4, Impacto 5); (2) falta de bandera `Secure` en cookie de preferencia de idioma (Probabilidad 2, Impacto 1); (3) formulario de citas sin límite de tasa que puede saturar la agenda (Probabilidad 3, Impacto 4). Calcula los puntajes y define el orden de atención.
+  <div slot="solucion">
+
+1. **Fuga de reportes médicos:** `4 × 5 = 20` → **Prioridad 1 (Crítica)**.
+2. **Formulario sin límite de tasa:** `3 × 4 = 12` → **Prioridad 2 (Alta)**.
+3. **Cookie de idioma sin `Secure`:** `2 × 1 = 2` → **Prioridad 3 (Baja)**.
+
+El orden de atención es `(1) → (3) → (2)`.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diseñar un plan de auditoría caja gris de 2 días"
+  nivel="reto"
+  pista="Distribuye las horas reservando tiempo explícito para verificación de falsos positivos y redacción de recomendaciones."
+>
+  Tienes 16 horas autorizadas (2 jornadas) para evaluar la aplicación web de *Editorial Ejemplo* en entorno *staging* (caja gris). Distribuye las horas entre las fases de PTES e indica qué artefactos pedirías al cliente antes de empezar.
+  <div slot="solucion">
+
+**Artefactos previos (Interacción previa):** RoE firmadas, URL de *staging*, lista de endpoints/roles, 2 cuentas de prueba por rol y contacto técnico.
+
+**Distribución sugerida (16 horas):**
+1. **Recolección de inteligencia y mapa de rutas (2 h):** revisar documentación, cabeceras y flujos reales de la app.
+2. **Modelado de amenazas (1.5 h):** priorizar autenticación, autorización entre roles y manejo de archivos.
+3. **Análisis y verificación controlada con OWASP WSTG (8.5 h):** probar controles de acceso, validación de entradas, sesiones y configuración; descartar falsos positivos.
+4. **Reporte ejecutivo y técnico con remediación (4 h):** redactar hallazgos reproducibles con causa raíz y propuesta de pruebas automatizadas.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Lista de verificación WSTG para tu propio proyecto
+
+1. Elige un proyecto web propio que corra en tu computadora (`localhost`).
+2. Crea un archivo `checklist-wstg.md` con 4 bloques: **Configuración**, **Autenticación**, **Autorización** y **Validación de entradas**.
+3. Anota 3 verificaciones concretas por bloque (12 en total) y marca junto a cada una: `Cumple`, `Pendiente` o `No aplica` (por ejemplo, si el proyecto es estático sin inicio de sesión).
+4. **Cómo comprobar tu resultado:** cada punto marcado como `Pendiente` debe tener una acción técnica concreta de una línea (como "agregar validación de esquema en el servidor" o "activar `HttpOnly` en la cookie"). Si un punto dice algo vago como "mejorar seguridad", reescríbelo hasta que sea verificable.
 
 <Video youtube="3Kq1MIfTWCE" inicio="0:00" fin="7:00" titulo="Full Ethical Hacking Course - Network Penetration Testing for Beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -100,6 +210,54 @@ Una prueba de seguridad profesional no consiste en "correr una herramienta al az
   ]}
 >
   ¿Qué es la guía OWASP WSTG?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Probar primero las páginas estáticas informativas porque tienen menos código que revisar",
+    "Ejecutar únicamente herramientas automáticas sin verificar ningún resultado manualmente",
+    "Priorizar los módulos según su probabilidad e impacto de negocio mediante un modelado de amenazas antes de profundizar",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Empezar por páginas estáticas consume tiempo valioso sin cubrir los activos de mayor impacto.",
+    "Los escáneres automáticos producen falsos positivos y omiten fallas de autorización y lógica.",
+    "Correcto: el modelado de amenazas enfoca el esfuerzo donde el daño potencial al negocio es mayor.",
+  ]}
+>
+  Tienes solo dos días para evaluar una aplicación con 40 pantallas. ¿Cómo decide una metodología profesional dónde invertir primero el esfuerzo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Reportar todas las alertas del escáner tal como salieron para mostrar un documento más extenso",
+    "Omitir la verificación de los hallazgos para ahorrar horas al cliente",
+    "Verificar manualmente de forma controlada cada alerta relevante para descartar falsos positivos y confirmar su impacto real",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Entregar falsos positivos sin filtrar hace perder credibilidad y tiempo al equipo de desarrollo.",
+    "Sin verificación no es posible saber si el control mitigante ya bloquea el fallo.",
+    "Correcto: la verificación controlada distingue problemas reales de ruido automático.",
+  ]}
+>
+  Un escáner automático reporta 25 alertas sobre una aplicación web en pruebas. ¿Qué paso metodológico corresponde antes de incluirlas en el informe?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Caja negra pura, ya que impide que el evaluador conozca las reglas de negocio del sistema",
+    "Ninguna evaluación de seguridad es útil si el equipo ya tiene pruebas unitarias",
+    "Caja blanca o caja gris, porque revisar el código o contar con cuentas de distintos roles agiliza detectar fallas de autorización",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Sin cuentas ni contexto, comprobar permisos entre múltiples roles en poco tiempo resulta mucho menos eficiente.",
+    "Las pruebas unitarias funcionales rara vez cubren todos los escenarios de abuso de autorización.",
+    "Correcto: compartir código o cuentas de prueba permite auditar lógica de negocio y permisos con mayor precisión.",
+  ]}
+>
+  Una organización quiere revisar en poco tiempo si existen fallas de autorización entre cuatro roles internos de su plataforma. ¿Qué modalidad ofrece mejor retorno defensivo?
 </Pregunta>
 
 <Tarjetas items={[

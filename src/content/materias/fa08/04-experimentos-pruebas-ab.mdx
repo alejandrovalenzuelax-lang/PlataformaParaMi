@@ -2,7 +2,7 @@
 titulo: "Experimentos y pruebas A/B: muestra y significancia"
 materia: FA08
 orden: 4
-duracion_min: 18
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -17,6 +17,8 @@ fuentes:
 
 ## Opinar es barato; comprobar con datos es disciplinado
 
+En la lección anterior calculamos cómo el churn y la conversión transforman la unidad económica de **TallerNube**. Cuando el equipo propone cambios para mejorar esas tasas —como simplificar el formulario de registro—, surge la pregunta central de esta unidad: **¿el cambio realmente funcionó o la diferencia fue puro azar?** En la unidad 5 integraremos métricas, embudo, economía y experimentos en un tablero semanal limpio.
+
 Una **prueba A/B** divide de forma aleatoria a los usuarios en un grupo de **control (A)** y una **variante (B)** cambiando una sola variable relevante (por ejemplo, simplificar el formulario de cotización de 8 campos a 3) para medir si mejora una métrica concreta.
 
 ## Cuatro reglas que evitan engañarte con números
@@ -25,6 +27,119 @@ Una **prueba A/B** divide de forma aleatoria a los usuarios en un grupo de **con
 2. **Tamaño de muestra antes de empezar:** con 20 visitantes por grupo, ganar 3 contra 2 es puro azar. Si tu tráfico aún es bajo, las entrevistas cualitativas con 5 usuarios (FA05) aportan mucho más que una prueba A/B sin potencia estadística.
 3. **No mirar y cortar antes de tiempo (*peeking*):** detener el experimento el día 2 porque "ya va ganando B" dispara los falsos positivos.
 4. **Ciclo semanal completo:** correr al menos 1 o 2 semanas completas para no sesgar resultados entre lunes y domingo.
+
+### Métricas clave de una prueba A/B en TallerNube (fórmula, numerador, denominador y sesgos)
+
+Supón que *TallerNube* prueba un nuevo formulario de registro (`B`) frente al actual (`A`) durante 2 semanas completas:
+- **Control A:** `nA = 1,000` visitantes, `xA = 100` registros → `pA = 100 ÷ 1,000 = 10.0 %`.
+- **Variante B:** `nB = 1,000` visitantes, `xB = 130` registros → `pB = 130 ÷ 1,000 = 13.0 %`.
+
+1. **Diferencia absoluta (*lift* absoluto):**
+   - **Fórmula:** `(pB − pA) × 100` (en puntos porcentuales).
+   - **Ejemplo numérico:** `(0.13 − 0.10) × 100 = +3.0 puntos porcentuales`.
+   - **Cómo se malinterpreta:** confundir puntos porcentuales (`+3 pp`) con aumento relativo (`+3 %`); pasar de `10 %` a `13 %` es mucho más que un 3 % relativo.
+2. **Cambio relativo (*lift* relativo):**
+   - **Fórmula:** `[(pB − pA) ÷ pA] × 100`
+   - **Numerador / Denominador:** `(0.13 − 0.10) ÷ 0.10 = 0.03 ÷ 0.10` = **`+30.0 %`**.
+   - **Cómo se malinterpreta:** reportar "+100 % de mejora" sin decir que la tasa pasó de `0.1 %` a `0.2 %` (muy pocos usuarios reales). Siempre reporta tasa base, lift absoluto y lift relativo juntos.
+3. **Estadístico `z` de dos proporciones (significancia a `α = 0.05`, dos colas, umbral `|z| ≥ 1.96`):**
+   - **Proporción combinada (`p_pool`):** `(xA + xB) ÷ (nA + nB) = (100 + 130) ÷ (1,000 + 1,000) = 230 ÷ 2,000 = 0.115`.
+   - **Error estándar (`SE`):** `√[ p_pool × (1 − p_pool) × (1/nA + 1/nB) ] = √[ 0.115 × 0.885 × 0.002 ] ≈ 0.0143`.
+   - **Estadístico `z`:** `(pB − pA) ÷ SE = 0.03 ÷ 0.0143 ≈ 2.10`.
+   - **Interpretación:** como `2.10 > 1.96`, la diferencia es estadísticamente significativa al 95 % de confianza.
+   - **Cómo se malinterpreta:** creer que `|z| > 1.96` prueba con "95 % de probabilidad que B es mejor" o garantiza impacto económico sin revisar contramétricas.
+4. **Tamaño de muestra aproximado por variante (80 % de potencia, `α = 0.05`):**
+   - **Fórmula práctica:** `n ≈ [16 × p × (1 − p)] ÷ δ²`
+   - **Numerador / Denominador:** para `p = 0.10` y cambio mínimo detectable `δ = 0.02` (`2 pp`, de `10 %` a `12 %`): `(16 × 0.10 × 0.90) ÷ 0.02² = 1.44 ÷ 0.0004` = **`3,600` usuarios por variante** (`7,200` en total).
+   - **Cómo se malinterpreta:** intentar detectar cambios diminutos (`0.5 pp`) con poco tráfico; requeriría cientos de miles de visitas y meses de espera.
+
+### Ejemplo resuelto 1: Por qué una muestra chica engaña (nivel básico)
+
+**Situación:** En el día 1 del experimento, alguien revisa los resultados con `nA = 50` (`5` registros = `10 %`) y `nB = 50` (`8` registros = `16 %`, ¡un lift relativo de `+60 %`!).
+
+**Comprobación estadística paso a paso:**
+1. **Proporción combinada:** `(5 + 8) ÷ 100 = 0.13`.
+2. **Error estándar:** `√[ 0.13 × 0.87 × (1/50 + 1/50) ] = √[ 0.1131 × 0.04 ] ≈ 0.0673`.
+3. **Estadístico `z`:** `(0.16 − 0.10) ÷ 0.0673 ≈ 0.89`.
+4. **Conclusión:** `0.89` está muy lejos de `1.96`; ese aparente `+60 %` es **puro ruido muestral**. Detener la prueba aquí sería un error clásico de *peeking*.
+
+### Ejemplo resuelto 2: Significancia estadística frente a calidad (nivel intermedio)
+
+**Situación:** En el experimento completo (`nA = nB = 1,000`), la variante `B` subió registros de `10 %` a `13 %` (`z = 2.10`, significativo). Sin embargo, al revisar la contramétrica de **activación a 7 días**, `A` activó al `40 %` (`40` talleres) mientras `B` solo activó al `25 %` (`32.5 ≈ 33` talleres) porque el formulario corto eliminó el campo que explicaba que el software es solo para talleres mecánicos.
+
+**Conclusión:** aunque `B` ganó en registros con significancia estadística, **perdió en valor real** (`33` activados frente a `40`). Se descarta `B` o se rediseña dejando claro el enfoque para talleres.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Distinguir lift absoluto de lift relativo"
+  nivel="basico"
+  pista="Lift absoluto es una resta directa en puntos porcentuales; lift relativo divide esa diferencia entre la tasa base A."
+>
+  Una variante cambia la conversión de `4 %` (control A) a `5 %` (variante B). Calcula el lift absoluto y el lift relativo, y explica por qué reportar solo el relativo puede impresionar de más.
+  <div slot="solucion">
+
+1. **Lift absoluto:** `5 % − 4 % = +1.0 punto porcentual`.
+2. **Lift relativo:** `(5 % − 4 %) ÷ 4 % = 1 ÷ 4 = +25 %`.
+3. **Cuidado al reportar:** decir solo "+25 % de mejora" sin mencionar que la base es `4 %` puede hacer pensar en un cambio masivo cuando apenas equivale a `1` conversión adicional por cada `100` visitas.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Estimar el tamaño de muestra necesario antes de iniciar"
+  nivel="intermedio"
+  pista="Usa la fórmula práctica n ≈ [16 × p × (1 − p)] ÷ δ² con p y δ en forma decimal."
+>
+  Tu página actual convierte `p = 20 %` (`0.20`) y quieres detectar una mejora absoluta de `δ = 4 puntos porcentuales` (`0.04`, de `20 %` a `24 %`). Calcula cuántos usuarios necesitas por variante y en total (A + B).
+  <div slot="solucion">
+
+1. **Numerador:** `16 × 0.20 × (1 − 0.20) = 16 × 0.20 × 0.80 = 2.56`.
+2. **Denominador:** `0.04² = 0.0016`.
+3. **Por variante:** `2.56 ÷ 0.0016 = 1,600` usuarios por variante.
+4. **Total (A + B):** `1,600 × 2 = 3,200` usuarios en total.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Calcular el estadístico z para decidir si hay significancia"
+  nivel="intermedio"
+  pista="Calcula p_pool, luego el error estándar SE y finalmente z = (pB − pA) ÷ SE; compara |z| con 1.96."
+>
+  En una prueba A/B completada según plan: `A` tuvo `80` conversiones de `800` usuarios (`10 %`) y `B` tuvo `92` conversiones de `800` usuarios (`11.5 %`). Calcula `p_pool`, `SE` y `z`, e indica si es estadísticamente significativo a `α = 0.05`.
+  <div slot="solucion">
+
+1. **`p_pool`:** `(80 + 92) ÷ (800 + 800) = 172 ÷ 1,600 = 0.1075`.
+2. **`SE`:** `√[ 0.1075 × 0.8925 × (1/800 + 1/800) ] = √[ 0.09594 × 0.0025 ] ≈ 0.0155`.
+3. **`z`:** `(0.115 − 0.100) ÷ 0.0155 = 0.015 ÷ 0.0155 ≈ 0.97`.
+4. **Decisión:** como `0.97 < 1.96`, **no** hay evidencia suficiente para declarar ganadora a la variante B; la diferencia puede explicarse por azar.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diseñar una ficha completa de experimento A/B con contramétrica"
+  nivel="reto"
+  pista="Incluye hipótesis, métrica primaria, contramétrica, tamaño de muestra estimado y criterio de parada."
+>
+  Quieres probar si mostrar los precios en la portada de *TallerNube* aumenta la calidad de los registros. Redacta la ficha de diseño del experimento en 5 puntos antes de escribir código.
+  <div slot="solucion">
+
+1. **Hipótesis:** mostrar los precios en portada puede reducir ligeramente los registros totales, pero aumentará la tasa de talleres activados en 7 días de `35 %` a `43 %` al filtrar visitantes fuera de presupuesto.
+2. **Métrica primaria:** tasa de talleres activados en 7 días sobre visitantes de portada.
+3. **Contramétrica:** tasa de registro y volumen absoluto de demostraciones agendadas (para asegurar que no se desplome la demanda total).
+4. **Asignación y duración:** aleatoria 50/50 en paralelo por cookie/ID de visitante durante 2 semanas completas, hasta alcanzar la muestra calculada previamente.
+5. **Criterio de decisión:** adoptar B solo si mejora la métrica primaria con `|z| ≥ 1.96` y el volumen total de talleres activados aumenta frente a A.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Calculadora de prueba A/B en Node.js
+
+1. Crea un script local `prueba-ab.mjs` que implemente dos funciones: `tamanoMuestra(p, delta)` y `evaluarAB(xA, nA, xB, nB)` devolviendo `pA`, `pB`, `liftAbsoluto`, `liftRelativo`, `z` y si `Math.abs(z) >= 1.96`.
+2. Ejecútalo con los dos casos de *TallerNube*: `(100, 1000, 130, 1000)` y el caso de muestra chica `(5, 50, 8, 50)`.
+3. **Cómo comprobar tu resultado:** confirma que en el primer caso `z ≈ 2.10` (significativo) y en el segundo `z ≈ 0.89` (no significativo, puro ruido), y que `tamanoMuestra(0.10, 0.02)` devuelve `3,600` por variante.
 
 ## Practica lo aprendido
 
@@ -90,6 +205,54 @@ Una **prueba A/B** divide de forma aleatoria a los usuarios en un grupo de **con
   ]}
 >
   ¿Qué significa realmente que una prueba A/B alcance significancia estadística?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Un aumento relativo de +3 % y absoluto de +30 puntos porcentuales",
+    "Un aumento absoluto de +30 puntos porcentuales sin cambio relativo",
+    "Un aumento absoluto de +3 puntos porcentuales y un aumento relativo de +30 % sobre la tasa base",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Invierte los valores: la diferencia absoluta es 3 puntos porcentuales y la relativa es 3 ÷ 10 = 30 %.",
+    "La diferencia entre 13 % y 10 % son 3 puntos porcentuales, no 30.",
+    "Correcto: reportar ambos (tasa base, puntos porcentuales y cambio relativo) evita malinterpretaciones.",
+  ]}
+>
+  Si una variante sube la conversión de `10 %` a `13 %`, ¿cómo se expresan correctamente el cambio absoluto y el cambio relativo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aprobar la variante B de inmediato porque +60 % relativo es una mejora enorme",
+    "Continuar hasta alcanzar la muestra planeada, porque con n=50 por grupo el estadístico z≈0.89 indica que la diferencia aún es ruido muestral",
+    "Cambiar el texto de la variante B a mitad del experimento para acelerar el resultado",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Con una muestra tan pequeña, una diferencia de 3 conversiones es perfectamente compatible con el azar.",
+    "Correcto: esperar a completar la muestra planeada evita falsos positivos por peeking.",
+    "Alterar la variante durante el experimento invalida los datos recolectados.",
+  ]}
+>
+  Al final del día 1 de una prueba A/B, A tiene `5/50` (`10 %`) y B tiene `8/50` (`16 %`, `z ≈ 0.89`). ¿Qué debes hacer?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Lanzar la variante B de todos modos porque los registros subieron con significancia estadística",
+    "Rechazar o rediseñar B, ya que la contramétrica mostró que produjo menos talleres realmente activados que el control A",
+    "Eliminar la métrica de activación del tablero para no contradecir la prueba A/B",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Optimizar registros perdiendo usuarios activados empeora el resultado real del negocio.",
+    "Correcto: las contramétricas existen precisamente para frenar mejoras superficiales que dañan la calidad o retención.",
+    "Ocultar contramétricas desfavorables destruye la utilidad de la analítica.",
+  ]}
+>
+  Una variante B aumenta los registros con `z = 2.10` (`p < 0.05`), pero reduce el total de talleres activados a 7 días de `40` a `33`. ¿Cuál es la decisión correcta?
 </Pregunta>
 
 <Tarjetas items={[

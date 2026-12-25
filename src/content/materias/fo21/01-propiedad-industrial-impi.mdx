@@ -2,7 +2,7 @@
 titulo: "Propiedad industrial en México: marcas, patentes y el IMPI"
 materia: FO21
 orden: 1
-duracion_min: 18
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -10,6 +10,9 @@ objetivos:
   - "Distinguir entre marca, patente y modelo de utilidad en el contexto de proyectos tecnológicos en México."
   - "Explicar por qué registrar un dominio o abrir redes sociales no equivale a registrar una marca."
 fuentes:
+  - titulo: "Ley Federal de Protección a la Propiedad Industrial (última reforma DOF 13/11/2026)"
+    autor: "Cámara de Diputados"
+    url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPPI.pdf"
   - titulo: "Instituto Mexicano de la Propiedad Industrial (IMPI)"
     autor: "Gobierno de México"
     url: "https://www.gob.mx/impi"
@@ -19,13 +22,116 @@ fuentes:
 
 ## Registrar el dominio `.com` no te vuelve dueño de la marca
 
+Imagina que pasas seis meses construyendo una aplicación SaaS ficticia llamada *TallerNube*, compras el dominio, diseñas tu identidad visual y empiezas a facturar, hasta que recibes una carta formal de otra empresa que registró ese mismo nombre ante el **IMPI** dos años antes en la clase de servicios de software. En esta primera unidad de **Marco legal y propiedad intelectual (FO21)** analizamos la propiedad industrial mexicana —regulada por la **Ley Federal de Protección a la Propiedad Industrial (LFPPI)**, con última reforma publicada en el **DOF el 13/11/2026**— antes de estudiar derechos de autor sobre el código fuente en la siguiente lección.
+
 Uno de los tropiezos más costosos de un emprendimiento tecnológico es diseñar logotipo, comprar dominio y lanzar clientes sin revisar si el nombre ya está registrado ante el **Instituto Mexicano de la Propiedad Industrial (IMPI)** en la clase de productos o servicios correspondiente (Clasificación Internacional de Niza).
+
+### Por qué existe el registro ante el IMPI y cuándo NO procede una patente
+
+- **Por qué existe:** el registro de marca delimita públicamente qué signo distingue los productos o servicios de una empresa frente a sus competidores, protegiendo tanto al emprendedor como al consumidor frente a confusiones.
+- **Cómo funciona la territorialidad y vigencia:** el registro otorgado por el IMPI protege dentro de territorio mexicano y exige mantenimiento (declaración de uso y renovación en los plazos previstos por la LFPPI).
+- **Cuándo NO intentar patentar software puro:** en México, la LFPPI excluye de patentabilidad a los programas de computación *como tales* y a las reglas o métodos de negocio abstractos. El código fuente se protege por **derechos de autor** (unidad 2), mientras que una patente solo aplica cuando existe una invención técnica nueva con actividad inventiva y aplicación industrial (por ejemplo, un dispositivo electrónico o un proceso industrial específico).
+
+### Errores comunes en propiedad industrial
+
+1. **Confiar en búsquedas superficiales en Google o redes sociales:** que no exista un sitio web activo con ese nombre no significa que la marca esté libre en el IMPI; la búsqueda fonética oficial puede revelar registros vigentes o en trámite con nombres fonéticamente similares.
+2. **Elegir nombres puramente descriptivos:** términos genéricos como "Software Rápido" o "Diseño Web México" suelen ser rechazados por el IMPI por carecer de distintividad.
+3. **Registrar solo en una clase equivocada:** un producto SaaS que además ofrece app descargable puede requerir evaluar tanto la **clase 42** (servicios de software en la nube) como la **clase 9** (software descargable), según su modelo de negocio real.
 
 ## Figuras clave de propiedad industrial en México
 
 - **Marca:** signo distintivo (nombre, logotipo, eslogan) que identifica productos o servicios en una clase específica (por ejemplo, clase 9 para software descargable o clase 42 para servicios SaaS y desarrollo de software).
 - **Patente:** protege invenciones técnicas nuevas, con actividad inventiva y aplicación industrial; en México los programas de cómputo *como tales* se protegen normalmente vía derechos de autor, no como patentes puras.
 - **Modelo de utilidad:** protege mejoras funcionales a objetos, utensilios o aparatos ya existentes (más común en hardware o dispositivos).
+
+### Ejemplo resuelto 1: Elegir figura legal para tres activos de un proyecto ficticio (nivel básico)
+
+**Situación:** El equipo ficticio *KioscoVerde* desarrolla: (1) el nombre comercial y logotipo de su servicio SaaS, (2) el código fuente en TypeScript de su plataforma web y (3) un soporte físico plegable con sensor mecánico mejorado para lectores de códigos en mostrador.
+
+**Clasificación paso a paso:**
+1. **Nombre comercial y logotipo (`KioscoVerde`):** **Marca ante el IMPI** (evaluando clase 42 para SaaS).
+2. **Código fuente en TypeScript:** **Derechos de autor ante INDAUTOR** (no patente pura de software).
+3. **Soporte físico con mejora funcional:** evaluar **modelo de utilidad** (o patente si cumple novedad y actividad inventiva técnica) ante el **IMPI** con apoyo de un especialista en propiedad industrial.
+
+### Ejemplo resuelto 2: Detectar riesgo fonético antes de lanzar una marca (nivel intermedio)
+
+**Situación:** Un estudio ficticio quiere lanzar una app de gestión escolar llamada `Aulak` en clase 42. Al consultar el buscador oficial del IMPI, encuentra registrada la marca `Aulac` en clase 42 para plataformas educativas.
+
+**Análisis paso a paso:**
+1. **Criterio fonético:** aunque cambia la última letra (`k` por `c`), en español ambas suenan prácticamente igual.
+2. **Misma clase y giro:** las dos compiten en servicios de software educativo (clase 42), generando alto riesgo de confusión para el público.
+3. **Decisión prudente:** descartar `Aulak` antes de invertir en diseño, dominio y publicidad, y buscar un nombre distintivo libre tanto fonética como visualmente en la clase correspondiente.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Distinguir marca, patente y modelo de utilidad"
+  nivel="basico"
+  pista="Pregúntate si se trata de un signo para identificar al negocio, una invención técnica nueva o una mejora funcional a un objeto físico."
+>
+  Asocia cada elemento con la figura adecuada ante el IMPI o INDAUTOR: (a) el eslogan "Tu inventario sin papeles"; (b) una carcasa rediseñada que mejora la disipación de calor de un lector portátil; (c) el código fuente de la API REST.
+  <div slot="solucion">
+
+- **(a) Aviso comercial / Marca (IMPI):** protege una frase o eslogan distintivo asociado a productos o servicios.
+- **(b) Modelo de utilidad (IMPI):** mejora funcional aplicada a un objeto o aparato existente.
+- **(c) Derechos de autor (INDAUTOR):** el código fuente de la API se protege como programa de computación bajo la LFDA.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Evaluar riesgo de marca descriptiva frente a distintiva"
+  nivel="intermedio"
+  pista="Una marca registrable debe distinguir tu servicio sin monopolizar palabras que todos los competidores necesitan para describir qué venden."
+>
+  Un emprendedor ficticio duda entre dos nombres para su servicio de facturación electrónica: (1) "Facturas Electrónicas México" y (2) "ZafiroFact". ¿Cuál tiene mejores probabilidades de ser distintivo ante el IMPI y por qué?
+  <div slot="solucion">
+
+1. **"Facturas Electrónicas México"** es puramente descriptivo del servicio y del territorio geográfico; el IMPI suele negar el registro de términos descriptivos porque ningún competidor debería apropiarse de palabras de uso común del giro.
+2. **"ZafiroFact"** combina un término arbitrario ("Zafiro") con una referencia parcial ("Fact"), lo que le aporta mayor distintividad (siempre sujeto a verificar disponibilidad fonética en la clase Niza correspondiente).
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Identificar clases Niza relevantes para un producto híbrido"
+  nivel="intermedio"
+  pista="Separa el software que se usa como servicio en línea del software descargable o los cursos de capacitación."
+>
+  La empresa ficticia *TallerNube* ofrece: (1) plataforma web SaaS por suscripción mensual, (2) aplicación móvil descargable para técnicos y (3) cursos de capacitación administrativa para dueños de talleres. Indica qué aspectos deben revisar con su abogado al elegir clases de la Clasificación de Niza.
+  <div slot="solucion">
+
+1. **Servicio SaaS y desarrollo de software:** evaluar **clase 42** (servicios tecnológicos y software como servicio).
+2. **Aplicación descargable:** evaluar **clase 9** (software descargable y aplicaciones móviles).
+3. **Cursos de capacitación:** evaluar **clase 41** (servicios de educación y formación).
+
+Cada clase implica un estudio de disponibilidad y un trámite independiente, por lo que suele priorizarse la clase del núcleo del negocio al iniciar y ampliar conforme crece el presupuesto.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diseñar una lista de verificación previa a bautizar un proyecto"
+  nivel="reto"
+  pista="Ordena los pasos desde lo más barato y rápido hasta el gasto en diseño, dominios y registro."
+>
+  Antes de invertir dinero en logotipo, dominio y papelería para tu servicio de sitios web, diseña un flujo de 4 pasos para reducir el riesgo de conflicto de marca en México.
+  <div slot="solucion">
+
+1. **Proponer 3 a 5 nombres distintivos:** evitar nombres puramente descriptivos o variaciones mínimas de marcas famosas.
+2. **Realizar búsqueda fonética y figurativa previa en el portal del IMPI:** revisar coincidencias exactas y fonéticamente parecidas en las clases Niza de tu giro (por ejemplo, clase 42).
+3. **Verificar disponibilidad digital:** solo después de filtrar en el IMPI, comprobar dominio web y nombres de usuario en redes.
+4. **Consultar a un abogado en propiedad industrial e iniciar el trámite formal:** presentar la solicitud ante el IMPI y llevar calendario de declaración de uso y renovación para no perder derechos.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Estudio preliminar de nombre para un proyecto ficticio
+
+1. Inventa 3 nombres distintos para un servicio ficticio de desarrollo web o SaaS (por ejemplo, una plataforma de citas para clínicas dentales locales).
+2. Entra al portal oficial del IMPI (`https://www.gob.mx/impi`) y revisa la guía de registro de marcas y la herramienta oficial de búsqueda (MARCIA / Acervo de Marcas) enfocándote en la **clase 42**.
+3. Registra en una tabla de tu cuaderno los 3 nombres candidatos con: `Distintividad (Baja/Media/Alta)`, `Coincidencias fonéticas encontradas` y `Decisión (Viable / Descartar)`.
+4. **Cómo comprobar tu resultado:** al menos uno de tus nombres debe descartarse o ajustarse con base en criterios concretos (descriptividad o parecido fonético), y debes dejar anotado explícitamente que esta búsqueda es solo un filtro inicial y no sustituye un dictamen legal formal.
 
 ## Practica lo aprendido
 
@@ -91,6 +197,54 @@ Uno de los tropiezos más costosos de un emprendimiento tecnológico es diseñar
   ]}
 >
   ¿Cómo se articulan habitualmente las protecciones legales de un producto de software en México?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Registrar la marca de inmediato porque cambiar una sola letra elimina cualquier similitud ante el IMPI",
+    "Registrar el nombre únicamente en clase 25 (ropa) para evitar el conflicto en software",
+    "Descartar el nombre por similitud fonética en la misma clase y elegir un signo distintivo libre antes de invertir en identidad",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El análisis marcario evalúa similitud en grado de confusión fonética, visual y conceptual, no solo letras idénticas.",
+    "Registrar en una clase ajena a tu giro no protege tu servicio de software y puede exponerte a infracción en la clase real.",
+    "Correcto: detectar conflictos fonéticos antes de lanzar ahorra rediseños costosos y litigios innecesarios.",
+  ]}
+>
+  Quieres registrar `Nubek` en clase 42 para un SaaS, pero en el IMPI ya existe `Nubec` vigente en clase 42 para servicios en la nube. ¿Cuál es la decisión prudente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque la LFPPI permite patentar cualquier sitio web con solo presentar capturas de pantalla",
+    "Porque una patente sustituye automáticamente al aviso de privacidad y al registro fiscal",
+    "Porque la LFPPI excluye de patentabilidad a los programas de cómputo como tales; el código se protege por derechos de autor y la identidad comercial por marca",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Las capturas de un sitio web no cumplen los requisitos de invención técnica patentable.",
+    "La propiedad industrial es independiente de las obligaciones fiscales y de protección de datos.",
+    "Correcto: en México los programas de computación en sí mismos se tutelan por derechos de autor, no como patentes puras.",
+  ]}
+>
+  ¿Por qué un equipo que desarrolla una aplicación web convencional en México suele proteger su proyecto con marca (IMPI) y derechos de autor (INDAUTOR) en lugar de buscar una patente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los nombres descriptivos tienen un costo gubernamental más alto en el IMPI",
+    "Porque carecen de distintividad y ningún participante puede monopolizar términos genéricos necesarios para describir el giro",
+    "Porque el IMPI solo registra marcas escritas en idioma inglés",
+  ]}
+  correcta={1}
+  explicacion={[
+    "La tarifa de solicitud no cambia por ser un nombre descriptivo; el problema es legal de registrabilidad.",
+    "Correcto: la ley exige que la marca sea distintiva y no apropie palabras genéricas que todo competidor necesita usar.",
+    "El IMPI registra marcas en español y otros idiomas siempre que sean distintivas y no invadan derechos previos.",
+  ]}
+>
+  ¿Por qué suele rechazarse el registro de una marca llamada simplemente "Desarrollo Web Profesional" en clase 42?
 </Pregunta>
 
 <Tarjetas items={[

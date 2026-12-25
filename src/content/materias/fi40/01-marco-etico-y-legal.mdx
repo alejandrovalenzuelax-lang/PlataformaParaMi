@@ -2,7 +2,7 @@
 titulo: "Marco ético y legal: permiso por escrito y alcance"
 materia: FI40
 orden: 1
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -20,7 +20,23 @@ fuentes:
 
 ## Sin permiso por escrito no es ética, es intrusión
 
+Imagina que encuentras una puerta trasera sin seguro en la oficina de un negocio vecino. Aunque tu intención sea únicamente avisarle al dueño, entrar sin autorización y revisar sus archiveros sigue siendo allanamiento. En software ocurre exactamente lo mismo: en esta primera lección de **Seguridad ofensiva ética y auditoría defensiva (FI40)** establecemos la frontera legal y profesional que rige toda la materia, y que servirá de base para la metodología de la siguiente lección (PTES y OWASP WSTG).
+
 La diferencia entre un profesional de ciberseguridad y un atacante no está en las herramientas que conoce, sino en la **autorización legal explícita, el alcance acotado y el propósito defensivo**. Probar un sistema ajeno "para avisarles" sin autorización previa puede violar leyes de acceso ilícito y exponer a la organización a interrupciones no planeadas.
+
+### Por qué existe el marco legal y cuándo NO se realiza una prueba
+
+Una evaluación autorizada existe para que el propietario del sistema conozca sus debilidades reales antes de que ocurra un incidente, bajo condiciones controladas y reversibles. Sin embargo, existen escenarios en los que **no** se debe iniciar o continuar una prueba:
+
+- **Sin autorización firmada por alguien con facultad legal:** un correo informal de un desarrollador que no administra la infraestructura o no representa legalmente a la empresa no basta.
+- **Sobre activos de terceros compartidos sin permiso de ese tercero:** proveedores de pago, pasarelas de correo o servidores compartidos donde un error afecta a otros clientes.
+- **Cuando una prueba amenaza la disponibilidad o la integridad de datos reales:** en producción con usuarios activos se prefieren entornos de *staging* equivalentes o ventanas de mantenimiento acordadas.
+
+### Errores comunes al iniciar una auditoría defensiva
+
+1. **Asumir que un programa de *bug bounty* permite cualquier acción:** cada programa publica un alcance estricto; probar subdominios fuera de lista o causar degradación de servicio descalifica el reporte y viola la política.
+2. **Guardar evidencias con datos personales reales:** copiar tablas enteras o capturas con correos, teléfonos o tokens activos de clientes convierte al evaluador en una nueva fuente de filtración.
+3. **Confundir divulgación coordinada con presión pública:** publicar detalles técnicos antes del plazo acordado deja desprotegidos a los usuarios finales.
 
 ## Qué debe incluir un documento de reglas de enfrentamiento (RoE)
 
@@ -29,9 +45,103 @@ La diferencia entre un profesional de ciberseguridad y un atacante no está en l
 3. **Pruebas permitidas y prohibidas:** por ejemplo, exclusión de denegación de servicio (DoS) o ingeniería social contra personal.
 4. **Manejo confidencial de evidencias:** cómo se cifra el informe y cuándo se destruyen las copias locales tras la entrega.
 
+### Ejemplo resuelto 1: Revisión de un alcance ambiguo (nivel básico)
+
+**Situación:** La empresa ficticia *Clínica Norte Ejemplo* te envía el siguiente mensaje por chat: *"Revisa nuestra web y todo lo que veas raro esta semana"*.
+
+**Análisis paso a paso:**
+1. **Identifica qué falta:** no hay dominio exacto, no se distingue entre producción y pruebas, no hay horario ni exclusiones, ni firma de un representante autorizado.
+2. **Riesgo de proceder así:** podrías tocar un subdominio operado por un proveedor externo de citas o generar alertas en un horario de atención médica crítica.
+3. **Corrección profesional:** respondes proponiendo un documento breve de RoE que liste el entorno exacto (por ejemplo, `staging.clinica-norte-ejemplo.invalid`), las fechas (`lunes 09:00 a viernes 18:00`), la exclusión de pruebas de carga/DoS, el contacto técnico de emergencia y la firma de la dirección.
+
+### Ejemplo resuelto 2: Aplicación de minimización de evidencia en un hallazgo (nivel intermedio)
+
+**Situación:** Durante una auditoría autorizada en el entorno de pruebas de *Tienda Ejemplo Sur*, notas que un endpoint de soporte devuelve datos de cuentas sin comprobar la sesión.
+
+**Procedimiento defensivo paso a paso:**
+1. **Detén la exploración de registros adicionales:** no recorras ni descargues la base completa.
+2. **Usa únicamente tus cuentas de prueba asignadas:** verifica el comportamiento sobre el registro ficticio que el cliente creó para la auditoría.
+3. **Documenta la evidencia mínima:** registra la ruta afectada, el código de estado HTTP y un recorte anonimizado del esquema de respuesta (sin copiar contraseñas, tokens reales ni datos personales).
+4. **Notifica por el canal cifrado de emergencia** si el mismo fallo existe en producción, siguiendo la cláusula de hallazgos críticos de las RoE.
+
 ## Divulgación coordinada de vulnerabilidades
 
 Si encuentras un problema de forma legítima (por ejemplo, en un programa público de *bug bounty* o mediante `/.well-known/security.txt`), reporta en privado al propietario, otorga un plazo razonable de corrección y evita publicar detalles explotables antes de que exista un parche.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Identificar cláusulas faltantes en unas RoE"
+  nivel="basico"
+  pista="Revisa los cuatro pilares de las RoE: alcance, ventana/contactos, pruebas permitidas/prohibidas y manejo de evidencias."
+>
+  Un documento de autorización dice únicamente: "Autorizamos evaluar `pruebas.taller-ejemplo.invalid` del 10 al 14 de mayo". Menciona tres elementos críticos que faltan antes de firmar.
+  <div slot="solucion">
+
+1. **Exclusiones explícitas:** qué subdominios, APIs de terceros o entornos de producción quedan estrictamente fuera de alcance.
+2. **Pruebas permitidas y prohibidas:** dejar por escrito que no se realizarán pruebas de denegación de servicio (DoS) ni ingeniería social.
+3. **Contactos de emergencia y manejo de evidencias:** a quién avisar de inmediato si ocurre un incidente o hallazgo crítico, cómo se cifrará el reporte y en cuántos días se borrarán las copias locales.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Decisión ante redirección a un proveedor externo"
+  nivel="intermedio"
+  pista="El permiso que firma tu cliente solo cubre la infraestructura que el cliente controla o para la cual tiene autorización escrita."
+>
+  Estás evaluando con permiso el sitio `staging.editorial-ejemplo.invalid`. Al hacer clic en "Facturación", el navegador redirige a un dominio externo operado por un proveedor independiente de facturación que no figura en el alcance. ¿Qué debes hacer y cómo lo registras?
+  <div slot="solucion">
+
+1. **No evalúes el dominio del proveedor externo:** queda fuera del alcance firmado y no tienes autorización de ese tercero.
+2. **Documenta el límite de frontera:** anota en tus notas de alcance que el módulo de facturación delega en un tercero externo y que únicamente se revisó la integración del lado del cliente (por ejemplo, que el enlace use HTTPS y no filtre tokens en la URL).
+3. **Informa al cliente en el reporte** qué partes quedaron fuera de alcance para que la dirección tenga visibilidad real de la cobertura.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Redactar un archivo security.txt mínimo"
+  nivel="intermedio"
+  pista="Piensa en los campos esenciales que necesita un investigador legítimo para contactarte sin adivinar correos."
+>
+  Redacta el contenido básico de `/.well-known/security.txt` para la plataforma ficticia `app.biblioteca-ejemplo.invalid`, incluyendo contacto, política, idiomas y fecha de expiración.
+  <div slot="solucion">
+
+```text
+Contact: mailto:seguridad@biblioteca-ejemplo.invalid
+Expires: 2027-06-30T23:59:00.000Z
+Preferred-Languages: es, en
+Policy: https://biblioteca-ejemplo.invalid/politica-divulgacion
+```
+
+Este archivo se publica en `https://biblioteca-ejemplo.invalid/.well-known/security.txt` para que cualquier investigador tenga un canal oficial, privado y verificable, con una fecha de expiración que obliga a revisarlo periódicamente.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Protocolo de respuesta ante hallazgo crítico en evaluación autorizada"
+  nivel="reto"
+  pista="Cuando encuentras un fallo grave que podría afectar datos reales, esperar al informe final de la semana siguiente es demasiado tarde."
+>
+  En el día 2 de una evaluación autorizada de 5 días sobre `pruebas.cooperativa-ejemplo.invalid`, detectas que una copia de respaldo con estructura real quedó accesible sin autenticación. Diseña los 4 pasos inmediatos que debes seguir respetando ética, minimización y trazabilidad.
+  <div slot="solucion">
+
+1. **Detener la lectura del archivo:** no descargues ni abras el contenido completo del respaldo; basta confirmar la URL y el encabezado de respuesta con evidencia mínima.
+2. **Activar el canal de emergencia de las RoE:** notificar de inmediato por el canal cifrado acordado al contacto técnico y de seguridad del cliente, sin esperar al cierre de la semana.
+3. **Proponer contención inmediata:** recomendar retirar el acceso público al recurso y rotar cualquier credencial que pudiera haber estado incluida en esa copia.
+4. **Registrar marca de tiempo y borrado seguro:** documentar hora de detección, hora de aviso y confirmación de que no conservas copias del respaldo fuera de la evidencia anonimizada acordada.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Redacta tu propia plantilla de RoE
+
+1. Crea un archivo local `plantilla-roe.md` en tu cuaderno de estudio para una aplicación web ficticia (`staging.mi-proyecto-ejemplo.invalid`).
+2. Incluye cinco secciones obligatorias: **Objetivo defensivo**, **Alcance incluido y excluido**, **Ventana de tiempo y contactos**, **Pruebas prohibidas** y **Manejo y destrucción de evidencias**.
+3. Agrega una lista de verificación de 5 puntos "antes de empezar" (firma vigente, entorno aislado, cuentas de prueba creadas, canal cifrado probado, respaldo confirmado).
+4. **Cómo comprobar tu resultado:** intercambia mentalmente el rol y revisa si alguien ajeno podría interpretar mal qué está permitido; si alguna frase dice "todo el sitio" o "lo que sea necesario", sustitúyela por dominios, horarios y límites exactos.
 
 <Video youtube="inWWhr5tnEA" inicio="0:00" fin="6:00" titulo="What Is Cyber Security | How It Works?" canal="Simplilearn (inglés)" />
 
@@ -99,6 +209,54 @@ Si encuentras un problema de forma legítima (por ejemplo, en un programa públi
   ]}
 >
   ¿Qué define a una divulgación coordinada (responsable) de vulnerabilidades?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Continuar con la prueba porque un correo del desarrollador ya constituye contrato legal suficiente",
+    "Evaluar únicamente el horario nocturno para que el propietario legal no perciba tráfico adicional",
+    "Solicitar autorización formal firmada por un responsable con facultad legal y detallar alcance y exclusiones antes de iniciar",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Un desarrollador normalmente no tiene representación legal para autorizar pruebas sobre infraestructura corporativa.",
+    "Cambiar el horario sin autorización formal no resuelve la falta de permiso ni define límites legales.",
+    "Correcto: la autorización debe venir de quien tiene facultad sobre los activos y quedar respaldada por escrito con alcance claro.",
+  ]}
+>
+  Un amigo que trabaja como programador en una empresa te pide por mensaje que revises la seguridad del servidor de su empleador. ¿Cuál es la única respuesta profesional?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Descargar toda la tabla de clientes para adjuntarla al informe como prueba irrefutable del fallo",
+    "Publicar los nombres de tres usuarios afectados en un foro técnico para que el equipo actúe rápido",
+    "Registrar solo la evidencia mínima necesaria sobre cuentas de prueba o datos anonimizados y notificar por el canal confidencial acordado",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Extraer datos personales reales multiplica el impacto y expone información sensible innecesariamente.",
+    "Exponer datos de terceros en público viola la confidencialidad y daña directamente a los usuarios.",
+    "Correcto: la minimización de evidencia demuestra el defecto sin crear una filtración secundaria.",
+  ]}
+>
+  Durante una auditoría autorizada confirmas un fallo de control de acceso que permitiría leer datos de otros usuarios. ¿Cómo aplicas el principio de minimización?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Permitir que el evaluador agregue nuevos servidores sobre la marcha sin avisar al cliente",
+    "Sustituir las pruebas técnicas por un cuestionario administrativo sin revisar la aplicación",
+    "Definir contactos de emergencia, ventanas horarias y qué pruebas están prohibidas para evitar interrupciones no deseadas",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Las RoE existen precisamente para impedir ampliaciones unilaterales del alcance.",
+    "Las RoE no reemplazan la evaluación técnica; la enmarcan de forma segura y controlada.",
+    "Correcto: establecer horarios, exclusiones y canales de parada protege la continuidad operativa durante la evaluación.",
+  ]}
+>
+  Además de listar los dominios incluidos, ¿por qué las Reglas de Enfrentamiento (RoE) son indispensables para la operación del cliente?
 </Pregunta>
 
 <Tarjetas items={[

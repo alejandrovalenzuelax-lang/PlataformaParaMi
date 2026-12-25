@@ -2,7 +2,7 @@
 titulo: "Medir lo que importa: métrica norte y métricas de vanidad"
 materia: FA08
 orden: 1
-duracion_min: 18
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -17,6 +17,8 @@ fuentes:
 
 ## Un número que sube no siempre significa que el negocio va bien
 
+En **Analítica y métricas de producto (FA08)** seguiremos a lo largo de las cinco lecciones un mismo negocio ficticio para que todos los números cuadren de principio a fin: **TallerNube**, una plataforma SaaS B2B para que talleres mecánicos gestionen órdenes de reparación y facturación. En esta primera unidad aprendemos a distinguir métricas de vanidad de métricas accionables —siempre definiendo fórmula, numerador, denominador, ejemplo numérico y una forma común de malinterpretarla—, lo que servirá de base para construir el embudo AARRR en la siguiente lección.
+
 Sumar 50 000 visitas o 10 000 descargas se ve muy bien en una diapositiva, pero si solo 12 personas regresan a la semana siguiente, esos números son **métricas de vanidad**: te hacen sentir bien sin decirte qué cambiar.
 
 ## Qué hace útil a una métrica accionable
@@ -24,6 +26,117 @@ Sumar 50 000 visitas o 10 000 descargas se ve muy bien en una diapositiva, pero 
 1. **Métrica norte (*North Star Metric*):** captura el momento exacto en que el usuario recibe valor real (por ejemplo, "pedidos completados sin incidencia por semana" o "lecciones terminadas con repaso activo").
 2. **Accionable y comparable:** expresada en tasas, cohortes o promedios por usuario para detectar si un cambio en el producto mejoró o empeoró el resultado.
 3. **Contramétricas (*guardrails*):** protegen la calidad (por ejemplo, tasa de cancelación, tiempo de carga o tickets de soporte) para que crecer rápido no destruya la experiencia.
+
+### Anatomía obligatoria de cada métrica en TallerNube
+
+Toda métrica bien definida exige cinco piezas: **fórmula**, **numerador**, **denominador**, **ejemplo numérico** y **cómo puede malinterpretarse**.
+
+#### 1. Órdenes cerradas por taller activo (intensidad de la Métrica Norte)
+- **Fórmula:** `Órdenes por taller = Órdenes cerradas y facturadas en la semana ÷ Talleres activos en la semana`
+- **Numerador:** total de órdenes de servicio cerradas y facturadas en el periodo (`3,600`).
+- **Denominador:** número de talleres que cerraron al menos una orden esa semana (`240`).
+- **Ejemplo numérico:** `3,600 ÷ 240 = 15 órdenes/taller/semana`.
+- **Cómo se malinterpreta:** mirar solo el numerador (`3,600`) sin el denominador puede ocultar que un par de talleres enormes generaron el pico mientras la mayoría de talleres pequeños dejó de usar la app.
+
+#### 2. Tasa de activación (a 7 días)
+- **Fórmula:** `Tasa de activación = (Talleres que cierran su primera orden en ≤ 7 días ÷ Talleres registrados en el mes) × 100`
+- **Numerador:** talleres nuevos que completan la acción central de valor dentro de sus primeros 7 días (`42`).
+- **Denominador:** total de talleres nuevos registrados en ese mismo mes (`120`).
+- **Ejemplo numérico:** `(42 ÷ 120) × 100 = 35 %`.
+- **Cómo se malinterpreta:** si se define "activado" solo como "inició sesión una vez", la tasa puede verse en `85 %` aunque casi ningún taller haya logrado crear ni cerrar una orden real.
+
+### Cuándo NO usar una métrica norte única y errores comunes
+
+- **Cuándo NO depender de un solo número:** cuando el producto tiene dos lados con incentivos opuestos (por ejemplo, compradores y vendedores) o cuando optimizar el volumen puede degradar calidad; ahí siempre acompañas la métrica norte con 2 o 3 **contramétricas** (como tasa de errores, tiempo de soporte o margen).
+- **Errores comunes:** mezclar periodos distintos en numerador y denominador (dividir activados de esta semana entre registros de todo el trimestre) o reportar promedios sin revisar valores extremos (*outliers*).
+
+### Ejemplo resuelto 1: Detectar una métrica de vanidad maquillada (nivel básico)
+
+**Situación:** El equipo de *TallerNube* celebra que el "total acumulado de talleres registrados" subió de `1,000` a `1,120` este mes (`+12 %`), pero en ese mismo mes los talleres activos semanales bajaron de `240` a `195`.
+
+**Análisis paso a paso:**
+1. **Por qué engaña el acumulado:** el total histórico nunca puede bajar, incluso si todos los clientes antiguos cancelaran hoy.
+2. **Métrica accionable real:** comparar talleres activos semanales (`195` frente a `240`, una caída de `-18.75 %`) y revisar la tasa de activación de los `120` nuevos registros.
+3. **Decisión:** pausar campañas de adquisición hasta descubrir por qué `45` talleres dejaron de usar el producto.
+
+### Ejemplo resuelto 2: Diseñar una pareja Métrica Norte + Contramétrica (nivel intermedio)
+
+**Situación:** Para subir la tasa de activación de *TallerNube* del `35 %` al `50 %`, alguien propone crear una "orden de demostración precargada" que se marca como cerrada automáticamente al registrarse.
+
+**Análisis paso a paso:**
+1. **Efecto en la métrica manipulada:** la tasa de activación artificial saltaría casi a `100 %`.
+2. **Contramétrica que expone el engaño:** `Tasa de retención real en semana 4 = Talleres con ≥ 3 órdenes reales en semana 4 ÷ Talleres activados` se desplomaría porque los registros no aprendieron a crear una orden propia.
+3. **Lección (Ley de Goodhart):** cuando una medida se convierte en meta rígida, deja de ser una buena medida si no tiene contramétricas de calidad.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Escribir fórmula, numerador y denominador de una métrica"
+  nivel="basico"
+  pista="Identifica primero el subconjunto que cumple la condición (numerador) y el universo total del mismo periodo (denominador)."
+>
+  En una semana, `80` talleres nuevos se registran en *TallerNube* y `28` cierran su primera orden real en menos de 7 días. Escribe la fórmula, numerador, denominador, resultado y una forma en que alguien podría malinterpretar esta cifra.
+  <div slot="solucion">
+
+- **Fórmula:** `Tasa de activación = (Talleres activados en ≤ 7 días ÷ Talleres registrados) × 100`.
+- **Numerador:** `28` talleres que cerraron su primera orden real en ≤ 7 días.
+- **Denominador:** `80` talleres nuevos registrados esa semana.
+- **Cálculo:** `(28 ÷ 80) × 100 = 35 %`.
+- **Forma de malinterpretarla:** concluir que el `65 %` restante "no necesita el software" sin revisar si en realidad se atoraron en un paso técnico del alta o si llegaron desde un anuncio mal segmentado.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Elegir contramétricas ante un cambio agresivo de ventas"
+  nivel="intermedio"
+  pista="Piensa qué puede deteriorarse en calidad, soporte o cancelaciones cuando se empuja demasiado una sola métrica."
+>
+  El área comercial de *TallerNube* propone ofrecer un descuento del 70 % el primer mes para duplicar registros. Propón dos contramétricas (con numerador y denominador) para comprobar que el descuento no dañe el negocio.
+  <div slot="solucion">
+
+1. **Tasa de retención al mes 2 (al pasar a precio normal):** `Talleres de la promoción que pagan el mes 2 ÷ Talleres que entraron con descuento`. Si cae cerca de cero, el descuento solo atrajo curiosos.
+2. **Tickets de soporte por taller nuevo:** `Tickets abiertos en los primeros 14 días ÷ Talleres nuevos del periodo`. Detecta si se vendió a negocios para los que el producto no encaja.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Detectar un error de denominador desalineado"
+  nivel="intermedio"
+  pista="Compara el periodo del numerador con el periodo del denominador."
+>
+  Un reporte divide las `360` órdenes cerradas hoy entre los `120` talleres registrados este mes y afirma: *"Cada taller cierra 3 órdenes al día"*. Explica por qué el cálculo es incorrecto.
+  <div slot="solucion">
+
+1. **Numerador y denominador no corresponden al mismo universo:** las `360` órdenes de hoy fueron creadas tanto por talleres antiguos como por talleres nuevos, no únicamente por los `120` registrados este mes.
+2. **Corrección:** el denominador correcto es el total de **talleres activos hoy** (por ejemplo, si hay `240` talleres activos, el promedio real es `360 ÷ 240 = 1.5 órdenes/taller/día`).
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Definir la ficha completa de una Métrica Norte para tu propio proyecto"
+  nivel="reto"
+  pista="Asegúrate de que la métrica refleje valor recurrente para el usuario, no un simple conteo de visitas."
+>
+  Para una app educativa ficticia de repaso de inglés, define: (1) una métrica de vanidad que descartarías, (2) la Métrica Norte con fórmula/numerador/denominador, (3) una contramétrica de calidad y (4) una forma en que la Métrica Norte podría malinterpretarse.
+  <div slot="solucion">
+
+1. **Métrica de vanidad descartada:** descargas acumuladas en la tienda de apps.
+2. **Métrica Norte:** `Sesiones de práctica completadas por estudiante activo semanal = Total de sesiones terminadas en la semana ÷ Estudiantes activos en la semana`.
+3. **Contramétrica:** `Tasa de acierto en repasos espaciados = Respuestas correctas en repaso a 7 días ÷ Total de preguntas de repaso`, para confirmar aprendizaje real y no clics apresurados.
+4. **Malinterpretación posible:** hacer lecciones artificialmente cortas (de 10 segundos) inflaría el número de sesiones completadas sin mejorar el dominio del idioma.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos): Diccionario de métricas de una página
+
+1. Crea un archivo `diccionario-metricas-ejemplo.md` para *TallerNube* o para un proyecto propio.
+2. Define exactamente 4 métricas: **1 Métrica Norte**, **1 métrica de activación** y **2 contramétricas**.
+3. Para cada una llena una ficha obligatoria de 5 campos: `Fórmula`, `Numerador`, `Denominador`, `Ejemplo numérico con datos ficticios` y `Una forma de malinterpretarla`.
+4. **Cómo comprobar tu resultado:** verifica que ninguna de las 4 métricas sea un acumulado histórico y que en todas coincida exactamente el periodo y el universo del numerador con el denominador.
 
 ## Practica lo aprendido
 
@@ -89,6 +202,54 @@ Sumar 50 000 visitas o 10 000 descargas se ve muy bien en una diapositiva, pero 
   ]}
 >
   ¿Por qué el "total acumulado de usuarios registrados" suele considerarse una métrica de vanidad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el denominador siempre debe abarcar el año completo aunque el numerador sea diario",
+    "Que el promedio semanal es idéntico al acumulado histórico si el producto tiene menos de un año",
+    "Que el numerador y el denominador deben referirse exactamente al mismo universo y periodo para evitar tasas distorsionadas",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Mezclar un denominador anual con un numerador diario distorsiona por completo la tasa resultante.",
+    "Un acumulado histórico siempre crece o se estanca, mientras un promedio semanal refleja la actividad real del periodo.",
+    "Correcto: alinear universo y periodo entre numerador y denominador es indispensable para que una tasa sea válida.",
+  ]}
+>
+  Al calcular una tasa de activación o uso semanal, ¿qué regla básica evita distorsiones matemáticas graves?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Celebrar el logro y retirar las contramétricas porque la meta ya se alcanzó",
+    "Duplicar el presupuesto de publicidad antes de revisar si los nuevos usuarios regresan",
+    "Revisar contramétricas de uso real en semanas posteriores para confirmar que no se infló la métrica de forma artificial",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Quitar las contramétricas oculta efectos secundarios justo cuando más se necesitan.",
+    "Escalar inversión sobre una métrica artificial quema presupuesto rápidamente.",
+    "Correcto: verificar retención real detecta si un atajo infló la activación sin entregar valor verdadero.",
+  ]}
+>
+  Un equipo marca automáticamente una tarea de ejemplo como completada al crear cuenta y su "tasa de activación" sube de 35 % a 98 %. ¿Qué debe hacerse?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque cada taller cerró exactamente 15 órdenes sin ninguna variación entre clientes",
+    "Porque un promedio global puede esconder que pocos clientes enormes generan casi todo el volumen mientras la mayoría está inactiva",
+    "Porque dividir entre talleres activos siempre produce un número mayor que el total de órdenes",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un promedio nunca garantiza que todos los usuarios tengan exactamente el mismo valor.",
+    "Correcto: revisar distribución o mediana junto al promedio evita confundir el volumen de unos pocos clientes con salud general.",
+    "Si hay más de un taller activo, el promedio por taller es menor que el total de órdenes.",
+  ]}
+>
+  Si *TallerNube* reporta `3,600 ÷ 240 = 15 órdenes/taller/semana`, ¿cuál es una forma común de malinterpretar ese promedio?
 </Pregunta>
 
 <Tarjetas items={[

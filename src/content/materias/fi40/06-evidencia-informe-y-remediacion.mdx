@@ -2,7 +2,7 @@
 titulo: "Evidencia, informe ejecutivo y técnico y re-verificación"
 materia: FI40
 orden: 6
-duracion_min: 15
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -20,6 +20,8 @@ fuentes:
 
 ## Un hallazgo que nadie entiende no se corrige
 
+Esta es la lección de cierre de **FI40**. En las cinco unidades anteriores aprendiste a definir un marco legal con RoE, seguir PTES y OWASP WSTG, inventariar la superficie expuesta, priorizar con CVE/CVSS y verificar defensas en laboratorio local. Todo ese trabajo se convierte en mejora real únicamente cuando se traduce en un **informe claro, accionable y verificado tras la corrección**.
+
 El entregable más valioso de una evaluación de seguridad no es demostrar que algo falló, sino **lograr que el equipo lo corrija de raíz**. Un buen informe separa claramente dos lectores:
 
 1. **Resumen ejecutivo (para negocio y dirección):**
@@ -32,9 +34,112 @@ El entregable más valioso de una evaluación de seguridad no es demostrar que a
    - Descripción de causa raíz y evidencia mínima controlada.
    - **Remediación concreta** (cambio arquitectónico o de código + prueba automatizada para evitar regresiones).
 
+### Por qué separar audiencias y cuándo NO entregar evidencia cruda
+
+- **Por qué funciona:** dirección decide presupuesto y prioridades de calendario, mientras ingeniería necesita líneas de código, causa raíz y criterios de aceptación. Mezclar todo en un solo bloque hace que dirección no entienda el impacto e ingeniería pierda tiempo buscando dónde corregir.
+- **Cuándo NO incluir capturas con datos reales:** nunca pegues tokens de sesión activos, contraseñas ni datos personales de terceros en el informe; anonimiza siempre cualquier identificador y entrega el documento por un canal cifrado.
+
+### Errores comunes al redactar informes de seguridad
+
+1. **Describir solo el síntoma y omitir la causa raíz:** decir "la ruta X devolvió un error" sin explicar que falta validación de pertenencia hace que el equipo ponga un parche superficial en lugar de arreglar el diseño.
+2. **Proponer soluciones imposibles o desconectadas de la arquitectura:** recomendar reescribir toda la plataforma en otro lenguaje cuando basta parametrizar consultas y activar una política CSP.
+3. **No acordar criterios de cierre para la re-verificación:** sin una definición clara de cuándo un hallazgo pasa a estado `Cerrado`, las discusiones se prolongan y las fallas vuelven a aparecer en siguientes versiones.
+
 ## Cierre del ciclo: re-verificación
 
 Una vez que el equipo aplica los parches, se realiza una **re-verificación** enfocada en confirmar que cada hallazgo quedó cerrado sin introducir nuevas fallas y que la prueba de regresión corre en la CI.
+
+### Ejemplo resuelto 1: Transformar una nota informal en un hallazgo técnico accionable (nivel básico)
+
+**Nota informal (insuficiente):** *"El buscador de reportes está mal y deja ver cosas de otros."*
+
+**Hallazgo estructurado paso a paso:**
+- **ID y Título:** `FI40-001 · Ausencia de verificación de pertenencia en GET /api/reportes/:id`
+- **Severidad y CVSS:** Alta (`7.5`, `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N`).
+- **Causa raíz:** el controlador consulta el reporte por `id` sin filtrar por el `organizacion_id` de la sesión autenticada.
+- **Evidencia mínima:** petición controlada entre dos cuentas de prueba (`cuentaA` y `cuentaB`) en `staging`, con respuesta `200 OK` anonimizada.
+- **Remediación:** agregar `AND organizacion_id = $2` tomando el identificador desde la sesión del servidor y añadir una prueba automatizada que espere `404` ante acceso cruzado.
+
+### Ejemplo resuelto 2: Construir un resumen ejecutivo con plan 30-60-90 días (nivel intermedio)
+
+**Situación:** En la auditoría de *Cooperativa Ejemplo* se encontraron `1` hallazgo crítico (acceso cruzado en API), `2` altos (cookies sin `HttpOnly`/`Secure` y dependencia pública en KEV), `3` medios (cabeceras CSP incompletas y registros DNS obsoletos) y `2` bajos.
+
+**Traducción ejecutiva paso a paso:**
+1. **Corto plazo (0–7 días):** cerrar el hallazgo crítico de autorización y los 2 altos (parche de dependencia KEV y atributos de cookies) para proteger los datos de los socios.
+2. **Mediano plazo (8–30 días):** eliminar subdominios DNS sin uso y desplegar CSP estricta en *staging* y producción.
+3. **Largo plazo (31–90 días):** incorporar pruebas automáticas de autorización y auditoría de dependencias en la integración continua (CI) para evitar regresiones.
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Clasificar información para el resumen ejecutivo o el anexo técnico"
+  nivel="basico"
+  pista="Pregúntate qué necesita un director para decidir prioridades frente a qué necesita un programador para editar código."
+>
+  Indica si cada elemento pertenece al **resumen ejecutivo** o al **detalle técnico**: (a) número de hallazgos por severidad y plan de remediación en semanas; (b) archivo exacto y consulta SQL que debe parametrizarse; (c) impacto en la continuidad del negocio y alcance cubierto.
+  <div slot="solucion">
+
+- **(a) Resumen ejecutivo:** permite a dirección dimensionar riesgo y asignar tiempo del equipo.
+- **(b) Detalle técnico:** guía directamente al equipo de ingeniería en la corrección.
+- **(c) Resumen ejecutivo:** da contexto de cobertura y riesgo de negocio sin tecnicismos innecesarios.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Redactar una recomendación con causa raíz y prueba de regresión"
+  nivel="intermedio"
+  pista="Incluye tres partes: qué cambiar en el código, qué configuración complementaria aplicar y qué prueba dejar en CI."
+>
+  En una auditoría de `staging.biblioteca-ejemplo.invalid` se encontró que el campo de reseñas de libros se renderiza con `innerHTML`. Redacta una recomendación técnica concreta y accionable.
+  <div slot="solucion">
+
+1. **Cambio en código:** sustituir `innerHTML` por `textContent` (o el enlace de texto escapado del framework) en el componente de reseñas.
+2. **Defensa en profundidad:** mantener una cabecera `Content-Security-Policy` sin scripts en línea (`script-src 'self'`).
+3. **Prueba de regresión:** agregar una prueba automatizada que inserte una cadena con etiquetas HTML de prueba en una reseña y verifique que se muestre como texto literal sin crear nodos `<script>` en el DOM.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Definir estados claros durante la re-verificación"
+  nivel="intermedio"
+  pista="No todos los intentos de corrección resuelven el problema al 100 % en la primera vuelta."
+>
+  Al re-verificar tres hallazgos reportados hace dos semanas observas: `H-1` ya está corregido y tiene prueba en CI; `H-2` ocultó el botón en el frontend pero el endpoint sigue sin validar permisos; `H-3` aún no se desplegó por dependencia de un proveedor. ¿Qué estado asignas a cada uno y qué acción documentas?
+  <div slot="solucion">
+
+- **`H-1`: Cerrado (Verificado).** Se confirmó la corrección y la prueba de regresión activa.
+- **`H-2`: Remediación incompleta (Abierto).** Ocultar un botón en la interfaz no corrige el control de acceso en el servidor; se devuelve a ingeniería con detalle de la verificación fallida.
+- **`H-3`: Pendiente / Mitigado temporalmente.** Registrar la fecha comprometida con el proveedor y, si aplica, el control compensatorio activo mientras se despliega el parche definitivo.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Checklist de cierre confidencial tras entregar el informe"
+  nivel="reto"
+  pista="Conecta esta lección con las cláusulas de manejo de evidencias de las RoE vistas en la unidad 1."
+>
+  Tu auditoría autorizada concluyó y la re-verificación confirmó el cierre de los hallazgos. Enumera los 4 pasos finales para cerrar el proyecto de manera ética y segura.
+  <div slot="solucion">
+
+1. **Entregar el informe final cifrado:** enviarlo únicamente a los destinatarios autorizados en las RoE, compartiendo la clave por un canal separado.
+2. **Confirmar recepción y cierre de cuentas de prueba:** solicitar al cliente que desactive las cuentas temporales creadas para la evaluación.
+3. **Destruir evidencias locales según el plazo pactado:** eliminar copias de trabajo, capturas y registros temporales de tu equipo una vez vencida la ventana de retención acordada.
+4. **Emitir constancia de cierre:** dejar por escrito la fecha de entrega final y confirmación de borrado seguro para trazabilidad de ambas partes.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): Redacta un mini-informe completo (proyecto integrador FI40)
+
+1. Crea un documento `informe-auditoria-ejemplo.md` basado en el inventario y revisión defensiva que hiciste en las lecciones 3, 4 y 5 sobre tu proyecto local (o usando el caso ficticio *TallerNube*).
+2. Incluye las dos secciones obligatorias:
+   - **Resumen ejecutivo (media página):** alcance, fecha, tabla de conteo por severidad y plan de acción en 3 pasos.
+   - **Dos hallazgos técnicos completos:** cada uno con ID, título, vector CVSS, ubicación, causa raíz, evidencia mínima anonimizada, remediación concreta y prueba de regresión sugerida.
+3. Agrega al final una tabla de **Re-verificación** con columnas `ID | Estado | Fecha de validación | Evidencia de cierre`.
+4. **Cómo comprobar tu resultado:** lee el resumen ejecutivo en voz alta y verifica que alguien no técnico entiende qué se protegió y en qué orden; luego lee los hallazgos técnicos y verifica que un desarrollador podría abrir el archivo exacto y aplicar la corrección sin hacer preguntas adicionales.
 
 <Video youtube="sdpxddDzXfE" inicio="0:00" fin="6:00" titulo="How to Protect Your Data Online - NOVA PBS" canal="NOVA PBS Official (inglés)" />
 
@@ -86,6 +191,70 @@ Una vez que el equipo aplica los parches, se realiza una **re-verificación** en
   ]}
 >
   ¿Para qué sirve la fase de re-verificación al final de una evaluación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cerrar el hallazgo porque ocultar el botón en la interfaz ya impide el uso normal del fallo",
+    "Aceptar el riesgo automáticamente sin informarlo al equipo directivo",
+    "Marcarlo como remediación incompleta y explicar que la autorización debe aplicarse en el servidor en cada petición",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Ocultar un botón en el navegador no impide que se invoque el endpoint directamente.",
+    "La aceptación de riesgo solo corresponde a la dirección, y nunca debe confundirse con una corrección técnica.",
+    "Correcto: la re-verificación valida la causa raíz en el servidor, no solo cambios cosméticos en la interfaz.",
+  ]}
+>
+  Durante la re-verificación de un fallo de control de acceso, notas que el equipo ocultó el botón en el frontend pero el endpoint del servidor sigue aceptando la petición. ¿Qué procede?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Adjuntar el archivo sin cifrar en un correo masivo a toda la empresa para dar visibilidad",
+    "Conservar indefinidamente las capturas con datos del cliente en tu disco personal por si algún día se necesitan",
+    "Entregar el informe cifrado solo a los contactos autorizados, revocar cuentas de prueba y borrar evidencias locales en el plazo pactado en las RoE",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Enviar un informe de vulnerabilidades sin cifrar ni control de acceso expone información altamente sensible.",
+    "Retener evidencias fuera del plazo acordado viola la confidencialidad y crea riesgo de filtración futura.",
+    "Correcto: el cierre seguro protege el informe, desactiva accesos temporales y cumple la cláusula de destrucción de evidencias.",
+  ]}
+>
+  ¿Cuál es el manejo correcto de un informe de seguridad y sus evidencias al finalizar el proyecto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Repetir únicamente el puntaje CVSS sin explicar dónde ocurre el fallo",
+    "Incorporar una prueba automatizada de regresión en la CI que falle si el control defensivo se rompe en futuros cambios",
+    "Eliminar los registros de auditoría para ahorrar espacio en el repositorio",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un puntaje aislado no impide que otro desarrollador reintroduzca el error meses después.",
+    "Correcto: las pruebas de regresión automatizadas en CI convierten una corrección puntual en una defensa permanente.",
+    "Borrar trazabilidad impide verificar el historial de remediación.",
+  ]}
+>
+  ¿Qué elemento complementario de una remediación ayuda más a evitar que una vulnerabilidad corregida reaparezca en versiones futuras?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Combinar volcados crudos de red y trazas de consola dentro de la primera página dirigida a dirección",
+    "Omitir el alcance evaluado para que el lector asuma que se revisó toda la infraestructura de la empresa",
+    "Presentar en el resumen ejecutivo el alcance, el panorama de riesgo en términos de negocio y un plan priorizado por plazos",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Los detalles crudos dificultan la toma de decisiones ejecutivas y pertenecen sintetizados al anexo técnico.",
+    "Omitir el alcance genera falsa sensación de seguridad sobre sistemas que no fueron evaluados.",
+    "Correcto: un resumen ejecutivo claro delimita cobertura, traduce el riesgo a negocio y ordena las acciones por prioridad.",
+  ]}
+>
+  ¿Qué característica distingue a un resumen ejecutivo útil para la dirección de una organización?
 </Pregunta>
 
 <Tarjetas items={[

@@ -2,7 +2,7 @@
 titulo: "Tableros de producto y analítica web responsable"
 materia: FA08
 orden: 5
-duracion_min: 18
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -20,6 +20,8 @@ fuentes:
 
 ## Un tablero bueno se entiende en menos de un minuto
 
+Esta es la unidad de cierre de **Analítica y métricas de producto (FA08)**. En las cuatro lecciones anteriores construimos la Métrica Norte, el embudo AARRR, la unidad económica (CAC, LTV, churn, payback) y las pruebas A/B de **TallerNube**. Ahora reunimos todas esas piezas en un **tablero semanal de una sola vista**, incorporando retención por cohortes, retención neta de ingresos (NRR/GRR) y analítica respetuosa con la privacidad (en sintonía con la LFPDPPP 2025 estudiada en FO21).
+
 Un error frecuente es llenar un tablero con 25 gráficas que nadie vuelve a abrir. Un buen **tablero de producto** cabe en una sola vista y responde cuatro preguntas cada semana:
 
 1. **¿Estamos entregando valor?** (Métrica norte + tendencia de las últimas 8 semanas).
@@ -27,12 +29,142 @@ Un error frecuente es llenar un tablero con 25 gráficas que nadie vuelve a abri
 3. **¿El negocio es sano?** (CAC, LTV, churn y margen).
 4. **¿Algo se rompió?** (Contramétricas: errores `5xx`, latencia p95, tickets).
 
+### Dos métricas avanzadas para el tablero de TallerNube (fórmula, numerador, denominador y sesgos)
+
+#### 1. Retención por cohorte (a Mes 1, Mes 2 y Mes 3)
+- **Fórmula:** `Retención Mes k = (Clientes de la cohorte activos en Mes k ÷ Clientes iniciales de esa cohorte) × 100`
+- **Numerador / Denominador (cohorte de enero de 100 talleres):**
+  - Mes 1: `82 ÷ 100 = 82 %`
+  - Mes 2: `71 ÷ 100 = 71 %`
+  - Mes 3: `66 ÷ 100 = 66 %`
+- **Cómo se malinterpreta:** mirar solo el total de clientes activos de la empresa sin separar cohortes puede ocultar que las cohortes recientes retienen mucho peor que las antiguas, maquillado por un gasto fuerte en adquisición.
+
+#### 2. NRR (Retención Neta de Ingresos) frente a GRR (Retención Bruta de Ingresos)
+Supón que *TallerNube* inicia el trimestre con `MRR inicial = $200,000 MXN` de clientes existentes. Durante el periodo logra `Expansión = $30,000` (clientes que suben de plan o agregan sucursales), sufre `Contracción = $8,000` (clientes que bajan de plan) y `Churn de MRR = $12,000` (cancelaciones):
+
+- **NRR (incluye expansión):**
+  - **Fórmula:** `[(MRR inicial + Expansión − Contracción − Churn MRR) ÷ MRR inicial] × 100`
+  - **Numerador / Denominador:** `($200,000 + $30,000 − $8,000 − $12,000) ÷ $200,000 = $210,000 ÷ $200,000` = **`105 %`**.
+  - **Cómo se malinterpreta:** celebrar un `NRR = 105 %` sin mirar el `GRR` puede ocultar un churn alto compensado únicamente por unos pocos clientes grandes que ampliaron su plan.
+- **GRR (excluye expansión, tope máximo `100 %`):**
+  - **Fórmula:** `[(MRR inicial − Contracción − Churn MRR) ÷ MRR inicial] × 100`
+  - **Numerador / Denominador:** `($200,000 − $8,000 − $12,000) ÷ $200,000 = $180,000 ÷ $200,000` = **`90 %`**.
+  - **Cómo se malinterpreta:** asumir que `GRR` puede superar `100 %`; por definición no incluye expansión y sirve justamente para medir la fuga pura de ingresos existentes.
+
 ## Analítica web respetuosa con la privacidad
 
 Recoger *todo* sobre el usuario no mejora tus decisiones y aumenta tu riesgo legal (LFPDPPP y GDPR). La analítica moderna minimiza datos:
 - Mide eventos agregados y anónimos sin rastrear personas entre sitios de terceros.
 - Define un **plan de seguimiento** corto (10 a 15 eventos clave con nombres claros como `cotizacion_enviada`) en lugar de grabar cada movimiento del ratón.
 - Avisa de forma transparente en el aviso de privacidad qué se mide y para qué.
+
+### Cuándo NO construir un tablero complejo y errores comunes
+
+- **Cuándo NO construir infraestructura compleja de BI:** si tienes menos de 50 clientes activos, una tabla semanal limpia en hoja de cálculo o consulta SQL sencilla basta; invertir semanas en herramientas complejas retrasa hablar con tus usuarios.
+- **Errores comunes de visualización:** truncar el eje Y en una gráfica de barras para exagerar una variación de 1 %, mezclar promedios con medianas sin indicarlo (en latencia web se usa **p95**, no promedio) o enviar correos/teléfonos dentro de las propiedades de eventos de analítica.
+
+### Ejemplo resuelto 1: Detectar una gráfica engañosa y corregirla (nivel básico)
+
+**Situación:** Una gráfica de barras muestra la retención de *TallerNube* subiendo de `80 %` a `82 %`, pero el eje Y empieza en `79 %` y termina en `83 %`, haciendo que la barra de `82 %` parezca 3 veces más alta que la de `80 %`.
+
+**Corrección paso a paso:**
+1. **Para gráficas de barras:** inicia el eje Y en `0 %` para que la altura sea proporcional al valor real.
+2. **Si el foco es una tendencia fina en el tiempo:** usa una gráfica de líneas con el rango del eje claramente etiquetado y agrega una nota explícita con la variación exacta (`+2 puntos porcentuales`).
+
+### Ejemplo resuelto 2: Diseñar un plan de seguimiento mínimo sin datos personales (nivel intermedio)
+
+**Situación:** *TallerNube* quiere medir su embudo AARRR sin enviar datos personales identificables a su herramienta de analítica.
+
+**Plan de seguimiento depurado (4 eventos clave):**
+
+| Evento | Cuándo se dispara | Propiedades permitidas | Qué NO incluir |
+| --- | --- | --- | --- |
+| `registro_completado` | Al crear cuenta de taller | `canal`, `plan_elegido` | correo, teléfono, RFC |
+| `orden_cerrada` | Al cerrar una orden real | `es_primera_orden`, `taller_hash_anon` | nombre del cliente del taller, placa |
+| `suscripcion_activada` | Al pasar a plan de pago | `plan`, `ciclo` (`mensual`/`anual`) | tarjeta, razón social |
+| `error_api_5xx` | Respuesta HTTP `5xx` | `ruta_normalizada`, `codigo` | cuerpo JSON con datos de usuario |
+
+## Ejercicios resueltos y progresivos
+
+<Ejercicio
+  titulo="Calcular NRR y GRR de un trimestre"
+  nivel="basico"
+  pista="NRR incluye expansión en el numerador; GRR solo resta contracción y churn al MRR inicial."
+>
+  Un SaaS ficticio inicia con `MRR inicial = $100,000 MXN`, suma `$18,000` en expansión, pierde `$5,000` por contracción y `$8,000` por cancelaciones (churn). Calcula NRR y GRR.
+  <div slot="solucion">
+
+1. **NRR:** `($100,000 + $18,000 − $5,000 − $8,000) ÷ $100,000 = $105,000 ÷ $100,000 = 105 %`.
+2. **GRR:** `($100,000 − $5,000 − $8,000) ÷ $100,000 = $87,000 ÷ $100,000 = 87 %`.
+3. **Lectura:** el negocio crece `5 %` neto dentro de su base actual gracias a la expansión, aunque conviene vigilar la fuga bruta del `13 %`.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Leer una tabla de cohortes para detectar si mejora el producto"
+  nivel="intermedio"
+  pista="Compara columnas del mismo mes de vida (Mes 1 frente a Mes 1) entre la cohorte vieja y la nueva."
+>
+  Compara dos cohortes de *TallerNube*:
+  - **Enero (100 talleres):** Mes 1 = `82 %`, Mes 2 = `71 %`, Mes 3 = `66 %`.
+  - **Abril (100 talleres, tras rediseñar bienvenida):** Mes 1 = `88 %`, Mes 2 = `81 %`, Mes 3 = `78 %`.
+  ¿Qué indica esta comparación y por qué un promedio mensual general habría tardado más en mostrarlo?
+  <div slot="solucion">
+
+1. **Mejora estructural:** la cohorte de abril retiene `+6 pp` más en Mes 1 (`88 %` vs `82 %`) y `+12 pp` más en Mes 3 (`78 %` vs `66 %`), mostrando una curva que se estabiliza más arriba.
+2. **Por qué el promedio general lo oculta:** un promedio global mezcla cohortes antiguas (que pesan más en volumen) con las nuevas, diluyendo la señal temprana de mejora o deterioro.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Limpiar un evento de analítica que filtra datos personales"
+  nivel="intermedio"
+  pista="Conserva únicamente las propiedades categóricas o numéricas necesarias para tomar decisiones de producto."
+>
+  Un desarrollador propuso enviar este evento al crear una cotización:
+  `{ evento: "cotizacion_creada", nombreCliente: "Juan Pérez", correo: "juan@ejemplo.invalid", monto: 4500, tipoServicio: "frenos" }`.
+  Reescribe el objeto respetando minimización de datos (LFPDPPP 2025).
+  <div slot="solucion">
+
+```json
+{
+  "evento": "cotizacion_creada",
+  "rangoMonto": "3000-5000",
+  "tipoServicio": "frenos"
+}
+```
+
+Se eliminan `nombreCliente` y `correo` (datos personales innecesarios para analítica agregada) y se agrupan montos en rangos si no se requiere el valor exacto.
+
+  </div>
+</Ejercicio>
+
+<Ejercicio
+  titulo="Diseñar el tablero semanal de una página para TallerNube"
+  nivel="reto"
+  pista="Incluye exactamente los 4 bloques esenciales y una regla de revisión semanal de 15 minutos."
+>
+  Define la estructura de un tablero semanal de una sola vista para *TallerNube* indicando: (1) qué métrica va en cada uno de los 4 bloques, (2) qué referencia temporal o meta lleva cada bloque y (3) qué acción se dispara si la contramétrica falla.
+  <div slot="solucion">
+
+1. **Bloque 1 — Valor (Métrica Norte):** `Órdenes cerradas por semana` y `Órdenes por taller activo` (tendencia de 8 semanas frente a meta de `15 órdenes/taller`).
+2. **Bloque 2 — Embudo AARRR:** tasas de Registro (`6 %`), Activación (`35 %`), Retención por cohorte a 30 d (`60 %`) y Pago (`50 %`) comparadas contra el mes anterior.
+3. **Bloque 3 — Salud económica:** `CAC ($3,000)`, `LTV ($16,000)`, `LTV/CAC (5.33×)`, `Payback (3.75 meses)`, `GRR (90 %)` y `NRR (105 %)`.
+4. **Bloque 4 — Contramétricas (calidad):** errores `5xx` (`< 0.5 %`), latencia `p95` (`< 400 ms`) y tickets críticos abiertos. **Regla de disparo:** si errores `5xx` superan `1 %` o `p95` rebasa `800 ms`, se pausa cualquier experimento comercial y se prioriza estabilidad esa misma semana.
+
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): Proyecto integrador FA08 — Tu tablero y plan de seguimiento
+
+1. Crea un documento `tablero-producto-ejemplo.md` para tu proyecto web o para *TallerNube*.
+2. Incluye tres secciones obligatorias:
+   - **Vista del tablero (4 bloques):** Valor, Embudo AARRR, Economía unitaria (incluyendo GRR y NRR) y Contramétricas, cada uno con cifra ficticia, meta y comparación contra el periodo anterior.
+   - **Plan de seguimiento (*tracking plan*):** tabla con 8 eventos clave (`nombre`, `disparador`, `propiedades permitidas`, `decisión que informa`), garantizando cero datos personales identificables.
+   - **Nota de honestidad visual y privacidad:** 3 reglas concretas que seguirá tu equipo al graficar datos y publicar su aviso de privacidad.
+3. **Cómo comprobar tu resultado:** verifica que puedas explicar todo el tablero a otra persona en menos de 60 segundos y que ningún evento de tu tabla incluya nombres, correos, teléfonos o tokens de sesión.
 
 ## Practica lo aprendido
 
@@ -98,6 +230,54 @@ Recoger *todo* sobre el usuario no mejora tus decisiones y aumenta tu riesgo leg
   ]}
 >
   ¿Qué práctica garantiza honestidad visual al presentar métricas en un tablero?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el GRR superó el 120 % gracias a la llegada de clientes nuevos",
+    "Que el negocio no tuvo ninguna cancelación durante todo el trimestre",
+    "Que la expansión de ingresos en clientes actuales superó la suma de contracción y cancelaciones, aunque siempre debe revisarse el GRR por separado",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Por definición el GRR excluye expansión y clientes nuevos, por lo que nunca puede superar el 100 %.",
+    "Un NRR de 105 % puede coexistir con cancelaciones (por ejemplo, GRR de 90 % y expansión de +15 %).",
+    "Correcto: NRR > 100 % muestra crecimiento neto de la base existente, y GRR revela cuánta fuga bruta hubo debajo.",
+  ]}
+>
+  Si el tablero de *TallerNube* reporta `NRR = 105 %` y `GRR = 90 %`, ¿qué interpretación es correcta?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El promedio simple, porque oculta los picos lentos que sufren los usuarios reales",
+    "El percentil 95 (p95), porque refleja la experiencia del 5 % más lento sin dejarse engañar por un promedio aparentemente bajo",
+    "El tiempo mínimo registrado en una sola petición local",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Un promedio bajo puede esconder tiempos de respuesta de varios segundos para una parte importante de los usuarios.",
+    "Correcto: los percentiles altos como p95 o p99 muestran con fidelidad los problemas reales de latencia.",
+    "El tiempo mínimo representa el mejor caso aislado, no la experiencia típica ni los problemas de rendimiento.",
+  ]}
+>
+  ¿Qué indicador de latencia conviene mostrar en el bloque de contramétricas técnicas de un tablero de producto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Agregar el correo electrónico y la dirección del cliente a cada evento para depurar más rápido",
+    "Eliminar datos personales identificables del evento y conservar solo propiedades agregadas útiles para decisiones de producto",
+    "Desactivar el aviso de privacidad cuando se miden eventos internos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Enviar datos personales a herramientas de analítica viola la minimización y eleva el riesgo legal y de seguridad.",
+    "Correcto: medir propiedades agregadas y anónimas permite tomar decisiones sin exponer privacidad.",
+    "La transparencia sobre medición y cookies debe reflejarse siempre en el aviso de privacidad.",
+  ]}
+>
+  Al diseñar las propiedades de un evento en tu plan de seguimiento (`tracking plan`), ¿qué práctica cumple con la analítica responsable?
 </Pregunta>
 
 <Tarjetas items={[
