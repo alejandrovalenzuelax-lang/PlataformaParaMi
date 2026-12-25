@@ -1,6 +1,246 @@
 {
   "noticias": [
     {
+      "titulo": "Embajador Johnson destaca inversión de EU en México por 11 mdd; financiación es para Escuela de Protección Civil",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-25T22:48:16.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El embajador estadounidense señaló que los recursos representan la mayor inversión del Comando Norte en un proyecto de asistencia humanitaria de este tipo",
+      "url": "https://www.eluniversal.com.mx/nacion/embajador-johnson-destaca-inversion-de-eu-en-mexico-por-11-mdd-financiacion-es-para-escuela-de-proteccion-civil",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/YWZZAQKNGNDUDABJD4P23QRCLQ.jpg?auth=7c971a5708bafd06cdab073b79a58ffbde76665a0f72232571624596d171c3cd&smart=true&width=500",
+        "alt": "Ronald D. Johnson, embajador de Estados Unidos en México (26/06/25). Foto: Galo Cañas/ Cuartoscuro",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/embajador-johnson-destaca-inversion-de-eu-en-mexico-por-11-mdd-financiacion-es-para-escuela-de-proteccion-civil",
+            "titulo": "Embajador Johnson destaca inversión de EU en México por 11 mdd; financiación es para Escuela de Protección Civil",
+            "extracto": "El embajador estadounidense señaló que los recursos representan la mayor inversión del Comando Norte en un proyecto de asistencia humanitaria de este tipo"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Familiares de Elena Liliett exigen que se esclarezca su crímen y desaparación",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-25T22:43:35.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Elena Liliett desapareció en la Ciudad de México en 2017 y fue localizada sin vida en Tlaxcala 23 días después; sus restos permanecieron más de ocho años sin ser identificados.",
+      "url": "https://www.excelsior.com.mx/nacional/elena-liliett-desaparicion-tlaxcala-justicia",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2eef437f7e4.jpeg",
+        "alt": "Imagen de la nota: Familiares de Elena Liliett exigen que se esclarezca su crímen y desaparación",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/elena-liliett-desaparicion-tlaxcala-justicia",
+            "titulo": "Familiares de Elena Liliett exigen que se esclarezca su crímen y desaparación",
+            "extracto": "Elena Liliett desapareció en la Ciudad de México en 2017 y fue localizada sin vida en Tlaxcala 23 días después; sus restos permanecieron más de ocho años sin ser identificados."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cuentas contratadas por Internet casi cuadruplican su penetración en tres años en México",
+      "fuente": "El Economista",
+      "fecha": "2026-12-25T22:33:46.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La proporción de mexicanos de entre 18 y 70 años con cuentas contratadas por Internet o aplicaciones no bancarias pasó de 2.7% en el 2021 a 10.3% en el 2024, el mayor avance entre los distintos tipos de cuentas de ahorro formal.",
+      "url": "https://www.eleconomista.com.mx/sectorfinanciero/cuentas-contratadas-internet-cuadruplican-penetracion-tres-anos-mexico-20261225-850728.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/09/08/6aa0662780d50.webp",
+        "alt": "Imagen de la nota: Cuentas contratadas por Internet casi cuadruplican su penetración en tres años en México",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/sectorfinanciero/cuentas-contratadas-internet-cuadruplican-penetracion-tres-anos-mexico-20261225-850728.html",
+            "titulo": "Cuentas contratadas por Internet casi cuadruplican su penetración en tres años en México",
+            "extracto": "La proporción de mexicanos de entre 18 y 70 años con cuentas contratadas por Internet o aplicaciones no bancarias pasó de 2.7% en el 2021 a 10.3% en el 2024, el mayor avance entre los distintos tipos de cuentas de ahorro formal."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La Navidad en Ciudad de México llega con mala calidad de aire",
+      "fuente": "El País México",
+      "fecha": "2026-12-25T21:41:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La quema de pirotecnia, las fogatas y las condiciones meteorológicas del invierno han causado la acumulación de contaminantes en el Valle de México durante las fiestas navideñas",
+      "url": "https://elpais.com/mexico/2026-12-25/la-navidad-en-ciudad-de-mexico-llega-con-mala-calidad-de-aire.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/SHCPFJIQ2VFKRDVCZOBAQL6UVM.jpg?auth=da11bc7a7a6a3000fd63af7a06e739a7e68a63465d4f5cab8ddc8b629bb51acf",
+        "alt": "MÉXICO - CALIDAD DEL AIRE - CDMX",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-25/la-navidad-en-ciudad-de-mexico-llega-con-mala-calidad-de-aire.html",
+            "titulo": "La Navidad en Ciudad de México llega con mala calidad de aire",
+            "extracto": "La quema de pirotecnia, las fogatas y las condiciones meteorológicas del invierno han causado la acumulación de contaminantes en el Valle de México durante las fiestas navideñas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "En imágenes: la vuelta de la Navidad y sus tradiciones por el mundo",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-25T17:40:45.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Papá Noel, los árboles de Navidad, y los gorros rojos y blancos han ido apareciendo en lugares inesperados de todo en medio de la celebración. En Grecia, Santa cambió su trineo por una tabla de paddle surf; en San Petersburgo disparó el tradicional cañón del mediodía en una…",
+      "url": "https://www.france24.com/es/cultura/20261225-en-im%C3%A1genes-la-vuelta-de-la-navidad-y-sus-tradiciones-por-el-mundo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/f92b4f64-fedf-11f1-a164-dda51d11c6f2/w:1024/p:16x9/AP26354171466003.jpg",
+        "alt": "Imagen de la nota: En imágenes: la vuelta de la Navidad y sus tradiciones por el mundo",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/cultura/20261225-en-im%C3%A1genes-la-vuelta-de-la-navidad-y-sus-tradiciones-por-el-mundo",
+            "titulo": "En imágenes: la vuelta de la Navidad y sus tradiciones por el mundo",
+            "extracto": "Papá Noel, los árboles de Navidad, y los gorros rojos y blancos han ido apareciendo en lugares inesperados de todo en medio de la celebración. En Grecia, Santa cambió su trineo por una tabla de paddle surf; en San Petersburgo disparó el tradicional cañón del mediodía en una…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Fallece uno de los heridos por la explosión de pirotecnia en un auto en Ciudad de México",
+      "fuente": "El País México",
+      "fecha": "2026-12-25T17:17:45.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El joven, de 21 años, era uno de los cinco lesionados tras la detonación de un coche en la alcaldía Gustavo A. Madero. Otras tres personas permanecen todavía hospitalizadas",
+      "url": "https://elpais.com/mexico/2026-12-25/fallece-uno-de-los-heridos-por-la-explosion-de-pirotecnia-en-un-auto-en-ciudad-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/4DVUQMORUFHMPCBOQFXAGXVOSQ.jpg?auth=904874183b254109f3667b5f59d6b5b8735d45f91e9880f9c514be28dc63bd3e",
+        "alt": "Explosion",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-25/fallece-uno-de-los-heridos-por-la-explosion-de-pirotecnia-en-un-auto-en-ciudad-de-mexico.html",
+            "titulo": "Fallece uno de los heridos por la explosión de pirotecnia en un auto en Ciudad de México",
+            "extracto": "El joven, de 21 años, era uno de los cinco lesionados tras la detonación de un coche en la alcaldía Gustavo A. Madero. Otras tres personas permanecen todavía hospitalizadas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Microsismo de magnitud 2.1 sacude la alcaldía Miguel Hidalgo",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-25T16:02:45.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un microsismo sacudió la alcaldía Miguel Hidalgo en la Ciudad de México la mañana de este 25 de diciembre.",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/microsismo-magnitud-2-5-sacude-alcaldia-miguel-hidalgo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2e937fc353a.jpeg",
+        "alt": "Imagen de la nota: Microsismo de magnitud 2.1 sacude la alcaldía Miguel Hidalgo",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/microsismo-magnitud-2-5-sacude-alcaldia-miguel-hidalgo",
+            "titulo": "Microsismo de magnitud 2.1 sacude la alcaldía Miguel Hidalgo",
+            "extracto": "Un microsismo sacudió la alcaldía Miguel Hidalgo en la Ciudad de México la mañana de este 25 de diciembre."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Renault Kwid es el auto más barato de México en 2027 ¿Que ofrece en la versión Evolution?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-25T14:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El hatchback de Renault apuesta por seguridad y ahorro de gasolina, con un interior sin lujos.",
+      "url": "https://www.eleconomista.com.mx/autos/renault-kwid-auto-barato-mexico-2027-ofrece-version-evolution-20261225-850638.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/24/6b2d3b95d6552.png",
+        "alt": "Imagen de la nota: Renault Kwid es el auto más barato de México en 2027 ¿Que ofrece en la versión Evolution?",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/autos/renault-kwid-auto-barato-mexico-2027-ofrece-version-evolution-20261225-850638.html",
+            "titulo": "Renault Kwid es el auto más barato de México en 2027 ¿Que ofrece en la versión Evolution?",
+            "extracto": "El hatchback de Renault apuesta por seguridad y ahorro de gasolina, con un interior sin lujos."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Las Navidades en la cárcel de dos alcaldesas del Estado de México acusadas de corrupción",
       "fuente": "El País México",
       "fecha": "2026-12-25T09:30:00.000Z",
@@ -151,6 +391,451 @@
       }
     },
     {
+      "titulo": "Mexico, Brazil and Canada, a new progressive alliance to counter Donald Trump",
+      "fuente": "El País México",
+      "fecha": "2026-12-25T10:06:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "The recent G20 summit provides a fresh opportunity for diplomatic cooperation to challenge US dominance in the region amid a growing conservative wave",
+      "url": "https://english.elpais.com/international/2026-12-25/mexico-brazil-and-canada-a-new-progressive-alliance-to-counter-donald-trump.html",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://images.english.elpais.com/resizer/v2/U4KN7FKOQJG2NBMQ74ERFU7BKM.jpg?auth=79e8df2984e74c30fbc0cdcf3d1148ad66dd1b129097482dd0b40a80d1f289d7",
+        "alt": "Sheinbaum, Lula y Carney crean un grupo trilateral sobre comercio y seguridad en el G20",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://english.elpais.com/international/2026-12-25/mexico-brazil-and-canada-a-new-progressive-alliance-to-counter-donald-trump.html",
+            "titulo": "Mexico, Brazil and Canada, a new progressive alliance to counter Donald Trump",
+            "extracto": "The recent G20 summit provides a fresh opportunity for diplomatic cooperation to challenge US dominance in the region amid a growing conservative wave"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La historia sobre un acto de bondad que se hizo viral la Navidad pasada (y cómo siguieron sus vidas)",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-25T22:28:14.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Rob y Dianne Parsons invitaron a un hombre a su casa y vivió con ellos durante 45 años.",
+      "url": "https://www.bbc.com/mundo/articles/cmy99qd3jznxo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/ae5d/live/bb007490-ffec-11f1-83aa-1be806eb3ef7.png",
+        "alt": "Imagen de la nota: La historia sobre un acto de bondad que se hizo viral la Navidad pasada (y cómo siguieron sus vidas)",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cmy99qd3jznxo",
+            "titulo": "La historia sobre un acto de bondad que se hizo viral la Navidad pasada (y cómo siguieron sus vidas)",
+            "extracto": "Rob y Dianne Parsons invitaron a un hombre a su casa y vivió con ellos durante 45 años."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Auxilia Marina a cinco pescadores en aguas de Yucatán",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-25T22:24:14.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Una falla mecánica dejó a la embarcación varada a 20 kilómetros de la costa",
+      "url": "https://www.excelsior.com.mx/nacional/auxilia-marina-cinco-pescadores-yucatan",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2ee5f5c1520.jpeg",
+        "alt": "Imagen de la nota: Auxilia Marina a cinco pescadores en aguas de Yucatán",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/auxilia-marina-cinco-pescadores-yucatan",
+            "titulo": "Auxilia Marina a cinco pescadores en aguas de Yucatán",
+            "extracto": "Una falla mecánica dejó a la embarcación varada a 20 kilómetros de la costa"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Vinculan a proceso a conductor por 262 migrantes en Huimanguillo, Tabasco",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-25T22:11:19.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La FGR obtuvo la vinculación a proceso de Filiberto \"N\" y prisión preventiva tras el rescate de 262 migrantes en Huimanguillo, Tabasco.",
+      "url": "https://www.excelsior.com.mx/nacional/vinculan-proceso-conductor-por-262-migrantes-huimanguillo-tabasco",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2ee9edd94d8.jpeg",
+        "alt": "Imagen de la nota: Vinculan a proceso a conductor por 262 migrantes en Huimanguillo, Tabasco",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/vinculan-proceso-conductor-por-262-migrantes-huimanguillo-tabasco",
+            "titulo": "Vinculan a proceso a conductor por 262 migrantes en Huimanguillo, Tabasco",
+            "extracto": "La FGR obtuvo la vinculación a proceso de Filiberto \"N\" y prisión preventiva tras el rescate de 262 migrantes en Huimanguillo, Tabasco."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheikh Hasina volverá a Bangladesh pese a su condena a muerte, anuncia su partido",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-25T20:46:20.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La ex primera ministra Sheikh Hasina planea regresar a Bangladesh el 28 de diciembre, pese a haber sido condenada a muerte por crímenes de lesa humanidad, según su partido, hoy apartado del poder. Tras más de dos años de exilio en India, su posible retorno ha agravado las…",
+      "url": "https://www.france24.com/es/video/20261225-heikh-hasina-volver%C3%A1-a-bangladesh-pese-a-su-condena-a-muerte-anuncia-su-partido",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/b7c33510-00a0-11f2-bb6d-dda51d11c6f2/w:1024/p:16x9/ES-20261225-141117-141307-CS.jpg",
+        "alt": "Imagen de la nota: Sheikh Hasina volverá a Bangladesh pese a su condena a muerte, anuncia su partido",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261225-heikh-hasina-volver%C3%A1-a-bangladesh-pese-a-su-condena-a-muerte-anuncia-su-partido",
+            "titulo": "Sheikh Hasina volverá a Bangladesh pese a su condena a muerte, anuncia su partido",
+            "extracto": "La ex primera ministra Sheikh Hasina planea regresar a Bangladesh el 28 de diciembre, pese a haber sido condenada a muerte por crímenes de lesa humanidad, según su partido, hoy apartado del poder. Tras más de dos años de exilio en India, su posible retorno ha agravado las…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Finlandia: el objeto volador derribado era \"probablemente\" un misil ruso cargado de explosivos",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-25T20:45:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El objeto volador derribado el pasado 23 de diciembre en el centro de Finlandia era \"probablemente\" un misil de crucero ruso que transportaba explosivos, declaró este 25 el presidente finlandés, quien añadió que, por el momento, nada indicaba que se tratara de un acto…",
+      "url": "https://www.france24.com/es/video/20261225-finlandia-el-objeto-volador-derribado-era-probablemente-un-misil-ruso-cargado-de-explosivos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/157a36be-00a0-11f2-a7ab-b345180e84f4/w:1024/p:16x9/ES-20261225-140853-141043-CS.jpg",
+        "alt": "Imagen de la nota: Finlandia: el objeto volador derribado era \"probablemente\" un misil ruso cargado de explosivos",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261225-finlandia-el-objeto-volador-derribado-era-probablemente-un-misil-ruso-cargado-de-explosivos",
+            "titulo": "Finlandia: el objeto volador derribado era \"probablemente\" un misil ruso cargado de explosivos",
+            "extracto": "El objeto volador derribado el pasado 23 de diciembre en el centro de Finlandia era \"probablemente\" un misil de crucero ruso que transportaba explosivos, declaró este 25 el presidente finlandés, quien añadió que, por el momento, nada indicaba que se tratara de un acto…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los 5 empleos que más y menos crecerán en el mundo entre 2027 y 2032",
+      "fuente": "El Economista",
+      "fecha": "2026-12-25T17:26:13.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El avance de la inteligencia artificial impulsará nuevas ocupaciones tecnológicas, pero reducirá la demanda de trabajadores en otras áreas.",
+      "url": "https://www.eleconomista.com.mx/capital-humano/5-empleos-creceran-mundo-2027-20261225-850709.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/16/6b23244023ec1.png",
+        "alt": "Imagen de la nota: Los 5 empleos que más y menos crecerán en el mundo entre 2027 y 2032",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/capital-humano/5-empleos-creceran-mundo-2027-20261225-850709.html",
+            "titulo": "Los 5 empleos que más y menos crecerán en el mundo entre 2027 y 2032",
+            "extracto": "El avance de la inteligencia artificial impulsará nuevas ocupaciones tecnológicas, pero reducirá la demanda de trabajadores en otras áreas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los CD resurgen mientras la \"generación Z\" compra música que quizá nunca reproduzca",
+      "fuente": "El Economista",
+      "fecha": "2026-12-25T16:48:33.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las ventas de CD en Estados Unidos aumentaron 16% interanual en el primer semestre de 2026, según el proveedor de datos Luminate, mientras los seguidores más jóvenes, que crecieron con Spotify y otros servicios de canciones por internet, buscan tener su música en propiedad.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/cd-resurgen-generacion-z-compra-musica-quiza-nunca-reproduzca-20261225-850708.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2009/01/30/66e4bc5e433b3.jpeg",
+        "alt": "Imagen de la nota: Los CD resurgen mientras la \"generación Z\" compra música que quizá nunca reproduzca",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/arteseideas/cd-resurgen-generacion-z-compra-musica-quiza-nunca-reproduzca-20261225-850708.html",
+            "titulo": "Los CD resurgen mientras la \"generación Z\" compra música que quizá nunca reproduzca",
+            "extracto": "Las ventas de CD en Estados Unidos aumentaron 16% interanual en el primer semestre de 2026, según el proveedor de datos Luminate, mientras los seguidores más jóvenes, que crecieron con Spotify y otros servicios de canciones por internet, buscan tener su música en propiedad."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El rey Carlos advierte en su mensaje de Navidad que la IA no debe eclipsar a la humanidad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-25T16:39:31.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "El rey Carlos de Reino Unido aprovechó su mensaje anual de Navidad del viernes para lanzar otra advertencia sobre el auge de la inteligencia artificial, afirmando que nunca se debe permitir que el \"calor blanco de la tecnología\" brille más que la luz de la humanidad.",
+      "url": "https://www.eleconomista.com.mx/internacionales/rey-carlos-advierte-mensaje-navidad-ia-debe-eclipsar-humanidad-20261225-850707.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2e9c0fd9c0c.jpeg",
+        "alt": "Imagen de la nota: El rey Carlos advierte en su mensaje de Navidad que la IA no debe eclipsar a la humanidad",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/rey-carlos-advierte-mensaje-navidad-ia-debe-eclipsar-humanidad-20261225-850707.html",
+            "titulo": "El rey Carlos advierte en su mensaje de Navidad que la IA no debe eclipsar a la humanidad",
+            "extracto": "El rey Carlos de Reino Unido aprovechó su mensaje anual de Navidad del viernes para lanzar otra advertencia sobre el auge de la inteligencia artificial, afirmando que nunca se debe permitir que el \"calor blanco de la tecnología\" brille más que la luz de la humanidad."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Por qué el fenómeno de El Niño se llama así (incluso en inglés) y cuál es su vínculo con la Navidad",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-25T16:30:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los cambios observados a finales de año por los pescadores peruanos los llevaron a relacionar dichas alteraciones con el nacimiento del niño Jesús.",
+      "url": "https://www.bbc.com/mundo/articles/c6d00gelp2myo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d591/live/39e421d0-00a6-11f2-965b-77df2263b255.jpg",
+        "alt": "Imagen de la nota: Por qué el fenómeno de El Niño se llama así (incluso en inglés) y cuál es su vínculo con la Navidad",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c6d00gelp2myo",
+            "titulo": "Por qué el fenómeno de El Niño se llama así (incluso en inglés) y cuál es su vínculo con la Navidad",
+            "extracto": "Los cambios observados a finales de año por los pescadores peruanos los llevaron a relacionar dichas alteraciones con el nacimiento del niño Jesús."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Harry Potter: Ver la serie o boicotear, el rompecabezas de los fans",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-25T15:58:54.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Este viernes 25 de diciembre, Hogwarts reabrirá sus puertas para una nueva generación de espectadores. Pero entre el fervor global y el rechazo a las posiciones de J.K. Rowling sobre las cuestiones de género, el lanzamiento de la serie enfrenta a los fans a un dilema sin…",
+      "url": "https://www.rfi.fr/es/cultura/20261225-harry-potter-ver-la-serie-o-boicotear-el-rompecabezas-de-los-fans",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/32b44804-fc91-11f1-9453-c96e65c7c051/w:1024/p:16x9/arabella-stanton-dominic-mclaughlin-alastair-stout.jpg",
+        "alt": "Imagen de la nota: Harry Potter: Ver la serie o boicotear, el rompecabezas de los fans",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/cultura/20261225-harry-potter-ver-la-serie-o-boicotear-el-rompecabezas-de-los-fans",
+            "titulo": "Harry Potter: Ver la serie o boicotear, el rompecabezas de los fans",
+            "extracto": "Este viernes 25 de diciembre, Hogwarts reabrirá sus puertas para una nueva generación de espectadores. Pero entre el fervor global y el rechazo a las posiciones de J.K. Rowling sobre las cuestiones de género, el lanzamiento de la serie enfrenta a los fans a un dilema sin…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-25T15:21:32.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux",
+            "titulo": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+            "extracto": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cuba: La Habana, una ciudad que resiste a la crisis, entre apagones y pérdida de vínculo social",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-25T15:10:07.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cuba enfrenta una crisis que atraviesa la vida cotidiana: apagones prolongados, escasez de alimentos y medicamentos, basura acumulada y precios cada vez más difíciles de pagar. En su reportaje, nuestra corresponsal Yasna Mussa recorre la ciudad de La Habana y recoge las voces…",
+      "url": "https://www.rfi.fr/es/programas/grandes-reportajes-de-rfi/20261225-cuba-la-habana-una-ciudad-que-resiste-a-la-crisis-entre-apagones-y-p%C3%A9rdida-de-v%C3%ADnculo-social",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/5df5731e-fb31-11f1-b186-216aed18483f/w:1024/p:16x9/AP26261796950588.jpg",
+        "alt": "Imagen de la nota: Cuba: La Habana, una ciudad que resiste a la crisis, entre apagones y pérdida de vínculo social",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/grandes-reportajes-de-rfi/20261225-cuba-la-habana-una-ciudad-que-resiste-a-la-crisis-entre-apagones-y-p%C3%A9rdida-de-v%C3%ADnculo-social",
+            "titulo": "Cuba: La Habana, una ciudad que resiste a la crisis, entre apagones y pérdida de vínculo social",
+            "extracto": "Cuba enfrenta una crisis que atraviesa la vida cotidiana: apagones prolongados, escasez de alimentos y medicamentos, basura acumulada y precios cada vez más difíciles de pagar. En su reportaje, nuestra corresponsal Yasna Mussa recorre la ciudad de La Habana y recoge las voces…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tres mercados navideños para descubrir París durante las fiestas",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-25T14:06:46.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "París se llena de luces y magia durante la temporada navideña. Una de las mejores formas de vivirla es recorrer sus tradicionales mercados navideños o, como los llaman en Francia, marchés de Noël. Visitamos los mercadillos de Notre-Dame y Saint-Michel, y también el mítico…",
+      "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261225-tres-mercados-navide%C3%B1os-para-descubrir-par%C3%ADs-en-navidad",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/068ddd10-006c-11f2-b072-c96e65c7c051/w:1024/p:16x9/1000153708.jpg",
+        "alt": "Imagen de la nota: Tres mercados navideños para descubrir París durante las fiestas",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261225-tres-mercados-navide%C3%B1os-para-descubrir-par%C3%ADs-en-navidad",
+            "titulo": "Tres mercados navideños para descubrir París durante las fiestas",
+            "extracto": "París se llena de luces y magia durante la temporada navideña. Una de las mejores formas de vivirla es recorrer sus tradicionales mercados navideños o, como los llaman en Francia, marchés de Noël. Visitamos los mercadillos de Notre-Dame y Saint-Michel, y también el mítico…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Chester, el superpollo cuyo origen está rodeado de misterio y que conquistó la Navidad en Brasil",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-25T13:59:15.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Una empresa quiso competir con el pavo en Navidad y terminó creando un ave muy particular, rodeada de secretos que lleva décadas dando de qué hablar.",
+      "url": "https://www.bbc.com/mundo/articles/cqlymprzz1e9o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9a6e/live/be499280-fee3-11f1-b462-6bbda1ac84cb.png",
+        "alt": "Imagen de la nota: Chester, el superpollo cuyo origen está rodeado de misterio y que conquistó la Navidad en Brasil",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqlymprzz1e9o",
+            "titulo": "Chester, el superpollo cuyo origen está rodeado de misterio y que conquistó la Navidad en Brasil",
+            "extracto": "Una empresa quiso competir con el pavo en Navidad y terminó creando un ave muy particular, rodeada de secretos que lleva décadas dando de qué hablar."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Israel: Eisenkot y Netanyahu se reúnen en un clima tenso para hablar de la ayuda militar estadounidense",
       "fuente": "RFI Español",
       "fecha": "2026-12-25T13:37:14.000Z",
@@ -211,13 +896,43 @@
       }
     },
     {
+      "titulo": "The Grug Brained Developer (2022)",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-25T13:35:44.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://grugbrain.dev/ Comments URL: https://news.ycombinator.com/item?id=51049398 Points: 537 # Comments: 180",
+      "url": "https://grugbrain.dev/",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://grugbrain.dev/",
+            "titulo": "The Grug Brained Developer (2022)",
+            "extracto": "Article URL: https://grugbrain.dev/ Comments URL: https://news.ycombinator.com/item?id=51049398 Points: 537 # Comments: 180"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "En directo: El jefe de la OTAN califica la violación del espacio aéreo de Finlandia de \"peligrosa\"",
       "fuente": "France 24 Español",
       "fecha": "2026-12-25T13:34:02.000Z",
       "categoria": "mexico-mundo",
       "resumen": "El jefe de la OTAN, Mark Rutte, dijo el viernes que la alianza se solidariza con Finlandia, que acusó a Rusia de violar su espacio aéreo con un misil a principios de esta semana. Rutte habló después de que Rusia rechazara un llamado de Ucrania para extender su alto el fuego…",
       "url": "https://www.france24.com/es/europa/20261225-en-directo-el-jefe-de-la-otan-califica-la-violaci%C3%B3n-del-espacio-a%C3%A9reo-de-finlandia-de-peligrosa",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/finlandia-objeto-derribado-muy-probablemente-era-un-misil-ruso/a-80296152"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.france24.com/media/display/80061f0a-ee73-11f1-ad6e-bb901a9e300d/w:1024/p:16x9/AP26336578306401.jpg",
@@ -225,7 +940,6 @@
         "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -236,6 +950,12 @@
             "url": "https://www.france24.com/es/europa/20261225-en-directo-el-jefe-de-la-otan-califica-la-violaci%C3%B3n-del-espacio-a%C3%A9reo-de-finlandia-de-peligrosa",
             "titulo": "En directo: El jefe de la OTAN califica la violación del espacio aéreo de Finlandia de \"peligrosa\"",
             "extracto": "El jefe de la OTAN, Mark Rutte, dijo el viernes que la alianza se solidariza con Finlandia, que acusó a Rusia de violar su espacio aéreo con un misil a principios de esta semana. Rutte habló después de que Rusia rechazara un llamado de Ucrania para extender su alto el fuego…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/finlandia-objeto-derribado-muy-probablemente-era-un-misil-ruso/a-80296152",
+            "titulo": "Finlandia: objeto derribado “muy probablemente” era un misil ruso",
+            "extracto": "El presidente finlandés, Alexander Stubb, aseguró que el “riesgo de una escalada no deliberada” es real. El misil, un Kh-101, fue abatido por aviones F-18."
           }
         ]
       }
@@ -642,7 +1362,12 @@
       "categoria": "mexico-mundo",
       "resumen": "Es la primera de tres treguas acordadas entre Moscú, Kiev y Washington con motivo de las fiestas de fin de año, casi cinco años después del inicio de la invasión rusa.",
       "url": "https://www.dw.com/es/ucrania-y-rusia-la-tregua-navide%C3%B1a-se-mantiene-pese-a-incidentes/a-80293706",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/mundo/la-segunda-navidad-de-leon-xiv-un-reclamo-a-la-conciencia-con-la-mente-en-ucrania-y-gaza-33729524"
+        }
+      ],
       "relevancia": 4,
       "imagen": {
         "url": "https://static.dw.com/image/80293094_6.jpg",
@@ -650,7 +1375,6 @@
         "credito": "DW Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -661,6 +1385,12 @@
             "url": "https://www.dw.com/es/ucrania-y-rusia-la-tregua-navide%C3%B1a-se-mantiene-pese-a-incidentes/a-80293706",
             "titulo": "Ucrania y Rusia: la tregua navideña se mantiene pese a incidentes",
             "extracto": "Es la primera de tres treguas acordadas entre Moscú, Kiev y Washington con motivo de las fiestas de fin de año, casi cinco años después del inicio de la invasión rusa."
+          },
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mundo/la-segunda-navidad-de-leon-xiv-un-reclamo-a-la-conciencia-con-la-mente-en-ucrania-y-gaza-33729524",
+            "titulo": "La segunda Navidad de León XIV: un reclamo a la conciencia con la mente en Ucrania y Gaza",
+            "extracto": "León XIV celebró su segunda Navidad como papa, apenas tres meses después de su operación de pulmón"
           }
         ]
       }
