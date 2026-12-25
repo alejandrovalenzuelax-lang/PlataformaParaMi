@@ -315,7 +315,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 ### G-49 · Profundizar la ruta de fundamentos y el bloque 2
 - **Estado por bloque:**
   - `fundamentos-1` (ruta/fundamentos 01 a 07): en revisión (gemini)
-  - `fundamentos-2` (ruta/fundamentos 08 a 14): pendiente
+  - `fundamentos-2` (ruta/fundamentos 08 a 14): en revisión (gemini)
   - `FP30` (Sistemas operativos): pendiente
   - `FP31` (Frameworks de programación web): pendiente
   - `FP32` (Modelado y simulación de bases de datos): pendiente

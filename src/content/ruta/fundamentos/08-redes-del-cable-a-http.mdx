@@ -2,7 +2,7 @@
 titulo: "Redes: del cable a HTTP, IPv4, subredes, DNS, TCP y UDP"
 ruta: fundamentos
 orden: 8
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -53,6 +53,108 @@ Prueba distintos prefijos (`/24`, `/26`, `/30`) y observa cómo cambia la másca
 <Cuidado>
   Las direcciones privadas (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) no se enrutan directamente en internet público: tu router aplica **NAT** para traducirlas a una IP pública.
 </Cuidado>
+
+## Por qué existen capas independientes y errores comunes
+
+Cada capa resuelve un problema concreto sin enterarse de los detalles de las demás: HTTP funciona igual sobre Wi-Fi, fibra óptica o 5G porque la capa de enlace cambia sin tocar la de aplicación. Al enviar un paquete, cada capa agrega su propia cabecera (*encapsulación*) y el receptor las quita en orden inverso (*desencapsulación*).
+
+Errores frecuentes al empezar con redes:
+
+- **Confundir MAC con IP:** la dirección MAC solo tiene alcance dentro de tu segmento local (salto a salto); la IP identifica el origen y el destino de extremo a extremo.
+- **Usar la dirección de red o de difusión para un equipo:** en `192.168.1.0/24`, asignar `.0` o `.255` a un servidor rompe la comunicación en la mayoría de los sistemas.
+- **Creer que DNS usa solo UDP o solo TCP:** las consultas normales viajan por UDP puerto `53`, pero respuestas grandes o transferencias de zona cambian a TCP puerto `53`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular todos los datos de `10.20.30.145/27`
+
+1. **Bits de host:** `32 - 27 = 5` bits.
+2. **Tamaño de bloque:** `2⁵ = 32` direcciones por subred en el último octeto.
+3. **Máscara decimal:** los 3 bits encendidos en el último octeto valen `128 + 64 + 32 = 224` → `255.255.255.224`.
+4. **Múltiplos de 32:** `0, 32, 64, 96, 128, 160, ...`. El valor `145` cae entre `128` y `159`.
+5. **Resultado:** red `10.20.30.128`, primer host `10.20.30.129`, último host `10.20.30.158`, difusión `10.20.30.159` y `32 - 2 = 30` hosts usables.
+
+### Ejemplo 2: Costo real en latencia de TCP frente a UDP
+
+Supón un enlace con tiempo de ida y vuelta (**RTT**) de `40 ms`:
+
+1. **Con TCP (HTTP sin reutilizar conexión):** 1 RTT para el saludo en tres vías (`SYN`, `SYN-ACK`, `ACK`) + 1 RTT para la petición y respuesta HTTP = **`80 ms`** mínimos antes de recibir los datos (y 1 RTT extra si se negocia TLS 1.3).
+2. **Con UDP (consulta DNS):** el cliente manda el datagrama y recibe la respuesta en **1 RTT (`40 ms`)**, sin saludo previo.
+
+Por eso HTTP/3 usa QUIC sobre UDP: combina confiabilidad y cifrado reduciendo los viajes de ida y vuelta al establecer conexión.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Subred /28 para una oficina pequeña"
+  pista="Con /28 quedan 4 bits para host, así que los bloques en el último octeto avanzan de 16 en 16."
+>
+  Para la dirección `192.168.10.50/28`, calcula la máscara decimal, la dirección de red, la dirección de difusión y la cantidad de hosts usables.
+<div slot="solucion">
+
+- **Bits de host:** `32 - 28 = 4` → bloques de `2⁴ = 16` direcciones.
+- **Máscara decimal:** `128 + 64 + 32 + 16 = 240` → `255.255.255.240`.
+- **Dirección de red:** el múltiplo de 16 menor o igual a 50 es `48` → `192.168.10.48`.
+- **Dirección de difusión:** `48 + 16 - 1 = 63` → `192.168.10.63`.
+- **Hosts usables:** `16 - 2 = 14` (del `.49` al `.62`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Están en la misma subred?"
+  pista="Encuentra el bloque de tamaño 64 al que pertenece cada dirección en una /26."
+>
+  Dos equipos tienen las direcciones `192.168.1.60/26` y `192.168.1.70/26`. ¿Pueden comunicarse directamente en capa 2 (switch) o necesitan un router? Justifica con sus direcciones de red.
+<div slot="solucion">
+
+- Una `/26` divide el último octeto en bloques de `2⁶ = 64`: `0..63`, `64..127`, `128..191` y `192..255`.
+- `192.168.1.60/26` pertenece a la red `192.168.1.0/26`.
+- `192.168.1.70/26` pertenece a la red `192.168.1.64/26`.
+- Como están en **redes distintas**, **necesitan un router** (puerta de enlace) para enrutar los paquetes entre ambas subredes.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="División con VLSM de 172.16.0.0/24"
+  pista="Asigna siempre primero la subred más grande para evitar solapamientos."
+>
+  Debes dividir `172.16.0.0/24` en tres subredes sin desperdiciar direcciones: departamento A (50 hosts), departamento B (25 hosts) y departamento C (10 hosts). Indica el prefijo CIDR y el bloque de cada una.
+<div slot="solucion">
+
+1. **Departamento A (50 hosts):** necesita `2⁶ - 2 = 62` hosts → `/26` (`172.16.0.0/26`, rango `.0` a `.63`).
+2. **Departamento B (25 hosts):** necesita `2⁵ - 2 = 30` hosts → `/27` (`172.16.0.64/27`, rango `.64` a `.95`).
+3. **Departamento C (10 hosts):** necesita `2⁴ - 2 = 14` hosts → `/28` (`172.16.0.96/28`, rango `.96` a `.111`).
+4. Quedan libres las direcciones `.112` a `.255` para crecimiento futuro.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Límite de rendimiento por ventana TCP"
+  pista="Throughput máximo ≈ (Ventana en bits) / RTT en segundos."
+>
+  Una conexión TCP tiene una ventana de recepción fija de `64 KiB` (`65 536` bytes) sobre un enlace con `RTT = 50 ms` (`0.05 s`). ¿Cuál es la tasa máxima teórica de transferencia en megabits por segundo (Mbps)?
+<div slot="solucion">
+
+- Ventana en bits: `65 536 bytes × 8 bits/byte = 524 288 bits`.
+- Tasa máxima: `524 288 bits / 0.05 s = 10 485 760 bits/s ≈ 10.49 Mbps`.
+- Aunque el enlace físico sea de 100 Mbps, una ventana pequeña en enlaces con alta latencia limita el rendimiento real (por eso existe *TCP Window Scaling*).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre la `<CalculadoraSubredes />` de esta lección e introduce `10.0.4.130/25`, `10.0.4.130/26` y `10.0.4.130/28`.
+2. Antes de mirar el resultado de la calculadora, anota en papel la máscara, red, difusión y hosts usables de cada una.
+3. Compara tus cálculos con la herramienta y verifica que en todos los casos `Red = IP & Máscara`.
+4. **Criterio de comprobación:** debes acertar 3 de 3 bloques sin margen de error en la red ni en la difusión.
 
 ## Videos de apoyo
 
@@ -108,6 +210,70 @@ Prueba distintos prefijos (`/24`, `/26`, `/30`) y observa cómo cambia la másca
   ]}
 >
   ¿Cuál es la dirección de red de la IP `192.168.1.75/26`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La red 10.20.30.128/27 con 30 hosts usables y difusión en .159.',
+    'La red 10.20.30.128/27 con 32 hosts usables y difusión en .160.',
+    'La red 10.20.30.144/27 con 14 hosts usables y difusión en .159.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: un prefijo /27 deja 5 bits de host (bloques de 32), por lo que 145 pertenece a 128..159 con 30 hosts usables.',
+    '32 es el total de direcciones del bloque, no los hosts usables, y .160 ya inicia la siguiente subred.',
+    '144..159 corresponde a bloques de 16 direcciones propios de una /28, no de una /27.',
+  ]}
+>
+  ¿A qué subred pertenece la dirección `10.20.30.145/27` y cuántos hosts usables admite?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La dirección IP origen se reescribe en cada salto mientras la MAC permanece fija de extremo a extremo.',
+    'Tanto la dirección MAC como la dirección IP permanecen sin cambios desde tu computadora hasta el servidor.',
+    'La dirección MAC cambia en cada salto entre routers mientras la IP origen y destino se mantienen extremo a extremo.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Es justo al revés: la IP identifica los extremos (salvo NAT) y la MAC solo sirve dentro de cada enlace local.',
+    'Cada router desencapsula la trama de capa 2 y crea una nueva con las MAC del siguiente enlace.',
+    'Correcto: la capa de enlace entrega salto a salto usando MAC, y la capa IP enruta de origen a destino.',
+  ]}
+>
+  Cuando un paquete viaja desde tu red local hasta un servidor remoto pasando por varios routers (sin NAT intermedio), ¿cómo cambian las direcciones MAC e IP?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque los dos equipos pertenecen a subredes distintas y requieren una puerta de enlace (router) para comunicarse.',
+    'Porque el prefijo /26 solo permite direcciones pares y rechaza cualquier dirección terminada en número impar.',
+    'Porque las direcciones privadas de la familia 192.168.x.x están bloqueadas para tráfico interno en redes locales.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: .60 está en 192.168.1.0/26 y .70 está en 192.168.1.64/26; al ser redes distintas necesitan un router.',
+    'CIDR no distingue entre direcciones pares e impares para habilitar la comunicación.',
+    'El rango 192.168.0.0/16 está diseñado precisamente para redes locales privadas.',
+  ]}
+>
+  ¿Por qué `192.168.1.60/26` y `192.168.1.70/26` no pueden intercambiar tramas directamente a través de un switch simple sin enrutamiento?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que DNS cifra automáticamente todo el contenido HTML de la página web antes de abrir la conexión.',
+    'Que el servidor web guarda el certificado TLS durante cinco minutos y luego cierra todas las sesiones.',
+    'Que los resolutores pueden guardar la respuesta IP en caché durante 300 segundos antes de volver a consultar.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'DNS solo resuelve nombres a registros; el cifrado del contenido web corresponde a TLS.',
+    'El TTL de DNS controla la caché de nombres, no la duración de certificados ni sesiones HTTP.',
+    'Correcto: el TTL (Time To Live) indica cuántos segundos es válida la respuesta DNS en caché.',
+  ]}
+>
+  Si un registro DNS `A` tiene un `TTL` de `300`, ¿qué significa ese valor en la práctica?
 </Pregunta>
 
 ## Tarjetas de repaso
