@@ -2,7 +2,7 @@
 titulo: Autenticación
 ruta: fullstack
 orden: 9
-duracion_min: 35
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -36,6 +36,117 @@ Una vez verificada la identidad, el servidor necesita recordar quién hace las s
 ## Autenticación no es autorización
 
 Confirmar que alguien inició sesión (**autenticación**) no significa que pueda ver o editar cualquier recurso. En cada endpoint del servidor debes comprobar la **autorización** (roles y propiedad del recurso): por ejemplo, verificar que `pedido.usuarioId === sesion.usuarioId` antes de devolver o borrar el pedido.
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 8** expusimos la API REST de **Cafetería Ejemplo A**. Sin autenticación, cualquiera podría llamar `DELETE /api/productos/1` o consultar los ingresos del día. En esta **lección 9** protegemos el panel del dueño con sesiones seguras (`Argon2id` + cookies `HttpOnly; Secure; SameSite=Lax`) y control de roles; en la **lección 10** escribiremos pruebas automatizadas que verifiquen que un usuario no autenticado recibe `401` y un cliente normal recibe `403`.
+
+## Cuándo NO construir tu propia autenticación y errores comunes
+
+- **Cuándo NO programar autenticación desde cero:** si tu app es pública sin cuentas (como el menú estático de la lección 4) no inventes login; y si necesitas inicio de sesión federado complejo (OAuth/SAML empresarial), usa bibliotecas auditadas o proveedores estándar en vez de inventar tu propio esquema de tokens.
+- **Error 1 — Responder distinto «correo no existe» vs. «contraseña incorrecta»:** permite a un tercero enumerar qué correos están registrados; responde siempre un mensaje genérico (`"Credenciales inválidas"`) con código `401`.
+- **Error 2 — No regenerar el identificador de sesión al iniciar sesión:** si reutilizas un `sid` previo al login, abres vulnerabilidad de fijación de sesión (*session fixation*); genera siempre un nuevo `sid` criptográficamente aleatorio tras autenticar.
+- **Error 3 — Confundir `401 Unauthorized` con `403 Forbidden`:** `401` significa «no sé quién eres (falta sesión o expiró)»; `403` significa «sé quién eres, pero tu rol no tiene permiso para esta acción».
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Flujo de inicio de sesión seguro del dueño de «Cafetería Ejemplo A»
+
+1. El formulario envía `{ correo, contrasena }` por **HTTPS** a `POST /api/sesion`.
+2. El servidor busca el usuario por `correo` (consulta parametrizada) y verifica `contrasena` contra el hash **Argon2id** almacenado (en tiempo constante).
+3. Si falla, incrementa el contador de *rate limiting* y devuelve `401 { "error": "Credenciales inválidas" }`.
+4. Si acierta, genera un `sid` aleatorio de `32 bytes` (`256 bits`), lo guarda en la tabla `sesiones` con expiración (`expira_en`) y responde:
+   ```text
+   Set-Cookie: sid=<hex_aleatorio>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=28800
+   ```
+
+### Ejemplo 2: Middleware de autenticación (`401`) y autorización (`403`) en TypeScript
+
+```ts
+export function verificarAcceso(
+  sesion: { usuarioId: number; rol: 'cliente' | 'dueno' } | null,
+  rolRequerido: 'cliente' | 'dueno',
+): { ok: true } | { ok: false; status: 401 | 403; error: string } {
+  if (!sesion) {
+    return { ok: false, status: 401, error: 'Inicia sesión para continuar' };
+  }
+  if (rolRequerido === 'dueno' && sesion.rol !== 'dueno') {
+    return { ok: false, status: 403, error: 'No tienes permiso para esta acción' };
+  }
+  return { ok: true };
+}
+```
+
+Un visitante sin cookie recibe `401`; un `'cliente'` que intenta `POST /api/productos` recibe `403`; solo `'dueno'` pasa.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distinguir 401 Unauthorized de 403 Forbidden"
+  pista="401 = falta identidad válida; 403 = identidad válida sin permiso suficiente."
+>
+  Indica si el servidor de Cafetería Ejemplo A debe responder `401` o `403` en cada caso:
+  a) Una petición `POST /api/productos` llega sin cookie `sid`.
+  b) Un usuario autenticado con rol `'cliente'` intenta `DELETE /api/productos/3`.
+  c) Una petición llega con una cookie `sid` cuya sesión expiró hace dos horas.
+<div slot="solucion">
+
+- a) **`401 Unauthorized`** (no hay sesión activa).
+- b) **`403 Forbidden`** (está autenticado, pero carece del rol `'dueno'`).
+- c) **`401 Unauthorized`** (la sesión ya no es válida y debe autenticarse de nuevo).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comparar sesiones en servidor frente a JWT en cierre de sesión inmediato"
+  pista="Piensa qué ocurre si le roban la laptop al dueño de la cafetería y pulsa «Cerrar todas las sesiones»."
+>
+  El dueño de Cafetería Ejemplo A pierde su teléfono y necesita revocar su sesión de inmediato. Explica qué sucede con **sesiones guardadas en BD/Redis** frente a un **JWT sin estado de 24 horas**.
+<div slot="solucion">
+
+- **Con sesiones en servidor:** borras la fila de `sesiones` para ese `usuario_id` → el teléfono pierde acceso en el **siguiente milisegundo**.
+- **Con JWT sin estado de 24 h:** el token sigue siendo criptográficamente válido hasta cumplir las 24 horas a menos que implementes una lista de revocación en servidor (o uses tokens de acceso muy cortos de `5–15 min` con *refresh tokens* revocables).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Prevenir enumeración de usuarios en el endpoint de login"
+  pista="Evita revelar por mensaje ni por diferencia obvia de tiempo si un correo existe o no en la base."
+>
+  Un backend responde `404 { "error": "Correo no registrado" }` cuando el correo no existe y `401 { "error": "Contraseña incorrecta" }` cuando sí existe. ¿Por qué es un riesgo y cómo debe responder?
+<div slot="solucion">
+
+- Permite a cualquiera probar listas de correos y descubrir qué clientes tienen cuenta en el sitio (**enumeración de usuarios**).
+- **Corrección:** devolver en ambos casos **`401 Unauthorized`** con el mismo mensaje genérico `{ "error": "Credenciales inválidas" }` (y aplicar límite de intentos por IP/cuenta).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calcular la duración de Max-Age y tamaño de entropía de un sid"
+  pista="32 bytes = 256 bits; 8 horas = 8 × 3600 segundos."
+>
+  Si generas un `sid` con `crypto.randomBytes(32)` y configuras `Max-Age=28800`, ¿cuántos bits de entropía tiene el token, cuántos caracteres ocupa en hexadecimal y cuántas horas dura la sesión?
+<div slot="solucion">
+
+- **Entropía:** `32 bytes × 8 bits/byte = 256 bits` (imposible de adivinar por fuerza bruta).
+- **Longitud en hexadecimal:** `32 × 2 = 64` caracteres hexadecimales.
+- **Duración:** `28 800 / 3600 = 8 horas` (un turno completo de trabajo en la cafetería).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Usando el módulo nativo `node:crypto`, escribe un script `probar-auth.mjs` que genere un `sid` con `randomBytes(32).toString('hex')` (comprueba longitud `64`) y derive un hash con `scryptSync` + sal única aleatoria de `16 bytes`, verificando con `timingSafeEqual`.
+2. Agrega `verificarAcceso` del Ejemplo 2 y prueba con `assert` los tres casos: `null → 401`, `cliente → 403` y `dueno → ok: true`.
+3. **Criterio de comprobación:** `node probar-auth.mjs` pasa todas las aserciones y compruebas que la misma contraseña con dos sales distintas genera dos hashes completamente diferentes.
 
 <Video youtube="mbsmsi7l3r4" inicio="0:00" fin="16:00" titulo="JWT Authentication Tutorial - Node.js" canal="Web Dev Simplified (inglés)" />
 
@@ -87,6 +198,70 @@ Confirmar que alguien inició sesión (**autenticación**) no significa que pued
   ]}
 >
   ¿Qué evita que un usuario autenticado borre registros que pertenecen a otra persona?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '403 Forbidden, porque el usuario sí está autenticado pero su rol no tiene permiso para borrar productos.',
+    '401 Unauthorized, porque el servidor desconoce completamente quién envió la petición.',
+    '200 OK con el mensaje "No autorizado" dentro del cuerpo para no romper el navegador.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 401 es falta de autenticación válida; 403 indica que la identidad es conocida pero carece de permisos.',
+    'Como el cliente tiene una sesión válida, el servidor sí sabe quién es.',
+    'Nunca se devuelve 200 OK cuando se deniega un acceso.',
+  ]}
+>
+  Un usuario con sesión activa de rol `'cliente'` intenta ejecutar `DELETE /api/productos/3`. ¿Qué código HTTP corresponde devolver?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Permite que el navegador cierre la sesión automáticamente después de cinco segundos.',
+    'Impide que el servidor pueda leer la contraseña con Argon2id.',
+    'Permite enumerar qué correos tienen cuenta registrada en el sistema; ambos casos deben responder 401 genérico.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los códigos de error del login no controlan la duración de sesiones existentes.',
+    'Argon2id funciona igual independientemente del mensaje de error devuelto.',
+    'Correcto: responder siempre 401 "Credenciales inválidas" evita filtrar la lista de usuarios registrados.',
+  ]}
+>
+  ¿Qué problema de seguridad aparece si el login responde `"Correo no encontrado"` cuando no existe y `"Contraseña incorrecta"` cuando sí existe?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Las sesiones en servidor permiten revocar el acceso al instante borrando la fila de sesión; un JWT sin estado sigue válido hasta expirar.',
+    'Los JWT sin estado se borran automáticamente del teléfono robado aunque el equipo esté apagado.',
+    'Las sesiones en servidor no funcionan sobre HTTPS y requieren HTTP plano.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: esa revocación inmediata es la gran ventaja operativa de las sesiones con estado en servidor.',
+    'Un JWT firmado sin estado sigue siendo aceptado hasta su fecha exp si no existe lista de revocación.',
+    'Las sesiones con cookies Secure funcionan precisamente sobre HTTPS.',
+  ]}
+>
+  Si un administrador pierde su teléfono y necesita cerrar su sesión de inmediato, ¿qué diferencia práctica hay entre sesiones en servidor y un JWT sin estado de 24 horas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '128 bits de entropía y 32 caracteres hexadecimales.',
+    '512 bits de entropía y 32 caracteres hexadecimales.',
+    '256 bits de entropía y 64 caracteres hexadecimales.',
+  ]}
+  correcta={2}
+  explicacion={[
+    '128 bits corresponden a 16 bytes, no a 32 bytes.',
+    '32 bytes equivalen a 32 × 8 = 256 bits, no 512.',
+    'Correcto: cada byte aporta 8 bits (256 bits) y se representa con 2 dígitos hexadecimales (64 caracteres).',
+  ]}
+>
+  Si generas un identificador de sesión con `crypto.randomBytes(32).toString('hex')`, ¿cuántos bits de entropía y cuántos caracteres hexadecimales tiene?
 </Pregunta>
 
 ## Tarjetas para repasar

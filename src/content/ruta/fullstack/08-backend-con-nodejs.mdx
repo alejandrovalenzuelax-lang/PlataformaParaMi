@@ -2,7 +2,7 @@
 titulo: "Backend con Node.js: API REST, validación y manejo de errores"
 ruta: fullstack
 orden: 8
-duracion_min: 30
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -62,6 +62,143 @@ Cuando algo falla de forma inesperada en el servidor:
   Devolver `error.stack` o el mensaje crudo de PostgreSQL en la respuesta HTTP le regala a un atacante el nombre exacto de tus tablas, versiones de librerías y estructura interna de archivos.
 </Cuidado>
 
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 7** modelamos la base de datos SQL de **Cafetería Ejemplo A**. En esta **lección 8** construimos la **API REST en Node.js + TypeScript** que conecta el frontend React (lección 5) con SQL (lecciones 6–7), validando cada pedido con Zod y recalculando el total en el servidor. En la **lección 9** protegeremos las rutas del panel del dueño con autenticación y autorización.
+
+## Cuándo NO confiar en el cliente y errores comunes en Node.js
+
+- **Cuándo NO construir un backend propio en Node.js:** si tu proyecto es un sitio 100 % informativo (como la versión 1 de Cafetería Ejemplo A en la lección 4) o una app local-first sin sincronización (como PlataformaParaMi), un backend añade costo y mantenimiento innecesarios.
+- **Error 1 — Confiar en el `total` enviado desde el navegador:** un cliente puede modificar el JSON y enviar `total: 1` para diez capuchinos; el backend debe recibir solo `{ productoId, cantidad }`, consultar los precios vigentes en la BD y **calcular el total en el servidor**.
+- **Error 2 — Bloquear el *event loop* de Node.js con tareas síncronas pesadas:** usar `fs.readFileSync` o cálculos largos síncronos dentro de una ruta HTTP congela a todos los demás usuarios simultáneos; usa APIs asíncronas (`fs/promises`, `async/await`).
+- **Error 3 — No devolver códigos HTTP semánticos:** responder `200 OK` con `{ ok: false }` rompe cachés, monitoreo y manejo de errores en `fetch` (`res.ok`).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Contrato de `POST /api/pedidos` con Zod `.strict()` y cálculo en servidor
+
+```ts
+import { z } from 'zod';
+
+export const esquemaCrearPedido = z
+  .object({
+    clienteNombre: z.string().trim().min(2).max(80),
+    items: z
+      .array(
+        z.object({
+          productoId: z.number().int().positive(),
+          cantidad: z.number().int().min(1).max(50),
+        }).strict(),
+      )
+      .min(1)
+      .max(20),
+  })
+  .strict();
+```
+
+1. El cliente **no** puede enviar `total`, `precio` ni `estado`: `.strict()` los rechaza con `400 Bad Request`.
+2. El servicio busca los precios reales en la tabla `productos`, calcula `totalCentavos = SUM(precio_centavos × cantidad)` en el servidor e inserta `pedidos` + `pedido_items` dentro de una **transacción SQL**.
+
+### Ejemplo 2: Mapa de códigos HTTP y respuestas limpias para la API
+
+| Situación | Código HTTP | Cuerpo JSON seguro |
+|---|---|---|
+| Pedido creado correctamente | `201 Created` | `{ "id": 10, "totalCentavos": 14800 }` |
+| `cantidad: -2` o campo extra `rol` | `400 Bad Request` | `{ "error": "Datos inválidos", "detalles": [...] }` |
+| `productoId: 999` no existe | `404 Not Found` | `{ "error": "Producto no encontrado" }` |
+| Error inesperado de base de datos | `500 Internal Server Error` | `{ "error": "Error interno del servidor" }` |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir el código de estado HTTP exacto para 4 respuestas"
+  pista="201 = creado; 400 = entrada inválida; 404 = no existe; 409 = conflicto de negocio (como correo duplicado)."
+>
+  Asigna el código HTTP más adecuado a cada respuesta de la API de Cafetería Ejemplo A:
+  a) `POST /api/pedidos` guarda el pedido nuevo con éxito.
+  b) `GET /api/productos/999` busca un ID inexistente.
+  c) `POST /api/productos` intenta crear `'Americano'` cuando ya existe un producto con ese nombre único.
+  d) `POST /api/pedidos` recibe `items: []` (arreglo vacío).
+<div slot="solucion">
+
+- a) **`201 Created`**
+- b) **`404 Not Found`**
+- c) **`409 Conflict`**
+- d) **`400 Bad Request`** (o `422 Unprocessable Entity`)
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el total de un pedido en el servidor ignorando precios del cliente"
+  pista="Cruza cada item.productoId contra el mapa de precios del servidor; si falta algún ID, lanza error 404."
+>
+  Escribe una función pura TypeScript `calcularTotalServidor(items, catalogo)` donde `catalogo` es `Map<number, number>` (`productoId → precioCentavos`), que devuelva el total exacto o `null` si algún producto no existe. Pruébala mentalmente con `[{ productoId: 1, cantidad: 2 }, { productoId: 2, cantidad: 1 }]` y precios `{ 1: 4500, 2: 5800 }`.
+<div slot="solucion">
+
+```ts
+export function calcularTotalServidor(
+  items: readonly { productoId: number; cantidad: number }[],
+  catalogo: ReadonlyMap<number, number>,
+): number | null {
+  let total = 0;
+  for (const item of items) {
+    const precio = catalogo.get(item.productoId);
+    if (precio === undefined) return null;
+    total += precio * item.cantidad;
+  }
+  return total;
+}
+```
+
+- Resultado con los datos dados: `4500 × 2 + 5800 × 1 = 14 800` centavos (`$148.00 MXN`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar un fallo que bloquea el event loop de Node.js"
+  pista="Las variantes *Sync de fs detienen el hilo único de JavaScript hasta que el disco responde."
+>
+  Una ruta `GET /api/menu` ejecuta `const texto = fs.readFileSync('menu.json', 'utf8');` en cada petición. Si `50` clientes consultan a la vez y cada lectura de disco tarda `10 ms`, ¿cuánto espera el cliente número `50` y cómo se corrige?
+<div slot="solucion">
+
+- Como `readFileSync` bloquea el hilo único de Node.js, las `50` peticiones se encolan en serie: el cliente `50` espera hasta **`50 × 10 ms = 500 ms`**.
+- **Corrección:** usar `await fs.promises.readFile('menu.json', 'utf8')` (E/S no bloqueante) y cachear en memoria el menú si cambia poco.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Middleware centralizado de errores sin filtrar información interna"
+  pista="Loguea el error completo en el servidor con un id de correlación, pero responde al cliente un mensaje genérico."
+>
+  Escribe un manejador centralizado de errores para un servidor Node.js que reciba `(err, req, res)` y distinga un error de validación (`400`) de un fallo inesperado (`500`) sin exponer `err.stack` ni detalles SQL al cliente.
+<div slot="solucion">
+
+```ts
+export function manejarError(err: unknown, res: { status: (c: number) => { json: (b: unknown) => void } }) {
+  if (err instanceof Error && err.name === 'ErrorValidacion') {
+    return res.status(400).json({ error: err.message });
+  }
+  console.error('[API_ERROR]', err); // Solo en logs internos del servidor
+  return res.status(500).json({ error: 'Error interno del servidor' });
+}
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 min)
+
+1. Crea un pequeño servidor local con el módulo nativo `node:http` (sin instalar dependencias) que responda `GET /api/productos` con JSON y `POST /api/pedidos` validando `clienteNombre` e `items` y usando `calcularTotalServidor`.
+2. Pruébalo desde otra terminal con `curl`: primero un `POST` válido (espera `201` con `totalCentavos: 14800`), luego uno con `cantidad: -1` (espera `400`) y otro con `productoId: 999` (espera `404`).
+3. **Criterio de comprobación:** los tres comandos `curl -i` devuelven los códigos HTTP exactos `201`, `400` y `404`, y nunca aparece un *stack trace* en el cuerpo JSON.
+
 ## Videos de apoyo
 
 <Video youtube="ENrzD9HAZK4" inicio="0:00" fin="10:00" titulo="Node.js Ultimate Beginner's Guide: bucle de eventos, módulos y servidor" canal="Fireship (inglés)" />
@@ -116,6 +253,70 @@ Cuando algo falla de forma inesperada en el servidor:
   ]}
 >
   ¿Dónde debes guardar la cadena de conexión a PostgreSQL o una llave de API en un backend con Node.js?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Recibir solo productoId y cantidad, consultar precios vigentes en la BD y calcular el total en el servidor.',
+    'Aceptar el campo total enviado por React porque TypeScript ya validó el número en el navegador.',
+    'Guardar los precios en cookies del navegador para evitar consultar la base de datos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el cliente puede alterar cualquier campo JSON; el servidor es la única fuente de verdad de precios y totales.',
+    'Un atacante puede llamar directo con curl saltándose React y TypeScript.',
+    'Las cookies del navegador pueden modificarse libremente por el usuario si no están firmadas y no sustituyen el catálogo en BD.',
+  ]}
+>
+  Al recibir `POST /api/pedidos` en el backend de Cafetería Ejemplo A, ¿cómo debe determinarse el total a cobrar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '201 Created, porque el servidor creó una copia duplicada del producto.',
+    '500 Internal Server Error, porque cualquier restricción UNIQUE rota implica caída del servidor.',
+    '409 Conflict, porque la solicitud entra en conflicto con un recurso único ya existente.',
+  ]}
+  correcta={2}
+  explicacion={[
+    '201 solo se devuelve cuando el recurso realmente se creó.',
+    'Un conflicto de unicidad esperado por el negocio es un error 4xx del cliente, no un 500 inesperado.',
+    'Correcto: 409 Conflict comunica claramente que el recurso ya existe.',
+  ]}
+>
+  Un administrador envía `POST /api/productos` con un nombre que ya existe (violando `UNIQUE`). ¿Qué código HTTP describe mejor esa respuesta?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Bloquea el event loop de hilo único de Node.js, encolando a todos los demás usuarios simultáneos hasta terminar el disco.',
+    'Borra el archivo del disco automáticamente tras responder al primer cliente.',
+    'Impide que Node.js devuelva respuestas con formato JSON.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en Node.js se deben usar APIs asíncronas (fs/promises) en rutas HTTP para mantener alta concurrencia.',
+    'readFileSync solo lee el archivo; el problema es el bloqueo del hilo principal.',
+    'Puede devolver JSON, pero degrada severamente la latencia bajo concurrencia.',
+  ]}
+>
+  ¿Por qué se evita llamar a `fs.readFileSync()` dentro de un controlador HTTP en Node.js?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Solo un archivo gigante de 2000 líneas que mezcle SQL, validaciones y respuestas HTTP para evitar importaciones.',
+    'Un sitio estático sin API aunque necesite guardar pedidos y gestionar sesiones de administradores.',
+    'Tres capas pequeñas (rutas/validación, servicios puros de negocio y repositorio SQL) para facilitar pruebas unitarias.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Un archivo monolítico acopla HTTP y base de datos y hace muy difícil probar la lógica de negocio.',
+    'Guardar pedidos y sesiones requiere backend y persistencia.',
+    'Correcto: separar capas permite probar reglas de negocio en milisegundos con Vitest sin levantar servidor.',
+  ]}
+>
+  ¿Qué organización interna hace más mantenible y fácil de probar un backend en Node.js?
 </Pregunta>
 
 ## Tarjetas de repaso

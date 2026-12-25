@@ -2,7 +2,7 @@
 titulo: "Modelado de datos: del problema al modelo ER y tablas SQL"
 ruta: fullstack
 orden: 7
-duracion_min: 25
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -61,6 +61,126 @@ Fíjate cómo `NOT NULL`, `REFERENCES` (llave foránea) y `CHECK` hacen que la *
   Guardar listas separadas por comas dentro de una columna de texto rompe la 1FN, impide usar llaves foráneas e imposibilita hacer `JOIN` o índices eficientes después.
 </Cuidado>
 
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 6** escribimos consultas SQL sobre `clientes` y `pedidos`. En esta **lección 7** diseñamos el **esquema relacional completo en 3FN** de **Cafetería Ejemplo A** (`clientes`, `productos`, `pedidos`, `pedido_items`) con restricciones `CHECK` y `REFERENCES`, que en la **lección 8** conectaremos a un backend real en **Node.js**.
+
+## Cuándo NO normalizar de más y errores comunes
+
+- **Cuándo NO normalizar un valor histórico:** como viste arriba, `precio_unitario_centavos` **sí** se copia en `pedido_items` al crear el pedido; si el café sube de `$45` a `$50` el próximo mes, los reportes contables de marzo deben seguir reflejando `$45`.
+- **Error 1 — Guardar precios en `FLOAT`/`REAL`:** `0.1 + 0.2 !== 0.3` en punto flotante binario provoca diferencias de centavos en cierres de caja; usa **`INTEGER` en centavos** o **`NUMERIC(10,2)`**.
+- **Error 2 — Usar `ON DELETE CASCADE` sobre tablas financieras (`pedidos`):** borrar un cliente eliminaría silenciosamente sus tickets históricos; usa **`ON DELETE RESTRICT`** y un campo `activo BOOLEAN DEFAULT TRUE` (borrado lógico).
+- **Error 3 — Olvidar restricciones `CHECK` en la base:** validar `cantidad > 0` solo en React deja la puerta abierta a scripts o peticiones directas que guarden cantidades negativas.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Esquema completo en 3FN para «Cafetería Ejemplo A»
+
+```sql
+CREATE TABLE productos (
+  id SERIAL PRIMARY KEY,
+  nombre TEXT NOT NULL UNIQUE,
+  categoria TEXT NOT NULL CHECK (categoria IN ('caliente', 'fria', 'panaderia')),
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos > 0),
+  disponible BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE pedido_items (
+  pedido_id INTEGER NOT NULL REFERENCES pedidos(id) ON DELETE CASCADE,
+  producto_id INTEGER NOT NULL REFERENCES productos(id) ON DELETE RESTRICT,
+  cantidad INTEGER NOT NULL CHECK (cantidad > 0),
+  precio_unitario_centavos INTEGER NOT NULL CHECK (precio_unitario_centavos > 0),
+  PRIMARY KEY (pedido_id, producto_id)
+);
+```
+
+1. `pedido_items` resuelve la relación **`N:M`** entre `pedidos` y `productos`.
+2. `PRIMARY KEY (pedido_id, producto_id)` impide duplicar el mismo producto en dos filas distintas del mismo pedido (en vez de duplicar, se incrementa `cantidad`).
+3. `ON DELETE RESTRICT` sobre `producto_id` impide borrar del catálogo una bebida que ya aparece en ventas históricas.
+
+### Ejemplo 2: Detectar y corregir una violación de 3FN en `pedidos`
+
+Si alguien agrega `cliente_nombre` y `cliente_telefono` dentro de `pedidos`, aparece la dependencia transitiva `pedido_id → cliente_id → cliente_telefono`:
+- Si un cliente con `15` pedidos cambia de teléfono, debes actualizar `15` filas (anomalía de actualización).
+- Al mover `nombre` y `telefono` a `clientes` y dejar solo `cliente_id FK` en `pedidos`, el cambio ocurre en **una sola fila**.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir la cardinalidad y ubicación de la llave foránea"
+  pista="En 1:N la FK va en el lado N; en N:M se crea tabla puente."
+>
+  Para Cafetería Ejemplo A, define la cardinalidad (`1:1`, `1:N`, `N:M`) y dónde va la(s) FK en:
+  a) `Sucursal` ↔ `Pedido` (cada pedido se prepara en una sucursal; una sucursal prepara muchos pedidos).
+  b) `Producto` ↔ `Ingrediente` (una bebida lleva varios ingredientes y un ingrediente se usa en varias bebidas).
+<div slot="solucion">
+
+- a) **`1:N`:** llave foránea `sucursal_id NOT NULL REFERENCES sucursales(id)` dentro de **`pedidos`**.
+- b) **`N:M`:** tabla puente **`producto_ingrediente(producto_id FK, ingrediente_id FK, gramos CHECK (gramos > 0), PRIMARY KEY (producto_id, ingrediente_id))`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Justificar ON DELETE CASCADE vs. ON DELETE RESTRICT en pedido_items"
+  pista="Un ítem no tiene sentido sin su pedido, pero un producto vendido no debe desaparecer de pedidos pasados."
+>
+  En el Ejemplo 1, `pedido_items` usa `ON DELETE CASCADE` en `pedido_id` pero `ON DELETE RESTRICT` en `producto_id`. Explica la razón de negocio de cada decisión.
+<div slot="solucion">
+
+- **`pedido_id` con `ON DELETE CASCADE`:** si se elimina un pedido borrador aún no pagado, sus líneas de detalle no tienen sentido solas y se limpian juntas.
+- **`producto_id` con `ON DELETE RESTRICT`:** si el dueño intenta borrar un producto del catálogo que ya se vendió antes, la BD lo bloquea para no corromper ventas históricas (en su lugar se marca `disponible = FALSE`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar violaciones de 1FN, 2FN y 3FN"
+  pista="1FN = atomicidad; 2FN = dependencia parcial en PK compuesta; 3FN = dependencia transitiva entre no-claves."
+>
+  Identifica qué forma normal viola primero cada columna problemática:
+  a) `pedidos(id PK, cliente_id, cliente_correo)`
+  b) `pedido_items(pedido_id, producto_id, cantidad, categoria_producto)` con PK `(pedido_id, producto_id)`
+  c) `productos(id PK, alergenos)` guardando `"leche, nuez, gluten"`
+<div slot="solucion">
+
+- a) **3FN** (dependencia transitiva `id → cliente_id → cliente_correo`).
+- b) **2FN** (dependencia parcial `producto_id → categoria_producto`).
+- c) **1FN** (múltiples valores en una sola celda; requiere tabla puente `producto_alergeno`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calcular el total de un pedido con SQL desde pedido_items"
+  pista="Multiplica cantidad * precio_unitario_centavos y súmalo agrupando por pedido_id."
+>
+  Si el pedido `#10` tiene en `pedido_items` dos filas: `(producto 1, cantidad 2, precio 4500)` y `(producto 2, cantidad 1, precio 5800)`, escribe la consulta SQL que devuelve el total en centavos (`14800`) y verifica el resultado a mano.
+<div slot="solucion">
+
+```sql
+SELECT pedido_id, SUM(cantidad * precio_unitario_centavos) AS total_centavos
+FROM pedido_items
+WHERE pedido_id = 10
+GROUP BY pedido_id;
+```
+
+- Cálculo a mano: `2 × 4500 + 1 × 5800 = 9000 + 5800 = 14 800` centavos (`$148.00 MXN`).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Crea un archivo `esquema-cafeteria.sql` con las 4 tablas (`clientes`, `productos`, `pedidos`, `pedido_items`) incluyendo todas las restricciones `CHECK`, `NOT NULL`, `UNIQUE` y `REFERENCES`.
+2. Ejecútalo en SQLite (`sqlite3 :memory: < esquema-cafeteria.sql` con `PRAGMA foreign_keys = ON;`) e inserta 2 productos y 1 pedido con 2 ítems.
+3. Intenta insertar una fila con `cantidad = 0` y otra con `producto_id = 999` para verificar que el motor rechaza ambas.
+4. **Criterio de comprobación:** la consulta del Ejercicio 4 devuelve exactamente `14800` y los dos intentos inválidos fallan con error de restricción `CHECK` y `FOREIGN KEY`.
+
 ## Video de apoyo
 
 <Video youtube="ztHopE5Wnpc" inicio="0:00" fin="15:00" titulo="Database Design Course: entidades, llaves, relaciones y normalización" canal="freeCodeCamp.org (inglés)" />
@@ -113,6 +233,70 @@ Fíjate cómo `NOT NULL`, `REFERENCES` (llave foránea) y `CHECK` hacen que la *
   ]}
 >
   ¿Debe guardarse `precio_unitario` dentro de `pedido_items` aunque el producto ya tenga su precio en la tabla `productos`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'INTEGER en centavos (o NUMERIC(10,2)), para evitar errores binarios de redondeo propios de FLOAT.',
+    'FLOAT de precisión simple porque redondea exactamente cualquier fracción decimal como 0.10.',
+    'TEXT con signo de pesos para que el motor pueda sumar precios sin convertir tipos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: enteros en centavos o NUMERIC garantizan aritmética decimal exacta en caja y facturación.',
+    'FLOAT usa binario IEEE 754 aproximado y acumula diferencias de centavos.',
+    'Guardar dinero en TEXT impide sumar directamente y ordena mal alfabéticamente.',
+  ]}
+>
+  ¿Qué tipo de columna SQL conviene usar para `precio_centavos` en **Cafetería Ejemplo A**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Viola 1FN porque la tabla tiene una llave primaria compuesta.',
+    'Viola 3FN porque cantidad depende de cliente_id.',
+    'Viola 2FN porque categoria_producto depende solo de producto_id y no de toda la llave compuesta.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Tener llave primaria compuesta es completamente válido en 1FN.',
+    'cantidad depende de toda la pareja (pedido_id, producto_id), no hay transitividad ahí.',
+    'Correcto: es una dependencia parcial clásica; categoria_producto debe vivir en productos.',
+  ]}
+>
+  En `pedido_items(pedido_id, producto_id, cantidad, categoria_producto)` con llave primaria `(pedido_id, producto_id)`, ¿qué forma normal se viola primero?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'ON DELETE RESTRICT en producto_id y borrado lógico (disponible = FALSE), para conservar intacto el historial de ventas.',
+    'ON DELETE CASCADE en producto_id, para borrar todas las facturas pasadas cuando un café sale de temporada.',
+    'Eliminar la llave foránea de producto_id para permitir borrar libremente cualquier producto.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: protege los registros contables y permite retirar bebidas del menú sin destruir ventas pasadas.',
+    'CASCADE destruiría los ítems de facturas ya cobradas en meses anteriores.',
+    'Quitar la FK rompe la integridad referencial y deja referencias huérfanas.',
+  ]}
+>
+  Si una bebida de temporada sale del menú de Cafetería Ejemplo A, ¿qué diseño protege el historial de pedidos pasados?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Permite que un mismo producto aparezca cinco veces en filas separadas del mismo pedido.',
+    'Obliga a que cada cliente solo pueda comprar una bebida distinta en toda su vida.',
+    'Impide duplicar el mismo producto en dos filas del mismo pedido, forzando a usar la columna cantidad.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Al contrario: la PK compuesta impide duplicar el par (pedido_id, producto_id).',
+    'Un cliente puede comprar el mismo producto en pedidos diferentes porque pedido_id cambia.',
+    'Correcto: garantiza unicidad por pareja pedido + producto y mantiene limpia la tabla de detalles.',
+  ]}
+>
+  ¿Qué regla de negocio hace cumplir `PRIMARY KEY (pedido_id, producto_id)` en la tabla puente `pedido_items`?
 </Pregunta>
 
 ## Tarjetas de repaso

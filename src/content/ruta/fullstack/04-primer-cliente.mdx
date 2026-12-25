@@ -2,7 +2,7 @@
 titulo: "Primer cliente: sitio real para un negocio local en producción"
 ruta: fullstack
 orden: 4
-duracion_min: 40
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -47,6 +47,126 @@ Antes de abrir el editor, reúne exactamente lo que el cliente necesita comunica
 3. Si el negocio compra un dominio `.com` o `.mx`, se apunta a Cloudflare DNS en minutos; si no, queda en `*.pages.dev` a costo `$0`.
 
 <Cuidado>Acuerda por escrito desde el inicio qué incluye la entrega (número de revisiones, quién paga el dominio si lo quieren y cómo se actualizan precios u horarios después).</Cuidado>
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+Con el HTML/CSS accesible (**lección 1**), módulos JS (**lección 2**) y tipos TypeScript (**lección 3**), en esta **lección 4** publicamos la **primera versión real en producción** del sitio de **Cafetería Ejemplo A** en Cloudflare Pages. Cuando el negocio quiera que los clientes armen pedidos personalizados con extras y carrito interactivo, en la **lección 5** introduciremos **React**.
+
+## Cuándo NO construir un sitio estático simple y errores comunes
+
+- **Cuándo NO basta un sitio estático puro:** cuando el negocio exige inventario en tiempo real con cobros en línea, cuentas de usuario con historial o reserva simultánea de horarios con bloqueo; ahí necesitarás backend y base de datos (lecciones 6 a 9).
+- **Error 1 — Subir fotos directas del celular sin optimizar (`4 MB` cada una):** cinco fotos sin comprimir suman `20 MB` y tardan más de `15 s` en 4G; redimensionarlas a `800–1200 px` y convertirlas a **WebP** reduce el peso más de `90 %`.
+- **Error 2 — Olvidar `rel="noopener noreferrer"` y los metadatos Open Graph:** al compartir el enlace por WhatsApp sin `og:title`, `og:description` ni `og:image`, aparece una liga gris sin atractivo que menos clientes tocan.
+- **Error 3 — Comprar el dominio a tu nombre en vez del nombre del cliente:** el dominio y la cuenta de Cloudflare deben pertenecer al negocio para evitar conflictos legales o bloqueos si dejan de trabajar juntos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular el impacto real de optimizar imágenes antes de publicar
+
+La portada de **Cafetería Ejemplo A** tiene `4` fotos de bebidas tomadas con celular (`3.5 MB` cada una en JPEG original):
+
+1. **Sin optimizar:** `4 × 3.5 MB = 14 MB` (`14 336 KB`). En una conexión móvil de `4 Mbps` (`0.5 MB/s`), solo descargar las fotos tarda **`28 segundos`**.
+2. **Optimizadas a `800 px` en WebP (`~85 KB` cada una):** `4 × 85 KB = 340 KB` (`0.33 MB`). En la misma red de `4 Mbps`, descargan en **`~0.66 segundos`** (**`42×`** más rápido).
+
+### Ejemplo 2: Encabezados de seguridad (`public/_headers`) y enlace seguro a WhatsApp
+
+```text
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+```
+
+Y para el botón principal de pedido rápido por WhatsApp (sin inventario ni pagos):
+
+```html
+<a
+  href="https://wa.me/5210000000000?text=Hola%2C%20quisiera%20pedir%20un%20Americano"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Pedir por WhatsApp
+</a>
+```
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular el ahorro de peso al convertir fotos a WebP"
+  pista="Multiplica cantidad de fotos por peso en KB y divide el total original entre el total optimizado."
+>
+  Un negocio local te entrega `6` fotos de `2.4 MB` (`2457.6 KB`) cada una. Al redimensionarlas y convertirlas a WebP quedan en `90 KB` promedio. ¿Cuánto pesa el sitio antes y después, y qué porcentaje de peso ahorraste?
+<div slot="solucion">
+
+- **Antes:** `6 × 2457.6 KB = 14 745.6 KB` (`14.4 MB`).
+- **Después:** `6 × 90 KB = 540 KB` (`0.53 MB`).
+- **Ahorro:** `((14 745.6 - 540) / 14 745.6) × 100 ≈ 96.3 %` menos datos transferidos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diseñar una lista de levantamiento de 5 preguntas para un cliente real"
+  pista="Cada pregunta debe evitar retrabajo después: acción principal, horarios/ubicación, precios, insumos y dominio."
+>
+  Te contacta una estética local («Estética Ejemplo B») para su primer sitio web estático. Redacta `5` preguntas concretas de levantamiento para una llamada de 20 minutos antes de empezar a diseñar.
+<div slot="solucion">
+
+1. ¿Cuál es la **acción principal única** que quieres que haga el visitante (WhatsApp, llamada o formulario de cita)?
+2. ¿Qué **servicios y precios** (o rangos) deben aparecer visibles en el sitio?
+3. ¿Cuál es la dirección exacta, horarios de atención y enlace de mapa?
+4. ¿Cuentas con **fotos propias con buena luz** y logotipo en formato limpio, o debemos tomarlas/prepararlas?
+5. ¿Deseas usar un dominio propio `.com`/`.mx` a tu nombre o publicar inicialmente gratis en `*.pages.dev`?
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Verificar metadatos para que el enlace se vea bien en WhatsApp"
+  pista="WhatsApp y redes leen <title>, meta description y las etiquetas Open Graph (og:title, og:description, og:image)."
+>
+  Escribe el bloque mínimo dentro de `<head>` para **Cafetería Ejemplo A** con idioma `es-MX`, título, descripción y 3 etiquetas Open Graph válidas.
+<div slot="solucion">
+
+```html
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cafetería Ejemplo A · Café de especialidad y menú</title>
+<meta name="description" content="Menú, horarios y pedidos rápidos en Cafetería Ejemplo A." />
+<meta property="og:title" content="Cafetería Ejemplo A · Menú y horarios" />
+<meta property="og:description" content="Café recién molido y panadería artesanal. Consulta horarios y pide por WhatsApp." />
+<meta property="og:image" content="https://ejemplo-cafeteria.pages.dev/portada.webp" />
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Cotizar un proyecto de primer cliente con hitos claros"
+  pista="Incluye horas reales (levantamiento, diseño, desarrollo, pruebas/Lighthouse, despliegue) más contingencia y pagos 50/50 o 40/30/30."
+>
+  Estimas `18 horas` totales para el sitio estático de **Cafetería Ejemplo A** a `\$300/h`, más `20 %` de contingencia. Calcula el precio total redondeado y propón un esquema de pagos `50 % / 50 %` dejando por escrito 2 cosas que quedan fuera de alcance.
+<div slot="solucion">
+
+- Esfuerzo base: `18 × 300 = \$5 400` MXN.
+- Contingencia (`20 %`): `5 400 × 0.20 = \$1 080` MXN.
+- **Total:** **`\$6 480` MXN** (o redondeado a `\$6 500` MXN): `\$3 250` de anticipo al arrancar y `\$3 250` contra entrega aprobada en vista previa antes de apuntar el dominio final.
+- **Fuera de alcance:** cobros en línea con tarjeta y panel de inventario en tiempo real.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 min)
+
+1. Toma el menú de **Cafetería Ejemplo A** de la lección 1, añádele `<head>` completo (metadatos + Open Graph), `public/_headers` y al menos una imagen comprimida en WebP (`< 100 KB`).
+2. Sube la carpeta a un repositorio de prueba en GitHub y publícala gratis en Cloudflare Pages (o pruébala localmente sirviendo la carpeta con `npx serve`).
+3. Ejecuta una auditoría de **Lighthouse** en modo móvil sobre la URL desplegada o local.
+4. **Criterio de comprobación:** obtienes `≥ 90` en Rendimiento, Accesibilidad, Buenas prácticas y SEO en Lighthouse móvil y compruebas que el peso total de la página es menor a `500 KB`.
 
 ## Video de apoyo
 
@@ -100,6 +220,70 @@ Antes de abrir el editor, reúne exactamente lo que el cliente necesita comunica
   ]}
 >
   ¿Qué práctica profesional distingue una entrega confiable para tu primer cliente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Aproximadamente 96.3 % menos peso (de 14.4 MB a 540 KB), reduciendo la carga móvil de decenas de segundos a menos de uno.',
+    'Alrededor de 10 % menos peso porque WebP solo comprime texto y no imágenes fotográficas.',
+    '0 % de ahorro porque el navegador vuelve a convertir WebP a JPEG de 2.4 MB al descargar.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: (14 745.6 - 540) / 14 745.6 ≈ 96.3 % de ahorro, la mejora de rendimiento más grande en sitios de negocios locales.',
+    'WebP está diseñado específicamente para imágenes fotográficas y logra compresiones muy superiores a JPEG sin optimizar.',
+    'El navegador decodifica WebP directamente sin descargar ni reconstruir el JPEG original.',
+  ]}
+>
+  Si optimizas `6` fotos de `2.4 MB` cada una a `90 KB` en formato WebP, ¿qué ahorro real de descarga logras?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Comprimir el archivo HTML automáticamente antes de enviarlo por WhatsApp.',
+    'Ocultar la dirección del servidor en Cloudflare DNS.',
+    'Evitar que la pestaña abierta acceda a window.opener y limitar el envío del encabezado Referer.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'rel no comprime archivos HTML.',
+    'No modifica registros DNS ni direcciones IP.',
+    'Correcto: es una buena práctica defensiva estándar para enlaces externos con target="_blank".',
+  ]}
+>
+  ¿Para qué se añade `rel="noopener noreferrer"` en un enlace externo que abre una pestaña nueva (`target="_blank"`)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Cuando el negocio necesita inventario en tiempo real con bloqueo de stock, cuentas de usuario y cobros en línea.',
+    'Cuando el negocio solo necesita mostrar menú, horarios, mapa y un botón de WhatsApp.',
+    'Cuando el cliente quiere pagar $0 al mes por un sitio informativo de cuatro páginas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: los flujos con estado compartido entre usuarios y pagos requieren backend y base de datos transaccional.',
+    'Para menú, horarios y WhatsApp, un sitio estático es la mejor solución.',
+    'Un sitio estático en Cloudflare Pages cumple precisamente con costo $0 y máxima velocidad.',
+  ]}
+>
+  ¿En qué escenario **NO** basta un sitio estático puro y conviene evolucionar hacia backend y base de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Solo el archivo CSS principal para que WhatsApp pinte el color de fondo del chat.',
+    'Un script de JavaScript que cambie el título cada segundo mientras carga la página.',
+    'Las etiquetas Open Graph (og:title, og:description, og:image) junto con title y meta description.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los rastreadores de WhatsApp no ejecutan hojas CSS para armar la tarjeta de vista previa.',
+    'Los bots de vista previa rara vez ejecutan JavaScript; leen directamente el HTML inicial.',
+    'Correcto: las etiquetas Open Graph en el <head> generan una tarjeta clara con título, resumen e imagen al compartir el enlace.',
+  ]}
+>
+  ¿Qué debes incluir en el `<head>` del HTML para que el enlace del negocio muestre una vista previa atractiva al compartirse por WhatsApp?
 </Pregunta>
 
 <Tarjetas items={[

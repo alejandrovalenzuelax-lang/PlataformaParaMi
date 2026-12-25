@@ -2,7 +2,7 @@
 titulo: "TypeScript estricto: tipos, interfaces y genéricos"
 ruta: fullstack
 orden: 3
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -38,6 +38,191 @@ Las **uniones discriminadas** obligan a cubrir todos los casos posibles (`cargan
 <Clave>Activa `"strict": true` desde el día uno y usa `unknown` en lugar de `any` cuando recibes datos cuya forma aún no validas.</Clave>
 
 <Cuidado>Los tipos de TypeScript desaparecen al compilar a JavaScript. Todo dato que llega de una API, de un formulario o de `localStorage` debe validarse en tiempo de ejecución (por ejemplo con Zod).</Cuidado>
+
+## Conexión en el proyecto «Cafetería Ejemplo A»
+
+En la **lección 2** escribimos `menu-logica.js` con filtros y totales para **Cafetería Ejemplo A**. En esta **lección 3** migramos ese modelo de datos a **TypeScript estricto** (`ProductoMenu`, `LineaPedido`, `EstadoCarga<T>`) para impedir errores de tipografía y estados imposibles antes de publicar el primer sitio del negocio en la **lección 4**.
+
+## Cuándo NO forzar TypeScript complejo y errores comunes
+
+- **Cuándo NO sobre-ingenierizar tipos:** si un tipo condicional anidado de 25 líneas resulta imposible de leer para el equipo, prefierelo más simple (interfaces claras y uniones discriminadas); TypeScript existe para dar claridad, no acertijos.
+- **Error 1 — Usar `as MiTipo` para silenciar al compilador:** `const p = JSON.parse(texto) as ProductoMenu` **no valida nada** en tiempo de ejecución; si `precio` llega como cadena `"45"`, el cálculo fallará en producción.
+- **Error 2 — Olvidar el caso por defecto exhaustivo (`never`):** si añades un nuevo estado `'cancelado'` a una unión y tu `switch` no verifica exhaustividad, ese caso nuevo puede quedar sin manejar en pantalla.
+- **Error 3 — Escribir `precio?: number` cuando en realidad es obligatorio:** marcar campos como opcionales «por comodidad» te obliga a comprobar `undefined` en diez lugares distintos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Modelar el dominio de «Cafetería Ejemplo A» con tipos estrictos
+
+```ts
+export type CategoriaBebida = 'caliente' | 'fria' | 'panaderia';
+
+export interface ProductoMenu {
+  readonly id: string;
+  readonly nombre: string;
+  readonly categoria: CategoriaBebida;
+  readonly precioCentavos: number;
+  readonly disponible: boolean;
+}
+
+export interface LineaPedido {
+  readonly producto: ProductoMenu;
+  readonly cantidad: number;
+}
+
+export function totalCentavos(lineas: readonly LineaPedido[]): number {
+  return lineas.reduce((acc, l) => acc + l.producto.precioCentavos * l.cantidad, 0);
+}
+```
+
+1. `CategoriaBebida` restringe el valor a tres literales exactos: escribir `'calinete'` falla al instante en el editor.
+2. `readonly` impide mutar accidentalmente precios o arreglos de líneas dentro de funciones puras.
+
+### Ejemplo 2: Estrechamiento seguro (*type narrowing*) sobre `unknown`
+
+```ts
+export function esProductoMenu(valor: unknown): valor is ProductoMenu {
+  if (typeof valor !== 'object' || valor === null) return false;
+  const obj = valor as Record<string, unknown>;
+  return (
+    typeof obj.id === 'string' &&
+    typeof obj.nombre === 'string' &&
+    typeof obj.precioCentavos === 'number' &&
+    Number.isInteger(obj.precioCentavos) &&
+    obj.precioCentavos > 0 &&
+    typeof obj.disponible === 'boolean' &&
+    (obj.categoria === 'caliente' || obj.categoria === 'fria' || obj.categoria === 'panaderia')
+  );
+}
+```
+
+Este *type guard* valida el objeto en tiempo de ejecución y estrecha el tipo de `unknown` a `ProductoMenu` sin usar `any`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar tres errores que atrapa strict: true"
+  pista="Piensa en null/undefined, parámetros sin tipo y propiedades mal escritas."
+>
+  Con `"strict": true`, señala los 3 errores que el compilador marcará en este código:
+
+  ```ts
+  function formatoPrecio(centavos) {
+    return `$${(centavos / 100).toFixed(2)}`;
+  }
+  const prod: { nombre: string; precio?: number } = { nombre: 'Americano' };
+  const total = prod.precio * 2;
+  console.log(prod.nomrbe);
+  ```
+<div slot="solucion">
+
+1. `centavos` tiene tipo `any` implícito (`noImplicitAny` exige anotar `centavos: number`).
+2. `prod.precio` puede ser `undefined` (`strictNullChecks` impide multiplicarlo por `2` sin comprobarlo antes).
+3. `prod.nomrbe` es un error de escritura: la propiedad se llama `nombre`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Manejar una unión discriminada de forma exhaustiva"
+  pista="Usa un switch sobre estado.estado y asigna default: const _exhaustivo: never = estado."
+>
+  Escribe una función `resumenCarga<T>(estado: EstadoCarga<T>): string` que devuelva `'Cargando…'`, `'Error: ...'` o `'Datos listos'` asegurando en compilación que no falte ningún estado futuro.
+<div slot="solucion">
+
+```ts
+export function resumenCarga<T>(estado: EstadoCarga<T>): string {
+  switch (estado.estado) {
+    case 'cargando':
+      return 'Cargando…';
+    case 'error':
+      return `Error: ${estado.mensaje}`;
+    case 'listo':
+      return 'Datos listos';
+    default: {
+      const _exhaustivo: never = estado;
+      return _exhaustivo;
+    }
+  }
+}
+```
+
+Si mañana agregas `{ estado: 'vacio' }` a `EstadoCarga<T>`, TypeScript marcará un error de compilación en `_exhaustivo` hasta que cubras el nuevo caso.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Escribir una función genérica agruparPor"
+  pista="Recibe items: readonly T[] y clave: (item: T) => K, devolviendo Record<K, T[]>."
+>
+  Escribe la firma y cuerpo en TypeScript de `agruparPor<T, K extends string>(items: readonly T[], obtenerClave: (item: T) => K): Record<K, T[]>` para agrupar los productos del menú por `categoria`.
+<div slot="solucion">
+
+```ts
+export function agruparPor<T, K extends string>(
+  items: readonly T[],
+  obtenerClave: (item: T) => K,
+): Record<K, T[]> {
+  const resultado = {} as Record<K, T[]>;
+  for (const item of items) {
+    const k = obtenerClave(item);
+    (resultado[k] ??= []).push(item);
+  }
+  return resultado;
+}
+```
+
+Al llamarla con `agruparPor(menu, (p) => p.categoria)`, TypeScript infiere automáticamente que las llaves son `CategoriaBebida` y los valores `ProductoMenu[]`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Reemplazar una aserción insegura `as` por un type guard"
+  pista="Comprueba typeof y Number.isFinite antes de aceptar el JSON externo."
+>
+  Un compañero lee `const pedido = JSON.parse(localStorage.getItem('pedido') || '{}') as { total: number };`. ¿Qué pasa si el almacenamiento local contiene `{ "total": "cien" }`? Escribe una función segura `leerTotalGuardado(crudo: string | null): number` que devuelva `0` si el dato no es válido.
+<div slot="solucion">
+
+- Con `as`, `pedido.total` vale `"cien"` en ejecución y luego `pedido.total + 10` devuelve `"cien10"` (bug silencioso).
+- **Versión segura:**
+
+```ts
+export function leerTotalGuardado(crudo: string | null): number {
+  if (!crudo) return 0;
+  try {
+    const parsed: unknown = JSON.parse(crudo);
+    if (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      'total' in parsed &&
+      typeof parsed.total === 'number' &&
+      Number.isFinite(parsed.total) &&
+      parsed.total >= 0
+    ) {
+      return parsed.total;
+    }
+    return 0;
+  } catch {
+    return 0;
+  }
+}
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. En un archivo `cafeteria-tipos.ts`, define `ProductoMenu`, `LineaPedido`, `totalCentavos`, `esProductoMenu` y `agruparPor`.
+2. Compílalo en modo estricto con `npx tsc --noEmit --strict cafeteria-tipos.ts` (o dentro de un proyecto TypeScript local).
+3. Introduce a propósito dos errores: pasa `'calinete'` como categoría y quita la validación de `unknown` antes de leer `.nombre`; comprueba que `tsc` detiene ambos fallos.
+4. **Criterio de comprobación:** tras corregir ambos errores, `tsc --noEmit --strict` termina con `0` errores y la función `totalCentavos` devuelve `14800` para 2 Americanos (`4500`) y 1 Capuchino (`5800`).
 
 ## Video de apoyo
 
@@ -91,6 +276,70 @@ Las **uniones discriminadas** obligan a cubrir todos los casos posibles (`cargan
   ]}
 >
   ¿Para qué sirven los genéricos (`<T>`) en TypeScript?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El compilador marca un error en el bloque default con never hasta que el switch maneje el nuevo estado.',
+    'El navegador ignora el nuevo estado y devuelve automáticamente la cadena "Cargando…".',
+    'TypeScript borra el nuevo estado de la unión durante la compilación para evitar errores.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: asignar el caso default a never garantiza verificación exhaustiva en compilación.',
+    'never es una comprobación en tiempo de compilación, no cambia el comportamiento por defecto en ejecución.',
+    'TypeScript nunca modifica ni borra variantes declaradas en tu código.',
+  ]}
+>
+  Si un `switch` sobre una unión discriminada tiene `default: const _x: never = estado;` y agregas una nueva variante `'vacio'` a la unión, ¿qué sucede?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el operador as valida cada campo en ejecución y lanza excepción si falta una propiedad.',
+    'Que el archivo compilado pesa el doble porque incluye metadatos de tipos en el navegador.',
+    'Que el operador as solo convence al compilador sin revisar el dato real, dejando pasar errores en ejecución.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'as es una aserción estática que no genera código de validación en JavaScript.',
+    'TypeScript borra todas las anotaciones y aserciones al emitir JavaScript.',
+    'Correcto: para JSON o entradas externas necesitas un type guard o un esquema Zod en ejecución.',
+  ]}
+>
+  ¿Cuál es el riesgo principal de usar `JSON.parse(texto) as ProductoMenu` al leer datos de `localStorage` o de una API?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Evita mutar accidentalmente arreglos o propiedades de entrada dentro de funciones puras de negocio.',
+    'Cifra los valores de la interfaz en la memoria RAM del navegador.',
+    'Impide que la función pueda devolver un arreglo nuevo construido con filter o map.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: readonly hace explícita la inmutabilidad en compilación y previene bugs por sort() o push().',
+    'readonly es una verificación estática del compilador, no realiza cifrado.',
+    'filter y map crean arreglos nuevos sin mutar el original, así que funcionan perfecto con readonly.',
+  ]}
+>
+  ¿Qué beneficio aporta anotar un parámetro como `readonly LineaPedido[]` en una función de cálculo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Para exigir que todas las funciones devuelvan siempre un arreglo de cadenas.',
+    'Para ocultar errores de null y undefined durante el desarrollo rápido.',
+    'Para estrechar un dato unknown en tiempo de ejecución y darle a TypeScript certeza del tipo resultante.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los type guards devuelven un booleano con predicado de tipo (valor is T), no arreglos de cadenas.',
+    'Al contrario: trabajan junto con strict: true para validar explícitamente casos nulos e inválidos.',
+    'Correcto: una función con firma (v: unknown): v is ProductoMenu une validación real en runtime con seguridad de tipos.',
+  ]}
+>
+  ¿Para qué se escribe un *type guard* con firma `(valor: unknown): valor is ProductoMenu`?
 </Pregunta>
 
 <Tarjetas items={[
