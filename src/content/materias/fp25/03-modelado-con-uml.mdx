@@ -2,7 +2,7 @@
 titulo: "Modelado con UML: diagramas útiles y secuencia real"
 materia: FP25
 orden: 3
-duracion_min: 22
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -52,6 +52,109 @@ En `docs/ARQUITECTURA.md` §5, el recolector de noticias ejecuta nueve pasos ord
   Un error común es dibujar diagramas demasiado detallados con cada `if` o variable temporal. Un buen diagrama UML omite ruido de implementación para destacar fronteras, contratos, tiempos de espera y rutas de error.
 </Cuidado>
 
+## Por qué modelar antes de escribir código
+
+En la lección 2 definiste **qué** debe hacer el sistema (requisitos y flujos alternos). Antes de saltar al editor, modelar con UML permite responder **cómo colaboran las piezas** en un pizarrón o en un bloque de texto de 15 líneas. Encontrar un ciclo de dependencia o un paso sin manejo de error en un diagrama toma dos minutos; encontrarlo después de programar cinco archivos toma horas.
+
+No necesitas memorizar los 14 diagramas del estándar UML completo. En la industria del software casi todo el valor se concentra en dos familias:
+- **Diagramas estructurales** (como el **diagrama de clases**): muestran la "fotografía fija" de tus datos, tipos y relaciones (por ejemplo, una `Materia` contiene muchas `Lecciones`, cada `Leccion` tiene `Preguntas` y `Tarjetas`).
+- **Diagramas de comportamiento** (**secuencia**, **actividades** y **estados**): muestran la "película en movimiento" de qué pasa cuando ocurre un evento, qué ramas se ejecutan en paralelo y qué transiciones son legales.
+
+### Notación práctica en diagramas de secuencia y estados
+
+- **Secuencia:** cada caja superior es un participante con su línea de vida vertical. Los bloques `alt` (alternativa, equivalente a `if/else`) muestran explícitamente la ruta de fallo —por ejemplo, `[con GEMINI_API_KEY]` frente a `[sin llave o error de red]`.
+- **Estados:** cada rectángulo redondeado es un estado estable (`pendiente`, `en curso`, `en revisión`, `hecha`) y cada flecha lleva el **evento** que dispara el cambio (`abrir PR`, `CI verde + aprobación`). Si una flecha no existe (por ejemplo, pasar directo de `pendiente` a `hecha` sin revisión), el diagrama documenta que esa transición está prohibida.
+
+### Errores comunes al usar UML
+
+- **Tratar el diagrama como arte decorativo desactualizado:** si un diagrama vive en un archivo binario que nadie edita, en tres meses miente. Guardarlo en texto versionado (Mermaid, PlantUML) o como SVG limpio junto al repo permite actualizarlo en el mismo PR que cambia el código.
+- **Confundir diagrama de clases con esquema de pantalla:** las clases modelan conceptos del dominio (`Nota`, `Ancla`, `TarjetaFSRS`), no botones ni colores CSS.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: diagrama de secuencia para guardar un subrayado en una lección
+
+Modelamos qué ocurre cuando Howard selecciona un texto y presiona "Guardar nota" en `PlataformaParaMi`:
+
+```text
+Estudiante -> InterfazLeccion: selecciona texto y escribe nota
+InterfazLeccion -> AnclasLib: crearAncla(parrafo, seleccion)
+AnclasLib --> InterfazLeccion: { indiceParrafo, prefijo, exacto, sufijo }
+InterfazLeccion -> IndexedDB: guardarNota(idLeccion, ancla, texto)
+alt [escritura exitosa]
+  IndexedDB --> InterfazLeccion: OK (idNota)
+  InterfazLeccion -> InterfazLeccion: pintarSubrayado(ancla)
+else [cuota llena o error]
+  IndexedDB --> InterfazLeccion: Error
+  InterfazLeccion --> Estudiante: mostrar aviso sin perder el texto escrito
+end
+```
+
+Observa cómo este esquema de 10 líneas ya revela la separación arquitectónica: `AnclasLib` (`src/lib/anclas.ts`) es lógica pura sin tocar IndexedDB, y la rama `alt` obliga a pensar en el error de almacenamiento antes de escribir una sola línea de React.
+
+### Ejemplo 2: diagrama de estados de una tarjeta de repaso FSRS
+
+En `/repasar`, cada tarjeta no solo está "vista" o "no vista"; atraviesa estados controlados por la calificación del estudiante (`Otra vez`, `Difícil`, `Bien`, `Fácil`):
+
+1. **`Nueva`** → (primera respuesta) → **`Aprendiendo`** (intervalo corto en minutos/horas).
+2. **`Aprendiendo`** → (calificación `Bien` o `Fácil` al superar pasos) → **`Repaso`** (intervalos crecientes en días).
+3. **`Repaso`** → (calificación `Otra vez`) → **`Reaprendiendo`** (reinicia pasos cortos para reforzar el olvido).
+4. **`Reaprendiendo`** → (calificación `Bien` o `Fácil`) → regresa a **`Repaso`**.
+
+Dibujar esas 4 cajas y 4 transiciones hace imposible olvidar el estado `Reaprendiendo` al implementar las pruebas en `src/lib/repaso.test.ts`.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elige el diagrama UML correcto para cuatro preguntas"
+  pista="Identifica si la pregunta pide estructura de datos (clases), orden de mensajes entre sistemas (secuencia), flujo con paralelismo (actividades) o ciclo de vida de un objeto (estados)."
+  solucion="a) Diagrama de clases. b) Diagrama de secuencia. c) Diagrama de estados. d) Diagrama de actividades."
+>
+  ¿Qué diagrama UML usarías para responder cada pregunta? a) ¿Qué campos obligatorios tiene una `Noticia` y cómo se relaciona con sus `Fuentes`? b) ¿En qué orden se comunican el navegador, `vista-previa.html` y `postMessage` en el editor web? c) ¿Por qué estados pasa un pedido de tienda (`creado`, `confirmado`, `enviado`, `entregado`, `cancelado`)? d) ¿Qué jobs de `ci.yml` corren en paralelo y cuáles esperan a que termine el build?
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Lee las multiplicidades de un diagrama de clases"
+  pista="1..* significa 'uno o muchos'; 0..* significa 'cero o muchos'."
+  solucion="Cada Materia contiene 1 o muchas Lecciones (1..*); cada Leccion pertenece exactamente a 1 Materia (1); y una Leccion puede tener 0 o muchas Notas de Howard (0..*), mientras cada Nota pertenece exactamente a 1 Leccion (1)."
+>
+  En `PlataformaParaMi`, tenemos tres entidades: `Materia`, `Leccion` y `Nota`. Indica las multiplicidades (`1`, `0..*`, `1..*`) entre `Materia — Leccion` y entre `Leccion — Nota`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Modela el bloque alt de respaldo en el editor web"
+  pista="Usa el mismo formato textual del Ejemplo 1 con participantes: EditorWeb, IframeVistaPrevia y ScriptVistaPrevia."
+  solucion="EditorWeb -> IframeVistaPrevia: postMessage({ html, css, js }) | ScriptVistaPrevia verifica: alt [event.source === window.parent] -> renderiza HTML/CSS/JS aislado dentro del iframe; else [origen/fuente desconocida] -> ignora el mensaje sin ejecutar nada."
+>
+  Escribe un diagrama de secuencia en texto (como el Ejemplo 1) para el envío de código desde el editor web hacia `public/vista-previa.html`, incluyendo el bloque `alt` que comprueba `event.source === window.parent`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Detecta transiciones inválidas en un diagrama de estados"
+  pista="Revisa docs/TAREAS.md y docs/EQUIPO.md: ninguna tarea puede integrarse sin pasar por revisión y CI."
+  solucion="Transiciones prohibidas que el diagrama debe excluir: 1) pendiente → hecha (se salta desarrollo y revisión). 2) en curso → hecha (se salta PR y revisión cruzada). 3) hecha → en curso sin abrir una nueva tarea/PR de corrección (oscurece el historial). Además debe existir la transición bidireccional en curso ↔ bloqueada: motivo."
+>
+  Diseña el diagrama de estados para una tarea de `docs/TAREAS.md` (`pendiente`, `en curso`, `bloqueada`, `en revisión`, `hecha`) y señala **3 transiciones que deben estar prohibidas** según las reglas de `docs/EQUIPO.md`.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** comparar el diagrama de secuencia real del recolector de noticias con el código fuente que lo ejecuta en el repositorio.
+
+1. Abre `scripts/noticias/recolectar.ts` y `docs/ARQUITECTURA.md` §5.
+2. Numera en tus apuntes dónde ocurre en el código cada uno de los 9 pasos del diagrama SVG de esta lección (lectura de fuentes, descarga con timeout, limpieza de HTML, deduplicación, resumen con Gemini o respaldo local, validación Zod y escritura del JSON).
+3. Corre `npx vitest run scripts/noticias/recolectar.test.ts` y verifica qué prueba ejercita el bloque `alt` (respaldo sin llave `GEMINI_API_KEY`).
+
+**Cómo comprobar tu resultado:** `vitest` debe pasar en verde (`6 tests`) y debes poder identificar el nombre exacto de la prueba que comprueba el respaldo sin llave y la que comprueba la limpieza de HTML/deduplicación.
+
+## Video de apoyo
+
+<Video youtube="pCK6prSq8aw" inicio="0:00" fin="10:30" titulo="How to Make a UML Sequence Diagram" canal="Lucid Software (inglés)" />
+
 ## Practica
 
 <Pregunta
@@ -100,6 +203,70 @@ En `docs/ARQUITECTURA.md` §5, el recolector de noticias ejecuta nueve pasos ord
   ]}
 >
   Según el modelo del recolector de noticias, ¿qué ocurre en el paso 6 si no existe `GEMINI_API_KEY`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un bloque alt (alternativa) con ramas mutuamente excluyentes como [éxito] y [error].',
+    'Un diagrama de despliegue físico.',
+    'Borrar el participante que falló.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el fragmento combinado alt modela rutas condicionales y flujos alternos de error con claridad.',
+    'El diagrama de despliegue muestra servidores y nodos físicos, no lógica condicional de mensajes.',
+    'Eliminar un participante oculta el manejo de errores en vez de modelarlo.',
+  ]}
+>
+  En un diagrama de secuencia UML, ¿qué elemento permite representar una bifurcación condicional como «con llave de Gemini» frente a «sin llave o error de red»?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Diagrama de clases, porque define entidades, atributos y relaciones estáticas.',
+    'Diagrama de secuencia, porque solo mide tiempos de CPU.',
+    'Diagrama de casos de uso, porque especifica los tipos de TypeScript.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el diagrama de clases se corresponde directamente con esquemas de datos como los de src/lib/esquemas.ts.',
+    'El diagrama de secuencia modela el orden de mensajes, no la estructura estática de campos.',
+    'Casos de uso describe objetivos de actores a alto nivel, no tipos de datos.',
+  ]}
+>
+  Si quieres visualizar los campos de `leccionMateria`, `recurso` y `noticia` de `src/lib/esquemas.ts` y cómo se relacionan entre sí, ¿qué diagrama UML es el más adecuado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Incluir cada variable temporal y cada bucle interno del código para que no falte nada.',
+    'Mantener el diagrama enfocado en fronteras, contratos entre módulos y rutas de error, y versionarlo junto al código.',
+    'Guardar el diagrama solo en una foto en el celular sin subirlo al repositorio.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Demasiado detalle convierte el diagrama en ruido ilegible que queda obsoleto al primer refactor.',
+    'Correcto: un diagrama útil resalta decisiones arquitectónicas y se mantiene vivo en el repositorio.',
+    'Un diagrama fuera del repositorio se pierde y no se actualiza en los Pull Requests.',
+  ]}
+>
+  ¿Cuál es la mejor práctica para evitar que un diagrama UML se vuelva obsoleto o ilegible?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que la misma acción repetida sin datos nuevos no crea commits duplicados ni altera el estado.',
+    'Que el script borra la base de datos en cada ejecución.',
+    'Que el script solo se puede correr una vez al año.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en el paso 8 del recolector, si el JSON del día no cambió, no se genera ningún commit vacío ni despliegue innecesario.',
+    'Borrar datos en cada corrida sería destructivo, lo opuesto a idempotencia.',
+    'Idempotencia permite correr el flujo cada 6 horas o manualmente cuantas veces haga falta sin efectos secundarios indeseados.',
+  ]}
+>
+  En el caso real del recolector de noticias, ¿qué significa que la publicación sea **idempotente**?
 </Pregunta>
 
 ## Tarjetas de repaso

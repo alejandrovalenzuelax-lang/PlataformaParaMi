@@ -2,7 +2,7 @@
 titulo: "Diseño de casos de prueba"
 materia: FA06
 orden: 2
-duracion_min: 35
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -32,6 +32,125 @@ Prueba ambas técnicas en vivo sobre una función real de cálculo de envío:
 Cuando un resultado depende de **varias condiciones combinadas** (por ejemplo: cliente nuevo + cupón vigente + compra mínima), una **tabla de decisión** lista cada combinación de verdadero/falso y su salida esperada para no olvidar casos.
 
 Cuando el comportamiento depende de la **historia previa** (por ejemplo: un pedido pasa de `borrador` → `pagado` → `enviado` → `entregado`, y solo puede cancelarse antes de `enviado`), un diagrama de **transición de estados** ayuda a probar tanto transiciones válidas como intentos inválidos (cancelar un pedido ya entregado).
+
+## Análisis de valores límite de 2 y 3 puntos y errores frecuentes
+
+En el análisis de valores límite (BVA) estándar de **2 puntos**, para cada frontera eliges el valor exacto dentro de la partición y el vecino inmediato fuera de ella. Por ejemplo, para edad válida `18..65`:
+- Particiones: `< 18` (inválida), `18..65` (válida), `> 65` (inválida).
+- Límites de 2 puntos: **`17, 18, 65, 66`** (4 valores que atrapan cualquier error entre `<`, `<=`, `>` y `>=`).
+
+Errores frecuentes al diseñar casos de prueba de caja negra:
+
+- **Probar solo particiones válidas:** olvidar entradas inválidas (`-1`, `0`, cadena vacía `""`, `NaN`) deja sin comprobar la validación defensiva.
+- **No simplificar tablas de decisión cuando hay reglas redundantes:** con `3` condiciones booleanas hay `2³ = 8` combinaciones; listarlas ordenadamente evita omitir la combinación menos obvia.
+- **Probar únicamente transiciones válidas en máquinas de estado:** las fallas más caras ocurren en **transiciones prohibidas** (por ejemplo, intentar volver un pedido `entregado` a `cancelado` o reembolsarlo dos veces).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Particiones y límites para descuento por monto de compra
+
+Regla de negocio:
+- `< 0`: inválido (rechazar).
+- `0..499`: `0 %` de descuento.
+- `500..999`: `10 %` de descuento.
+- `≥ 1000`: `20 %` de descuento.
+
+1. **Particiones (4 en total):** `(-∞, -1]`, `[0, 499]`, `[500, 999]`, `[1000, +∞)`.
+2. **Valores límite exactos:** **`-1, 0, 499, 500, 999, 1000`** (`6` casos clave que cubren todas las fronteras y las 4 particiones).
+
+### Ejemplo 2: Tabla de decisión para acceso a envío gratis
+
+Condiciones (`2² = 4` reglas): `C1 = compra ≥ $500`, `C2 = cliente miembro`. Regla: envío gratis si cumple al menos una condición, pero además recibe empaque prioritario si cumple ambas.
+
+| Regla | `C1 (≥ $500)` | `C2 (miembro)` | Envío gratis | Empaque prioritario |
+|---|---|---|---|---|
+| R1 | Sí | Sí | **Sí** | **Sí** |
+| R2 | Sí | No | **Sí** | No |
+| R3 | No | Sí | **Sí** | No |
+| R4 | No | No | No | No |
+
+Cuatro casos verifican el 100 % de las combinaciones sin dejar zonas ciegas.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Seleccionar valores límite de 2 puntos para un rango de contraseña"
+  pista="Para un rango inclusivo [min, max], los 4 valores límite de 2 puntos son min-1, min, max y max+1."
+>
+  Una política exige que un nombre de usuario tenga entre **`4` y `20` caracteres** inclusive. Lista las 3 particiones de equivalencia y los **4 valores límite de 2 puntos** exactos.
+<div slot="solucion">
+
+- **Particiones:** `< 4` caracteres (inválida), `4..20` caracteres (válida), `> 20` caracteres (inválida).
+- **Valores límite de 2 puntos:** **`3, 4, 20, 21`** caracteres.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Contar combinaciones de una tabla de decisión"
+  pista="Cada condición booleana (Sí/No) multiplica por 2 el número de combinaciones: 2^k."
+>
+  Un sistema de becas evalúa `3` condiciones booleanas independientes (`promedio ≥ 8.5`, `sin materias reprobadas`, `documentación completa`). ¿Cuántas filas tiene la tabla de decisión completa? ¿Y si además se agrega una 4.ª condición booleana?
+<div slot="solucion">
+
+- Con `3` condiciones: `2³ = 8` combinaciones.
+- Con `4` condiciones: `2⁴ = 16` combinaciones.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Probar transiciones válidas e inválidas de un pedido"
+  pista="Incluye al menos una transición prohibida (como saltar pasos o retroceder desde entregado)."
+>
+  Un pedido sigue los estados `creado → pagado → enviado → entregado`, y solo puede pasar a `cancelado` desde `creado` o `pagado`. Diseña 2 casos de prueba de **transición válida** y 2 casos de **transición inválida** que deban ser rechazados.
+<div slot="solucion">
+
+- **Válidas:**
+  1. `creado → pagado → enviado → entregado` (flujo completo).
+  2. `pagado → cancelado` (permitido antes del envío).
+- **Inválidas (deben rechazarse):**
+  3. `creado → enviado` (saltarse el pago).
+  4. `entregado → cancelado` (cancelar un pedido ya entregado).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Escribir una suite parametrizada test.each en Vitest"
+  pista="test.each([...]) ejecuta la misma aserción sobre cada tupla [entrada, esperado] sin duplicar código."
+>
+  Usa los 6 valores límite del Ejemplo 1 (`-1, 0, 499, 500, 999, 1000`) para escribir un bloque `test.each` de Vitest que pruebe `calcularDescuento(monto)` (que devuelve `null` para montos negativos, `0`, `10` o `20`).
+<div slot="solucion">
+
+```ts
+import { expect, test } from 'vitest';
+import { calcularDescuento } from './descuento';
+
+test.each([
+  [-1, null],
+  [0, 0],
+  [499, 0],
+  [500, 10],
+  [999, 10],
+  [1000, 20],
+])('monto %i devuelve descuento %s', (monto, esperado) => {
+  expect(calcularDescuento(monto)).toBe(esperado);
+});
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre el interactivo `<DisenadorCasosPrueba />` de esta lección y prueba primero valores en el centro de los rangos; luego prueba todos los valores límite exactos y observa cómo sube tu cobertura de particiones y fronteras.
+2. Revisa `src/componentes/interactivos/disenador-casos-prueba/logica.test.ts` en el repositorio para ver cómo está probada su lógica con Vitest.
+3. **Criterio de comprobación:** logras el 100 % de particiones y límites cubiertos en `<DisenadorCasosPrueba />` con el menor número posible de casos.
 
 <Video youtube="zuKbR4Q428o" inicio="0:00" fin="12:00" titulo="JavaScript Unit Testing Tutorial for Beginners" canal="Programming with Mosh (inglés)" />
 
@@ -83,6 +202,70 @@ Cuando el comportamiento depende de la **historia previa** (por ejemplo: un pedi
   ]}
 >
   ¿En qué situación resulta más útil una tabla de decisión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '3, 4, 20 y 21 caracteres, cubriendo ambos extremos válidos y los vecinos inválidos inmediatos.',
+    '4, 10, 15 y 20 caracteres, porque probar dos valores intermedios reemplaza los valores inválidos.',
+    '0, 10 y 100 caracteres, porque basta un número muy pequeño, uno mediano y uno muy grande.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en análisis de valores límite de 2 puntos se prueban min-1, min, max y max+1.',
+    '10 y 15 repiten la misma partición válida y dejan sin probar los rechazos en 3 y 21.',
+    '0 y 100 no distinguen si el límite se programó mal como > 4 o <= 21.',
+  ]}
+>
+  Un campo acepta nombres de usuario de `4` a `20` caracteres inclusive. ¿Qué cuatro longitudes forman el conjunto exacto de **valores límite de 2 puntos**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '6 combinaciones en total, multiplicando 3 condiciones por 2.',
+    '9 combinaciones en total, elevando 3 al cuadrado.',
+    '8 combinaciones en total, calculadas como 2³ para 3 condiciones binarias independientes.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Cada condición binaria duplica las combinaciones anteriores (2 × 2 × 2 = 8), no multiplica por 3.',
+    '3² = 9 aplicaría si hubiera 2 variables con 3 valores cada una, no 3 variables booleanas.',
+    'Correcto: k condiciones booleanas generan 2^k = 8 reglas completas en la tabla de decisión.',
+  ]}
+>
+  Si una regla de negocio depende de `3` condiciones booleanas independientes (Sí/No), ¿cuántas combinaciones completas tiene su tabla de decisión?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Probar transiciones prohibidas (como entregado → cancelado o creado → enviado) además del flujo feliz.',
+    'Probar únicamente el camino normal de principio a fin sin intentar ningún salto inválido.',
+    'Eliminar el diagrama de estados una vez que pasa la primera prueba manual.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: verificar que la máquina de estados rechaza transiciones ilegales previene fraudes y corrupción de datos.',
+    'Solo el camino feliz deja abiertas vulnerabilidades lógicas en saltos de estado.',
+    'El diagrama de estados sirve como especificación viva y guía de regresión.',
+  ]}
+>
+  Al aplicar pruebas de **transición de estados** a un flujo de pedidos, ¿qué práctica descubre los defectos más graves de negocio?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Repetir el mismo bloque it() veinte veces copiando y pegando para cada número de prueba.',
+    'Desactivar las pruebas de entradas negativas para que el archivo de pruebas sea más corto.',
+    'Usar test.each([...]) con una tabla de pares [entrada, salidaEsperada] para ejecutar todos los límites limpiamente.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Copiar y pegar dificulta el mantenimiento y oculta rápidamente si falta una frontera.',
+    'Quitar pruebas de entradas inválidas deja sin verificar la validación defensiva.',
+    'Correcto: test.each hace legibles y mantenibles las matrices de particiones y límites en Vitest.',
+  ]}
+>
+  ¿Cuál es la forma más limpia de implementar en Vitest una tabla de valores límite con 6 o 10 casos sobre la misma función?
 </Pregunta>
 
 ## Tarjetas para repasar

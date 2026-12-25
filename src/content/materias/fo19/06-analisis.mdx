@@ -2,7 +2,7 @@
 titulo: "Encontrar patrones en los datos"
 materia: FO19
 orden: 6
-duracion_min: 25
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -47,6 +47,95 @@ Un **segmento** es un subconjunto definido por una característica, como municip
 
 <Cuidado>Si población y viviendas suben juntas entre municipios, la asociación no demuestra que construir viviendas cause crecimiento poblacional.</Cuidado>
 
+## Por qué el análisis exploratorio siempre compara centro, dispersión y contexto
+
+En la lección 5 modelaste el esquema estrella para evitar errores de agregación; ahora interpretas lo que los datos dicen —y lo que **no** pueden decir. Al resumir cualquier distribución (como la población de los 11 municipios de Aguascalientes), mirar un solo número es engañoso:
+
+- **Asimetría (*skewness*):** en Aguascalientes, la capital concentra cerca de dos tercios de la población total del estado (`948,990` de `1,425,607`, es decir, `66.57 %`). Eso dispara la **media municipal** (`1,425,607 / 11 ≈ 129,601` habitantes) muy por encima de casi todos los demás municipios, mientras la **mediana** refleja mucho mejor el tamaño de un municipio típico del interior.
+- **Correlación frente a causalidad:** que dos variables se muevan juntas (`r > 0`) solo indica **asociación**. A menudo existe una **tercera variable oculta (*confounder*)**: por ejemplo, el desarrollo industrial y el empleo atraen tanto nueva población como nueva construcción de viviendas.
+- **Paradoja de Simpson:** una tendencia o comparación que aparece en cada grupo por separado puede invertirse al juntar todos los grupos si sus tamaños son muy distintos. Por eso siempre conviene segmentar antes de concluir.
+
+### Errores comunes al encontrar patrones
+
+- **Hablar de «tendencia» con un solo corte temporal:** con solo el Censo 2020 puedes comparar municipios entre sí en 2020, pero no puedes afirmar si un municipio «está creciendo» o «se está despoblando» sin otro corte comparable (como 2010).
+- **Confundir segmento con cohorte:** un **segmento** agrupa por un atributo actual (p. ej., municipios rurales vs. urbanos en 2020); una **cohorte** agrupa por un **evento de inicio común en el tiempo** (p. ej., estudiantes que ingresaron en enero de 2026) para seguir su evolución mes a mes.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: calcular la razón estatal y la concentración en Aguascalientes (Censo 2020)
+
+Usa los datos reales del tablero arriba (`TableroFo19`):
+- Población estatal de Aguascalientes (2020): `1,425,607` personas.
+- Municipio de Aguascalientes: `948,990` personas.
+- Número de municipios: `11`.
+
+1. **Participación de la capital:** `948,990 / 1,425,607 = 0.66567... ≈ 66.57 %`.
+2. **Resto del estado (10 municipios combinados):** `1,425,607 - 948,990 = 476,617` personas (`33.43 %`).
+3. **Media de los 11 municipios:** `1,425,607 / 11 ≈ 129,600.6` personas.
+4. **Media de los 10 municipios sin la capital:** `476,617 / 10 = 47,661.7` personas (casi 3× menor). Este contraste demuestra numéricamente por qué una distribución tan asimétrica exige reportar mediana o separar la capital al planear políticas municipales.
+
+### Ejemplo 2: detectar una correlación espuria o variable confusora
+
+Una cadena de tiendas nota que los días con más ventas de helado también sube el número de descomposturas de aires acondicionados en sus sucursales.
+
+1. **Hipótesis ingenua errónea:** «vender helados descompone los aires acondicionados».
+2. **Búsqueda de variable confusora:** la **temperatura ambiente** (olas de calor) hace que simultáneamente la gente compre más helado y los aires trabajen al máximo y fallen más.
+3. **Acción útil:** usar el pronóstico de temperatura (indicador adelantado) para programar mantenimiento preventivo de aires acondicionados antes de mayo, no restringir la venta de helados.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcula media, mediana y rango de cinco municipios ficticios"
+  pista="Ordena los 5 valores de menor a mayor: el 3.º es la mediana; el rango es máximo menos mínimo."
+  solucion="Ordenados: 10,000; 12,000; 15,000; 18,000; 245,000. Media = 300,000 / 5 = 60,000. Mediana = 15,000. Rango = 245,000 - 10,000 = 235,000. La media (60,000) es 4× mayor que la mediana (15,000) debido al valor extremo."
+>
+  Cinco municipios ficticios tienen poblaciones de `15,000`, `245,000`, `10,000`, `18,000` y `12,000`. Calcula su **media**, **mediana** y **rango**, y explica por qué la media difiere tanto de la mediana.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿Segmento, cohorte o tendencia?"
+  pista="Segmento = atributo actual; cohorte = evento de entrada compartido seguido en el tiempo; tendencia = evolución de una medida en varios cortes temporales."
+  solucion="a) Segmento. b) Cohorte. c) Tendencia."
+>
+  Clasifica cada análisis como **segmento**, **cohorte** o **tendencia**: a) Comparar en 2020 municipios con menos de 50,000 habitantes frente a los de 50,000 o más. b) Seguir durante 6 meses la retención de los usuarios que se registraron en febrero de 2026. c) Graficar la población de Aguascalientes en los censos de 2000, 2010 y 2020.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Verifica en el tablero el ranking de población frente a habitantes por vivienda"
+  pista="Usa el tablero interactivo de arriba: cambia el selector 'Indicador' entre Población y Habitantes por vivienda."
+  solucion="Por población total, Aguascalientes ocupa el primer lugar (948,990 hab), pero en habitantes por vivienda habitada (3.56) queda por debajo del promedio estatal (3.69) y de municipios con mayor tamaño promedio de hogar. El ranking cambia por completo porque miden fenómenos distintos (tamaño total vs. densidad por hogar)."
+>
+  En `<TableroFo19>` compara el orden de municipios por **Población** frente a **Habitantes por vivienda**. ¿Por qué el municipio más poblado no ocupa el primer lugar en habitantes por vivienda?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Identifica una variable confusora en un hallazgo educativo"
+  pista="Pregúntate qué factor externo podría causar a la vez usar modo oscuro y sacar mejores calificaciones."
+  solucion="Una variable confusora probable es el perfil/tiempo de estudio: quienes personalizan Ajustes y activan modo oscuro suelen ser estudiantes que pasan más horas leyendo en la plataforma por la noche. Con un corte observacional no puedes concluir que cambiar el tema a oscuro cause mejores notas; para probar causalidad haría falta un experimento controlado o ajustar por horas de estudio."
+>
+  Un reporte muestra que los estudiantes que activan el «modo oscuro» obtienen `12 %` más aciertos en sus exámenes. Alguien propone obligar el modo oscuro para subir las calificaciones. Explica qué **variable confusora** podría explicar esta asociación sin que exista causalidad.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** comprobar con Node.js y el tablero interactivo la asimetría municipal de Aguascalientes y la razón ponderada estatal.
+
+1. En el tablero `<TableroFo19>` arriba, selecciona **Aguascalientes** y anota su población (`948,990`), sus viviendas habitadas y su razón (`3.56`).
+2. Quita el filtro y anota el total estatal (`1,425,607` habitantes) y la razón estatal (`3.69`).
+3. En `node`, comprueba:
+   ```js
+   const tot = 1425607, cap = 948990;
+   console.log('Participación capital %:', ((cap / tot) * 100).toFixed(2));
+   console.log('Media 11 municipios:', (tot / 11).toFixed(1));
+   console.log('Media otros 10:', ((tot - cap) / 10).toFixed(1));
+   ```
+
+**Cómo comprobar tu resultado:** Node debe imprimir `66.57 %`, `129600.6` y `47661.7`, confirmando que la capital concentra dos tercios del estado y eleva la media municipal casi al triple del promedio de los otros diez municipios.
+
 Haz dos anotaciones: una comparación respaldada por el tablero y una pregunta que requiera incorporar otros años. Para esta última, explica cómo revisarías cambios de límites y definiciones.
 
 ## Video de apoyo
@@ -73,6 +162,26 @@ Haz dos anotaciones: una comparación respaldada por el tablero y una pregunta q
 <Pregunta opciones={["Una tendencia anual","Una comparación entre municipios en 2020","La causa de una diferencia observada"]} correcta={1}
           explicacion={["Se requerirían varios años comparables.","Todos los municipios del tablero comparten el mismo corte.","Una comparación descriptiva no identifica causas."]}>
   ¿Qué respalda el censo 2020 por sí solo?
+</Pregunta>
+
+<Pregunta opciones={["Una variable confusora (como el calor extremo) explica ambos aumentos sin que uno cause al otro","La correlación siempre implica causalidad directa","Los datos están corruptos necesariamente"]} correcta={0}
+          explicacion={["Correcto: dos variables pueden subir juntas por una causa común oculta; la asociación por sí sola no prueba causalidad.","Correlación NO implica causalidad.","Los registros pueden ser 100 % exactos y aun así no existir relación causal entre ellos."]}>
+  Las ventas de bloqueador solar y el consumo de agua embotellada suben los mismos días del año. ¿Cuál es la explicación analítica más sólida?
+</Pregunta>
+
+<Pregunta opciones={["La media municipal se eleva muy por encima del tamaño típico de los otros diez municipios, haciendo indispensable consultar también la mediana","La mediana se vuelve igual a cero","El rango desaparece"]} correcta={0}
+          explicacion={["Correcto: un valor extremo que concentra ~66.6 % del total jala fuertemente la media hacia arriba, mientras la mediana resiste ese sesgo.","La mediana sigue siendo el municipio en la posición central (6.º de 11).","Al contrario, el rango es muy amplio por la brecha entre la capital y el municipio más pequeño."]}>
+  En Aguascalientes, la capital concentra `66.57 %` de la población total del estado. ¿Qué efecto tiene esto sobre las medidas de tendencia central de los 11 municipios?
+</Pregunta>
+
+<Pregunta opciones={["Un grupo de usuarios que ingresaron durante el mismo mes y cuyo avance se sigue semana a semana","Todos los municipios que hoy tienen más de 50,000 habitantes","El promedio simple de dos porcentajes"]} correcta={0}
+          explicacion={["Correcto: una cohorte se define por un evento de entrada compartido en el tiempo y se observa longitudinalmente.","Eso es un segmento estático basado en un atributo actual.","Promediar porcentajes es una operación aritmética (y suele ser errónea si los denominadores difieren)."]}>
+  ¿Cuál de estas opciones describe correctamente una **cohorte**?
+</Pregunta>
+
+<Pregunta opciones={["Porque una tendencia en subgrupos puede invertirse al combinarlos si sus tamaños son muy distintos (paradoja de Simpson)","Porque SQL prohíbe calcular promedios sin WHERE","Porque segmentar siempre duplica los datos"]} correcta={0}
+          explicacion={["Correcto: revisar segmentos relevantes evita sacar conclusiones engañosas de un agregado global que mezcla poblaciones de pesos muy distintos.","SQL permite promedios globales sin problema.","Segmentar divide en grupos disjuntos sin duplicar registros."]}>
+  ¿Por qué conviene revisar los resultados por **segmentos** antes de quedarte solo con un promedio global?
 </Pregunta>
 
 ## Tarjetas de repaso

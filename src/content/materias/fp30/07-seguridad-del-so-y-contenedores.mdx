@@ -2,7 +2,7 @@
 titulo: "Seguridad del sistema operativo, permisos y contenedores"
 materia: FP30
 orden: 7
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -33,6 +33,114 @@ A diferencia de una máquina virtual completa (que emula hardware y ejecuta su p
 
 - **Namespaces:** dan al proceso su propia vista aislada de `PID`s, sistema de archivos, red y usuarios.
 - **cgroups (grupos de control):** limitan cuánta CPU, RAM y E/S puede consumir el contenedor para que no ahogue al resto del servidor.
+
+## Defensa en profundidad en el SO y errores frecuentes
+
+Permisos, usuarios sin privilegios, *namespaces* y *cgroups* forman capas defensivas complementarias. En Linux moderno se añaden además **capacidades (*capabilities*)** —que parten el poder total de `root` en permisos granulares como `CAP_NET_BIND_SERVICE`— y perfiles de filtrado de llamadas al sistema como **seccomp**, que bloquean *syscalls* innecesarias para reducir la superficie de ataque del núcleo compartido.
+
+Errores frecuentes al configurar permisos y contenedores:
+
+- **Confundir `x` en un archivo con `x` en un directorio:** en un archivo, `x` permite ejecutarlo; en un **directorio**, `x` permite *entrar* (`cd`) y acceder a archivos dentro. Un directorio `644` (sin `x` para otros) no deja entrar a nadie salvo al dueño ni siquiera para leer un archivo `644` que esté dentro.
+- **Correr el proceso principal del contenedor como `root` (UID 0):** si no usas `USER` no privilegiado en el `Dockerfile`, un fallo que permita salir del contenedor otorga privilegios máximos en el anfitrión.
+- **Dejar un contenedor sin límites de memoria en `cgroups`:** una fuga de memoria en una sola app puede disparar el *OOM Killer* del anfitrión y tumbar otros servicios críticos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular permisos octales a partir de requisitos de seguridad
+
+Quieres configurar una carpeta compartida `reportes/` y un archivo `clave.key` dentro de tu servidor:
+
+1. **`clave.key` (solo dueño lee y escribe, nadie ejecuta):**
+   - Dueño: `r(4) + w(2) = 6`
+   - Grupo: `0`
+   - Otros: `0`
+   - Resultado: **`chmod 600 clave.key`** (`-rw-------`).
+2. **`reportes/` (dueño todo, grupo puede entrar y listar pero no borrar ni crear, otros sin acceso):**
+   - Dueño: `r(4) + w(2) + x(1) = 7`
+   - Grupo: `r(4) + x(1) = 5`
+   - Otros: `0`
+   - Resultado: **`chmod 750 reportes/`** (`drwxr-x---`).
+
+### Ejemplo 2: Aislamiento defensivo al desplegar una API en contenedor
+
+Al configurar un contenedor para una API web en el puerto `8080`:
+
+1. **Namespaces (`pid`, `net`, `mnt`):** el proceso se ve a sí mismo como `PID 1`, solo ve su interfaz de red virtual y solo ve su árbol de archivos montado.
+2. **cgroups (`--memory=256m --cpus=0.5`):** limita el consumo a `256 MiB` de RAM y medio núcleo de CPU para evitar denegación de servicio local por fugas.
+3. **Usuario no-root (`USER appuser`) + sistema de archivos de solo lectura (`--read-only`):** aplica principio de mínimo privilegio dentro del propio contenedor.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Traducir entre notación simbólica y octal"
+  pista="Suma r=4, w=2, x=1 en cada bloque de tres caracteres (dueño, grupo, otros)."
+>
+  Convierte a notación octal los permisos simbólicos:
+  a) `rwxr-x---`
+  b) `rw-r-----`
+  c) `r--r--r--`
+<div slot="solucion">
+
+- a) `rwx`(7) `r-x`(5) `---`(0) → **`750`**
+- b) `rw-`(6) `r--`(4) `---`(0) → **`640`**
+- c) `r--`(4) `r--`(4) `r--`(4) → **`444`** (solo lectura para todos)
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="El misterio del directorio con permiso 644"
+  pista="Para cruzar hacia un archivo dentro de una carpeta, el usuario necesita el bit x en la carpeta."
+>
+  Creas una carpeta `publico/` con `chmod 644 publico/` y dentro colocas `guia.txt` con `chmod 644 publico/guia.txt`. Otro usuario intenta leer `cat publico/guia.txt` y recibe `Permission denied`. ¿Por qué falla y cuál es el permiso correcto para `publico/`?
+<div slot="solucion">
+
+- El permiso `644` (`rw-r--r--`) quita el bit de **ejecución (`x`)** del directorio a grupo y otros. En directorios, `x` es indispensable para recorrer la ruta y acceder a sus entradas.
+- El permiso correcto para una carpeta pública de solo lectura para terceros es **`chmod 755 publico/`** (`rwxr-xr-x`), conservando `644` en `guia.txt`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir entre namespace, cgroup o seccomp"
+  pista="Namespaces = qué ves; cgroups = cuánto consumes; seccomp = qué syscalls puedes invocar."
+>
+  Asocia cada mecanismo del núcleo Linux con el problema defensivo que resuelve:
+  1. Impedir que un contenedor con fuga de RAM congele el servidor anfitrión.
+  2. Impedir que un proceso dentro del contenedor vea la lista de procesos (`PID`s) de otros contenedores.
+  3. Bloquear llamadas al sistema administrativas peligrosas que la app web jamás necesita.
+<div slot="solucion">
+
+1. **`cgroups`** (límite de memoria y CPU).
+2. **`namespaces`** (específicamente *PID namespace*).
+3. **`seccomp`** (filtrado estricto de *syscalls* permitidas).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Escuchar en puerto 443 sin correr toda la app como root"
+  pista="Linux permite otorgar una sola capacidad granular o delegar el puerto 443 a un proxy inverso."
+>
+  En Linux, abrir puertos menores a `1024` (como `443`) requiere privilegios especiales. Propón dos estrategias seguras para servir HTTPS sin ejecutar tu aplicación web entera como `root`.
+<div slot="solucion">
+
+1. **Capacidades granulares (*Linux capabilities*):** otorgar únicamente `CAP_NET_BIND_SERVICE` al binario o proceso, manteniendo todo el resto sin privilegios de `root`.
+2. **Proxy inverso + puerto alto:** ejecutar tu aplicación como usuario normal en un puerto no privilegiado (como `8080`) y dejar que el proxy inverso o el balanceador (por ejemplo Nginx o Cloudflare) reciba el tráfico en `443` y lo reenvíe localmente.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. En Linux/WSL crea una carpeta `lab_permisos`, un archivo `secreto.txt` con `chmod 600 secreto.txt` y un script `hola.sh` con `chmod 755 hola.sh`.
+2. Comprueba con `ls -la lab_permisos` que el directorio tiene `x` y que los bits simbólicos coinciden con `600` y `755`.
+3. Prueba a quitar `x` temporalmente a `lab_permisos` (`chmod 644 lab_permisos`), observa el error al hacer `cd lab_permisos` y restaura `chmod 755 lab_permisos`.
+4. **Criterio de comprobación:** confirmas en vivo el significado del bit `x` en directorios y verificas con `stat -c "%a %A %n" lab_permisos/*` los códigos octales exactos `600` y `755`.
 
 <Video youtube="pVzRTmdd9j0" inicio="0:00" fin="5:30" titulo="What is an Operating System as Fast As Possible" canal="Techquickie (inglés)" />
 
@@ -84,6 +192,70 @@ A diferencia de una máquina virtual completa (que emula hardware y ejecuta su p
   ]}
 >
   ¿Para qué sirven los cgroups en contenedores Linux?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Permite ejecutar el directorio como si fuera un script de bash dentro de la terminal.',
+    'Permite cifrar automáticamente todos los nombres de archivos guardados dentro de la carpeta.',
+    'Permite entrar en el directorio y atravesarlo para acceder a los archivos que contiene.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los directorios no se ejecutan como programas; el bit x tiene un significado específico para carpetas.',
+    'Los permisos rwx controlan acceso, no cifrado de nombres.',
+    'Correcto: sin el bit x en el directorio, no puedes hacer cd ni abrir archivos conocidos dentro de él.',
+  ]}
+>
+  En Linux, ¿qué permite exactamente el bit de ejecución (`x`) cuando se aplica sobre un **directorio**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '640, porque dueño tiene lectura y escritura (6), grupo solo lectura (4) y otros nada (0).',
+    '750, porque dueño tiene lectura, escritura y ejecución (7) y grupo solo ejecución (5).',
+    '600, porque el permiso de grupo siempre se redondea a cero cuando otros no tienen acceso.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: rw- = 4+2 = 6, r-- = 4, --- = 0 → 640.',
+    '750 corresponde a rwxr-x---, que incluye el bit de ejecución para dueño y grupo.',
+    'El grupo conserva su propio dígito independiente (4 en este caso).',
+  ]}
+>
+  ¿Cuál es la representación octal equivalente a los permisos simbólicos `rw-r-----`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar namespaces de red para aumentar la velocidad del ancho de banda del contenedor.',
+    'Ejecutar el contenedor con chmod 777 para evitar errores de acceso en producción.',
+    'Filtrar con seccomp las llamadas al sistema permitidas y correr el proceso como usuario no-root.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los namespaces aíslan vistas de recursos, no aumentan el ancho de banda físico.',
+    'chmod 777 destruye el principio de mínimo privilegio y amplía el daño potencial.',
+    'Correcto: reducir privilegios del usuario y restringir syscalls limita drásticamente el impacto si la app es comprometida.',
+  ]}
+>
+  Dado que los contenedores comparten el núcleo del anfitrión, ¿qué buena práctica defensiva reduce la superficie de ataque?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Otorgar permisos de root completos a toda la aplicación para simplificar el despliegue inicial.',
+    'Usar la capacidad granular CAP_NET_BIND_SERVICE o correr la app en puerto 8080 tras un proxy inverso.',
+    'Desactivar el firewall y los cgroups del servidor para permitir abrir cualquier puerto.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Dar privilegios totales de root solo para abrir el puerto 443 viola el principio de mínimo privilegio.',
+    'Correcto: ambas técnicas cumplen mínimo privilegio y son el estándar en servidores Linux modernos.',
+    'El firewall y los cgroups son capas de protección independientes que nunca deben desactivarse por eso.',
+  ]}
+>
+  Una aplicación web en Linux necesita atender tráfico HTTPS (puerto `443`). ¿Cuál es la forma más segura de hacerlo sin correr la aplicación completa como `root`?
 </Pregunta>
 
 ## Tarjetas para repasar

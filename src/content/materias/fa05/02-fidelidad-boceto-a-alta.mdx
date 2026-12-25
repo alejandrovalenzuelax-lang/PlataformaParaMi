@@ -2,7 +2,7 @@
 titulo: "Del boceto a la alta fidelidad"
 materia: FA05
 orden: 2
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -37,6 +37,84 @@ Cada nivel responde una duda diferente:
 ## Qué hace útil a un prototipo en Figma
 
 Antes de pasar a desarrollo (FP26), ordena tu archivo con cuatro piezas: **marcos responsivos** (celular y escritorio), **auto layout** para que los bloques crezcan con el texto, **componentes reutilizables** (botón, tarjeta, campo) y **estados reales** (vacío, cargando, error y foco de teclado).
+
+### Por qué elegir la fidelidad equivocada sabotea tu retroalimentación
+
+En la lección 1 viste cómo investigar sin sesgar; ahora aplicas el mismo cuidado a tus prototipos. Existe un efecto psicológico llamado **sesgo de acabado**: si muestras un prototipo de alta fidelidad con colores, sombras y fotos pulidas cuando todavía no validaste si el flujo tiene sentido, ocurren dos problemas:
+1. **Apego del diseñador:** como ya invertiste 10 horas puliendo píxeles, te cuesta tirar la pantalla aunque los usuarios se pierdan.
+2. **Retroalimentación superficial:** los usuarios se sienten intimidados para criticar la estructura («ya se ve terminado, no quiero arruinar tu trabajo») y solo comentan «cambia ese azul por verde».
+
+Un **boceto en papel** o un **wireframe en escala de grises** invita a tachar, mover bloques y cuestionar el orden de pasos sin miedo.
+
+### Errores comunes al pasar de baja a alta fidelidad
+
+- **Diseñar solo para escritorio (`1440 px`) y olvidar `320–375 px`:** una tabla de 7 columnas o un menú de 8 botones que se ve bien en laptop se rompe o se vuelve intocable con el pulgar en un Android de gama media.
+- **Usar títulos cortos perfectos («Título», «Botón») en vez de contenido real:** en español los textos suelen ser 15 % a 30 % más largos que en inglés; probar con títulos reales como *«Arquitectura de información, flujos de usuario y baja fidelidad»* destapa saltos de línea desde el wireframe.
+- **Omitir el estado vacío y el estado de error:** el 90 % de los prototipos de portafolio solo muestran la pantalla llena de datos ideales, dejando al programador adivinando qué mostrar el primer día o cuando falla el internet.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: elegir la fidelidad correcta en tres momentos de un proyecto
+
+1. **Día 1 — Decidir si el menú de una app de estudio tiene 4 o 6 secciones:** usamos **boceto en papel** (10 minutos). Validar esto en Figma de alta fidelidad desperdiciaría horas.
+2. **Día 3 — Comprobar si los filtros de `/cursos` se entienden con etiquetas reales en celular de `360 px`:** usamos **wireframe en escala de grises** con texto real (sin colores ni sombras) y lo probamos en pantalla angosta.
+3. **Día 6 — Validar si el modo claro/oscuro, los botones de `44 × 44 px` y el contraste `≥ 4.5:1` funcionan bien en lectura larga:** subimos a **alta fidelidad** con variables semánticas alineadas a `tokens.css`.
+
+### Ejemplo 2: auditar un wireframe con textos reales en `320 px`
+
+Un diseñador boceta una barra superior móvil con 5 botones horizontales (`Inicio`, `Materias`, `Noticias`, `Apuntes`, `Ajustes`) en una sola fila de `320 px`:
+
+1. **Calculamos el ancho disponible por botón:** `320 px / 5 = 64 px` brutos (menos `4 px` de separación y `16 px` de margen lateral → apenas `57 px` útiles).
+2. **Contrastamos con el tamaño mínimo táctil (`44 px` de alto) y el texto real en `16 px`:** «Materias» y «Noticias» en `16 px` miden ~65–72 px de ancho, así que **se cortan o se enciman**.
+3. **Corrección en el wireframe:** mover la navegación móvil a un cajón plegable o barra inferior de 4 destinos cortos + menú «Más», garantizando `≥ 44 × 44 px` por objetivo táctil antes de pasar a alta fidelidad.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asigna la fidelidad adecuada a cuatro preguntas"
+  pista="Recuerda: estructura/orden → boceto; etiquetas/responsive sin distracción de color → wireframe; contraste/tokens/micro-interacciones → alta fidelidad."
+  solucion="a) Boceto en papel. b) Alta fidelidad. c) Wireframe en escala de grises con textos reales. d) Alta fidelidad (estados y tokens)."
+>
+  Elige **boceto**, **wireframe** o **alta fidelidad** para responder cada pregunta: a) ¿Conviene dividir el registro en 1 pantalla o en 3 pasos? b) ¿El texto secundario en modo oscuro cumple contraste 4.5:1? c) ¿Caben los títulos reales de las lecciones y filtros a 320 px sin desbordarse? d) ¿Se distingue claramente el anillo de foco de teclado en botones primarios y secundarios?
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detecta tres problemas que oculta 'Lorem ipsum'"
+  pista="Piensa en longitud de palabras reales en español, jerarquía de etiquetas y claridad de botones."
+  solucion="1) Desbordamiento de títulos largos en tarjetas o botones móviles. 2) Etiquetas ambiguas que en pruebas con usuarios nadie entiende ('Lorem' no permite probar si la gente entiende qué hace un botón). 3) Tablas o listas con datos reales desiguales (como precios con 6 cifras o nombres de municipios largos como 'San Francisco de los Romo')."
+>
+  Explica **3 fallos reales de diseño** que el texto de relleno *Lorem ipsum* oculta en un wireframe y que aparecen de inmediato al usar contenido real en español.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Verifica área táctil y ancho mínimo en móvil (360 px)"
+  pista="Resta los márgenes laterales (16 px por lado) y los huecos (gap de 8 px entre columnas) antes de dividir entre el número de botones."
+  solucion="Ancho útil = 360 - 32 (márgenes) = 328 px. Con 4 botones y 3 huecos de 8 px (24 px): (328 - 24) / 4 = 76 px por botón (suficiente para 44 px de ancho mínimo, pero apretado para etiquetas largas). Con 7 botones en 1 fila: (328 - 48) / 7 = 40 px (< 44 px mínimo táctil → falla usabilidad móvil y exige reorganizar la navegación)."
+>
+  En una pantalla móvil de `360 px` con `16 px` de margen a cada lado y `8 px` de `gap` entre botones, calcula el ancho disponible por botón si pones `4` botones en fila frente a `7` botones en fila. ¿Cuál incumple el mínimo táctil de `44 px`?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Lista los cuatro estados obligatorios de una pantalla de búsqueda"
+  pista="Piensa en todo el ciclo de una búsqueda: antes de escribir, mientras busca, sin resultados y con error."
+  solucion="1) Estado inicial/vacío: campo con etiqueta clara, atajo '/' visible y ejemplos de búsqueda. 2) Estado cargando: indicador discreto sin bloquear la escritura ni parpadear. 3) Estado sin coincidencias: mensaje claro ('No encontramos resultados para X') con sugerencia de corregir filtros o términos. 4) Estado con resultados + error: lista navegable con flechas/Enter mostrando título y materia, y mensaje recuperable si falla la carga del índice."
+>
+  Antes de entregar a desarrollo el prototipo de `/buscar`, especifica qué debe mostrar la interfaz en **4 estados distintos** (inicial, cargando, sin resultados y con resultados/error).
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** comparar los tres niveles de fidelidad en el interactivo de esta lección y comprobar matemáticamente un diseño responsivo para `320 px`.
+
+1. Explora `<ComparadorFidelidad>` arriba alternando entre **Boceto**, **Wireframe** y **Alta fidelidad** y anota qué pregunta nueva responde cada nivel.
+2. En `node`, verifica el cálculo del Ejercicio intermedio para `320 px` y `360 px` con `4` y `7` botones (`(ancho - 32 - (n - 1) * 8) / n`).
+3. Dibuja en papel (5 minutos) el wireframe de una tarjeta de lección en `320 px` usando un título real largo (*«Arquitectura de información, flujos de usuario y baja fidelidad»*) y comprueba cuántas líneas ocupa sin encimar el botón «Abrir».
+
+**Cómo comprobar tu resultado:** Node debe confirmar `76 px` (4 botones a 360 px) frente a `40 px` (7 botones a 360 px, por debajo de 44 px), y a 320 px con 7 botones debe dar `34.29 px` (totalmente inutilizable en móvil).
 
 ## Videos de apoyo
 
@@ -76,6 +154,70 @@ Antes de pasar a desarrollo (FP26), ordena tu archivo con cuatro piezas: **marco
   ]}
 >
   ¿Por qué se recomienda usar textos reales desde la etapa de wireframe?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el usuario se concentre en criticar colores y estética y pase por alto fallos graves en el flujo",
+    "Que el prototipo no se pueda abrir en una computadora",
+    "Que los usuarios encuentren el doble de errores de navegación",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: mostrar un diseño demasiado pulido prematuramente dispara el sesgo de acabado y frena críticas estructurales.",
+    "Los prototipos de alta fidelidad se abren sin problema, pero llegan en el momento equivocado del proceso.",
+    "Al contrario: suelen distraer de los errores de flujo.",
+  ]}
+>
+  ¿Cuál es el riesgo principal de mostrar un prototipo de **alta fidelidad** cuando aún no has validado el orden de pantallas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "44 × 44 px (o equivalente en rem) para evitar toques accidentales con el pulgar",
+    "12 × 12 px para que quepan más botones en una fila",
+    "Exactamente 200 px de ancho obligatorio",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: 44 × 44 px (referencia WCAG y guías móviles) asegura objetivos táctiles cómodos y precisos.",
+    "12 × 12 px es casi imposible de presionar sin error en un celular.",
+    "No hace falta 200 px de ancho; basta garantizar un objetivo mínimo cómodo y texto legible.",
+  ]}
+>
+  ¿Qué tamaño mínimo de objetivo táctil se recomienda para botones y controles en pantallas móviles?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Vacío (sin datos aún), cargando, error recuperable y foco visible de teclado",
+    "Únicamente el estado lleno con datos ideales",
+    "Solo una animación de bienvenida",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: especificar esos cuatro estados evita que desarrollo improvise pantallas en blanco o errores crípticos.",
+    "El caso feliz ideal solo cubre una parte pequeña de la experiencia real.",
+    "Una animación de bienvenida no sustituye los estados funcionales ni la accesibilidad.",
+  ]}
+>
+  Además del estado normal con datos, ¿qué estados debe especificar un prototipo de alta fidelidad antes de pasar a desarrollo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que los botones quedan de ~40 px de ancho (< 44 px mínimo táctil) y las etiquetas en español se cortan o enciman",
+    "Que la batería del teléfono se descarga al instante",
+    "Que CSS Grid deja de funcionar en Android",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: meter demasiados controles en una fila angosta rompe tanto el área táctil mínima como la legibilidad de textos reales.",
+    "El ancho de los botones no descarga la batería.",
+    "CSS Grid funciona perfectamente en Android; el problema es físico y de diseño.",
+  ]}
+>
+  Al colocar 7 botones de navegación en una sola fila en una pantalla de `360 px`, ¿qué fallo inmediato aparece?
 </Pregunta>
 
 <Tarjetas items={[

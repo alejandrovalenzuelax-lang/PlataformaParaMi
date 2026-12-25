@@ -2,7 +2,7 @@
 titulo: "Pruebas de caja blanca y cobertura"
 materia: FA06
 orden: 3
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -40,6 +40,126 @@ La **complejidad ciclomática** ($M$) mide el número de caminos linealmente ind
 ## El mito del 100 % de cobertura
 
 Puedes ejecutar todas las líneas de una función sin hacer ni una sola aserción (`expect`) útil, o olvidar un caso que ni siquiera está programado en el código (un requisito omitido). La cobertura sirve para encontrar **zonas ciegas sin probar**, nunca como único indicador de calidad.
+
+## Fórmulas de complejidad ciclomática y cobertura de condiciones
+
+En teoría de grafos de flujo de control (CFG), la **complejidad ciclomática** de McCabe se define como:
+
+`M = E - N + 2P`
+
+donde `E` son las aristas, `N` los nodos y `P` las componentes conexas (`P = 1` para una sola función). En la práctica equivale a **`M = D + 1`**, donde `D` es el número de puntos de decisión binarios (`if`, `for`, `while`, `case`, `&&`, `||`, `?:`).
+
+Cuando un `if` combina varias condiciones (`if (a && b)`), existen tres niveles crecientes de exigencia:
+
+1. **Cobertura de sentencias:** ejecutar cada línea al menos una vez.
+2. **Cobertura de ramas (decisiones):** que el `if` completo sea `true` al menos una vez y `false` al menos una vez.
+3. **Cobertura de condiciones (o MC/DC):** que cada subcondición (`a`, `b`) tome `true` y `false` afectando independientemente el resultado — crucial en lógica de seguridad y pagos.
+
+Errores frecuentes al interpretar métricas de cobertura:
+
+- **Perseguir un «100 % obligatorio» escribiendo pruebas sin `expect()` reales:** infla el número sin atrapar bugs (*testing theater*).
+- **Ignorar funciones con complejidad ciclomática `> 10`:** suelen indicar que una sola función mezcla validación, cálculo y formato, y conviene dividirla en funciones puras más pequeñas.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular `M` con ambas fórmulas sobre un `if-else` simple
+
+Una función con un `if (x > 0) { ... } else { ... }`:
+
+1. **Por conteo de decisiones (`M = D + 1`):** `1` decisión (`if`) + `1` = **`2` caminos independientes**.
+2. **Por grafo de flujo (`M = E - N + 2P`):** nodos `N = 4` (entrada, rama `if`, rama `else`, salida), aristas `E = 4`, `P = 1` → `M = 4 - 4 + 2(1) = 2` (exactamente el mismo resultado).
+
+### Ejemplo 2: Por qué 100 % de ramas no descubre un bug en `a && b`
+
+```ts
+export function puedeEditar(esDueno: boolean, estaActivo: boolean): boolean {
+  if (esDueno && estaActivo) {
+    return true;
+  }
+  return false;
+}
+```
+
+- Con `(true, true)` → `true` y `(false, false)` → `false`, ya tienes **100 % de sentencias** y **100 % de ramas**.
+- Pero si alguien cambia por error `&&` por `||`, **ambas pruebas siguen pasando** (`true || true = true`, `false || false = false`).
+- Añadir `(true, false)` → `false` (cobertura de condiciones / mutación) atrapa el defecto al instante.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular complejidad ciclomática por conteo de decisiones"
+  pista="Suma 1 por cada if, for, while, &&, || o ternario, y añade 1 al final."
+>
+  Calcula la complejidad ciclomática `M` de la siguiente función:
+
+  ```ts
+  function clasificar(n: number): string {
+    if (n < 0) return 'negativo';
+    if (n === 0) return 'cero';
+    if (n % 2 === 0 && n > 10) return 'par grande';
+    return 'positivo';
+  }
+  ```
+<div slot="solucion">
+
+- Decisiones: `if (n < 0)` (+1), `if (n === 0)` (+1), `if (...)` (+1) y el operador lógico `&&` (+1) → `D = 4`.
+- Complejidad ciclomática: `M = 4 + 1 = 5` caminos independientes mínimos para cobertura de decisiones/condiciones.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplicar M = E - N + 2P sobre un grafo de flujo"
+  pista="Sustituye directamente E, N y P = 1 en M = E - N + 2P."
+>
+  El grafo de flujo de control de una función única (`P = 1`) tiene `N = 9` nodos y `E = 11` aristas. ¿Cuál es su complejidad ciclomática `M` y cuántos casos de prueba base sugiere?
+<div slot="solucion">
+
+- `M = E - N + 2P = 11 - 9 + 2(1) = 4`.
+- Sugiere al menos **`4` casos de prueba** para recorrer los 4 caminos linealmente independientes.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular cobertura de sentencias frente a ramas"
+  pista="Cuenta cuántas ramas (true/false de cada if) se ejecutaron sobre el total de ramas posibles."
+>
+  Una función tiene `2` sentencias `if` independientes (sin `else`, por lo que hay `4` resultados de rama posibles: T/F para cada `if`) y `8` líneas ejecutables. Una prueba única entra en ambos `if` (ejecuta las `8` líneas). Calcula su porcentaje de **cobertura de sentencias** y de **cobertura de ramas**.
+<div slot="solucion">
+
+- **Cobertura de sentencias:** `8 / 8 = 100 %`.
+- **Cobertura de ramas:** solo ejecutó los `2` resultados `true` de los `4` posibles → `2 / 4 = 50 %`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Usar pruebas de mutación mentalmente para evaluar la fuerza de tus aserciones"
+  pista="Pregúntate: si cambio >= por > o && por || en la función, ¿falla alguna de mis pruebas?"
+>
+  En `puedeEditar(esDueno, estaActivo)` del Ejemplo 2, ¿qué conjunto mínimo de `3` casos de prueba mata los mutantes `&& → ||`, `esDueno → true` y `estaActivo → true`?
+<div slot="solucion">
+
+1. `(true, true) → true`
+2. `(true, false) → false` (mata `&& → ||` y `estaActivo → true`)
+3. `(false, true) → false` (mata `&& → ||` y `esDueno → true`)
+
+Solo `3` casos logran cobertura MC/DC completa sobre esa condición compuesta.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Elige una función con varios `if` en `src/lib/` o `src/componentes/interactivos/*/logica.ts`.
+2. Calcula a mano su complejidad ciclomática `M = D + 1` y cuenta cuántas pruebas existen en su archivo `.test.ts` correspondiente.
+3. Aplica una «mutación mental» (cambia temporalmente un `>=` por `>` sin hacer commit), corre `npx vitest run <archivo.test.ts>` para verificar que tu suite **sí detecta el cambio**, y revierte el archivo con `git checkout -- <archivo>`.
+4. **Criterio de comprobación:** la prueba falla al introducir el mutante y vuelve a pasar al restaurar el código original.
 
 <Video youtube="zuKbR4Q428o" inicio="12:00" fin="24:00" titulo="JavaScript Unit Testing Tutorial for Beginners" canal="Programming with Mosh (inglés)" />
 
@@ -91,6 +211,70 @@ Puedes ejecutar todas las líneas de una función sin hacer ni una sola aserció
   ]}
 >
   ¿Por qué 100 % de cobertura de código no garantiza que el software esté libre de defectos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'M = 4, calculado como E - N + 2P = 11 - 9 + 2(1).',
+    'M = 20, calculado sumando aristas y nodos del grafo de control.',
+    'M = 2, porque toda función única tiene complejidad fija igual a 2P.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 11 - 9 + 2 = 4 caminos linealmente independientes.',
+    'La fórmula resta los nodos a las aristas (E - N + 2P), nunca los suma.',
+    '2P = 2 solo ocurre cuando E = N (una función con un ciclo o bifurcación simple).',
+  ]}
+>
+  Una función única (`P = 1`) tiene un grafo de flujo con `N = 9` nodos y `E = 11` aristas. ¿Cuál es su complejidad ciclomática `M`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '100 % de sentencias y 100 % de ramas porque todas las líneas del archivo se ejecutaron.',
+    '50 % de sentencias y 100 % de ramas porque no existen bloques else.',
+    '100 % de sentencias pero solo 50 % de ramas, porque nunca se probaron los desenlaces falsos de los dos if.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Ejecutar todas las líneas no cubre la rama implícita falsa cuando un if no tiene else.',
+    'Al ejecutarse las 8 de 8 líneas, la cobertura de sentencias es 100 %, no 50 %.',
+    'Correcto: de 4 desenlaces posibles (2 true y 2 false), solo se ejercitaron 2 (50 %).',
+  ]}
+>
+  Una función de `8` líneas tiene `2` `if` simples (sin `else`) y una única prueba entra en ambos `if`. ¿Qué coberturas obtiene?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Introducir pequeños cambios deliberados en el código (mutantes) y verificar si la suite de pruebas falla para detectarlos.',
+    'Ejecutar el código con datos aleatorios sin ninguna aserción expect() durante una hora.',
+    'Reescribir automáticamente el código fuente en otro lenguaje de programación.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el mutation testing mide la calidad real de las aserciones, no solo qué líneas se ejecutaron.',
+    'Sin aserciones ninguna prueba puede detectar mutaciones.',
+    'No traduce lenguajes; evalúa la eficacia de la suite de pruebas.',
+  ]}
+>
+  ¿Qué evalúa el **análisis de mutación (*mutation testing*)** sobre una suite de pruebas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'M = 3, porque solo cuentan las tres sentencias if e ignora los operadores lógicos.',
+    'M = 1, porque la función devuelve únicamente cadenas de texto.',
+    'M = 5, sumando 1 base + 3 sentencias if + 1 operador lógico &&.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los operadores de cortocircuito && y || introducen una ramificación adicional que suma 1 a la complejidad.',
+    'El tipo de retorno no determina la complejidad ciclomática.',
+    'Correcto: 1 + 3 (if) + 1 (&&) = 5 caminos independientes.',
+  ]}
+>
+  Una función contiene tres `if` simples y dentro del tercero usa un operador lógico `&&` (sin ciclos). ¿Cuál es su complejidad ciclomática?
 </Pregunta>
 
 ## Tarjetas para repasar

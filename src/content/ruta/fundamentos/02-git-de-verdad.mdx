@@ -2,7 +2,7 @@
 titulo: "Git de verdad: ramas, merge, rebase y conflictos"
 ruta: fundamentos
 orden: 2
-duracion_min: 25
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -70,6 +70,109 @@ Para resolverlo:
 <Cuidado>
   Evita `git push --force` sobre ramas compartidas y mucho más sobre `main`: reescribe el historial remoto y puede borrar trabajo de tus compañeros. Si alguna vez necesitas actualizar una rama personal tras un rebase, usa `git push --force-with-lease`.
 </Cuidado>
+
+## Recuperar trabajo y entender el grafo de commits (DAG)
+
+En la lección 1 aprendiste a moverte por la terminal; ahora usas esa misma fluidez para controlar versiones con seguridad. Como cada commit apunta a su padre mediante un hash criptográfico (un **grafo dirigido acíclico** que formalizarás en la lección 4), en Git es muy difícil perder trabajo que alguna vez confirmaste con `git commit`:
+
+- **`git reflog`:** registra cada movimiento de `HEAD` en tu máquina durante semanas. Incluso si hiciste un `reset --hard` accidental o borraste una rama por error, `git reflog` te muestra el hash anterior para restaurarlo en segundos.
+- **`git revert <hash>` frente a `git reset`:** en ramas ya publicadas, `git revert` crea un **commit nuevo** que deshace el cambio sin alterar el historial compartido; `git reset` mueve el puntero hacia atrás y reescribe historia (solo seguro en commits locales que nadie más descargó).
+- **`git stash`:** guarda temporalmente cambios sin terminar en una pila local si necesitas cambiar de rama de urgencia y volver después con `git stash pop`.
+- **`git fetch` frente a `git pull`:** `git fetch` descarga commits remotos sin tocar tu carpeta de trabajo para que puedas inspeccionarlos primero; `git pull` equivale a `git fetch` seguido inmediatamente de `git merge` (o `rebase`).
+
+### Errores comunes al colaborar con Git
+
+- **Confundir «estado `HEAD` desacoplado» (*detached HEAD*) con un repositorio roto:** solo significa que hiciste `checkout` directo a un hash en vez de a una rama. Si haces commits ahí, crea una rama (`git checkout -b rescate`) para no dejarlos huérfanos.
+- **Usar `git reset --hard` sin revisar `git status`:** descarta permanentemente cambios del directorio de trabajo que nunca pasaron por `git commit` (esos no aparecen en `reflog`).
+- **Hacer `git commit -am` sin darte cuenta de que ignora archivos nuevos:** la bandera `-a` solo incluye archivos ya rastreados por Git; los archivos recién creados exigen `git add`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: deshacer un cambio publicado en `main` sin reescribir historia
+
+Descubres que el commit `a1b2c3d` ya fusionado en `main` rompió el cálculo de totales:
+
+1. **Verificas el commit exacto:** `git show --stat a1b2c3d`.
+2. **Creas una rama nueva desde `main`:** `git checkout -b fix/revertir-totales`.
+3. **Aplicas `git revert a1b2c3d`:** Git genera un commit nuevo que invierte exactamente las líneas de `a1b2c3d` conservando intacto el historial previo.
+4. **Corres pruebas, haces `git push -u origin fix/revertir-totales` y abres PR.** Nadie del equipo sufre conflictos por historia reescrita.
+
+### Ejemplo 2: rescatar una rama borrada por accidente con `git reflog`
+
+Ejecutaste `git branch -D experimento` antes de fusionar tus commits:
+
+1. **Consultas el registro local de movimientos de `HEAD`:** `git reflog -n 10`.
+2. **Localizas el hash del último commit que tenía `experimento`**, por ejemplo `9f8e7d6`.
+3. **Recreas la rama apuntando a ese commit:** `git checkout -b experimento 9f8e7d6`.
+4. **Verificas con `git log -n 3`:** todo tu historial vuelve intacto porque Git no elimina commits huérfanos de inmediato.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elige entre revert, reset y stash"
+  pista="Pregunta: ¿el cambio ya está publicado en una rama compartida (revert), es local sin publicar (reset) o está sin commit y solo quieres cambiar de rama (stash)?"
+>
+  Indica qué comando (`git revert`, `git reset`, `git stash`) conviene en cada caso: a) Deshacer un commit que ya se fusionó en `main`. b) Guardar cambios a medias sin hacer commit para cambiar rápido a otra rama. c) Quitar el último commit local antes de haber hecho `git push`.
+  <div slot="solucion">
+
+- a) `git revert <hash>` (crea un commit inverso sin reescribir la historia compartida).
+- b) `git stash` (y luego `git stash pop` al regresar).
+- c) `git reset --soft HEAD~1` (devuelve los cambios al área de preparación sin perder tu trabajo local).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="¿Por qué git commit -am omitió un archivo nuevo?"
+  pista="Recuerda la diferencia entre archivos rastreados (tracked) y archivos sin seguimiento (untracked)."
+  solucion="La opción -a solo prepara modificaciones y borrados de archivos que Git ya rastreaba previamente. Un archivo recién creado está en estado untracked y necesita git add <archivo> explícito antes del commit."
+>
+  Creaste el archivo nuevo `notas.md`, ejecutaste `git commit -am "Agrega notas"` y al revisar `git status` el archivo sigue apareciendo como *untracked*. ¿Por qué sucedió?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Compara git fetch + git diff frente a git pull"
+  pista="Piensa qué ocurre si quieres ver qué cambió en origin/main antes de mezclarlo con tu trabajo."
+>
+  Explica la ventaja de ejecutar `git fetch origin` seguido de `git log HEAD..origin/main --oneline` antes de fusionar, frente a lanzar `git pull` a ciegas.
+  <div slot="solucion">
+
+- `git fetch origin` descarga los commits nuevos del remoto a las referencias `origin/*` sin modificar tus archivos locales ni tu rama.
+- `git log HEAD..origin/main --oneline` te muestra exactamente qué commits entraron en el remoto para decidir si conviene `merge` o `rebase` antes de tocar tu árbol de trabajo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Encuentra qué commit introdujo un bug con búsqueda binaria"
+  pista="Git incluye un comando que automatiza la búsqueda binaria sobre el historial: git bisect."
+>
+  Tu código funcionaba hace 64 commits (`v1.0`) y hoy falla (`HEAD`). ¿Cuántos pasos como máximo necesita `git bisect` para localizar el commit culpable y cuáles son los comandos básicos?
+  <div slot="solucion">
+
+Al aplicar búsqueda binaria sobre 64 commits, necesita como máximo `log₂(64) = 6` pruebas.
+
+
+```text
+git bisect start
+git bisect bad HEAD
+git bisect good v1.0
+# En cada paso corres la prueba y marcas 'git bisect good' o 'git bisect bad'
+git bisect reset
+```
+
+</div>
+</Ejercicio>
+
+## Videos de apoyo
+
+<Video youtube="hwP7WQkmECE" inicio="0:00" fin="2:00" titulo="Git Explained in 100 Seconds" canal="Fireship (inglés)" />
+
+<Video youtube="r8jQ9hVA2qs" inicio="0:00" fin="10:00" titulo="A brief introduction to Git for beginners" canal="GitHub (inglés)" />
 
 ## Ejercicio práctico en tu terminal
 
@@ -140,6 +243,70 @@ Verás el conflicto en `config.txt`. Edítalo para dejar `version=2-final`, ejec
   ]}
 >
   Al hacer `git merge` aparece un conflicto en un archivo. ¿Cuál es el procedimiento correcto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'git reset --hard sobre main y forzar el push para borrar el commit del servidor.',
+    'git stash para ocultar temporalmente el archivo defectuoso sin hacer commit.',
+    'git revert creando un commit nuevo que deshace el cambio sin reescribir historia.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Reescribir main con push --force rompe el historial local de todo el equipo.',
+    'git stash solo guarda cambios locales sin confirmar; no revierte commits ya integrados.',
+    'Correcto: git revert invierte el cambio de forma segura y auditable en ramas compartidas.',
+  ]}
+>
+  Un commit ya fusionado en `main` introdujo un error en producción. ¿Qué comando lo deshace de forma segura?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar git reflog para ubicar el último hash de la rama y recrearla con git checkout -b.',
+    'Ejecutar git clean -fd para recuperar los archivos eliminados del disco local.',
+    'Ejecutar git init nuevamente en la misma carpeta para reconstruir el historial.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: reflog guarda los movimientos recientes de HEAD y permite restaurar commits confirmados.',
+    'git clean -fd borra archivos sin seguimiento; no recupera ramas borradas.',
+    'git init sobre un repo existente no restaura referencias borradas.',
+  ]}
+>
+  Borraste por accidente una rama local con `git branch -D` que contenía tres commits confirmados. ¿Cómo los recuperas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Rechaza el push si alguien más subió commits nuevos a esa rama remota desde tu último fetch.',
+    'Omite las pruebas de GitHub Actions y fusiona directamente la rama en main.',
+    'Convierte automáticamente un rebase en un commit de merge sin consultar conflictos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: --force-with-lease evita pisar commits ajenos que aún no habías descargado.',
+    'El push no controla ni desactiva los workflows de CI ni hace merge.',
+    'No transforma un rebase en merge; únicamente protege contra sobrescrituras ciegas.',
+  ]}
+>
+  ¿Qué protección añade `git push --force-with-lease` frente a `git push --force` en una rama personal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Hasta 64 pruebas secuenciales, una por cada commit del rango.',
+    'Exactamente 1 prueba, porque Git detecta el bug sin ejecutar código.',
+    'Como máximo 6 pruebas, aplicando búsqueda binaria sobre el historial.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Revisar uno por uno toma O(n) pasos en lugar de O(log n).',
+    'Git necesita ejecutar tu prueba o tu confirmación good/bad en cada paso.',
+    'Correcto: git bisect divide el rango a la mitad en cada iteración (log2(64) = 6).',
+  ]}
+>
+  Entre un commit sano y `HEAD` hay 64 commits y necesitas hallar cuál introdujo un fallo usando `git bisect`. ¿Cuántas pruebas necesitas como máximo?
 </Pregunta>
 
 ## Tarjetas de repaso

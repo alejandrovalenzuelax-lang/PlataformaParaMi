@@ -2,7 +2,7 @@
 titulo: "Gestión de riesgos y plan de calidad"
 materia: FP29
 orden: 5
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -33,6 +33,115 @@ Para cada riesgo relevante de un proyecto de software (una API de terceros que c
 - **Control de calidad (QC):** comprobaciones que **detectan** defectos en el producto construido (Vitest, Playwright, axe-core, Lighthouse, Lychee).
 
 En PlataformaParaMi, el plan de calidad vive automatizado en CI: nadie depende de la memoria para recordar correr accesibilidad o comprobar enlaces.
+
+## Valor Monetario Esperado (EMV) y costo de la calidad
+
+Para dimensionar la **reserva de contingencia** con rigor en vez de adivinar un número, se calcula el **Valor Monetario Esperado (`EMV = Probabilidad × Impacto`)** de cada riesgo relevante y se suman los resultados.
+
+Además, la ingeniería de calidad distingue el **Costo de la Calidad (CoQ)** en dos bloques:
+
+- **Costo de conformidad (prevenir y verificar):** convenciones, revisión de código, pruebas unitarias y CI (barato y predecible).
+- **Costo de no conformidad (fallos):** rehacer código roto en producción, pérdidas de clientes, soporte de emergencia y multas (típicamente `5×` a `20×` más caro que prevenir).
+
+Errores frecuentes en gestión de riesgos y calidad:
+
+- **Escribir la matriz de riesgos al inicio y jamás volverla a abrir:** un registro vivo se revisa en cada hito o retrospectiva.
+- **Confundir un riesgo con un problema ya ocurrido (*issue*):** «puede fallar la API externa» es un riesgo; «la API externa cambió ayer y rompió el login» ya es un problema que exige plan de acción inmediato.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular la reserva de contingencia mediante EMV
+
+Un proyecto web identifica tres riesgos cuantificables:
+
+1. **R1 (retraso de entrega de textos del cliente):** probabilidad `40 %` (`0.40`) × impacto `$5 000` = **`$2 000`**.
+2. **R2 (cambio de versión en API de envíos):** probabilidad `25 %` (`0.25`) × impacto `$8 000` = **`$2 000`**.
+3. **R3 (caída temporal de hosting en lanzamiento):** probabilidad `10 %` (`0.10`) × impacto `$10 000` = **`$1 000`**.
+- **Reserva de contingencia justificada:** `2 000 + 2 000 + 1 000 = $5 000` MXN.
+
+### Ejemplo 2: Diseñar 4 compuertas de calidad (QA vs. QC) en un proyecto
+
+| Fase | Práctica QA (prevención) | Compuerta QC (detección) |
+|---|---|---|
+| Diseño | Plantilla de historias con «Hecho cuando» | Revisión de criterios antes del Sprint |
+| Código | TypeScript estricto + `CONVENCIONES.md` | `astro check` + revisión de PR |
+| Pruebas | Separar lógica pura en `logica.ts` | Vitest + Playwright + `axe-core` |
+| Entrega | Presupuesto JS ≤ 150 KB y `tokens.css` | `presupuesto:js` + Lighthouse móvil ≥ 90 |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distinguir riesgo de problema (issue) y elegir acción"
+  pista="Riesgo = evento futuro incierto; Problema = ya ocurrió hoy."
+>
+  Clasifica cada situación como **Riesgo** o **Problema**:
+  a) «El proveedor de correo podría subir su tarifa el próximo mes».
+  b) «El servidor de pruebas dejó de responder hace una hora y bloqueó al equipo de QA».
+  c) «Si el único desarrollador backend se enferma la próxima semana, se retrasará el lanzamiento».
+<div slot="solucion">
+
+- a) **Riesgo** (futuro incierto → plan de mitigación/alternativa).
+- b) **Problema / Issue** (ya ocurrió → acción correctiva inmediata).
+- c) **Riesgo** (futuro incierto → mitigar documentando y rotando revisiones de código).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular reserva de contingencia con EMV"
+  pista="Multiplica probabilidad por impacto para cada riesgo y suma los resultados."
+>
+  Calcula el `EMV` individual y la reserva total de contingencia para estos dos riesgos:
+  - **R1:** probabilidad `30 %` (`0.30`), impacto `$12 000`.
+  - **R2:** probabilidad `15 %` (`0.15`), impacto `$20 000`.
+<div slot="solucion">
+
+- `EMV(R1) = 0.30 × 12 000 = $3 600`.
+- `EMV(R2) = 0.15 × 20 000 = $3 000`.
+- **Reserva total de contingencia:** `$3 600 + $3 000 = $6 600`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Clasificar costos de conformidad vs. no conformidad"
+  pista="Conformidad = prevenir y probar antes; No conformidad = reparar fallos y perder clientes después."
+>
+  Clasifica cada gasto como **Conformidad** o **No conformidad**:
+  a) Escribir pruebas unitarias en Vitest y configurar GitHub Actions.
+  b) Pagar horas extra de fin de semana para corregir un error en producción.
+  c) Reembolsar pedidos duplicados por falta de transacciones ACID.
+<div slot="solucion">
+
+- a) **Costo de conformidad** (prevención y detección temprana).
+- b) **Costo de no conformidad** (fallo interno/externo).
+- c) **Costo de no conformidad** (fallo externo que además daña la reputación).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Definir señal temprana (trigger) para tres riesgos técnicos"
+  pista="Un buen trigger es un número o evento observable antes de que el riesgo explote."
+>
+  Define una señal temprana medible (*trigger*) y un plan de contingencia breve para el riesgo: *«El peso de JavaScript de las lecciones supera el presupuesto de 150 KB gzip antes del lanzamiento»*.
+<div slot="solucion">
+
+- **Señal temprana (*trigger*):** cualquier PR que haga subir una lección por encima de **`120 KB` gzip** (80 % del límite) en `npm run presupuesto:js`.
+- **Plan de contingencia:** revisar el árbol de dependencias del bundle, mover la librería pesada a `import()` dinámico o reemplazarla por un componente ligero sin dependencias externas antes de integrar el PR.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Crea una tabla de 3 riesgos técnicos para un proyecto web propio con: `Riesgo`, `Probabilidad`, `Impacto ($)`, `EMV`, `Mitigación`, `Trigger` y `Contingencia`.
+2. Revisa `.github/workflows/ci.yml` en este repositorio y clasifica cada paso en **QA (prevención)** o **QC (control/detección)**.
+3. **Criterio de comprobación:** tu reserva de contingencia suma exactamente los `EMV` individuales y cada riesgo cuenta con un `trigger` observable.
 
 <Video youtube="9TycLR0TqFA" inicio="3:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
 
@@ -84,6 +193,70 @@ En PlataformaParaMi, el plan de calidad vive automatizado en CI: nadie depende d
   ]}
 >
   ¿Qué cuadrante de una matriz de riesgos requiere acción inmediata de mitigación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '\$32 000, sumando directamente los dos impactos completos sin ponderar por probabilidad.',
+    '\$14 400, multiplicando el promedio de probabilidades por el mayor impacto.',
+    '\$6 600, sumando EMV(R1) = 0.30 × 12 000 (\$3 600) y EMV(R2) = 0.15 × 20 000 (\$3 000).',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Sumar impactos al 100 % asume que todos los riesgos ocurrirán con certeza y sobredimensiona el presupuesto.',
+    'EMV se calcula individualmente para cada riesgo (P × I) y luego se suman.',
+    'Correcto: \$3 600 + \$3 000 = \$6 600 de reserva de contingencia fundamentada.',
+  ]}
+>
+  Si un proyecto tiene `R1` (probabilidad `30 %`, impacto `$12 000`) y `R2` (probabilidad `15 %`, impacto `$20 000`), ¿cuál es la reserva de contingencia según **EMV**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un costo de no conformidad, porque proviene de reparar un defecto que ya escapó a producción.',
+    'Un costo de conformidad preventiva, porque evita escribir pruebas automatizadas en el futuro.',
+    'Un ingreso extraordinario que aumenta el margen neto del proyecto.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: retrabajo de emergencia y reembolsos son costos de no conformidad, mucho más caros que prevenir.',
+    'Prevenir consiste en pruebas y revisiones previas; corregir fallos en producción es no conformidad.',
+    'Los defectos en producción destruyen margen y confianza, nunca generan ingresos.',
+  ]}
+>
+  En la clasificación de **Costo de la Calidad**, ¿qué tipo de costo representa pagar horas extra de emergencia y reembolsos tras un fallo en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Una contraseña maestra para reiniciar los servidores cuando ocurre un corte de luz.',
+    'Una métrica o evento observable temprano que avisa que un riesgo está por materializarse y activa la contingencia.',
+    'La fecha final en que el cliente paga la última factura del contrato.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un trigger es un indicador de monitoreo de riesgos, no una credencial.',
+    'Correcto: por ejemplo, superar el 80 % del presupuesto de JS o retrasar 3 días la entrega de insumos del cliente.',
+    'El cobro final es un hito financiero, no un disparador de riesgo.',
+  ]}
+>
+  ¿Qué es un **disparador (*trigger*)** dentro de un registro de riesgos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un riesgo futuro que aún puede prevenirse con un respaldo mensual.',
+    'Un criterio de aceptación INVEST que debe moverse a Fase 2.',
+    'Un problema (issue) ya materializado que requiere acción correctiva inmediata.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Cuando un evento ya ocurrió dejó de ser un riesgo potencial y pasó a ser un problema activo.',
+    'Una caída actual de servidor no es una historia de usuario opcional.',
+    'Correcto: distinguir riesgos (futuros) de issues (presentes) ayuda a priorizar prevención frente a contención inmediata.',
+  ]}
+>
+  «El servidor de pruebas se cayó hace una hora y detuvo al equipo de QA». ¿Cómo se clasifica esta situación en administración de proyectos?
 </Pregunta>
 
 ## Tarjetas para repasar

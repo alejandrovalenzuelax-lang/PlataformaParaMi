@@ -2,7 +2,7 @@
 titulo: "React en la práctica: JSX, props, estado y efectos"
 materia: FP31
 orden: 2
-duracion_min: 35
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -41,6 +41,138 @@ export function ContadorSimple({ etiqueta }: Props) {
 ## Cuándo sí (y cuándo no) usar `useEffect`
 
 `useEffect` sirve para **sincronizar con algo fuera de React**: leer IndexedDB, escuchar `matchMedia('(prefers-reduced-motion: reduce)')` como hace `usarReducirMovimiento()`, o iniciar un intervalo que se limpia en la función de retorno (`return () => clearInterval(id)`). Si solo quieres calcular un total o filtrar una lista a partir del estado, usa `useMemo` o calcúlalo directo durante el renderizado: no necesitas `useEffect`.
+
+## Cómo piensa React los renderizados y errores más frecuentes
+
+Cada vez que cambia una `prop` o llamas a un setter de `useState`, React vuelve a ejecutar la función de tu componente para obtener el nuevo árbol JSX, lo compara con el anterior (*reconciliación*) y aplica solo los cambios mínimos al DOM real.
+
+Errores clásicos que rompen componentes en React:
+
+- **Llamar a `setValor(valor + 1)` varias veces en el mismo evento:** React agrupa actualizaciones (*batching*), así que dos llamadas seguidas con `valor + 1` leen el mismo `valor` del render actual y solo suman `1`. Con `setValor((v) => v + 1)` ambas se encadenan y suman `2`.
+- **Usar el índice del arreglo como `key` en listas filtrables o editables:** al borrar el elemento `0`, el antiguo elemento `1` hereda `key={0}` y React reutiliza su estado interno (como texto escrito en un `<input>`) en el elemento equivocado.
+- **Olvidar el arreglo de dependencias o la limpieza en `useEffect`:** omitir `[]` vuelve a ejecutar el efecto en cada render; omitir `return () => clearInterval(id)` acumula temporizadores duplicados cada vez que se desmonta y remonta el componente.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Por qué `setCount((c) => c + 1)` resuelve el cierre obsoleto (*stale closure*)
+
+```tsx
+function incrementarTresVeces() {
+  // ❌ Lee el mismo `count` (0) tres veces -> termina en 1
+  // setCount(count + 1);
+  // setCount(count + 1);
+  // setCount(count + 1);
+
+  // ✅ Cada actualización recibe el último valor en cola -> termina en 3
+  setCount((c) => c + 1);
+  setCount((c) => c + 1);
+  setCount((c) => c + 1);
+}
+```
+
+### Ejemplo 2: Suscripción limpia con `useEffect` (escuchar ancho de ventana o preferencia de movimiento)
+
+```tsx
+useEffect(() => {
+  const consulta = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const actualizar = () => setReducir(consulta.matches);
+  actualizar();
+  consulta.addEventListener('change', actualizar);
+  return () => consulta.removeEventListener('change', actualizar);
+}, []);
+```
+
+1. El arreglo `[]` garantiza que la suscripción se registre **una sola vez** al montar.
+2. La función de retorno ejecuta `removeEventListener` al desmontar, evitando fugas de memoria.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Actualizar un objeto en estado sin mutarlo"
+  pista="Crea una copia superficial con el operador spread ({ ...prev, campo: nuevoValor })."
+>
+  Tienes `const [usuario, setUsuario] = useState({ nombre: 'Ana', nivel: 1 });`. Escribe la llamada correcta a `setUsuario` para subir `nivel` a `nivel + 1` conservando `nombre` intacto.
+<div slot="solucion">
+
+```tsx
+setUsuario((prev) => ({ ...prev, nivel: prev.nivel + 1 }));
+```
+
+Usar la forma funcional y `{ ...prev, ... }` crea una nueva referencia de objeto (disparando el renderizado) y evita sobrescribir cambios previos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Eliminar un elemento de una lista por id"
+  pista="Array.prototype.filter() siempre devuelve un arreglo nuevo sin mutar el original."
+>
+  Dado `const [tareas, setTareas] = useState<Tarea[]>(...)`, escribe la función `eliminarTarea(id: string)` de forma inmutable sin usar `splice()`.
+<div slot="solucion">
+
+```tsx
+function eliminarTarea(id: string) {
+  setTareas((prev) => prev.filter((tarea) => tarea.id !== id));
+}
+```
+
+`filter` crea un arreglo nuevo excluyendo la tarea con ese `id`, manteniendo la inmutabilidad que exige React.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Eliminar un useEffect innecesario"
+  pista="Si solo transformas props o estado en otro valor, no necesitas sincronizar con ningún sistema externo."
+>
+  Un compañero escribió un `useState` llamado `visibles` y un `useEffect` que corre `[items, filtro]` para hacer `setVisibles(items.filter(...))`. Explica por qué esto empeora el componente y cómo reescribirlo en una sola línea.
+<div slot="solucion">
+
+- **Problema:** cada cambio provoca **dos renderizados** (uno con `visibles` viejo y otro tras correr el `useEffect`) y añade estado redundante propenso a desincronizarse.
+- **Solución directa (sin `useEffect` ni `useState` extra):**
+
+```tsx
+const visibles = items.filter((item) => item.titulo.includes(filtro));
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Evitar actualización de estado tras petición tardía (race condition en useEffect)"
+  pista="Usa AbortController o una bandera booleana cancelado dentro de la función de limpieza de useEffect."
+>
+  Un buscador lanza `fetch('/api/buscar?q=' + consulta)` dentro de `useEffect([consulta])`. Si el usuario teclea `"a"` y luego `"ab"`, la respuesta lenta de `"a"` puede llegar después que la de `"ab"` y pisar los resultados nuevos. ¿Cómo lo impides?
+<div slot="solucion">
+
+```tsx
+useEffect(() => {
+  const controlador = new AbortController();
+  fetch(`/api/buscar?q=${encodeURIComponent(consulta)}`, { signal: controlador.signal })
+    .then((r) => r.json())
+    .then((datos) => setResultados(datos))
+    .catch((err) => {
+      if (err.name !== 'AbortError') setError('No se pudo cargar.');
+    });
+  return () => controlador.abort();
+}, [consulta]);
+```
+
+Al cambiar `consulta` o desmontarse el componente, la limpieza aborta la petición anterior para que nunca sobrescriba el estado más reciente.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 min)
+
+1. Abre en el repositorio el archivo `src/componentes/interactivos/planificador-procesos/PlanificadorProcesos.tsx` (o cualquier interactivo de `src/componentes/interactivos/`).
+2. Localiza cómo separa su lógica pura en `logica.ts`, cómo declara sus estados con `useState` y cómo usa `usarReducirMovimiento()`.
+3. Verifica que todas las listas con `.map()` usan una `key` estable y que no existe ninguna mutación directa (`.push()` / `.splice()`) sobre arreglos de estado.
+4. **Criterio de comprobación:** puedes señalar en ese archivo al menos un estado derivado calculado sin `useEffect` y una actualización inmutable de estado.
 
 <Video youtube="Tn6-PIqc4UM" inicio="0:00" fin="2:20" titulo="React in 100 Seconds" canal="Fireship (inglés)" />
 
@@ -92,6 +224,70 @@ export function ContadorSimple({ etiqueta }: Props) {
   ]}
 >
   ¿Cuál es un caso de uso legítimo para `useEffect`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El contador sube a 3 porque React ejecuta cada llamada sincrónicamente antes de pasar a la siguiente línea.',
+    'El programa lanza una excepción en tiempo de ejecución porque prohíbe llamar al setter más de una vez.',
+    'El contador sube solo a 1 porque las tres llamadas leen la misma instantánea de valor del render actual.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'React agrupa las actualizaciones del mismo evento y mantiene fijo el valor de la constante en ese render.',
+    'React permite múltiples llamadas al setter en el mismo evento sin lanzar excepciones.',
+    'Correcto: para encadenar tres incrementos seguidos debes usar la forma funcional setValor((v) => v + 1).',
+  ]}
+>
+  Si `valor` es `0` y en un `onClick` ejecutas tres veces seguidas `setValor(valor + 1);`, ¿qué valor tendrá el estado tras el re-render?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'React puede asociar el estado interno de un elemento borrado al elemento siguiente que heredó su índice.',
+    'TypeScript impide compilar cualquier archivo .tsx que pase un número entero como prop key.',
+    'El navegador ordena automáticamente los elementos alfabéticamente al detectar claves numéricas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: si eliminas o reordenas elementos, el índice cambia y React mezcla el estado local (como inputs) entre filas distintas.',
+    'TypeScript acepta números como key; el problema es de identidad lógica en tiempo de ejecución.',
+    'El navegador respeta el orden del arreglo y nunca reordena por el valor de key.',
+  ]}
+>
+  ¿Qué problema concreto ocurre si usas el índice del arreglo (`index`) como `key` en una lista donde el usuario puede eliminar filas intermedias?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Se borra automáticamente el componente del DOM en cuanto termina el primer segundo del temporizador.',
+    'El intervalo sigue activo tras desmontar el componente, fugando memoria e intentando actualizar estado desmontado.',
+    'React detiene automáticamente todos los setInterval globales de la pestaña al cambiar de ruta.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'No borrar la suscripción no destruye el componente; al contrario, deja recursos colgando.',
+    'Correcto: devolver () => clearInterval(id) en useEffect garantiza limpiar el temporizador al desmontar.',
+    'React no controla ni cancela temporizadores del navegador que no limpies explícitamente.',
+  ]}
+>
+  ¿Qué sucede si inicias un `setInterval` dentro de `useEffect` y olvidas devolver la función de limpieza `() => clearInterval(id)`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar splice() directamente sobre el arreglo en estado y pasar el mismo arreglo a setTareas.',
+    'Guardar una copia global fuera del componente y recargar la página completa con location.reload().',
+    'Usar setTareas((prev) => prev.filter((t) => t.id !== id)) para devolver una nueva referencia sin mutar.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'splice() muta el arreglo en el sitio y conserva la misma referencia, rompiendo la detección de cambios de React.',
+    'Recargar toda la página destruye la experiencia interactiva y el resto del estado en memoria.',
+    'Correcto: filter() es inmutable y la forma funcional asegura trabajar siempre sobre el estado más reciente.',
+  ]}
+>
+  ¿Cuál es la forma idiomática y segura de eliminar una tarea por `id` en un estado `tareas` de React?
 </Pregunta>
 
 ## Tarjetas para repasar

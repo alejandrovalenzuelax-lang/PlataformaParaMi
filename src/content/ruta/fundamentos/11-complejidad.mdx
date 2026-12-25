@@ -2,7 +2,7 @@
 titulo: "Complejidad algorítmica: notación O grande y medir antes de optimizar"
 ruta: fundamentos
 orden: 11
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -17,6 +17,7 @@ fuentes:
     autor: "Harvard University"
     url: "https://cs50.harvard.edu/x/"
 ---
+
 
 Un algoritmo `O(n²)` y uno `O(n log n)` tardan casi lo mismo con 50 elementos: menos de un milisegundo. Pero cuando tu base de datos crece a 100 000 registros, el primero hace **10 000 millones** de operaciones (minutos) mientras el segundo hace ~1.6 millones (milisegundos). La **notación O grande (*Big-O*)** describe cómo crece el costo conforme crece el tamaño de entrada `n`.
 
@@ -51,6 +52,113 @@ Conocer Big-O evita elegir algoritmos inviables, pero dentro de la misma clase d
 <Cuidado>
   Ten cuidado con operaciones «ocultas» dentro de bucles: en Python o JavaScript, hacer `x in lista` o `lista.includes(x)` dentro de un `for` de tamaño `n` es en realidad `O(n²)`, aunque solo veas un bucle escrito.
 </Cuidado>
+
+## Por qué el término dominante lo decide todo
+
+Cuando analizas un algoritmo, la notación Big-O responde a una pregunta de ingeniería: *si mañana multiplico por 10 el volumen de usuarios o registros, ¿cuánto crece el tiempo de respuesta?* En un algoritmo `O(n)`, el tiempo crece `10×`. En uno `O(n²)`, crece `100×`. En uno `O(log n)`, apenas suma unas 3 o 4 operaciones.
+
+Errores frecuentes al calcular complejidad:
+
+- **Contar solo los bucles visibles:** concatenar cadenas inmutables en un bucle (`s += palabra`) o llamar a `.shift()` dentro de un `for` esconde copias de tamaño `O(n)` en cada iteración.
+- **Confundir dos entradas distintas:** recorrer una lista de tamaño `n` y dentro recorrer otra de tamaño `m` es `O(n × m)`, no `O(n²)`.
+- **Olvidar la complejidad espacial:** una solución recursiva de profundidad `n` consume `O(n)` de pila de llamadas aunque no cree listas adicionales.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Detectar duplicados en `n = 100 000` registros
+
+1. **Enfoque ingenuo (`O(n²)` tiempo, `O(1)` espacio):** comparar cada par `(i, j)` con `i < j` hace `n(n - 1) / 2 = 4 999 950 000` comparaciones (casi 5 mil millones).
+2. **Enfoque con conjunto (`O(n)` tiempo promedio, `O(n)` espacio):** recorrer la lista una sola vez guardando cada elemento visto en un `set` hace a lo sumo `100 000` búsquedas en `O(1)` promedio — **~50 000 veces menos operaciones**.
+
+### Ejemplo 2: Dos bucles que parecen similares pero no lo son
+
+```python
+# Bloque A: el bucle interior depende de i -> O(n²)
+total = 0
+for i in range(n):
+    for j in range(i + 1, n):
+        total += 1
+
+# Bloque B: n se divide entre 2 en cada paso -> O(log n)
+pasos = 0
+m = n
+while m > 1:
+    m //= 2
+    pasos += 1
+```
+
+En el bloque A, el número exacto de iteraciones es `(n - 1) + (n - 2) + ... + 1 = n(n - 1)/2 = 0.5n² - 0.5n`, que al quitar constantes y términos menores es **`O(n²)`**. En el bloque B, como `m` se reduce a la mitad en cada paso, ejecuta `⌊log₂ n⌋` iteraciones: **`O(log n)`**.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Simplificar expresiones a Big-O"
+  pista="Quédate únicamente con el término que crece más rápido cuando n tiende a infinito y quita su coeficiente."
+>
+  Simplifica a notación O grande las siguientes funciones de costo:
+  a) `4n³ + 200n² + 9000`
+  b) `3n log n + 50n + 12`
+  c) `1000`
+<div slot="solucion">
+
+- a) **`O(n³)`** (el término cúbico domina sobre `n²` y la constante).
+- b) **`O(n log n)`** (`n log n` crece más rápido que `n`).
+- c) **`O(1)`** (tiempo constante independiente de `n`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comparar n² frente a n log₂ n para n = 1024"
+  pista="Recuerda que 1024 = 2¹⁰, así que log₂(1024) = 10."
+>
+  Para `n = 1024`, calcula el valor exacto de `n²` y de `n log₂ n`, y determina cuántas veces más operaciones exige el término cuadrático.
+<div slot="solucion">
+
+- `n² = 1024 × 1024 = 1 048 576` operaciones.
+- `n log₂ n = 1024 × 10 = 10 240` operaciones.
+- Razón: `1 048 576 / 10 240 = 102.4` veces más operaciones (y con `n = 1 048 576`, la brecha supera las `52 000` veces).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar una complejidad oculta en cadenas"
+  pista="En Python las cadenas (str) son inmutables: cada += copia toda la cadena acumulada hasta ese momento."
+>
+  ¿Cuál es la complejidad temporal de unir `n` palabras de longitud constante usando `resultado += palabra` dentro de un bucle `for`, y cómo bajarla a `O(n)`?
+<div slot="solucion">
+
+- Al copiar `1 + 2 + 3 + ... + n = n(n + 1)/2` caracteres en total, el bucle con `+=` es **`O(n²)`**.
+- Para bajarla a **`O(n)`**, acumula las piezas en una lista y únelas al final una sola vez con `"".join(partes)`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Intercambio tiempo-espacio en Two Sum"
+  pista="Un arreglo ya ordenado permite usar dos índices desde los extremos sin memoria auxiliar."
+>
+  Dado un arreglo **ordenado** de `n` enteros, quieres saber si existen dos números cuya suma sea `objetivo`. Compara en tiempo y espacio la solución con tabla hash frente a la solución con dos punteros (`izq = 0`, `der = n - 1`).
+<div slot="solucion">
+
+- **Con tabla hash:** recorres una vez guardando complementos → tiempo **`O(n)`** promedio, espacio **`O(n)`**.
+- **Con dos punteros (aprovechando el orden):** si `arr[izq] + arr[der] < objetivo` avanzas `izq`; si es mayor retrocedes `der` → tiempo **`O(n)`**, espacio **`O(1)`**.
+- Cuando los datos ya están ordenados, dos punteros iguala la velocidad en tiempo ahorrando toda la memoria extra.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Escribe un script en Python (`medir_big_o.py`) con dos funciones que detecten si una lista tiene duplicados: una con doble bucle `for` (`O(n²)`) y otra usando un `set` (`O(n)`).
+2. Mide ambas con `time.perf_counter()` para listas sin duplicados de tamaño `n = 1000`, `n = 5000` y `n = 10 000`.
+3. Divide el tiempo de `n = 10 000` entre el de `n = 5000` para cada función.
+4. **Criterio de comprobación:** al duplicar `n` (de 5000 a 10 000), la versión `O(n²)` debe tardar aproximadamente `4×` más, mientras la versión `O(n)` debe tardar alrededor de `2×`.
 
 ## Videos de apoyo
 
@@ -106,6 +214,70 @@ Conocer Big-O evita elegir algoritmos inviables, pero dentro de la misma clase d
   ]}
 >
   ¿Cuál es la regla profesional al enfrentar un problema de rendimiento en un programa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'O(n × m), porque el bucle interno depende de m y no necesariamente de n.',
+    'O(n²), porque cualquier par de bucles anidados siempre se clasifica como cuadrático.',
+    'O(n + m), porque ambos bucles ejecutan únicamente sumas elementales por iteración.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: cuando existen dos tamaños de entrada independientes, ambos se conservan en la expresión.',
+    'Solo sería O(n²) si ambos bucles dependieran del mismo tamaño n.',
+    'O(n + m) correspondería a dos bucles secuenciales (uno después del otro), no anidados.',
+  ]}
+>
+  Tienes un bucle que recorre `n` usuarios y, por cada usuario, otro bucle que recorre sus `m` pedidos. ¿Cuál es la complejidad temporal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'O(n), porque el bucle interior empieza en i + 1 y recorre menos elementos cada vez.',
+    'O(log n), porque la cantidad de comparaciones se reduce en cada iteración externa.',
+    'O(n²), porque n(n - 1)/2 conserva el término cuadrático dominante al quitar constantes.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Reducir el trabajo a la mitad (factor 1/2) no cambia la clase asintótica de crecimiento.',
+    'El rango disminuye de uno en uno, no dividiéndose entre dos en cada paso.',
+    'Correcto: 0.5n² - 0.5n pertenece a O(n²).',
+  ]}
+>
+  ¿Cuál es la complejidad temporal de comparar todos los pares distintos `(i, j)` con `i < j` en una lista de `n` elementos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'O(n), porque cada llamada recursiva apila un marco nuevo en la pila de ejecución.',
+    'O(1), porque la función no crea ninguna lista ni diccionario dentro de su cuerpo.',
+    'O(n²), porque cada retorno de función duplica el tamaño del marco anterior.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la profundidad máxima de recursión determina la memoria ocupada en la pila de llamadas.',
+    'Aunque no reserves colecciones explícitas, cada llamada activa ocupa un marco en el stack.',
+    'Cada llamada ocupa espacio constante, así que n llamadas activas suman O(n), no O(n²).',
+  ]}
+>
+  Una función recursiva se llama a sí misma con `n - 1` hasta llegar a `0` sin crear listas auxiliares. ¿Cuál es su complejidad **espacial**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El tiempo aumenta aproximadamente al doble (2×) porque la entrada se duplicó.',
+    'El tiempo permanece idéntico porque la computadora reutiliza los resultados en caché.',
+    'El tiempo aumenta aproximadamente cuatro veces (4×) porque (2n)² = 4n².',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El crecimiento al doble (2×) corresponde a un algoritmo lineal O(n).',
+    'Sin memoización ni datos repetidos, duplicar n obliga a procesar los pares nuevos.',
+    'Correcto: en un algoritmo cuadrático, multiplicar la entrada por k multiplica el trabajo por k².',
+  ]}
+>
+  Si un algoritmo `O(n²)` tarda `0.5 s` con `n = 5000`, ¿cuánto esperas que tarde aproximadamente al duplicar la entrada a `n = 10 000`?
 </Pregunta>
 
 ## Tarjetas de repaso

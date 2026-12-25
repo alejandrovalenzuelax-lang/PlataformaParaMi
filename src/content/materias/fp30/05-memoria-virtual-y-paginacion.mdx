@@ -2,7 +2,7 @@
 titulo: "Memoria virtual, paginación y reemplazo de páginas"
 materia: FP30
 orden: 5
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -32,6 +32,116 @@ Si la RAM está llena, el SO debe elegir qué página desalojar:
 - **FIFO:** saca la más antigua, pero puede expulsar páginas que todavía se usan mucho.
 - **LRU (Menos recientemente usada):** aprovecha la localidad temporal sacando la que lleva más tiempo sin tocarse; en hardware real se aproxima de forma barata con el algoritmo del **reloj (*Clock*)**.
 - **Thrashing (hiperpaginación):** ocurre cuando los procesos activos necesitan más marcos que la RAM física disponible y el sistema gasta casi todo el tiempo moviendo páginas al disco en vez de avanzar.
+
+## Por qué la TLB y la localidad de referencia hacen viable la paginación
+
+Si una tabla de páginas multinivel vive en RAM, cada acceso a memoria sin TLB requeriría varias lecturas extra de RAM solo para traducir la dirección. Gracias a la **localidad espacial** (acceder a elementos vecinos dentro de la misma página de `4 KiB`) y **localidad temporal** (reutilizar variables y código en bucles), la TLB supera habitualmente el **98 %–99 % de aciertos**, haciendo que el costo promedio de traducción sea casi imperceptible.
+
+Errores frecuentes al estudiar paginación y reemplazo:
+
+- **Creer que la anomalía de Belady ocurre en LRU:** darle más marcos a FIFO puede, paradójicamente, *aumentar* los fallos de página (anomalía de Belady). LRU y el algoritmo óptimo **nunca** sufren esta anomalía.
+- **Confundir fragmentación interna con externa:** la paginación elimina la fragmentación externa (cualquier marco libre sirve), pero produce un promedio de media página de **fragmentación interna** en la última página de cada segmento.
+- **Ignorar el bit *dirty* (sucio):** al desalojar una página limpia (nunca modificada), basta con sobrescribir el marco; solo una página con bit `dirty = 1` exige escritura lenta al disco antes de reutilizarse.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Tiempo efectivo de acceso a memoria (EAT) con TLB
+
+Supón que un acceso a la TLB tarda `1 ns`, un acceso a RAM tarda `100 ns` y la tasa de aciertos de la TLB es `98 %` (`0.98`):
+
+1. **Acierto en TLB (`98 %`):** `1 ns` (TLB) + `100 ns` (dato en RAM) = **`101 ns`**.
+2. **Fallo en TLB (`2 %`, tabla de 1 nivel):** `1 ns` (TLB) + `100 ns` (leer tabla de páginas en RAM) + `100 ns` (leer dato en RAM) = **`201 ns`**.
+3. **Tiempo efectivo (EAT):** `0.98 × 101 + 0.02 × 201 = 98.98 + 4.02 = 103.0 ns`.
+
+Solo `3 %` más lento que acceder directo a RAM física, a cambio de aislamiento total entre procesos.
+
+### Ejemplo 2: Traza comparada de FIFO vs. LRU con `3` marcos
+
+Secuencia de referencias a páginas: `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` (12 referencias):
+
+1. **Con FIFO (3 marcos):**
+   - `1, 2, 3` → 3 fallos (`[1,2,3]`)
+   - `4` (sale 1) → fallo (`[2,3,4]`); `1` (sale 2) → fallo (`[3,4,1]`); `2` (sale 3) → fallo (`[4,1,2]`)
+   - `5` (sale 4) → fallo (`[1,2,5]`); `1` → acierto; `2` → acierto
+   - `3` (sale 1) → fallo (`[2,5,3]`); `4` (sale 2) → fallo (`[5,3,4]`); `5` → acierto
+   - **Total FIFO (3 marcos):** **`9` fallos** (3 aciertos).
+2. **Anomalía de Belady con FIFO (4 marcos) en la misma secuencia:**
+   - Produce **`10` fallos** (¡más fallos teniendo más RAM!). En cambio, LRU nunca empeora al añadir marcos.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Tamaño de página, VPN y desplazamiento"
+  pista="Con páginas de 4096 bytes, los últimos 12 bits son el desplazamiento (offset) y el cociente entero es la página."
+>
+  Un proceso accede a la dirección virtual decimal `18 500` con páginas de `4096` bytes. Si `VPN 4 → PFN 9`, calcula el número de página virtual, el desplazamiento y la dirección física resultante.
+<div slot="solucion">
+
+1. `VPN = 18 500 // 4096 = 4`.
+2. `offset = 18 500 % 4096 = 2116` (comprobación: `4 × 4096 + 2116 = 16 384 + 2116 = 18 500`).
+3. Dirección física: `9 × 4096 + 2116 = 36 864 + 2116 = 38 980`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el tiempo efectivo (EAT) con 95 % de aciertos en TLB"
+  pista="EAT = h × (t_TLB + t_RAM) + (1 - h) × (t_TLB + 2 × t_RAM)."
+>
+  Si la TLB tarda `2 ns`, la RAM tarda `80 ns` y la tasa de aciertos es `95 %` (`0.95`), calcula el tiempo efectivo promedio de acceso a memoria (tabla de 1 nivel).
+<div slot="solucion">
+
+- Acierto (`95 %`): `2 + 80 = 82 ns`.
+- Fallo (`5 %`): `2 + 80 + 80 = 162 ns`.
+- `EAT = 0.95 × 82 + 0.05 × 162 = 77.9 + 8.1 = 86.0 ns`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Contar fallos de página en LRU con 3 marcos"
+  pista="Al necesitar expulsar una página, busca cuál de las 3 presentes en RAM fue usada hace más pasos atrás."
+>
+  Traza la política **LRU** con `3` marcos vacíos para la secuencia `A, B, C, A, D, B, E, B` e indica cuántos fallos de página ocurren y qué páginas quedan al final.
+<div slot="solucion">
+
+1. `A` (fallo) → `[A]`
+2. `B` (fallo) → `[A, B]`
+3. `C` (fallo) → `[A, B, C]`
+4. `A` (**acierto**) → orden recencia `[B, C, A]`
+5. `D` (fallo, sale `B`) → `[C, A, D]`
+6. `B` (fallo, sale `C`) → `[A, D, B]`
+7. `E` (fallo, sale `A`) → `[D, B, E]`
+8. `B` (**acierto**) → orden recencia `[D, E, B]`
+- **Resultado:** **`6` fallos** (`2` aciertos) y quedan en RAM **`{D, E, B}`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Tamaño de una tabla de páginas lineal de 32 bits"
+  pista="Calcula primero cuántas páginas caben en 4 GiB (2³² bytes) con páginas de 4 KiB (2¹² bytes)."
+>
+  En una arquitectura de `32 bits` (`4 GiB` de espacio virtual) con páginas de `4 KiB` (`2¹²` bytes) y cada entrada de tabla ocupando `4 bytes`, ¿cuánta memoria ocuparía una tabla de páginas **lineal** por cada proceso? ¿Por qué se usan tablas multinivel?
+<div slot="solucion">
+
+- Número de páginas virtuales: `2³² / 2¹² = 2²⁰ = 1 048 576` entradas.
+- Tamaño de la tabla por proceso: `1 048 576 × 4 bytes = 4 194 304 bytes = 4 MiB` contiguos por proceso, aunque el proceso solo use unos pocos KiB.
+- Las **tablas multinivel** solo reservan subtablas para las regiones virtuales realmente usadas, ahorrando casi toda esa memoria.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Escribe un script en Python (`reemplazo_paginas.py`) que implemente las funciones `fallos_fifo(secuencia, marcos)` y `fallos_lru(secuencia, marcos)`.
+2. Pruébalo con la secuencia `[1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]` para `marcos = 3` y `marcos = 4`.
+3. Comprueba la **anomalía de Belady**: tu script debe imprimir `FIFO(3) = 9` y `FIFO(4) = 10`, mientras `LRU(3) = 10` y `LRU(4) = 8` (baja al añadir RAM).
+4. **Criterio de comprobación:** los cuatro números coinciden exactamente y verificas que `LRU` mejora al aumentar marcos mientras `FIFO` empeora.
 
 <Video youtube="TQCr9RV7twk" inicio="0:00" fin="12:00" titulo="Memory & Storage: Crash Course Computer Science #19" canal="CrashCourse (inglés)" />
 
@@ -83,6 +193,70 @@ Si la RAM está llena, el SO debe elegir qué página desalojar:
   ]}
 >
   ¿Qué es el thrashing (hiperpaginación)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que aumentar la cantidad de marcos en FIFO puede paradójicamente incrementar los fallos de página.',
+    'Que aumentar la memoria caché L1 provoca que el reloj del procesador disminuya a la mitad.',
+    'Que el algoritmo LRU siempre produce más fallos de página cuando se duplica la RAM física.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en secuencias como 1,2,3,4,1,2,5,1,2,3,4,5, FIFO pasa de 9 fallos con 3 marcos a 10 fallos con 4 marcos.',
+    'La anomalía de Belady es una propiedad de políticas de reemplazo de páginas, no de frecuencias de CPU.',
+    'LRU cumple la propiedad de inclusión (algoritmo de pila) y nunca sufre la anomalía de Belady.',
+  ]}
+>
+  ¿En qué consiste la **anomalía de Belady** en reemplazo de páginas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que la página fue leída recientemente y debe protegerse contra ejecución de código.',
+    'Que la página contiene un error de hardware y debe marcarse como sector dañado permanente.',
+    'Que la página fue modificada en RAM y debe escribirse al disco antes de desalojar ese marco.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El acceso reciente lo registra el bit de referencia (accessed/reference), no el bit dirty.',
+    'El bit dirty indica modificación normal de datos, no un defecto físico de memoria.',
+    'Correcto: si dirty = 0, el marco se reutiliza al instante sin escribir al disco; si dirty = 1, debe guardarse primero.',
+  ]}
+>
+  ¿Qué indica el bit **sucio (*dirty bit*)** en una entrada de la tabla de páginas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '38 980, porque la página virtual 4 (offset 2116) se traduce al marco físico 9 conservando el offset.',
+    '22 596, porque se suma el marco físico 9 multiplicado por 4096 al número de página virtual.',
+    '36 864, porque al traducir la página el desplazamiento se reinicia siempre a cero.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 18 500 = 4 × 4096 + 2116; con VPN 4 → PFN 9 resulta 9 × 4096 + 2116 = 38 980.',
+    'La dirección física reemplaza VPN por PFN y suma el offset, no el VPN.',
+    'Sin el desplazamiento no sabrías cuál de los 4096 bytes dentro del marco se solicitó.',
+  ]}
+>
+  Con páginas de `4096` bytes y el mapeo `VPN 4 → PFN 9`, ¿cuál es la dirección física de la dirección virtual `18 500`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque una tabla multinivel elimina por completo la necesidad de tener una TLB en el procesador.',
+    'Porque una tabla multinivel garantiza que nunca ocurrirá ningún fallo de página en el sistema.',
+    'Porque una tabla lineal reserva millones de entradas aunque el proceso solo use una pequeña parte de su espacio virtual.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'De hecho, las tablas multinivel hacen a la TLB aún más importante porque cada fallo de TLB cuesta múltiples lecturas.',
+    'Los fallos de página dependen de la RAM física y el conjunto de trabajo, no del formato de la tabla.',
+    'Correcto: en 32 bits una tabla lineal consume 4 MiB por proceso (y en 64 bits sería astronómica); las multinivel solo asignan regiones usadas.',
+  ]}
+>
+  ¿Por qué los sistemas operativos modernos usan **tablas de páginas multinivel** en vez de una tabla lineal gigante?
 </Pregunta>
 
 ## Tarjetas para repasar

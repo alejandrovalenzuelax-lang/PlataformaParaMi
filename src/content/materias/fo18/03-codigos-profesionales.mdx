@@ -2,7 +2,7 @@
 titulo: "Códigos profesionales: ACM e IEEE-CS/ACM"
 materia: FO18
 orden: 3
-duracion_min: 18
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -64,6 +64,96 @@ Está centrado específicamente en quienes diseñan, construyen y mantienen soft
   Un código profesional no sustituye tu criterio ni te da inmunidad legal automática, pero documentar tus alertas citando principios concretos fortalece tu argumentación técnica y deja evidencia clara de diligencia profesional.
 </Cuidado>
 
+## Por qué existen códigos profesionales y cómo usarlos sin rigidez
+
+En la lección 2 aplicaste marcos filosóficos generales; en esta lección los aterrizas en los dos estándares concretos de nuestra profesión (**ACM 2018** e **IEEE-CS/ACM**). A diferencia de una ley penal que solo actúa después del desastre, un código profesional ofrece **guía preventiva** y un vocabulario común entre desarrolladores, arquitectos y directivos.
+
+Un aspecto que suele pasarse por alto en el Código de la ACM son los deberes de **calidad y honestidad técnica**:
+- **ACM 2.1 (Alta calidad):** entregar código sin pruebas o con fallos conocidos que afectan a terceros no es solo «deuda técnica», es incumplir el estándar profesional.
+- **ACM 2.4 (Aceptar y dar revisión profesional):** la revisión cruzada de Pull Requests (que viste en `FP25`) es también un deber ético: recibir críticas con apertura y señalar riesgos con respeto y rigor.
+- **ACM 2.6 (Trabajar solo en áreas de competencia):** si un cliente te pide auditar la seguridad criptográfica de un banco y no dominas ese campo, lo profesional es declararlo con honestidad y recomendar a un especialista (o formarte antes), no improvisar arriesgando el patrimonio de terceros.
+
+### Cómo escalar un conflicto ético siguiendo los códigos
+
+Cuando detectas una violación seria en un proyecto laboral, el escalamiento responsable sigue un orden gradual:
+1. **Diálogo técnico con evidencia:** presenta los hechos, el riesgo y la cita del código (por ejemplo, ACM 2.5 y 2.9) a tu líder directo.
+2. **Registro por escrito:** documenta el análisis de riesgos en el ticket, PR o correo interno para que la decisión quede trazable.
+3. **Escalamiento interno:** si se ignora un riesgo grave para el público, acude a arquitectura, seguridad, cumplimiento o dirección.
+4. **Límite profesional:** negarte a firmar o construir código fraudulento o peligroso (principio 1 de IEEE-CS/ACM: el interés público prevalece sobre el empleador).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: citar principios precisos en un reporte de revisión de código
+
+En una revisión de PR de una clínica ficticia ves que las recetas médicas en PDF se guardan en una carpeta pública accesible por URL secuencial (`/recetas/1045.pdf`, `/recetas/1046.pdf`) sin autenticación.
+
+1. **Identificamos el riesgo real:** cualquier persona puede descargar expedientes médicos de todos los pacientes cambiando el número en la URL (IDOR / fuga de datos de salud).
+2. **Citamos los códigos exactos:**
+   - **ACM 1.6 (Respetar la privacidad)** y **ACM 2.9 (Diseñar sistemas robustos y seguros)**.
+   - **IEEE-CS/ACM Principio 1 (Público)** y **Principio 3 (Producto)**.
+3. **Comentario de revisión constructivo:** *«Bloqueo este PR por riesgo alto de privacidad (ACM 1.6 y 2.9): las recetas quedan públicas por ID secuencial. Propongo servirlas detrás de un endpoint autenticado que verifique propiedad del paciente antes de entregar el archivo.»*
+
+### Ejemplo 2: aplicar ACM 2.6 (competencia) ante un proyecto fuera de tu alcance actual
+
+Un conocido te ofrece pagarte bien para «programar desde cero un algoritmo propio de cifrado para su pasarela de pagos».
+
+1. **Evaluamos honestamente el límite de competencia (ACM 2.6):** diseñar criptografía propia segura es una especialidad compleja; inventar algoritmos caseros casi siempre introduce vulnerabilidades graves.
+2. **Aplicamos IEEE-CS/ACM Principio 4 (Juicio independiente) y Principio 1 (Público):** le explicamos por qué usar estándares auditados (TLS, AES-GCM, proveedores certificados en modo prueba/producción) protege a sus clientes mucho mejor que inventar un cifrado casero.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Asocia cuatro situaciones con su principio ACM / IEEE-CS"
+  pista="Consulta la tabla y la lista de principios: 1.5 trabajo creativo, 2.4 revisión profesional, 2.6 competencia, 2.9 seguridad."
+  solucion="a) ACM 2.6 (trabajar dentro del área de competencia y ser honesto sobre limitaciones). b) ACM 1.5 (respetar propiedad intelectual y dar crédito). c) ACM 2.4 (dar y aceptar revisiones profesionales con rigor). d) ACM 2.9 e IEEE-CS Principio 3 (diseñar sistemas seguros)."
+>
+  Relaciona cada caso con el principio **ACM (2018)** o **IEEE-CS/ACM** correspondiente: a) Rechazar auditar un sistema aeroespacial crítico porque aún no tienes formación en aviónica. b) Conservar el aviso de licencia MIT al reutilizar una librería. c) Aceptar con apertura los comentarios de seguridad en tu Pull Request. d) Configurar CSP estricta y validación de entradas antes de lanzar.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ordena los cuatro niveles de escalamiento ante un riesgo grave"
+  pista="Empieza por la evidencia técnica directa y escala solo si no se atiende el riesgo para el público."
+  solucion="Orden: 1) Presentar evidencia técnica y riesgo al líder directo. 2) Dejar el análisis de riesgos registrado por escrito en el ticket/PR. 3) Escalar a seguridad, cumplimiento o dirección interna. 4) Negarse a participar en un daño grave o fraude (prioridad al interés público)."
+>
+  Ordena de menor a mayor escalamiento estos pasos ante un riesgo grave ignorado: (A) Negarse a firmar/construir código fraudulento, (B) Hablar con el líder directo llevando pruebas técnicas, (C) Escalar al área de seguridad o dirección interna, (D) Documentar por escrito el riesgo en el PR o correo.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Redacta un comentario de revisión de PR respaldado en códigos"
+  pista="Menciona el hecho técnico concreto, el daño a terceros, el principio ACM/IEEE-CS y una propuesta técnica concreta."
+  solucion="Ejemplo: 'Solicito cambios antes de integrar (ACM 1.6 y 2.9; IEEE-CS Principio 1): la contraseña se guarda en texto plano en la base de datos, lo que expondría todas las cuentas ante una filtración. Propongo sustituirlo por un hash lento con sal (Argon2id o bcrypt) y agregar una prueba unitaria que verifique que la clave nunca se persiste sin hash.'"
+>
+  En un PR ves que un compañero guarda contraseñas de usuarios en texto plano en la base de datos. Redacta un comentario breve de revisión citando al menos un principio **ACM** o **IEEE-CS/ACM** y proponiendo la corrección técnica.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Conflicto directo entre Principio 1 (Público) y Principio 2 (Cliente/Empleador)"
+  pista="Recuerda que en IEEE-CS/ACM el Principio 2 dice explícitamente 'siempre en congruencia con el interés público'."
+  solucion="Bajo IEEE-CS/ACM el Principio 1 (Público) prevalece sin ambigüedad sobre el Principio 2 (Cliente/Empleador), y bajo ACM 1.2 (Evitar el daño) y 1.3 (Ser honesto) no se puede certificar ni ocultar una falla grave. Debes rechazar maquillar el informe, documentar los hallazgos reales con evidencia reproducible (ACM 2.5) y proponer un plan rápido de remediación antes del lanzamiento."
+>
+  Una empresa contratante te pide «suavizar» tu informe de auditoría y borrar dos fallos críticos de fuga de datos para poder aprobar una licitación pública mañana. Fundamenta tu respuesta usando la jerarquía de **IEEE-CS/ACM** y **ACM**.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** mapear prácticas reales de `PlataformaParaMi` contra los principios del Código de Ética de la ACM (2018) e IEEE-CS/ACM.
+
+1. Revisa `docs/SEGURIDAD.md` y `docs/EQUIPO.md` en el repositorio.
+2. En tus Apuntes, arma una tabla de **5 filas** conectando una regla real del proyecto (por ejemplo: prohibir push directo a `main`, revisión cruzada, `iframe sandbox`, `creditos.json`, `axe-core` en CI) con el principio exacto de **ACM** o **IEEE-CS/ACM** que materializa.
+3. Escribe una reflexión de 2 líneas sobre qué principio consideras más difícil de sostener bajo presión de fechas de entrega.
+
+**Cómo comprobar tu resultado:** tu tabla debe citar al menos 5 números o nombres de principios distintos (p. ej. `ACM 1.4`, `ACM 1.5`, `ACM 2.4`, `ACM 2.9`, `IEEE-CS 1`) vinculados con controles verificables del repositorio.
+
+## Videos de apoyo
+
+<Video youtube="PrvtOWEXDIQ" inicio="0:00" fin="10:00" titulo="Aristotle & Virtue Theory: Crash Course Philosophy #38" canal="CrashCourse (inglés)" />
+
+<Video youtube="O753uuutqH8" inicio="0:00" fin="10:30" titulo="Software Engineering: Crash Course Computer Science #16" canal="CrashCourse (inglés)" />
+
 ## Practica citando principios
 
 <Pregunta
@@ -112,6 +202,70 @@ Está centrado específicamente en quienes diseñan, construyen y mantienen soft
   ]}
 >
   Un desarrollador revisa servidores de un cliente fuera del alcance pactado «solo por curiosidad técnica». ¿Qué principio vulnera directamente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'ACM 2.6 (Trabajar solo en las áreas de competencia) e IEEE-CS/ACM Principio 4 (Juicio independiente).',
+    'ACM 1.7 (Confidencialidad únicamente).',
+    'Ninguno, porque cobrar por experimentar en producción es aceptable.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: aceptar trabajo crítico sin contar con la competencia necesaria pone en riesgo al cliente y al público; lo ético es ser honesto y usar estándares probados o especialistas.',
+    'El problema central aquí es falta de competencia técnica para un sistema crítico, no confidencialidad.',
+    'Improvisar criptografía propia en pagos reales expone directamente a los usuarios.',
+  ]}
+>
+  ¿Qué principio profesional exige declarar honestamente tus límites en lugar de aceptar diseñar un algoritmo criptográfico propio sin experiencia especializada?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'ACM 2.4 (Aceptar y proporcionar una revisión profesional adecuada).',
+    'ACM 1.5 (Propiedad intelectual).',
+    'ACM 2.8 (Autorización de acceso).',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: revisar código de colegas con rigor y recibir críticas constructivas sobre el propio código es una responsabilidad profesional explícita.',
+    '1.5 trata sobre licencias y créditos de autoría.',
+    '2.8 trata sobre autorización para acceder a sistemas.',
+  ]}
+>
+  ¿Qué principio del Código de la ACM respalda la práctica obligatoria de revisión cruzada de Pull Requests en `PlataformaParaMi`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Aclarar que la objeción se basa en un estándar reconocido de la disciplina, acompañado de hechos técnicos y registro por escrito.',
+    'Garantizar inmunidad legal absoluta en cualquier país.',
+    'Evitar tener que explicar el problema técnico.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: citar principios como ACM 2.5 o 2.9 traslada la conversación de gustos personales a criterios profesionales objetivos.',
+    'Los códigos profesionales son marcos éticos, no inmunidad legal.',
+    'Siempre debes respaldar la cita con hechos técnicos y riesgos concretos.',
+  ]}
+>
+  ¿Cuál es el beneficio práctico de citar un principio de ACM o IEEE-CS/ACM al documentar una alerta de seguridad o privacidad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Rechazar maquillar el reporte, documentar las vulnerabilidades reales con evidencia y proponer remediación prioritaria (IEEE-CS 1 y ACM 1.3/2.5).',
+    'Borrar los dos fallos críticos del documento porque el cliente está pagando el servicio.',
+    'Cambiar la severidad de «crítico» a «cosmético» sin corregir nada.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la honestidad profesional y la protección del público están por encima de la presión comercial del cliente.',
+    'Ocultar fallos críticos en una licitación pública engaña a los usuarios finales y viola la ética profesional.',
+    'Alterar severidades artificialmente es deshonesto y mantiene expuesto al público.',
+  ]}
+>
+  Un cliente te pide eliminar dos vulnerabilidades críticas de tu informe de auditoría para ganar una licitación. ¿Qué exige la jerarquía de **IEEE-CS/ACM**?
 </Pregunta>
 
 ## Tarjetas de repaso

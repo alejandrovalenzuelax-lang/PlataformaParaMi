@@ -2,7 +2,7 @@
 titulo: "Enrutamiento, carga de datos y manejo de errores"
 materia: FP31
 orden: 3
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -33,6 +33,135 @@ Cuando lees datos de una API o de IndexedDB, nunca asumas que el arreglo llegar�
 2. **Vacío:** mensaje útil que diga qué hacer («Aún no tienes apuntes guardados»).
 3. **Error:** aviso honesto en español con opción de reintentar, sin exponer trazas técnicas crudas.
 4. **Éxito:** el contenido esperado, ya validado con un esquema (como **Zod** en `src/lib/esquemas.ts` y `src/lib/respaldo.ts`).
+
+## Por qué los datos externos nunca son de confianza y errores comunes
+
+Aunque tu código use TypeScript estricto, los tipos se eliminan al compilar a JavaScript. Un archivo JSON importado por el usuario (como un respaldo en `/ajustes`), una API de terceros o un almacenamiento local antiguo pueden traer campos faltantes, tipos cambiados o arreglos vacíos. Validar con **Zod** (`safeParse`) convierte datos desconocidos (`unknown`) en datos tipados y seguros antes de tocar la interfaz.
+
+Errores frecuentes en enrutamiento y carga de datos:
+
+- **Tratar `res.ok === false` como si `fetch` lanzara error:** `fetch()` solo rechaza la promesa ante fallos de red; un HTTP `404` o `500` **resuelve** la promesa con `res.ok === false`, así que siempre debes comprobar `if (!res.ok) throw ...`.
+- **Confundir estado «vacío» con estado «error»:** si un usuario nuevo aún no tiene apuntes, devolver `[]` es un éxito vacío que merece una guía amable, no una alerta roja de error.
+- **Usar `JSON.parse(texto) as MiTipo` sin validar:** el operador `as` le miente al compilador sin revisar nada en tiempo de ejecución; si falta una propiedad, la app explotará más adelante con `Cannot read properties of undefined`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: `getStaticPaths()` en Astro para rutas dinámicas
+
+```ts
+export async function getStaticPaths() {
+  const lecciones = await getCollection('materias');
+  return lecciones.map((entrada) => ({
+    params: { materia: entrada.data.materia.toLowerCase(), slug: entrada.slug },
+    props: { entrada },
+  }));
+}
+```
+
+1. En tiempo de compilación, Astro ejecuta `getStaticPaths()` una sola vez.
+2. Por cada elemento devuelto genera un archivo HTML estático (por ejemplo `/materias/fp31/03-enrutamiento-datos-y-errores/index.html`).
+3. Si alguien visita una URL no generada, el servidor devuelve `404` de inmediato.
+
+### Ejemplo 2: Máquina de estados discriminada + validación Zod
+
+```ts
+type EstadoCarga<T> =
+  | { estado: 'cargando' }
+  | { estado: 'error'; mensaje: string }
+  | { estado: 'exito'; datos: T[] };
+```
+
+Con esta unión discriminada de TypeScript es **imposible** representar estados contradictorios como `cargando: true` y `error: 'Falló'` al mismo tiempo. Cuando `estado === 'exito'` y `datos.length === 0`, pintas el estado vacío; cuando `datos.length > 0`, pintas la lista validada con `esquema.safeParse(json)`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Mapear archivos de src/pages/ a sus URLs"
+  pista="index.astro representa la raíz de su carpeta; [param].astro representa un segmento dinámico."
+>
+  Indica qué URL genera cada archivo en Astro:
+  a) `src/pages/cursos.astro`
+  b) `src/pages/materias/index.astro`
+  c) `src/pages/materias/[materia]/index.astro` cuando `materia = 'fp31'`
+<div slot="solucion">
+
+- a) `/cursos/`
+- b) `/materias/`
+- c) `/materias/fp31/`
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir un fetch() que ignora códigos HTTP 404 y 500"
+  pista="Verifica res.ok antes de llamar a res.json()."
+>
+  Este código falla con un error confuso de `SyntaxError: Unexpected token '<'` cuando el servidor devuelve una página HTML de error `500`. Corrígelo:
+
+  ```ts
+  const res = await fetch('/api/cursos.json');
+  const datos = await res.json();
+  ```
+<div slot="solucion">
+
+```ts
+const res = await fetch('/api/cursos.json');
+if (!res.ok) {
+  throw new Error(`Error HTTP ${res.status} al cargar cursos`);
+}
+const datos: unknown = await res.json();
+```
+
+Comprobar `res.ok` atrapa `404`/`500` antes de intentar parsear una página HTML como JSON.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Validar un objeto importado con Zod safeParse"
+  pista="safeParse devuelve { success: true, data } o { success: false, error } sin lanzar excepciones."
+>
+  Dado el esquema `const EsquemaNota = z.object({ id: z.string().min(1), texto: z.string() });`, escribe una función `parsearNota(crudo: unknown)` que devuelva la nota válida o `null` si el JSON viene mal formado.
+<div slot="solucion">
+
+```ts
+function parsearNota(crudo: unknown) {
+  const resultado = EsquemaNota.safeParse(crudo);
+  if (!resultado.success) {
+    return null;
+  }
+  return resultado.data;
+}
+```
+
+Así la interfaz nunca recibe datos incompletos y puede mostrar un aviso limpio en español.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Eliminar estados imposibles con uniones discriminadas"
+  pista="Tres booleanos independientes (cargando, error, vacio) producen 2³ = 8 combinaciones, muchas inválidas."
+>
+  Un componente usa tres estados separados: `cargando: boolean`, `error: string | null` y `datos: Item[] | null`. Explica qué bugs permite ese diseño y cómo una unión discriminada (`EstadoCarga`) elimina esas combinaciones imposibles en compilación.
+<div slot="solucion">
+
+- Con tres variables independientes puedes olvidar limpiar `error` al reintentar y mostrar al mismo tiempo el spinner (`cargando = true`) y el mensaje de error viejo (`error !== null`).
+- Con `type Estado = { tipo: 'cargando' } | { tipo: 'error'; mensaje: string } | { tipo: 'exito'; datos: Item[] }`, cada transición reemplaza el objeto completo: es imposible estar en dos estados a la vez y TypeScript exige manejar cada caso en el `switch`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `src/lib/respaldo.ts` en este repositorio y observa cómo usa **Zod** para validar un archivo JSON importado en `/ajustes`.
+2. Revisa `src/lib/respaldo.test.ts` y corre únicamente esa prueba con `npx vitest run src/lib/respaldo.test.ts`.
+3. Observa qué casos de error prueba (JSON inválido, esquema incompleto, versión incorrecta).
+4. **Criterio de comprobación:** `vitest` ejecuta las pruebas de `respaldo.test.ts` en verde y puedes explicar qué ocurre cuando un archivo importado no cumple el esquema Zod.
 
 <Video youtube="dsTXcSeAZq8" inicio="0:00" fin="2:30" titulo="Astro in 100 Seconds" canal="Fireship (inglés)" />
 
@@ -84,6 +213,70 @@ Cuando lees datos de una API o de IndexedDB, nunca asumas que el arreglo llegar�
   ]}
 >
   ¿Por qué conviene validar datos externos o respaldos con Zod aunque el proyecto use TypeScript?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'fetch() rechaza la promesa automáticamente ante cualquier código HTTP 404 o 500 del servidor.',
+    'fetch() convierte automáticamente la respuesta HTML de error 500 en un arreglo JSON vacío.',
+    'fetch() resuelve la promesa con res.ok === false, por lo que debes comprobarlo antes de llamar a res.json().',
+  ]}
+  correcta={2}
+  explicacion={[
+    'fetch() solo rechaza la promesa ante fallos de red o CORS, no ante respuestas HTTP 4xx/5xx.',
+    'fetch() nunca inventa ni transforma HTML en arreglos JSON vacíos.',
+    'Correcto: validar if (!res.ok) evita intentar leer JSON de una página de error HTML.',
+  ]}
+>
+  ¿Cómo se comporta la API nativa `fetch()` del navegador cuando el servidor responde con estado `500 Internal Server Error`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Permite que TypeScript verifique en tiempo de compilación que no existan combinaciones imposibles como cargando + error.',
+    'Hace que la petición HTTP viaje comprimida en formato binario y tarde la mitad en descargarse.',
+    'Reemplaza la necesidad de manejar errores de red porque el navegador reintenta indefinidamente.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: modelar el estado como una unión discriminada hace imposibles los estados contradictorios.',
+    'Los tipos de TypeScript desaparecen al compilar y no modifican el formato HTTP en la red.',
+    'El manejo de errores sigue siendo necesario; la unión discriminada garantiza que los muestres bien.',
+  ]}
+>
+  ¿Qué ventaja ofrece modelar una carga de datos con una **unión discriminada** (`cargando | error | exito`) frente a tres booleanos independientes?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El operador as valida cada campo en tiempo de ejecución y corrige automáticamente los tipos erróneos.',
+    'El operador as es una aserción que desaparece al compilar y no protege contra propiedades faltantes en ejecución.',
+    'El operador as cifra el objeto JSON en IndexedDB para impedir que otros scripts lo lean.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'as no genera ningún código de validación en JavaScript en tiempo de ejecución.',
+    'Correcto: para fronteras externas (APIs, archivos importados) debes validar realmente con Zod (safeParse).',
+    'as es una anotación de tipos, no realiza cifrado ni persistencia.',
+  ]}
+>
+  ¿Por qué escribir `const datos = JSON.parse(texto) as Respaldo;` es insuficiente al importar un archivo externo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Mostrar una alerta roja de error crítico pidiendo recargar el servidor porque la lista tiene longitud cero.',
+    'Dejar la pantalla completamente en blanco hasta que el usuario cree un registro desde la consola.',
+    'Mostrar un estado vacío claro que confirme que todo cargó bien y sugiera la primera acción útil.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Una lista vacía para un usuario nuevo no es un fallo técnico; mostrar un error rojo confunde al usuario.',
+    'Una pantalla en blanco hace pensar que la aplicación se colgó o falló.',
+    'Correcto: un buen estado vacío orienta al usuario sin alarmarlo.',
+  ]}
+>
+  Un usuario nuevo abre `/apuntes` por primera vez y la consulta a IndexedDB devuelve `[]` sin errores. ¿Cómo debe responder la interfaz?
 </Pregunta>
 
 ## Tarjetas para repasar

@@ -2,7 +2,7 @@
 titulo: "Ética y gobierno de datos"
 materia: FO19
 orden: 8
-duracion_min: 25
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -46,6 +46,112 @@ El **sesgo de visualización** aparece cuando una elección de diseño distorsio
 
 <Cuidado>Un valor ausente no equivale a cero. Una razón calculada sobre una población distinta tampoco permite una comparación justa.</Cuidado>
 
+## Reidentificación, derechos ARCO y el factor de mentira visual
+
+En la lección 7 diseñaste tableros claros y accesibles; en esta última lección cierras FO19 asegurando que el análisis sea **legal, honesto y gobernable**.
+
+### Por qué "quitar el nombre" no siempre anonimiza un archivo
+
+Un error muy común en equipos de datos es borrar la columna `nombre` de una tabla de personas y creer que ya es anónima. La investigación en privacidad demostró que combinaciones simples de **cuasi-identificadores** (como `código_postal + fecha_de_nacimiento + sexo`) bastan para **reidentificar** de forma única a una enorme proporción de la población. Por eso el INEGI aplica **supresión de celdas** (asteriscos `*`) en localidades muy pequeñas y por eso el principio de **minimización** exige publicar solo totales agregados cuando la decisión no necesita registros individuales.
+
+En México, la **LFPDPPP** (Ley Federal de Protección de Datos Personales en Posesión de los Particulares) exige un **aviso de privacidad** claro, finalidad explícita, proporcionalidad y garantiza los **derechos ARCO**: **A**cceso, **R**ectificación, **C**ancelación y **O**posición.
+
+### Cómo medir la distorsión de una gráfica: el factor de mentira
+
+Edward Tufte definió el **factor de mentira (*lie factor*)** para cuantificar cuándo una gráfica exagera un cambio:
+
+`Factor de mentira = (Cambio proporcional mostrado en la gráfica) / (Cambio proporcional real en los datos)`
+
+Un valor cercano a `1.0` es honesto. En el ejemplo del texto (barras de `94` y `98` con eje recortado en `90`):
+- Cambio real en los datos: `(98 - 94) / 94 = 4 / 94 ≈ 4.26 %`.
+- Cambio visual en las barras (`98 - 90 = 8` frente a `94 - 90 = 4`): `(8 - 4) / 4 = 100 %`.
+- **Factor de mentira:** `100 % / 4.26 % ≈ 23.5×` — ¡la gráfica exagera la diferencia más de 23 veces!
+
+### Errores comunes en ética y gobierno de datos
+
+- **Publicar datos sin dueño ni fecha de actualización:** cuando nadie es custodio de un tablero, nadie revisa si la fuente cambió de metodología ni si el corte tiene 5 años de antigüedad.
+- **Confundir «datos públicos» con «datos sin condiciones de uso»:** incluso los datos abiertos del INEGI tienen **Términos de uso** que obligan a citar la fuente y el corte y a no atribuir interpretaciones propias al organismo oficial.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: calcular el factor de mentira de un eje truncado
+
+Una empresa presenta dos barras de satisfacción de clientes: `80 %` en 2025 y `84 %` en 2026, pero inicia el eje vertical en `78 %`.
+
+1. **Cambio porcentual real en los datos:** `(84 - 80) / 80 = 4 / 80 = 5 %`.
+2. **Altura visual de cada barra sobre la base `78`:**
+   - 2025: `80 - 78 = 2` unidades.
+   - 2026: `84 - 78 = 6` unidades.
+3. **Cambio porcentual visual:** `(6 - 2) / 2 = 200 %` (parece que se triplicó).
+4. **Factor de mentira:** `200 % / 5 % = 40×`. Al restaurar el eje en `0`, las alturas son `80` y `84` (cambio visual `5 %`, factor de mentira = `1.0`).
+
+### Ejemplo 2: diseñar una ficha mínima de gobierno de datos para FO19
+
+Antes de entregar el tablero censal de Aguascalientes, documentas en 5 puntos quién responde por el dato:
+1. **Origen y términos:** ITER Censo de Población y Vivienda 2020 (INEGI), citando fuente y respetando los términos de uso del INEGI.
+2. **Privacidad y minimización:** solo totales agregados de los 11 municipios (`LOC = '0000'`), cero microdatos ni domicilios; se respetan las supresiones `*` del INEGI.
+3. **Custodio y control de cambios:** cambios únicamente vía Pull Request con pruebas de conciliación (`fo19.test.ts`) pasando en CI.
+4. **Cobertura y límites declarados:** refleja población y viviendas habitadas en 2020; excluye cambios demográficos posteriores.
+5. **Revisión periódica:** actualizar cuando el INEGI publique el siguiente conteo o censo oficial, registrando fecha y versión.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcula el factor de mentira de un eje recortado"
+  pista="Aplica: cambio_real = (B - A)/A; cambio_visual = ((B - base) - (A - base)) / (A - base); factor = cambio_visual / cambio_real."
+  solucion="Con A=50, B=55 y base=45: cambio_real = (55 - 50) / 50 = 10%. Alturas visuales: 50-45 = 5 y 55-45 = 10 → cambio_visual = (10 - 5) / 5 = 100%. Factor de mentira = 100% / 10% = 10× (exagera 10 veces el cambio real)."
+>
+  Una gráfica de barras compara `50` y `55` comenzando el eje en `45`. Calcula el cambio real, el cambio visual y el **factor de mentira**.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identifica el derecho ARCO aplicable en cada solicitud"
+  pista="ARCO = Acceso (saber qué datos tienen), Rectificación (corregir error), Cancelación (borrarlos), Oposición (dejar de usarlos para cierto fin)."
+  solucion="a) Rectificación. b) Acceso. c) Oposición (a uso secundario de mercadotecnia). d) Cancelación."
+>
+  Relaciona cada petición de un usuario bajo la LFPDPPP con su derecho **ARCO**: a) «Mi apellido está mal escrito, corríjanlo». b) «Quiero una copia de todos los datos personales que guardan sobre mí». c) «No autorizo que usen mi correo para enviarme publicidad». d) «Eliminen mi cuenta y mis datos porque ya terminé el servicio».
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detecta un riesgo de reidentificación en una tabla «sin nombres»"
+  pista="Piensa cuántos alumnos cumplen simultáneamente fecha de nacimiento exacta + municipio pequeño + carrera."
+  solucion="Aunque se eliminó el nombre, la combinación (municipio pequeño + fecha exacta de nacimiento + semestre) actúa como cuasi-identificador y puede señalar a una sola persona real en la escuela. Solución: publicar únicamente conteos agregados por grupo (suprimiendo grupos con menos de 5 personas) y no fechas exactas de nacimiento."
+>
+  Una universidad quiere publicar una tabla abierta con `municipio_origen`, `fecha_nacimiento_exacta`, `semestre` y `promedio`, argumentando que «como borramos el nombre y la matrícula, ya es anónima». Explica por qué sigue siendo reidentificable y cómo aplicar minimización.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diagnostica un sesgo de cobertura en una decisión pública"
+  pista="Pregunta quién SÍ aparece en la fuente de datos y quién queda sistemáticamente fuera."
+  solucion="Sesgo de cobertura: la app móvil solo captura reportes de habitantes con teléfono inteligente, datos móviles y conocimiento de la app, dejando subrepresentadas colonias con menor conectividad o mayor proporción de adultos mayores. Decidir presupuesto solo con esa app concentraría recursos donde ya hay mejor infraestructura. Solución: cruzar reportes de la app con línea telefónica, visitas en campo y datos censales del INEGI."
+>
+  Un ayuntamiento decide asignar el presupuesto de bacheo únicamente a las colonias con más reportes en su nueva aplicación móvil. Identifica el **sesgo de cobertura** de esa fuente y propón cómo mitigarlo.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** verificar el cálculo del factor de mentira en Node.js y redactar la nota final de gobierno de datos para tu entrega de FO19.
+
+1. Abre `node` y ejecuta una función para calcular el factor de mentira:
+   ```js
+   function factorMentira(a, b, base) {
+     const real = (b - a) / a;
+     const visual = ((b - base) - (a - base)) / (a - base);
+     return visual / real;
+   }
+   console.log('94 vs 98 (base 90):', factorMentira(94, 98, 90).toFixed(2));
+   console.log('80 vs 84 (base 78):', factorMentira(80, 84, 78).toFixed(2));
+   console.log('50 vs 55 (base 45):', factorMentira(50, 55, 45).toFixed(2));
+   console.log('50 vs 55 (base 0):', factorMentira(50, 55, 0).toFixed(2));
+   ```
+2. Redacta en tus Apuntes la ficha de gobierno de 5 puntos (origen/términos, privacidad, custodio, límites y plan de actualización) para el proyecto censal de Aguascalientes.
+
+**Cómo comprobar tu resultado:** Node debe imprimir `23.50`, `40.00`, `10.00` y `1.00` (eje honesto desde cero), y tu ficha debe nombrar explícitamente la fuente (INEGI Censo 2020), la minimización y la limitación temporal del corte.
+
 Vuelve al tablero censal y revisa qué fecha indica, qué excluye y qué decisiones quedarían sin respuesta. Anota quién actualizaría la fuente y quién aprobaría publicar un corte nuevo. Conserva esas notas como parte de la entrega.
 
 ## Video de apoyo
@@ -68,6 +174,26 @@ Vuelve al tablero censal y revisa qué fecha indica, qué excluye y qué decisio
 <Pregunta opciones={["Quitar la fecha para simplificar la vista","Asignar quién valida y registra cambios de la fuente","Copiar datos personales a una hoja pública"]} correcta={1}
           explicacion={["La fecha define el alcance del dato.","Establece responsabilidad y trazabilidad.","La publicación requiere evaluar finalidad, acceso y minimización."]}>
   ¿Cuál es un ejemplo de gobierno de datos?
+</Pregunta>
+
+<Pregunta opciones={["Porque combinaciones de cuasi-identificadores (como código postal, fecha de nacimiento y sexo) pueden identificar de forma única a una persona","Porque Excel siempre vuelve a escribir el nombre automáticamente","Porque los números nunca pueden anonimizarse"]} correcta={0}
+          explicacion={["Correcto: quitar solo el nombre es seudonimización débil; los cuasi-identificadores permiten cruzar fuentes y reidentificar individuos.","Excel no regenera nombres borrados.","Los datos agregados con umbrales de supresión adecuados sí protegen la identidad individual."]}>
+  ¿Por qué borrar únicamente la columna `nombre` de una base de clientes suele ser insuficiente para garantizar anonimato?
+</Pregunta>
+
+<Pregunta opciones={["Acceso, Rectificación, Cancelación y Oposición","Análisis, Reporte, Cálculo y Orden","Almacenamiento, Red, Código y Operación"]} correcta={0}
+          explicacion={["Correcto: la LFPDPPP en México reconoce los derechos ARCO para que toda persona controle sus datos personales.","Esos términos describen tareas de análisis, no derechos legales.","Esos términos corresponden a infraestructura tecnológica."]}>
+  En la legislación mexicana de protección de datos personales (LFPDPPP), ¿qué significan los derechos **ARCO**?
+</Pregunta>
+
+<Pregunta opciones={["Aproximadamente 10× (exagera diez veces el aumento real del 10 %)","1.0× (no hay distorsión)","0.1× (reduce la diferencia)"]} correcta={0}
+          explicacion={["Correcto: el aumento real es (55-50)/50 = 10 %, pero sobre base 45 las barras miden 5 y 10 (aumento visual del 100 %); 100 % / 10 % = 10×.","Solo da 1.0× cuando la base de las barras inicia en 0.","Truncar el eje exagera diferencias, nunca las reduce."]}>
+  Si una gráfica de barras muestra `50` y `55` con el eje vertical recortado en `45`, ¿cuál es su **factor de mentira**?
+</Pregunta>
+
+<Pregunta opciones={["Sesgo de cobertura, porque las personas sin acceso a internet o sin la app quedan fuera de la muestra","Fallo de clave primaria en el esquema estrella","Un error de redondeo de IEEE 754"]} correcta={0}
+          explicacion={["Correcto: la fuente excluye sistemáticamente a un segmento de la población objetivo, sesgando las conclusiones si no se declara ni compensa.","El esquema estrella modela relaciones, no la cobertura de recolección.","No es un problema de aritmética binaria, sino de muestreo y cobertura."]}>
+  Una encuesta hecha únicamente por redes sociales concluye que el 95 % de la población de un municipio prefiere trámites 100 % en línea. ¿Qué sesgo amenaza esta conclusión?
 </Pregunta>
 
 ## Tarjetas de repaso

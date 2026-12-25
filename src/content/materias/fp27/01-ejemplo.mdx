@@ -2,7 +2,7 @@
 titulo: "Una decisión con dos bits"
 materia: FP27
 orden: 1
-duracion_min: 15
+duracion_min: 35
 nivel: basico
 estado: borrador
 objetivos:
@@ -28,6 +28,96 @@ La compuerta recibe los dos bits y devuelve `1` únicamente cuando ambas entrada
 | 1 | 1 | 1 |
 
 <Clave>Una AND solo devuelve 1 cuando recibe dos unos.</Clave>
+
+## Por qué el hardware usa dos estados y no diez
+
+Una pregunta natural al empezar arquitectura de computadoras es: si los humanos contamos del 0 al 9, ¿por qué no construir circuitos con diez niveles de voltaje (0 V, 0.5 V, 1.0 V, ..., 4.5 V)? La respuesta está en la física del ruido eléctrico. En un circuito real, la temperatura, las interferencias electromagnéticas y las variaciones de la fuente alteran ligeramente el voltaje en cada cable. Si tuvieras diez niveles separados por apenas 0.5 V, una fluctuación pequeña convertiría un `4` en un `5` y corrompería tus datos.
+
+Al reducir el sistema a solo **dos estados** (`0` = voltaje bajo, cerca de 0 V; `1` = voltaje alto, cerca del voltaje de alimentación) aparece un amplio **margen de ruido**: un voltaje de 0.2 V sigue leyéndose sin ambigüedad como `0`, y uno de 3.1 V (en lógica de 3.3 V) sigue leyéndose como `1`. Esa robustez es la razón por la que miles de millones de transistores pueden conmutar miles de millones de veces por segundo sin equivocarse.
+
+Físicamente, una compuerta AND se comporta como **dos interruptores conectados en serie**: la corriente solo llega a la salida si el primer interruptor está cerrado (`1`) **y** el segundo también está cerrado (`1`). Si cualquiera de los dos está abierto (`0`), el circuito queda interrumpido y la salida cae a `0`.
+
+### Errores comunes al leer compuertas AND
+
+- **Confundir "y" con "o":** en el habla cotidiana a veces decimos "trae llave y credencial" cuando en realidad basta una. En lógica digital, `AND` exige **todas** las entradas en `1` sin excepción.
+- **Olvidar el orden de evaluación cuando se encadenan varias AND:** la operación `AND` es asociativa (`(A AND B) AND C = A AND (B AND C)`), pero si mezclas `AND` con `NOT` o `OR` (lo verás en la lección 3), los paréntesis cambian el resultado.
+- **Suponer que `0` significa "apagado sin señal":** un `0` lógico es una señal activa y deliberada conectada a tierra (`GND`), no un cable desconectado al aire (un cable flotante puede leer ruido impredecible).
+
+### Cómo se conecta con lo que viene
+
+Esta compuerta de dos bits es la primera piedra del curso: en la lección 2 verás cómo agrupar bits para representar números y texto; en la lección 3 combinarás `AND` con `OR` y `NOT` para armar circuitos completos; y en la lección 4 usarás exactamente esta `AND` para calcular el acarreo de un sumador binario dentro de la ALU.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: control de acceso en un laboratorio (2 entradas)
+
+Un laboratorio de servidores exige dos condiciones simultáneas para energizar un bastidor: llave física girada (`L`) y botón de arranque presionado (`B`). Queremos saber qué ocurre en dos escenarios:
+
+1. **Escenario A:** la llave está girada (`L = 1`), pero nadie presiona el botón (`B = 0`).
+   - Evaluamos `L AND B = 1 AND 0`.
+   - Como una entrada vale `0`, el resultado es `0`: el bastidor permanece apagado.
+2. **Escenario B:** la llave está girada (`L = 1`) y el técnico presiona el botón (`B = 1`).
+   - Evaluamos `L AND B = 1 AND 1`.
+   - Ambas entradas valen `1`, así que la salida es `1`: el bastidor recibe energía.
+
+### Ejemplo 2: cascada de dos compuertas AND para tres condiciones
+
+Supón ahora que el gabinete agrega un tercer requisito: un sensor de puerta cerrada (`P`) además de tarjeta válida (`T`) y botón (`B`). Como solo tenemos compuertas AND de 2 entradas, conectamos la salida intermedia `M = T AND B` a una segunda AND junto con `P`, obteniendo `Abrir = M AND P`.
+
+Evaluemos el caso `T = 1`, `B = 1`, `P = 0`:
+
+1. **Primera compuerta:** `M = T AND B = 1 AND 1 = 1`.
+2. **Segunda compuerta:** `Abrir = M AND P = 1 AND 0 = 0`.
+3. **Conclusión:** aunque tarjeta y botón son válidos, la puerta abierta (`P = 0`) bloquea la salida final. De las `2^3 = 8` combinaciones posibles de `(T, B, P)`, solo una (`1, 1, 1`) produce `Abrir = 1`; las otras 7 producen `0`.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Predice la salida en cuatro casos"
+  pista="Recuerda que en una compuerta AND basta un solo 0 en cualquier entrada para forzar la salida a 0."
+  solucion="a) 0 AND 0 = 0. b) 1 AND 0 = 0. c) 0 AND 1 = 0. d) 1 AND 1 = 1. Solo el inciso d produce salida 1."
+>
+  Calcula la salida de una compuerta AND para cada par de entradas `(A, B)`: a) `(0, 0)`, b) `(1, 0)`, c) `(0, 1)` y d) `(1, 1)`.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Enmascaramiento de un bit con AND"
+  pista="Prueba qué pasa cuando una entrada es cualquier bit X (0 o 1) y la otra entrada se fija en 0 o en 1."
+  solucion="Con máscara 0: X AND 0 = 0 siempre (apaga el bit). Con máscara 1: X AND 1 = X siempre (deja pasar el bit sin cambios). Así funcionan las máscaras de bits en programación de sistemas y redes."
+>
+  En hardware se suele conectar un dato desconocido `X` a una entrada de una compuerta AND y un bit de control llamado **máscara** (`M`) a la otra entrada. ¿Qué salida obtienes siempre cuando `M = 0`? ¿Y cuando `M = 1`?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="AND de cuatro entradas con compuertas de dos entradas"
+  pista="Cuenta cuántas operaciones binarias necesitas para combinar 4 valores en 1 resultado final."
+  solucion="Necesitas 3 compuertas AND de 2 entradas. En árbol balanceado: G1 = A AND B, G2 = C AND D, Salida = G1 AND G2 (solo 2 niveles de retardo en vez de 3 en cadena). De las 2^4 = 16 combinaciones posibles, únicamente (1, 1, 1, 1) da salida 1."
+>
+  Diseña una función que devuelva `1` únicamente cuando cuatro sensores (`A, B, C, D`) valgan `1` al mismo tiempo, usando solo compuertas AND de 2 entradas. ¿Cuántas compuertas necesitas como mínimo y cuántas combinaciones de entrada producen `1`?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diagnóstico de una falla en un circuito real"
+  pista="Si una entrada estuviera fija en 0, la salida sería 0 incluso con (1, 1). Si estuviera fija en 1, la salida dependería solo de la otra entrada."
+  solucion="La entrada A está atascada en 1 (stuck-at-1). Comprobación: con A fija en 1, la salida se vuelve 1 AND B = B, lo cual da 0 cuando B=0 (en (0,0) y (1,0)) y da 1 cuando B=1 (en (0,1) y (1,1))."
+>
+  Pruebas una compuerta AND física y obtienes estos resultados: `(0,0) -> 0`, `(0,1) -> 1`, `(1,0) -> 0`, `(1,1) -> 1`. Una de las dos entradas quedó en cortocircuito interno (atascada en `0` o en `1`). ¿Cuál entrada falló y en qué valor quedó atascada?
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** verificar por tu cuenta el comportamiento de compuertas AND en cascada y de una máscara de bits usando Node.js o la consola del navegador.
+
+1. Abre una terminal con `node` (o la consola de tu navegador) y define la función `const AND = (a, b) => (a & b);`.
+2. Escribe un bucle triple (`for` de `0` a `1` para `T`, `B` y `P`) que imprima las 8 combinaciones y el resultado de `AND(AND(T, B), P)`.
+3. Cuenta cuántas filas imprimieron `1` y comprueba que coincide con el Ejemplo 2 (exactamente 1 de 8).
+4. Ahora prueba el enmascaramiento sobre un byte de 8 bits: calcula `0b10110110 & 0b00001111` y verifica en binario (`(resultado).toString(2)`) que los 4 bits superiores se apagaron (`0000`) y los 4 inferiores (`0110`) pasaron intactos.
+
+**Cómo comprobar tu resultado:** tu bucle de 3 variables debe mostrar exactamente 7 ceros y 1 uno (solo en `1, 1, 1`), y el enmascaramiento debe devolver `6` en decimal (`"110"` en binario, equivalente a `00000110`).
 
 ## Video de apoyo
 

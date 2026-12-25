@@ -2,7 +2,7 @@
 titulo: "Ideación estructurada: Crazy 8s y priorización impacto-esfuerzo"
 materia: FA05
 orden: 5
-duracion_min: 20
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -53,6 +53,104 @@ No puedes construir todas las ideas a la vez. Ubica cada propuesta según cuánt
 <Cuidado>
   Juzgar o criticar ideas durante los primeros minutos de lluvia de ideas mata las propuestas más originales antes de madurar. Separa siempre el reloj de generación del reloj de selección.
 </Cuidado>
+
+## Priorización cuantitativa: RICE y MoSCoW cuando hay empate
+
+En la lección 4 sintetizaste los dolores reales de tus usuarios; ahora necesitas decidir qué ideas pasan a wireframe. La matriz Impacto vs. Esfuerzo funciona excelente en minutos, pero cuando tienes 6 ideas todas "de alto impacto", necesitas criterios más finos para desempatar:
+
+- **MoSCoW** clasifica cada propuesta en cuatro cubetas para una entrega concreta: **Must** (imprescindible para que funcione), **Should** (importante, pero no bloquea el lanzamiento), **Could** (deseable si sobra tiempo) y **Won't** (fuera de esta versión por ahora).
+- **RICE** asigna un puntaje numérico comparable:
+
+`RICE = (Alcance × Impacto × Confianza) / Esfuerzo`
+
+  - **Alcance (*Reach*):** cuántas personas o sesiones afecta en un mes (por ejemplo, `200`).
+  - **Impacto (*Impact*):** cuánto mejora la tarea (`3` = masivo, `2` = alto, `1` = medio, `0.5` = bajo).
+  - **Confianza (*Confidence*):** respaldo de evidencia (`1.0` = 100 % validado en entrevistas/datos, `0.8` = medio, `0.5` = corazonada).
+  - **Esfuerzo (*Effort*):** tiempo estimado en días-persona o semanas-persona (por ejemplo, `2` días).
+
+Observa cómo **Confianza** frena las ocurrencias sin evidencia y **Esfuerzo** en el denominador premia las victorias rápidas.
+
+### Errores comunes al idear y priorizar
+
+- **Poner todo en «Must» (MoSCoW):** si el 90 % de las funciones son «imprescindibles», no priorizaste nada y el proyecto se retrasará o saldrá a medias.
+- **Confundir complejidad técnica con valor para el usuario:** que una animación 3D tome 10 días de programación no significa que resuelva el problema del usuario mejor que un ajuste de texto y orden que toma 2 horas.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: desempatar tres ideas con puntaje RICE
+
+Tras un *Crazy 8s* para mejorar el estudio en celular de `PlataformaParaMi`, tenemos tres propuestas:
+- **Idea A (Atajo y botón de continuar última lección en Inicio):** Alcance `300` sesiones/mes, Impacto `2`, Confianza `1.0` (observado en 5/5 entrevistas), Esfuerzo `1` día.
+- **Idea B (Modo sin conexión mejorado con aviso claro):** Alcance `180` sesiones/mes, Impacto `3`, Confianza `0.8`, Esfuerzo `3` días.
+- **Idea C (Sistema de avatares animados 3D):** Alcance `100` sesiones/mes, Impacto `0.5`, Confianza `0.5` (corazonada sin entrevistas), Esfuerzo `10` días.
+
+Calculamos RICE paso a paso:
+1. **Idea A:** `(300 × 2 × 1.0) / 1 = 600`.
+2. **Idea B:** `(180 × 3 × 0.8) / 3 = 432 / 3 = 144`.
+3. **Idea C:** `(100 × 0.5 × 0.5) / 10 = 25 / 10 = 2.5`.
+
+**Orden resultante:** primero **Idea A** (`600`, victoria rápida), luego **Idea B** (`144`, planear por fases), y **Idea C** (`2.5`, descartar por ahora).
+
+### Ejemplo 2: aplicar MoSCoW al lanzamiento de una tienda local ficticia (v1)
+
+- **Must:** catálogo con precios reales, botón de pedido con confirmación clara y horario de atención visible en `320 px`.
+- **Should:** filtro por categoría y buscador simple.
+- **Could:** lista de productos favoritos guardada localmente.
+- **Won't (por ahora):** programa de puntos con niveles VIP y chat en vivo 24/7.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Convierte dos ideas cerradas en preguntas «¿Cómo podríamos…?»"
+  pista="Quita la solución específica ('poner un chatbot', 'enviar 5 correos diarios') y enfócate en el resultado que busca el usuario."
+  solucion="a) '¿Cómo podríamos resolver las dudas más frecuentes de un estudiante sobre un ejercicio sin que tenga que salir de la lección?' b) '¿Cómo podríamos ayudar a un estudiante a mantener su hábito de repaso diario sin abrumarlo con notificaciones?'"
+>
+  Reescribe estas preguntas mal enmarcadas en formato **«¿Cómo podríamos…?»**: a) «¿Cómo agregamos un chatbot con IA a cada página?», b) «¿Cómo enviamos 5 correos diarios para que el usuario regrese?».
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasifica cuatro funciones con MoSCoW para una v1"
+  pista="Pregunta: ¿sin esta función el producto deja de resolver su propósito central? Si sí, es Must."
+  solucion="a) Must (sin poder leer lecciones no hay plataforma). b) Won't por ahora (no aporta al aprendizaje básico y cuesta mucho). c) Should (muy útil para estudiar, pero puede entrar en el segundo incremento). d) Could (mejora agradable si sobra tiempo)."
+>
+  Para la versión 1 de una plataforma de estudio, clasifica en **Must / Should / Could / Won't**: a) Leer las lecciones con buen contraste en celular. b) Mini-juego de mascotas virtuales en 3D. c) Exportar apuntes a Markdown. d) Elegir entre 3 colores de acento personalizados.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcula y compara puntajes RICE"
+  pista="Usa RICE = (Alcance × Impacto × Confianza) / Esfuerzo para ambas opciones."
+  solucion="Propuesta X: (400 × 1 × 0.8) / 2 = 320 / 2 = 160. Propuesta Y: (120 × 3 × 0.5) / 3 = 180 / 3 = 60. Gana Propuesta X (160 frente a 60) porque alcanza a más sesiones con mayor evidencia y menos esfuerzo."
+>
+  Compara dos propuestas con **RICE**: **Propuesta X** (`Alcance = 400`, `Impacto = 1`, `Confianza = 0.8`, `Esfuerzo = 2`) frente a **Propuesta Y** (`Alcance = 120`, `Impacto = 3`, `Confianza = 0.5`, `Esfuerzo = 3`). ¿Cuál priorizas primero?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Detecta por qué falló la confianza en una priorización"
+  pista="Observa cómo inflar Confianza = 1.0 en una idea sin entrevistas distorsiona el ranking RICE."
+  solucion="Si alguien asigna Confianza = 1.0 a una corazonada sin evidencia, duplica artificialmente su puntaje respecto a la realidad (0.5). Regla de equipo: Confianza = 1.0 exige evidencia observada (entrevistas, pruebas o analítica); 0.8 exige evidencia parcial; 0.5 es para supuestos sin validar."
+>
+  En una junta, alguien asigna `Confianza = 1.0` a su idea favorita aunque ningún usuario la ha pedido ni se ha probado. Explica cómo distorsiona el puntaje RICE y qué regla objetiva pondrías para asignar `1.0`, `0.8` y `0.5`.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** ejecutar un cálculo comparativo de RICE en Node.js y combinarlo con tu ejercicio de *Crazy 8s*.
+
+1. Toma 3 ideas de tu *Crazy 8s* (del ejercicio de arriba) y estima honestamente `alcance`, `impacto`, `confianza` y `esfuerzo` en días.
+2. En `node`, corre el comparador RICE para verificar el Ejemplo 1 y el Ejercicio intermedio, y luego sustituye tus 3 ideas:
+   ```js
+   const rice = ({ alcance, impacto, confianza, esfuerzo }) =>
+     (alcance * impacto * confianza) / esfuerzo;
+   console.log('Idea A:', rice({ alcance: 300, impacto: 2, confianza: 1.0, esfuerzo: 1 }));
+   console.log('Idea B:', rice({ alcance: 180, impacto: 3, confianza: 0.8, esfuerzo: 3 }));
+   console.log('Idea C:', rice({ alcance: 100, impacto: 0.5, confianza: 0.5, esfuerzo: 10 }));
+   ```
+
+**Cómo comprobar tu resultado:** Node debe imprimir `600`, `144` y `2.5` para el Ejemplo 1 (y `160` vs `60` para el Ejercicio intermedio), y tus 3 ideas propias deben quedar ordenadas con un único ganador claro para bocetar en la lección 6.
 
 ## Ejercicio guiado (15 minutos con papel y lápiz)
 
@@ -109,6 +207,70 @@ No puedes construir todas las ideas a la vez. Ubica cada propuesta según cuánt
   ]}
 >
   En la matriz Impacto vs. Esfuerzo, ¿qué cuadrante conviene prototipar e implementar primero?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '200',
+    '50',
+    '800',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: RICE = (250 × 2 × 0.8) / 2 = 400 / 2 = 200.',
+    '50 dividiría de más el puntaje.',
+    '800 multiplicaría por el esfuerzo en vez de dividirlo.',
+  ]}
+>
+  Una mejora tiene `Alcance = 250`, `Impacto = 2`, `Confianza = 0.8` y `Esfuerzo = 2`. ¿Cuál es su puntaje **RICE**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Penalizar ideas basadas en puras suposiciones frente a ideas respaldadas por entrevistas o datos reales.',
+    'Aumentar el puntaje de las funciones más caras de programar.',
+    'Eliminar la necesidad de estimar esfuerzo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el factor Confianza (por ejemplo 0.5 vs 1.0) reduce el peso de corazonadas sin evidencia.',
+    'El esfuerzo va en el denominador, así que las funciones caras bajan su puntaje RICE.',
+    'El esfuerzo sigue siendo esencial en la fórmula RICE.',
+  ]}
+>
+  ¿Qué papel cumple el factor **Confianza (*Confidence*)** en la fórmula de priorización RICE?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que en realidad no se priorizó nada y el alcance de la versión 1 quedará sobrecargado e inmanejable.',
+    'Que el equipo terminará el doble de rápido.',
+    'Que las pruebas con usuarios ya no serán necesarias.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: MoSCoW solo funciona si «Must» se reserva estrictamente para lo indispensable del lanzamiento.',
+    'Poner todo como obligatorio no agrega horas al calendario.',
+    'Las pruebas siguen siendo igual de necesarias.',
+  ]}
+>
+  Si un equipo clasifica el `95 %` de sus ideas como **Must** en MoSCoW, ¿qué problema revela?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Durante la divergencia se generan muchas opciones sin juzgar; durante la convergencia se aplican criterios objetivos (Impacto/Esfuerzo, RICE) para elegir.',
+    'Durante la divergencia se programa el código final y durante la convergencia se borra.',
+    'Son dos nombres distintos para exactamente la misma actividad.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: separar ambos momentos evita matar buenas ideas antes de tiempo y garantiza una selección disciplinada después.',
+    'Ambos momentos ocurren antes de escribir código de producción.',
+    'Cumplen funciones opuestas y complementarias.',
+  ]}
+>
+  ¿Por qué la ideación estructurada separa **divergencia** y **convergencia** en momentos distintos?
 </Pregunta>
 
 ## Tarjetas de repaso

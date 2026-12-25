@@ -2,7 +2,7 @@
 titulo: "Arquitectura, diseño y registros de decisiones (ADR)"
 materia: FP25
 orden: 4
-duracion_min: 22
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -69,6 +69,106 @@ En `docs/ARQUITECTURA.md` §9 el proyecto registra cinco decisiones reales:
   Mezclar lógica matemática o de negocio directamente dentro de componentes visuales genera alto acoplamiento: obliga a levantar un navegador completo para probar una simple fórmula.
 </Cuidado>
 
+## Los cinco principios SOLID sin jerga innecesaria
+
+En la lección 3 modelaste las piezas del sistema con UML. Ahora decides cómo estructurar el código por dentro para que el sistema siga siendo fácil de cambiar dentro de seis meses. Los cinco principios **SOLID** resumen décadas de experiencia evitando código frágil:
+
+- **S — Responsabilidad única (*Single Responsibility*):** un módulo debe tener una sola razón para cambiar. Si un archivo calcula impuestos, valida formularios y llama a `fetch()`, cualquier ajuste en la API obliga a tocar el cálculo fiscal.
+- **O — Abierto/Cerrado (*Open/Closed*):** poder añadir un nuevo comportamiento (por ejemplo, una nueva materia o un nuevo filtro) sin reescribir una cadena de 20 `if/else` repartidos por todo el proyecto.
+- **L — Sustitución de Liskov:** si una función acepta una interfaz (por ejemplo `FuenteNoticias`), cualquier implementación (RSS real o fixture de pruebas) debe respetar el mismo contrato sin lanzar sorpresas.
+- **I — Segregación de interfaces:** mejor interfaces pequeñas y enfocadas que una interfaz gigante que obliga a implementar métodos que nadie usa.
+- **D — Inversión de dependencias:** la lógica central depende de contratos abstractos, no de librerías concretas de red o base de datos.
+
+### Cómo elegir entre monolito modular, islas estáticas y microservicios
+
+Un error común al estudiar arquitectura es creer que "microservicios" es siempre mejor que un monolito. Cada microservicio introduce latencia de red, despliegues coordinados, monitoreo distribuido y costos de infraestructura. Para un equipo pequeño o un proyecto personal como `PlataformaParaMi`, una **arquitectura estática con islas** (o un **monolito modular** cuando hace falta backend) ofrece velocidad de desarrollo, costo \$0 y menos puntos de fallo.
+
+### Errores comunes de diseño y arquitectura
+
+- **Sobreingeniería prematura:** crear 12 capas de abstracción y 3 bases de datos para un sitio que solo lee archivos Markdown estáticos.
+- **No registrar el "por qué" (sin ADR):** seis meses después alguien propone migrar IndexedDB a Firebase sin recordar la restricción de costo \$0 y privacidad de `D-02`, y abre un debate ya resuelto.
+- **Acoplar lógica pura al DOM o a `window`:** hace lentas o imposibles las pruebas unitarias con Vitest.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: refactorizar un componente acoplado aplicando S y D
+
+Imagina un componente React `CalculadoraDescuento.tsx` que hace tres cosas mezcladas: lee el precio del DOM, aplica la fórmula de descuento con impuestos y guarda el historial directo en `localStorage`.
+
+1. **Identificamos el problema:** si quieres probar 10 casos límite de redondeo en centavos, tienes que montar React y simular `localStorage`.
+2. **Extraemos la lógica pura (`logica.ts`, principio S):**
+   ```ts
+   export function calcularTotalCentavos(subtotalCentavos: number, descuentoPct: number, ivaPct: number): number {
+     const conDescuento = Math.round(subtotalCentavos * (1 - descuentoPct / 100));
+     return Math.round(conDescuento * (1 + ivaPct / 100));
+   }
+   ```
+3. **Inyectamos la persistencia (principio D):** el componente visual solo gestiona el estado de UI y llama a `calcularTotalCentavos`; las pruebas en Vitest prueban la función en 2 milisegundos sin navegador.
+
+### Ejemplo 2: redactar un ADR completo para la decisión `D-02`
+
+- **Título:** ADR-002 · Almacenamiento local de notas y progreso en IndexedDB.
+- **Contexto:** `PlataformaParaMi` debe operar con costo \$0, funcionar sin conexión en un celular Android y proteger los apuntes personales del estudiante sin cuentas ni rastreadores.
+- **Decisión:** guardar subrayados, notas, progreso y tarjetas FSRS en `IndexedDB` dentro del navegador, con exportación/importación manual en JSON validado por Zod.
+- **Alternativas descartadas:**
+  - *PostgreSQL + backend autenticado:* agrega costo operativo o límites de pausa en planes gratuitos, gestión de contraseñas y complejidad de seguridad.
+  - *`localStorage`:* límite reducido (~5 MB), API síncrona que bloquea el hilo principal y sin índices estructurados.
+- **Consecuencias:** costo \$0, latencia local casi instantánea y privacidad total; a cambio, no hay sincronización automática entre dispositivos hasta evaluar `D-04`.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detecta alta cohesión frente a bajo acoplamiento"
+  pista="Alta cohesión = las funciones dentro de un archivo pertenecen al mismo tema. Bajo acoplamiento = cambiar un archivo no rompe otros."
+  solucion="El archivo utilidades.ts con formatearFecha, calcularFSRS, validarEmail y leerIndexedDB tiene BAJA cohesión (mezcla cuatro dominios sin relación) y tiende a generar ALTO acoplamiento (medio proyecto importa utilidades.ts). Dividirlo en repaso.ts, respaldo.ts y anclas.ts logra alta cohesión y bajo acoplamiento."
+>
+  Un repositorio guarda en un solo archivo `utilidades.ts` funciones para formatear fechas, calcular intervalos FSRS, validar correos y abrir IndexedDB. ¿Qué falla aquí respecto a cohesión y acoplamiento, y cómo lo corregirías?
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Justifica el uso de client:visible en Astro"
+  pista="Recuerda el presupuesto de 150 KB de JS por lección y la arquitectura de islas."
+  solucion="Con client:visible, el navegador solo descarga e hidrata el JavaScript de un interactivo cuando el estudiante baja hasta verlo en pantalla (no al cargar el encabezado de la lección). Las lecciones sin interactivos envían 0 KB de React, protegiendo el rendimiento móvil y Lighthouse ≥ 90."
+>
+  ¿Por qué las lecciones de `PlataformaParaMi` montan sus interactivos React con `client:visible` en lugar de convertir toda la página en una aplicación SPA de React?
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplica Inversión de Dependencias al recolector de noticias"
+  pista="Piensa cómo probar recolectar.ts en Vitest sin hacer peticiones HTTP reales a internet."
+  solucion="Si la función principal recibe como parámetro inyectable una función obtenerFeed(url) => Promise<string> (por defecto fetch, pero en pruebas un lector de archivos locales en scripts/noticias/__fixtures__/), las pruebas corren en milisegundos, sin internet y con resultados 100 % deterministas."
+>
+  Si `scripts/noticias/recolectar.ts` llamara directamente a `fetch()` dentro de cada función de parseo, sus pruebas dependerían de que los periódicos respondan en vivo. ¿Cómo aplicas el principio **D** (Inversión de dependencias) para probarlo con fixtures locales?
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Redacta un ADR para una decisión abierta (D-04)"
+  pista="Incluye las cuatro secciones de un ADR: Contexto, Decisión propuesta, Alternativas descartadas y Consecuencias (qué ganas y qué sacrificas)."
+  solucion="Un buen ADR para D-04 plantea el contexto (Howard estudia en celular y PC), propone una opción concreta (por ejemplo, respaldo cifrado en un repositorio privado de GitHub o sincronización manual mejorada con archivo encriptado), descarta alternativas explicando por qué (servidor propio = costo y mantenimiento; nube sin cifrado = riesgo de privacidad) y lista consecuencias honestas (pasos extra o gestión de tokens)."
+>
+  Redacta un ADR corto (máximo 12 líneas) proponiendo una solución concreta para la decisión abierta **D-04** (sincronizar notas entre celular y computadora manteniendo privacidad y costo \$0).
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** verificar en el código real del repositorio la separación entre `logica.ts` y los componentes React, y medir cuánto JS envía una lección con y sin islas.
+
+1. Inspecciona cualquier carpeta de interactivo en `src/componentes/interactivos/` (por ejemplo `simulador-cache/`): abre `logica.ts`, `logica.test.ts` y `SimuladorCache.tsx` y comprueba que `logica.ts` no importa `react` ni usa `document`/`window`.
+2. Corre `npx vitest run src/componentes/interactivos/simulador-cache/logica.test.ts` y anota cuántos milisegundos tarda.
+3. Corre `npm run presupuesto:js` y compara el tamaño gzip de una lección sin interactivo (p. ej. `fp25/01-que-es-ingenieria-de-software/`) frente a una con interactivo React (p. ej. `fp27/08-jerarquia-de-memoria/`).
+
+**Cómo comprobar tu resultado:** la prueba unitaria debe pasar en menos de 50 ms sin abrir navegador, y `presupuesto:js` debe mostrar ~31 KB gzip en lecciones puramente estáticas frente a ~105 KB gzip en lecciones con isla React (ambas debajo del tope de 150 KB).
+
+## Videos de apoyo
+
+<Video youtube="pTB30aXS77U" inicio="0:00" fin="12:00" titulo="Uncle Bob's SOLID Principles Made Easy" canal="ArjanCodes (inglés)" />
+
+<Video youtube="o_TH-Y78tt4" inicio="0:00" fin="15:00" titulo="The Principles of Clean Architecture by Uncle Bob Martin" canal="NorfolkDevelopers (inglés)" />
+
 ## Practica
 
 <Pregunta
@@ -117,6 +217,70 @@ En `docs/ARQUITECTURA.md` §9 el proyecto registra cinco decisiones reales:
   ]}
 >
   ¿Qué información esencial debe capturar un Registro de Decisiones de Arquitectura (ADR)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Principio de Responsabilidad Única (S), porque un mismo archivo mezcla reglas de negocio, acceso a red y presentación.',
+    'Solo un problema de nombres de colores CSS.',
+    'Arquitectura de microservicios.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: si un solo archivo cambia tanto al modificar la API como al ajustar una fórmula o el HTML, viola el principio S y eleva el acoplamiento.',
+    'Los colores CSS son un detalle de presentación, no el problema estructural.',
+    'El archivo descrito es un componente acoplado, no microservicios.',
+  ]}
+>
+  Un archivo de 900 líneas renderiza botones, hace llamadas `fetch()`, valida esquemas y calcula estadísticas. ¿Qué principio SOLID viola principalmente?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Migrar de inmediato a 8 microservicios independientes con Kubernetes para «estar preparados».',
+    'Mantener una arquitectura simple (estática con islas o monolito modular) que cumpla los requisitos actuales con costo $0.',
+    'Eliminar todas las pruebas para ahorrar infraestructura.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Introducir microservicios y Kubernetes sin necesidad real dispara el costo, la complejidad operativa y el tiempo de entrega (sobreingeniería).',
+    'Correcto: la mejor arquitectura es la más simple que satisface hoy los requisitos funcionales y no funcionales y permite evolucionar después.',
+    'Eliminar pruebas reduce confiabilidad y no es una decisión arquitectónica sana.',
+  ]}
+>
+  Para una plataforma personal de estudio usada por una sola persona con presupuesto \$0, ¿qué decisión arquitectónica evita la sobreingeniería?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Inversión de dependencias (D), inyectando el proveedor de datos para sustituir la red por fixtures locales en pruebas.',
+    'Copiar y pegar el código tres veces.',
+    'Desactivar TypeScript estricto.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: depender de una función o interfaz inyectada permite probar toda la lógica sin internet ni servicios externos.',
+    'Duplicar código aumenta la deuda técnica y los errores.',
+    'Desactivar TypeScript elimina la verificación estática de contratos.',
+  ]}
+>
+  ¿Qué principio SOLID aplicas cuando una función recibe el cliente HTTP como parámetro opcional para poder pasarle datos ficticios en Vitest?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el código de los interactivos solo se descarga e hidrata cuando hace falta, manteniendo las lecciones estáticas rápidas y ligeras.',
+    'Que el sitio deja de funcionar en dispositivos móviles.',
+    'Que los archivos HTML se generan en el navegador del usuario.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la arquitectura de islas reduce drásticamente el JavaScript enviado por defecto, clave para móviles de gama media.',
+    'Al contrario, enviar menos JS mejora especialmente la experiencia en celulares.',
+    'En Astro el HTML se pre-genera en compilación (build), no en el navegador.',
+  ]}
+>
+  ¿Cuál es el beneficio principal de la arquitectura de islas (`D-01`) para Howard, que estudia en un Android de gama media?
 </Pregunta>
 
 ## Tarjetas de repaso

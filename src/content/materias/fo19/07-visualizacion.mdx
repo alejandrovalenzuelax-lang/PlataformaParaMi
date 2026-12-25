@@ -2,7 +2,7 @@
 titulo: "Diseñar un tablero que responda una pregunta"
 materia: FO19
 orden: 7
-duracion_min: 25
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -48,6 +48,95 @@ Selecciona **Viviendas habitadas**, recorre los controles con Tab y elige un mun
 
 <Clave>Diseña la vista alrededor de la pregunta. Deja a la vista la unidad, el periodo, la fuente y el filtro activo.</Clave>
 
+## Percepción visual, jerarquía y por qué las gráficas de pastel suelen fallar
+
+En la lección 6 obtuviste hallazgos numéricos sólidos; ahora debes comunicarlos en segundos sin distorsionarlos. El sistema visual humano compara con mucha mayor precisión **longitudes alineadas sobre una misma línea base** (gráfica de barras) que **ángulos o áreas** (gráfica de pastel o burbujas).
+
+Por eso, cuando comparas 11 municipios de Aguascalientes:
+- Una **gráfica de pastel con 11 rebanadas** obliga a adivinar cuál rebanada es mayor entre municipios de 3 %, 4 % y 5 %, y satura la vista con 11 colores distintos.
+- Una **gráfica de barras horizontales ordenadas de mayor a menor** con eje desde cero y etiqueta numérica directa permite leer el ranking completo en menos de 5 segundos, incluso en una pantalla de celular de 320 px o impresa en blanco y negro.
+
+### Cuatro reglas de oro para tableros claros y accesibles
+
+1. **Relación datos-tinta (*data-ink ratio*):** elimina bordes pesados, fondos degradados, efectos 3D y rejillas ruidosas; cada píxel extra que no codifica datos distrae del hallazgo.
+2. **Título con hallazgo o pregunta clara + subtítulo con unidad, corte y fuente:** en vez de «Gráfica 1», escribe «Población por municipio — Aguascalientes (personas, Censo INEGI 2020)».
+3. **Nunca codifiques información solo con color:** alrededor del 8 % de los hombres tiene algún grado de daltonismo; acompaña siempre con etiquetas directas, ordenamiento claro y buen contraste (≥ 4.5:1 texto, ≥ 3:1 elementos gráficos).
+4. **Jerarquía en tres niveles:** arriba el resumen clave (KPI o cifra total), en el centro la comparación principal (barras o serie temporal) y al final el detalle filtrable (tabla exacta).
+
+### Errores comunes al diseñar tableros
+
+- **Usar gráfica de líneas para categorías sin orden temporal:** unir «Aguascalientes», «Asientos» y «Calvillo» con una línea sugiere falsamente que existe una evolución continua entre un municipio y el siguiente.
+- **Saturar con 12 gráficas en una sola pantalla:** si todo grita «importante», nada se entiende. Un tablero efectivo responde 1 a 3 preguntas relacionadas y manda el detalle a filtros o tablas.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: corregir una gráfica mal elegida y redactar una conclusión completa
+
+Un borrador muestra los 11 municipios en una gráfica de pastel en 3D con título «Datos de Aguascalientes» y sin año ni fuente.
+
+1. **Diagnosticamos los defectos:**
+   - Pastel 3D distorsiona áreas por perspectiva y dificulta comparar 11 categorías.
+   - El título no dice qué indicador mide ni en qué año.
+   - Falta la fuente oficial y los valores exactos para lectores de teclado/pantalla.
+2. **Rediseñamos la vista:** barras horizontales ordenadas de mayor a menor, eje desde cero, etiquetas con cifra exacta y subtítulo «Personas por municipio · Censo de Población y Vivienda 2020 (INEGI)».
+3. **Redactamos la conclusión completa (qué + dónde + cuándo + límite):**
+   *«En el Censo 2020 (INEGI), el municipio de Aguascalientes concentró 948,990 de los 1,425,607 habitantes del estado (66.57 %). Para planear horarios de atención actuales se requiere complementar este corte con demanda reciente.»*
+
+### Ejemplo 2: elegir la gráfica adecuada para cuatro preguntas de negocio
+
+1. *¿Qué categoría vendió más este mes (6 categorías)?* → **Barras horizontales ordenadas** desde cero.
+2. *¿Cómo evolucionaron las ventas mensuales durante los últimos 24 meses?* → **Gráfica de líneas** con fechas equidistantes en el eje horizontal.
+3. *¿Existe relación entre precio de envío y porcentaje de carritos abandonados en 40 ciudades?* → **Diagrama de dispersión (*scatter plot*)** con unidades en ambos ejes.
+4. *¿Cuántos clientes exactos tuvo la sucursal norte ayer?* → **Tarjeta KPI o tabla** con el número exacto y la fecha del corte.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elige la visualización correcta para tres preguntas"
+  pista="Asocia: comparar categorías → barras; cambio en el tiempo → líneas; relación entre dos variables numéricas → dispersión."
+  solucion="a) Gráfica de líneas (evolución temporal de 12 meses). b) Gráfica de barras horizontales ordenadas desde cero (comparación de 8 categorías). c) Diagrama de dispersión (relación entre dos variables numéricas: minutos de estudio y puntaje)."
+>
+  Indica qué tipo de gráfica elegirías para cada caso y por qué: a) Evolución mensual de visitas durante 12 meses. b) Comparar el número de alumnos en 8 carreras distintas. c) Explorar si hay relación entre minutos estudiados y calificación obtenida en 50 estudiantes.
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detecta qué falta en una conclusión ejecutiva"
+  pista="Verifica los cuatro elementos de una conclusión rigurosa: qué medida (y unidad), dónde/grupo, cuándo (corte) y qué límite tiene."
+  solucion="A «Aguascalientes tiene casi un millón y va subiendo mucho» le faltan: 1) la cifra y unidad exacta (948,990 personas), 2) aclarar si habla del estado o del municipio, 3) el periodo y fuente (Censo 2020, INEGI), y 4) eliminar «va subiendo mucho» porque un solo corte de 2020 no demuestra tendencia."
+>
+  Critica esta frase de un reporte: *«Aguascalientes tiene casi un millón y va subiendo mucho»*. Enumera qué datos obligatorios faltan y qué afirmación no tiene respaldo en un solo corte censal.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué evitar la gráfica de pastel para 11 municipios?"
+  pista="Piensa en percepción de ángulos frente a longitudes, uso de color y legibilidad en móvil (320 px)."
+  solucion="1) El ojo humano compara longitudes sobre un eje común mucho mejor que ángulos o áreas de 11 rebanadas. 2) Con 11 categorías necesitas 11 colores difíciles de distinguir (especialmente con daltonismo o en escala de grises). 3) En móvil de 320 px las etiquetas de 11 rebanadas se amontonan y se vuelven ilegibles, mientras las barras horizontales con texto alineado se leen limpio."
+>
+  Un compañero insiste en cambiar las barras del tablero FO19 por una gráfica de pastel de 11 rebanadas. Dale **3 argumentos técnicos** (percepción visual, accesibilidad y diseño móvil) para conservar las barras ordenadas.
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Auditoría rápida de accesibilidad en un tablero interactivo"
+  pista="Revisa teclado (Tab y flechas), dependencia del color, etiquetas visibles y región de estado (aria-live / role='status')."
+  solucion="Lista de 4 verificaciones: 1) Operar todos los filtros (Indicador, Municipio) solo con Tab y flechas sin ratón. 2) Confirmar que al cambiar un filtro se anuncia o actualiza un resumen textual (role='status') legible sin ver las barras. 3) Probar en escala de grises y modo oscuro que los valores y etiquetas siguen con contraste AA. 4) Comprobar a 320 px que no hay desbordamiento horizontal."
+>
+  Propón una lista de **4 pruebas concretas** para verificar que un tablero de BI es accesible para usuarios de teclado, personas con daltonismo y lectores en pantallas de 320 px.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** auditar con el teclado el tablero `<TableroFo19>` de esta misma página y redactar una ficha ejecutiva completa.
+
+1. Coloca el foco antes de `<TableroFo19>` y navega **exclusivamente con `Tab` y flechas** (`ArrowDown`/`ArrowUp`/`End`/`Home`) para cambiar a **Habitantes por vivienda** y luego filtrar **Aguascalientes**.
+2. Comprueba que la barra de **Aguascalientes** conserva la escala relativa al máximo del conjunto y que el texto de estado muestra la cifra exacta sin necesidad de pasar el ratón.
+3. Escribe en tus Apuntes una conclusión de 2 líneas que incluya **qué**, **dónde**, **cuándo**, **fuente** y **límite** para el indicador **Viviendas habitadas**.
+
+**Cómo comprobar tu resultado:** debes haber completado el recorrido sin tocar el ratón, verificando que el valor textual coincide con la barra visible y que tu conclusión contiene los cinco elementos requeridos.
+
 Para la entrega del proyecto adjunta el modelo estrella, la receta ETL y una nota sobre confidencialidad y límites del corte. Prueba la lectura con teclado y revisa que las conclusiones sobrevivan a una impresión sin color.
 
 ## Video de apoyo
@@ -70,6 +159,26 @@ Para la entrega del proyecto adjunta el modelo estrella, la receta ETL y una not
 <Pregunta opciones={["Usar varios tonos del mismo color","Mostrar los valores solo al pasar el puntero","Mostrar etiquetas y valores y usar controles operables con teclado"]} correcta={2}
           explicacion={["El color solo no permite recuperar el valor.","Deja fuera a quien usa teclado o no puede apuntar.","Proporciona la información y permite usar los filtros sin puntero."]}>
   ¿Qué hace accesibles las barras del tablero?
+</Pregunta>
+
+<Pregunta opciones={["Porque una línea implica continuidad u orden secuencial inexistente entre nombres de municipios","Porque las gráficas de líneas no pueden mostrar números mayores a 100","Porque los navegadores no soportan líneas en SVG"]} correcta={0}
+          explicacion={["Correcto: las gráficas de líneas son para series ordenadas (como fechas), no para categorías nominales como municipios.","Las líneas pueden mostrar cualquier escala numérica.","SVG dibuja líneas sin ningún problema."]}>
+  ¿Por qué es un error usar una gráfica de líneas para comparar la población de los 11 municipios de Aguascalientes en 2020?
+</Pregunta>
+
+<Pregunta opciones={["Longitudes alineadas desde una misma base en cero (barras)","Ángulos de rebanadas en un pastel 3D","Áreas de círculos sin etiquetas"]} correcta={0}
+          explicacion={["Correcto: el sistema visual humano juzga longitudes con base común con mucha mayor precisión que ángulos o áreas.","El 3D y los ángulos distorsionan la percepción de proporciones.","Las áreas sin etiquetas inducen errores grandes al estimar razones."]}>
+  ¿Qué codificación visual permite al lector comparar magnitudes con mayor precisión?
+</Pregunta>
+
+<Pregunta opciones={["Unidad, territorio o grupo, periodo/corte, fuente oficial y filtro activo","Solo el número redondeado en negritas","Únicamente el nombre del software usado para graficar"]} correcta={0}
+          explicacion={["Correcto: sin esos cinco datos de contexto, el lector no sabe a qué corresponde la cifra ni si es comparable con otro reporte.","Un número aislado sin unidad ni fecha se malinterpreta fácilmente.","El software usado no aporta contexto analítico al dato."]}>
+  ¿Qué elementos de contexto deben acompañar siempre a una cifra o gráfica en un tablero profesional?
+</Pregunta>
+
+<Pregunta opciones={["Que el usuario pueda operar todos los filtros solo con teclado y leer el valor exacto en texto sin depender de distinguir colores ni usar hover","Que el tablero tenga animaciones rápidas en cada barra","Que solo funcione en monitores de 27 pulgadas"]} correcta={0}
+          explicacion={["Correcto: accesibilidad exige independencia del ratón, del color único y soporte para lectores de pantalla y móviles.","Las animaciones excesivas pueden molestar y deben respetar reducir movimiento.","Un tablero accesible debe funcionar desde pantallas de 320 px."]}>
+  ¿Qué criterio confirma que una visualización web cumple con accesibilidad básica para análisis de datos?
 </Pregunta>
 
 ## Tarjetas de repaso

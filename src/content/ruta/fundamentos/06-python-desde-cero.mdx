@@ -2,7 +2,7 @@
 titulo: "Python desde cero: tipos, colecciones, funciones y archivos"
 ruta: fundamentos
 orden: 6
-duracion_min: 30
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -72,6 +72,150 @@ print(cargado["materia"])
   Nunca uses una lista o diccionario mutable como valor por defecto de un parámetro (`def agregar(item, lista=[]):`). En Python ese valor por defecto se crea **una sola vez** al definir la función y se comparte entre todas las llamadas. Usa `lista: list[str] | None = None` y crea la lista dentro.
 </Cuidado>
 
+## Referencias, mutabilidad y copias en Python
+
+En la lección 5 escribiste funciones matemáticas cortas en Python; ahora profundizas en cómo maneja Python los objetos en memoria para evitar efectos secundarios ocultos.
+
+En Python, una variable no es una "caja" que copia datos, sino una **etiqueta (referencia)** apuntando a un objeto en memoria. Por eso ocurre una diferencia crucial entre tipos **inmutables** (`int`, `float`, `str`, `tuple`) y **mutables** (`list`, `dict`, `set`):
+- Si haces `b = a` cuando `a = [1, 2]` y luego ejecutas `b.append(3)`, **también cambia `a`**, porque ambas etiquetas apuntan exactamente a la misma lista en memoria.
+- Para crear una copia independiente superficial usa `b = a.copy()` (o `list(a)`). Si la lista contiene listas o diccionarios anidados, necesitas `copy.deepcopy(a)`.
+
+### Entornos virtuales (`venv`) y lectura segura de CSV/JSON
+
+Cuando un proyecto necesita paquetes externos (`pytest`, `pandas`), crea siempre un **entorno virtual aislado** (`python -m venv .venv`) en vez de instalar paquetes en el Python global del sistema. Así evitas choques de versiones entre materias y puedes reproducir dependencias con `requirements.txt`.
+
+Para leer diccionarios sin riesgo de `KeyError`, usa `.get("clave", valor_por_defecto)` en lugar de `d["clave"]` cuando el campo sea opcional.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: corregir el bug de argumento mutable por defecto
+
+Observa la trampa clásica:
+```python
+def registrar_error(msg: str, log: list[str] = []) -> list[str]:
+    log.append(msg)
+    return log
+
+# Llamada 1: ["timeout"]
+# Llamada 2 sin pasar log: ["timeout", "404"]  <-- ¡conservó el dato anterior!
+```
+
+Versión segura creando una lista nueva en cada llamada cuando no se pasa `log`:
+```python
+def registrar_error(msg: str, log: list[str] | None = None) -> list[str]:
+    destino = [] if log is None else log
+    destino.append(msg)
+    return destino
+```
+
+### Ejemplo 2: agrupar ventas por categoría desde JSON usando biblioteca estándar
+
+Tienes una lista de diccionarios `ventas = [{"cat": "libro", "monto": 120}, {"cat": "cafe", "monto": 45}, {"cat": "libro", "monto": 80}]` y quieres el total por categoría:
+
+```python
+from collections import defaultdict
+
+totales: dict[str, int] = defaultdict(int)
+for v in ventas:
+    totales[v["cat"]] += v["monto"]
+
+# Resultado: {"libro": 200, "cafe": 45}
+```
+
+Usar `defaultdict(int)` (o `totales[cat] = totales.get(cat, 0) + monto`) evita el `if cat not in totales:` repetitivo y corre en tiempo lineal `O(n)`.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Predice el efecto de aliasing en listas"
+  pista="Recuerda que b = a NO crea una lista nueva; ambas variables apuntan al mismo objeto en memoria."
+>
+  ¿Qué imprime el siguiente código y cómo lo cambias para que `original` permanezca intacta?
+  ```python
+  original = [10, 20, 30]
+  copia = original
+  copia.append(40)
+  print(original)
+  ```
+  <div slot="solucion">
+
+- Imprime `[10, 20, 30, 40]` porque `copia` y `original` referencian la misma lista.
+- Para mantener `original` intacta usa `copia = original.copy()` (o `list(original)`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elige la colección adecuada para cuatro tareas"
+  pista="Piensa en mutabilidad, unicidad, búsqueda rápida por clave y orden."
+>
+  Elige `list`, `tuple`, `dict` o `set` para cada caso: a) Coordenadas fijas `(lat, lon)` usadas como clave de diccionario. b) Registro de temperaturas ordenadas por hora que puede crecer. c) Catálogo para buscar el precio de un producto por su SKU en `O(1)`. d) Lista de correos únicos sin duplicados para verificar membresía rápida.
+  <div slot="solucion">
+
+- a) `tuple` (inmutable y hashable, válida como clave de `dict`).
+- b) `list` (ordenada y mutable).
+- c) `dict` (asociación clave → valor en `O(1)` promedio).
+- d) `set` (sin duplicados y pertenencia `x in s` en `O(1)` promedio).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Reescribe un bucle en una comprensión legible"
+  pista="Estructura: [expresion for elemento in secuencia if condicion]."
+>
+  Reescribe este bucle en una sola comprensión de lista que limpie espacios, pase a minúsculas y descarte cadenas vacías:
+  ```python
+  limpios = []
+  for s in entradas:
+      t = s.strip().lower()
+      if t:
+          limpios.append(t)
+  ```
+  <div slot="solucion">
+
+```python
+limpios = [t for s in entradas if (t := s.strip().lower())]
+# O en dos pasos igual de claros:
+limpios = [s.strip().lower() for s in entradas if s.strip()]
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Lee un archivo CSV con acentos y suma por categoría sin librerías externas"
+  pista="Usa csv.DictReader dentro de with open(..., encoding='utf-8', newline='') y acumula con un diccionario."
+>
+  Escribe una función `sumar_csv(ruta: Path) -> dict[str, float]` usando solo la biblioteca estándar (`csv`, `pathlib`) que lea un CSV con columnas `categoria,monto` y devuelva el total por categoría.
+  <div slot="solucion">
+
+```python
+import csv
+from pathlib import Path
+
+def sumar_csv(ruta: Path) -> dict[str, float]:
+    totales: dict[str, float] = {}
+    with ruta.open(encoding="utf-8", newline="") as f:
+        for fila in csv.DictReader(f):
+            cat = fila["categoria"]
+            totales[cat] = totales.get(cat, 0.0) + float(fila["monto"])
+    return totales
+```
+
+</div>
+</Ejercicio>
+
+## Videos de apoyo
+
+<Video youtube="x7X9w_GIm1s" inicio="0:00" fin="2:25" titulo="Python in 100 Seconds" canal="Fireship (inglés)" />
+
+<Video youtube="kqtD5dpn9C8" inicio="0:00" fin="15:00" titulo="Python for Beginners - Learn Coding with Python in 1 Hour" canal="Programming with Mosh (inglés)" />
+
 ## Ejercicio práctico en Python
 
 Guarda este script como `contador_palabras.py` y ejecútalo con `python contador_palabras.py` (o `python3 contador_palabras.py`):
@@ -137,6 +281,70 @@ Modifícalo para leer el texto desde un archivo `.txt` con `Path("entrada.txt").
   ]}
 >
   ¿Por qué es un error clásico escribir `def agregar(x, items=[]):` en Python?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ambas variables apuntan a la misma lista en memoria, así que modificar b modifica también a.',
+    'Python crea automáticamente una copia profunda independiente de a dentro de b.',
+    'El código lanza TypeError porque las listas no pueden asignarse a dos variables.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: la asignación b = a solo crea otra referencia al mismo objeto mutable; usa a.copy() si necesitas independencia.',
+    'Python nunca copia colecciones automáticamente al asignar; requiere .copy() o copy.deepcopy().',
+    'Asignar múltiples referencias a la misma lista es completamente válido en Python.',
+  ]}
+>
+  Si ejecutas `a = [1, 2]`, `b = a` y luego `b.append(3)`, ¿qué sucede con `a`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'd["telefono"] devuelve None automáticamente si la clave no existe.',
+    'd.pop("telefono") consulta el valor sin modificar nunca el diccionario.',
+    'd.get("telefono", "sin dato") devuelve el valor por defecto sin lanzar KeyError.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Acceder con corchetes d["telefono"] lanza KeyError cuando la clave está ausente.',
+    '.pop() elimina la clave del diccionario y además lanza KeyError si no pasas valor por defecto.',
+    'Correcto: .get() ofrece lectura segura con valor de respaldo para claves opcionales.',
+  ]}
+>
+  ¿Cuál expresión lee una clave opcional `"telefono"` de un diccionario `d` sin arriesgar un `KeyError`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque tuple es mutable y permite agregar coordenadas dinámicamente.',
+    'Porque tuple ocupa el doble de memoria que una lista equivalente.',
+    'Porque tuple es inmutable y hashable, mientras list es mutable y no puede usarse como clave.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Las tuplas son inmutables, no mutables.',
+    'De hecho las tuplas suelen ocupar menos memoria que las listas equivalentes.',
+    'Correcto: las claves de dict deben ser inmutables/hashables para que su hash no cambie tras insertarse.',
+  ]}
+>
+  ¿Por qué puedes usar una tupla `(21.88, -102.29)` como clave de un diccionario en Python, pero no una lista `[21.88, -102.29]`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Aislar las dependencias y versiones de paquetes de cada proyecto sin contaminar el Python global.',
+    'Traducir automáticamente código Python a lenguaje ensamblador RISC-V.',
+    'Permitir ejecutar archivos Python sin instalar ningún intérprete en el sistema.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: cada entorno virtual (.venv) mantiene sus propias versiones de librerías evitando conflictos entre proyectos.',
+    'venv no compila a ensamblador; únicamente aísla rutas de paquetes.',
+    'El entorno virtual se apoya en el intérprete de Python ya instalado en la máquina.',
+  ]}
+>
+  ¿Para qué sirve crear un entorno virtual con `python -m venv .venv` en un proyecto?
 </Pregunta>
 
 ## Tarjetas de repaso

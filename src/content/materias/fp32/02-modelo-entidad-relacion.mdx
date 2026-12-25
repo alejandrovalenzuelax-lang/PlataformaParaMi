@@ -2,7 +2,7 @@
 titulo: "Modelo Entidad-Relación y paso a tablas"
 materia: FP32
 orden: 2
-duracion_min: 35
+duracion_min: 60
 nivel: basico
 estado: borrador
 objetivos:
@@ -29,6 +29,121 @@ Las reglas de paso de ER a tablas son mecánicas y exactas:
 Experimenta cambiando escenarios y cardinalidades en el constructor interactivo:
 
 <ConstructorEr client:visible />
+
+## Por qué fallan los diagramas ER apresurados y errores comunes
+
+Dibujar un buen diagrama Entidad-Relación te ahorra semanas de migraciones dolorosas. Casi todos los errores de modelado nacen de asumir una cardinalidad sin preguntarle al negocio: por ejemplo, modelar `Pedido 1:1 Producto` cuando en realidad un pedido incluye muchos productos y un producto aparece en muchos pedidos (**N:M**).
+
+Errores frecuentes al traducir ER a tablas:
+
+- **Colocar la llave foránea en el lado `1` de una relación `1:N`:** si pones `pedido_id` dentro de `clientes`, cada cliente solo podría hacer un pedido en toda su vida.
+- **Olvidar atributos de la propia relación en una `N:M`:** en `pedidos ↔ productos`, la `cantidad` y el `precio_unitario` no pertenecen ni a `pedidos` ni a `productos`, sino a la tabla puente `pedido_detalle`.
+- **No distinguir relaciones opcionales (`0..1`) de obligatorias (`1..1`):** una relación opcional se traduce en una llave foránea que admite `NULL`; una obligatoria lleva `NOT NULL`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Traducir «Clínica Médica» (1:N y N:M con atributos)
+
+Requisitos: un `Paciente` puede tener muchas `Citas` (`1:N`), un `Medico` atiende muchas `Citas` (`1:N`), y en cada `Cita` pueden recetarse muchos `Medicamentos` con dosis específica (`N:M`):
+
+1. `pacientes(id PK, nombre, fecha_nacimiento)`
+2. `medicos(id PK, nombre, especialidad)`
+3. `citas(id PK, paciente_id FK NOT NULL, medico_id FK NOT NULL, fecha_hora)` — ambas FKs caen en el lado `N` (`citas`).
+4. `medicamentos(id PK, nombre)`
+5. `cita_medicamento(cita_id FK, medicamento_id FK, dosis, PRIMARY KEY (cita_id, medicamento_id))` — tabla puente para `N:M` con su atributo propio `dosis`.
+
+### Ejemplo 2: Relación autorreferenciada (`1:N` sobre la misma tabla)
+
+En una empresa, cada `Empleado` tiene a lo sumo un jefe directo (que también es un `Empleado`), y un jefe puede supervisar a muchos empleados:
+
+```sql
+CREATE TABLE empleados (
+  id INTEGER PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  jefe_id INTEGER NULL REFERENCES empleados(id)
+);
+```
+
+La llave foránea `jefe_id` apunta a `empleados(id)` y es `NULL` para la dirección general (que no tiene jefe).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar cardinalidades en una biblioteca"
+  pista="Pregunta en ambos sentidos: ¿cuántos B tiene un A? y ¿cuántos A tiene un B?"
+>
+  Determina la cardinalidad (`1:1`, `1:N` o `N:M`) de cada relación en una biblioteca:
+  a) `Editorial` ↔ `Libro` (cada libro tiene una sola editorial; una editorial publica muchos libros).
+  b) `Libro` ↔ `Autor` (un libro puede tener varios coautores y un autor escribe varios libros).
+  c) `Socio` ↔ `Credencial` (cada socio tiene exactamente una credencial vigente y cada credencial pertenece a un solo socio).
+<div slot="solucion">
+
+- a) **`1:N`** (FK `editorial_id` en `libros`).
+- b) **`N:M`** (tabla puente `libro_autor(libro_id, autor_id)`).
+- c) **`1:1`** (FK `socio_id UNIQUE` en `credenciales`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Ubicar atributos de una relación N:M"
+  pista="Un atributo pertenece a la tabla intermedia si solo tiene sentido para una combinación concreta de ambas entidades."
+>
+  En un sistema escolar con `estudiantes` y `materias` (relación `N:M`), tienes estos atributos: `nombre_estudiante`, `creditos_materia`, `calificacion_final`, `semestre`. Indica en qué tabla (`estudiantes`, `materias` o `inscripciones`) va cada atributo.
+<div slot="solucion">
+
+- `nombre_estudiante` → **`estudiantes`**
+- `creditos_materia` → **`materias`**
+- `calificacion_final` y `semestre` → **`inscripciones`** (dependen de la pareja estudiante + materia).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Convertir un catálogo con categorías jerárquicas"
+  pista="Es una relación 1:N autorreferenciada donde las categorías raíz no tienen padre."
+>
+  En una tienda, una categoría (por ejemplo `Laptops`) pertenece a una categoría padre (`Computadoras`), y una categoría padre puede tener muchas subcategorías. Escribe el `CREATE TABLE categorias` con su llave primaria y su llave foránea autorreferenciada.
+<div slot="solucion">
+
+```sql
+CREATE TABLE categorias (
+  id INTEGER PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  categoria_padre_id INTEGER NULL REFERENCES categorias(id)
+);
+```
+
+Las categorías raíz tienen `categoria_padre_id = NULL`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Permitir múltiples inscripciones históricas en una tabla puente"
+  pista="Si un estudiante recursa una materia en otro semestre, (estudiante_id, materia_id) ya no sería único."
+>
+  Si `inscripciones` usa `PRIMARY KEY (estudiante_id, materia_id)`, ¿qué problema ocurre cuando un estudiante reprueba y vuelve a cursar la misma materia el siguiente semestre? Propón dos formas válidas de corregir la llave primaria.
+<div slot="solucion">
+
+- **Problema:** el segundo registro duplica `(estudiante_id, materia_id)` y el motor lo rechaza por violar la PK.
+- **Soluciones válidas:**
+  1. Ampliar la llave primaria compuesta a **`PRIMARY KEY (estudiante_id, materia_id, semestre)`**.
+  2. Usar una llave subrogada **`id INTEGER PRIMARY KEY`** junto con **`UNIQUE (estudiante_id, materia_id, semestre)`**.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre el interactivo `<ConstructorEr />` de esta lección y prueba escenarios con relaciones `1:1`, `1:N` y `N:M`.
+2. Observa en cada cambio dónde aparece la llave foránea y cuándo se genera automáticamente una tabla intermedia.
+3. En papel o Markdown, dibuja las tablas (`PK` y `FK`) para el servicio de sitios web de negocios locales: `clientes`, `proyectos`, `tecnologias` (`N:M` con `proyectos`) y `pagos` (`1:N` desde `proyectos`).
+4. **Criterio de comprobación:** tu diseño tiene 5 tablas (incluyendo `proyecto_tecnologia`), ninguna columna con listas separadas por comas y todas las FKs del lado `N`.
 
 <Video youtube="ztHopE5Wnpc" inicio="14:00" fin="32:00" titulo="Database Design Course - Learn how to design and plan a database for beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -80,6 +195,70 @@ Experimenta cambiando escenarios y cardinalidades en el constructor interactivo:
   ]}
 >
   ¿Qué restricción asegura en SQL que una relación con llave foránea sea realmente 1:1 y no 1:N?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'En la tabla productos, porque cada producto solo puede comprarse en una cantidad fija.',
+    'En la tabla intermedia pedido_detalle, porque la cantidad depende de la combinación pedido + producto.',
+    'En la tabla pedidos, separando las cantidades de todos los productos mediante comas en un texto.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un mismo producto puede comprarse en cantidad 1 en un pedido y cantidad 5 en otro.',
+    'Correcto: los atributos propios de una relación N:M viven en la tabla intermedia.',
+    'Guardar listas separadas por comas rompe 1FN e impide cálculos SQL limpios.',
+  ]}
+>
+  En una tienda con relación `N:M` entre `pedidos` y `productos`, ¿en qué tabla debe guardarse la columna `cantidad`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Duplicar la tabla empleados en dos tablas distintas: jefes y subordinados, sin llaves foráneas.',
+    'Guardar el nombre completo del jefe en texto libre sin validar si existe en la empresa.',
+    'Agregar una llave foránea autorreferenciada jefe_id NULL REFERENCES empleados(id) en la misma tabla.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Un jefe suele ser también empleado (y puede tener a su vez otro jefe); duplicar tablas fragmenta los datos.',
+    'Texto libre pierde integridad referencial y se rompe si alguien cambia de nombre.',
+    'Correcto: una FK autorreferenciada nullable modela jerarquías de profundidad arbitraria con limpieza.',
+  ]}
+>
+  ¿Cómo se modela correctamente la jerarquía donde un empleado reporta a un jefe que también es empleado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que no existe forma de guardar esa relación en una base de datos relacional estándar.',
+    'Que la llave primaria compuesta (estudiante_id, materia_id) rechazará el segundo intento a menos que incluya semestre o un id propio.',
+    'Que SQL borrará automáticamente la calificación anterior cada vez que el estudiante vuelva a inscribirse.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El modelo relacional maneja perfectamente historiales ajustando la llave primaria.',
+    'Correcto: añadir semestre a la PK compuesta (o usar un id subrogado con UNIQUE por semestre) permite historiales.',
+    'SQL jamás borra filas anteriores silenciosamente por una colisión de PK; rechaza el INSERT.',
+  ]}
+>
+  Si una tabla puente `inscripciones` tiene `PRIMARY KEY (estudiante_id, materia_id)` y un estudiante recursa una materia en otro semestre, ¿qué problema surge?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Se define la llave foránea como NOT NULL para que cada fila exija obligatoriamente un padre.',
+    'Se omite la llave foránea por completo para evitar restricciones del motor SQL.',
+    'Se define la llave foránea admitiendo NULL, permitiendo filas sin entidad asociada sin romper integridad.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'NOT NULL expresa participación obligatoria (1..1), no opcional (0..1).',
+    'Omitir la FK dejaría insertar IDs inexistentes cuando sí haya relación.',
+    'Correcto: una FK nullable garantiza que si hay valor, exista en la tabla padre, y si no hay relación, valga NULL.',
+  ]}
+>
+  ¿Cómo se traduce a SQL una relación opcional (`0..1`) donde una tarea puede existir todavía sin responsable asignado?
 </Pregunta>
 
 ## Tarjetas para repasar

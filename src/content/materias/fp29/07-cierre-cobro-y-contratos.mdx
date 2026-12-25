@@ -2,7 +2,7 @@
 titulo: "Cierre de proyecto, cobro y contratos con clientes"
 materia: FP29
 orden: 7
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -30,6 +30,111 @@ Antes de iniciar cualquier proyecto pagado (incluso tu primer sitio web de etapa
 ## Cierre formal y lecciones aprendidas
 
 Al concluir: entrega manual breve de uso, credenciales bajo cuentas propiedad del cliente (dominio, hosting), firma de aceptación y una nota interna de **lecciones aprendidas** (qué estimaste mal, qué funcionó bien y qué plantilla reutilizarás en el siguiente cliente).
+
+## Tipos de contrato y cómo elegir el adecuado según incertidumbre
+
+No todos los proyectos deben contratarse igual. Elegir mal el tipo de contrato transfiere un riesgo desproporcionado a una de las partes:
+
+- **Precio fijo (*Fixed Price*):** ideal cuando el alcance está muy bien definido y es pequeño (por ejemplo, un sitio informativo de 4 páginas para un negocio local). Requiere acta clara, número acotado de rondas de revisión y cláusula de control de cambios.
+- **Tiempo y materiales (*Time & Materials*):** el cliente paga por horas o días reales con techo presupuestal revisado por Sprint. Ideal cuando el alcance es exploratorio o cambiará sobre la marcha.
+- **Póliza mensual (*Retainer*):** cuota recurrente fija para mantenimiento evolutivo, actualizaciones de seguridad, respaldos y soporte acotado (por ejemplo, hasta `4 horas/mes`).
+
+Errores frecuentes al cerrar proyectos con clientes:
+
+- **Registrar el dominio y el hosting del cliente con tu propia tarjeta y correo personal:** si dejan de trabajar juntos en dos años, se convierte en un problema legal y operativo; siempre crea las cuentas a nombre del cliente y pide acceso de colaborador.
+- **Entregar el 100 % del repositorio y publicar antes de recibir el último hito de pago:** muestra la versión final funcionando en un entorno de vista previa (*staging*); al liquidarse el saldo final, publicas en el dominio definitivo y entregas el repositorio.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Calcular calendario de cobros por hitos (`40 / 30 / 30`)
+
+Un proyecto para «Panadería Ejemplo A» se cotiza en **`$15 000` MXN** más una póliza opcional de mantenimiento de `$1 200/mes`:
+
+1. **Hito 1 — Firma y arranque (`40 %`):** `15 000 × 0.40 = $6 000` MXN (requisito para iniciar diseño y código).
+2. **Hito 2 — Prototipo y sitio en vista previa aprobado (`30 %`):** `15 000 × 0.30 = $4 500` MXN.
+3. **Hito 3 — Entrega final y pase a producción (`30 %`):** `15 000 × 0.30 = $4 500` MXN (se liquida antes de transferir código/DNS definitivo).
+4. **Post-cierre:** `30 días` de garantía únicamente para defectos del alcance original; a partir del día 31 o para cambios nuevos entra la póliza opcional o cotización aparte.
+
+### Ejemplo 2: Lista de verificación de cierre formal (*Handover Checklist*)
+
+1. Confirmación escrita (correo o acta) de que todos los entregables del acta inicial fueron aceptados.
+2. Transferencia de accesos bajo cuentas del cliente (dominio, hosting, repositorio) y rotación de contraseñas temporales.
+3. Entrega de guía breve de 1 página (cómo editar textos, cómo respaldar y qué cubre la garantía de 30 días).
+4. Retrospectiva personal: comparar horas estimadas (`40 h`) contra horas reales (`48 h`, desviación `+20 %`) para calibrar tu siguiente cotización.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular montos exactos de un esquema 50 / 30 / 20"
+  pista="Multiplica el total del proyecto por 0.50, 0.30 y 0.20, y verifica que los tres pagos sumen el 100 %."
+>
+  Cotizas un sitio web en **`$18 000` MXN** con esquema `50 %` anticipo, `30 %` al aprobar vista previa y `20 %` contra entrega final. Calcula el monto de cada pago.
+<div slot="solucion">
+
+- **Hito 1 (`50 %`):** `18 000 × 0.50 = $9 000` MXN.
+- **Hito 2 (`30 %`):** `18 000 × 0.30 = $5 400` MXN.
+- **Hito 3 (`20 %`):** `18 000 × 0.20 = $3 600` MXN.
+- **Comprobación:** `9 000 + 5 400 + 3 600 = $18 000` MXN.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir tipo de contrato según claridad del alcance"
+  pista="Alcance cerrado y pequeño = Precio fijo; alcance exploratorio = Tiempo y materiales; soporte continuo = Póliza mensual."
+>
+  Elige el modelo contractual más sano (`Precio fijo`, `Tiempo y materiales` o `Póliza mensual`) para:
+  a) Sitio informativo de 3 páginas con diseño y textos ya definidos.
+  b) Actualizaciones mensuales de seguridad, cambios menores de precios y revisión de respaldos tras el lanzamiento.
+  c) Prototipo de producto innovador donde el cliente definirá nuevas funciones cada dos semanas tras probar con usuarios.
+<div slot="solucion">
+
+- a) **Precio fijo** (con acta de alcance, 2 rondas de revisión y cobro por hitos).
+- b) **Póliza mensual (*retainer*)** con límite claro de horas/cambios incluidos.
+- c) **Tiempo y materiales** con límite presupuestal acordado por Sprint.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Clasificar solicitudes tras el cierre: ¿garantía o mantenimiento evolutivo?"
+  pista="Garantía = algo del alcance original dejó de funcionar como se acordó; Evolutivo = función o diseño nuevo."
+>
+  Diez días después de entregar un sitio (con garantía de 30 días), el cliente envía dos mensajes:
+  1. «El formulario de contacto da error 500 en Safari móvil».
+  2. «Queremos agregar un catálogo descargable en PDF y cambiar los colores a verde».
+  Indica cuál entra en garantía y cuál se cotiza aparte.
+<div slot="solucion">
+
+1. **Entra en garantía (sin costo extra):** el formulario de contacto era parte del alcance original y presenta un defecto real.
+2. **Mantenimiento evolutivo (se cotiza aparte):** agregar un catálogo PDF y rediseñar la paleta son cambios nuevos fuera del alcance entregado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Calibrar estimaciones con el análisis de desviación al cierre"
+  pista="Desviación % = ((Reales - Estimadas) / Estimadas) × 100."
+>
+  En tu cierre registras que estimaste `40 horas` para el proyecto, pero en realidad dedicaste `50 horas`. Calcula el porcentaje de desviación y tu tarifa real efectiva si cobraste `$15 000` MXN fijos (comparada con tu tarifa objetivo de `$375/h`).
+<div slot="solucion">
+
+- **Desviación de esfuerzo:** `((50 - 40) / 40) × 100 = +25 %` más horas de las estimadas.
+- **Tarifa efectiva real:** `15 000 / 50 = $300/hora` (frente a los `$375/hora` planeados: perdiste `$75/h`).
+- **Lección aprendida:** ajustar la base de analogía y asegurar la reserva de contingencia del 20 % en tu siguiente proyecto.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Redacta una plantilla reusable de **Acta de cierre y entrega** (máximo 1 página en Markdown) que puedas usar con tu primer cliente real de la etapa 1 de la ruta fullstack.
+2. Incluye las 5 secciones esenciales: resumen de entregables aceptados, inventario de cuentas a nombre del cliente, alcance de garantía (30 días), opciones de mantenimiento mensual y tabla de horas estimadas vs. reales.
+3. **Criterio de comprobación:** tu plantilla cubre explícitamente propiedad de dominio/hosting, pagos por hitos y frontera entre garantía y nuevas funciones.
 
 <Video youtube="9TycLR0TqFA" inicio="4:00" fin="7:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
 
@@ -81,6 +186,70 @@ Al concluir: entrega manual breve de uso, credenciales bajo cuentas propiedad de
   ]}
 >
   ¿Qué aporta el ejercicio de lecciones aprendidas al cerrar un proyecto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Precio fijo cerrado sin cláusula de cambios, asumiendo todo el riesgo de requisitos desconocidos.',
+    'Tiempo y materiales con revisiones por Sprint y techo presupuestal acordado, porque el alcance irá evolucionando.',
+    'Un acuerdo verbal sin fechas ni montos hasta que el producto alcance mil usuarios.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Un precio fijo rígido con alcance exploratorio genera conflictos constantes o pérdidas severas.',
+    'Correcto: Tiempo y materiales protege la transparencia cuando el producto se descubre iterativamente.',
+    'Trabajar sin contrato escrito ni montos acordados es la causa número uno de disputas.',
+  ]}
+>
+  Un cliente quiere construir un prototipo exploratorio cuyas funciones irán cambiando cada dos semanas según las pruebas con usuarios. ¿Qué modelo contractual encaja mejor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Registrar el dominio y el hosting con tu tarjeta personal para que el cliente no tenga que crear cuentas.',
+    'Compartir la contraseña de tu cuenta principal de Cloudflare con todos tus clientes.',
+    'Crear las cuentas de dominio y hosting a nombre del cliente y trabajar mediante un acceso de colaborador.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Registrar activos del cliente a tu nombre crea dependencias legales y problemas si termina la relación comercial.',
+    'Compartir tu cuenta personal viola la seguridad y mezcla clientes distintos.',
+    'Correcto: el cliente conserva la propiedad legítima de sus activos y tú puedes administrar con mínimo privilegio.',
+  ]}
+>
+  ¿Cuál es la práctica profesional correcta respecto a la propiedad del dominio y hosting al trabajar para un negocio local?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Mostrar el sitio completo en un entorno de vista previa (staging) y publicar/transferir el código al liquidarse el saldo final.',
+    'Transferir el repositorio, el dominio y publicar en producción antes de cobrar el último hito de pago.',
+    'Bloquear el sitio con una pantalla de error sin aviso previo en cuanto pasan veinticuatro horas.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el cliente verifica el resultado real en staging y el desarrollador protege el cobro final de forma transparente.',
+    'Entregar todo antes de cobrar el saldo deja al desarrollador sin respaldo si el cliente retrasa el pago.',
+    'Insertar bloqueos sorpresivos daña la reputación y puede acarrear problemas legales.',
+  ]}
+>
+  ¿Cómo conviene manejar la entrega final frente al último hito de pago (`20–30 %`) en un proyecto web?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Desviación de +10 % y tarifa efectiva de \$375 por hora.',
+    'Desviación de -20 % y tarifa efectiva de \$450 por hora.',
+    'Desviación de +25 % en horas y tarifa efectiva real de \$300 por hora frente a los \$375 planeados.',
+  ]}
+  correcta={2}
+  explicacion={[
+    '50 horas frente a 40 horas son 10 horas extra, que equivalen a 10/40 = +25 %, no +10 %.',
+    'Trabajar más horas de las estimadas aumenta el esfuerzo (+25 %) y reduce la tarifa efectiva por hora.',
+    'Correcto: 15 000 / 50 = \$300/h, un dato clave de lecciones aprendidas para mejorar futuras cotizaciones.',
+  ]}
+>
+  Cobraste `$15 000` fijos estimando `40 horas` (`$375/h`), pero al cerrar el proyecto registraste `50 horas` reales. ¿Cuál fue tu desviación y tu tarifa efectiva real?
 </Pregunta>
 
 ## Tarjetas para repasar

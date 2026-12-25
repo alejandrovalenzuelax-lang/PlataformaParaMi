@@ -2,11 +2,11 @@
 titulo: "Asincronía, APIs REST, JSON y CORS"
 materia: FP26
 orden: 8
-duracion_min: 25
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
-  - Coordinar múltiples peticiones asíncronas con Promise.all y cancelar esperas largas con AbortController.
+  - Coordinar múltiples peticiones asíncronas con Promise.all y Promise.allSettled, y cancelar esperas largas con AbortController.
   - Consumir una API REST en formato JSON manejando estados de carga, vacío y error en la interfaz.
   - Explicar qué es CORS, por qué el navegador lo aplica y qué encabezado del servidor permite el acceso.
 fuentes:
@@ -45,6 +45,12 @@ try {
 }
 ```
 
+### `Promise.all` frente a `Promise.allSettled` y condiciones de carrera
+
+- **`Promise.all([p1, p2])`**: falla en cuanto **una sola** promesa se rechaza. Úsalo cuando necesitas ambos resultados obligatoriamente para pintar la vista.
+- **`Promise.allSettled([p1, p2])`**: espera a que terminen todas y devuelve para cada una `{ status: 'fulfilled', value }` o `{ status: 'rejected', reason }`. Úsalo en paneles independientes (por ejemplo, si falla el widget de clima, igual muestras el tipo de cambio).
+- **Condición de carrera (*race condition*) en buscadores:** si el usuario escribe `"ja"` (petición 1 tarda 600 ms) y enseguida `"java"` (petición 2 tarda 150 ms), sin cancelación la respuesta vieja de `"ja"` llega **después** y sobrescribe los resultados de `"java"`. Guardar el `AbortController` de la petición anterior y llamar `anterior.abort()` al iniciar la nueva resuelve este bug de raíz.
+
 ## Convenciones de una API REST con JSON
 
 Una API **REST** modela recursos mediante URLs claras (sustantivos en plural) y usa los métodos HTTP para la acción:
@@ -66,6 +72,22 @@ Por seguridad, el navegador aplica la **Política del Mismo Origen (*Same-Origin
 
 **CORS (*Cross-Origin Resource Sharing*)** es el mecanismo mediante el cual un servidor autoriza explícitamente a otros orígenes enviando el encabezado `Access-Control-Allow-Origin` en su respuesta. Cuando una petición modifica datos o lleva encabezados personalizados, el navegador envía primero una petición `OPTIONS` (*preflight*) para preguntar si está permitida.
 
+### Qué define un «origen» en la web
+
+Dos URLs tienen el **mismo origen** solo si coinciden los **tres** componentes: **esquema**, **host** y **puerto**.
+- `https://ejemplo.test/a` y `https://ejemplo.test/b` → **mismo origen** (solo cambia la ruta).
+- `http://ejemplo.test` y `https://ejemplo.test` → **origen distinto** (cambia el esquema).
+- `https://ejemplo.test` y `https://api.ejemplo.test` → **origen distinto** (cambia el subdominio).
+- `http://localhost:4321` y `http://localhost:3000` → **origen distinto** (cambia el puerto).
+
+Por eso en desarrollo local, cuando tu frontend corre en `:4321` y tu backend en `:3000`, el navegador exige encabezados CORS del backend aunque ambos vivan en `localhost`.
+
+### Errores comunes con asincronía y CORS
+
+1. **Poner `await` dentro de un bucle `for` para peticiones independientes:** 5 peticiones de `200 ms` en serie tardan `1 000 ms`; en paralelo con `Promise.all` tardan ~`200 ms`.
+2. **Olvidar `clearTimeout(temporizador)` en el bloque `finally`:** deja temporizadores vivos innecesarios tras una respuesta rápida.
+3. **Confundir `Access-Control-Allow-Origin: *` con peticiones con cookies (`credentials: 'include'`):** por especificación, cuando envías credenciales o cookies entre orígenes, el servidor **no puede** responder `*`; debe especificar el origen exacto (ej. `https://mi-app.pages.dev`) junto con `Access-Control-Allow-Credentials: true`.
+
 <Clave>
   CORS se configura en el **servidor** (con `Access-Control-Allow-Origin`), nunca en el navegador del cliente. Si una API pública no envía encabezados CORS, la forma correcta es consultarla desde tu propio backend o en tiempo de compilación (como hace el recolector de noticias en GitHub Actions).
 </Clave>
@@ -73,6 +95,117 @@ Por seguridad, el navegador aplica la **Política del Mismo Origen (*Same-Origin
 <Cuidado>
   Toda pantalla que consume una API debe diseñar cuatro estados: **cargando**, **éxito con datos**, **éxito vacío** (0 resultados) y **error con opción de reintentar**.
 </Cuidado>
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1 (básico): comparar tiempo en serie frente a paralelo con `Promise.all`
+
+Supón tres consultas independientes:
+- `/api/perfil`: `220 ms`
+- `/api/cursos`: `340 ms`
+- `/api/avisos`: `180 ms`
+
+1. **En serie** (tres `await` seguidos): `220 + 340 + 180 =` **`740 ms`** de espera total.
+2. **En paralelo** (`Promise.all`): todas salen juntas y el total lo marca la más lenta: `max(220, 340, 180) =` **`340 ms`** (**54.1 %** más rápido).
+
+### Ejemplo 2 (intermedio): buscador sin condiciones de carrera usando `AbortController`
+
+```js
+export function crearBuscadorSeguro(fetcher = fetch) {
+  let controladorActual = null;
+
+  return async function buscar(consulta) {
+    controladorActual?.abort();
+    controladorActual = new AbortController();
+    const { signal } = controladorActual;
+
+    const url = `/api/productos?q=${encodeURIComponent(consulta.trim())}`;
+    const res = await fetcher(url, { signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  };
+}
+```
+
+**Qué sucede paso a paso cuando el usuario teclea rápido:**
+1. Escribe `"ca"` → lanza petición 1 con `controlador 1`.
+2. 80 ms después escribe `"cafe"` → `controlador 1.abort()` cancela la petición 1 antes de que regrese y lanza petición 2 con `controlador 2`.
+3. En la interfaz, si `error.name === 'AbortError'`, simplemente se ignora porque fue una cancelación intencional y no un fallo de red.
+4. `encodeURIComponent` escapa espacios, acentos y símbolos como `&` para no romper la URL.
+
+## Ejercicios graduados
+
+<Ejercicio nivel="basico" titulo="Determina si dos URLs comparten el mismo origen" pista="Compara exactamente esquema, host (incluyendo subdominio) y puerto.">
+  Respecto a `https://tienda-ejemplo.test/catalogo`, indica si cada URL tiene el **mismo origen** o **origen distinto**:
+  - **A.** `https://tienda-ejemplo.test/api/productos`
+  - **B.** `http://tienda-ejemplo.test/api/productos`
+  - **C.** `https://api.tienda-ejemplo.test/productos`
+  - **D.** `https://tienda-ejemplo.test:8443/api/productos`
+  <div slot="solucion">
+    - **A:** **Mismo origen** (mismo esquema `https`, host `tienda-ejemplo.test`, puerto `443`).
+    - **B:** **Origen distinto** (esquema `http` ≠ `https`).
+    - **C:** **Origen distinto** (subdominio `api.tienda-ejemplo.test` ≠ `tienda-ejemplo.test`).
+    - **D:** **Origen distinto** (puerto `8443` ≠ `443`).
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="basico" titulo="Elige entre Promise.all y Promise.allSettled" pista="Pregúntate si el fallo de una fuente secundaria debe impedir que se muestre el resto de la pantalla.">
+  En la página de inicio quieres cargar dos bloques independientes: el catálogo de cursos (obligatorio) y el pronóstico del clima local (opcional). Si el servicio de clima se cae (`503`), ¿qué pasa si usaste `Promise.all` y qué conviene usar en su lugar?
+  <div slot="solucion">
+    Con `Promise.all`, el rechazo del clima hace fallar toda la llamada y pierdes también el resultado del catálogo. Con **`Promise.allSettled`**, recibes ambos estados por separado: muestras el catálogo normalmente y pintas un aviso discreto solo en el bloque del clima.
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Construye un helper fetchJsonConTimeout" pista="Combina AbortController + setTimeout + verificación de res.ok + clearTimeout en finally.">
+  Escribe una función `fetchJsonConTimeout(url, ms = 4000, fetcher = fetch)` que aborte la petición si tarda más de `ms`, verifique `res.ok`, devuelva `res.json()` y limpie el temporizador siempre en `finally`.
+  <div slot="solucion">
+    ```js
+    export async function fetchJsonConTimeout(url, ms = 4000, fetcher = fetch) {
+      const controlador = new AbortController();
+      const id = setTimeout(() => controlador.abort(), ms);
+      try {
+        const res = await fetcher(url, { signal: controlador.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(id);
+      }
+    }
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="intermedio" titulo="Diagnostica un error de CORS con cookies" pista="Revisa la regla de Access-Control-Allow-Origin cuando credentials es 'include'.">
+  Tu frontend en `https://app-ejemplo.pages.dev` llama a `fetch('https://api-ejemplo.test/sesion', { credentials: 'include' })`. El servidor responde `200 OK` con `Access-Control-Allow-Origin: *`, pero el navegador bloquea la lectura de la respuesta. ¿Por qué y qué encabezados exactos debe devolver el servidor?
+  <div slot="solucion">
+    Cuando una petición incluye credenciales (`credentials: 'include'`), la especificación CORS prohíbe el comodín `*`. El servidor debe responder con el origen explícito y autorizar credenciales:
+    ```http
+    Access-Control-Allow-Origin: https://app-ejemplo.pages.dev
+    Access-Control-Allow-Credentials: true
+    Vary: Origin
+    ```
+  </div>
+</Ejercicio>
+
+<Ejercicio nivel="reto" titulo="Calcula la latencia real con preflight OPTIONS" pista="Un POST con Content-Type: application/json hacia otro origen dispara primero un OPTIONS y luego el POST.">
+  Una app web en `https://cliente-ejemplo.test` envía un `POST` con `Content-Type: application/json` a `https://api-ejemplo.test/pedidos`. Si la red tiene un tiempo de ida y vuelta de `150 ms` y el servidor no envía `Access-Control-Max-Age`:
+  1. ¿Cuántas peticiones HTTP reales hace el navegador por cada `POST` y cuánto tarda en red antes de recibir los datos?
+  2. ¿Qué encabezado del servidor permite cachear la respuesta del *preflight* para evitar el salto extra en peticiones repetidas?
+  <div slot="solucion">
+    1. Hace **2 peticiones** (`OPTIONS` *preflight* + `POST` real): `2 × 150 ms =` **`300 ms`** de ida y vuelta de red (más el tiempo de cómputo del servidor).
+    2. Enviar **`Access-Control-Max-Age: 600`** (en segundos) en la respuesta al `OPTIONS` permite al navegador recordar el permiso durante 10 minutos y saltarse el `OPTIONS` en los `POST` siguientes.
+  </div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos): cliente de datos con los cuatro estados y cancelación
+
+1. Crea un archivo `cliente-api.mjs` y pruébalo con Node (o en tu navegador contra un JSON local servido por `npm run dev`).
+2. Implementa `fetchJsonConTimeout` y `crearBuscadorSeguro` del ejemplo 2, probando:
+   - Una respuesta exitosa con datos (`200 OK`, arreglo con elementos).
+   - Una respuesta exitosa vacía (`200 OK`, `[]`).
+   - Un error HTTP (`404` o `500`) verificado con `res.ok`.
+   - Una cancelación simulada donde la petición 1 tarda `300 ms` y la petición 2 sale a los `50 ms` cancelando la 1 (`AbortError`).
+3. **Cómo comprobar que lo lograste:** al ejecutar tu script de prueba, las cuatro situaciones producen su estado esperado sin promesas rechazadas sin capturar (`UnhandledPromiseRejection`) y la respuesta final siempre corresponde a la petición más reciente.
 
 ## Videos de apoyo
 
@@ -130,6 +263,54 @@ Por seguridad, el navegador aplica la **Política del Mismo Origen (*Same-Origin
   ¿Qué API estándar del navegador permite establecer un tiempo límite (*timeout*) y cancelar una petición `fetch` en curso?
 </Pregunta>
 
+<Pregunta
+  opciones={[
+    'Son el mismo origen porque ambos usan localhost.',
+    'Son orígenes distintos porque cambia el puerto (4321 frente a 3000), así que el navegador aplica CORS.',
+    'CORS nunca aplica en localhost.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El origen incluye esquema, host y puerto; si cambia cualquiera de los tres, el origen es distinto.',
+    'Correcto: en desarrollo local con frontend y backend en puertos diferentes, el backend debe enviar los encabezados CORS adecuados.',
+    'El navegador aplica la política del mismo origen también en localhost.',
+  ]}
+>
+  Tu frontend corre en `http://localhost:4321` y tu API local corre en `http://localhost:3000`. ¿Comparten el mismo origen para el navegador?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Promise.all, porque ignora automáticamente las promesas que fallan',
+    'Promise.allSettled, porque devuelve el resultado individual de cada promesa aunque una falle',
+    'Promise.race, porque devuelve todas las promesas ordenadas por velocidad',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Promise.all rechaza todo el conjunto en cuanto falla una sola promesa.',
+    'Correcto: Promise.allSettled permite mostrar los bloques que sí cargaron y mostrar aviso solo en el bloque que falló.',
+    'Promise.race devuelve únicamente la primera promesa que se resuelva o rechace.',
+  ]}
+>
+  Cargas tres bloques independientes en una página y quieres mostrar los que sí respondan incluso si uno de los tres endpoints falla con `503`. ¿Qué método de `Promise` eliges?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Dejar Access-Control-Allow-Origin: * y añadir un parámetro en la URL',
+    'Devolver Access-Control-Allow-Origin con el origen exacto y Access-Control-Allow-Credentials: true',
+    'Quitar el encabezado Content-Type de la petición',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El comodín * está prohibido por CORS cuando se envían cookies o credenciales.',
+    'Correcto: el servidor debe nombrar explícitamente el origen autorizado y habilitar Access-Control-Allow-Credentials: true.',
+    'Content-Type no habilita el intercambio de cookies entre orígenes.',
+  ]}
+>
+  Tu petición `fetch` entre orígenes usa `credentials: 'include'` para enviar cookies de sesión. ¿Qué necesita devolver el servidor para que el navegador permita leer la respuesta?
+</Pregunta>
+
 ## Tarjetas de repaso
 
 <Tarjetas
@@ -153,6 +334,16 @@ Por seguridad, el navegador aplica la **Política del Mismo Origen (*Same-Origin
       id: 'fp26-08-4',
       frente: '¿Qué cuatro estados de interfaz debe contemplar cualquier llamada a una API?',
       reverso: 'Cargando, éxito con datos, éxito vacío (sin resultados) y error recuperable.',
+    },
+    {
+      id: 'fp26-08-5',
+      frente: '¿Qué tres elementos definen un origen web?',
+      reverso: 'Esquema (http/https), host (incluyendo subdominio) y puerto. Si cambia cualquiera de los tres, aplica CORS.',
+    },
+    {
+      id: 'fp26-08-6',
+      frente: '¿Cuándo usar Promise.allSettled en lugar de Promise.all?',
+      reverso: 'Cuando varias peticiones independientes pueden fallar por separado y quieres aprovechar las que sí tuvieron éxito sin abortar el resto.',
     },
   ]}
 />

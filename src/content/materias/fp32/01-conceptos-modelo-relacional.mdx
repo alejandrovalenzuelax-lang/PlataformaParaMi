@@ -2,7 +2,7 @@
 titulo: "Conceptos de bases de datos y modelo relacional"
 materia: FP32
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -24,6 +24,117 @@ En el modelo relacional, la información se organiza en **tablas** (relaciones) 
 - **Llave primaria (PK):** columna o combinación mínima de columnas que identifica de forma única a cada fila y **nunca puede ser `NULL`** (integridad de entidad).
 - **Llave candidata:** cualquier columna que podría ser llave primaria (por ejemplo, `curp` o `correo` único).
 - **Llave foránea (FK):** columna que apunta a la llave primaria de otra tabla, asegurando que no existan pedidos huérfanos apuntando a un cliente inexistente (**integridad referencial**).
+
+## Por qué el modelo relacional sigue dominando después de 50 años y errores comunes
+
+E. F. Codd propuso el modelo relacional en 1970 para separar **qué datos guardas** (esquema lógico) de **cómo se almacenan físicamente en disco** (independencia de datos). Al expresar relaciones mediante llaves y restricciones, el propio motor SQL impide incoherencias sin importar qué lenguaje de programación se conecte a la base.
+
+Errores frecuentes al diseñar tablas relacionales:
+
+- **Comparar contra `NULL` con `= NULL`:** en SQL, `NULL` significa «desconocido», así que `correo = NULL` evalúa a `UNKNOWN` (nunca `TRUE`). Siempre se usa **`IS NULL`** o **`IS NOT NULL`**.
+- **Usar datos cambiantes como llave primaria (llave natural inestable):** si usas `correo` o `telefono` como PK y el cliente cambia de correo, debes actualizar todas las tablas con FK hacia él. Una **llave subrogada** estable (`id SERIAL` o `UUID`) evita ese problema, manteniendo `UNIQUE` sobre `correo`.
+- **Elegir `ON DELETE CASCADE` sin analizar el impacto:** borrar un cliente con `CASCADE` podría eliminar todo su historial fiscal de facturas; en datos contables suele preferirse `ON DELETE RESTRICT` o borrado lógico (`activo = false`).
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Definir integridad de entidad y referencial en SQL
+
+```sql
+CREATE TABLE clientes (
+  id INTEGER PRIMARY KEY,
+  correo TEXT NOT NULL UNIQUE,
+  nombre TEXT NOT NULL
+);
+
+CREATE TABLE pedidos (
+  id INTEGER PRIMARY KEY,
+  cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE RESTRICT,
+  total_centavos INTEGER NOT NULL CHECK (total_centavos >= 0)
+);
+```
+
+1. `clientes.id` garantiza **integridad de entidad** (único y `NOT NULL`).
+2. `clientes.correo` es una **llave candidata** protegida con `UNIQUE`.
+3. `pedidos.cliente_id` garantiza **integridad referencial**: si intentas insertar `cliente_id = 999` (inexistente) o borrar un cliente con pedidos, el motor rechaza la operación.
+
+### Ejemplo 2: Lógica trivaluada con `NULL` en SQL
+
+Supón `clientes` con 3 filas cuyos correos son `'a@ejemplo.test'`, `'b@ejemplo.test'` y `NULL`:
+
+1. `SELECT COUNT(*) FROM clientes;` → devuelve **`3`** (cuenta todas las filas).
+2. `SELECT COUNT(correo) FROM clientes;` → devuelve **`2`** (ignora los `NULL`).
+3. `SELECT * FROM clientes WHERE correo <> 'a@ejemplo.test';` → devuelve solo **`1`** fila (`'b@ejemplo.test'`), **no** la fila con `NULL`, porque `NULL <> 'a@ejemplo.test'` es `UNKNOWN`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distinguir llave primaria, candidata y foránea"
+  pista="Llave candidata es cualquier columna única que podría identificar la fila; foránea es la que apunta a otra tabla."
+>
+  En la tabla `empleados(id, rfc, correo, departamento_id, nombre)` donde `rfc` y `correo` son únicos y `departamento_id` apunta a `departamentos(id)`, identifica: (a) la llave primaria, (b) dos llaves candidatas alternativas y (c) la llave foránea.
+<div slot="solucion">
+
+- a) **Llave primaria (PK):** `id`.
+- b) **Llaves candidatas alternativas:** `rfc` y `correo` (ambas identifican unívocamente a un empleado si son `NOT NULL UNIQUE`).
+- c) **Llave foránea (FK):** `departamento_id` → `departamentos(id)`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Predecir resultados con NULL y COUNT"
+  pista="COUNT(*) cuenta filas totales; COUNT(columna) omite filas donde esa columna es NULL."
+>
+  Una tabla `envios` tiene 5 filas con los siguientes valores en `fecha_entrega`: `'2026-03-01'`, `'2026-03-02'`, `NULL`, `'2026-03-04'`, `NULL`. ¿Qué devuelve `COUNT(*)`, `COUNT(fecha_entrega)` y `WHERE fecha_entrega = NULL`?
+<div slot="solucion">
+
+- `COUNT(*)` → **`5`** filas totales.
+- `COUNT(fecha_entrega)` → **`3`** entregas confirmadas.
+- `WHERE fecha_entrega = NULL` → **`0`** filas (siempre es `UNKNOWN`). Para encontrar los `2` envíos pendientes debes escribir **`WHERE fecha_entrega IS NULL`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir política ON DELETE adecuada"
+  pista="Piensa qué datos deben desaparecer junto al padre y cuáles deben conservarse por auditoría."
+>
+  Para una tienda en línea, elige entre `ON DELETE RESTRICT`, `ON DELETE CASCADE` o `ON DELETE SET NULL` para:
+  a) `facturas.cliente_id → clientes.id`
+  b) `sesiones_activas.usuario_id → usuarios.id`
+  c) `tareas.responsable_id → usuarios.id` (una tarea puede quedar sin asignar).
+<div slot="solucion">
+
+- a) **`ON DELETE RESTRICT`:** impide borrar un cliente que ya tiene facturas registradas (requisito fiscal).
+- b) **`ON DELETE CASCADE`:** si se elimina el usuario, sus sesiones temporales deben desaparecer automáticamente.
+- c) **`ON DELETE SET NULL`:** la tarea sigue existiendo pero `responsable_id` queda en `NULL` para reasignarla.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Evitar errores de punto flotante al guardar dinero"
+  pista="En binario IEEE 754, 0.1 + 0.2 = 0.30000000000000004."
+>
+  ¿Por qué guardar precios en `FLOAT`/`DOUBLE` provoca diferencias de centavos en reportes financieros y qué dos tipos de columna SQL lo resuelven?
+<div slot="solucion">
+
+- Los tipos `FLOAT`/`DOUBLE` usan aritmética binaria aproximada: fracciones decimales como `0.10` no tienen representación binaria exacta y al sumar miles de ventas acumulan errores de redondeo.
+- **Soluciones exactas:** usar **`NUMERIC(12, 2)` / `DECIMAL(12, 2)`** (aritmética decimal exacta) o **`INTEGER` / `BIGINT` en centavos** (por ejemplo `$19.99` guardado como `1999`).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Usando SQLite en terminal (o el simulador de SQL de la lección 4), crea las tablas `clientes` y `pedidos` del Ejemplo 1 activando `PRAGMA foreign_keys = ON;`.
+2. Inserta 2 clientes (uno con `correo` válido y otro probando un correo repetido) y verifica que el motor rechaza el duplicado.
+3. Intenta insertar un pedido con `cliente_id = 999` y comprueba el error de integridad referencial; luego inserta un pedido válido con `cliente_id = 1` y verifica que `DELETE FROM clientes WHERE id = 1` es rechazado por `ON DELETE RESTRICT`.
+4. **Criterio de comprobación:** observas los tres rechazos automáticos del SGBD (`UNIQUE`, `FOREIGN KEY` en inserción y `RESTRICT` en borrado).
 
 <Video youtube="ztHopE5Wnpc" inicio="0:00" fin="14:00" titulo="Database Design Course - Learn how to design and plan a database for beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -75,6 +186,70 @@ En el modelo relacional, la información se organiza en **tablas** (relaciones) 
   ]}
 >
   ¿Qué ventajas clave ofrece un SGBD relacional frente a archivos CSV planos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Devuelve todas las filas donde la columna entrega es NULL sin necesidad de operadores especiales.',
+    'Devuelve cero filas porque cualquier comparación con = NULL evalúa a UNKNOWN; debe usarse IS NULL.',
+    'Lanza un error de sintaxis fatal que borra automáticamente los registros incompletos de la tabla.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En lógica trivaluada SQL, NULL = NULL nunca es TRUE, sino UNKNOWN.',
+    'Correcto: para comprobar ausencia de valor en SQL siempre se utiliza IS NULL o IS NOT NULL.',
+    'No es un error de sintaxis ni borra filas; simplemente no empareja ningún registro.',
+  ]}
+>
+  ¿Qué ocurre si ejecutas `SELECT * FROM envios WHERE fecha_entrega = NULL;` en una tabla que tiene dos filas con `fecha_entrega` nula?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Usar ON DELETE CASCADE para borrar automáticamente todas las facturas históricas junto con el cliente.',
+    'Eliminar la restricción de llave foránea para que las facturas apunten libremente a IDs borrados.',
+    'Usar ON DELETE RESTRICT (o borrado lógico) para impedir eliminar un cliente mientras existan facturas asociadas.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'ON DELETE CASCADE destruiría el historial contable y fiscal de la empresa.',
+    'Quitar la llave foránea rompe la integridad referencial y deja facturas huérfanas.',
+    'Correcto: RESTRICT protege registros contables impidiendo el borrado físico accidental.',
+  ]}
+>
+  Tienes `facturas.cliente_id` referenciando a `clientes.id`. ¿Qué política de borrado protege mejor el historial contable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Guardar el monto en tipo FLOAT porque ocupa menos bits y redondea exactamente todos los centavos.',
+    'Guardar el monto en NUMERIC(12,2) o en INTEGER de centavos para mantener aritmética decimal exacta.',
+    'Guardar el monto en TEXT con el símbolo de moneda para que SQL realice sumas sin errores.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'FLOAT usa binario aproximado IEEE 754 y acumula errores en fracciones decimales como 0.10.',
+    'Correcto: NUMERIC/DECIMAL o enteros en centavos garantizan exactitud total en cálculos financieros.',
+    'Guardar dinero como texto impide operar aritméticamente y ordena mal ("100" antes que "20").',
+  ]}
+>
+  ¿Qué tipo de columna SQL conviene elegir para almacenar precios y totales financieros sin errores de redondeo binario?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el número de filas totales sea igual al número de columnas definidas en la tabla.',
+    'Que COUNT(columna) cuente las celdas vacías como el número entero cero.',
+    'Que existan filas con valor NULL en esa columna, ya que COUNT(*) cuenta filas y COUNT(col) omite nulos.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'COUNT nunca compara filas contra número de columnas.',
+    'COUNT(columna) ignora los valores NULL en lugar de convertirlos a cero.',
+    'Correcto: la diferencia 5 - 3 = 2 indica exactamente cuántas filas tienen NULL en esa columna.',
+  ]}
+>
+  En una tabla, `SELECT COUNT(*)` devuelve `5`, mientras `SELECT COUNT(telefono)` devuelve `3`. ¿Qué significa esa diferencia?
 </Pregunta>
 
 ## Tarjetas para repasar

@@ -2,7 +2,7 @@
 titulo: "Redes en la práctica: ping, traceroute, dig, curl y capturas"
 ruta: fundamentos
 orden: 9
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -17,6 +17,7 @@ fuentes:
     autor: "MIT CSAIL"
     url: "https://missing.csail.mit.edu/"
 ---
+
 
 La teoría de redes cobra sentido cuando un servicio deja de responder y tienes cinco minutos para saber si falló tu Wi-Fi, el servidor DNS, un firewall intermedio o el servidor web. Cinco herramientas de terminal resuelven casi cualquier diagnóstico.
 
@@ -59,6 +60,117 @@ Por eso usar HTTPS en todo sitio (como Cloudflare Pages hace por defecto) proteg
 <Cuidado>
   Captura y analiza tráfico **únicamente en tus propios equipos o laboratorios autorizados**. Escuchar tráfico ajeno en una red sin permiso explícito viola la ética profesional (FO18) y las leyes de privacidad.
 </Cuidado>
+
+## Por qué diagnosticar por capas ahorra horas
+
+Cuando un usuario reporta «la app no carga», probar cosas al azar suele perder tiempo y cambiar configuraciones que sí funcionaban. El método profesional recorre el modelo TCP/IP de abajo hacia arriba (conectado a la lección anterior):
+
+1. **Capa IP (`ping` a una IP):** ¿salen paquetes hacia internet y cuánto tardan?
+2. **Capa DNS (`dig` / `nslookup`):** ¿el dominio apunta a la IP esperada y cuál es su `TTL`?
+3. **Capa Transporte/TLS (`curl -v`):** ¿el puerto `443` acepta conexiones y el certificado coincide con el dominio?
+4. **Capa Aplicación (`curl -I`):** ¿qué código HTTP (`200`, `301`, `403`, `502`) y qué encabezados de caché o seguridad llegan?
+
+Errores comunes en el diagnóstico diario:
+
+- **Asumir que un `* * *` en `traceroute` significa red caída:** muchos routers bloquean respuestas ICMP de tiempo excedido por política, pero reenvían el tráfico sin problema si los saltos posteriores sí responden.
+- **Olvidar `-L` en `curl`:** sin `-L`, `curl` se detiene en el primer `301` o `302` y no sigue la redirección hacia la página final.
+- **Confundir `ping` bloqueado con servidor caído:** numerosos servidores web descartan ICMP (`ping`) aunque respondan perfecto por HTTPS en el puerto `443`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Triage completo de un fallo «no abre mi sitio»
+
+Ejecutas tres comandos en orden:
+
+1. `ping -c 3 1.1.1.1` → `0% packet loss`, `avg = 18 ms`. Tu red local e internet funcionan.
+2. `dig ejemplo-local.test A +short` → devuelve `203.0.113.10`. DNS resuelve bien.
+3. `curl -I https://ejemplo-local.test` → devuelve `HTTP/2 502` (`Bad Gateway`).
+
+**Diagnóstico:** ni el Wi-Fi ni DNS ni el certificado TLS fallaron. El proxy inverso (por ejemplo, Nginx o Cloudflare) recibió la petición HTTPS, pero el servidor de aplicación detrás no respondió o devolvió un error.
+
+### Ejemplo 2: Verificar una cadena de redirecciones y encabezados de seguridad
+
+```bash
+curl -I -L http://ejemplo-local.test
+```
+
+Observas dos bloques de respuesta:
+
+1. Primer bloque: `HTTP/1.1 301 Moved Permanently` con `Location: https://ejemplo-local.test/`.
+2. Segundo bloque: `HTTP/2 200` con `strict-transport-security: max-age=31536000` y `cache-control: public, max-age=300`.
+
+Eso confirma que el sitio redirige HTTP a HTTPS, activa HSTS por un año (`31 536 000` segundos) y permite cachear la respuesta durante 5 minutos (`300` segundos).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Interpretar estadísticas de ping"
+  pista="Fíjate tanto en el porcentaje de pérdida como en la diferencia entre min y max (jitter)."
+>
+  Ejecutas `ping -c 10 1.1.1.1` y obtienes: `10 packets transmitted, 8 received, 20% packet loss, rtt min/avg/max = 15.0/48.5/180.0 ms`. ¿Qué dos problemas revela esta salida?
+<div slot="solucion">
+
+1. **Pérdida de paquetes del 20%:** se perdieron 2 de 10 paquetes; en una red sana debería ser 0%. Esto provoca retransmisiones constantes en TCP y cortes en videollamadas.
+2. **Alta variación de latencia (*jitter*):** el RTT salta de `15 ms` a `180 ms` (diferencia de `165 ms`), señal típica de congestión en el enlace o interferencia Wi-Fi.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Asteriscos intermedios en traceroute"
+  pista="Mira si los saltos posteriores al salto 4 siguen respondiendo normalmente hasta el destino."
+>
+  En un `traceroute`, los saltos 1, 2 y 3 responden en `< 15 ms`, el salto 4 muestra `* * *`, y los saltos 5 y 6 (destino) responden en `22 ms` y `28 ms`. ¿El salto 4 está bloqueando tu tráfico?
+<div slot="solucion">
+
+- **No está bloqueando tu tráfico.** Si lo bloqueara, los saltos 5 y 6 nunca responderían.
+- Lo único que ocurre es que el router del salto 4 tiene deshabilitada o limitada la respuesta ICMP *Time Exceeded*, una práctica común por seguridad y rendimiento.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Propagación de un cambio DNS"
+  pista="Un servidor intermedio no volverá a preguntar hasta que expire el TTL anterior."
+>
+  Cambias la IP del registro `A` de tu dominio, que tenía un `TTL` de `3600` segundos. Diez minutos después, tu teléfono ya ve la IP nueva pero tu computadora sigue viendo la anterior. ¿Por qué ocurre y cuánto puede tardar como máximo?
+<div slot="solucion">
+
+- Tu computadora (o el resolutor DNS de tu proveedor) aún tiene en caché el registro anterior porque su `TTL` de `3600` segundos (**60 minutos**) no ha expirado.
+- Como ya pasaron 10 minutos, el registro antiguo puede seguir activo hasta **50 minutos más** (60 minutos desde que se guardó en caché). Por eso antes de una migración se suele bajar el TTL a `60` o `300` segundos con anticipación.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Inspección completa sin abrir navegador"
+  pista="Usa curl con las banderas de solo encabezados (-I), seguir redirecciones (-L) y salida detallada (-v)."
+>
+  Escribe un comando de `curl` que permita verificar al mismo tiempo la negociación TLS, los encabezados de seguridad recibidos y si existe redirección automática de HTTP a HTTPS para `http://example.com`, descartando el cuerpo HTML.
+<div slot="solucion">
+
+```bash
+curl -I -L -v http://example.com
+```
+
+- `-I` envía peticiones `HEAD` y evita imprimir el cuerpo HTML.
+- `-L` sigue automáticamente las redirecciones (`301`/`302`) hasta el destino final.
+- `-v` imprime la IP resuelta, la versión de TLS, el certificado negociado y todos los encabezados de solicitud y respuesta.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre tu terminal y ejecuta `ping -c 4 1.1.1.1` (en Windows: `ping -n 4 1.1.1.1`). Anota la latencia promedio y la pérdida de paquetes.
+2. Consulta el registro `A` y `AAAA` de `example.com` con `dig example.com A +short` (o `nslookup example.com`).
+3. Ejecuta `curl -I https://example.com` y anota el código de estado HTTP, `content-type` y `cache-control`.
+4. Repite el comando anterior con `http://example.com` (sin `s`) y luego con `curl -I -L http://example.com` para comparar ambos resultados.
+5. **Criterio de comprobación:** debes poder señalar en tu salida exacta la IP resuelta, el código HTTP final y al menos dos encabezados de respuesta.
 
 ## Video de apoyo
 
@@ -112,6 +224,70 @@ Por eso usar HTTPS en todo sitio (como Cloudflare Pages hace por defecto) proteg
   ]}
 >
   Al analizar tráfico HTTPS propio en Wireshark, ¿qué parte es visible y qué parte queda protegida?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el servidor destino está completamente apagado y nunca recibe ningún paquete.',
+    'Que la tarjeta de red de tu computadora perdió la dirección IP local de forma permanente.',
+    'Que ese router intermedio no responde mensajes ICMP de tiempo excedido, pero sí reenvía el tráfico.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Si el servidor estuviera apagado, el último salto tampoco respondería.',
+    'Si hubieras perdido la IP local, ningún salto posterior habría devuelto respuesta.',
+    'Correcto: muchos routers filtran respuestas ICMP por política mientras siguen enrutando con normalidad.',
+  ]}
+>
+  En un `traceroute`, el salto 4 aparece como `* * *`, pero los saltos 5 y 6 (destino final) responden en menos de 30 ms. ¿Qué indica esto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El resolutor DNS conserva el registro previo en caché hasta que expire el TTL de 3600 segundos.',
+    'El comando ping bloqueó el puerto 443 de la computadora y debe reiniciarse el router físico.',
+    'Los registros DNS tipo A solo se actualizan una vez al mes cuando se renueva el certificado TLS.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: los resolutores intermedios respetan el TTL original hasta que vence el tiempo en caché.',
+    'ping usa ICMP y no bloquea puertos TCP ni impide actualizaciones de registros DNS.',
+    'La actualización de DNS depende del TTL configurado, no del ciclo de certificados TLS.',
+  ]}
+>
+  Cambiaste la IP de un dominio cuyo registro `A` tenía `TTL = 3600`, y un equipo sigue recibiendo la IP anterior 15 minutos después. ¿Cuál es la causa más probable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La conectividad IP de tu equipo está caída porque ningún paquete pudo salir del router.',
+    'El servidor DNS no encontró ningún registro A asociado al dominio consultado.',
+    'La red y TLS funcionaron, pero el proxy inverso no obtuvo respuesta válida del servicio interno.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Si la red estuviera caída, curl daría timeout o error de conexión, nunca un código HTTP 502.',
+    'Sin resolución DNS, curl fallaría con error de host no resuelto antes de recibir cabeceras HTTP.',
+    'Correcto: un 502 Bad Gateway indica que la comunicación llegó al proxy, y el fallo está en el backend.',
+  ]}
+>
+  Al ejecutar `curl -I https://servicio-ejemplo.test` recibes `HTTP/2 502`. ¿Qué te dice ese resultado sobre la falla?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Seguir automáticamente redirecciones como 301 o 302 hasta alcanzar el destino final.',
+    'Limitar la velocidad máxima de descarga para no saturar la red local.',
+    'Mostrar las contraseñas cifradas dentro de un paquete HTTPS capturado.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: sin la bandera -L, curl se detiene en la primera respuesta de redirección.',
+    'Para limitar velocidad curl usa --limit-rate, no -L.',
+    'curl no descifra capturas de red ni expone contraseñas de terceros.',
+  ]}
+>
+  ¿Para qué sirve agregar la bandera `-L` cuando pruebas un sitio con `curl -I -L http://example.com`?
 </Pregunta>
 
 ## Tarjetas de repaso

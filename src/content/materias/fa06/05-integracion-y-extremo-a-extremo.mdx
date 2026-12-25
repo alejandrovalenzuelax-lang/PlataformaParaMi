@@ -2,7 +2,7 @@
 titulo: "Pruebas de integración y extremo a extremo"
 materia: FA06
 orden: 5
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -32,6 +32,128 @@ Playwright abre Chromium, Firefox o WebKit reales y actúa como una persona usua
 1. **Usa selectores semánticos:** `getByRole('button', { name: 'Guardar' })` o `getByLabel('Correo')`.
 2. **Confía en esperas automáticas (`await expect(...).toBeVisible()`):** nunca metas `waitForTimeout(3000)` fijos que fallan en máquinas lentas.
 3. **Aísla datos de prueba:** cada prueba parte de un contexto limpio (cookies e IndexedDB vacíos por defecto en Playwright) o de fixtures reproducibles.
+
+## Pirámide de pruebas y por qué fallan las pruebas E2E lentas
+
+Si intentas probar 200 combinaciones de validación de formularios abriendo Chromium en Playwright, tu suite tardará media hora y nadie la correrá en local. La **pirámide de pruebas** equilibra velocidad y confianza:
+
+- **Base amplia (unitarias en Vitest):** cientos de pruebas en milisegundos sobre `logica.ts`, bordes, cálculos y esquemas Zod.
+- **Capa media (integración / contratos):** verifica que API, validación, base de datos o almacenamiento cooperen correctamente.
+- **Cúspide enfocada (E2E en Playwright):** valida los flujos críticos completos del usuario en un navegador real (navegación, persistencia en IndexedDB, CSP, accesibilidad).
+
+Errores frecuentes al escribir pruebas de integración y E2E:
+
+- **Probar contra servicios externos en vivo (APIs públicas o pasarelas reales) dentro de la CI:** si el sitio externo cae o limita peticiones (`429`), tu CI falla aunque tu código esté perfecto; usa `page.route()` o servidores locales controlados.
+- **Aserciones no reintentables en Playwright:** escribir `expect(await locator.isVisible()).toBe(true)` evalúa una sola vez al instante y falla si la isla React tarda `50 ms` en hidratar; siempre usa la aserción *web-first* `await expect(locator).toBeVisible()`.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Convertir una prueba Playwright frágil (*flaky*) en estable
+
+- **Frágil:**
+  ```ts
+  await page.click('.btn-primary');
+  await page.waitForTimeout(1500);
+  expect(await page.locator('#aviso').isVisible()).toBe(true);
+  ```
+- **Estable y accesible:**
+  ```ts
+  await page.getByRole('button', { name: 'Guardar apunte' }).click();
+  await expect(page.getByRole('status')).toHaveText('Apunte guardado');
+  ```
+
+`getByRole` valida accesibilidad y `await expect(...).toHaveText(...)` reintenta automáticamente hasta que el texto aparece (o vence el timeout).
+
+### Ejemplo 2: Matriz mínima de pruebas de integración para `POST /api/pedidos`
+
+1. **Caso válido (`201 Created`):** usuario autenticado + cuerpo válido → devuelve `id` nuevo y guarda en la BD de pruebas.
+2. **Entrada inválida (`400 Bad Request`):** `cantidad = -2` → Zod rechaza y **no** inserta fila en BD.
+3. **Sin autenticación (`401 Unauthorized`):** falta cookie/token → rechaza antes de tocar lógica de negocio.
+4. **Recurso ajeno (`403 Forbidden` o `404 Not Found`):** intenta consultar el pedido de otro usuario → bloqueado.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ubicar cuatro pruebas en la pirámide de pruebas"
+  pista="Función pura = Unitaria; API + BD real = Integración; Flujo completo en navegador = E2E."
+>
+  Clasifica cada prueba como **Unitaria**, **Integración** o **E2E**:
+  a) Verificar que `calcularIva(100)` devuelve `16` en Vitest.
+  b) Abrir `/ajustes/` en Chromium, cambiar a modo oscuro, recargar y verificar que el tema persiste.
+  c) Llamar a `POST /api/notas` contra una base SQLite temporal y verificar `201` y fila insertada.
+  d) Comprobar que `validarCorreo('sin-arroba')` devuelve `false`.
+<div slot="solucion">
+
+- a) **Unitaria**
+- b) **E2E**
+- c) **Integración**
+- d) **Unitaria**
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una aserción no reintentable en Playwright"
+  pista="Reemplaza expect(await el.textContent()).toBe(...) por await expect(el).toHaveText(...)."
+>
+  Esta línea pasa en tu laptop pero falla aleatoriamente en GitHub Actions cuando la isla tarda 120 ms en hidratar:
+  `expect(await page.locator('[data-testid="total"]').textContent()).toBe('$250');`
+  Reescríbela usando una aserción *web-first* con espera automática.
+<div slot="solucion">
+
+```ts
+await expect(page.getByTestId('total')).toHaveText('$250');
+```
+
+La aserción *web-first* reintenta automáticamente mientras la isla termina de hidratar y actualizar el DOM, eliminando la intermitencia sin `waitForTimeout`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el impacto en tiempo de CI de invertir la pirámide"
+  pista="Compara 200 unitarias (5 ms c/u) + 10 E2E (3 s c/u) frente a 200 E2E (3 s c/u)."
+>
+  Compara el tiempo total secuencial de:
+  - **Pirámide sana:** `200` unitarias (`5 ms` c/u) + `10` E2E (`3 s` c/u).
+  - **Cono de helado (invertida):** `200` E2E (`3 s` c/u).
+<div slot="solucion">
+
+- **Pirámide sana:** `200 × 0.005 s + 10 × 3 s = 1 s + 30 s = 31 segundos`.
+- **Pirámide invertida:** `200 × 3 s = 600 segundos = 10 minutos` (**`19.4×`** más lenta y mucho más frágil).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Aislar una petición externa en Playwright con page.route()"
+  pista="Intercepta la URL externa y devuelve un JSON controlado con route.fulfill({ status: 200, json: ... })."
+>
+  Tu página consulta `/api/clima` (que depende de un servicio externo inestable). Explica cómo usar `page.route()` en Playwright para probar tanto el estado de éxito como el estado de error `500` sin depender de internet.
+<div slot="solucion">
+
+```ts
+await page.route('**/api/clima', (route) =>
+  route.fulfill({ status: 500, json: { error: 'Servicio no disponible' } }),
+);
+await page.goto('/panel');
+await expect(page.getByRole('alert')).toContainText('No se pudo cargar');
+```
+
+Así verificas de forma determinista y en milisegundos cómo responde tu interfaz ante caídas reales de terceros.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Explora la carpeta `pruebas/e2e/` (o `tests/`) de este repositorio y abre dos archivos `.spec.ts` (por ejemplo `csp.spec.ts` y una prueba de flujo de lección).
+2. Verifica cómo utilizan `getByRole`, contextos aislados y aserciones `await expect(...)` sin `waitForTimeout`.
+3. **Criterio de comprobación:** puedes explicar qué garantiza la prueba de integración/E2E elegida que ninguna prueba unitaria en Vitest podría detectar por sí sola.
 
 <Video youtube="r9HdJ8P6GQI" inicio="10:00" fin="24:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
 
@@ -83,6 +205,70 @@ Playwright abre Chromium, Firefox o WebKit reales y actúa como una persona usua
   ]}
 >
   ¿Qué valor aportan las pruebas E2E aunque ya tengas pruebas unitarias en verde?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Evalúa el DOM una sola vez al instante sin esperar a que termine de hidratar o actualizarse la interfaz.',
+    'Borra las cookies del navegador antes de comprobar el contenido del texto.',
+    'Lanza un error de compilación en TypeScript porque Playwright no soporta cadenas con signo de pesos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: sin aserción web-first (await expect(locator).toHaveText(...)), cualquier demora de milisegundos provoca fallos flaky.',
+    'textContent() nunca borra cookies.',
+    'TypeScript acepta perfectamente cualquier cadena de texto.',
+  ]}
+>
+  ¿Por qué `expect(await locator.textContent()).toBe('$250')` suele ser intermitente (*flaky*) frente a `await expect(locator).toHaveText('$250')`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Tener miles de pruebas E2E lentas en navegador y cero pruebas unitarias.',
+    'Ejecutar todas las pruebas exclusivamente de forma manual una vez por trimestre.',
+    'Tener una base amplia de pruebas unitarias rápidas, una capa media de integración y E2E enfocadas en flujos críticos.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Eso es una pirámide invertida (cono de helado): lenta, costosa y frágil.',
+    'La automatización continua en cada PR es esencial para retroalimentación rápida.',
+    'Correcto: equilibra retroalimentación en segundos con cobertura real de flujos críticos.',
+  ]}
+>
+  ¿Qué proporción recomienda la **pirámide de pruebas** para mantener una suite rápida y confiable?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Interceptar la llamada con page.route() y responder con status 500 controlado para probar la alerta de error sin depender de internet.',
+    'Apagar el servidor real de producción durante cinco minutos mientras corre GitHub Actions.',
+    'Omitir la prueba de manejo de errores porque los servicios externos nunca fallan.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: page.route() permite simular fallos HTTP 500 o timeouts de forma 100 % determinista.',
+    'Nunca se tumba un servidor real para correr una prueba.',
+    'Los servicios externos siempre fallan en algún momento; probar el estado de error es obligatorio.',
+  ]}
+>
+  ¿Cómo conviene probar en Playwright que tu interfaz muestra correctamente una alerta cuando una API externa devuelve `HTTP 500`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Verificar únicamente el color de fondo del botón de envío en una captura de pantalla.',
+    'Escribir una prueba unitaria que solo sume dos enteros sin tocar ninguna ruta HTTP.',
+    'Probar el endpoint contra una base de datos de prueba verificando 201 válido, 400 inválido, 401 sin sesión y 403/404 en recurso ajeno.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El color de un botón no valida contratos de API ni seguridad en el servidor.',
+    'Una suma pura es una prueba unitaria, no una prueba de integración de endpoint.',
+    'Correcto: valida el contrato completo de negocio, validación y control de acceso.',
+  ]}
+>
+  ¿Qué define a una prueba de integración completa sobre un endpoint `POST /api/pedidos`?
 </Pregunta>
 
 ## Tarjetas para repasar

@@ -2,7 +2,7 @@
 titulo: "C y la memoria: punteros, pila, montículo y malloc"
 ruta: fundamentos
 orden: 10
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -17,6 +17,7 @@ fuentes:
     autor: "MIT CSAIL"
     url: "https://missing.csail.mit.edu/"
 ---
+
 
 En Python o JavaScript el recolector de basura gestiona la memoria por ti. Aprender **C** quita esa capa de magia: ves exactamente dónde vive cada byte en RAM, por qué pasar un arreglo grande por dirección es instantáneo y por qué un solo byte fuera de rango puede colgar un programa o abrir una vulnerabilidad crítica.
 
@@ -73,6 +74,136 @@ datos = NULL; // evita puntero colgante (dangling pointer)
   Nunca devuelvas desde una función un puntero a una variable local declarada en el *stack*: esa memoria deja de ser válida en el instante en que la función retorna.
 </Cuidado>
 
+## Por qué importa entender la memoria aunque programes en Python o JS
+
+Los lenguajes de alto nivel también usan pila y montículo por debajo; la diferencia es que su *runtime* decide cuándo reservar y cuándo recolectar basura. Saber cómo funciona C te explica por qué las referencias mutables se comparten entre funciones, por qué los arreglos contiguos aprovechan mejor la caché del procesador y cómo nacen las vulnerabilidades de corrupción de memoria que estudiarás en seguridad (`FP28`).
+
+Errores comunes al empezar con C:
+
+- **Olvidar el carácter nulo `'\0'` en cadenas:** en C, `"hola"` ocupa **5 bytes** (`'h'`, `'o'`, `'l'`, `'a'`, `'\0'`), no 4.
+- **Sobrescribir el puntero original con `realloc`:** si escribes `p = realloc(p, nuevo)` y falla devolviendo `NULL`, pierdes la dirección original y generas una fuga.
+- **Confundir `sizeof(arr)` dentro de una función:** al pasar un arreglo a una función, decae a un puntero (`int *`), por lo que `sizeof` devuelve el tamaño del puntero (8 bytes en 64 bits), no el del arreglo completo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Aritmética de punteros sobre un arreglo de enteros
+
+Supón un sistema donde `sizeof(int) == 4` bytes y el arreglo `int arr[4] = {10, 20, 30, 40};` empieza en la dirección `0x1000`:
+
+1. `arr + 0` apunta a `0x1000` → `*(arr + 0)` es `10`.
+2. `arr + 1` avanza `1 × sizeof(int) = 4` bytes hasta `0x1004` → `*(arr + 1)` es `20`.
+3. `arr + 2` avanza `2 × 4 = 8` bytes hasta `0x1008` → `*(arr + 2)` es `30`.
+4. En C, `arr[i]` es exactamente equivalente a `*(arr + i)`.
+
+### Ejemplo 2: Redimensionar memoria en el *heap* de forma segura
+
+```c
+#include <stdlib.h>
+
+int *redimensionar(int *datos, size_t nuevo_tam) {
+    int *tmp = realloc(datos, nuevo_tam * sizeof(int));
+    if (tmp == NULL) {
+        return NULL; // `datos` sigue intacto para que el llamador lo libere
+    }
+    return tmp;
+}
+```
+
+Si `realloc` falla por falta de RAM, usar una variable temporal `tmp` evita perder la referencia al bloque anterior `datos`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Seguir el valor a través de un puntero"
+  pista="*p lee y escribe directamente sobre la misma celda de memoria que la variable original."
+>
+  Traza paso a paso el siguiente fragmento e indica qué imprime `printf`:
+
+  ```c
+  int a = 5;
+  int *p = &a;
+  *p += 7;
+  a *= 2;
+  printf("%d %d\n", a, *p);
+  ```
+<div slot="solucion">
+
+1. `a` inicia en `5` y `p` guarda la dirección de `a`.
+2. `*p += 7;` suma `7` a `a`, dejándolo en `12`.
+3. `a *= 2;` duplica `a`, dejándolo en `24`.
+4. Como `*p` apunta a `a`, ambos leen la misma celda y se imprime **`24 24`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Tamaño exacto en bytes con malloc"
+  pista="Multiplica la cantidad de elementos por sizeof(double), que en IEEE 754 es de 8 bytes."
+>
+  Si `sizeof(double) == 8` bytes, ¿cuántos bytes reserva `malloc(250 * sizeof(double))` y cuál es el último índice válido del arreglo resultante?
+<div slot="solucion">
+
+- **Bytes reservados:** `250 × 8 = 2000` bytes.
+- **Último índice válido:** `249` (los índices válidos van de `0` a `249`). Acceder al índice `250` provocaría un acceso fuera de límites (*out-of-bounds*).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir un puntero colgante al retornar"
+  pista="Una variable local desaparece al terminar la función; o la reservas en el heap o la recibe por parámetro el llamador."
+>
+  Explica por qué falla esta función y escribe una versión segura:
+
+  ```c
+  int *crear_contador(void) {
+      int c = 0;
+      return &c;
+  }
+  ```
+<div slot="solucion">
+
+- `c` vive en el **stack** de `crear_contador`. Al ejecutar `return &c;`, el marco de pila se destruye y la dirección devuelta apunta a memoria inválida (*dangling pointer*).
+- Versión segura usando el **heap** (recordando que el llamador debe llamar a `free`):
+
+```c
+int *crear_contador(void) {
+    int *c = malloc(sizeof(int));
+    if (c == NULL) return NULL;
+    *c = 0;
+    return c;
+}
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Desbordamiento por un solo byte en una cadena"
+  pista="Cuenta las letras de la palabra y suma 1 byte para el terminador nulo '\0'."
+>
+  Un programa declara `char nombre[5];` y copia en él la cadena `"holaa"`. ¿Por qué ocurre un desbordamiento de búfer y cuál es el tamaño mínimo seguro del arreglo?
+<div slot="solucion">
+
+- `"holaa"` tiene **5 caracteres** más el carácter terminador `'\0'`, es decir, **6 bytes** en total.
+- Escribir 6 bytes en `char nombre[5]` desborda 1 byte fuera del arreglo, corrompiendo memoria adyacente en el stack.
+- El tamaño mínimo seguro es **`char nombre[6];`**, y conviene usar funciones con límite explícito como `snprintf(nombre, sizeof(nombre), "%s", origen)`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 min)
+
+1. Crea un archivo `memoria.c` que reserve con `malloc` un arreglo de `5` enteros, guarde los valores `10, 20, 30, 40, 50`, imprima su suma (`150`) y libere la memoria con `free`.
+2. Compílalo con `gcc -Wall -Wextra -fsanitize=address memoria.c -o memoria` y ejecútalo.
+3. Provoca a propósito dos fallos (uno a la vez): primero comenta `free(datos);` y luego escribe en `datos[5] = 99;`. Vuelve a compilar y observa el reporte exacto de AddressSanitizer en ambos casos.
+4. Corrige ambos errores hasta que la ejecución termine limpia con código de salida `0`.
+5. **Criterio de comprobación:** el programa imprime `150` y AddressSanitizer no reporta fugas ni accesos fuera de rango.
+
 ## Videos de apoyo
 
 <Video youtube="KJgsSFOSQv0" inicio="0:00" fin="15:00" titulo="C Programming Tutorial for Beginners: compilación, tipos y variables" canal="freeCodeCamp.org (inglés)" />
@@ -127,6 +258,70 @@ datos = NULL; // evita puntero colgante (dangling pointer)
   ]}
 >
   ¿Para qué sirve compilar tus prácticas de C con la bandera `-fsanitize=address`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '0x1002, porque sumar 2 a un puntero siempre avanza exactamente dos bytes en memoria.',
+    '0x1004, porque el compilador divide el desplazamiento entre dos en arquitecturas de 64 bits.',
+    '0x1008, porque la aritmética de punteros escala el desplazamiento por sizeof(int) = 4 bytes.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Solo un puntero a char (1 byte) avanza de byte en byte; int * escala por sizeof(int).',
+    'La arquitectura de 64 bits afecta al tamaño del puntero, no divide el desplazamiento aritmético.',
+    'Correcto: 0x1000 + 2 × 4 bytes = 0x1008, que corresponde a la dirección de arr[2].',
+  ]}
+>
+  Si `int arr[4]` empieza en `0x1000` y `sizeof(int) == 4`, ¿qué dirección representa `arr + 2`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Si realloc falla y devuelve NULL, pierdes la dirección original y generas una fuga de memoria.',
+    'El compilador prohíbe reasignar el mismo puntero y detiene la compilación con error de sintaxis.',
+    'realloc libera automáticamente el bloque original incluso cuando no puede reservar memoria nueva.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: guardar primero el resultado en un puntero temporal permite conservar el bloque original si realloc falla.',
+    'Es sintácticamente válido en C, por eso es un error tan frecuente y sutil.',
+    'Cuando realloc devuelve NULL, el bloque original sigue reservado y sin cambios.',
+  ]}
+>
+  ¿Por qué es peligroso escribir directamente `datos = realloc(datos, nuevo_tam);` sin usar un puntero temporal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '4 bytes, porque el terminador nulo solo se agrega al imprimir con printf.',
+    '8 bytes, porque toda cadena en C se alinea obligatoriamente a múltiplos de 8.',
+    '6 bytes, porque los cinco caracteres de la palabra necesitan un byte extra para el nulo.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'En C toda cadena terminada en nulo debe almacenar explícitamente el byte \'\\0\' al final.',
+    'Un arreglo char[] ocupa exactamente el número de elementos declarados, sin relleno obligatorio a 8 bytes.',
+    'Correcto: 5 letras más el terminador \'\\0\' suman 6 bytes mínimos.',
+  ]}
+>
+  ¿Cuántos bytes mínimos necesita un arreglo `char` en C para almacenar de forma segura la cadena `"redes"`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Devuelve el número total de elementos multiplicado por cuatro en todos los casos.',
+    'Devuelve el tamaño de un puntero (por ejemplo 8 bytes), porque el arreglo decae a puntero.',
+    'Provoca una fuga de memoria en el montículo al liberar el primer elemento del arreglo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Dentro de una función receptora, el compilador ya no conoce la longitud original del arreglo.',
+    'Correcto: por eso en C siempre debes pasar el tamaño del arreglo como un parámetro separado (size_t n).',
+    'sizeof se evalúa en tiempo de compilación y nunca reserva ni libera memoria.',
+  ]}
+>
+  ¿Qué ocurre si calculas `sizeof(arr)` dentro de una función con firma `void procesar(int arr[])`?
 </Pregunta>
 
 ## Tarjetas de repaso

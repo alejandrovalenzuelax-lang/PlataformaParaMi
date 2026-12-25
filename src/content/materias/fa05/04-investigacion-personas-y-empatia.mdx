@@ -2,7 +2,7 @@
 titulo: "Investigación de usuarios: personas, mapa de empatía y journey map"
 materia: FA05
 orden: 4
-duracion_min: 22
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -46,6 +46,95 @@ Descarga estas plantillas en Markdown y llénalas con tus entrevistas reales ant
 <Cuidado>
   Observar cómo alguien ejecuta una tarea real vale más que preguntarle cómo *cree* que la hace. Si puedes pedirle que te comparta pantalla o te muestre su celular haciendo su flujo actual, hazlo.
 </Cuidado>
+
+## Cómo pasar de entrevistas crudas a patrones accionables (*affinity mapping*)
+
+En las lecciones 1 a 3 recorriste el ciclo general, la fidelidad y las heurísticas. Ahora profundizas en la fase de **investigación y síntesis**. Cuando terminas 4 o 5 entrevistas contextuales, tendrás entre 40 y 80 observaciones sueltas. El método más rápido para no perderte es el **diagrama de afinidad (*affinity mapping*)**:
+
+1. Escribe **una sola observación o cita textual por nota** (por ejemplo: *«Guardo capturas de pantalla de fórmulas en WhatsApp pero luego no las encuentro»*).
+2. Agrupa en silencio las notas que hablan del mismo dolor o momento del flujo, sin forzar categorías preconcebidas.
+3. Ponle a cada grupo un título basado en evidencia (*«Pérdida de apuntes entre apps distintas»*) y cuenta **en cuántos entrevistados** se repitió (por ejemplo, `4/5`).
+4. Con esos patrones repetidos construyes la **Persona** (quién vive el problema y en qué condiciones), el **Mapa de Empatía** (contradicciones entre lo que dice y hace) y el ***Journey Map*** (dónde ocurre la caída más fuerte).
+
+### Diferencia entre investigación cualitativa y cuantitativa
+
+- **Cualitativa (entrevistas, observación, 5 usuarios):** responde **por qué** ocurre un problema y qué rodeos inventan las personas.
+- **Cuantitativa (analítica de FO19, encuestas grandes, tasas de abandono):** responde **cuántos** usuarios abandonan y en qué pantalla exacta.
+
+Combinar ambas es imbatible: la analítica te dice *«el 62 % abandona en el paso 2»* y 5 entrevistas contextuales te muestran *por qué* se atoran justo ahí.
+
+### Errores comunes al sintetizar investigación
+
+- **Mezclar observación con interpretación:** escribir «el usuario estaba distraído y no leyó» es un juicio; escribir «el usuario miró la parte superior 6 segundos y no vio el botón al final de la página» es una observación útil para rediseñar.
+- **Construir una persona por cada entrevistado:** una persona representa un **patrón de comportamiento compartido** (normalmente 1 a 3 personas por producto), no una biografía individual de cada participante.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: sintetizar 5 entrevistas en una ficha de Persona útil
+
+Tras entrevistar a 5 estudiantes de ingeniería que estudian en transporte público y en casa:
+- **Patrón de contexto:** 4 de 5 leen en un Android de gama media durante trayectos de 30–45 min con señal inestable; 5 de 5 programan prácticas en laptop por la noche.
+- **Objetivo principal:** repasar conceptos clave y terminar ejercicios sin perder el hilo entre celular y computadora.
+- **Frustraciones verificadas:** «Las páginas pesadas me acaban los datos», «Si me quedo sin señal pierdo la lectura», «Mis apuntes quedan regados en tres apps».
+- **Implicaciones directas de diseño:** lectura cómoda a `360 px`, PWA sin conexión, presupuesto `< 150 KB` JS y apuntes integrados con exportación.
+
+### Ejemplo 2: detectar una contradicción clave en el Mapa de Empatía
+
+Durante la observación de una dueña de papelería ficticia:
+- **Dice:** *«Yo llevo perfecto el control de inventario de memoria.»*
+- **Hace:** revisa físicamente los estantes tres veces al día, busca notas en papelitos pegados a la caja y pierde dos ventas en 15 minutos porque creía tener hojas carta.
+- **Piensa:** *«Un sistema de computadora seguro es muy lento y complicado para cobrar rápido.»*
+- **Siente:** estrés en horas pico cuando se forma fila.
+
+**Oportunidad de diseño:** cualquier herramienta que propongas debe registrar salidas o alertas en 1–2 toques sin frenar la fila, o la dueña volverá a los papelitos en dos días.
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Separa observaciones objetivas de interpretaciones subjetivas"
+  pista="Una observación describe lo que viste u oíste literalmente; una interpretación adivina la intención o juzga al usuario."
+  solucion="Observaciones objetivas: b (tiempo medido y acción observable) y d (cita textual literal). Interpretaciones subjetivas (reescribir): a ('al usuario no le importó' → 'el usuario cerró el modal en menos de 1 segundo sin desplazar el texto'); c ('no sabe usar celulares' → 'el usuario tocó tres veces el ícono sin recibir respuesta porque el área táctil medía 20 px')."
+>
+  Clasifica cada nota de entrevista como **observación objetiva** o **interpretación subjetiva**: a) «Al usuario no le importó el aviso de privacidad». b) «El usuario tardó 18 segundos en encontrar el buscador y tocó primero el logo». c) «El participante no sabe usar celulares». d) «Dijo textualmente: “me da miedo darle clic porque no sé si borra todo”».
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ubica cuatro evidencias en el Mapa de Empatía"
+  pista="Cuadrantes: Dice (citas), Hace (acciones), Piensa (creencias/dudas), Siente (emociones)."
+  solucion="a) Dice. b) Hace. c) Siente. d) Piensa."
+>
+  Coloca cada hallazgo en **Dice**, **Hace**, **Piensa** o **Siente**: a) «Siempre estudio de noche porque hay silencio». b) Sube el tamaño de letra del navegador a 125 % antes de empezar a leer. c) Frustración al perder una nota cuando se cerró la pestaña. d) «Si hago clic aquí tal vez pierda mi avance».
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplica affinity mapping a 6 notas sueltas"
+  pista="Agrupa las notas que comparten el mismo problema raíz y asigna un título accionable a cada grupo."
+  solucion="Grupo 1 — Fricción en móvil y legibilidad (3 notas): 'letra pequeña en celular', 'menú con botones muy juntos', 'tengo que hacer zoom para leer tablas'. Grupo 2 — Continuidad y respaldo (3 notas): 'olvido en qué lección me quedé', 'no sé cómo pasar mis notas a la laptop', 'me preocupa borrar la caché y perder apuntes'. Ya tienes dos bloques claros para el Journey Map."
+>
+  Agrupa estas 6 notas de entrevista en **2 grupos de afinidad** con título claro: (1) «Letra pequeña en celular», (2) «Olvido en qué lección me quedé», (3) «Menú con botones muy juntos», (4) «No sé cómo pasar mis notas a la laptop», (5) «Tengo que hacer zoom para leer tablas», (6) «Me preocupa borrar la caché y perder apuntes».
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Combina evidencia cuantitativa y cualitativa para diagnosticar un abandono"
+  pista="La analítica indica DÓNDE abandonan; la entrevista contextual explica POR QUÉ."
+  solucion="1) El dato cuantitativo (68 % abandona en el paso 2 'Dirección y envío') acota exactamente dónde enfocar la investigación. 2) Plan cualitativo: observar a 5 usuarios reales completando ese paso en voz alta (sin dar pistas) y revisar qué dicen frente a lo que hacen (por ejemplo, si el campo de código postal rechaza formatos o si el costo de envío aparece de sorpresa hasta ese paso). 3) Solo tras confirmar el porqué se boceta la solución."
+>
+  Tu analítica muestra que el `68 %` de los compradores abandona el carrito exactamente en el paso 2 («Dirección y envío»), pero no sabes por qué. Diseña un plan breve combinando investigación cualitativa y cuantitativa para diagnosticar la causa raíz antes de rediseñar.
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+**Objetivo:** descargar las plantillas de esta lección y completar una Persona y un Mapa de Empatía con evidencia real.
+
+1. Abre las plantillas `/descargas/fa05/plantilla-persona.md` y `/descargas/fa05/plantilla-mapa-empatia.md`.
+2. Entrevista brevemente (10 minutos) a un compañero, familiar o a ti mismo recordando la última vez que estudiaron o compraron algo desde el celular.
+3. Llena la ficha de **Persona** (solo contexto real, objetivos, restricciones de dispositivo y 2 citas textuales) y los 4 cuadrantes del **Mapa de Empatía**, subrayando al menos una contradicción entre **Dice** y **Hace** o un dolor concreto.
+
+**Cómo comprobar tu resultado:** tu ficha no debe contener datos demográficos irrelevantes inventados, debe incluir al menos 2 citas literales entre comillas y debe cerrar con 1 problema concreto listo para traducir a «¿Cómo podríamos…?» en la lección 5.
 
 ## Practica
 
@@ -95,6 +184,70 @@ Descarga estas plantillas en Markdown y llénalas con tus entrevistas reales ant
   ]}
 >
   ¿Para qué sirve trazar un *User Journey Map* antes de empezar a bocetar?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '«El participante dudó 12 segundos y tocó dos veces el ícono de carpeta antes de volver atrás.»',
+    '«El participante estaba distraído y no quiso leer la pantalla.»',
+    '«Al usuario claramente le encantó el nuevo diseño.»',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: describe hechos observables y medibles sin juzgar ni adivinar intenciones.',
+    'Adivina un estado mental en lugar de describir lo que ocurrió en la pantalla.',
+    'Es una interpretación subjetiva sin evidencia concreta.',
+  ]}
+>
+  ¿Cuál de estas anotaciones de investigación está redactada como una **observación objetiva** y no como un juicio subjetivo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'La investigación cuantitativa revela DÓNDE y CUÁNTOS usuarios abandonan; la cualitativa revela POR QUÉ ocurre y qué rodeos inventan.',
+    'La investigación cualitativa reemplaza por completo a la analítica de datos.',
+    'Ambas técnicas responden exactamente lo mismo.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: combinar ambas evita adivinar causas solo con números o generalizar anécdotas aisladas sin medir su frecuencia.',
+    'Los datos cuantitativos siguen siendo necesarios para medir alcance e impacto.',
+    'Cada una aporta una mitad complementaria del diagnóstico.',
+  ]}
+>
+  ¿Cómo se complementan la investigación **cuantitativa** y la **cualitativa** al diagnosticar un problema de experiencia de usuario?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Agrupar observaciones individuales de varias entrevistas según patrones repetidos para descubrir temas prioritarios.',
+    'Dibujar pantallas en alta fidelidad antes de entrevistar.',
+    'Asignar colores aleatorios a los botones.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el affinity mapping convierte decenas de notas dispersas en pocos dolores claros respaldados por frecuencia.',
+    'Ocurre después de entrevistar y antes de idear pantallas.',
+    'No tiene relación con paletas de color.',
+  ]}
+>
+  ¿Para qué sirve un **diagrama de afinidad (*affinity mapping*)** después de completar cinco entrevistas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Representar patrones de comportamiento y restricciones compartidos por un grupo de entrevistados (normalmente 1 a 3 fichas por producto).',
+    'Crear una ficha distinta con biografía completa para cada persona entrevistada.',
+    'Sustituir las pruebas con usuarios reales en las fases siguientes.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: sintetizar patrones comunes mantiene el foco del equipo en las necesidades reales más frecuentes.',
+    'Hacer una ficha por individuo impide ver qué problemas se repiten.',
+    'Las personas orientan el diseño, pero siempre hay que probar los prototipos con usuarios reales.',
+  ]}
+>
+  ¿Cuál es el propósito correcto de sintetizar entrevistas en fichas de *persona*?
 </Pregunta>
 
 ## Tarjetas de repaso

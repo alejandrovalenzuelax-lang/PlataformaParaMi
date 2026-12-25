@@ -2,7 +2,7 @@
 titulo: "Gestión de seguridad, políticas e ISO/IEC 27001"
 materia: FP28
 orden: 7
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -32,6 +32,107 @@ Una política de seguridad útil es breve, concreta y verificable (por ejemplo: 
 ## ISO/IEC 27001 en términos generales
 
 **ISO/IEC 27001** es el estándar internacional de referencia para un **Sistema de Gestión de Seguridad de la Información (SGSI)**. No impone una marca de software: pide un ciclo continuo de **Planificar, Hacer, Verificar y Actuar (PHVA)** —evaluar riesgos, aplicar controles proporcionales, auditar su eficacia y corregir desviaciones.
+
+## Matriz de riesgos, controles proporcionales y errores comunes en gestión
+
+Un buen SGSI no busca bloquear el trabajo del equipo con burocracia, sino tomar decisiones informadas sobre **riesgo inherente** (antes de controles) frente a **riesgo residual** (después de controles). En proyectos reales se clasifica cada riesgo con una matriz sencilla (`Probabilidad 1–5 × Impacto 1–5 = Nivel 1–25`) y se priorizan primero los riesgos altos (`≥ 15`).
+
+Errores frecuentes en gestión de seguridad:
+
+- **Tratar el cumplimiento (ISO 27001 / LFPDPPP) como un trámite de una vez al año:** el ciclo PHVA existe porque cada mes cambian el código, los proveedores y las amenazas; la seguridad es continua.
+- **No asignar un dueño claro a cada riesgo y control:** si una política dice «alguien debe revisar permisos cada trimestre» sin un responsable nombrado ni fecha, nadie la ejecuta.
+- **Imponer controles más costosos que el activo protegido:** gastar `$200 000` al año en hardware redundante para un blog estático cuyo impacto por caída es `$500` es mala ingeniería; los controles siempre deben ser proporcionales al riesgo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Evaluar riesgo inherente frente a riesgo residual en una matriz `5 × 5`
+
+Riesgo: «Exposición accidental de una llave de API en un repositorio Git».
+
+1. **Riesgo inherente (sin controles):** Probabilidad `4` (alta, fácil olvidar `.env`) × Impacto `5` (crítico, cobros o acceso no autorizado) = **`20 / 25` (Crítico)**.
+2. **Controles aplicados (Mitigar):** `.gitignore`, variables en *GitHub Secrets*, escaneo automático con **Gitleaks** en CI y rotación periódica.
+3. **Riesgo residual (con controles):** Probabilidad baja a `1`, Impacto baja a `3` (llaves con mínimo privilegio y alerta inmediata) = **`3 / 25` (Bajo, aceptable y documentado)**.
+
+### Ejemplo 2: Aplicar el ciclo PHVA de ISO/IEC 27001 a una política de acceso
+
+1. **Planificar:** definir política («100 % de las cuentas de repositorio usan MFA y revisión obligatoria en `main`»).
+2. **Hacer:** activar protección de rama y MFA obligatoria en la organización de GitHub.
+3. **Verificar:** revisar mensualmente el informe de miembros y los logs de CI para confirmar cumplimiento del `100 %`.
+4. **Actuar:** si un miembro nuevo entró sin llave FIDO2 o falló un flujo, corregir el proceso de alta (*onboarding*) y ajustar la política.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir el tratamiento adecuado para cuatro riesgos reales"
+  pista="Mitigar = añadir controles; Evitar = eliminar la actividad/dato; Transferir = seguro/contrato; Aceptar = asumir riesgo residual bajo."
+>
+  Asigna el tratamiento (`Mitigar`, `Evitar`, `Transferir`, `Aceptar`) a cada decisión:
+  a) Una tienda deja de almacenar números de tarjeta propios y usa una pasarela certificada PCI-DSS.
+  b) Se activa MFA y Argon2id en el inicio de sesión de la app.
+  c) Se documenta que una caída de 10 minutos al mes en un sitio personal de apuntes no justifica pagar un segundo proveedor redundante.
+  d) Se contrata un seguro contra pérdidas financieras por interrupción de negocio tras evaluar riesgos remanentes.
+<div slot="solucion">
+
+- a) **Evitar** (elimina el manejo directo de tarjetas) / **Transferir** parte del cumplimiento a la pasarela.
+- b) **Mitigar** (reduce la probabilidad de compromiso de cuentas).
+- c) **Aceptar** (riesgo residual bajo y documentado).
+- d) **Transferir** (comparte impacto financiero con la aseguradora; nunca reemplaza los controles técnicos).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular riesgo inherente, riesgo residual y reducción porcentual"
+  pista="Nivel = Probabilidad × Impacto; Reducción % = ((Inherente - Residual) / Inherente) × 100."
+>
+  Un riesgo tiene Probabilidad `4` e Impacto `5` antes de controles. Tras implementar MFA, mínimo privilegio y respaldos 3-2-1, baja a Probabilidad `1` e Impacto `4`. Calcula el riesgo inherente, el riesgo residual y el porcentaje de reducción del puntaje.
+<div slot="solucion">
+
+- **Riesgo inherente:** `4 × 5 = 20`.
+- **Riesgo residual:** `1 × 4 = 4`.
+- **Reducción:** `((20 - 4) / 20) × 100 = (16 / 20) × 100 = 80 %`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Convertir una política vaga en una regla verificable"
+  pista="Una buena política define qué se exige, a quién aplica y cómo se comprueba objetivamente."
+>
+  Reescribe esta política vaga para que sea auditable y clara: *«Los desarrolladores deben ser cuidadosos con la seguridad del código y las contraseñas»*.
+<div slot="solucion">
+
+Ejemplo verificable:
+- «Todas las cuentas de GitHub y nube del equipo deben tener **MFA activa** y contraseñas únicas de al menos 14 caracteres en gestor».
+- «Todo cambio a la rama `main` requiere **Pull Request aprobado por otra persona** y pasar en verde las verificaciones automáticas de CI (pruebas, CSP y escaneo de secretos)».
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Relacionar la minimización de datos con LFPDPPP e ISO 27001"
+  pista="Menos datos personales recolectados significa menor riesgo de fuga, menor costo de protección y mayor cumplimiento legal."
+>
+  Un formulario de boletín educativo solo necesita el correo electrónico, pero marketing propone pedir además fecha de nacimiento, domicilio y CURP «por si luego sirven». Argumenta en 3 puntos (técnico, de riesgo y de privacidad) por qué debe aplicarse minimización de datos.
+<div slot="solucion">
+
+1. **Tratamiento del riesgo (Evitar):** cada dato personal extra que no necesitas amplía el impacto si ocurre una brecha; no pedirlo elimina ese riesgo por completo.
+2. **Privacidad y cumplimiento (LFPDPPP / GDPR):** el principio de proporcionalidad exige recolectar únicamente los datos estrictamente necesarios para la finalidad informada.
+3. **Operación y confianza:** reduce obligaciones de resguardo, facilita el ejercicio de derechos ARCO y mejora la confianza y conversión del usuario.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Crea una matriz de riesgos sencilla (`5 × 5`) con 4 riesgos concretos para un proyecto web propio (por ejemplo: fuga de llave de API, cuenta comprometida sin MFA, pérdida de base de datos, dependencia vulnerable).
+2. Para cada fila anota: `Riesgo inherente (P × I)`, `Tratamiento elegido`, `Control concreto` y `Riesgo residual`.
+3. Revisa `docs/SEGURIDAD.md` en este repositorio para ver cómo un proyecto real documenta hallazgos, controles y seguimiento.
+4. **Criterio de comprobación:** tu matriz ordena los 4 riesgos de mayor a menor puntaje inherente y cada uno tiene un control verificable asignado.
 
 <Video youtube="bPVaOlJ6ln0" inicio="8:00" fin="12:30" titulo="Cybersecurity: Crash Course Computer Science #31" canal="CrashCourse (inglés)" />
 
@@ -83,6 +184,70 @@ Una política de seguridad útil es breve, concreta y verificable (por ejemplo: 
   ]}
 >
   ¿Por qué conviene que las políticas de seguridad sean concretas y verificables?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El nivel de riesgo que permanece después de aplicar y verificar los controles defensivos elegidos.',
+    'El costo total en dinero de comprar todos los firewalls de la empresa durante el primer año.',
+    'La lista de amenazas que el equipo decidió ocultar para no incluirlas en la auditoría anual.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: el riesgo residual se mide tras aplicar controles y debe aceptarse formalmente si está dentro del apetito de riesgo.',
+    'No es un presupuesto de compras, sino la exposición remanente.',
+    'Ocultar amenazas viola cualquier estándar de gestión de riesgos.',
+  ]}
+>
+  ¿Qué es el **riesgo residual** en un análisis de seguridad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Transferir el riesgo mediante una póliza elimina la necesidad de usar MFA, parches y respaldos.',
+    'Aceptar un riesgo significa ignorarlo sin documentarlo ni medir su impacto posible.',
+    'Los controles de seguridad deben ser proporcionales al valor del activo y al riesgo, evitando gastar más que el daño potencial.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Los seguros transfieren parte del impacto financiero pero exigen controles mínimos y no evitan daños operativos ni reputacionales.',
+    'Aceptar un riesgo requiere evaluarlo y documentarlo formalmente con aprobación responsable.',
+    'Correcto: la gestión de riesgos busca equilibrio racional entre costo del control y reducción de exposición.',
+  ]}
+>
+  ¿Qué principio económico y técnico guía la selección de controles en un SGSI (ISO/IEC 27001)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Inherente = 20, residual = 4, con una reducción del 80 % en el puntaje de riesgo.',
+    'Inherente = 9, residual = 5, porque probabilidad e impacto siempre se suman en lugar de multiplicarse.',
+    'Inherente = 20, residual = 16, porque aplicar MFA nunca reduce la probabilidad de compromiso.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: 4 × 5 = 20, 1 × 4 = 4, y (20 - 4) / 20 = 80 % de reducción.',
+    'En matrices de riesgo estándar el puntaje se calcula multiplicando Probabilidad × Impacto.',
+    'MFA y mínimo privilegio reducen drásticamente la probabilidad de compromiso (de 4 a 1).',
+  ]}
+>
+  Un riesgo tiene Probabilidad `4` e Impacto `5` antes de controles, y tras aplicar MFA y respaldos baja a Probabilidad `1` e Impacto `4`. ¿Cuáles son su riesgo inherente, residual y reducción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Verificar, porque audita si los controles implementados en Hacer se cumplen en la práctica.',
+    'Planificar, porque ocurre exclusivamente una vez cuando se funda la empresa y nunca se repite.',
+    'Actuar, porque consiste en corregir desviaciones detectadas durante las auditorías y mejorar el SGSI.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Verificar revisa y audita el cumplimiento; la corrección y mejora del proceso corresponde a Actuar.',
+    'Planificar se revisa cíclicamente, no una sola vez en la vida de la organización.',
+    'Correcto: en el ciclo PHVA, Actuar cierra el bucle corrigiendo hallazgos para el siguiente ciclo.',
+  ]}
+>
+  Tras una auditoría interna que detectó que dos cuentas nuevas no tenían MFA activa, el equipo actualiza su proceso de alta (*onboarding*) para impedirlo en el futuro. ¿A qué fase del ciclo PHVA corresponde esa mejora?
 </Pregunta>
 
 ## Tarjetas para repasar

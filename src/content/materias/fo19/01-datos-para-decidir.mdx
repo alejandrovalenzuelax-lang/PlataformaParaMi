@@ -2,7 +2,7 @@
 titulo: "Datos para decidir"
 materia: FO19
 orden: 1
-duracion_min: 20
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -41,6 +41,94 @@ La ingeniería de datos mantiene la extracción y las validaciones. El análisis
 
 <Clave>Una pregunta medible aclara qué se cuenta, dónde, cuándo y quién usará la respuesta.</Clave>
 
+## Por qué el análisis empieza por la decisión y no por los datos
+
+Un error muy frecuente en proyectos de inteligencia de negocios (BI) es descargar diez archivos CSV, abrir una herramienta de gráficas y empezar a cruzar columnas «a ver qué sale». Cuando trabajas así, casi siempre terminas con un tablero vistoso que nadie consulta dos semanas después porque no responde ninguna decisión real.
+
+La disciplina correcta invierte el orden: **decisión → pregunta medible → datos necesarios → modelo → acción → medición del efecto**. Cada nivel de decisión cambia tres cosas concretas:
+- **Horizonte temporal:** operativo (horas/días), táctico (semanas/meses) o estratégico (semestres/años).
+- **Granularidad:** ticket individual o turno (operativo), resumen semanal por producto (táctico) o tendencia anual por zona geográfica (estratégico).
+- **Costo de equivocarse:** reordenar 5 paquetes de más cuesta poco; abrir una sucursal en la zona equivocada puede quebrar el negocio.
+
+### Errores comunes al formular preguntas de negocio
+
+- **Usar adjetivos vagos en vez de medidas:** palabras como «bueno», «popular», «alto» o «eficiente» no se pueden calcular en SQL ni en una hoja de cálculo hasta que las traduces a una métrica exacta.
+- **Omitir el periodo y la población:** preguntar «¿cuánto vendimos?» sin indicar qué sucursal, qué categoría y qué fechas produce respuestas incomparables entre dos analistas.
+- **Confundir describir con decidir:** saber que ayer se vendieron 42 paquetes es información, pero sin umbral de reorden ni tiempo de entrega del proveedor todavía no dispara ninguna acción.
+
+### Cómo se conecta con el resto de FO19
+
+En esta unidad defines la pregunta y la decisión; en la lección 2 la conviertes en KPIs con fórmula y meta; en las lecciones 3 y 4 verificas fuentes y armas un flujo ETL reproducible; en la 5 diseñas el esquema estrella; en la 6 y 7 analizas y visualizas el censo de Aguascalientes; y en la 8 cuidas privacidad, sesgos y gobierno.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: transformar una duda vaga en pregunta medible (papelería)
+
+Duda inicial de la dueña: *"¿Se vende bien el papel antes de exámenes?"*
+
+1. **Identificamos la decisión:** definir cuántos paquetes de hojas tamaño carta pedir el lunes para no quedarse sin existencia durante la semana de exámenes.
+2. **Fijamos los cuatro elementos de la pregunta:**
+   - *Qué se cuenta (medida):* número de paquetes de 500 hojas tamaño carta vendidos.
+   - *Dónde / población:* sucursal frente a la escuela, turno matutino (7:00 a 13:00).
+   - *Cuándo (periodo):* semanas de exámenes parciales de los últimos 3 cuatrimestres frente a semanas regulares.
+   - *Quién decide:* la encargada de compras, comparando contra el inventario del lunes y el plazo de entrega de 2 días del proveedor.
+3. **Pregunta final:** *«¿Cuántos paquetes de 500 hojas carta se venden por día en el turno matutino durante semanas de exámenes frente a semanas regulares, para ajustar el pedido del lunes con 2 días de anticipación?»*
+
+### Ejemplo 2: clasificar tres decisiones y sus datos necesarios (proyecto FO19)
+
+Supón que un municipio de Aguascalientes planea instalar módulos de vacunación:
+- **Operativa (hoy):** ¿cuántas dosis quedan en el módulo del centro a las 14:00 para reabastecerlo esta tarde? (Requiere conteo en tiempo real del módulo.)
+- **Táctica (este trimestre):** ¿en qué días de la semana hay mayor espera para ajustar turnos del personal? (Requiere tickets de atención por día y hora de las últimas 8 semanas.)
+- **Estratégica (este año):** ¿en qué municipios se concentra la población de Aguascalientes según el Censo 2020 para priorizar nuevas sedes? (Requiere totales municipales del Censo 2020 del INEGI + mapa de cobertura actual.)
+
+## Ejercicios propuestos
+
+<Ejercicio
+  nivel="basico"
+  titulo="Corrige tres preguntas ambiguas de negocio"
+  pista="Asegúrate de que cada pregunta corregida mencione: qué medida se calcula, sobre qué grupo o lugar y en qué periodo."
+  solucion="a) '¿Cuál fue el monto promedio de compra por ticket en la Tienda de ejemplo A durante marzo de 2026?' b) '¿Qué porcentaje de alumnos de primer ingreso completó al menos 4 lecciones en sus primeras 2 semanas?' c) '¿Cuántos pedidos llegaron después del plazo prometido en cada colonia durante el último mes?'"
+>
+  Reescribe estas tres preguntas vagas para que sean medibles: a) «¿Los clientes gastan suficiente?», b) «¿Los estudiantes están activos?», c) «¿Las entregas van bien?».
+</Ejercicio>
+
+<Ejercicio
+  nivel="basico"
+  titulo="Ubica cada caso en operativo, táctico o estratégico"
+  pista="Fíjate en el horizonte de tiempo (hoy, este trimestre o próximos años) y en qué tan reversible es la decisión."
+  solucion="a) Operativa (ajuste del día). b) Táctica (revisión mensual/trimestral de catálogo y horarios). c) Estratégica (inversión de largo plazo en infraestructura)."
+>
+  Clasifica cada decisión: a) Pedir 20 garrafones extra hoy porque subió la temperatura. b) Cambiar el horario de apertura los domingos durante la temporada de verano. c) Construir un almacén refrigerado propio para expandirse a tres estados vecinos.
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Asigna roles en un incidente de cifras distintas"
+  pista="Recuerda los tres roles del ciclo de BI: ingeniería de datos (extracción y calidad), análisis (definición de medidas) y negocio (contexto y decisión)."
+  solucion="1) Ingeniería de datos verifica que la extracción no haya duplicado filas ni omitido un archivo del día. 2) Análisis verifica que ambos reportes usen exactamente la misma fórmula y filtros de fecha/cancelaciones. 3) Negocio confirma si hubo un evento real (como un cierre por inventario o promoción) que explique la variación."
+>
+  En una reunión semanal, el reporte de ventas muestra `$48,200` y el archivo de caja muestra `$51,900`. Explica qué revisa cada uno de los tres roles del ciclo de BI (ingeniería de datos, análisis y negocio).
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseña el ciclo completo de BI para un problema de estudio"
+  pista="Recorre los 4 pasos del ciclo de BI: decisión/pregunta → datos/calidad → análisis/acción → medición posterior."
+  solucion="1) Decisión y pregunta: decidir qué materia repasar primero cada semana preguntando '¿en qué materia tuve menor porcentaje de aciertos en mis preguntas y tarjetas durante los últimos 14 días?'. 2) Datos: registros de progreso y repasos FSRS en IndexedDB, verificando que no haya sesiones vacías. 3) Acción: asignar 2 bloques extra de 25 min a la materia con menor acierto. 4) Medición posterior: tras 2 semanas comparar si el porcentaje de aciertos subió al menos 15 puntos porcentuales."
+>
+  Aplica los 4 pasos del ciclo de BI a tu propio estudio en `PlataformaParaMi`: formula una pregunta medible, identifica la fuente de datos, define la acción concreta y establece cómo comprobarás en 2 semanas si la acción funcionó.
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+**Objetivo:** redactar una ficha de decisión y pregunta medible para el proyecto FO19 usando datos reales del censo de Aguascalientes.
+
+1. Abre la lección 6 de FO19 (o revisa el resumen del Censo 2020 de Aguascalientes) y anota tres variables disponibles (`poblacion`, `viviendas_habitadas`, `habitantesPorVivienda`).
+2. Escribe en tus Apuntes una ficha con 5 líneas: **Decisión** (operativa, táctica o estratégica), **Pregunta medible** (medida + lugar + periodo), **Qué responde el Censo 2020**, **Qué fuente externa faltaría para decidir hoy** y **Cómo medirías el resultado tras actuar**.
+3. Revisa tu pregunta contra la lista de verificación: ¿puedes responderla con un número o una tabla sin interpretar adjetivos subjetivos?
+
+**Cómo comprobar tu resultado:** tu ficha debe nombrar explícitamente la unidad de medida (personas o viviendas), el territorio (municipios de Aguascalientes), el corte temporal (Censo 2020) y al menos una limitación explícita del corte para decisiones actuales.
+
 Para el proyecto FO19, escribe una pregunta que el censo municipal de Aguascalientes pueda contestar con un solo corte. Por ejemplo, ¿en qué municipios se concentra la población de 2020? Anota qué otra fuente necesitarías para planear una ruta de servicio hoy.
 
 ## Video de apoyo
@@ -63,6 +151,26 @@ Para el proyecto FO19, escribe una pregunta que el censo municipal de Aguascalie
 <Pregunta opciones={["Reordenar mañana","Revisar inventario a las 10","Abrir otra sucursal"]} correcta={2}
           explicacion={["Es una decisión operativa de corto plazo.","Es una actividad operativa.","Cambia la capacidad y el alcance del negocio a largo plazo."]}>
   ¿Cuál es un ejemplo de decisión estratégica?
+</Pregunta>
+
+<Pregunta opciones={["Un dato aislado","Información organizada","Conocimiento aplicado a una acción"]} correcta={1}
+          explicacion={["Un dato aislado sería un solo ticket individual sin agrupar.","Correcto: al agrupar y resumir registros para responder cuánto se vendió cada día de la semana obtienes información.","El conocimiento aparece cuando cruzas esa información con el contexto (calendario escolar, tiempo del proveedor) para tomar una acción."]}>
+  Una tabla que resume el total de paquetes vendidos cada día de la semana durante octubre corresponde a:
+</Pregunta>
+
+<Pregunta opciones={["Empezar por la decisión y formular una pregunta medible antes de buscar o modelar datos","Crear 15 gráficas primero y luego pensar para qué podrían servir","Eliminar la etapa de medición posterior porque ya se tomó la decisión"]} correcta={0}
+          explicacion={["Correcto: partir de la decisión garantiza que el modelo y las visualizaciones respondan a una necesidad concreta.","Hacer gráficas sin pregunta suele producir tableros decorativos que nadie usa.","Medir qué pasó después cierra el ciclo de BI y permite corregir el rumbo."]}>
+  ¿Qué práctica sigue correctamente el ciclo de inteligencia de negocios (BI)?
+</Pregunta>
+
+<Pregunta opciones={["Cambiar el horario de entregas durante todo el trimestre para reducir retrasos","Confirmar si el paquete #402 ya salió de bodega","Fusionar la empresa con un competidor nacional"]} correcta={0}
+          explicacion={["Correcto: ajustar procesos y recursos en un horizonte de semanas o meses es una decisión táctica.","Confirmar un envío puntual es una actividad operativa.","Una fusión cambia el rumbo a largo plazo: es estratégica."]}>
+  ¿Cuál de estas opciones ejemplifica una decisión **táctica**?
+</Pregunta>
+
+<Pregunta opciones={["Porque el Censo 2020 refleja un corte pasado y no incluye horarios de demanda, presupuesto ni ubicación de competidores actuales","Porque los datos del INEGI no tienen totales municipales","Porque el análisis de datos nunca sirve para decisiones estratégicas"]} correcta={0}
+          explicacion={["Correcto: conocer el límite de una fuente y qué fuentes complementarias faltan es parte esencial de un buen análisis.","El Censo 2020 sí tiene totales municipales oficiales para los 11 municipios de Aguascalientes.","Los datos censales sí orientan decisiones estratégicas cuando se combinan con contexto operativo actual."]}>
+  Si usas el Censo 2020 de Aguascalientes para planear una nueva ruta de servicio en 2026, ¿por qué necesitas combinarlo con otras fuentes?
 </Pregunta>
 
 ## Tarjetas de repaso

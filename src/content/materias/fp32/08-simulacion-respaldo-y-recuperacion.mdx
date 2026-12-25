@@ -2,7 +2,7 @@
 titulo: "Simulación, datos de prueba, respaldo y recuperación"
 materia: FP32
 orden: 8
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -30,6 +30,105 @@ Todo plan serio de respaldo define dos métricas:
 - **RTO (*Recovery Time Objective*):** tiempo máximo aceptable para volver a operar tras una falla.
 
 Un respaldo lógico (`pg_dump`) produce un archivo SQL o binario portable ideal para proyectos chicos y medianos; pero recuerda la regla de oro: **si nunca probaste restaurarlo en una base vacía, todavía no tienes respaldo**.
+
+## Estrategia 3-2-1, PITR y errores frecuentes en recuperación
+
+Una regla clásica de confiabilidad para respaldos es **3-2-1**: mantén al menos **3 copias** de tus datos (producción + 2 respaldos), en **2 medios distintos** (por ejemplo disco local + almacenamiento de objetos en la nube) y **1 copia fuera del sitio** (*off-site*) con permisos de solo escritura (*inmutable* o separada de la cuenta de producción) para sobrevivir incluso a un incidente o ransomware.
+
+Cuando un respaldo diario (`RPO = 24 h`) es insuficiente porque perder un día de ventas sería grave, PostgreSQL ofrece **PITR (*Point-In-Time Recovery*)**: combina una copia física base (`pg_basebackup`) con el archivado continuo de segmentos **WAL**, permitiendo restaurar la base exactamente al segundo previo a un `DELETE` accidental (por ejemplo `14:32:05`, logrando un `RPO` de segundos o pocos minutos).
+
+Errores frecuentes en planes de respaldo:
+
+- **Guardar el respaldo únicamente en el mismo disco del servidor:** si muere el disco o el proveedor borra la instancia, pierdes producción y respaldo a la vez.
+- **Confundir replicación con respaldo:** una réplica en tiempo real copia el `DROP TABLE` o `DELETE` accidental en milisegundos; la replicación da **alta disponibilidad (bajo RTO)**, pero **no** sustituye a un respaldo histórico.
+- **No medir cuánto tarda realmente la restauración:** un `pg_dump` de 80 GB puede tardar varias horas en restaurarse y reconstruir índices, incumpliendo un `RTO` comprometido de 30 minutos.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Evaluar si una estrategia cumple RPO y RTO de una tienda en línea
+
+Requisitos del negocio: **RPO ≤ 15 minutos** y **RTO ≤ 30 minutos**.
+
+1. **Propuesta A (solo `pg_dump` diario a las 03:00 AM, restauración tarda 20 min):**
+   - Cumple RTO (`20 ≤ 30 min`), pero **incumple RPO** (si falla a las 22:00 PM se pierden **19 horas** de ventas).
+2. **Propuesta B (`pg_basebackup` diario + archivado continuo de WAL cada 5 min + script automático de restauración probado en 18 min):**
+   - RPO real: **`5 min ≤ 15 min`** (cumple).
+   - RTO real: **`18 min ≤ 30 min`** (cumple).
+
+### Ejemplo 2: Calcular tamaño de datos sintéticos para simular 1 año de carga
+
+Una cafetería con 3 sucursales registra en promedio `400` pedidos diarios con `2.5` artículos por pedido y `350 bytes` promedio por fila (incluyendo índices):
+
+1. Pedidos al año: `400 × 365 = 146 000` filas en `pedidos`.
+2. Detalles al año: `146 000 × 2.5 = 365 000` filas en `pedido_detalle`.
+3. Total de filas simuladas: `511 000` filas × `350 bytes ≈ 178.85 MB` (~`170.6 MiB`) — cabe sobrado en una laptop para probar `EXPLAIN ANALYZE` con carga realista antes del lanzamiento.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular la pérdida real de datos según frecuencia de respaldo"
+  pista="En el peor caso, el fallo ocurre justo un minuto antes del siguiente respaldo programado."
+>
+  Una base de datos realiza respaldos completos cada `6 horas` (00:00, 06:00, 12:00, 18:00) sin archivado de WAL. Si el disco falla a las `17:45`, ¿cuántas horas y minutos de datos se pierden y cuál es el RPO en el peor caso?
+<div slot="solucion">
+
+- Último respaldo disponible: `12:00`.
+- Pérdida en este incidente: de `12:00` a `17:45` = **`5 horas y 45 minutos`** de transacciones perdidas.
+- **RPO en el peor caso:** **`6 horas`** (si fallara a las `17:59`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué una réplica en vivo no reemplaza a un respaldo?"
+  pista="Piensa qué hace una réplica síncrona cuando un desarrollador ejecuta por error DELETE FROM pedidos sin WHERE."
+>
+  Un compañero dice: «Ya tenemos replicación primaria-secundaria en dos servidores distintos, así que no necesitamos respaldos diarios». Explica exactamente por qué esa afirmación es peligrosa.
+<div slot="solucion">
+
+- La replicación protege contra fallos de **hardware** (si muere el servidor primario, el secundario toma el relevo con RTO muy bajo).
+- Sin embargo, si alguien ejecuta por error `DELETE FROM pedidos;` sin `WHERE` o un bug corrompe datos, la réplica **replica exactamente el mismo borrado en milisegundos**. Solo un **respaldo histórico (o PITR con WAL)** permite volver al instante anterior al error humano.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diseñar una estrategia que cumpla la regla 3-2-1"
+  pista="Verifica: 3 copias totales, 2 tipos de almacenamiento distintos y al menos 1 fuera de la ubicación/cuenta principal."
+>
+  Un negocio local guarda su base SQLite en una computadora de caja y copia cada noche el archivo a una carpeta `C:\respaldos\` en el **mismo disco**. Explica qué reglas de `3-2-1` incumple y propón una mejora sencilla y económica.
+<div slot="solucion">
+
+- **Incumple todo `3-2-1`:** solo tiene 2 copias (no 3), en 1 solo medio físico (si el disco falla o se roban la PC, se pierden ambas copias) y 0 copias fuera del sitio.
+- **Mejora sencilla:** (1) base activa en la PC, (2) respaldo cifrado automático en un disco USB externo o NAS local, y (3) copia diaria cifrada en almacenamiento en la nube externo con historial de versiones.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Probar una restauración completa de PlataformaParaMi"
+  pista="Piensa en cómo funciona /ajustes: exportar JSON, borrar datos locales e importar el JSON para validar integridad."
+>
+  En PlataformaParaMi los datos viven en IndexedDB del navegador. Diseña un procedimiento verificable de 4 pasos para comprobar que el respaldo JSON exportado desde `/ajustes` realmente restaura tu progreso y apuntes sin pérdida.
+<div slot="solucion">
+
+1. Anota antes de exportar el conteo exacto de lecciones completadas, apuntes y tarjetas FSRS.
+2. En `/ajustes`, pulsa **Exportar respaldo** y verifica que el archivo `.json` descargado tenga tamaño `> 0` bytes y JSON válido.
+3. Abre una ventana de incógnito (entorno limpio aislado, sin tocar tu perfil principal) e importa ese archivo `.json` en `/ajustes`.
+4. Comprueba que el conteo de lecciones, apuntes y tarjetas coincide al 100 % con el paso 1.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `/ajustes/` en tu instancia local de PlataformaParaMi y realiza el simulacro completo del Ejercicio 4: exporta tu respaldo JSON, impórtalo en una ventana de incógnito y verifica que tus datos se restauran íntegros.
+2. Revisa `src/lib/respaldo.ts` para comprobar qué versión de formato y qué validaciones aplica al importar.
+3. **Criterio de comprobación:** el archivo exportado se importa sin errores en la ventana limpia y restaura exactamente el estado original.
 
 <Video youtube="HXV3zeQKqGY" inicio="30:00" fin="45:00" titulo="SQL Tutorial - Full Database Course for Beginners" canal="freeCodeCamp.org (inglés)" />
 
@@ -81,6 +180,70 @@ Un respaldo lógico (`pg_dump`) produce un archivo SQL o binario portable ideal 
   ]}
 >
   ¿Cómo confirmas de verdad que tu estrategia de respaldos funciona?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Sí, porque las réplicas en vivo ignoran automáticamente cualquier sentencia DELETE que no tenga cláusula WHERE.',
+    'No, porque la replicación copia también borrados accidentales y corrupción en milisegundos; solo da alta disponibilidad.',
+    'Sí, siempre que los dos servidores utilicen la misma versión de PostgreSQL y el mismo sistema operativo.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Una réplica aplica fielmente el registro de transacciones del primario, incluidos los DELETE accidentales.',
+    'Correcto: la replicación reduce el RTO ante caídas de hardware, pero nunca sustituye a los respaldos históricos o PITR.',
+    'Compartir versión y SO no evita replicar errores humanos o corrupción lógica.',
+  ]}
+>
+  ¿Una réplica en tiempo real en otro servidor sustituye la necesidad de mantener respaldos históricos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Restaurar únicamente el esquema de tablas vacías sin ningún registro de clientes.',
+    'Aumentar la velocidad de los índices B-Tree duplicando cada fila de la tabla principal.',
+    'Restaurar la base de datos a un segundo exacto previo a un error combinando una copia base y archivos WAL.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'PITR restaura los datos completos hasta el instante elegido, no solo tablas vacías.',
+    'PITR es una técnica de recuperación ante desastres, no de optimización de índices.',
+    'Correcto: Point-In-Time Recovery logra RPO de segundos o minutos tras errores humanos como un DELETE masivo.',
+  ]}
+>
+  ¿Qué permite lograr **PITR (*Point-In-Time Recovery*)** en PostgreSQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que existan 3 bases de datos de producción activas, 2 desarrolladores y 1 contraseña compartida.',
+    'Mantener al menos 3 copias de los datos, en 2 medios distintos y con al menos 1 copia fuera del sitio principal.',
+    'Realizar 3 respaldos en el mismo disco duro local cada 2 semanas y borrar 1 cada mes.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'La regla 3-2-1 trata sobre redundancia geográfica y de medios para respaldos, no sobre personal ni contraseñas.',
+    'Correcto: evita que un fallo de disco, robo o incendio destruya producción y respaldos simultáneamente.',
+    'Guardar todas las copias en el mismo disco viola tanto los 2 medios distintos como la copia fuera del sitio.',
+  ]}
+>
+  ¿Qué establece la regla **3-2-1** para estrategias de respaldo confiables?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '5 horas y 45 minutos de datos perdidos, porque el último respaldo completo ocurrió a las 12:00.',
+    '15 minutos de datos perdidos, porque solo falta ese tiempo para el siguiente respaldo de las 18:00.',
+    '0 minutos perdidos, porque el disco siempre recupera automáticamente las transacciones sin WAL.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: sin archivado continuo de WAL, todo lo escrito después del respaldo de las 12:00 se pierde.',
+    'La pérdida se mide hacia atrás desde el último respaldo válido (12:00), no hacia adelante.',
+    'Sin archivado externo de WAL, las transacciones posteriores al último respaldo se pierden si muere el disco.',
+  ]}
+>
+  Un servidor hace respaldos completos cada `6 horas` (`00:00, 06:00, 12:00, 18:00`) sin archivado de WAL y sufre una pérdida total de disco a las `17:45`. ¿Cuántos datos se pierden?
 </Pregunta>
 
 ## Tarjetas para repasar

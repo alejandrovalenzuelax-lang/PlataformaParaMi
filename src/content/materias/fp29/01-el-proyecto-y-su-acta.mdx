@@ -2,7 +2,7 @@
 titulo: "El proyecto, acta de constitución e interesados"
 materia: FP29
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -28,6 +28,119 @@ En PlataformaParaMi, `docs/VISION.md` cumple el papel de **acta de constitución
 ## Interesados (*stakeholders*)
 
 Todo proyecto tiene personas afectadas o con poder de decisión: el cliente que paga o usa el producto, el usuario final, quienes mantienen el código y revisores técnicos. Mapearlos por **interés** e **influencia** permite saber a quién consultar en cada decisión y con qué frecuencia comunicar avances.
+
+## La triple restricción y matriz Poder × Interés
+
+Todo proyecto vive equilibrando la **triple restricción**: **Alcance**, **Tiempo** y **Costo** (con la **Calidad** en el centro). Si un cliente duplica el alcance pero exige mantener el mismo tiempo y el mismo costo, el único lugar donde cede el sistema es la calidad (código sin pruebas, accesibilidad rota, deuda técnica).
+
+Para gestionar interesados se utiliza la matriz **Poder (influencia) × Interés**:
+
+- **Alto poder + Alto interés:** gestionar de cerca (revisión frecuente y aprobación de hitos).
+- **Alto poder + Bajo interés:** mantener satisfecho (resúmenes ejecutivos cortos sin ruido técnico).
+- **Bajo poder + Alto interés:** mantener informado (demos o avances periódicos, como usuarios piloto).
+- **Bajo poder + Bajo interés:** monitorear con esfuerzo mínimo.
+
+Errores frecuentes al arrancar un proyecto:
+
+- **Empezar a programar sin criterios de éxito medibles:** «que sea rápido y bonito» es subjetivo; «Lighthouse móvil ≥ 90 y 0 violaciones críticas en axe-core» es verificable.
+- **No listar explícitamente lo que queda FUERA de alcance:** cada omisión ambigua se convierte luego en una discusión sobre si estaba incluida en el precio.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Evaluar la triple restricción en un sitio web para negocio local
+
+Un taller mecánico contrata un sitio informativo (`4` páginas, formulario de cita, despliegue en Cloudflare Pages) para entregar en `3 semanas` por `$12 000` MXN. En la semana 2 pide agregar una tienda en línea completa con catálogo de 500 refacciones:
+
+1. **Restricción afectada:** el **Alcance** se multiplica.
+2. **Opciones reales:** (a) mantener calidad aumentando **Tiempo** (+4 semanas) y **Costo**, o (b) mantener fecha y precio dejando la tienda para **Fase 2** (respetando el acta original).
+3. **Lo que nunca se negocia silenciosamente:** recortar pruebas, accesibilidad o seguridad para «cumplir» a la fuerza.
+
+### Ejemplo 2: Mapear 4 interesados en la matriz Poder × Interés
+
+Para un proyecto de tienda local:
+
+1. **Dueño del negocio (paga y aprueba):** Alto poder, Alto interés → *gestionar de cerca* (reunión semanal de 15 min y aprobación de hitos).
+2. **Contador externo (solo pide formato de factura):** Alto poder, Bajo interés → *mantener satisfecho* (validar requisito fiscal una vez y avisar al cierre).
+3. **Encargada de ventas (usará el panel diario):** Bajo poder, Alto interés → *mantener informada* (pruebas de usabilidad y capacitación).
+4. **Proveedor de dominio externo:** Bajo poder, Bajo interés → *monitorear* solo cuando toque configurar DNS.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distinguir proyecto frente a operación en cuatro actividades"
+  pista="Proyecto = temporal con entregable único; Operación = repetitiva y continua."
+>
+  Clasifica cada actividad como **Proyecto** u **Operación**:
+  a) Migrar una base de datos de MySQL a PostgreSQL antes del 30 de junio.
+  b) Responder tickets diarios de soporte técnico de clientes.
+  c) Diseñar y lanzar el sitio web inicial de una cafetería local.
+  d) Ejecutar automáticamente cada 6 horas el recolector de noticias de la plataforma.
+<div slot="solucion">
+
+- a) **Proyecto** (temporal, fin claro y resultado único).
+- b) **Operación** (continua y repetitiva).
+- c) **Proyecto** (temporal, entregable concreto).
+- d) **Operación** (rutina automatizada continua).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Convertir criterios vagos en criterios de éxito verificables"
+  pista="Reemplaza adjetivos subjetivos («rápido», «seguro», «fácil») por métricas o pruebas objetivas."
+>
+  Reescribe estos tres objetivos vagos de un acta de constitución para que puedan comprobarse objetivamente al final del proyecto:
+  1. «El sitio debe cargar rápido en celular».
+  2. «El sitio debe ser seguro».
+  3. «El cliente debe poder ver sus ventas fácil».
+<div slot="solucion">
+
+1. «Puntaje de rendimiento **Lighthouse ≥ 90** en perfil móvil y peso de JS ≤ 150 KB gzip».
+2. «**HTTPS obligatorio**, encabezados de seguridad (`CSP`, `nosniff`, `Referrer-Policy`) activos y cero secretos en el repositorio».
+3. «Un usuario nuevo encuentra el total de ventas del mes en **menos de 2 clics** desde la portada en pruebas de usabilidad».
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Ubicar cuatro interesados en la matriz Poder × Interés"
+  pista="Pregúntate: ¿puede aprobar o cancelar el proyecto (Poder)? ¿Le afecta su trabajo diario (Interés)?"
+>
+  En una app interna de inventario escolar: (A) Directora que aprueba el presupuesto y usa reportes mensuales, (B) Auxiliar de almacén que registrará entradas cada hora, (C) Área jurídica que solo revisa el aviso de privacidad al final, (D) Proveedor de internet del plantel. Ubícalos en los 4 cuadrantes.
+<div slot="solucion">
+
+- **Alto poder + Alto interés (Gestionar de cerca):** (A) Directora.
+- **Bajo poder + Alto interés (Mantener informado):** (B) Auxiliar de almacén.
+- **Alto poder + Bajo interés (Mantener satisfecho):** (C) Área jurídica.
+- **Bajo poder + Bajo interés (Monitorear):** (D) Proveedor de internet.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Redactar una mini-acta de constitución de una página"
+  pista="Incluye: Objetivo, 3 entregables incluidos, 2 elementos explícitamente fuera de alcance y 2 criterios de éxito medibles."
+>
+  Redacta la estructura de un acta ligera para construir el sitio web de un consultorio dental ficticio («Consultorio Ejemplo A») con presupuesto fijo de `$10 000` MXN y plazo de `3 semanas`.
+<div slot="solucion">
+
+- **Objetivo:** publicar un sitio informativo móvil que permita a pacientes consultar servicios, horarios y agendar cita por WhatsApp/formulario.
+- **Incluido:** portada, página de servicios, mapa/horarios, formulario de contacto y despliegue en HTTPS.
+- **Fuera de alcance:** expediente clínico electrónico, cobros en línea con tarjeta y app nativa iOS/Android.
+- **Criterios de éxito:** Lighthouse móvil ≥ 90, 0 errores críticos en `axe-core` y entrega probada en celular y escritorio.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `docs/VISION.md` en este repositorio y léelo completo con ojos de administrador de proyectos.
+2. Identifica y anota en tu cuaderno: (a) el objetivo central, (b) 3 restricciones no negociables, (c) 2 cosas explícitamente fuera de alcance y (d) quiénes son los interesados del proyecto.
+3. **Criterio de comprobación:** puedes señalar en `docs/VISION.md` las cuatro secciones de un acta de constitución real sin recurrir a plantillas vacías.
 
 <Video youtube="9TycLR0TqFA" inicio="0:00" fin="4:00" titulo="Introduction to Scrum - 7 Minutes" canal="Uzility (inglés)" />
 
@@ -79,6 +192,70 @@ Todo proyecto tiene personas afectadas o con poder de decisión: el cliente que 
   ]}
 >
   ¿Quiénes son los interesados (stakeholders) de un proyecto de software?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Mantener intactas las tres restricciones sin ninguna consecuencia sobre la calidad del producto.',
+    'Comprometer la calidad técnica (pruebas, seguridad o accesibilidad) a menos que se ajuste el tiempo o el costo.',
+    'Reducir automáticamente el tiempo de entrega porque agregar funciones acelera la compilación.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'En la triple restricción, expandir el alcance sin ajustar tiempo ni costo inevitablemente presiona la calidad.',
+    'Correcto: la triple restricción hace visible el intercambio entre alcance, tiempo, costo y calidad.',
+    'Agregar alcance aumenta el trabajo y la complejidad, nunca reduce el tiempo.',
+  ]}
+>
+  Según la **triple restricción** de proyectos, ¿qué ocurre si se duplica el alcance exigiendo exactamente la misma fecha y el mismo presupuesto?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Gestionar de cerca con reuniones diarias de detalle técnico y revisión de cada commit.',
+    'Ignorarlo completamente hasta después de publicar el sistema en producción.',
+    'Mantenerlo satisfecho consultando su requisito clave a tiempo y entregando resúmenes concisos sin ruido.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Un interesado con bajo interés diario se satura con detalles técnicos frecuentes.',
+    'Ignorar a alguien con alto poder puede provocar un bloqueo o rechazo al final del proyecto.',
+    'Correcto: el cuadrante Alto poder + Bajo interés se atiende manteniéndolo satisfecho con comunicación puntual.',
+  ]}
+>
+  El área jurídica tiene **alto poder** (puede detener el lanzamiento si falta el aviso de privacidad) pero **bajo interés** en el avance técnico diario. ¿Cómo debes gestionarla?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Un puntaje Lighthouse móvil mayor o igual a 90 y cero violaciones críticas en axe-core.',
+    'Que el sitio se vea moderno, profesional y agrade a la mayoría de los visitantes.',
+    'Que el código fuente esté escrito con entusiasmo y siguiendo buenas intenciones.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: es objetivo, medible y verificable por cualquier persona al cierre del proyecto.',
+    '«Moderno» y «profesional» son subjetivos y generan disputas al momento de aprobar la entrega.',
+    'Las intenciones no se pueden verificar en una prueba de aceptación.',
+  ]}
+>
+  ¿Cuál de los siguientes es un **criterio de éxito verificable** adecuado para un acta de constitución?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Permite cobrar horas extra sin avisarle previamente al cliente cuando surgen dudas.',
+    'Sirve únicamente como requisito decorativo para proyectos gubernamentales de varios años.',
+    'Establece una frontera clara que previene malentendidos y frena el crecimiento descontrolado del alcance.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Su propósito es la transparencia previa, nunca sorprender con cobros ocultos.',
+    'Incluso en un proyecto freelance de dos semanas, aclarar exclusiones ahorra conflictos.',
+    'Correcto: dejar por escrito qué NO está incluido protege tanto al cliente como al equipo.',
+  ]}
+>
+  ¿Por qué una buena acta de constitución incluye siempre una sección explícita de **«Fuera de alcance»**?
 </Pregunta>
 
 ## Tarjetas para repasar
