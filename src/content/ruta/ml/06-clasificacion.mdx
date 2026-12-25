@@ -2,7 +2,7 @@
 titulo: "Clasificación: regresión logística, k-NN y matriz de confusión"
 ruta: ml
 orden: 6
-duracion_min: 30
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -46,6 +46,170 @@ Mueve el deslizador de umbral en el siguiente simulador y observa la tensión di
 <Cuidado>
   Nunca evalúes un problema con clases desbalanceadas (como fraude, intrusiones o enfermedades raras) usando únicamente exactitud (*accuracy*). Reporta siempre matriz de confusión, precisión, exhaustividad y F1.
 </Cuidado>
+
+## Conexión con la lección anterior y cuándo NO usar regresión logística
+
+En la **lección 5** ajustaste una recta `z = w·x + b` para predecir cantidades continuas. Aquí reutilizas exactamente esa misma expresión lineal, pero la pasas por la **función sigmoide** para comprimir cualquier número real al intervalo `(0, 1)` e interpretarlo como probabilidad.
+
+**Cuándo NO usar regresión logística simple:** cuando las clases forman regiones no lineales complejas (por ejemplo, anillos concéntricos o el patrón XOR) sin ingeniería previa de características; en esos casos un árbol de decisión (lección 7) o una red neuronal (lección 10) separan mejor los datos.
+
+## Fórmulas clave: sigmoide, entropía cruzada y `F1`
+
+1. **Función sigmoide:**
+   
+```text
+σ(z) = (1) / (1 + e^(-z))
+```
+
+   **Intuición:** si `z = 0`, `σ(0) = 0.5` (incertidumbre total); si `z` es muy positivo, se acerca a `1`; si `z` es muy negativo, se acerca a `0`.
+2. **Entropía cruzada binaria (*log-loss*) para un ejemplo:**
+   
+```text
+L(y, p) = -[yln(p) + (1 - y)ln(1 - p)]
+```
+
+   **Intuición:** en vez de MSE, la regresión logística castiga logarítmicamente equivocarse con alta confianza. Predecir `p = 0.8` cuando `y = 1` da pérdida baja (`0.223`), pero predecir `p = 0.2` sube la pérdida a `1.609` (más de 7 veces mayor).
+
+### Ejemplo 1 · Sigmoide y entropía cruzada a mano y en Python
+
+Evalúa la sigmoide para `z = 0`, `z = 2` y `z = -2`, y compara la pérdida logarítmica para un caso positivo real (`y = 1`) cuando el modelo predice `p = 0.8` frente a `p = 0.2`.
+
+**Cálculo a mano:**
+1. `σ(0) = 1 / (1 + e^0) = 1 / 2 = 0.500`.
+2. `σ(2) = 1 / (1 + e^(-2)) ≈ 1 / (1 + 0.1353) ≈ 0.8808`.
+3. `σ(-2) = 1 / (1 + e^(2)) ≈ 1 / (1 + 7.3891) ≈ 0.1192` (nota la simetría: `0.8808 + 0.1192 = 1`).
+4. Para `y = 1`:
+   - Con `p = 0.8`: `L = -ln(0.8) ≈ 0.2231`.
+   - Con `p = 0.2`: `L = -ln(0.2) ≈ 1.6094`.
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+sig = lambda z: 1 / (1 + math.exp(-z))
+for z in [-2, 0, 2]:
+    print(f"sig({z:2d}) = {sig(z):.4f}")
+
+print("BCE(y=1, p=0.8) =", round(-math.log(0.8), 4))  # 0.2231
+print("BCE(y=1, p=0.2) =", round(-math.log(0.2), 4))  # 1.6094
+```
+
+### Ejemplo 2 · Matriz de confusión completa a mano y en Python
+
+Un filtro de detección temprana evaluado sobre `100` casos (`20` positivos reales y `80` negativos reales) produce: `VP = 18`, `FP = 6`, `FN = 2`, `VN = 74`.
+
+**Cálculo a mano:**
+1. **Exactitud:** `(18 + 74) / 100 = 92 / 100 = 0.92` (`92 %`).
+2. **Precisión:** `18 / (18 + 6) = 18 / 24 = 0.75` (`75 %`). De cada 4 alertas, 3 son reales y 1 es falsa alarma.
+3. **Exhaustividad (*Recall*):** `18 / (18 + 2) = 18 / 20 = 0.90` (`90 %`). Detecta 9 de cada 10 casos positivos reales.
+4. **Puntaje `F1`:** `2 × (0.75 × 0.90) / (0.75 + 0.90) = 1.35 / 1.65 = 9 / 11 ≈ 0.8182` (`81.8 %`).
+
+**El mismo cálculo en Python:**
+
+```python
+VP, FP, FN, VN = 18, 6, 2, 74
+exactitud = (VP + VN) / (VP + FP + FN + VN)        # 0.92
+precision = VP / (VP + FP)                         # 0.75
+recall = VP / (VP + FN)                            # 0.90
+f1 = 2 * precision * recall / (precision + recall) # 0.8182
+print(f"Acc={exactitud:.2%}, Prec={precision:.2%}, Rec={recall:.2%}, F1={f1:.2%}")
+```
+
+## Cómo elegir la métrica y errores comunes
+
+- **Coste asimétrico:** pregunta siempre «¿qué duele más, un falso positivo o un falso negativo?». En spam duele borrar un correo legítimo (prioriza **precisión**); en fallas críticas o medicina duele dejar pasar un caso real (prioriza **exhaustividad**); cuando ambos importan en equilibrio, usa **`F1`**.
+- **Ajustar el umbral usando el conjunto de prueba:** elegir el umbral `0.35` mirando el `test set` es fuga de datos; ajusta el umbral en **validación** y congélalo antes de medir en prueba.
+- **Usar `k = 1` en *k*-NN:** con `k = 1` cada punto de entrenamiento es su propio vecino (100 % en entrenamiento, pero altísimo sobreajuste al ruido en prueba).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Convertir un puntaje lineal en probabilidad y clase"
+  pista="Sustituye x en z = 1.5·x - 3 y luego aplica 1 / (1 + e^-z)."
+>
+  Una regresión logística aprendió `z = 1.5·x - 3` con umbral `0.50`. ¿Qué probabilidad y qué clase predice para `x = 2` y para `x = 4`?
+
+<div slot="solucion">
+
+1. Para `x = 2`: `z = 1.5(2) - 3 = 0` → `σ(0) = 0.50` → justo en la frontera (clase `1` si la regla es `≥ 0.50`).
+2. Para `x = 4`: `z = 1.5(4) - 3 = 3` → `σ(3) = 1 / (1 + e⁻³) ≈ 0.9526` → **clase `1`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular precisión, exhaustividad y F1 desde una matriz de confusión"
+  pista="Recuerda que precisión divide VP entre los predichos positivos (VP+FP) y exhaustividad entre los positivos reales (VP+FN)."
+>
+  Un detector de spam obtuvo sobre 200 correos: `VP = 40`, `FP = 10`, `FN = 20`, `VN = 130`. Calcula a mano exactitud, precisión, exhaustividad y `F1`.
+
+<div slot="solucion">
+
+1. **Exactitud:** `(40 + 130) / 200 = 170 / 200 = 0.85` (`85.0 %`).
+2. **Precisión:** `40 / (40 + 10) = 40 / 50 = 0.80` (`80.0 %`).
+3. **Exhaustividad:** `40 / (40 + 20) = 40 / 60 ≈ 0.6667` (`66.7 %`).
+4. **`F1`:** `2 × (0.80 × 0.6667) / (0.80 + 0.6667) = 1.0667 / 1.4667 ≈ 0.7273` (`72.7 %`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar por qué k-NN falla sin escalado"
+  pista="Calcula la distancia euclidiana al cuadrado entre dos clientes cuando una columna está en pesos y otra en años."
+>
+  Tienes dos clientes `[ingreso_mensual, antiguedad_anios]`: Cliente A `[20000, 1]` y Cliente B `[20050, 10]`. Calcula la contribución de cada columna a la distancia al cuadrado `(Δx1)² + (Δx2)²` y explica qué pasa al estandarizar ambas columnas.
+
+<div slot="solucion">
+
+1. Sin escalar: `(20050 - 20000)² = 2500` frente a `(10 - 1)² = 81`. Una diferencia mínima de `50` MXN en ingreso pesa **30 veces más** que una diferencia enorme de `9` años de antigüedad.
+2. Al estandarizar cada columna (restando la media de entrenamiento y dividiendo entre su desviación estándar), ambas quedan en unidades de desviaciones estándar y contribuyen de forma equilibrada a la distancia.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Barrido de umbrales en Python sin tocar el conjunto de prueba"
+  pista="Recorre umbrales [0.3, 0.5, 0.7] sobre una lista de probabilidades de validación y calcula precisión, recall y F1 para cada uno."
+>
+  Escribe una función en Python que reciba `y_val = [1, 1, 1, 0, 0, 0, 0, 0]` y `probs = [0.9, 0.6, 0.4, 0.7, 0.35, 0.2, 0.1, 0.05]`, y reporte precisión, exhaustividad y `F1` para los umbrales `0.3`, `0.5` y `0.7`. ¿Qué umbral elegirías si el objetivo es maximizar `F1`?
+
+<div slot="solucion">
+
+```python
+y_val = [1, 1, 1, 0, 0, 0, 0, 0]
+probs = [0.9, 0.6, 0.4, 0.7, 0.35, 0.2, 0.1, 0.05]
+
+for u in [0.3, 0.5, 0.7]:
+    preds = [1 if p >= u else 0 for p in probs]
+    vp = sum(1 for y, p in zip(y_val, preds) if y == 1 and p == 1)
+    fp = sum(1 for y, p in zip(y_val, preds) if y == 0 and p == 1)
+    fn = sum(1 for y, p in zip(y_val, preds) if y == 1 and p == 0)
+    prec = vp / (vp + fp) if (vp + fp) else 0
+    rec = vp / (vp + fn) if (vp + fn) else 0
+    f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0
+    print(f"u={u}: Prec={prec:.2f}, Rec={rec:.2f}, F1={f1:.2f}")
+```
+
+Resultados: `u=0.3` → `Prec=0.60, Rec=1.00, F1=0.75`; `u=0.5` → `Prec=0.67, Rec=0.67, F1=0.67`; `u=0.7` → `Prec=0.50, Rec=0.33, F1=0.40`. Para maximizar `F1`, conviene `u = 0.3` (y luego evaluarlo una sola vez en prueba).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa el interactivo `<MatrizConfusion />` de esta lección: prueba los umbrales `0.25`, `0.50` y `0.75` y anota `VP`, `FP`, `FN`, precisión, exhaustividad y `F1`.
+2. Crea `metricas_clasificacion.py` con el código del ejercicio reto y prueba un dataset desbalanceado de 100 casos (5 positivos y 95 negativos).
+3. Compara un clasificador trivial que predice siempre `0` contra uno que predice `VP = 4, FP = 4, FN = 1, VN = 91`.
+4. **Cómo comprobar tu resultado:** el clasificador trivial obtiene `95 %` de exactitud y `F1 = 0.00`, mientras el segundo obtiene el mismo `95 %` de exactitud pero `Precisión = 0.50`, `Exhaustividad = 0.80` y `F1 = 0.62`.
+
+## Conexión con la siguiente lección
+
+La regresión logística traza una sola frontera lineal y *k*-NN exige escalar todas las variables y guardar todos los datos en memoria. En la **lección 7 (Árboles de decisión y bosques aleatorios)** verás modelos no lineales que no necesitan escalado y descubrirás cómo combinar muchos árboles reduce drásticamente el sobreajuste.
 
 ## Videos de apoyo
 
@@ -101,6 +265,70 @@ Mueve el deslizador de umbral en el siguiente simulador y observa la tensión di
   ]}
 >
   ¿Por qué es obligatorio escalar las variables antes de entrenar un modelo *k-NN*?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque la media aritmética siempre devuelve 0 cuando una de las dos métricas es alta.',
+    'Porque F1 sustituye a la matriz de confusión y permite borrar los falsos positivos.',
+    'Porque la media armónica castiga con fuerza si precisión o exhaustividad es muy baja.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'La media aritmética daría 0.50 a un modelo con precisión 1.0 y recall 0.0, ocultando el fallo.',
+    'F1 resume dos métricas pero nunca reemplaza revisar la matriz de confusión completa.',
+    'Correcto: si precisión es 1.0 y recall es 0.02, F1 cae a 0.039 en lugar de promediar engañosamente 0.51.',
+  ]}
+>
+  ¿Por qué el puntaje `F1` usa la media armónica en vez del promedio simple entre precisión y exhaustividad?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'El sobreajuste desaparece por completo porque cada ejemplo se predice usando solo su vecino más cercano.',
+    'La frontera de decisión se vuelve una recta idéntica a la de una regresión logística.',
+    'El modelo memoriza cada punto y su ruido, logrando 100 % en entrenamiento pero fallando en prueba.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Al contrario, k = 1 es el caso de mayor varianza y mayor sobreajuste en k-NN.',
+    'Con k = 1 la frontera es una partición irregular en celdas de Voronoi, muy lejos de una recta.',
+    'Correcto: un único vecino ruidoso clasifica mal a cualquier punto cercano en datos nuevos.',
+  ]}
+>
+  ¿Qué ocurre típicamente cuando configuras `k = 1` en un clasificador *k*-NN sobre datos con ruido?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Ajustar el umbral usando el conjunto de validación y dejar el conjunto de prueba intacto hasta el final.',
+    'Probar veinte umbrales directamente sobre el conjunto de prueba y reportar el F1 más alto obtenido.',
+    'Fijar siempre el umbral en 0.50 sin importar el desbalance de clases ni el costo de los errores.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: elegir el umbral en validación evita fuga de datos y mantiene honesta la métrica de prueba.',
+    'Optimizar el umbral sobre prueba infla artificialmente las métricas finales.',
+    'En problemas desbalanceados o con costos asimétricos, 0.50 rara vez es el umbral óptimo.',
+  ]}
+>
+  ¿Cuál es el procedimiento correcto para seleccionar el umbral de decisión de una regresión logística?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que la pérdida es igual tanto si predice p = 0.8 como si predice p = 0.2 para un caso positivo.',
+    'Que la entropía cruzada penaliza mucho más equivocarse con alta confianza que cometer un error dudoso.',
+    'Que la entropía cruzada solo puede tomar valores negativos menores que cero.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Para y = 1, p = 0.8 produce pérdida 0.223 mientras p = 0.2 produce 1.609.',
+    'Correcto: el logaritmo crece rápidamente hacia infinito conforme p se acerca a 0 cuando la etiqueta real es 1.',
+    'Como p está entre 0 y 1, ln(p) es negativo y el signo menos al frente hace que la pérdida sea siempre ≥ 0.',
+  ]}
+>
+  ¿Qué propiedad hace a la entropía cruzada binaria tan útil para entrenar una regresión logística?
 </Pregunta>
 
 ## Tarjetas de repaso

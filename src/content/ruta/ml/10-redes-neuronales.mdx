@@ -2,7 +2,7 @@
 titulo: Redes neuronales
 ruta: ml
 orden: 10
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -37,6 +37,170 @@ El límite clásico de un solo perceptrón es que únicamente separa datos **lin
 2. **Función de pérdida (*loss*):** mide qué tan lejos estuvo la predicción de la etiqueta real.
 3. **Retropropagación (*backpropagation*):** aplica la **regla de la cadena** del cálculo desde la salida hacia atrás para calcular el gradiente de la pérdida respecto a cada peso.
 4. **Actualización:** el optimizador (SGD o Adam) da un paso pequeño en la dirección que reduce la pérdida según la tasa de aprendizaje.
+
+## Conexión con la lección anterior y cuándo NO usar redes neuronales
+
+En la **lección 9** aplicaste la regla de la cadena a un solo peso. Ahora apilas varias neuronas en capas para formar un **perceptrón multicapa (MLP)** capaz de aprender fronteras no lineales.
+
+**Cuándo NO usar una red neuronal densa:** en tablas pequeñas o medianas (cientos o pocos miles de filas), un *Random Forest* o una regresión regularizada suelen entrenar en segundos, requerir menos ajuste de hiperparámetros y ser mucho más fáciles de explicar que una red neuronal.
+
+## Fórmulas clave: paso hacia adelante, ReLU y conteo de parámetros
+
+Para una red con 1 capa oculta con activación **ReLU** (`ReLU(z) = max(0, z)`):
+
+
+```text
+z_1 = W_1x + b_1,    |    a_1 = ReLU(z_1),    |    ŷ = W_2a_1 + b_2
+```
+
+
+**Intuición de ReLU:** deja pasar las señales positivas sin comprimirlas y apaga (`0`) las negativas. Su derivada es `1` si `z > 0` y `0` si `z < 0`, lo que evita que el gradiente se encoja exponencialmente en capas profundas como ocurría con la sigmoide.
+
+### Ejemplo 1 · Paso hacia adelante (*forward pass*) y conteo de parámetros a mano y en Python
+
+Considera una red diminuta `2 → 2 (ReLU) → 1 (lineal)` con entrada `x = [1.0, 2.0]`:
+- Capa 1: `W1 = [[1.0, -1.0], [0.5, 1.0]]`, `b1 = [0.0, -1.0]`.
+- Capa 2: `W2 = [2.0, 1.0]`, `b2 = 0.5`.
+
+**Cálculo a mano:**
+1. **Capa oculta (lineal):**
+   - Neurona 1: `z1[0] = 1.0(1.0) + (-1.0)(2.0) + 0.0 = -1.0`.
+   - Neurona 2: `z1[1] = 0.5(1.0) + 1.0(2.0) - 1.0 = +1.5`.
+2. **Activación ReLU:** `a1 = [max(0, -1.0), max(0, 1.5)] = [0.0, 1.5]`. La neurona 1 queda apagada.
+3. **Capa de salida:** `ŷ = 2.0(0.0) + 1.0(1.5) + 0.5 = 2.0`.
+4. **Conteo de parámetros:** Capa 1 tiene `2×2 + 2 = 6` parámetros; Capa 2 tiene `2×1 + 1 = 3` parámetros. Total = **`9` parámetros entrenables**.
+
+**El mismo cálculo en Python:**
+
+```python
+x = [1.0, 2.0]
+W1 = [[1.0, -1.0], [0.5, 1.0]]
+b1 = [0.0, -1.0]
+W2 = [2.0, 1.0]
+b2 = 0.5
+
+z1 = [sum(w * xi for w, xi in zip(fila, x)) + bi for fila, bi in zip(W1, b1)]  # [-1.0, 1.5]
+a1 = [max(0.0, z) for z in z1]                                                 # [0.0, 1.5]
+y_hat = sum(w * ai for w, ai in zip(W2, a1)) + b2                              # 2.0
+print(f"z1={z1}, a1={a1}, y_hat={y_hat}")
+```
+
+### Ejemplo 2 · Un paso de retropropagación (*backpropagation*) a mano
+
+Si la etiqueta real del ejemplo anterior es `y = 3.0`, la pérdida cuadrática es `L = (2.0 - 3.0)² = 1.0`.
+
+**Cálculo a mano:**
+1. Gradiente en la salida: `∂ L / ∂ ŷ = 2(2.0 - 3.0) = -2.0`.
+2. Gradientes de Capa 2:
+   - `∂ L / ∂ W_2 = [-2.0 × 0.0,  -2.0 × 1.5] = [0.0,  -3.0]`.
+   - `∂ L / ∂ b_2 = -2.0`.
+3. Propagación hacia la capa oculta:
+   - `∂ L / ∂ a_1 = [-2.0 × 2.0,  -2.0 × 1.0] = [-4.0,  -2.0]`.
+   - Derivada de ReLU en `z1 = [-1.0, 1.5]` es `[0, 1]`, por lo tanto `∂ L / ∂ z_1 = [0.0,  -2.0]`.
+   Observa cómo la neurona apagada (`z1[0] < 0`) bloquea su gradiente en este ejemplo.
+
+## Sobreajuste en redes neuronales y errores comunes
+
+- **Sobreparametrización sin regularización:** una red con miles de parámetros puede memorizar un dataset pequeño en pocas épocas (pérdida de entrenamiento → `0`, pérdida de validación subiendo). Combátelo con **parada temprana (*early stopping*)**, ***dropout*** y regularización L2 (*weight decay*).
+- **Inicializar todos los pesos en `0`:** todas las neuronas de una capa calcularían exactamente el mismo valor y recibirían el mismo gradiente, rompiendo el aprendizaje (problema de simetría). Siempre se inicializan con valores aleatorios pequeños (He para ReLU, Xavier/Glorot para sigmoide/tanh).
+- **No monitorear la curva de validación por época:** mirar solo el `loss` de entrenamiento oculta el instante exacto en que la red comienza a memorizar.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Contar parámetros de una red densa"
+  pista="Cada capa densa de entrada d y salida h tiene d×h pesos más h sesgos."
+>
+  Una red neuronal tiene arquitectura `4 → 8 → 3` (4 entradas, una capa oculta de 8 neuronas y 3 salidas). ¿Cuántos parámetros entrenables tiene en total?
+
+<div slot="solucion">
+
+1. Capa 1 (`4 → 8`): `4 × 8 = 32` pesos + `8` sesgos = `40` parámetros.
+2. Capa 2 (`8 → 3`): `8 × 3 = 24` pesos + `3` sesgos = `27` parámetros.
+3. Total: `40 + 27 = 67` parámetros entrenables.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el paso hacia adelante con ReLU a mano"
+  pista="Aplica primero z = W·x + b, luego reemplaza los negativos por 0 con ReLU y finalmente calcula la salida."
+>
+  Con la misma red del Ejemplo 1 (`W1 = [[1, -1], [0.5, 1]]`, `b1 = [0, -1]`, `W2 = [2, 1]`, `b2 = 0.5`), calcula `z1`, `a1` y `ŷ` para una nueva entrada `x = [4.0, 1.0]`.
+
+<div slot="solucion">
+
+1. `z1[0] = 1(4) + (-1)(1) + 0 = 3.0`; `z1[1] = 0.5(4) + 1(1) - 1 = 2.0`.
+2. `a1 = ReLU([3.0, 2.0]) = [3.0, 2.0]` (ambas neuronas activas).
+3. `ŷ = 2.0(3.0) + 1.0(2.0) + 0.5 = 6.0 + 2.0 + 0.5 = 8.5`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar el instante de sobreajuste en curvas de entrenamiento"
+  pista="Busca la época donde la pérdida de validación alcanza su mínimo antes de empezar a subir mientras entrenamiento sigue bajando."
+>
+  Durante 5 épocas observas:
+  - Época 1: `loss_ent = 0.80`, `loss_val = 0.82`
+  - Época 2: `loss_ent = 0.45`, `loss_val = 0.50`
+  - Época 3: `loss_ent = 0.25`, `loss_val = 0.38`
+  - Época 4: `loss_ent = 0.12`, `loss_val = 0.44`
+  - Época 5: `loss_ent = 0.04`, `loss_val = 0.61`
+  ¿En qué época comenzó el sobreajuste y qué técnica guarda automáticamente el mejor modelo?
+
+<div slot="solucion">
+
+1. El sobreajuste comienza a partir de la **época 4** (`loss_ent` sigue cayendo de `0.25` a `0.04`, pero `loss_val` sube de `0.38` a `0.61`).
+2. La técnica adecuada es **parada temprana (*early stopping*) con restauración de los mejores pesos** de la época 3.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar un paso de entrenamiento completo del MLP en Python"
+  pista="Combina el forward del Ejemplo 1 con los gradientes del Ejemplo 2 y actualiza W2 y b2 con lr = 0.1."
+>
+  Escribe un script corto en Python que realice `forward`, calcule los gradientes `dL_dW2` y `dL_db2` del Ejemplo 2 (`y = 3.0`), actualice `W2` y `b2` con `lr = 0.1` y compruebe que la pérdida `L` disminuyó tras ese paso.
+
+<div slot="solucion">
+
+```python
+a1 = [0.0, 1.5]
+W2 = [2.0, 1.0]
+b2 = 0.5
+y, lr = 3.0, 0.1
+
+y_hat = sum(w * a for w, a in zip(W2, a1)) + b2    # 2.0
+L_antes = (y_hat - y) ** 2                         # 1.0
+dL_dy = 2 * (y_hat - y)                            # -2.0
+
+W2 = [w - lr * (dL_dy * a) for w, a in zip(W2, a1)]  # [2.0, 1.3]
+b2 = b2 - lr * dL_dy                                  # 0.7
+
+y_hat_desp = sum(w * a for w, a in zip(W2, a1)) + b2  # 2.65
+L_desp = (y_hat_desp - y) ** 2                        # 0.1225
+print(f"L antes={L_antes:.4f} -> L despues={L_desp:.4f}")
+```
+
+La pérdida bajó de `1.0000` a `0.1225` en una sola actualización.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `mlp_xor.py` en Python o prueba con `MLPClassifier` de `scikit-learn` (o el simulador `<PerceptronVivo />` de esta página) para contrastar un perceptrón simple frente a una red con capa oculta sobre los 4 puntos de XOR: `[(0,0)->0, (0,1)->1, (1,0)->1, (1,1)->0]`.
+2. Observa en `<PerceptronVivo />` por qué ninguna línea recta logra separar los 4 puntos en esquinas cruzadas.
+3. **Cómo comprobar tu resultado:** el perceptrón lineal nunca supera el `75 %` de exactitud sobre XOR (3 de 4 puntos), mientras que un MLP con activación ReLU logra el `100 %` (4 de 4).
+
+## Conexión con la siguiente lección
+
+Ya sabes cómo funcionan las capas ocultas, ReLU y la retropropagación. Pero en problemas reales de visión o texto no construyes ni entrenas una red gigante desde cero: en la **lección 11 (Aprendizaje profundo práctico)** verás cómo las convoluciones, los Transformers y el **aprendizaje por transferencia** aprovechan modelos ya entrenados.
 
 <Video youtube="aircAruvnKk" inicio="0:00" fin="19:13" titulo="But what is a neural network? | Deep learning chapter 1" canal="3Blue1Brown (inglés)" />
 
@@ -90,6 +254,70 @@ El límite clásico de un solo perceptrón es que únicamente separa datos **lin
   ]}
 >
   ¿Qué hace exactamente el algoritmo de retropropagación (backpropagation)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Todas las neuronas de la capa aprenden exactamente lo mismo por simetría y la red no aprovecha su capacidad",
+    "La red converge el doble de rápido porque evita calcular gradientes en la primera época",
+    "La función ReLU convierte automáticamente los pesos en valores aleatorios distintos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: con pesos idénticos en cero, todas las neuronas reciben gradientes idénticos y se comportan como una sola neurona.",
+    "Los gradientes en capas anteriores se vuelven nulos o idénticos, impidiendo aprender representaciones diversas.",
+    "ReLU actúa sobre las activaciones de salida, no inicializa los pesos.",
+  ]}
+>
+  ¿Por qué nunca se deben inicializar todos los pesos de una red neuronal en `0`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Aumentar el número de capas ocultas para que la pérdida de entrenamiento llegue exactamente a cero",
+    "Eliminar el conjunto de validación para agregar más ejemplos al conjunto de entrenamiento",
+    "Aplicar parada temprana (early stopping), dropout o regularización L2 mirando la pérdida de validación",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Agregar más capas empeora el sobreajuste cuando ya existe una brecha grande con validación.",
+    "Quitar validación te deja a ciegas sin saber cuándo empieza a empeorar la generalización.",
+    "Correcto: regularizar y detener el entrenamiento en el mejor punto de validación controla la memorización.",
+  ]}
+>
+  En una red neuronal, `loss_entrenamiento` baja a `0.02` mientras `loss_validación` sube sin parar desde la época 4. ¿Qué acción resuelve mejor el problema?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque en tablas pequeñas una red profunda siempre alcanza 100 % sin necesidad de validación",
+    "Porque los árboles y bosques aleatorios solo funcionan con imágenes y audio sin procesar",
+    "Porque en tablas pequeñas un modelo clásico suele ser más rápido, estable y fácil de auditar",
+  ]}
+  correcta={2}
+  explicacion={[
+    "En tablas pequeñas las redes profundas tienden a sobreajustar con mucha facilidad.",
+    "Es justo al revés: los árboles brillan en datos tabulares y las redes profundas en imágenes, audio y texto.",
+    "Correcto: empezar con una línea base tabular simple ahorra cómputo y suele igualar o superar a un MLP.",
+  ]}
+>
+  ¿Por qué suele desaconsejarse empezar con una red neuronal densa en un CSV tabular de 800 filas?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Siempre devuelve 1 para cualquier entrada negativa y 0 para cualquier entrada positiva",
+    "Devuelve 1 cuando z > 0 y 0 cuando z < 0, evitando que el gradiente se encoja en valores positivos",
+    "Es idéntica a la derivada de la sigmoide y alcanza su valor máximo en 0.25",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Es justo al revés: ReLU se apaga en negativos y deja pasar positivos.",
+    "Correcto: mantener derivada constante igual a 1 en la región positiva ayuda a propagar gradientes por muchas capas.",
+    "El máximo de 0.25 corresponde a la derivada de la sigmoide, causa clásica de desvanecimiento de gradientes.",
+  ]}
+>
+  ¿Cómo se comporta la derivada de la función de activación ReLU respecto al paso de gradientes?
 </Pregunta>
 
 ## Tarjetas para repasar

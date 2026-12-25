@@ -2,7 +2,7 @@
 titulo: ML responsable
 ruta: ml
 orden: 13
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -39,6 +39,169 @@ Los modelos también son superficie de ataque:
 - **Evasión (*adversarial examples*):** pequeñas modificaciones diseñadas para que un clasificador (como un filtro de spam o phishing) clasifique mal una entrada maliciosa.
 - **Envenenamiento de datos (*data poisoning*):** introducir ejemplos manipulados en el conjunto de entrenamiento para abrir puertas traseras en el modelo.
 - **Fuga de privacidad:** modelos sobreajustados pueden memorizar y revelar datos personales presentes en el entrenamiento.
+
+## Conexión con toda la ruta y cuándo NO automatizar una decisión
+
+A lo largo de las lecciones 1 a 12 aprendiste a limpiar datos, medir incertidumbre, evitar fuga de datos, entrenar modelos y servirlos en producción. Esta última lección cierra el ciclo respondiendo la pregunta más importante antes de encender cualquier sistema: **¿debería este modelo desplegarse así, y a quién podría perjudicar?**
+
+**Cuándo NO automatizar decisiones con ML:** cuando las consecuencias para una persona son graves o irreversibles (salud, libertad, empleo, becas, crédito) y no existe supervisión humana real, explicación entendible ni un mecanismo rápido de apelación y corrección.
+
+## Fórmulas clave de equidad: igualdad de oportunidad y tasa de falsos positivos
+
+Para auditar a un clasificador entre dos subgrupos `A` y `B`, no basta con mirar la exactitud global. Dos métricas fundamentales son:
+
+
+```text
+TPR_g = (VP_g) / (VP_g + FN_g)   (exhaustividad en el grupo  g),    |    FPR_g = (FP_g) / (FP_g + VN_g)   (falsas alarmas en  g)
+```
+
+
+**Intuición:**
+- **Igualdad de oportunidad (*equal opportunity*):** exige que `TPR_A ≈ TPR_B`, es decir, que las personas que sí califican tengan la misma probabilidad de ser detectadas sin importar su grupo.
+- **Equilibrio de falsas alarmas:** exige que `FPR_A ≈ FPR_B`, para que un grupo no sufra el triple de rechazos o alertas injustas que otro.
+
+### Ejemplo 1 · Cómo una métrica global oculta una brecha grave (a mano y en Python)
+
+Un sistema ficticio de preselección evalúa `200` solicitudes (`100` del Grupo A y `100` del Grupo B, ambos con `20` candidatos aptos reales):
+- **Grupo A:** `VP = 16`, `FP = 8`, `FN = 4`, `VN = 72`.
+- **Grupo B:** `VP = 10`, `FP = 24`, `FN = 10`, `VN = 56`.
+
+**Cálculo a mano:**
+1. **Exactitud global:** `(16 + 72 + 10 + 56) / 200 = 154 / 200 = 77.0 %` (parece aceptable a primera vista).
+2. **Desagregado Grupo A:**
+   - Exactitud = `(16 + 72) / 100 = 88.0 %`
+   - `TPR_A = 16 / 20 = 80.0 %`
+   - `FPR_A = 8 / 80 = 10.0 %`
+3. **Desagregado Grupo B:**
+   - Exactitud = `(10 + 56) / 100 = 66.0 %`
+   - `TPR_B = 10 / 20 = 50.0 %` (pierde la mitad de los candidatos aptos)
+   - `FPR_B = 24 / 80 = 30.0 %` (el **triple** de falsos positivos que el Grupo A)
+
+**El mismo cálculo en Python:**
+
+```python
+grupos = {
+    "A": {"VP": 16, "FP": 8, "FN": 4, "VN": 72},
+    "B": {"VP": 10, "FP": 24, "FN": 10, "VN": 56},
+}
+
+for nombre, m in grupos.items():
+    total = sum(m.values())
+    acc = (m["VP"] + m["VN"]) / total
+    tpr = m["VP"] / (m["VP"] + m["FN"])
+    fpr = m["FP"] / (m["FP"] + m["VN"])
+    print(f"Grupo {nombre}: Acc={acc:.0%}, TPR={tpr:.0%}, FPR={fpr:.0%}")
+```
+
+### Ejemplo 2 · Detectar una variable sustituta (*proxy*) antes de desplegar
+
+Aunque borres la columna `zona_residencia` de una tabla de solicitudes de crédito, si mantienes `tiempo_traslado_min` y `codigo_sucursal_cercana`, el modelo puede reconstruir la zona con alta correlación. Antes de entrenar, calcula correlaciones y evalúa las métricas desagregadas usando las columnas protegidas **solo para auditar** (no como entrada del modelo).
+
+## Errores comunes en ML responsable
+
+- **Creer que «no usar la columna sensible» resuelve el sesgo:** las variables *proxy* reconstruyen el atributo y, si además borras la columna sensible de tu conjunto de auditoría, te quedas sin forma de medir si el modelo discrimina.
+- **Confundir explicabilidad con justicia:** saber que un modelo rechazó a alguien por su código postal lo hace explicable, pero sigue siendo injusto.
+- **Desplegar sin ficha de modelo (*Model Card*) ni límite de alcance:** si nadie documenta con qué datos se entrenó el modelo y dónde NO debe usarse, otro equipo acabará aplicándolo fuera de contexto.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar el tipo de sesgo en tres casos cotidianos"
+  pista="Distingue si faltan grupos en la recolección (muestreo), si se heredan prejuicios pasados (histórico) o si una columna neutra imita a una sensible (proxy)."
+>
+  Clasifica cada situación como **sesgo de muestreo**, **sesgo histórico** o **variable sustituta (*proxy*)**:
+  1. Un asistente de voz se entrenó con 95 % de grabaciones de una sola ciudad y falla con acentos rurales.
+  2. Un modelo de contratación aprende de 10 años de decisiones previas donde se descartaba sistemáticamente a egresados de universidades públicas.
+  3. Se elimina la columna «nivel socioeconómico», pero el modelo usa el modelo exacto de teléfono y el código postal.
+
+<div slot="solucion">
+
+1. **Sesgo de muestreo** (subrepresentación de acentos en los datos recolectados).
+2. **Sesgo histórico** (el modelo automatiza una discriminación ya presente en las etiquetas pasadas).
+3. **Variables sustitutas (*proxies*)** (otras columnas correlacionadas reconstruyen el atributo eliminado).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular brechas de TPR y FPR entre dos subgrupos"
+  pista="Calcula TPR = VP/(VP+FN) y FPR = FP/(FP+VN) por separado para cada grupo y resta ambos valores."
+>
+  Un modelo de alertas evaluado en dos regiones produce:
+  - Región Norte: `VP = 36`, `FN = 4`, `FP = 6`, `VN = 54`.
+  - Región Sur: `VP = 24`, `FN = 16`, `FP = 18`, `VN = 42`.
+  Calcula `TPR` y `FPR` de cada región y la brecha entre ambas.
+
+<div slot="solucion">
+
+1. **Región Norte:** `TPR = 36 / 40 = 90.0 %`; `FPR = 6 / 60 = 10.0 %`.
+2. **Región Sur:** `TPR = 24 / 40 = 60.0 %`; `FPR = 18 / 60 = 30.0 %`.
+3. **Brechas:** la Región Sur tiene `30` puntos porcentuales menos de detección (`TPR`) y el triple de falsas alarmas (`FPR`). El modelo no está listo para desplegarse sin investigar los datos de la Región Sur.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Proponer controles defensivos contra data poisoning y evasión"
+  pista="Piensa en validar el origen de los datos de entrenamiento, monitorear entradas anómalas y limitar quién puede subir etiquetas."
+>
+  Tu equipo entrena semanalmente un filtro de reseñas falsas usando reportes enviados por los propios usuarios. ¿Qué riesgo de seguridad de ML corre ese ciclo y qué tres controles defensivos aplicarías?
+
+<div slot="solucion">
+
+1. **Riesgo principal:** **envenenamiento de datos (*data poisoning*)** —cuentas coordinadas pueden enviar reportes falsos para entrenar al modelo a ocultar reseñas legítimas o dejar pasar spam.
+2. **Tres controles defensivos:**
+   - Requerir validación humana muestral o consenso de cuentas confiables antes de incorporar etiquetas al entrenamiento.
+   - Versionar datasets y comparar métricas contra un conjunto de validación fijo («golden set») antes de promover cada modelo nuevo.
+   - Monitorear picos anómalos de reportes y limitar la tasa de envíos por cuenta (*rate limiting*).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Escribir un auditor automático de equidad por subgrupos en Python"
+  pista="Recibe un diccionario de matrices de confusión por subgrupo y devuelve alerta si la diferencia de TPR o FPR supera 0.10."
+>
+  Implementa una función `auditar_equidad(grupos, tol=0.10)` en Python que calcule `TPR` y `FPR` de cada grupo y devuelva `True` si la brecha máxima entre grupos en `TPR` y en `FPR` es menor o igual a `tol`, o `False` indicando qué métrica falló. Pruébala con los datos del Ejemplo 1.
+
+<div slot="solucion">
+
+```python
+def auditar_equidad(grupos, tol=0.10):
+    tprs, fprs = {}, {}
+    for g, m in grupos.items():
+        tprs[g] = m["VP"] / (m["VP"] + m["FN"])
+        fprs[g] = m["FP"] / (m["FP"] + m["VN"])
+    brecha_tpr = max(tprs.values()) - min(tprs.values())
+    brecha_fpr = max(fprs.values()) - min(fprs.values())
+    ok = (brecha_tpr <= tol) and (brecha_fpr <= tol)
+    return ok, round(brecha_tpr, 3), round(brecha_fpr, 3)
+
+ejemplo = {
+    "A": {"VP": 16, "FP": 8, "FN": 4, "VN": 72},
+    "B": {"VP": 10, "FP": 24, "FN": 10, "VN": 56},
+}
+print(auditar_equidad(ejemplo))  # (False, 0.3, 0.2)
+```
+
+Con `tol = 0.10`, el auditor bloquea el despliegue automáticamente al detectar `brecha_tpr = 0.30` y `brecha_fpr = 0.20`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `auditoria_model_card.py` con la función `auditar_equidad()` del ejercicio reto y pruébala con los dos escenarios de esta lección (Ejemplo 1 y Ejercicio intermedio).
+2. Redacta una **Ficha de Modelo (*Model Card*)** breve en Markdown (media página) para el clasificador municipal de la lección 8, indicando: uso previsto, fuente de datos (INEGI 2020), métricas obtenidas, limitaciones (solo 11 municipios, datos de 2020) y usos explícitamente fuera de alcance (por ejemplo, asignar presupuestos sin revisión humana).
+3. **Cómo comprobar tu resultado:** tu script debe devolver `(False, 0.3, 0.2)` para el Ejemplo 1 y tu *Model Card* debe incluir al menos las 5 secciones mencionadas.
+
+## Cierre de la ruta de Machine Learning
+
+Con esta lección completas el recorrido completo: de cargar un CSV con `pandas` hasta entrenar, validar sin fuga de datos, desplegar y auditar modelos con criterio ético y estadístico. Tu siguiente paso natural es aplicar estas herramientas en proyectos reales y en las materias avanzadas de datos e ingeniería del bloque 3 y 4.
 
 <Video youtube="gV0_raKR2UQ" inicio="0:00" fin="13:00" titulo="Algorithmic Bias and Fairness: Crash Course AI #18" canal="CrashCourse (inglés)" />
 
@@ -92,6 +255,70 @@ Los modelos también son superficie de ataque:
   ]}
 >
   ¿Qué es un ataque de envenenamiento de datos (data poisoning) en machine learning?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que ambos subgrupos reciban una tasa de detección (TPR) similar entre quienes sí califican",
+    "Que el modelo alcance exactamente 100 % de exactitud global sin revisar falsos negativos",
+    "Que se borren todos los registros del grupo minoritario antes de dividir en prueba",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: la igualdad de oportunidad busca que el recall (TPR) no penalice de forma desigual a un subgrupo.",
+    "La exactitud global puede ser alta incluso con brechas enormes de TPR entre subgrupos.",
+    "Borrar al grupo minoritario empeora el sesgo de muestreo e invalida el sistema.",
+  ]}
+>
+  ¿Qué busca verificar el criterio de equidad conocido como *igualdad de oportunidad* (*equal opportunity*)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el modelo nunca falla porque el 77 % de exactitud global garantiza equidad en todos los grupos",
+    "Que es necesario eliminar el conjunto de prueba para subir la exactitud del Grupo B",
+    "Que la métrica global esconde una brecha severa de 30 puntos en TPR y el triple de falsas alarmas en el Grupo B",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Una exactitud global de 77 % puede promediar un 88 % en un grupo y un 66 % en otro.",
+    "Eliminar el conjunto de prueba solo oculta el problema sin corregirlo.",
+    "Correcto: la evaluación desagregada revela desigualdades críticas invisibles en el promedio global.",
+  ]}
+>
+  Un modelo reporta 77 % de exactitud global, pero en el Grupo A tiene `TPR = 80 %, FPR = 10 %` y en el Grupo B tiene `TPR = 50 %, FPR = 30 %`. ¿Qué conclusión es correcta?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Uso previsto, origen de datos, métricas desagregadas por subgrupo y límites donde NO debe usarse",
+    "Únicamente el archivo binario de pesos sin documentación ni registro de errores conocidos",
+    "Las contraseñas del servidor de producción y las llaves privadas de la base de datos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: una Model Card documenta transparencia, límites y condiciones seguras de uso.",
+    "Entregar solo los pesos sin contexto favorece usos indebidos fuera de alcance.",
+    "Nunca deben incluirse secretos ni credenciales en documentación o repositorios.",
+  ]}
+>
+  ¿Qué información esencial debe contener una ficha de modelo (*Model Card*) antes de liberar un sistema de ML?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Confiar ciegamente en las etiquetas enviadas por usuarios anónimos para reentrenar cada noche",
+    "Validar nuevas etiquetas contra un conjunto de referencia fijo y revisar picos anómalos antes de promover el modelo",
+    "Publicar los datos personales del conjunto de entrenamiento para que cualquiera los edite",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Reentrenar sin control con entradas abiertas facilita ataques de envenenamiento de datos.",
+    "Correcto: un conjunto de validación controlado y monitoreo de anomalías frenan el data poisoning antes de producción.",
+    "Exponer datos personales viola la privacidad y empeora los riesgos de seguridad.",
+  ]}
+>
+  ¿Qué práctica reduce el riesgo de envenenamiento de datos (*data poisoning*) en un sistema que se reentrena periódicamente?
 </Pregunta>
 
 ## Tarjetas para repasar

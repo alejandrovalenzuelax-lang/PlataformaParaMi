@@ -2,7 +2,7 @@
 titulo: "Regresión lineal: función de pérdida, MSE y gradiente"
 ruta: ml
 orden: 5
-duracion_min: 35
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -39,6 +39,196 @@ Mueve los deslizadores de **pendiente (`m`)** e **intercepto (`b`)** para reduci
 <Clave>Todo entrenamiento en aprendizaje supervisado sigue tres piezas: un **modelo** (`ŷ = mx + b`), una **función de pérdida** (MSE) y un **algoritmo de optimización** (mínimos cuadrados o descenso de gradiente).</Clave>
 
 <Cuidado>Si la tasa de aprendizaje `α` del descenso de gradiente es demasiado grande, los pasos rebotan y el error diverge en lugar de bajar.</Cuidado>
+
+## Conexión con la lección anterior y cuándo NO usar regresión lineal
+
+En la **lección 4** definiste el MSE y las reglas para evitar sobreajuste y fuga de datos. Aquí aplicas esas reglas a tu primer modelo paramétrico completo: la **regresión lineal**, que busca la recta `ŷ = w x + b` que minimiza el MSE.
+
+**Cuándo NO usar regresión lineal simple:** cuando la relación entre `x` y `y` es curva (por ejemplo, velocidad frente a distancia de frenado, que crece cuadráticamente) o cuando existen valores atípicos extremos que arrastran la pendiente por el castigo cuadrático del MSE.
+
+## Fórmulas clave: mínimos cuadrados, `R²` y gradiente
+
+1. **Solución cerrada (mínimos cuadrados ordinarios en 1D):**
+   
+```text
+w = \fracΣ[i=1..n](x_i - x̄)(y_i - ȳ)Σ[i=1..n](x_i - x̄)^2,    |    b = ȳ - wx̄
+```
+
+   **Intuición:** el numerador mide cómo varían juntos `x` y `y` (covarianza); el denominador normaliza por cuánto varía `x`.
+2. **Coeficiente de determinación `R²`:**
+   
+```text
+R^2 = 1 - (Σ (y_i - ŷ_i)^2) / (Σ (y_i - ȳ)^2)
+```
+
+   **Intuición:** compara el error de tu recta contra el error de predecir siempre el promedio `ȳ`. `R² = 1` es ajuste perfecto; `R² = 0` equivale a predecir siempre la media; `R² < 0` significa que tu modelo en prueba es peor que predecir la media.
+3. **Gradientes del MSE:**
+   
+```text
+(∂ MSE) / (∂ w) = -(2) / (n)Σ[i=1..n] x_i(y_i - ŷ_i),    |    (∂ MSE) / (∂ b) = -(2) / (n)Σ[i=1..n](y_i - ŷ_i)
+```
+
+
+### Ejemplo 1 · Ajuste exacto por mínimos cuadrados y `R²` a mano y en Python
+
+Ajustemos una recta a 4 puntos ficticios de horas de estudio (`x`) frente a ejercicios resueltos (`y`): `(1, 3)`, `(2, 5)`, `(3, 7)`, `(4, 11)`.
+
+**Cálculo a mano:**
+1. Medias: `x̄ = (1+2+3+4)/4 = 2.5` y `ȳ = (3+5+7+11)/4 = 6.5`.
+2. Numerador `Σ (x_i - x̄)(y_i - ȳ)`:
+   `(-1.5)(-3.5) + (-0.5)(-1.5) + (0.5)(0.5) + (1.5)(4.5) = 5.25 + 0.75 + 0.25 + 6.75 = 13.0`.
+3. Denominador `Σ (x_i - x̄)^2`:
+   `2.25 + 0.25 + 0.25 + 2.25 = 5.0`.
+4. Pendiente e intercepto: `w = 13.0 / 5.0 = 2.6`, `b = 6.5 - (2.6)(2.5) = 0.0`.
+5. Predicciones: `[2.6, 5.2, 7.8, 10.4]`. Residuos: `[+0.4, -0.2, -0.8, +0.6]`.
+6. Suma de errores cuadrados `SSE = 0.16 + 0.04 + 0.64 + 0.36 = 1.2` → `MSE = 1.2 / 4 = 0.30` y `RMSE = √0.30 ≈ 0.55`.
+7. Varianza total `SST = 12.25 + 2.25 + 0.25 + 20.25 = 35.0` → `R² = 1 - 1.2 / 35.0 ≈ 0.9657`.
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+xs = [1, 2, 3, 4]
+ys = [3, 5, 7, 11]
+xbar = sum(xs) / len(xs)
+ybar = sum(ys) / len(ys)
+
+w = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys)) / sum((x - xbar) ** 2 for x in xs)
+b = ybar - w * xbar
+preds = [w * x + b for x in xs]
+sse = sum((y - p) ** 2 for y, p in zip(ys, preds))
+sst = sum((y - ybar) ** 2 for y in ys)
+r2 = 1 - sse / sst
+print(f"w={w:.2f}, b={b:.2f}, MSE={sse/len(xs):.2f}, RMSE={math.sqrt(sse/len(xs)):.2f}, R2={r2:.4f}")
+```
+
+### Ejemplo 2 · Un paso de descenso de gradiente a mano y en Python
+
+Partamos de `w = 0`, `b = 0` con tasa de aprendizaje `α = 0.05` sobre los mismos 4 puntos (`ŷ = 0` en todos):
+
+**Cálculo a mano:**
+1. Gradiente respecto a `w`: `(-2/4) × (1·3 + 2·5 + 3·7 + 4·11) = -0.5 × (3 + 10 + 21 + 44) = -0.5 × 78 = -39.0`.
+2. Gradiente respecto a `b`: `(-2/4) × (3 + 5 + 7 + 11) = -0.5 × 26 = -13.0`.
+3. Actualización:
+   - `w₁ = 0 - 0.05 × (-39.0) = 1.95`
+   - `b₁ = 0 - 0.05 × (-13.0) = 0.65`
+   En un solo paso `w` ya pasó de `0` a `1.95` acercándose al óptimo `2.6`.
+
+**El mismo cálculo en Python:**
+
+```python
+xs, ys = [1, 2, 3, 4], [3, 5, 7, 11]
+w, b, lr = 0.0, 0.0, 0.05
+n = len(xs)
+gw = (-2 / n) * sum(x * (y - (w * x + b)) for x, y in zip(xs, ys))  # -39.0
+gb = (-2 / n) * sum(y - (w * x + b) for x, y in zip(xs, ys))        # -13.0
+w -= lr * gw   # 1.95
+b -= lr * gb   # 0.65
+print(f"Tras 1 paso: w={w:.2f}, b={b:.2f}")
+```
+
+## Errores comunes y sobreajuste polinomial
+
+- **Extrapolar fuera del rango entrenado:** una recta entrenada con viviendas entre `2,000` y `50,000` puede dar predicciones absurdas (incluso negativas) si le pasas `x = 0` o `x = 5,000,000`.
+- **Agregar polinomios de grado alto (`x²`, `x³`, …, `x¹⁰`) sin validación:** el `R²` en entrenamiento sube casi a `1.0`, pero la curva oscila violentamente entre puntos y el error en validación se dispara (sobreajuste clásico).
+- **Confiar solo en `R²` sin revisar residuos:** siempre comprueba `RMSE` o `MAE` en unidades reales (pesos, minutos, habitantes) para saber si el error es aceptable para el negocio.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Interpretar pendiente e intercepto en contexto real"
+  pista="La pendiente indica cuánto cambia y por cada +1 en x; el intercepto es el valor predicho cuando x = 0."
+>
+  Una regresión lineal entrenada con pedidos de «Cafetería Ejemplo A» dio `tiempo_min = 3.5 · bebidas + 2.0` para pedidos de 1 a 8 bebidas. ¿Cuánto tiempo predice para 4 bebidas? ¿Tiene sentido interpretar el intercepto `2.0`?
+
+<div slot="solucion">
+
+1. Predicción para `4` bebidas: `3.5 × 4 + 2.0 = 14.0 + 2.0 = 16.0` minutos.
+2. Interpretación del intercepto: `2.0` minutos representa el tiempo fijo de cobro y preparación inicial antes de empezar las bebidas, aunque nunca debes asumir que la fórmula aplica literalmente a `0` bebidas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular la recta de mínimos cuadrados para 3 puntos"
+  pista="Halla las medias de x e y, calcula covarianza y varianza de x, y después obtén b = ȳ - w·x̄."
+>
+  Ajusta a mano la recta de mínimos cuadrados para los puntos `(1, 2)`, `(2, 4)` y `(3, 9)`. Calcula `w`, `b` y el `MSE`.
+
+<div slot="solucion">
+
+1. Medias: `x̄ = 2`, `ȳ = (2 + 4 + 9)/3 = 5`.
+2. Numerador: `(-1)(-3) + (0)(-1) + (1)(4) = 3 + 0 + 4 = 7`.
+3. Denominador: `(-1)² + 0² + 1² = 2`.
+4. Pendiente e intercepto: `w = 7 / 2 = 3.5`; `b = 5 - 3.5(2) = -2.0`.
+5. Predicciones: `[1.5, 5.0, 8.5]`. Errores: `[+0.5, -1.0, +0.5]`.
+6. `MSE = (0.25 + 1.0 + 0.25) / 3 = 1.5 / 3 = 0.50`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir entre MSE, RMSE y MAE según el caso"
+  pista="Piensa si los valores extremos deben pesar mucho en la evaluación o si prefieres una métrica robusta en las mismas unidades que y."
+>
+  Tu modelo predice el precio de renta mensual en MXN. En prueba, 99 departamentos tienen error de `300` MXN y 1 departamento de lujo tiene error de `25,000` MXN. Explica por qué el RMSE se dispara mucho más que el MAE y cuál conviene reportar al equipo.
+
+<div slot="solucion">
+
+1. El MAE promedia los valores absolutos (`(99×300 + 25000)/100 = 547` MXN), reflejando el error típico.
+2. El RMSE eleva `25,000` al cuadrado (`625,000,000`), por lo que ese único departamento domina la suma y dispara el RMSE a `≈ 2,518` MXN.
+3. Conviene reportar **ambos**: el MAE muestra el error cotidiano y el RMSE alerta sobre fallos graves en casos atípicos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Convergencia del descenso de gradiente en Python"
+  pista="Itera 200 pasos sobre los puntos del Ejemplo 1 con lr = 0.05 y compara los valores finales contra w = 2.6 y b = 0.0."
+>
+  Completa el bucle de descenso de gradiente del Ejemplo 2 en Python por `300` iteraciones con `lr = 0.05`, imprime `w`, `b` y `MSE` cada `100` pasos, y prueba qué pasa si subes `lr` a `0.25`.
+
+<div slot="solucion">
+
+```python
+xs, ys = [1, 2, 3, 4], [3, 5, 7, 11]
+n = len(xs)
+
+def entrenar(lr, pasos=300):
+    w, b = 0.0, 0.0
+    for i in range(1, pasos + 1):
+        gw = (-2 / n) * sum(x * (y - (w * x + b)) for x, y in zip(xs, ys))
+        gb = (-2 / n) * sum(y - (w * x + b) for x, y in zip(xs, ys))
+        w -= lr * gw
+        b -= lr * gb
+        if i % 100 == 0:
+            mse = sum((y - (w * x + b)) ** 2 for x, y in zip(xs, ys)) / n
+            print(f"lr={lr} paso {i}: w={w:.3f}, b={b:.3f}, MSE={mse:.4f}")
+
+entrenar(0.05)
+```
+
+Con `lr = 0.05` converge hacia `w ≈ 2.600, b ≈ 0.000, MSE ≈ 0.3000`. Con `lr = 0.25` los pasos sobrepasan el valle y los valores divergen rápidamente hacia infinito.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+1. Crea `regresion_inegi.py` y carga `public/datos/ml/censo-aguascalientes-2020.csv`.
+2. Separa 8 municipios para entrenamiento y 3 para prueba (sin usar los de prueba para calcular `w` y `b`).
+3. Calcula `w` y `b` con la fórmula de mínimos cuadrados usando `x = viviendas_habitadas` y `y = poblacion` solo en entrenamiento, y evalúa `RMSE` y `R²` en entrenamiento y en prueba.
+4. Repite el experimento quitando el municipio de Aguascalientes (valor extremo) y observa cómo cambia la pendiente `w`.
+5. **Cómo comprobar tu resultado:** al incluir los 11 municipios en el ejemplo de referencia, la pendiente debe rondar `3.5–3.6` habitantes por vivienda y el `R²` superar `0.99`; si obtienes `R² < 0`, revisa el orden de resta o las columnas invertidas.
+
+## Conexión con la siguiente lección
+
+La regresión lineal predice números continuos sin límite superior ni inferior. Pero si necesitas predecir una categoría («¿es fraude o no?»), una recta que devuelve `-3.4` o `+18.2` no sirve como probabilidad. En la **lección 6 (Clasificación)** transformarás la salida lineal con la función **sigmoide** y evaluarás tus decisiones con la matriz de confusión.
 
 ## Videos de apoyo
 
@@ -94,6 +284,70 @@ Mueve los deslizadores de **pendiente (`m`)** e **intercepto (`b`)** para reduci
   ]}
 >
   ¿Qué ocurre en el descenso de gradiente si eliges una tasa de aprendizaje (`α`) demasiado grande?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El modelo explica el 100 % de la varianza y no tiene ningún error en datos nuevos",
+    "El coeficiente R² solo se calcula en clasificación y siempre es un número negativo",
+    "Las predicciones del modelo en prueba son peores que predecir siempre el promedio de y",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Explicar el 100 % de la varianza corresponde a R² = 1.0, nunca a un valor negativo.",
+    "R² es una métrica de regresión y puede ser positiva o negativa en conjuntos de prueba.",
+    "Correcto: cuando SSE supera a SST en datos de prueba, R² = 1 - SSE/SST se vuelve negativo.",
+  ]}
+>
+  Al evaluar una regresión en el conjunto de prueba obtienes `R² = -0.25`. ¿Qué significa ese valor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Ajustar una curva polinomial demasiado flexible que memoriza el ruido del entrenamiento",
+    "Dividir el dataset en entrenamiento y prueba antes de calcular la pendiente y el intercepto",
+    "Usar la fórmula cerrada de mínimos cuadrados sobre un archivo pequeño de 50 registros",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: agregar demasiados términos polinomiales eleva R² en entrenamiento pero dispara el error en validación.",
+    "Separar entrenamiento y prueba antes de ajustar evita fuga de datos, no causa sobreajuste.",
+    "En 50 registros la fórmula cerrada da el mismo óptimo lineal que el descenso de gradiente.",
+  ]}
+>
+  ¿Qué práctica suele provocar sobreajuste en un problema de regresión con pocos datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Garantiza que la relación lineal se mantiene válida para cualquier número positivo o negativo",
+    "Reduce automáticamente el error cuadrático medio porque x es un valor fuera de muestra",
+    "Extrapolar lejos del rango de entrenamiento puede producir predicciones físicamente absurdas",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Una recta solo aproxima el fenómeno dentro del rango observado en los datos.",
+    "Predecir lejos de los datos vistos suele aumentar el error, no reducirlo.",
+    "Correcto: fuera del rango entrenado la tendencia real puede curvarse o saturarse.",
+  ]}
+>
+  Entrenaste una recta con casas de 40 a 150 m² y la usas para predecir el precio de un estadio de 12,000 m². ¿Cuál es el riesgo principal?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Evaluar solo el MSE de entrenamiento y elegir el grado polinomial con menor valor allí",
+    "Aumentar la tasa de aprendizaje hasta que el gradiente oscile entre valores positivos y negativos",
+    "Comparar RMSE y MAE en validación para equilibrar error típico y sensibilidad a extremos",
+  ]}
+  correcta={2}
+  explicacion={[
+    "El MSE de entrenamiento siempre baja al subir el grado polinomial y oculta el sobreajuste.",
+    "Hacer oscilar el gradiente impide que el modelo converja a un mínimo estable.",
+    "Correcto: medir RMSE y MAE sobre datos de validación refleja tanto el error diario como el impacto de fallos grandes.",
+  ]}
+>
+  ¿Cuál es la mejor estrategia para elegir entre dos modelos de regresión candidatos?
 </Pregunta>
 
 <Tarjetas items={[

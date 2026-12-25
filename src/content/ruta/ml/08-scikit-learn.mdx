@@ -2,7 +2,7 @@
 titulo: "scikit-learn en la práctica: Pipeline, validación cruzada y datos reales"
 ruta: ml
 orden: 8
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -64,6 +64,185 @@ Cuando tienes pocos registros (como los 11 municipios de Aguascalientes en nuest
   El conjunto de **prueba (*test*)** se guarda bajo llave hasta el final. Si ajustas hiperparámetros 30 veces mirando la calificación de prueba, acabas sobreajustando a la prueba; usa validación cruzada sobre entrenamiento para elegir el modelo y prueba solo una vez al final.
 </Cuidado>
 
+## Conexión con las lecciones anteriores y cuándo NO usar `scikit-learn`
+
+En las lecciones 5 a 7 aprendiste cómo funcionan regresión lineal, regresión logística, *k*-NN y árboles. Aquí los ensamblas en un flujo profesional con `Pipeline` y `cross_val_score` que garantiza que ninguna transformación filtre información del conjunto de prueba.
+
+**Cuándo NO usar `scikit-learn` como motor principal:** para redes neuronales profundas en GPU sobre imágenes, audio o texto largo (ahí usarás PyTorch o TensorFlow, lección 11) o para datasets que no caben en RAM sin procesamiento distribuido. Para datos tabulares medianos, `scikit-learn` sigue siendo el estándar de la industria.
+
+## Fórmulas clave: `StandardScaler` y validación cruzada `k-fold`
+
+1. **Estandarización en `StandardScaler`:** usa la media `μ_ent` y la desviación estándar poblacional `σ_ent` (`ddof=0`) calculadas **exclusivamente** sobre entrenamiento:
+   
+```text
+z = \fracx - μ_entσ_ent
+```
+
+   **Intuición:** al transformar el conjunto de prueba, NO recalculas `μ` ni `σ`; aplicas los de entrenamiento para simular que cada dato nuevo llega uno por uno en producción.
+2. **Resumen de validación cruzada `k-fold`:** si los `k` pliegues arrojan puntajes `s_1, …, s_k`, reportas su media `s̄` y su desviación estándar `σ_s`. Una desviación grande advierte que tu modelo es inestable según qué filas caigan en validación.
+
+### Ejemplo 1 · `StandardScaler` a mano y en Python sin fuga de datos
+
+Supón una columna de entrenamiento `X_ent = [10, 20, 30]` y un valor nuevo en prueba `X_pru = [40]`.
+
+**Cálculo a mano:**
+1. Media de entrenamiento: `μ_ent = (10 + 20 + 30) / 3 = 20`.
+2. Varianza poblacional de entrenamiento (`ddof=0`, como `StandardScaler`):
+   `((-10)² + 0² + 10²) / 3 = 200 / 3 ≈ 66.6667`.
+3. Desviación estándar: `σ_ent = √(200/3) ≈ 8.1650`.
+4. Transformación de entrenamiento: `[-1.2247, 0.0000, +1.2247]`.
+5. Transformación de prueba (`x = 40`) usando los **mismos** parámetros:
+   `z_pru = (40 - 20) / 8.1650 = 20 / 8.1650 ≈ +2.4495`.
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+x_ent = [10, 20, 30]
+mu = sum(x_ent) / len(x_ent)                              # 20.0
+sd = math.sqrt(sum((x - mu) ** 2 for x in x_ent) / len(x_ent))  # 8.1650
+
+z_ent = [(x - mu) / sd for x in x_ent]                    # [-1.2247, 0.0, 1.2247]
+z_pru = (40 - mu) / sd                                    # 2.4495
+print(f"mu={mu}, sd={sd:.4f}, z_pru={z_pru:.4f}")
+```
+
+### Ejemplo 2 · Leer un reporte de `5-fold cross-validation` a mano y en Python
+
+Un `Pipeline` evaluado con `cross_val_score(..., cv=5, scoring="f1")` devuelve `[0.80, 0.85, 0.90, 0.85, 0.80]`.
+
+**Cálculo a mano:**
+1. Media: `(0.80 + 0.85 + 0.90 + 0.85 + 0.80) / 5 = 4.20 / 5 = 0.84`.
+2. Desviaciones respecto a `0.84`: `[-0.04, +0.01, +0.06, +0.01, -0.04]`.
+3. Cuadrados: `[0.0016, 0.0001, 0.0036, 0.0001, 0.0016]`; suma = `0.0070`.
+4. Desviación estándar poblacional (`numpy.std`): `√(0.0070 / 5) = √(0.0014) ≈ 0.0374`.
+5. Reporte honesto: **`F1 = 0.840 ± 0.037`**. Si otro modelo logra `0.845 ± 0.040`, la diferencia es menor que el ruido entre pliegues y no justifica mayor complejidad.
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+scores = [0.80, 0.85, 0.90, 0.85, 0.80]
+media = sum(scores) / len(scores)                         # 0.84
+sd = math.sqrt(sum((s - media) ** 2 for s in scores) / len(scores))  # 0.0374
+print(f"F1 = {media:.3f} +/- {sd:.3f}")
+```
+
+## Errores comunes con `scikit-learn`
+
+- **Llamar `fit_transform(X_pru)` sobre prueba:** recalcula la media y desviación con datos de prueba, rompiendo la coherencia entre entrenamiento y producción. En prueba se llama **siempre** `transform(X_pru)`.
+- **Hacer `cross_val_score` sobre datos ya escalados fuera del `Pipeline`:** filtra información entre los `k` pliegues. Mete el escalador y el imputador dentro del `Pipeline` y pasa el `Pipeline` completo a `cross_val_score`.
+- **Usar `KFold` estándar en clasificación desbalanceada:** puede dejar un pliegue sin positivos; usa `StratifiedKFold` (que `cross_val_score` activa por defecto para clasificadores) o `TimeSeriesSplit` para fechas.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar fuga de datos en un fragmento de scikit-learn"
+  pista="Fíjate en qué momento se llama fit_transform respecto a train_test_split."
+>
+  Revisa este código:
+  `X_esc = StandardScaler().fit_transform(X)`
+  `X_ent, X_pru, y_ent, y_pru = train_test_split(X_esc, y, test_size=0.2)`
+  `modelo.fit(X_ent, y_ent)`
+  Explica el error y reescríbelo correctamente usando `make_pipeline`.
+
+<div slot="solucion">
+
+1. **Error:** `StandardScaler().fit_transform(X)` calcula media y desviación usando todas las filas (incluidas las de prueba) antes de dividir.
+2. **Corrección:**
+
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+X_ent, X_pru, y_ent, y_pru = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+flujo = make_pipeline(StandardScaler(), LogisticRegression())
+flujo.fit(X_ent, y_ent)
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplicar StandardScaler a mano sobre entrenamiento y prueba"
+  pista="Calcula media y desviación poblacional solo con los datos de entrenamiento, y reutilízalas para transformar prueba."
+>
+  Con `X_ent = [2, 4, 6]` y `X_pru = [8]`, calcula a mano los valores estandarizados de entrenamiento y de prueba sin fuga de datos.
+
+<div slot="solucion">
+
+1. Media de entrenamiento: `(2 + 4 + 6) / 3 = 4`.
+2. Varianza poblacional (`ddof=0`): `((-2)² + 0² + 2²) / 3 = 8 / 3 ≈ 2.6667` → `sd = √(8/3) ≈ 1.6330`.
+3. Entrenamiento escalado: `[(2-4)/1.6330, 0, (6-4)/1.6330] ≈ [-1.2247, 0.0, +1.2247]`.
+4. Prueba escalada: `(8 - 4) / 1.6330 ≈ +2.4495`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir entre dos modelos según media y desviación de k-fold"
+  pista="Considera tanto el desempeño promedio como la estabilidad entre pliegues y la simplicidad del modelo."
+>
+  En validación cruzada de 5 pliegues (`scoring="f1"`), una Regresión Logística obtiene `0.83 ± 0.02` y un *Random Forest* de 300 árboles obtiene `0.84 ± 0.07`. ¿Qué modelo elegirías para producción inicial y por qué?
+
+<div slot="solucion">
+
+1. La diferencia en la media (`+0.01`) es mucho menor que la desviación estándar del bosque (`±0.07`), por lo que no hay evidencia sólida de que el bosque sea superior.
+2. La **Regresión Logística** es más estable (`±0.02`), más rápida de servir y más fácil de auditar; es la mejor opción inicial mientras se recolectan más datos.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Construir un ColumnTransformer sin fuga para datos mixtos"
+  pista="Separa columnas numéricas (imputación por mediana + escalado) y categóricas (OneHotEncoder con handle_unknown='ignore') dentro de un Pipeline."
+>
+  Escribe en Python la estructura de un `Pipeline` con `ColumnTransformer` para una tabla que tiene columnas numéricas `["edad", "ingreso"]` (con posibles nulos) y una columna categórica `["ciudad"]` (donde en producción podrían aparecer ciudades nuevas), seguido de `LogisticRegression()`.
+
+<div slot="solucion">
+
+```python
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+pre = ColumnTransformer([
+    ("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("esc", StandardScaler())]), ["edad", "ingreso"]),
+    ("cat", OneHotEncoder(handle_unknown="ignore"), ["ciudad"]),
+])
+
+flujo = Pipeline([
+    ("preprocesamiento", pre),
+    ("modelo", LogisticRegression(max_iter=1000)),
+])
+```
+
+`handle_unknown="ignore"` evita que la API se caiga si llega una ciudad no vista en entrenamiento, y al estar todo en un `Pipeline` cada pliegue de validación cruzada ajusta imputador, escalador y codificador solo en sus datos de entrenamiento.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+1. Crea `pipeline_inegi.py` usando `public/datos/ml/censo-aguascalientes-2020.csv`.
+2. Define la etiqueta `urbano_grande = (poblacion >= 50000).astype(int)` y las características `["viviendas_habitadas", "hab_por_vivienda"]`.
+3. Compara dos `Pipeline` mediante `cross_val_score` con `StratifiedKFold(n_splits=3, shuffle=True, random_state=42)` y `scoring="f1"`: uno con `StandardScaler + LogisticRegression` y otro con `DecisionTreeClassifier(max_depth=2, random_state=42)`.
+4. **Cómo comprobar tu resultado:** imprime la media y desviación estándar de los 3 pliegues para ambos modelos; con 11 municipios notarás una desviación relativamente alta —eso demuestra por qué con muy pocos registros una sola partición engaña.
+
+## Conexión con la siguiente lección
+
+Ya sabes encadenar modelos clásicos sin fuga de datos. Para entender cómo aprenden modelos más profundos (y qué ocurre exactamente dentro de `.fit()` cuando minimizan una función de pérdida), en la **lección 9 (Cálculo para Machine Learning)** abrirás la caja negra de las derivadas y la regla de la cadena.
+
 ## Video de apoyo
 
 <Video youtube="0B5eIE_1vpU" inicio="0:00" fin="15:00" titulo="Scikit-learn Crash Course: fit, predict, Pipeline y evaluación" canal="freeCodeCamp.org (inglés)" />
@@ -116,6 +295,70 @@ Cuando tienes pocos registros (como los 11 municipios de Aguascalientes en nuest
   ]}
 >
   ¿Para qué sirve el parámetro `stratify=y` en `train_test_split`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque transform() borra las columnas categóricas antes de predecir en prueba.',
+    'Porque fit_transform() acelera la ejecución evitando calcular la media de entrenamiento.',
+    'Porque fit_transform() en prueba recalcula media y desviación con datos de prueba, causando fuga.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'transform() aplica exactamente el mismo esquema de columnas aprendido en entrenamiento.',
+    'No es un tema de velocidad sino de validez estadística del experimento.',
+    'Correcto: en prueba solo debes llamar transform() usando los parámetros aprendidos en entrenamiento.',
+  ]}
+>
+  ¿Por qué es un error llamar a `scaler.fit_transform(X_prueba)` al evaluar un modelo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el modelo es inestable y su rendimiento cambia mucho según qué filas caigan en validación.',
+    'Que el modelo alcanzó exactamente 100 % de precisión en todos los pliegues evaluados.',
+    'Que la validación cruzada falló porque faltaba fijar el formato del archivo CSV.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: una desviación alta entre pliegues advierte alta varianza o muy pocos datos.',
+    'Con 100 % en todos los pliegues la desviación estándar sería exactamente 0.0.',
+    'Un error de formato impediría leer los datos antes de correr los pliegues.',
+  ]}
+>
+  Tu validación cruzada de 5 pliegues devuelve `F1 = 0.78 ± 0.14`. ¿Qué indica esa desviación estándar de `0.14`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Mezclar aleatoriamente todas las fechas con KFold para igualar todos los meses del año.',
+    'Eliminar las columnas de fecha y entrenar únicamente con los diez registros más recientes.',
+    'Usar TimeSeriesSplit para entrenar siempre con el pasado y validar sobre el futuro.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Mezclar fechas filtra información futura al entrenamiento y produce métricas irreales.',
+    'Descartar casi todo el historial desperdicia patrones estacionales importantes.',
+    'Correcto: TimeSeriesSplit respeta el orden cronológico en cada pliegue de validación.',
+  ]}
+>
+  ¿Qué estrategia de validación cruzada corresponde a un problema de pronóstico de ventas mensuales?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Lanzar una excepción en producción cada vez que aparezca una categoría nueva no vista.',
+    'Ignorar de forma segura categorías desconocidas en inferencia sin romper la predicción.',
+    'Eliminar todas las columnas numéricas del Pipeline durante la fase de entrenamiento.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Justo eso es lo que ocurre por defecto cuando NO se activa handle_unknown="ignore".',
+    'Correcto: codifica la categoría desconocida como ceros y permite que el servicio siga respondiendo.',
+    'OneHotEncoder solo opera sobre las columnas categóricas asignadas en ColumnTransformer.',
+  ]}
+>
+  En `OneHotEncoder(handle_unknown="ignore")`, ¿qué logra ese parámetro cuando el modelo entra en producción?
 </Pregunta>
 
 ## Tarjetas de repaso

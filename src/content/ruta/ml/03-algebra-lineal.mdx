@@ -2,7 +2,7 @@
 titulo: "Álgebra lineal: vectores, producto punto y fronteras lineales"
 ruta: ml
 orden: 3
-duracion_min: 35
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -34,6 +34,173 @@ Arrastra cualquier punto (o muévelo con teclado) y pulsa **+1 época** o **+10 
 <Clave>Una neurona artificial elemental (perceptrón) no es magia: calcula un producto punto `w · x + b` y decide de qué lado de la frontera cae el punto.</Clave>
 
 <Cuidado>Si mezclas los puntos de modo que ninguna línea recta pueda separarlos (como el patrón XOR), un solo perceptrón nunca llegará al 100% de exactitud: ahí se necesitan múltiples capas o modelos no lineales.</Cuidado>
+
+## Conexión con la lección anterior y por qué usamos matrices
+
+En las lecciones 1 y 2 trabajaste con columnas individuales. En cuanto combinas varias características a la vez —por ejemplo `[ingresos, antiguedad, compras]`— necesitas operar sobre **vectores** completos y procesar miles de ejemplos de golpe como una **matriz** `X` de forma `(n_ejemplos, n_caracteristicas)`.
+
+**Cuándo NO necesitas multiplicar matrices densas gigantes:** cuando tus datos son en su mayoría ceros (como texto convertido a conteo de palabras sobre 50,000 términos), almacenar una matriz densa desperdicia gigabytes de RAM; en ese caso se usan **matrices dispersas** (*sparse matrices*) que solo guardan los valores distintos de cero.
+
+## Fórmulas clave: norma, similitud coseno y capa lineal
+
+Dos operaciones aparecen en casi todo el Machine Learning moderno (desde búsquedas semánticas hasta redes neuronales):
+
+1. **Similitud coseno:** mide si dos vectores apuntan en la misma dirección, sin importar su longitud:
+   
+```text
+cos(θ) = (u · v) / (‖u‖ ‖v‖)
+```
+
+   **Intuición:** `1` significa misma dirección, `0` significa ortogonales (sin relación lineal) y `-1` significa direcciones opuestas.
+2. **Transformación afín (una capa lineal completa):** para una matriz de pesos `W` de forma `(m, d)`, un vector de entrada `x` de largo `d` y sesgo `b` de largo `m`:
+   
+```text
+y = Wx + b
+```
+
+   Cada fila de `W` es un vector de pesos que calcula su propio producto punto con `x`.
+
+### Ejemplo 1 · Producto punto y similitud coseno a mano y en Python
+
+Compara dos perfiles de usuario representados como vectores `[horas_programacion, horas_diseno]`: `u = (3, 4)` y `v = (4, 3)`.
+
+**Cálculo a mano:**
+1. Producto punto: `u · v = (3)(4) + (4)(3) = 12 + 12 = 24`.
+2. Norma de `u`: `‖u‖ = √(3^2 + 4^2) = √(9 + 16) = √(25) = 5`.
+3. Norma de `v`: `‖v‖ = √(4^2 + 3^2) = √(25) = 5`.
+4. Similitud coseno: `cos(θ) = 24 / (5 × 5) = 24 / 25 = 0.96`. Son muy parecidos en dirección.
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+u = [3, 4]
+v = [4, 3]
+dot = sum(a * b for a, b in zip(u, v))          # 24
+norm_u = math.sqrt(sum(a * a for a in u))       # 5.0
+norm_v = math.sqrt(sum(b * b for b in v))       # 5.0
+coseno = dot / (norm_u * norm_v)                # 0.96
+print(f"dot={dot}, |u|={norm_u}, |v|={norm_v}, cos={coseno:.2f}")
+```
+
+### Ejemplo 2 · Multiplicación matriz-vector `W·x + b` a mano y en Python
+
+Supón una capa lineal con 2 neuronas que recibe 3 características `x = [4, 2, 5]`, con pesos `W = [[2, -1, 0], [0, 3, 1]]` y sesgo `b = [1, -2]`.
+
+**Cálculo a mano:**
+1. Primera salida (fila 1 de `W` por `x`, más `b[0]`):
+   `(2)(4) + (-1)(2) + (0)(5) + 1 = 8 - 2 + 0 + 1 = 7`.
+2. Segunda salida (fila 2 de `W` por `x`, más `b[1]`):
+   `(0)(4) + (3)(2) + (1)(5) + (-2) = 0 + 6 + 5 - 2 = 9`.
+3. Vector resultante: `y = [7, 9]`.
+
+**El mismo cálculo en Python:**
+
+```python
+W = [[2, -1, 0], [0, 3, 1]]
+x = [4, 2, 5]
+b = [1, -2]
+
+y = [sum(w * xi for w, xi in zip(fila, x)) + bi for fila, bi in zip(W, b)]
+print("y =", y)  # [7, 9]
+```
+
+## Errores comunes al operar con vectores y matrices
+
+- **Desajuste de dimensiones (*shape mismatch*):** para multiplicar `A @ B`, el número de columnas de `A` debe coincidir con el número de filas de `B`. Imprimir `.shape` antes de multiplicar ahorra horas de depuración.
+- **No escalar características con unidades distintas:** si `x1` es población (en cientos de miles) y `x2` es habitantes por vivienda (alrededor de `4`), el producto punto y las distancias quedan dominados por `x1`.
+- **Confundir multiplicación elemento a elemento (`*`) con producto matricial (`@`):** en NumPy, `A * B` multiplica celda por celda; el producto de matrices es `A @ B`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Evaluar de qué lado de la frontera cae un punto"
+  pista="Sustituye x1 y x2 en w1·x1 + w2·x2 + b y observa el signo del resultado."
+>
+  Un perceptrón aprendió la frontera `2·x1 - x2 - 3 = 0`. Evalúa los puntos `A = (3, 1)` y `B = (1, 2)` e indica qué clase (`1` si `≥ 0`, `0` si `< 0`) recibe cada uno.
+
+<div slot="solucion">
+
+1. Para `A = (3, 1)`: `2(3) - 1 - 3 = 6 - 4 = +2 ≥ 0` → **clase 1**.
+2. Para `B = (1, 2)`: `2(1) - 2 - 3 = 2 - 5 = -3 < 0` → **clase 0**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Verificar ortogonalidad con producto punto y similitud coseno"
+  pista="Dos vectores son ortogonales (perpendiculares) cuando su producto punto es exactamente cero."
+>
+  Calcula a mano el producto punto, las normas y la similitud coseno entre `a = (2, -1)` y `b = (1, 2)`. ¿Qué significa geométricamente el resultado?
+
+<div slot="solucion">
+
+1. Producto punto: `(2)(1) + (-1)(2) = 2 - 2 = 0`.
+2. Normas: `‖a‖ = √(4 + 1) = √(5)` y `‖b‖ = √(1 + 4) = √(5)`.
+3. Similitud coseno: `0 / 5 = 0`.
+4. **Significado geométrico:** los vectores forman un ángulo de `90°` (son ortogonales); no comparten dirección lineal.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comprobar dimensiones en una cadena de capas lineales"
+  pista="En (n, d) @ (d, h) el resultado tiene forma (n, h); las dimensiones internas deben coincidir."
+>
+  Un lote `X` tiene `32` ejemplos y `10` características (`shape = (32, 10)`). Pasa por una primera matriz de pesos `W1` de forma `(10, 6)` y luego por `W2` de forma `(6, 2)`. ¿Qué forma tiene la salida final y cuántos parámetros (pesos + sesgos) suman ambas capas?
+
+<div slot="solucion">
+
+1. Primera multiplicación: `(32, 10) @ (10, 6)` → salida de forma `(32, 6)`.
+2. Segunda multiplicación: `(32, 6) @ (6, 2)` → salida final de forma **`(32, 2)`** (2 puntajes por cada uno de los 32 ejemplos).
+3. **Parámetros:** capa 1 tiene `10 × 6 = 60` pesos + `6` sesgos = `66`; capa 2 tiene `6 × 2 = 12` pesos + `2` sesgos = `14`. Total: **`80` parámetros**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Buscar el vector más similar en Python puro"
+  pista="Calcula la similitud coseno entre la consulta y cada documento; elige el mayor valor."
+>
+  Tienes una consulta `q = [1, 2, 0]` y tres documentos ficticios: `d1 = [2, 4, 0]`, `d2 = [0, 0, 5]` y `d3 = [1, 1, 1]`. Calcula la similitud coseno de `q` con cada documento en Python y explica por qué `d1` obtiene `1.0` aunque sus números sean el doble de grandes.
+
+<div slot="solucion">
+
+```python
+import math
+
+def coseno(u, v):
+    dot = sum(a * b for a, b in zip(u, v))
+    nu = math.sqrt(sum(a * a for a in u))
+    nv = math.sqrt(sum(b * b for b in v))
+    return dot / (nu * nv)
+
+q = [1, 2, 0]
+docs = {"d1": [2, 4, 0], "d2": [0, 0, 5], "d3": [1, 1, 1]}
+for nombre, d in docs.items():
+    print(f"{nombre}: {coseno(q, d):.4f}")
+```
+
+Resultados: `d1 = 1.0000`, `d2 = 0.0000`, `d3 = 0.7746`. `d1` obtiene `1.0` porque es un múltiplo positivo exacto (`2 × q`): apunta en la misma dirección y la similitud coseno divide entre las normas para ignorar la escala.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `algebra_vectores.py` y carga `public/datos/ml/censo-aguascalientes-2020.csv`.
+2. Toma `poblacion` y `viviendas_habitadas` de cada municipio como vector 2D y calcula la similitud coseno entre Aguascalientes, Jesús María y Cosío.
+3. Implementa una función `capa_lineal(X, W, b)` en Python puro que multiplique una matriz de 3 filas × 2 columnas por `W` de `2 × 2` y sume `b`.
+4. **Cómo comprobar tu resultado:** la similitud coseno entre los tres municipios debe ser muy cercana a `1.0` (superior a `0.999`) porque la proporción habitantes/vivienda es parecida en todos; prueba tu `capa_lineal` con `X = [[4, 2, 5]]` y los pesos del Ejemplo 2 y confirma que devuelve `[[7, 9]]`.
+
+## Conexión con la siguiente lección
+
+Ya sabes cómo una operación lineal `w · x + b` transforma vectores en decisiones. En la **lección 4 (Qué es aprender)** verás cómo elegir los parámetros de un modelo sin memorizar el ruido, cómo detectar sobreajuste y cómo prevenir la fuga de datos desde la partición inicial.
 
 ## Videos de apoyo
 
@@ -85,6 +252,70 @@ Arrastra cualquier punto (o muévelo con teclado) y pulsa **+1 época** o **+10 
   ]}
 >
   ¿En qué caso un perceptrón simple de una sola capa no puede alcanzar 100% de exactitud?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que ambos vectores contienen exactamente los mismos números en todas sus posiciones",
+    "Que uno de los vectores está vacío y el otro tiene todos sus valores negativos",
+    "Que ambos vectores apuntan en la misma dirección aunque uno sea un múltiplo escalado del otro",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Vectores como (1, 2) y (3, 6) tienen coseno 1.0 sin ser idénticos en magnitud.",
+    "Un vector nulo produce división entre cero y no tiene similitud coseno definida.",
+    "Correcto: dividir entre el producto de las normas elimina el efecto de la longitud y compara solo la dirección.",
+  ]}
+>
+  Si la similitud coseno entre dos vectores de características es exactamente `1.0`, ¿qué significa?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "La multiplicación produce una matriz cuadrada de tamaño 10 × 10 con ceros en la diagonal",
+    "La multiplicación se ejecuta automáticamente invirtiendo las filas de la segunda matriz",
+    "Falla por incompatibilidad de dimensiones porque las columnas de A (4) no igualan las filas de B (3)",
+  ]}
+  correcta={2}
+  explicacion={[
+    "No es posible multiplicar (5, 4) por (3, 2) sin cambiar dimensiones o transponer adecuadamente.",
+    "Ni NumPy ni Python transponen matrices en silencio para forzar un producto matricial.",
+    "Correcto: para calcular A @ B se exige que el número de columnas de A coincida con las filas de B.",
+  ]}
+>
+  Intentas multiplicar una matriz `A` de forma `(5, 4)` por una matriz `B` de forma `(3, 2)` usando `A @ B`. ¿Qué ocurre?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar matrices dispersas que solo almacenan las coordenadas y valores distintos de cero",
+    "Convertir todos los ceros en unos para que el producto punto nunca resulte nulo",
+    "Eliminar al azar el 90 % de las columnas hasta que la matriz quepa en memoria",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: las matrices dispersas (sparse) ahorran memoria y cómputo cuando casi todas las entradas son cero.",
+    "Reemplazar ceros por unos destruye por completo la información de los datos.",
+    "Borrar columnas al azar descarta señales útiles sin resolver la representación.",
+  ]}
+>
+  Representas 20,000 reseñas sobre un vocabulario de 30,000 palabras, donde el 99.5 % de las celdas son cero. ¿Qué representación evita agotar la RAM?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "El operador * realiza el producto matricial estándar y @ multiplica celda por celda",
+    "Ambos operadores son sinónimos exactos en todas las versiones modernas de Python",
+    "El operador * multiplica elemento por elemento mientras @ realiza el producto matricial",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Es justo al revés: * es elemento a elemento y @ es producto de matrices.",
+    "Producen resultados completamente distintos incluso cuando las matrices son cuadradas.",
+    "Correcto: usar * por accidente en lugar de @ es uno de los errores más frecuentes al programar álgebra lineal.",
+  ]}
+>
+  En NumPy, ¿cuál es la diferencia entre `A * B` y `A @ B` para dos matrices `2 × 2`?
 </Pregunta>
 
 <Tarjetas items={[

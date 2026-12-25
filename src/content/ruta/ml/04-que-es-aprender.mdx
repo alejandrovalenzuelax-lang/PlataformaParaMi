@@ -2,7 +2,7 @@
 titulo: "Qué es aprender: entrenamiento, validación y sobreajuste"
 ruta: ml
 orden: 4
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -41,6 +41,171 @@ Cambia la **profundidad máxima** (`0` a `3`) para ver cómo el árbol parte el 
 <Clave>Si ajustas tu modelo mirando repetidamente el conjunto de prueba, contaminas la evaluación (*data leakage*) y tu métrica deja de ser confiable.</Clave>
 
 <Cuidado>Un árbol muy profundo puede alcanzar 100% en entrenamiento y fallar estrepitosamente en datos nuevos si se ajusta al ruido.</Cuidado>
+
+## Conexión con las lecciones anteriores y el dilema sesgo-varianza
+
+En las lecciones 1 a 3 aprendiste a limpiar tablas, resumir distribuciones y expresar datos como vectores. Ahora respondemos la pregunta central del Machine Learning: **¿cómo distinguir un modelo que realmente generaliza de uno que solo memorizó?**
+
+El error fuera de muestra se explica mediante el equilibrio **sesgo-varianza**:
+- **Alto sesgo (subajuste):** el modelo es demasiado rígido (por ejemplo, una constante o un árbol de profundidad 0) y falla tanto en entrenamiento como en validación.
+- **Alta varianza (sobreajuste):** el modelo es tan flexible que se dobla para pasar por cada punto de entrenamiento, incluido el ruido; su error de entrenamiento es casi `0`, pero en validación se dispara.
+
+**Cuándo NO usar un modelo complejo:** cuando tienes pocos cientos de registros tabulares con ruido, un modelo simple regularizado casi siempre vence a una red profunda o un árbol sin límite de profundidad.
+
+## Fórmula del MSE y cómo detectar sobreajuste y fuga de datos
+
+Para medir el error en regresión usamos el **Error Cuadrático Medio (MSE)**:
+
+
+```text
+MSE = (1) / (n)Σ[i=1..n](y_i - ŷ_i)^2
+```
+
+
+**Intuición:** eleva al cuadrado cada error para que los signos no se cancelen y para castigar mucho más un error grande que varios errores pequeños.
+
+### Ejemplo 1 · Diagnosticar subajuste, ajuste adecuado y sobreajuste con MSE
+
+Compara tres modelos sobre el mismo conjunto de validación `y_val = [10, 20, 30]`:
+- **Modelo A (constante, subajuste):** predice siempre `[20, 20, 20]`.
+- **Modelo B (lineal adecuado):** predice `[11, 19, 29]`.
+- **Modelo C (memorizó entrenamiento con MSE = 0, sobreajuste):** en validación predice `[18, 12, 42]`.
+
+**Cálculo a mano:**
+1. Modelo A: `((10-20)² + (20-20)² + (30-20)²) / 3 = (100 + 0 + 100) / 3 = 66.67`.
+2. Modelo B: `((10-11)² + (20-19)² + (30-29)²) / 3 = (1 + 1 + 1) / 3 = 1.00`.
+3. Modelo C: `((10-18)² + (20-12)² + (30-42)²) / 3 = (64 + 64 + 144) / 3 = 272 / 3 ≈ 90.67`.
+
+**El mismo cálculo en Python:**
+
+```python
+def mse(y_real, y_pred):
+    return sum((r - p) ** 2 for r, p in zip(y_real, y_pred)) / len(y_real)
+
+y_val = [10, 20, 30]
+print("Subajuste:", round(mse(y_val, [20, 20, 20]), 2))     # 66.67
+print("Adecuado: ", round(mse(y_val, [11, 19, 29]), 2))     # 1.00
+print("Sobreaj.: ", round(mse(y_val, [18, 12, 42]), 2))     # 90.67
+```
+
+### Ejemplo 2 · Fuga de datos (*data leakage*) numérica al escalar antes de dividir
+
+Supón 4 registros de ingresos (en miles de MXN): `[10, 20, 30, 100]`, donde los primeros 3 serán entrenamiento (`[10, 20, 30]`) y el último será prueba (`[100]`).
+
+**Cálculo a mano:**
+1. **Mal (centrar antes de dividir):** la media de todo el conjunto es `(10 + 20 + 30 + 100) / 4 = 40`. Al restar `40`, los datos de entrenamiento pasan a `[-30, -20, -10]`. La información del cliente de prueba (`100`) ya contaminó cada registro de entrenamiento.
+2. **Bien (dividir primero y calcular la media solo en entrenamiento):** la media de entrenamiento es `(10 + 20 + 30) / 3 = 20`. Entrenamiento queda en `[-10, 0, +10]` y prueba en `100 - 20 = +80`. Ningún dato de prueba influyó en la preparación del entrenamiento.
+
+**El mismo cálculo en Python:**
+
+```python
+todos = [10, 20, 30, 100]
+ent, pru = todos[:3], todos[3:]
+
+# Incorrecto (fuga de datos)
+mu_todos = sum(todos) / len(todos)               # 40.0
+ent_mal = [x - mu_todos for x in ent]            # [-30.0, -20.0, -10.0]
+
+# Correcto (sin fuga)
+mu_ent = sum(ent) / len(ent)                     # 20.0
+ent_bien = [x - mu_ent for x in ent]             # [-10.0, 0.0, 10.0]
+pru_bien = [x - mu_ent for x in pru]             # [80.0]
+print("ent_mal:", ent_mal, "| ent_bien:", ent_bien, "| pru_bien:", pru_bien)
+```
+
+## Cómo elegir la métrica y errores comunes
+
+- **Regresión con valores extremos:** si un par de errores grandes deben penalizarse fuerte, usa **RMSE** (`√(MSE)`); si quieres que un valor atípico no domine la evaluación, usa **MAE** (error absoluto medio).
+- **Clasificación desbalanceada:** evita evaluar solo con exactitud; prioriza precisión, *recall* o `F1` según qué error cuesta más (falso positivo vs. falso negativo).
+- **Dividir datos temporales al azar:** si predices ventas de mañana a partir de ventas pasadas, mezclar fechas al azar provoca fuga de datos del futuro hacia el pasado; siempre divide por fecha (pasado en entrenamiento, futuro en prueba).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Diagnosticar una curva de entrenamiento y validación"
+  pista="Compara ambos errores: si los dos son altos es subajuste; si solo validación es alto es sobreajuste."
+>
+  Al entrenar un modelo de regresión obtienes `MSE entrenamiento = 42.5` y `MSE validación = 45.1`. ¿El modelo presenta subajuste o sobreajuste? ¿Qué acción tiene más sentido probar primero?
+
+<div slot="solucion">
+
+1. **Diagnóstico:** ambos errores son altos y muy parecidos entre sí → **subajuste (alto sesgo)**.
+2. **Acción:** aumentar la capacidad del modelo (por ejemplo, agregar características informativas o mayor profundidad controlada) en lugar de recortar su complejidad.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular MSE y RMSE a mano para elegir entre dos modelos"
+  pista="Calcula las diferencias al cuadrado, promedia y saca raíz cuadrada para volver a las unidades originales."
+>
+  Sobre los valores reales `[5, 10, 15]`, el Modelo 1 predice `[6, 9, 14]` y el Modelo 2 predice `[5, 10, 18]`. Calcula a mano el MSE y el RMSE de ambos modelos. ¿Cuál prefiere el MSE y por qué?
+
+<div slot="solucion">
+
+1. **Modelo 1:** errores `[-1, +1, +1]`; cuadrados `[1, 1, 1]`; `MSE = 3 / 3 = 1.0`; `RMSE = 1.0`.
+2. **Modelo 2:** errores `[0, 0, -3]`; cuadrados `[0, 0, 9]`; `MSE = 9 / 3 = 3.0`; `RMSE = √3 ≈ 1.73`.
+3. **Conclusión:** ambos tienen la misma suma de errores absolutos (`3`), pero el MSE prefiere al **Modelo 1** porque penaliza cuadráticamente el error aislado de `3` unidades del Modelo 2.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar fuga de datos en un proyecto de series de tiempo"
+  pista="Pregúntate si el modelo pudo ver información del futuro al predecir una fecha pasada."
+>
+  Una tienda quiere predecir las ventas diarias de diciembre usando el historial de enero a noviembre. Para evaluar, mezcla aleatoriamente los 365 días del año y toma el 20 % como prueba. En prueba logra un error bajísimo, pero al desplegar en enero del siguiente año falla por completo. Explica qué salió mal y cómo corregir la partición.
+
+<div slot="solucion">
+
+1. **Qué salió mal:** al mezclar al azar, el entrenamiento contenía días inmediatamente anteriores y posteriores a cada día de prueba (por ejemplo, el 14 y 16 de julio para predecir el 15 de julio), filtrando información futura y patrones semanales locales.
+2. **Corrección:** usar una **división cronológica** (por ejemplo, entrenar con enero-septiembre, validar en octubre y probar en noviembre-diciembre).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Experimentar con la brecha entrenamiento-validación en Python"
+  pista="Implementa MSE y MAE, evalúa tres modelos ficticios y muestra cuándo cambia el ganador según la métrica."
+>
+  Escribe un script en Python con funciones `mse(y, p)` y `mae(y, p)`. Compara las predicciones `[6, 9, 14]` y `[5, 10, 18]` frente a `y = [5, 10, 15]` y comprueba cómo MAE empata ambos modelos mientras MSE declara un ganador claro.
+
+<div slot="solucion">
+
+```python
+import math
+
+def mse(y, p):
+    return sum((a - b) ** 2 for a, b in zip(y, p)) / len(y)
+
+def mae(y, p):
+    return sum(abs(a - b) for a, b in zip(y, p)) / len(y)
+
+y = [5, 10, 15]
+m1, m2 = [6, 9, 14], [5, 10, 18]
+print("M1 -> MAE:", mae(y, m1), "MSE:", mse(y, m1), "RMSE:", round(math.sqrt(mse(y, m1)), 2))
+print("M2 -> MAE:", mae(y, m2), "MSE:", mse(y, m2), "RMSE:", round(math.sqrt(mse(y, m2)), 2))
+```
+
+Ambos modelos obtienen `MAE = 1.0`, pero `M1` logra `MSE = 1.0` frente a `MSE = 3.0` de `M2`. Elegir la métrica decide qué modelo llega a producción.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa el interactivo `<ArbolDecision />` de esta lección: prueba profundidad `0`, `1`, `2` y `3` y anota en una tabla la impureza Gini y cuántos puntos quedan mal clasificados en cada nivel.
+2. Crea un script `division_honesta.py` en Python con los 11 municipios de `censo-aguascalientes-2020.csv`.
+3. Divide manualmente los 8 primeros municipios como entrenamiento y los 3 últimos como prueba; calcula la media y desviación de `viviendas_habitadas` solo en entrenamiento y escala ambos subconjuntos con esos parámetros.
+4. **Cómo comprobar tu resultado:** la media de `viviendas_habitadas` escalada en entrenamiento debe ser `0.0` (con tolerancia `1e-9`), mientras que la media escalada del conjunto de prueba NO será `0.0` —esa diferencia confirma que no hubo fuga de datos.
+
+## Conexión con la siguiente lección
+
+Ahora tienes las reglas de juego para evaluar cualquier modelo sin autoengaño. En la **lección 5 (Regresión lineal)** construirás tu primer modelo supervisado completo: calcularás la recta óptima a mano, darás un paso de descenso de gradiente y evaluarás su ajuste con `R²`.
 
 ## Videos de apoyo
 
@@ -96,6 +261,70 @@ Cambia la **profundidad máxima** (`0` a `3`) para ver cómo el árbol parte el 
   ]}
 >
   ¿Cuál de estos problemas corresponde a **regresión supervisada**?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Calcular la media y desviación estándar sobre todo el dataset antes de separar entrenamiento y prueba",
+    "Guardar el conjunto de prueba sin tocarlo hasta haber elegido los hiperparámetros en validación",
+    "Dividir una serie temporal poniendo los meses pasados en entrenamiento y los meses recientes en prueba",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: usar estadísticas del conjunto completo antes del split filtra información de prueba al entrenamiento.",
+    "Reservar el conjunto de prueba hasta el final es precisamente la práctica que evita la contaminación.",
+    "Separar cronológicamente pasado y futuro es el procedimiento correcto para series temporales.",
+  ]}
+>
+  ¿Cuál de estas acciones introduce fuga de datos (*data leakage*) en un experimento?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Subajuste severo porque el árbol es demasiado rígido para los datos de entrenamiento",
+    "Error de sintaxis en el cálculo de la media y la desviación estándar del archivo",
+    "Sobreajuste porque memorizó las particularidades del entrenamiento y no generaliza",
+  ]}
+  correcta={2}
+  explicacion={[
+    "En subajuste el error sería alto también en entrenamiento, no casi cero.",
+    "Un error de sintaxis impediría ejecutar el entrenamiento por completo.",
+    "Correcto: error nulo en entrenamiento combinado con error alto en validación es la señal clásica de sobreajuste.",
+  ]}
+>
+  Un árbol de decisión sin límite de profundidad logra `MSE = 0.0` en entrenamiento y `MSE = 90.7` en validación. ¿Qué está ocurriendo?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar exactitud porque se calcula igual en regresión y en clasificación binaria",
+    "Elegir MAE porque eleva al cuadrado los errores grandes y los amplifica al máximo",
+    "Elegir RMSE cuando un error grande es mucho más costoso que varios errores pequeños",
+  ]}
+  correcta={2}
+  explicacion={[
+    "La exactitud es una métrica de clasificación, no de regresión continua.",
+    "Quien eleva al cuadrado los errores es MSE/RMSE; MAE los promedia en valor absoluto.",
+    "Correcto: al cuadrar los residuos, MSE y RMSE penalizan con mucha más fuerza las desviaciones grandes.",
+  ]}
+>
+  En un modelo que predice tiempos de entrega, un retraso de 30 minutos molesta mucho más que seis retrasos de 5 minutos. ¿Qué criterio guía la elección de métrica?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que el conjunto de prueba debe contener siempre el 80 % de los datos disponibles",
+    "Que el modelo tiene alto sesgo (subajuste) y necesita mayor capacidad o mejores variables",
+    "Que el modelo sobreajustó al ruido y necesita reducir inmediatamente su profundidad",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Lo habitual es dedicar la mayor parte de los datos al entrenamiento, no a la prueba.",
+    "Correcto: cuando tanto el error de entrenamiento como el de validación son altos, el modelo es demasiado simple.",
+    "Reducir complejidad empeoraría aún más un modelo que ya está subajustando.",
+  ]}
+>
+  Un modelo lineal obtiene error alto en entrenamiento y un error igualmente alto en validación. ¿Qué conclusión es correcta?
 </Pregunta>
 
 <Tarjetas items={[

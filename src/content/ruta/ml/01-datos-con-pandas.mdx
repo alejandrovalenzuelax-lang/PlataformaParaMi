@@ -2,7 +2,7 @@
 titulo: "Datos con pandas: cargar, limpiar y agrupar"
 ruta: ml
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -45,6 +45,182 @@ Cuatro llamadas obligatorias cada vez que abres un CSV nuevo:
 <Clave>Lee siempre las claves geográficas o códigos postales como texto (`dtype={"clave": str}`) para no perder ceros a la izquierda.</Clave>
 
 <Cuidado>Nunca sobrescribas el archivo CSV crudo al limpiar; guarda un script reproducible que lea el crudo y genere la tabla limpia.</Cuidado>
+
+## De dónde venimos y hacia dónde vamos
+
+Esta lección abre la ruta de Machine Learning. Todo lo que harás después —estadística (lección 2), vectores y matrices (lección 3), división de datos (lección 4) y `scikit-learn` (lección 8)— asume que tu tabla llegó limpia, sin duplicados silenciosos y con cada columna en el tipo correcto. Un modelo entrenado con precios guardados como texto (`"$45"`) o con códigos postales convertidos a entero falla antes siquiera de calcular una derivada.
+
+## Por qué `pandas` existe y cuándo NO usarlo
+
+En Python puro puedes abrir un CSV con `csv.DictReader`, pero calcular medias por grupo, filtrar rangos y detectar nulos exige bucles repetitivos y lentos. `pandas` almacena cada columna como un arreglo contiguo de NumPy (vectorizado en C), lo que hace las operaciones sobre miles de filas legibles y rápidas.
+
+**Cuándo NO usar `pandas`:** si tu tabla supera unos pocos gigabytes (por ejemplo, decenas de millones de filas que no caben en RAM), `pandas` saturará la memoria; en ese escenario convienen motores columnares o consultas sobre disco como DuckDB, Polars o SQL directo en la base de datos.
+
+## Fórmulas clave: media, mediana y puntuación `z` a mano y en Python
+
+Antes de entrenar, inspeccionas dos cosas: el centro de tus datos y qué tan extremo es un valor atípico (*outlier*). La **puntuación `z`** (*z-score*) mide a cuántas desviaciones estándar está un dato `x` respecto a la media `μ`:
+
+
+```text
+z = (x - μ) / (σ)
+```
+
+
+**Intuición:** si `z` está cerca de `0`, el valor es típico; si `|z|` se acerca o supera `2` o `3`, conviene revisar si es un error de captura (un cero de más) o un caso genuinamente extremo.
+
+### Ejemplo 1 · Detectar un valor atípico en precios de «Cafetería Ejemplo A»
+
+Imagina 5 precios en MXN de bebidas registradas en un turno: `[40, 45, 50, 55, 210]` (el `210` corresponde a una caja de 6 cafés capturada por error como bebida individual).
+
+**Cálculo a mano:**
+1. **Media:** `μ = (40 + 45 + 50 + 55 + 210) / 5 = 400 / 5 = 80`.
+2. **Mediana:** al estar ordenados, el elemento central es `50`. Nota la brecha enorme entre `80` y `50`.
+3. **Varianza poblacional:** las diferencias respecto a `80` son `[-40, -35, -30, -25, +130]`. Sus cuadrados son `[1600, 1225, 900, 625, 16900]`, cuya suma es `21250`. Dividida entre `5`: `σ^2 = 21250 / 5 = 4250`.
+4. **Desviación estándar:** `σ = √(4250) ≈ 65.19`.
+5. **Puntuación `z` del valor `210`:** `z = (210 - 80) / 65.19 ≈ 1.99`.
+
+**El mismo cálculo en Python:**
+
+```python
+import math
+
+precios = [40, 45, 50, 55, 210]
+media = sum(precios) / len(precios)                     # 80.0
+mediana = sorted(precios)[len(precios) // 2]            # 50
+var_pob = sum((x - media) ** 2 for x in precios) / len(precios)  # 4250.0
+sd_pob = math.sqrt(var_pob)                             # 65.1920
+z_210 = (210 - media) / sd_pob                          # 1.9941
+print(f"media={media}, mediana={mediana}, sd={sd_pob:.2f}, z={z_210:.2f}")
+```
+
+### Ejemplo 2 · Promedio simple vs. promedio ponderado con datos del INEGI
+
+Tomemos tres municipios chicos de `censo-aguascalientes-2020.csv`: Cosío (`17000` hab., `3938` viviendas), San José de Gracia (`9552` hab., `2381` viviendas) y El Llano (`20853` hab., `5211` viviendas).
+
+**Cálculo a mano:**
+1. Razón individual `poblacion / viviendas_habitadas`:
+   - Cosío: `17000 / 3938 ≈ 4.3169`
+   - San José de Gracia: `9552 / 2381 ≈ 4.0118`
+   - El Llano: `20853 / 5211 ≈ 4.0017`
+2. **Promedio simple de las tres razones:** `(4.3169 + 4.0118 + 4.0017) / 3 ≈ 4.1101`. Trata igual a un municipio con `2381` viviendas que a uno con `5211`.
+3. **Promedio ponderado (razón agregada real):** `(17000 + 9552 + 20853) / (3938 + 2381 + 5211) = 47405 / 11530 ≈ 4.1114`. Cuando agregas tasas o razones entre grupos de distinto tamaño, suma primero numeradores y denominadores por separado antes de dividir.
+
+**El mismo cálculo en Python con `pandas`:**
+
+```python
+import pandas as pd
+
+df = pd.read_csv("public/datos/ml/censo-aguascalientes-2020.csv", dtype={"clave": str})
+chicos = df[df["municipio"].isin(["Cosío", "San José de Gracia", "El Llano"])].copy()
+chicos["hab_viv"] = chicos["poblacion"] / chicos["viviendas_habitadas"]
+
+prom_simple = chicos["hab_viv"].mean()                                      # 4.1101
+prom_ponderado = chicos["poblacion"].sum() / chicos["viviendas_habitadas"].sum()  # 4.1114
+print(f"simple={prom_simple:.4f}, ponderado={prom_ponderado:.4f}")
+```
+
+## Errores comunes y alerta temprana sobre fuga de datos
+
+- **Imputar nulos con la media de toda la tabla antes de dividir en entrenamiento y prueba:** aunque aquí todavía estás explorando con `pandas`, recuerda esta regla desde el día 1: cualquier relleno de faltantes (`fillna`) o escalado (`z-score`) que use estadísticas de todo el archivo filtra información del conjunto de prueba (*data leakage*). En la lección 4 y en la 8 verás cómo aislar esa estadística solo al entrenamiento.
+- **Usar `df[condicion]["col"] = valor`:** produce copias encadenadas silenciosas (*SettingWithCopyWarning*); usa siempre `df.loc[condicion, "col"] = valor`.
+- **Confundir `NaN` con `0`:** rellenar una edad o ingreso faltante con `0` inventa clientes recién nacidos o sin ingresos y distorsiona la media.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar un tipo de dato engañoso al leer un CSV"
+  pista="Piensa qué ocurre con el carácter inicial de '01001' si pandas lo interpreta como entero int64."
+>
+  Un compañero carga `censo-aguascalientes-2020.csv` con `pd.read_csv(ruta)` sin especificar `dtype` y luego intenta buscar `"01001"` con `df[df["clave"] == "01001"]`. El resultado es una tabla vacía. Explica por qué ocurre y escribe las dos líneas que lo corrigen.
+
+<div slot="solucion">
+
+1. Al omitir `dtype`, `pandas` detecta que todos los caracteres de `clave` son dígitos y convierte la columna a `int64`, transformando `"01001"` en el entero `1001`.
+2. Al comparar un entero `1001` con la cadena `"01001"`, ninguna fila coincide.
+3. Solución:
+
+```python
+df = pd.read_csv("censo-aguascalientes-2020.csv", dtype={"clave": str})
+aguascalientes = df.loc[df["clave"] == "01001"]
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular media, mediana y z-score a mano"
+  pista="Ordena los datos primero para la mediana; luego resta la media a cada valor, eleva al cuadrado, promedia y saca raíz."
+>
+  Tienes los tiempos de entrega (en minutos) de 5 pedidos ficticios: `[10, 12, 14, 16, 48]`. Calcula a mano la media, la mediana, la desviación estándar poblacional y el `z-score` del valor `48`. ¿Cuál de las dos medidas centrales describe mejor un pedido típico?
+
+<div slot="solucion">
+
+1. **Media:** `(10 + 12 + 14 + 16 + 48) / 5 = 100 / 5 = 20` minutos.
+2. **Mediana:** el valor en la posición central de `[10, 12, 14, 16, 48]` es `14` minutos.
+3. **Desviación estándar poblacional:** diferencias respecto a `20`: `[-10, -8, -6, -4, +28]`; cuadrados: `[100, 64, 36, 16, 784]`; suma = `1000`; varianza = `1000 / 5 = 200`; desviación estándar = `√200 ≈ 14.14`.
+4. **`z-score` de 48:** `(48 - 20) / 14.14 ≈ 1.98`.
+5. **Conclusión:** la mediana (`14` min) representa mejor un pedido típico porque `48` arrastra la media hasta `20` min, un valor mayor que cuatro de los cinco pedidos reales.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Agrupar sin caer en el error del promedio de promedios"
+  pista="Cuando cada grupo tiene un tamaño distinto, promediar tasas ya divididas da el mismo peso a grupos grandes y pequeños."
+>
+  En una tienda ficticia, la sucursal Norte hizo `100` ventas por un total de `20000` MXN (ticket promedio `200` MXN) y la sucursal Sur hizo `10` ventas por `5000` MXN (ticket promedio `500` MXN). Calcula el ticket promedio real de toda la cadena y explica por qué `(200 + 500) / 2 = 350` es incorrecto.
+
+<div slot="solucion">
+
+1. **Ticket promedio real (ponderado):** suma total de ingresos entre suma total de ventas:
+   `(20000 + 5000) / (100 + 10) = 25000 / 110 ≈ 227.27` MXN.
+2. **Por qué `350` es incorrecto:** promediar `(200 + 500) / 2` asume que ambas sucursales tuvieron el mismo número de ventas, cuando Norte concentró el `90.9 %` de las operaciones.
+3. En `pandas`, evita `df.groupby("sucursal")["ticket"].mean().mean()` y usa `df["total"].sum() / len(df)`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Pipeline de limpieza reproducible sin modificar el archivo crudo"
+  pista="Lee el CSV con dtype explícito, elimina duplicados exactos, filtra valores inválidos con .loc y guarda en una ruta nueva."
+>
+  Escribe un script corto en Python con `pandas` que lea `ventas_crudas.csv` (columnas `folio`, `sucursal`, `monto`, `unidades`), conserve `folio` como texto, elimine filas con `folio` duplicado conservando la primera aparición, descarte filas donde `monto <= 0` o `unidades <= 0`, cree la columna `precio_unitario = monto / unidades` y guarde el resultado en `ventas_limpias.csv` sin sobrescribir el original.
+
+<div slot="solucion">
+
+```python
+import pandas as pd
+
+df = pd.read_csv("ventas_crudas.csv", dtype={"folio": str})
+limpio = (
+    df.drop_duplicates(subset=["folio"], keep="first")
+      .loc[lambda t: (t["monto"] > 0) & (t["unidades"] > 0)]
+      .copy()
+)
+limpio["precio_unitario"] = limpio["monto"] / limpio["unidades"]
+limpio.to_csv("ventas_limpias.csv", index=False)
+```
+
+Pasos clave: `dtype={"folio": str}` protege ceros iniciales; `drop_duplicates` quita repeticiones antes de agregar; `.copy()` evita modificaciones sobre vistas encadenadas; `index=False` evita escribir una columna extra sin nombre.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Copia `public/datos/ml/censo-aguascalientes-2020.csv` a una carpeta de práctica local y crea `explorar_inegi.py`.
+2. Carga el archivo con `dtype={"clave": str}`, imprime `df.shape`, `df.isna().sum()` y `df.duplicated().sum()`.
+3. Agrega la columna `hab_por_vivienda = df["poblacion"] / df["viviendas_habitadas"]` y calcula tanto el promedio simple de esa columna como la razón agregada estatal (`df["poblacion"].sum() / df["viviendas_habitadas"].sum()`).
+4. Clasifica cada municipio en `"grande"` si `poblacion >= 50000` o `"pequeno"` en caso contrario, y agrupa con `df.groupby("tamano")[["poblacion", "viviendas_habitadas"]].sum()`.
+5. **Cómo comprobar tu resultado:** la población estatal total debe sumar exactamente `1,425,607` habitantes y las viviendas habitadas `386,671` (razón estatal ≈ `3.6869` habitantes por vivienda). Si el número difiere, revisa si filtraste filas por accidente.
+
+## Conexión con la siguiente lección
+
+Ya sabes cargar, inspeccionar y limpiar tablas sin destruir el archivo original. En la **lección 2 (Estadística y probabilidad)** usarás estas mismas columnas para cuantificar dispersión, distinguir varianza poblacional de muestral y entender por qué la tasa base puede engañar a cualquier clasificador.
 
 ## Video de apoyo
 
@@ -94,6 +270,70 @@ Cuatro llamadas obligatorias cada vez que abres un CSV nuevo:
   ]}
 >
   ¿Cuál es la práctica recomendada para limpiar un conjunto de datos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Rellenar cada valor faltante con 0 para que pandas pueda sumar sin errores",
+    "Borrar toda la columna en cuanto aparezca el primer valor faltante en la tabla",
+    "Analizar por qué falta el dato e imputar usando solo estadísticas del entrenamiento",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Sustituir faltantes por cero inventa valores artificiales que sesgan promedios y modelos.",
+    "Eliminar una columna entera puede desperdiciar una señal muy valiosa si solo falta un porcentaje pequeño.",
+    "Correcto: entender el origen del faltante y calcular la imputación solo en entrenamiento evita sesgos y fuga de datos.",
+  ]}
+>
+  Encuentras 15 valores `NaN` en la columna `edad` de un dataset de 1,000 clientes antes de entrenar un modelo. ¿Cuál es el criterio más sólido?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Promediar directamente los promedios de cada sucursal porque todos valen lo mismo",
+    "Tomar únicamente la sucursal con mayor ingreso y descartar el resto de los registros",
+    "Sumar todos los numeradores y dividir entre la suma total de los denominadores",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Promediar tasas sin ponderar iguala grupos con 10 registros y grupos con 10,000 registros.",
+    "Descartar sucursales oculta el comportamiento real de la cadena completa.",
+    "Correcto: sumar primero ingresos totales y dividir entre ventas totales produce la tasa agregada real.",
+  ]}
+>
+  Para obtener el ticket promedio global de varias sucursales con distinto volumen de ventas, ¿qué cálculo evita distorsiones?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Cuando la tabla supera la memoria RAM disponible y conviene usar DuckDB, Polars o SQL",
+    "Cuando el archivo CSV tiene más de cien filas y requiere ordenarse por una columna",
+    "Cuando la tabla mezcla texto y números decimales en columnas distintas del mismo archivo",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: pandas carga las tablas completas en RAM; con archivos de varios gigabytes convienen motores fuera de memoria.",
+    "Cien filas es diminuto para pandas, que maneja cientos de miles de filas sin esfuerzo.",
+    "Un DataFrame de pandas soporta columnas de distintos tipos de forma nativa.",
+  ]}
+>
+  ¿En qué situación conviene evitar `pandas` y elegir otra herramienta de procesamiento tabular?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque ambos tienen la misma media y solo cambia el nombre de las columnas de texto",
+    "Porque un único valor extremo arrastra la media muy lejos del comportamiento típico",
+    "Porque la mediana siempre es mayor que la media cuando existen números positivos",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Si las medias difieren frente a la mediana es por la distribución numérica, no por etiquetas.",
+    "Correcto: en precios `[40, 45, 50, 55, 210]` la media salta a 80 mientras la mediana permanece en 50.",
+    "En distribuciones con cola hacia valores pequeños ocurre justo lo contrario: la mediana supera a la media.",
+  ]}
+>
+  Al explorar la tabla con `df.describe()`, ves que la media duplica a la mediana. ¿Qué explica mejor esa diferencia?
 </Pregunta>
 
 <Tarjetas items={[
