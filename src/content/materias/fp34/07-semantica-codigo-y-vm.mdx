@@ -2,7 +2,7 @@
 titulo: "Del árbol al código: semántica, generación de código y máquinas virtuales"
 materia: FP34
 orden: 7
-duracion_min: 30
+duracion_min: 60
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -50,6 +50,178 @@ ADD
 
 <Cuidado>Muchos errores en tiempo de ejecución (como división entre cero o índice fuera de rango) no pueden comprobarse siempre solo con tipos estáticos y requieren validación en ejecución.</Cuidado>
 
+## Conexión con la unidad anterior: cerrar el compilador de **MiniCalc**
+
+En la **unidad 5** convertiste `let total = 3 + 4 * 2` en tokens; en la **unidad 6** construiste su AST junto con `total * 2 - 5`. Aquí completamos las dos últimas fases del compilador: **análisis semántico** (usando una tabla de símbolos hash para comprobar que `total` existe) y **compilación a bytecode** para una máquina virtual de pila.
+
+**Cuándo NO compilar a código máquina nativo desde cero:** generar ensamblador x86/ARM con asignación de registros exige miles de líneas y cambia por cada procesador. Para lenguajes de dominio, scripts o tu proyecto final de FP34, un intérprete *tree-walk* o una máquina virtual de pila portátil te da el 90 % del aprendizaje en una fracción del código.
+
+## Ejemplo 1 · Compilar y trazar **MiniCalc** en una VM de pila
+
+Nuestro programa completo de dos líneas:
+```text
+let total = 3 + 4 * 2
+total * 2 - 5
+```
+
+1. **Fase semántica (tabla de símbolos):**
+   - Línea 1: declara `"total"` en la tabla de símbolos (válida).
+   - Línea 2: consulta `"total"` en la tabla de símbolos → existe (si dijera `subtotal * 2`, falla aquí con **error semántico: variable no declarada**).
+2. **Generación de bytecode (recorrido postorden del AST):**
+   ```text
+   PUSH 3
+   PUSH 4
+   PUSH 2
+   MUL
+   ADD
+   STORE total
+   LOAD total
+   PUSH 2
+   MUL
+   PUSH 5
+   SUB
+   ```
+3. **Traza paso a paso en la VM de pila:**
+   - Tras `PUSH 3, PUSH 4, PUSH 2`: pila = `[3, 4, 2]`.
+   - `MUL`: pila = `[3, 8]`; `ADD`: pila = `[11]`.
+   - `STORE total`: pila = `[]`, `env = { total: 11 }`.
+   - `LOAD total, PUSH 2, MUL`: pila = `[22]`.
+   - `PUSH 5, SUB`: `b = 5, a = 22` → pila = **`[17]`**.
+
+## Ejemplo 2 · Ejecutor de la VM de pila de MiniCalc en JavaScript
+
+```javascript
+function ejecutarVM(instrs) {
+  const pila = [];
+  const env = {};
+  for (const [op, arg] of instrs) {
+    if (op === "PUSH") pila.push(arg);
+    else if (op === "STORE") env[arg] = pila.pop();
+    else if (op === "LOAD") {
+      if (!(arg in env)) throw new Error(`Error semántico: '${arg}' no declarada`);
+      pila.push(env[arg]);
+    } else {
+      const b = pila.pop(), a = pila.pop();
+      if (op === "ADD") pila.push(a + b);
+      if (op === "SUB") pila.push(a - b);
+      if (op === "MUL") pila.push(a * b);
+      if (op === "DIV") {
+        if (b === 0) throw new Error("Error en ejecución: división entre cero");
+        pila.push(a / b);
+      }
+    }
+  }
+  return { resultado: pila.at(-1), env };
+}
+```
+
+## Errores comunes en semántica y ejecución
+
+- **Mezclar errores de fases distintas:** reportar «error de sintaxis» cuando el usuario escribió `10 / 0` (error de ejecución) o `x + 1` sin declarar `x` (error semántico) confunde a quien depura.
+- **No respetar ámbitos (*scopes*) en funciones o bloques:** usar una sola tabla global plana provoca que una variable local `i` dentro de una función sobrescriba a otra `i` externa; se resuelve con una **pila de tablas de símbolos**.
+- **Omitir verificación de división entre cero en la VM:** en JavaScript `5 / 0` devuelve `Infinity` silenciosamente en vez de señalar un error aritmético.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasificar cuatro errores por fase del compilador"
+  pista="Léxico = carácter ilegal; Sintáctico = gramática rota; Semántico = significado/variables/tipos; Ejecución = falla al correr."
+>
+  Indica en qué fase (léxica, sintáctica, semántica o ejecución) se detecta cada error en MiniCalc:
+  1. `let a = 3 # 2`
+  2. `let a = (3 + 2`
+  3. `let a = b + 1` (sin haber declarado `b`)
+  4. `let x = 0; 10 / x`
+
+<div slot="solucion">
+
+1. **Léxica** (`#` no pertenece al alfabeto de MiniCalc).
+2. **Sintáctica** (falta cerrar el paréntesis `)`).
+3. **Semántica** (`b` no existe en la tabla de símbolos).
+4. **Ejecución** (el valor `0` de `x` provoca división entre cero al evaluarse).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Traducir un AST a bytecode de VM de pila y trazarlo"
+  pista="Recorre el AST en postorden: primero operando izquierdo, luego derecho, y al final el operador."
+>
+  Genera el bytecode de pila para `let p = (6 + 2) * 3` seguido de `p - 10` y traza la pila hasta el valor final.
+
+<div slot="solucion">
+
+1. **Bytecode:**
+   `PUSH 6`, `PUSH 2`, `ADD`, `PUSH 3`, `MUL`, `STORE p`, `LOAD p`, `PUSH 10`, `SUB`.
+2. **Traza:**
+   - `6 + 2` → pila `[8]`; `× 3` → pila `[24]`.
+   - `STORE p` → `env = { p: 24 }`, pila `[]`.
+   - `LOAD p` (`[24]`), `PUSH 10` (`[24, 10]`), `SUB` → **`[14]`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplicar plegado de constantes (constant folding) sobre el AST"
+  pista="Si ambos hijos de un nodo binario son literales numéricos conocidos en compilación, reemplaza el subárbol por el resultado precalculado."
+>
+  ¿Cómo optimiza un compilador el AST de `let total = 3 + 4 * 2` aplicando **plegado de constantes** (*constant folding*) antes de emitir bytecode? ¿Cuántas instrucciones ahorra?
+
+<div slot="solucion">
+
+1. `4 * 2` son dos constantes → se pliega a `NUM(8)`.
+2. `3 + 8` son dos constantes → se pliega a `NUM(11)`.
+3. El bytecode pasa de `6` instrucciones (`PUSH 3, PUSH 4, PUSH 2, MUL, ADD, STORE total`) a solo **`2` instrucciones** (`PUSH 11, STORE total`), ahorrando `4` operaciones en tiempo de ejecución.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Escribir el generador de bytecode desde un AST en JavaScript"
+  pista="Recorre recursivamente cada nodo: si es NUM emite PUSH, si es ID emite LOAD, si es binario genera izq, luego der, luego op."
+>
+  Escribe `compilar(nodo, out = [])` en JavaScript para nodos `num`, `id`, `binario` (`+`, `-`, `*`, `/`) y `declaracion`, y comprueba que al pasarlo a `ejecutarVM` produce `11` para `let total = 3 + 4 * 2`.
+
+<div slot="solucion">
+
+```javascript
+const OPS = { "+": "ADD", "-": "SUB", "*": "MUL", "/": "DIV" };
+
+function compilar(nodo, out = []) {
+  if (nodo.tipo === "num") out.push(["PUSH", nodo.valor]);
+  else if (nodo.tipo === "id") out.push(["LOAD", nodo.nombre]);
+  else if (nodo.tipo === "binario") {
+    compilar(nodo.izq, out);
+    compilar(nodo.der, out);
+    out.push([OPS[nodo.op]]);
+  } else if (nodo.tipo === "declaracion") {
+    compilar(nodo.valor, out);
+    out.push(["STORE", nodo.nombre]);
+  }
+  return out;
+}
+```
+
+Un recorrido postorden de apenas 12 líneas convierte cualquier expresión aritmética con variables en bytecode ejecutable.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (30 minutos)
+
+1. Une los archivos de las unidades 5, 6 y 7 (`minicalc_lexer.mjs`, `minicalc_parser.mjs` y `minicalc_vm.mjs`) en un solo script `minicalc.mjs`.
+2. Ejecuta el programa de dos líneas `let total = 3 + 4 * 2` y `total * 2 - 5` mostrando en consola: (a) los tokens, (b) el bytecode generado y (c) el resultado final `17`.
+3. Prueba los 3 casos de error (`3 @ 2`, `(3 + 2`, `x + 1`) y confirma que cada uno reporta la fase correcta.
+4. **Cómo comprobar tu resultado:** `env.total` debe valer `11` y el resultado de la segunda línea debe ser exactamente `17`.
+
+## Cierre de FP34
+
+Recorriste el arco completo de la informática clásica: desde notación O grande, pilas, árboles, grafos y tablas hash hasta verlos cobrar vida juntos dentro de un compilador y una máquina virtual real. En **FP35 (Desarrollo de aplicaciones móviles)** aplicarás todo tu dominio técnico a pantallas pequeñas, redes inestables y ciclo de vida móvil.
+
 ## Video de apoyo
 
 <Video youtube="5ZmFlxrNaN8" inicio="5:00" fin="13:00"
@@ -75,6 +247,21 @@ ADD
 <Pregunta opciones={["Intérprete caminante de árbol (tree-walk)","Compilador optimizador en ensamblador a mano","Base de datos SQL"]} correcta={0}
           explicacion={["Evaluar el AST recursivamente es rápido de construir y muy fácil de depurar en un primer intérprete.","Escribir un backend nativo completo es mucho más complejo para empezar.","SQL no ejecuta lenguajes de programación generales." ]}>
   ¿Qué enfoque conviene más para construir tu primer intérprete funcional de una calculadora con variables?
+</Pregunta>
+
+<Pregunta opciones={["Eliminar las variables locales para que todas las funciones compartan nombres globales","Reemplazar la tabla de símbolos por un arreglo desordenado de cadenas","Usar una pila de tablas de símbolos donde cada bloque abre y cierra su propio ámbito"]} correcta={2}
+          explicacion={["Compartir un solo ámbito global provoca colisiones entre variables locales.","Un arreglo desordenado degrada las búsquedas sin resolver ámbitos anidados.","Correcto: al entrar a un bloque se apila una tabla y al salir se desapila, buscando de adentro hacia afuera." ]}>
+  ¿Cómo gestiona un compilador las variables locales con el mismo nombre en distintos bloques o funciones?
+</Pregunta>
+
+<Pregunta opciones={["Convertir todas las variables en constantes de texto antes de ejecutar","Precalcular en compilación expresiones con literales constantes como 3 + 4 * 2 → 11","Eliminar el análisis sintáctico para ejecutar el código fuente como texto plano"]} correcta={1}
+          explicacion={["No convierte variables en texto; simplifica subárboles de constantes conocidas.","Correcto: el plegado de constantes (constant folding) reduce instrucciones sin cambiar el resultado.","Siempre ocurre después de construir el AST, nunca elimina el parser." ]}>
+  ¿Qué hace la optimización conocida como **plegado de constantes (*constant folding*)**?
+</Pregunta>
+
+<Pregunta opciones={["Error léxico porque el número cero no es un dígito válido","Error sintáctico porque falta un paréntesis alrededor de la división","Error en tiempo de ejecución porque el valor de x solo se conoce al evaluar el programa"]} correcta={2}
+          explicacion={["Cero es un token numérico perfectamente válido en el lexer.","La gramática de `10 / x` es completamente correcta.","Correcto: si `x` proviene de un cálculo o entrada, la división entre cero se detecta al ejecutar." ]}>
+  En `let x = 2 - 2; 10 / x`, ¿en qué fase se detecta normalmente la división entre cero?
 </Pregunta>
 
 ## Tarjetas de repaso

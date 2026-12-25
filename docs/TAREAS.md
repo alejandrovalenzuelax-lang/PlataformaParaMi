@@ -328,7 +328,7 @@ Estados: `pendiente` · `en curso (quién)` · `en revisión` · `hecha` · `blo
 - **Estado por parte:**
   - `fullstack` (ruta/fullstack, 13 lecciones): en revisión (gemini)
   - `ml` (ruta/ml, 13 lecciones): en revisión (gemini)
-  - `bloque3-tecnico` (FP33, FP34, FP35 — 19 lecciones): pendiente
+  - `bloque3-tecnico` (FP33, FP34, FP35 — 19 lecciones): en revisión (gemini)
   - `bloque3-negocio` (FA07, FI39, FO20 — 17 lecciones): pendiente
   - `bloque4-tecnico` (FP36, FP37, FI41 — 17 lecciones): pendiente
   - `bloque4-etica-negocio` (FI40, FO21, FA08 — 16 lecciones): pendiente

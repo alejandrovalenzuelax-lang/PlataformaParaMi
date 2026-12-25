@@ -2,7 +2,7 @@
 titulo: "Análisis léxico: tokens, expresiones regulares y autómatas finitos"
 materia: FP34
 orden: 5
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -45,6 +45,151 @@ Escribe expresiones válidas o introduce un carácter inválido (como `3 + @`) p
 
 <Cuidado>Un error léxico (como un símbolo desconocido `@` o un número con dos puntos decimales `1.2.3`) se detecta antes de intentar construir el árbol sintáctico.</Cuidado>
 
+## Conexión con la unidad anterior y el lenguaje **MiniCalc**
+
+En las unidades 1 a 4 dominaste complejidad, pilas, árboles y tablas hash. Ahora los unes todos construyendo paso a paso un pequeño lenguaje de calculadora con variables llamado **MiniCalc**. En esta **unidad 5** convertiremos el texto fuente de MiniCalc en **tokens**; en la **unidad 6** armaremos su **AST**; y en la **unidad 7** validaremos sus variables con una tabla de símbolos y lo ejecutaremos en una **VM de pila**.
+
+**Cuándo NO usar expresiones regulares para todo el lenguaje:** las expresiones regulares son perfectas para reconocer tokens individuales (números, identificadores, operadores), pero jamás sirven para parsear paréntesis anidados ni bloques `if { ... { ... } }` de profundidad arbitraria; ese trabajo es del parser (unidad 6).
+
+## Ejemplo 1 · Traza a mano del lexer sobre **MiniCalc** (`let total = 3 + 4 * 2`)
+
+Recorremos carácter por carácter en `O(n)` aplicando la regla de **coincidencia más larga (*maximal munch*)** y reservando la palabra clave `let` antes de clasificar identificadores:
+
+| Posición | Lexema leído | Token generado | Regla aplicada |
+|---|---|---|---|
+| `0..2` | `"let"` | `LET` | Palabra reservada (coincidencia exacta) |
+| `4..8` | `"total"` | `ID` | `[a-zA-Z_][a-zA-Z0-9_]*` |
+| `10` | `"="` | `ASIG` | Símbolo simple |
+| `12` | `"3"` | `NUM` | `[0-9]+` |
+| `14` | `"+"` | `OP` | Operador aritmético |
+| `16` | `"4"` | `NUM` | `[0-9]+` |
+| `18` | `"*"` | `OP` | Operador aritmético |
+| `20` | `"2"` | `NUM` | `[0-9]+` |
+| `21` | `""` | `FIN` | Fin de entrada (EOF) |
+
+Total: **`9` tokens** (incluyendo `FIN`). **Caso límite:** qué pasa con `letx = 1`? Gracias a *maximal munch*, el lexer lee `"letx"` completo como un solo `ID`, NO como `LET("let")` + `ID("x")`.
+
+## Ejemplo 2 · Implementación del lexer de MiniCalc en JavaScript (`O(n)`)
+
+```javascript
+function lexMiniCalc(src) {
+  const tokens = [];
+  let i = 0;
+  while (i < src.length) {
+    if (/\s/.test(src[i])) { i++; continue; }
+    if (/[0-9]/.test(src[i])) {
+      let n = "";
+      while (i < src.length && /[0-9]/.test(src[i])) n += src[i++];
+      tokens.push({ tipo: "NUM", lexema: n });
+      continue;
+    }
+    if (/[a-zA-Z_]/.test(src[i])) {
+      let id = "";
+      while (i < src.length && /[a-zA-Z0-9_]/.test(src[i])) id += src[i++];
+      tokens.push({ tipo: id === "let" ? "LET" : "ID", lexema: id });
+      continue;
+    }
+    const ch = src[i++];
+    if ("+-*=()".includes(ch)) tokens.push({ tipo: "SIMB", lexema: ch });
+    else throw new Error(`Error léxico en posición ${i - 1}: '${ch}'`);
+  }
+  tokens.push({ tipo: "FIN", lexema: "" });
+  return tokens;
+}
+```
+
+## Errores comunes al diseñar un analizador léxico
+
+- **No aplicar *maximal munch* (coincidencia más larga):** partir `==` en dos `=` o `123` en tres números `1`, `2`, `3` destruye el lenguaje.
+- **No guardar línea/columna en cada token:** cuando la fase sintáctica o semántica falla después, sin posición en el token el compilador solo puede decir «Error» sin indicar dónde.
+- **Recompilar expresiones regulares dentro del bucle carácter a carácter:** degrada un lexer que debe ser `O(n)` y desperdicia memoria.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Tokenizar a mano la segunda línea de MiniCalc"
+  pista="Ignora espacios en blanco, clasifica cada pieza como ID, NUM o SIMB y termina siempre con FIN."
+>
+  Aplica a mano las reglas del Ejemplo 1 sobre la segunda línea de nuestro programa MiniCalc: `total * 2 - 5`. Lista todos los tokens generados con su tipo y lexema, incluyendo `FIN`.
+
+<div slot="solucion">
+
+1. `ID("total")`
+2. `SIMB("*")`
+3. `NUM("2")`
+4. `SIMB("-")`
+5. `NUM("5")`
+6. `FIN("")`
+Total: **`6` tokens**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Aplicar maximal munch a identificadores que empiezan por palabra clave"
+  pista="Recuerda que el autómata lee letras y dígitos mientras coincidan y solo al terminar revisa si el lexema exacto está en la tabla de palabras reservadas."
+>
+  ¿Cómo debe tokenizar MiniCalc las entradas `let total = 1` y `letra = 1`? Explica por qué comprobar `src.startsWith("let")` antes de leer el identificador completo sería un bug.
+
+<div slot="solucion">
+
+1. `let total = 1` → `LET("let")`, `ID("total")`, `SIMB("=")`, `NUM("1")`, `FIN`.
+2. `letra = 1` → `ID("letra")`, `SIMB("=")`, `NUM("1")`, `FIN`.
+3. Si comprobaras `startsWith("let")` antes de leer todo el identificador, `letra` se partiría erróneamente en `LET("let")` + `ID("ra")`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Extender el autómata finito para números decimales válidos"
+  pista="Permite como máximo un punto decimal seguido de al menos un dígito; rechaza 1.2.3 como error léxico."
+>
+  Traza qué estados necesita un autómata finito para aceptar enteros (`42`) y decimales (`3.14`), pero rechazar `1.2.3` y `5.`.
+
+<div slot="solucion">
+
+1. Estado `INICIO` → dígito → `ENTERO` (estado de aceptación).
+2. `ENTERO` → dígito → `ENTERO`; `ENTERO` → `.` → `PUNTO` (NO es aceptación, rechaza `5.`).
+3. `PUNTO` → dígito → `DECIMAL` (estado de aceptación).
+4. `DECIMAL` → dígito → `DECIMAL`; si llega un segundo `.` en `DECIMAL` (como en `1.2.3`), no hay transición válida → **error léxico**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Agregar soporte de comentarios de línea `//` al lexer de MiniCalc"
+  pista="Cuando veas `/` seguido de `/`, avanza `i` hasta encontrar `\\n` o el final de la cadena sin emitir ningún token."
+>
+  Modifica `lexMiniCalc` para que acepte operadores `/` y también ignore comentarios de línea que empiecen con `//` hasta el salto de línea `\n`. Verifica qué tokens produce `"let x = 8 / 2 // mitad"`.
+
+<div slot="solucion">
+
+```javascript
+if (src[i] === "/" && src[i + 1] === "/") {
+  while (i < src.length && src[i] !== "\n") i++;
+  continue;
+}
+```
+
+Con `"let x = 8 / 2 // mitad"` emite `LET("let"), ID("x"), SIMB("="), NUM("8"), SIMB("/"), NUM("2"), FIN("")`, descartando el comentario antes de llegar al parser.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `minicalc_lexer.mjs` con `lexMiniCalc` (incluyendo soporte para `/` y comentarios `//`).
+2. Prueba el interactivo `<AnalizadorExpresiones />` de esta página con `3 + 4 * 2` y con `3 + @` para contrastar salida válida vs. error léxico con posición.
+3. **Cómo comprobar tu resultado:** `lexMiniCalc("let total = 3 + 4 * 2")` debe devolver exactamente `9` tokens (incluyendo `FIN`) y `lexMiniCalc("letra = 1")[0]` debe ser `{ tipo: "ID", lexema: "letra" }`.
+
+## Conexión con la siguiente lección
+
+Ya convertiste el código fuente de **MiniCalc** en una lista limpia de tokens. En la **unidad 6 (Análisis sintáctico y AST)** tomarás esos mismos tokens y construirás el **Árbol de Sintaxis Abstracta** respetando la precedencia de `*` sobre `+`.
+
 ## Video de apoyo
 
 <Video youtube="5ZmFlxrNaN8" inicio="0:00" fin="10:00"
@@ -70,6 +215,21 @@ Escribe expresiones válidas o introduce un carácter inválido (como `3 + @`) p
 <Pregunta opciones={["Autómatas finitos","Bases de datos relacionales","Balanceadores de carga"]} correcta={0}
           explicacion={["Las expresiones regulares equivalen teóricamente a autómatas finitos que reconocen patrones en tiempo lineal.","Las bases relacionales no implementan lexers.","Los balanceadores son de red." ]}>
   ¿Qué modelo matemático formal respalda el reconocimiento de tokens definidos por expresiones regulares?
+</Pregunta>
+
+<Pregunta opciones={["LET('let') seguido de ID('ra') porque empieza con la palabra reservada let","Un error sintáctico inmediato antes de terminar de leer el archivo","Un único token ID('letra') gracias a la regla de coincidencia más larga (maximal munch)"]} correcta={2}
+          explicacion={["Cortar el prefijo let antes de leer el resto del identificador es un bug clásico.","En fase léxica 'letra' es un identificador completamente válido.","Correcto: maximal munch lee todo el identificador y solo entonces verifica si coincide exacto con 'let'." ]}>
+  En un lexer bien diseñado para MiniCalc, ¿cómo debe tokenizarse la palabra `letra`?
+</Pregunta>
+
+<Pregunta opciones={["Para ejecutar el código directamente sin construir un árbol sintáctico","Para comprimir el archivo fuente antes de subirlo al repositorio Git","Para reportar mensajes de error con línea y columna exactas en fases posteriores"]} correcta={2}
+          explicacion={["La posición no ejecuta código, solo documenta de dónde salió el token.","El lexer no comprime archivos fuente.","Correcto: conservar línea y columna permite señalar exactamente dónde falló un error sintáctico o semántico." ]}>
+  ¿Por qué conviene guardar la posición (línea y columna) dentro de cada token generado por el lexer?
+</Pregunta>
+
+<Pregunta opciones={["O(n²), porque cada token debe compararse contra todos los tokens anteriores","O(n), porque el autómata finito recorre cada carácter de la entrada una cantidad constante de veces","O(2^n), porque las expresiones regulares siempre prueban todas las combinaciones posibles"]} correcta={1}
+          explicacion={["Un lexer no compara tokens entre sí; solo avanza sobre los caracteres de entrada.","Correcto: un autómata finito determinista procesa n caracteres en tiempo lineal O(n).","Los autómatas finitos deterministas (AFD) no hacen retroceso exponencial." ]}>
+  ¿Cuál es la complejidad temporal de un analizador léxico basado en autómatas finitos deterministas sobre un archivo de `n` caracteres?
 </Pregunta>
 
 ## Tarjetas de repaso

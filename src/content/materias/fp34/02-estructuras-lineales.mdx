@@ -2,7 +2,7 @@
 titulo: "Estructuras lineales: arreglos, listas enlazadas, pilas y colas"
 materia: FP34
 orden: 2
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -43,6 +43,154 @@ Prueba las pestañas **Pila (LIFO)** y **Cola (FIFO)** para observar en qué ext
 
 <Cuidado>En JavaScript, usar `array.shift()` como cola en arreglos muy grandes cuesta `O(n)` por operación porque recorre todos los índices; para colas grandes conviene un búfer circular o dos índices.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar listas enlazadas
+
+En la **unidad 1** aprendiste a medir operaciones en `O(1)` frente a `O(n)`. Aquí aplicas ese criterio para elegir entre arreglos, listas enlazadas, pilas y colas.
+
+**Cuándo NO usar una lista enlazada:** aunque en teoría insertar en medio con un puntero es `O(1)`, en procesadores modernos las listas enlazadas sufren constantes fallos de caché (*cache misses*) porque cada nodo vive en una dirección de memoria distinta. Para la mayoría de colecciones que se recorren secuencialmente, un arreglo dinámico contiguo es mucho más rápido en la práctica.
+
+## Ejemplo 1 · Traza a mano de una pila evaluando notación postfija (`O(n)`)
+
+Evaluemos la expresión postfija `5 2 + 4 *` (equivalente a `(5 + 2) * 4`) usando una pila (esta misma mecánica la verás de nuevo en la máquina virtual de la unidad 7):
+
+| Paso | Token leído | Acción | Contenido de la pila (base → tope) |
+|---|---|---|---|
+| 1 | `5` | `push(5)` | `[5]` |
+| 2 | `2` | `push(2)` | `[5, 2]` |
+| 3 | `+` | `b=pop()=2, a=pop()=5 → push(5+2)` | `[7]` |
+| 4 | `4` | `push(4)` | `[7, 4]` |
+| 5 | `*` | `b=pop()=4, a=pop()=7 → push(7*4)` | `[28]` |
+
+Resultado final en el tope: **`28`**. Complejidad: `O(n)` en tiempo y `O(n)` en espacio. **Caso límite:** si al leer un operador la pila tiene menos de `2` elementos (por ejemplo `5 +`), se detecta una expresión inválida por subdesbordamiento (*stack underflow*).
+
+## Ejemplo 2 · Cola eficiente en `O(1)` amortizado con dos índices
+
+Para evitar `array.shift()` (`O(n)`), una cola con índice de cabeza `frente` desencola en `O(1)`:
+
+```javascript
+class ColaRapida {
+  constructor() { this.datos = []; this.frente = 0; }
+  encolar(x) { this.datos.push(x); }
+  desencolar() {
+    if (this.frente >= this.datos.length) return undefined; // caso límite: cola vacía
+    const valor = this.datos[this.frente++];
+    if (this.frente > 64 && this.frente * 2 >= this.datos.length) {
+      this.datos = this.datos.slice(this.frente);
+      this.frente = 0;
+    }
+    return valor;
+  }
+}
+```
+
+## Errores comunes en estructuras lineales
+
+- **Invertir el orden de operandos en `-` o `/` con pila:** al hacer `pop()` dos veces sobre `[10, 3]` para restar, el primer `pop()` es el operando **derecho** (`b = 3`) y el segundo es el **izquierdo** (`a = 10`); calcular `b - a` da `-7` en vez de `+7`.
+- **No comprobar pila/cola vacía antes de extraer:** intentar `pop()` o `dequeue()` en una estructura vacía devuelve `undefined` (o lanza excepción) y corrompe cálculos posteriores.
+- **Usar `shift()` en un bucle de BFS sobre un grafo grande:** convierte un BFS que debería ser `O(V + E)` en `O(V²)`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Trazar push y pop sobre una pila para validar paréntesis"
+  pista="Apila cada '(' y desapila al ver ')'; si al ver ')' la pila está vacía o al final sobran elementos, no está balanceada."
+>
+  Traza a mano la pila al validar dos cadenas: `"(())()"` y `"(()"`. Indica el contenido de la pila tras cada carácter y el veredicto final.
+
+<div slot="solucion">
+
+1. **`"(())()"`:**
+   - `(` → `['(']`
+   - `(` → `['(', '(']`
+   - `)` → `['(']`
+   - `)` → `[]`
+   - `(` → `['(']`
+   - `)` → `[]` → pila vacía al terminar → **balanceada (`true`)**.
+2. **`"(()"`:**
+   - `(` → `['(']` → `(` → `['(', '(']` → `)` → `['(']` → sobra `'('` al final → **no balanceada (`false`)**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evaluar a mano una expresión postfija con resta"
+  pista="Recuerda que el primer pop es el operando derecho (b) y el segundo pop es el izquierdo (a)."
+>
+  Traza a mano la evaluación con pila de `10 3 - 2 *` paso por paso. ¿Cuál es el resultado y qué error daría si invirtieras `a` y `b` en la resta?
+
+<div slot="solucion">
+
+1. `push(10)` → `[10]`
+2. `push(3)` → `[10, 3]`
+3. `-`: `b = 3, a = 10`, `a - b = 7` → `[7]`
+4. `push(2)` → `[7, 2]`
+5. `*`: `b = 2, a = 7`, `7 × 2 = 14` → **`[14]`**.
+6. Si invirtieras `b - a` obtendrías `(3 - 10) × 2 = -14` (signo incorrecto).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comparar costo de inserción y lectura entre arreglo y lista enlazada"
+  pista="Recuerda que acceder al índice k en lista enlazada requiere caminar k punteros, mientras insertar al frente en arreglo desplaza n elementos."
+>
+  Completa el costo en peor caso (`O(1)` u `O(n)`) para:
+  1. Leer el elemento `k` en un arreglo vs. lista enlazada.
+  2. Insertar al inicio en un arreglo vs. lista enlazada (teniendo referencia a `cabeza`).
+  3. Eliminar el último elemento en un arreglo dinámico vs. lista enlazada simple (sin puntero `cola`).
+
+<div slot="solucion">
+
+1. **Leer índice `k`:** Arreglo `O(1)` vs. Lista enlazada `O(n)`.
+2. **Insertar al inicio:** Arreglo `O(n)` (desplaza todos) vs. Lista enlazada `O(1)`.
+3. **Eliminar el último:** Arreglo `O(1)` (`pop`) vs. Lista enlazada simple `O(n)` (debe recorrer hasta el penúltimo nodo).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar validador de paréntesis, corchetes y llaves en JavaScript"
+  pista="Usa un mapa de cierre → apertura `{ ')': '(', ']': '[', '}': '{' }` y verifica que el tope coincida."
+>
+  Escribe la función `estaBalanceado(texto)` que valide `()`, `[]` y `{}` ignorando otros caracteres, y comprueba su resultado con `"{[3 + (4 * 2)]}"` y `"([)]"`.
+
+<div slot="solucion">
+
+```javascript
+function estaBalanceado(texto) {
+  const pila = [];
+  const pares = { ")": "(", "]": "[", "}": "{" };
+  for (const ch of texto) {
+    if ("([{".includes(ch)) pila.push(ch);
+    else if (ch in pares) {
+      if (pila.length === 0 || pila.pop() !== pares[ch]) return false;
+    }
+  }
+  return pila.length === 0;
+}
+// estaBalanceado("{[3 + (4 * 2)]}") === true
+// estaBalanceado("([)]") === false
+```
+
+Complejidad: `O(n)` en tiempo y `O(n)` en espacio en el peor caso (cuando todos los caracteres son aperturas).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `lineales_practica.mjs` con `ColaRapida`, `estaBalanceado` y un evaluador postfijo `evalPostfija(tokens)`.
+2. Prueba en `<EstructurasDatos />` arriba insertar `3` elementos en Pila y en Cola y vaciarlos para confirmar visualmente LIFO vs. FIFO.
+3. **Cómo comprobar tu resultado:** `evalPostfija([5, 2, "+", 4, "*"])` debe devolver `28`, `evalPostfija([10, 3, "-", 2, "*"])` debe devolver `14`, y `estaBalanceado("([)]")` debe devolver `false`.
+
+## Conexión con la siguiente lección
+
+Las estructuras lineales organizan datos en fila o en torre, pero buscar en una lista sin orden cuesta `O(n)`. En la **unidad 3 (Árboles y montículos)** organizarás datos de forma jerárquica para buscar en `O(log n)` y preparar la representación en árbol que usan los compiladores.
+
 ## Video de apoyo
 
 <Video youtube="DuDz6B4cqVc" inicio="0:00" fin="10:00"
@@ -68,6 +216,21 @@ Prueba las pestañas **Pila (LIFO)** y **Cola (FIFO)** para observar en qué ext
 <Pregunta opciones={["Insertar al inicio teniendo la referencia a la cabeza","Acceder directo al elemento 500 por índice","Aprovechar localidad espacial en caché"]} correcta={0}
           explicacion={["Solo actualiza el puntero de cabeza en O(1).","Llegar al elemento 500 exige seguir 500 punteros: O(n).","Los nodos dispersos en memoria tienen peor localidad espacial que un arreglo." ]}>
   ¿En qué operación una lista enlazada simple supera a un arreglo contiguo?
+</Pregunta>
+
+<Pregunta opciones={["14, porque primero se calcula 3 - 10 y luego se multiplica por -2","26, porque se multiplican los tres números en orden de llegada","14, porque al desapilar para '-' se resta 10 - 3 = 7 y luego 7 × 2 = 14"]} correcta={2}
+          explicacion={["El orden correcto en la resta es a - b (segundo pop menos primer pop), no 3 - 10.","El operador '-' resta, no multiplica.","Correcto: b=3 y a=10 producen 7, que luego multiplicado por 2 da 14." ]}>
+  Al evaluar la expresión postfija `10 3 - 2 *` con una pila, ¿cuál es el resultado correcto y por qué?
+</Pregunta>
+
+<Pregunta opciones={["Porque shift() solo funciona con arreglos de cadenas de texto","Porque shift() borra el último elemento en lugar del primero","Porque shift() desplaza todos los elementos restantes, costando O(n) en cada extracción"]} correcta={2}
+          explicacion={["shift() funciona con cualquier tipo de dato en JavaScript.","shift() sí extrae el primero, pero reindexa todo el arreglo.","Correcto: usar shift() en un bucle de n extracciones eleva el costo total a O(n²)." ]}>
+  ¿Por qué `array.shift()` es una mala elección para implementar una cola de 100,000 elementos en JavaScript?
+</Pregunta>
+
+<Pregunta opciones={["Porque los nodos de una lista enlazada no permiten guardar números decimales","Porque una lista enlazada consume menos CPU al saltar direcciones aleatorias","Porque los arreglos son contiguos en memoria y aprovechan mucho mejor la caché del CPU"]} correcta={2}
+          explicacion={["Las listas enlazadas pueden guardar cualquier tipo de dato.","Saltar entre direcciones dispersas provoca fallos de caché (cache misses) más lentos.","Correcto: la localidad espacial de un arreglo acelera los recorridos secuenciales." ]}>
+  En la práctica, ¿por qué recorrer un arreglo contiguo suele ser más rápido que recorrer una lista enlazada del mismo tamaño?
 </Pregunta>
 
 ## Tarjetas de repaso

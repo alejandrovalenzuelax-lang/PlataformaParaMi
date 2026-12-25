@@ -2,7 +2,7 @@
 titulo: "Almacenamiento y bases de datos en la nube"
 materia: FP33
 orden: 4
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -34,6 +34,116 @@ No todos los datos se guardan igual en la nube. Meter imágenes pesadas de 5 MB 
 
 <Cuidado>Revisa siempre el precio de transferencia de salida (egress): almacenar 10 GB puede costar centavos, pero descargar esos mismos archivos miles de veces desde internet puede generar la mayor parte de la factura.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar una base de datos en servidor
+
+En la **unidad 3** aislaste la base de datos dentro de una subred privada. Ahora eliges la tecnología de almacenamiento adecuada por concepto —**objetos**, **bloques** o **base administrada**— y aprendes a calcular el costo real incluyendo la transferencia de salida (*egress*).
+
+**Cuándo NO contratar una base de datos en la nube:** cuando los datos pertenecen exclusivamente al usuario en su propio dispositivo (como tus apuntes y progreso en PlataformaParaMi) o cuando tu sitio es de solo lectura generado en compilación. Usar `IndexedDB` con exportación/importación JSON mantiene el costo en `$0`, funciona sin internet y elimina el riesgo de filtrar datos de usuarios desde un servidor central.
+
+## Ejemplo 1 · Por qué el *egress* domina la factura (tarifas ficticias)
+
+Supón estas **tarifas ficticias** de un servicio de almacenamiento de objetos:
+- Almacenamiento: `0.02 USD / GB-mes`.
+- Transferencia de salida (*egress* hacia internet): `0.09 USD / GB`.
+
+Un curso guarda `50 GB` de guías y recibe `20,000` descargas mensuales de un PDF de `5 MB` (`0.005 GB`):
+1. Volumen de salida: `20,000 × 0.005 GB = 100 GB`.
+2. Costo de almacenamiento: `50 × 0.02 = 1.00 USD`.
+3. Costo de salida (*egress*): `100 × 0.09 = 9.00 USD`.
+4. Total: `10.00 USD`, de los cuales el **`90 %`** viene del tráfico de salida y solo el `10 %` del espacio ocupado. Comprimir el PDF a `2 MB` y poner una CDN delante reduce la factura drásticamente.
+
+## Ejemplo 2 · Separar metadatos relacionales de archivos binarios
+
+En una plataforma de tareas estudiantiles:
+- La **base relacional administrada** guarda `entregas(id, estudiante_id, fecha, clave_objeto, tamano_bytes)` con transacciones ACID.
+- El **almacenamiento de objetos** guarda el archivo binario real bajo `entregas/2026/entrega-481.pdf`.
+- Para descargar, el backend verifica permisos y genera una **URL firmada temporal** (*presigned URL*) válida por 5 minutos, evitando que los megabytes del PDF pasen por la RAM del servidor API.
+
+## Errores comunes en almacenamiento en la nube
+
+- **Dejar un *bucket* de objetos público por accidente:** causa histórica de miles de filtraciones de documentos; los *buckets* privados deben ser el valor por defecto, exponiendo archivos solo con URLs firmadas o detrás de una CDN controlada.
+- **No probar la restauración de respaldos:** un respaldo automático que nunca se probó restaurar es una suposición, no un respaldo.
+- **Olvidar políticas de ciclo de vida (*lifecycle*):** acumular logs y respaldos diarios durante años sin borrado ni archivado automático infla silenciosamente el costo mensual.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir el tipo de almacenamiento por caso de uso"
+  pista="Objetos para archivos/multimedia, bloques para disco de VM, base administrada para datos estructurados con consultas."
+>
+  Asigna el tipo de almacenamiento (objetos, bloques o base administrada) a cada necesidad:
+  1. Guardar `500,000` fotos de catálogo de productos.
+  2. Guardar saldo de cuentas y pedidos que exigen transacciones ACID.
+  3. Montar un volumen SSD rápido a una máquina virtual que procesa video.
+
+<div slot="solucion">
+
+1. **Almacenamiento de objetos:** escalable y económico para archivos estáticos.
+2. **Base de datos relacional administrada:** garantiza transacciones ACID, índices y respaldos.
+3. **Almacenamiento de bloques:** actúa como disco local de baja latencia conectado a la VM.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el ahorro de optimizar archivos y reducir egress (tarifas ficticias)"
+  pista="Calcula primero los GB totales descargados antes y después de optimizar de 4 MB a 1 MB."
+>
+  Con la **tarifa ficticia** de `0.09 USD / GB` de salida (*egress*), una galería entrega `50,000` descargas mensuales de imágenes PNG de `4 MB` (`0.004 GB`). Si conviertes las imágenes a WebP de `1 MB` (`0.001 GB`), ¿cuánto baja el costo ficticio mensual de salida?
+
+<div slot="solucion">
+
+1. Antes (PNG `4 MB`): `50,000 × 0.004 GB = 200 GB` → `200 × 0.09 = 18.00 USD/mes`.
+2. Después (WebP `1 MB`): `50,000 × 0.001 GB = 50 GB` → `50 × 0.09 = 4.50 USD/mes`.
+3. **Ahorro:** `13.50 USD/mes` (`75 %` menos transferencia y carga cuatro veces más rápida en celular).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diseñar descarga segura sin saturar el servidor API"
+  pista="Piensa cómo delegar la transferencia del archivo binario directamente al almacenamiento de objetos sin abrir el bucket al público."
+>
+  Tu API Node.js lee PDFs privados de `15 MB` desde un *bucket* y los reenvía al navegador. Con `30` descargas simultáneas, la API se queda sin RAM. Propón el patrón estándar para resolverlo manteniendo el *bucket* privado.
+
+<div slot="solucion">
+
+1. Mantén el *bucket* **privado** (sin acceso anónimo).
+2. Cuando el cliente pide `/api/documentos/42`, la API valida autenticación y permisos y genera una **URL firmada temporal** (*presigned URL*) con expiración corta (por ejemplo `120 s`).
+3. El cliente descarga los `15 MB` directamente desde el servicio de objetos, liberando por completo la RAM y el ancho de banda de tu API.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Definir una política de retención y prueba de respaldo"
+  pista="Combina frecuencia de respaldo, tiempo de retención para evitar acumulación infinita y simulacro periódico de restauración."
+>
+  Diseña una política breve de respaldos para una base de datos pequeña de una cooperativa ficticia: indica frecuencia, retención (diarios/semanales), regla de cifrado y cómo verificar mensualmente que el respaldo sirve.
+
+<div slot="solucion">
+
+1. **Frecuencia y retención:** respaldo automático diario conservado `14 días` + respaldo semanal conservado `8 semanas` (política de ciclo de vida automática para borrar los vencidos).
+2. **Seguridad:** cifrado en reposo y copia en una región distinta o cuenta separada con permisos de solo escritura.
+3. **Prueba mensual:** restaurar el último respaldo en un entorno temporal de pruebas y ejecutar una consulta de conteo de tablas e integridad referencial para confirmar que arranca sin errores.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada sin tarjeta ni cuenta de pago (20 minutos)
+
+1. Crea un script local `costo_egress.mjs` en Node.js que reciba `gbGuardados`, `descargasMes` y `mbPorArchivo` usando las tarifas ficticias del Ejemplo 1 (`0.02 USD/GB` almacén y `0.09 USD/GB` salida) e imprima el porcentaje de la factura que corresponde a *egress*.
+2. Prueba dos escenarios: archivos sin comprimir (`5 MB`) frente a archivos optimizados (`1 MB`).
+3. **Cómo comprobar tu resultado:** con `50 GB`, `20,000` descargas y `5 MB`, tu script debe imprimir `1.00 USD` de almacenamiento, `9.00 USD` de salida (`90 %` del total) y `10.00 USD` en total.
+
+## Conexión con la siguiente lección
+
+Ya sabes elegir almacenamiento y controlar el costo de salida. En la **unidad 5 (Infraestructura como código y CI/CD)** dejarás de configurar estos recursos haciendo clic en consolas y aprenderás a describirlos y validarlos automáticamente en cada Pull Request.
+
 ## Video de apoyo
 
 <Video youtube="M988_fsOSWo" inicio="2:00" fin="6:00"
@@ -59,6 +169,21 @@ No todos los datos se guardan igual en la nube. Meter imágenes pesadas de 5 MB 
 <Pregunta opciones={["Guardar las imágenes como texto Base64 en la tabla de usuarios","Guardar las imágenes en almacenamiento de objetos y solo la URL en la base de datos","Subir imágenes directo al sistema de archivos efímero del contenedor"]} correcta={1}
           explicacion={["Base64 infla el tamaño un 33 % y vuelve lentas las consultas y respaldos.","Separa archivos binarios pesados de datos relacionales estructurados.","El contenedor es efímero: al redesplegar se pierden los archivos." ]}>
   ¿Cuál es el patrón estándar para manejar imágenes de un catálogo en una app web?
+</Pregunta>
+
+<Pregunta opciones={["Hacer público todo el bucket para que cualquier persona pueda listar los archivos","Copiar el PDF dentro de una columna de texto en la base de datos SQL","Generar una URL firmada temporal tras verificar permisos en el backend"]} correcta={2}
+          explicacion={["Hacer el bucket público expone documentos privados a todo internet.","Guardar archivos grandes en SQL encarece y ralentiza la base de datos.","Correcto: una URL firmada temporal entrega el archivo directo desde el bucket sin abrirlo al público." ]}>
+  ¿Cómo permites que un usuario autenticado descargue un archivo privado de un *bucket* sin pasar los megabytes por la RAM de tu API?
+</Pregunta>
+
+<Pregunta opciones={["Que el respaldo automático nunca falla una vez activado en la consola","Que comprimir los respaldos borra las tablas de la base de producción","Que un respaldo solo es confiable si se verifica periódicamente restaurándolo en pruebas"]} correcta={2}
+          explicacion={["Pueden fallar permisos, formatos o esquemas sin avisarte hasta el día de la emergencia.","Comprimir el archivo de respaldo no modifica la base de producción.","Correcto: probar la restauración confirma que los datos realmente se pueden recuperar." ]}>
+  ¿Qué principio operacional distingue un respaldo confiable de una falsa sensación de seguridad?
+</Pregunta>
+
+<Pregunta opciones={["Definir reglas de ciclo de vida que archiven o borren logs y respaldos antiguos automáticamente","Aumentar el tamaño del disco manualmente cada semana sin revisar qué ocupa espacio","Desactivar los respaldos automáticos para ahorrar centavos en almacenamiento"]} correcta={0}
+          explicacion={["Correcto: las políticas de ciclo de vida evitan que los archivos viejos inflen el costo indefinidamente.","Agrandar el disco sin limpieza solo pospone el problema y multiplica la factura.","Quitar respaldos deja los datos expuestos a pérdida irreversible." ]}>
+  ¿Qué práctica evita que los logs y respaldos diarios hagan crecer indefinidamente tu factura de almacenamiento?
 </Pregunta>
 
 ## Tarjetas de repaso

@@ -2,7 +2,7 @@
 titulo: "Datos móviles: almacenamiento local, APIs y modo sin conexión"
 materia: FP35
 orden: 3
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -40,6 +40,121 @@ En el transporte público la señal va y viene cada tres minutos. Si tu app móv
 
 <Cuidado>Avisa siempre al usuario cuando está sin conexión (como el indicador "Sin conexión" de PlataformaParaMi) para que sepa por qué los enlaces externos o las noticias nuevas no cargan.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO cachear respuestas
+
+En la **unidad 2** diseñaste pantallas cómodas para el pulgar. Ahora haces que tu app sea útil incluso en modo avión o con señal intermitente separando **Cache Storage** (archivos estáticos) de **IndexedDB** (datos del usuario).
+
+**Cuándo NO usar *Cache-First*:** jamás uses *Cache-First* para saldos bancarios, inventario en vivo de una tienda ni noticias diarias; el usuario vería precios o datos vencidos indefinidamente. Para datos que cambian, usa **Network-First** (red primero, caché solo si falla la conexión) o **Stale-While-Revalidate** indicando la fecha de la última actualización.
+
+## Ejemplo 1 · Presupuesto de almacenamiento sin conexión de una PWA educativa
+
+Estima cuánto espacio ocupa guardar `30` lecciones completas para estudiar en el camión sin señal:
+1. `30` páginas HTML de ~`35 KB` cada una: `30 × 35 = 1,050 KB`.
+2. Activos compartidos (CSS, fuentes WOFF2 y JS del núcleo): ~`180 KB`.
+3. Total en Cache Storage: `1,050 + 180 = 1,230 KB` (~`1.23 MB`), menos que una sola fotografía tomada con el teléfono. Por eso una PWA bien optimizada puede guardarse entera sin llenar la memoria del usuario.
+
+## Ejemplo 2 · Cola de sincronización (*outbox*) para acciones creadas sin señal
+
+Cuando el usuario crea un apunte o envía un formulario sin red, no tires el error a la basura:
+1. Guarda la operación en IndexedDB con estado `"pendiente"` y una clave única de idempotencia (`id: crypto.randomUUID()`).
+2. Muestra en la interfaz «Guardado en el teléfono · se sincronizará al volver la señal».
+3. Al dispararse el evento `window.addEventListener("online", ...)`, envía las operaciones pendientes al servidor y marca cada una como `"sincronizado"` al recibir `200 OK`. La clave de idempotencia evita duplicados si la señal se corta a mitad de la respuesta.
+
+## Errores comunes en diseño sin conexión
+
+- **No versionar ni limpiar cachés antiguos en el Service Worker:** tras diez despliegues acumulas versiones viejas de archivos ocupando megabytes innecesarios; limpia cachés obsoletos en el evento `activate`.
+- **Tratar igual «sin conexión» y «error 500 del servidor»:** si el servidor devolvió `500`, el usuario sí tiene internet; muestra un mensaje útil y permite reintentar sin borrar lo que escribió.
+- **No probar qué ocurre cuando el navegador limpia el almacenamiento por falta de espacio:** ofrece siempre exportación/importación JSON de los datos críticos del usuario (como hace Ajustes en PlataformaParaMi).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir la estrategia de caché para cuatro tipos de recurso"
+  pista="Cache-First para inmutables con hash; Network-First para contenido fresco con respaldo; Network-Only para pagos o acciones en vivo."
+>
+  Asigna la estrategia adecuada (`Cache-First`, `Network-First`, `Stale-While-Revalidate` o `Network-Only`) a cada recurso:
+  1. Fuente tipográfica `/fuentes/ibm-plex.a1b2c3.woff2`.
+  2. Lista de noticias del día `/noticias`.
+  3. Confirmación de pago `/api/cobrar`.
+  4. Avatar de perfil que se actualiza rara vez.
+
+<div slot="solucion">
+
+1. Fuente con hash → **`Cache-First`** (inmutable, respuesta instantánea).
+2. Noticias del día → **`Network-First`** (prioriza frescura y cae a caché si no hay señal).
+3. Confirmación de pago → **`Network-Only`** (nunca debe simularse desde caché).
+4. Avatar de perfil → **`Stale-While-Revalidate`** (muestra rápido y actualiza en segundo plano).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Prevenir duplicados al sincronizar una cola offline"
+  pista="Piensa qué pasa si el servidor procesó el pedido, pero la señal se cortó antes de que llegara el 200 OK al celular."
+>
+  Un repartidor marca una entrega como «completada» sin señal. Al volver la red, la app envía `POST /api/entregas`, el servidor la guarda, pero la red se cae antes de recibir la respuesta y la app reintenta el envío. ¿Qué problema ocurre y cómo lo evitas?
+
+<div slot="solucion">
+
+1. **Problema:** sin protección, el servidor registra dos veces la misma entrega (duplicado).
+2. **Solución:** generar un UUID único en el cliente al crear la operación (`idempotencyKey`) y enviarlo en la petición; el servidor guarda esa clave con restricción `UNIQUE` y, si llega repetida, devuelve el resultado original sin duplicar el registro.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diferenciar fallo de red frente a fallo del servidor en JavaScript"
+  pista="fetch() rechaza la promesa cuando no hay red, pero resuelve con response.ok === false cuando el servidor responde 4xx o 5xx."
+>
+  Explica qué ocurre en `fetch("/api/notas")` cuando: (A) el teléfono está en modo avión y (B) el servidor responde `503 Service Unavailable`. ¿Por qué un simple `try/catch` sin revisar `res.ok` deja pasar el caso (B)?
+
+<div slot="solucion">
+
+1. **Caso A (modo avión):** `fetch()` lanza `TypeError` y entra al bloque `catch` → guardar en cola local y mostrar «Sin conexión».
+2. **Caso B (`503`):** `fetch()` **NO lanza excepción**; resuelve con `res.ok === false` y `res.status === 503`. Si no compruebas `if (!res.ok) throw ...`, tu app intentará parsear una página de error como si fuera éxito.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Implementar un listener de estado de conexión con aviso accesible"
+  pista="Usa navigator.onLine y los eventos online/offline actualizando una región con role='status' y aria-live='polite'."
+>
+  Escribe un fragmento corto en JavaScript/HTML que muestre un aviso accesible «Sin conexión: trabajando con copia local» cuando el teléfono pierde señal y lo oculte automáticamente al reconectarse.
+
+<div slot="solucion">
+
+```javascript
+const aviso = document.getElementById("estado-red");
+function actualizarRed() {
+  const sinRed = !navigator.onLine;
+  aviso.hidden = !sinRed;
+  aviso.textContent = sinRed ? "Sin conexión: trabajando con copia local." : "";
+}
+window.addEventListener("online", actualizarRed);
+window.addEventListener("offline", actualizarRed);
+actualizarRed();
+```
+
+En el HTML, `<p id="estado-red" role="status" aria-live="polite" hidden></p>` anuncia el cambio al lector de pantalla sin robar el foco.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Abre PlataformaParaMi en DevTools (`npm run preview`), visita dos lecciones para que entren en caché y luego activa **Offline** en la pestaña **Network**.
+2. Recarga una de las lecciones visitadas, agrega un apunte de prueba y recarga nuevamente en modo **Offline**.
+3. **Cómo comprobar tu resultado:** la lección debe abrir sin conexión y tu apunte debe seguir guardado en IndexedDB tras recargar.
+
+## Conexión con la siguiente lección
+
+Ya resolviste la red intermitente y el almacenamiento local. En la **unidad 4 (Ciclo de vida y permisos)** verás cómo el sistema operativo pausa o cierra tu app en segundo plano y cómo pedir permisos de cámara, ubicación o notificaciones sin perder la confianza del usuario.
+
 ## Video de apoyo
 
 <Video youtube="0-S5a0eXPoc" inicio="0:00" fin="14:00"
@@ -65,6 +180,21 @@ En el transporte público la señal va y viene cada tres minutos. Si tu app móv
 <Pregunta opciones={["Porque localStorage es síncrono, tiene cuota chica y no soporta índices complejos","Porque localStorage no existe en Android","Porque IndexedDB solo guarda texto plano"]} correcta={0}
           explicacion={["localStorage bloquea el hilo principal y se queda corto para miles de registros.","localStorage sí existe, pero es limitado para bases estructuradas.","IndexedDB guarda objetos estructurados e índices de forma asíncrona." ]}>
   ¿Por qué se prefiere IndexedDB sobre `localStorage` para guardar notas y progreso?
+</Pregunta>
+
+<Pregunta opciones={["Lanza automáticamente una excepción igual que cuando no hay red","Devuelve null sin objeto de respuesta y borra IndexedDB","Resuelve la promesa con res.ok === false, por lo que debes verificar res.ok explícitamente"]} correcta={2}
+          explicacion={["fetch() solo rechaza la promesa por errores de red o CORS, no por códigos HTTP 4xx/5xx.","fetch() siempre devuelve un objeto Response y nunca borra IndexedDB.","Correcto: comprobar `if (!res.ok)` es obligatorio para distinguir respuestas HTTP fallidas de éxitos." ]}>
+  ¿Cómo se comporta `fetch()` en JavaScript cuando el servidor responde `503 Service Unavailable`?
+</Pregunta>
+
+<Pregunta opciones={["Desactivar los reintentos para perder la operación si la red falla un segundo","Usar Cache-First sobre las peticiones POST para evitar contactar al servidor","Enviar una clave de idempotencia única (UUID) validada por el servidor para ignorar duplicados"]} correcta={2}
+          explicacion={["Desactivar reintentos provoca pérdida silenciosa de datos del usuario.","Cache-First no aplica a mutaciones POST que modifican estado en el servidor.","Correcto: la idempotencia permite reintentar con seguridad tras cortes de señal sin duplicar registros." ]}>
+  Al sincronizar una cola de acciones creadas sin conexión, ¿cómo evitas crear registros duplicados si la señal se corta antes de recibir el `200 OK`?
+</Pregunta>
+
+<Pregunta opciones={["Cache-First porque los precios y existencias nunca cambian una vez descargados","Cache-Only para ahorrar datos móviles aunque el usuario no tenga internet","Network-First o Network-Only para no mostrar precios ni existencias obsoletas"]} correcta={2}
+          explicacion={["Cache-First serviría precios e inventario vencidos indefinidamente.","Cache-Only impediría ver cualquier cambio real del servidor.","Correcto: los datos volátiles o transaccionales deben priorizar siempre la respuesta fresca de red." ]}>
+  ¿Qué estrategia de Service Worker corresponde a un endpoint de inventario y precios en tiempo real?
 </Pregunta>
 
 ## Tarjetas de repaso

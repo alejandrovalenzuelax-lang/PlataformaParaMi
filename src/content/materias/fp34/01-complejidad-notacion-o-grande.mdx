@@ -2,7 +2,7 @@
 titulo: "Complejidad algorítmica y notación O grande"
 materia: FP34
 orden: 1
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -38,6 +38,148 @@ La notación `O(...)` describe cómo crece el número de pasos en el **peor caso
 
 <Cuidado>No olvides la **complejidad espacial** (memoria extra): a veces mejoras tiempo de `O(n²)` a `O(n)` a cambio de usar `O(n)` de memoria auxiliar.</Cuidado>
 
+## De dónde venimos y cuándo NO optimizar prematuramente
+
+Esta unidad abre **Estructuras de datos y compiladores (FP34)**. A lo largo de las siete unidades pasarás de analizar cuánto cuesta un algoritmo (U1) a trazar estructuras lineales, árboles, grafos y tablas hash (U2–U4) y finalmente construir las fases de un compilador real para un lenguaje pequeño llamado **MiniCalc** (U5–U7).
+
+**Cuándo NO obsesionarse con O grande:** si `n` está acotado de forma garantizada a unos pocos elementos (por ejemplo, ordenar las `5` opciones de un menú), un algoritmo sencillo `O(n²)` como inserción directa puede ser incluso más rápido y fácil de mantener que una estructura compleja con alto costo constante.
+
+## Ejemplo 1 · Traza a mano de búsqueda binaria (`O(log n)`) y caso límite
+
+Busca el valor `19` en el arreglo ordenado `A = [2, 5, 8, 12, 16, 19, 24, 31]` (`n = 8`, índices `0..7`):
+1. `izq = 0, der = 7` → `mid = ⌊(0+7)/2⌋ = 3` → `A[3] = 12 < 19` → descarta mitad izquierda (`izq = 4`).
+2. `izq = 4, der = 7` → `mid = ⌊(4+7)/2⌋ = 5` → `A[5] = 19 == 19` → **encontrado en 2 comparaciones**.
+3. **Caso límite (elemento ausente, buscar `20`):** paso 3 revisa `izq = 6, der = 7` (`mid = 6`, `A[6] = 24 > 20`), pone `der = 5`; ahora `izq (6) > der (5)` y el bucle termina devolviendo `-1` en `⌈log₂(8)⌉ = 3` pasos. Con `n = 1,000`, el peor caso son apenas `10` comparaciones frente a `1,000` en búsqueda lineal y `1,000,000` en un par de bucles anidados.
+
+## Ejemplo 2 · Pasar detección de duplicados de `O(n²)` a `O(n)` (tiempo vs. espacio)
+
+```javascript
+// O(n²) tiempo, O(1) espacio extra
+function tieneDuplicadosLento(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[i] === arr[j]) return true;
+    }
+  }
+  return false;
+}
+
+// O(n) tiempo promedio, O(n) espacio extra
+function tieneDuplicadosRapido(arr) {
+  const vistos = new Set();
+  for (const x of arr) {
+    if (vistos.has(x)) return true;
+    vistos.add(x);
+  }
+  return false;
+}
+```
+
+Traza con `arr = [4, 7, 2, 7]`: el `Set` guarda `4`, luego `7`, luego `2`, y al leer el segundo `7` devuelve `true` al instante (`4` pasos, sin bucles anidados). **Caso límite:** arreglo vacío `[]` o de 1 elemento `[9]` → devuelve `false` en `O(1)`.
+
+## Errores comunes al analizar complejidad
+
+- **Asumir que todo bucle anidado es `O(n²)`:** si el bucle interno recorre una constante fija (por ejemplo, `for (let k = 0; k < 3; k++)`), el total es `3n = O(n)`, no `O(n²)`.
+- **Ignorar funciones ocultas dentro de un bucle:** llamar `array.includes(x)` (`O(n)`) dentro de un `for` de `n` vueltas es `O(n²)` disfrazado de un solo bucle.
+- **Olvidar el desbordamiento en `mid` o bucles infinitos en búsqueda binaria:** actualizar `izq = mid` en lugar de `izq = mid + 1` puede congelar el programa cuando quedan 2 elementos.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Determinar el orden O grande de tres fragmentos"
+  pista="Identifica cuántas veces se repite el cuerpo interno en función de n, ignorando constantes."
+>
+  Indica la complejidad temporal (`O(1)`, `O(log n)`, `O(n)` o `O(n²)`) de cada caso:
+  1. Un bucle `for (let i = 0; i < n; i++)` que llama a `for (let k = 0; k < 4; k++)`.
+  2. Un bucle `while (n > 1) { n = Math.floor(n / 2); }`.
+  3. Un bucle `for (let i = 0; i < n; i++)` que llama `arr.indexOf(i)` sobre un arreglo de tamaño `n`.
+
+<div slot="solucion">
+
+1. **`O(n)`:** el bucle interno siempre da `4` pasos constantes (`4n`).
+2. **`O(log n)`:** `n` se reduce a la mitad en cada iteración.
+3. **`O(n²)`:** `indexOf` recorre hasta `n` elementos dentro de cada una de las `n` iteraciones del `for`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Trazar búsqueda binaria cuando el objetivo no existe"
+  pista="Anota izq, der, mid y A[mid] en cada paso hasta que izq > der."
+>
+  Traza a mano la búsqueda binaria de `15` en `A = [3, 7, 11, 14, 18, 22, 29]`. Indica los valores de `izq`, `der` y `mid` en cada paso y cuántas comparaciones se hicieron.
+
+<div slot="solucion">
+
+1. Paso 1: `izq = 0, der = 6` → `mid = 3`, `A[3] = 14 < 15` → `izq = 4`.
+2. Paso 2: `izq = 4, der = 6` → `mid = 5`, `A[5] = 22 > 15` → `der = 4`.
+3. Paso 3: `izq = 4, der = 4` → `mid = 4`, `A[4] = 18 > 15` → `der = 3`.
+4. Ahora `izq (4) > der (3)` → termina devolviendo `-1` tras **3 comparaciones**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar el costo cuadrático oculto en concatenación o búsqueda"
+  pista="Piensa qué hace internamente un filtro que consulta una lista de bloqueados con .includes() en cada usuario."
+>
+  Tienes `20,000` usuarios y una lista `bloqueados` de `10,000` IDs. Escribes `usuarios.filter(u => !bloqueados.includes(u.id))`. Calcula el orden de operaciones en el peor caso y reescribe la línea para bajarlo a lineal.
+
+<div slot="solucion">
+
+1. **Costo actual:** `O(U × B)` → hasta `20,000 × 10,000 = 200,000,000` comparaciones.
+2. **Solución lineal `O(U + B)` en tiempo y `O(B)` en espacio:**
+
+```javascript
+const setBloqueados = new Set(bloqueados);
+const activos = usuarios.filter((u) => !setBloqueados.has(u.id));
+```
+
+Ahora realiza `~30,000` operaciones en lugar de `200 millones`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Medir experimentalmente O(n²) frente a O(n) en Node.js"
+  pista="Usa performance.now() con arreglos sin duplicados de tamaño 5,000 y 20,000 para observar el salto 16× del cuadrático."
+>
+  Escribe un script corto en Node.js que compare `tieneDuplicadosLento` y `tieneDuplicadosRapido` sobre arreglos sin duplicados de tamaño `5,000` y `20,000` (`4×` más grande) y compruebe que el lento tarda ~`16×` más mientras el rápido tarda ~`4×` más.
+
+<div slot="solucion">
+
+```javascript
+for (const n of [5000, 20000]) {
+  const arr = Array.from({ length: n }, (_, i) => i);
+  const t1 = performance.now();
+  tieneDuplicadosLento(arr);
+  const dLento = performance.now() - t1;
+  const t2 = performance.now();
+  tieneDuplicadosRapido(arr);
+  const dRapido = performance.now() - t2;
+  console.log({ n, dLentoMs: dLento.toFixed(2), dRapidoMs: dRapido.toFixed(2) });
+}
+```
+
+Al multiplicar `n` por `4`, el costo cuadrático crece aproximadamente `4² = 16` veces, mientras el lineal con `Set` crece ~`4` veces.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `complejidad_practica.mjs` con las dos funciones de duplicados y el script de medición del ejercicio reto.
+2. Implementa `busquedaBinaria(arr, objetivo)` y pruébala con 4 casos límite: arreglo vacío `[]`, 1 elemento presente/ausente, primer elemento, último elemento y elemento ausente en el medio.
+3. **Cómo comprobar tu resultado:** todos los casos límite deben devolver el índice exacto (o `-1` si falta) sin entrar jamás en bucle infinito.
+
+## Conexión con la siguiente lección
+
+Ya sabes medir el costo en tiempo y memoria de un algoritmo. En la **unidad 2 (Estructuras lineales)** verás cómo la forma en que organizas los datos en memoria —arreglos, listas enlazadas, pilas y colas— determina si una operación cuesta `O(1)` o `O(n)`.
+
 ## Video de apoyo
 
 <Video youtube="RBSGKlAvoiM" inicio="0:00" fin="14:00"
@@ -63,6 +205,21 @@ La notación `O(...)` describe cómo crece el número de pasos en el **peor caso
 <Pregunta opciones={["Guardar los valores vistos en un Set para buscar en O(1) promedio","Agregar un tercer bucle anidado","Copiar el arreglo completo en cada iteración"]} correcta={0}
           explicacion={["Usar un Set reduce la detección de duplicados de O(n²) a O(n) en tiempo.","Un tercer bucle empeora a O(n³).","Copiar el arreglo en cada paso mantiene o empeora el costo cuadrático." ]}>
   ¿Cómo bajarías de `O(n²)` a `O(n)` una función que busca si hay elementos repetidos en un arreglo?
+</Pregunta>
+
+<Pregunta opciones={["O(n²), porque siempre que aparecen dos bucles for juntos el orden es cuadrático","O(1), porque el bucle interno se ejecuta exactamente cinco veces","O(n), porque un bucle interno de 5 pasos fijos es una constante multiplicativa"]} correcta={2}
+          explicacion={["Dos bucles solo son O(n²) cuando ambos dependen de n.","El bucle externo sigue recorriendo n elementos.","Correcto: 5 × n se simplifica a O(n) al descartar constantes." ]}>
+  Un algoritmo tiene un `for` de `0` a `n` y dentro otro `for` fijo de `0` a `5`. ¿Cuál es su complejidad temporal?
+</Pregunta>
+
+<Pregunta opciones={["O(n), porque el código tiene escrito un único bucle for visible","O(log n), porque includes aplica búsqueda binaria automáticamente","O(n²), porque includes recorre linealmente el arreglo en cada iteración del for"]} correcta={2}
+          explicacion={["El costo oculto dentro de includes también suma al total.","includes realiza búsqueda secuencial O(n), no binaria.","Correcto: n iteraciones multiplicadas por O(n) de includes producen O(n²)." ]}>
+  ¿Cuál es la complejidad real de llamar `lista.includes(x)` dentro de un bucle que recorre `n` elementos?
+</Pregunta>
+
+<Pregunta opciones={["Aproximadamente el doble, porque 10,000 es el doble que 5,000","Aproximadamente 4 veces más, porque (2n)² = 4n²","Exactamente igual, porque la memoria RAM es constante"]} correcta={1}
+          explicacion={["Duplicar la entrada solo duplica el tiempo en algoritmos O(n).","Correcto: en un algoritmo cuadrático, duplicar n cuadruplica las operaciones.","El tiempo crece con n² independientemente de que la RAM sea constante." ]}>
+  Si un algoritmo `O(n²)` tarda `10 ms` con `n = 5,000`, ¿cuánto tardará aproximadamente con `n = 10,000`?
 </Pregunta>
 
 ## Tarjetas de repaso

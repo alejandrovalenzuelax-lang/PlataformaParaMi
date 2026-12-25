@@ -2,7 +2,7 @@
 titulo: "Seguridad móvil: almacenamiento seguro y OWASP Mobile Top 10"
 materia: FP35
 orden: 5
-duracion_min: 25
+duracion_min: 50
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -35,6 +35,109 @@ Cualquier archivo que instalas en un teléfono —un APK, un IPA o el JavaScript
 
 <Cuidado>Evita registrar tokens, contraseñas o datos personales en `console.log` o en logs del dispositivo, donde otras herramientas o reportes de fallos podrían recogerlos.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO confiar en la ofuscación
+
+En la **unidad 4** protegiste la privacidad mediante permisos en contexto. Ahora blindas el código, el almacenamiento local y el transporte de red siguiendo **OWASP Mobile Top 10**.
+
+**Cuándo NO depender de ofuscación de código para proteger secretos:** minificar JavaScript o aplicar ProGuard/R8 en Android dificulta un poco la lectura superficial, pero **NO es cifrado**. Cualquier persona con un proxy local o un descompilador extrae en minutos cualquier llave embebida en el cliente. Los secretos siempre viven en el servidor (o en secretos de CI), jamás en el paquete móvil.
+
+## Ejemplo 1 · Arquitectura segura con proxy backend para consumir una API de pago
+
+Tu app móvil necesita llamar a un servicio externo que exige una llave privada `API_SECRET`:
+- **Mal (inseguro):** la app móvil hace `fetch("https://api-externa.ejemplo/datos", { headers: { Authorization: "Bearer sk_live_..." } })`. La llave viaja en el binario y cualquiera la extrae.
+- **Bien (seguro):**
+  1. La app móvil se autentica con **tu propio backend** usando un token de sesión corto (guardado en Keystore/Keychain o cookie `HttpOnly`).
+  2. Tu backend valida la sesión, aplica límite de tasa (*rate limit*), inyecta `process.env.API_SECRET` en el servidor y devuelve solo los datos autorizados al móvil.
+
+## Ejemplo 2 · Revisar cabeceras de seguridad en una PWA
+
+En **PlataformaParaMi**, `public/_headers` aplica una **Content-Security-Policy (CSP)** estricta que bloquea scripts en línea no autorizados (`script-src 'self'`), impide incrustar el sitio en iframes ajenos (`frame-ancestors 'none'`) y fuerza HTTPS. Si un atacante intentara inyectar un script externo para robar datos de IndexedDB, el navegador bloquea la ejecución antes de que corra.
+
+## Errores comunes de seguridad móvil
+
+- **Dejar `allowBackup="true"` en Android sin filtrar archivos sensibles:** los respaldos automáticos pueden copiar archivos sin cifrar fuera del sandbox si no se excluyen datos sensibles o no se usa Keystore.
+- **Usar *WebViews* con JavaScript habilitado cargando URLs externas no confiables:** abre puertas a robo de sesiones y puentes nativos expuestos.
+- **Validar precios o roles solo en la app móvil:** un atacante puede interceptar la petición HTTPS en su propio teléfono y enviar `{ "precio": 1, "rol": "admin" }`; el servidor siempre recalcula precios desde su base de datos y comprueba el rol.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar cuatro malas prácticas de seguridad en una app móvil"
+  pista="Revisa ubicación de llaves, tipo de transporte, almacenamiento de tokens y dónde se valida el rol."
+>
+  Revisa el diseño de una app ficticia y señala los cuatro fallos graves:
+  1. Incluye `const LLAVE_SERVICIO = "clave-secreta-demo"` en `config.ts`.
+  2. Se conecta a `http://api.tienda-ejemplo.test` sin TLS.
+  3. Guarda el token de sesión en un archivo de texto en memoria compartida.
+  4. Oculta el botón «Panel admin» en la UI sin verificar el rol en el backend.
+
+<div slot="solucion">
+
+1. **Secreto en cliente:** mover la llave al backend y usar un proxy autenticado.
+2. **HTTP sin cifrar:** exigir `https://` con verificación estricta de certificados TLS.
+3. **Almacenamiento inseguro:** guardar tokens en Android Keystore / iOS Keychain (o cookie `HttpOnly` en web).
+4. **Autorización solo en cliente:** verificar autenticación y rol `admin` en cada endpoint del servidor.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Explicar por qué Base64 y la ofuscación no protegen una llave"
+  pista="Distingue codificación/ofuscación (reversible sin clave) de mantener el secreto fuera del dispositivo del usuario."
+>
+  Un compañero propone «proteger» una llave de API en el bundle móvil codificándola dos veces en Base64 y partiéndola en tres constantes concatenadas. Explica por qué falla esa defensa y cuál es la solución real.
+
+<div slot="solucion">
+
+1. **Por qué falla:** al ejecutarse la app, la cadena completa se reconstruye en memoria y viaja en la cabecera de la petición HTTP; cualquiera que inspeccione el tráfico o el binario la recupera en segundos.
+2. **Solución real:** mantener la llave exclusivamente en el backend (o CI) y autenticar al usuario móvil contra tu propio servidor.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Proteger una PWA contra XSS usando CSP"
+  pista="Recuerda qué evita `script-src 'self'` y por qué las cookies `HttpOnly` resisten lectura desde JavaScript."
+>
+  ¿Qué dos capas de defensa protegen a una PWA si un error de programación intentara insertar texto de usuario sin escapar en el DOM?
+
+<div slot="solucion">
+
+1. **Evitar inserción de HTML crudo (`innerHTML` / `dangerouslySetInnerHTML`)** y renderizar texto escapado por defecto.
+2. **Content-Security-Policy (CSP) estricta** (`script-src 'self'`) que bloquea scripts inyectados, combinada con cookies de sesión `HttpOnly; Secure; SameSite` para que JavaScript nunca pueda leer el token.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Auditar el archivo de cabeceras y la prueba CSP de PlataformaParaMi"
+  pista="Inspecciona `public/_headers` en el repo local y explica qué protege cada directiva principal."
+>
+  Abre `public/_headers` en este repositorio y anota qué hace cada una de estas directivas: `Content-Security-Policy`, `X-Content-Type-Options: nosniff` y `Referrer-Policy`.
+
+<div slot="solucion">
+
+1. **`Content-Security-Policy`:** restringe qué orígenes pueden ejecutar scripts, estilos o incrustar el sitio en marcos, mitigando XSS y clickjacking.
+2. **`X-Content-Type-Options: nosniff`:** impide que el navegador adivine tipos MIME y ejecute un archivo de texto o imagen como script.
+3. **`Referrer-Policy`:** controla cuánta información de la URL actual se envía a sitios externos al hacer clic en enlaces, protegiendo la privacidad del estudiante.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Abre `public/_headers` y `tests/csp.spec.ts` (o el archivo de pruebas CSP del repo) para ver cómo PlataformaParaMi verifica automáticamente su política de seguridad en cada Pull Request.
+2. Revisa que ninguno de tus scripts de práctica imprima tokens ni credenciales en `console.log`.
+3. **Cómo comprobar tu resultado:** confirma que en `public/_headers` las directivas bloquean scripts externos arbitrarios y que no existen llaves secretas en `src/`.
+
+## Conexión con la siguiente lección
+
+Ya aseguraste la app desde el dispositivo hasta el servidor. En la **unidad 6 (Publicación, pruebas y tiendas)** cerrarás FP35 verificando rendimiento móvil, firma criptográfica de paquetes y publicación segura sin romper los datos de los usuarios existentes.
+
 ## Video de apoyo
 
 <Video youtube="WlmKwIe9z1Q" inicio="0:00" fin="12:00"
@@ -60,6 +163,21 @@ Cualquier archivo que instalas en un teléfono —un APK, un IPA o el JavaScript
 <Pregunta opciones={["Autorización exclusiva en la pantalla móvil","Validación de autenticación y permisos en el servidor en cada petición","Ocultar botones en CSS como única defensa"]} correcta={1}
           explicacion={["El cliente puede modificarse o saltarse enviando peticiones directas a la API.","El backend es la única frontera confiable para controlar accesos.","Ocultar un botón en UI no impide llamar al endpoint directamente." ]}>
   ¿Dónde debe aplicarse la verificación definitiva de permisos de usuario?
+</Pregunta>
+
+<Pregunta opciones={["Porque ofuscar el código garantiza matemáticamente que nadie pueda leer las cadenas","Porque el sistema operativo cifra automáticamente todas las constantes del bundle JS","Porque la llave sigue presente en el dispositivo y puede extraerse del binario o del tráfico"]} correcta={2}
+          explicacion={["La ofuscación solo retrasa unos minutos a un analista, nunca reemplaza la seguridad real.","El código enviado al cliente siempre es accesible en tiempo de ejecución.","Correcto: ningún secreto que deba mantenerse privado puede vivir en el código cliente." ]}>
+  ¿Por qué ofuscar o minificar una app móvil NO protege una llave privada de API incluida en el código?
+</Pregunta>
+
+<Pregunta opciones={["Guardar la llave de la API externa dentro de localStorage para no enviarla en el código","Enviar la petición al backend propio, que valida al usuario e inyecta la llave desde el servidor","Desactivar HTTPS para evitar errores de certificados al llamar APIs externas"]} correcta={1}
+          explicacion={["localStorage también es totalmente visible para cualquiera que use el dispositivo.","Correcto: un proxy backend mantiene la llave en el servidor y aplica autenticación y límites de tasa.","Desactivar HTTPS expone todo el tráfico a interceptación." ]}>
+  ¿Cuál es la arquitectura recomendada para que una app móvil consuma una API externa que requiere una llave secreta?
+</Pregunta>
+
+<Pregunta opciones={["Permite ejecutar cualquier script externo sin restricciones en modo sin conexión","Sustituye la necesidad de validar permisos en el backend del servidor","Restringe qué orígenes pueden cargar y ejecutar scripts, mitigando ataques XSS"]} correcta={2}
+          explicacion={["Justo al contrario: CSP restringe y bloquea orígenes no autorizados.","CSP protege el navegador del cliente, nunca reemplaza la autorización del backend.","Correcto: una CSP estricta bloquea la ejecución de scripts inyectados incluso ante un descuido en el DOM." ]}>
+  ¿Qué aporta una cabecera `Content-Security-Policy (CSP)` estricta en una PWA?
 </Pregunta>
 
 ## Tarjetas de repaso

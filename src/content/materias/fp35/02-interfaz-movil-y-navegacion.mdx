@@ -2,7 +2,7 @@
 titulo: "Interfaz móvil: navegación, gestos y guías de Android e iOS"
 materia: FP35
 orden: 2
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -35,6 +35,114 @@ En escritorio tienes un puntero preciso de 1 píxel y 1,280 px de ancho; en el c
 
 <Cuidado>Evita textos diminutos menores a 14–16 px en formularios móviles: además de cansar la vista, algunos navegadores móviles hacen zoom automático incómodo al enfocar campos pequeños.</Cuidado>
 
+## Conexión con la unidad anterior y accesibilidad táctil real
+
+En la **unidad 1** decidiste qué plataforma usar. Aquí diseñas para el entorno físico real del celular: dedos imprecisos, pantallas de `320` a `390 px`, luz exterior y usuarios que dependen de lectores de pantalla o ampliación de texto (`Grande` / `Muy grande`).
+
+**Cuándo NO usar un cajón lateral (*hamburger menu*) para todo:** esconder las 4 secciones principales detrás de un ícono en la esquina superior izquierda obliga al usuario a estirar el pulgar hasta la zona más incómoda y reduce la descubribilidad. Reserva el cajón o una pestaña «Más» para ajustes secundarios, y mantén los 3–5 destinos diarios en una barra inferior accesible.
+
+## Ejemplo 1 · Presupuesto horizontal en una pantalla de `320 px`
+
+Supón que diseñas una barra de navegación inferior con `4` botones de `44 px` de ancho mínimo y `8 px` de separación entre ellos:
+1. Espacio ocupado por botones y huecos: `4 × 44 + 3 × 8 = 176 + 24 = 200 px`.
+2. Margen restante sobre `320 px`: `320 - 200 = 120 px` (suficiente para etiquetas legibles y relleno cómodo sin encimarse).
+3. En contraste, meter `7` botones de `44 px` con `8 px` de separación suma `7 × 44 + 6 × 8 = 308 + 48 = 356 px > 320 px`, provocando **desbordamiento horizontal** o botones encogidos por debajo del área táctil segura.
+
+## Ejemplo 2 · Accesibilidad táctil y semántica en un control de navegación
+
+```html
+<nav aria-label="Navegación principal" class="barra-movil">
+  <a href="/materias" aria-current="page" class="destino-tactil">
+    <span aria-hidden="true">📚</span>
+    <span>Materias</span>
+  </a>
+</nav>
+```
+
+- `min-height: 2.75rem` y `min-width: 2.75rem` (`44 px`) con espaciado entre controles para evitar toques accidentales.
+- `aria-current="page"` anuncia al lector de pantalla cuál pestaña está activa; `aria-hidden="true"` evita que lea emojis decorativos en voz alta.
+- Todo expresado en `rem` para que al aumentar el tamaño de letra en Ajustes la interfaz escale sin romperse.
+
+## Errores comunes en interfaces móviles
+
+- **Botones «solo ícono» sin `aria-label` ni etiqueta visible:** obligan a adivinar qué hace cada dibujo y son mudos para lectores de pantalla.
+- **Usar `hover` para mostrar información esencial:** en pantallas táctiles no existe *hover* continuo; toda acción o pista debe funcionar con toque (`click`/foco).
+- **Fijar alturas en `px` (`height: 40px`) en tarjetas con texto:** cuando el estudiante activa texto «Muy grande», el texto se corta o se encima sobre el siguiente control. Usa `min-height` en `rem`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Comprobar si una barra de botones cabe en 320 px"
+  pista="Multiplica el número de botones por 44 px y suma las separaciones entre ellos; compáralo con 320 px."
+>
+  Quieres colocar `6` botones de `44 px` con `8 px` de separación entre cada par y `16 px` de margen a cada lado (`32 px` totales). ¿Cabe en `320 px`? ¿Cuántos botones como máximo caben respetando esas medidas?
+
+<div slot="solucion">
+
+1. Ancho necesario para `6` botones: `6 × 44 + 5 × 8 + 32 = 264 + 40 + 32 = 336 px > 320 px` → **NO cabe** (desborda `16 px`).
+2. Probando `5` botones: `5 × 44 + 4 × 8 + 32 = 220 + 32 + 32 = 284 px ≤ 320 px` → **sí cabe** (máximo `5` destinos).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir tres problemas de accesibilidad en un botón móvil"
+  pista="Revisa tamaño táctil, nombre accesible para lectores de pantalla y contraste."
+>
+  Encuentras este código en una tarjeta móvil: `<div onclick="borrar()">✕</div>` con tamaño `20 × 20 px` y color gris claro `#bbbbbb` sobre fondo blanco `#ffffff`. Señala los tres problemas y propón el HTML accesible equivalente.
+
+<div slot="solucion">
+
+1. **No es un `<button>`:** no recibe foco con teclado (`Tab`) ni responde a `Enter`/`Espacio`.
+2. **Sin nombre accesible y área diminuta:** `20 × 20 px` falla el mínimo de `44 × 44 px`, y «✕» no explica qué borra.
+3. **Contraste insuficiente:** `#bbbbbb` sobre `#ffffff` queda muy por debajo del `4.5:1` / `3:1` AA.
+4. **Corrección:** `<button type="button" aria-label="Eliminar nota" class="btn-icono">✕</button>` con `min-width: 2.75rem; min-height: 2.75rem;` y color de alto contraste desde `tokens.css`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Diseñar una alternativa accesible a un gesto de deslizar"
+  pista="Recuerda que un usuario con movilidad reducida o teclado no puede deslizar una fila hacia la izquierda."
+>
+  Tu app de apuntes permite borrar una tarjeta deslizando el dedo hacia la izquierda. Explica cómo haces esa misma función accesible para teclado, lector de pantalla y usuarios que no conocen el gesto, evitando borrados accidentales.
+
+<div slot="solucion">
+
+1. Incluye un botón visible (o menú de acciones de `44 × 44 px`) dentro de la tarjeta con etiqueta clara («Eliminar apunte»).
+2. Ante una acción destructiva, pide confirmación explícita o muestra una barra temporal con botón **«Deshacer»** accesible por teclado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Auditar el escalado de texto en unidades rem"
+  pista="Piensa qué ocurre cuando el usuario sube el tamaño base de fuente de 16 px a 22 px si mezclaste px y rem."
+>
+  Un diseño usa `font-size: 1rem` en un botón pero `height: 44px; overflow: hidden;` en su contenedor. Explica qué sucede cuando el usuario elige tamaño «Muy grande» (base `22 px`) y cómo reescribir las reglas en `rem` para que nunca se corte el texto.
+
+<div slot="solucion">
+
+1. Con base `22 px`, dos líneas o una línea con relleno superan los `44 px` fijos y `overflow: hidden` recorta el texto del botón dejándolo ilegible.
+2. **Solución:** sustituir `height: 44px` por `min-height: 2.75rem; padding: 0.5rem 1rem;` y quitar `overflow: hidden`, permitiendo que el botón crezca verticalmente con el texto.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Abre PlataformaParaMi en DevTools en modo dispositivo móvil a `320 px` de ancho y cambia en **Ajustes** el tamaño de letra a **Muy grande** y luego a tema **Oscuro**.
+2. Navega por una lección y comprueba con el teclado (`Tab`, `Enter`) que todos los botones tengan foco visible y no aparezca barra de desplazamiento horizontal en `body`.
+3. **Cómo comprobar tu resultado:** `document.documentElement.scrollWidth <= window.innerWidth` debe evaluar a `true` en la consola a `320 px`.
+
+## Conexión con la siguiente lección
+
+Ya sabes construir una interfaz móvil cómoda y accesible. En la **unidad 3 (Datos locales y sin conexión)** harás que esa interfaz siga funcionando en el transporte público aunque la señal celular se caiga por completo.
+
 ## Video de apoyo
 
 <Video youtube="lHhRhPV--G0" inicio="0:00" fin="2:30"
@@ -60,6 +168,21 @@ En escritorio tienes un puntero preciso de 1 píxel y 1,280 px de ancho; en el c
 <Pregunta opciones={["Ancho de 320 px en modo claro y oscuro","Solo pantallas de 1920 px","Únicamente en modo horizontal"]} correcta={0}
           explicacion={["Probar a 320 px asegura que no haya desbordamiento ni botones encimados en teléfonos compactos.","1920 px oculta errores graves de diseño móvil.","La mayoría de la lectura móvil ocurre en vertical." ]}>
   ¿En qué ancho mínimo verifica PlataformaParaMi sus páginas con pruebas automáticas de accesibilidad?
+</Pregunta>
+
+<Pregunta opciones={["Usar height fijo en píxeles con overflow: hidden en todos los botones","Ocultar las etiquetas de texto y dejar únicamente íconos pequeños de 20 px","Usar min-height y rellenos en rem para que el control crezca con la fuente"]} correcta={2}
+          explicacion={["Una altura fija en px recorta el texto cuando el usuario agranda la tipografía.","Los íconos pequeños sin etiqueta perjudican ergonomía y accesibilidad.","Correcto: min-height en rem garantiza al menos 44 px y permite expandirse sin recortar texto." ]}>
+  ¿Qué técnica CSS asegura que los botones móviles sigan siendo legibles cuando el usuario activa texto «Muy grande»?
+</Pregunta>
+
+<Pregunta opciones={["Porque los teléfonos modernos no soportan eventos de clic en elementos div","Porque los usuarios móviles no tienen puntero continuo para hover y el teclado exige elementos semánticos","Porque CSS prohíbe usar colores oscuros en pantallas menores a 400 px"]} correcta={1}
+          explicacion={["Los eventos de clic existen, pero un div sin rol ni teclado rompe la accesibilidad.","Correcto: no depender de hover y usar <button>/<a> reales garantiza usabilidad táctil y de teclado.","CSS soporta cualquier esquema de color en todos los anchos de pantalla." ]}>
+  ¿Por qué se debe evitar ocultar información esencial detrás de `:hover` o usar `<div>` clicables en móvil?
+</Pregunta>
+
+<Pregunta opciones={["Porque los celulares prohíben barras con menos de seis íconos","Porque el cajón lateral elimina la necesidad de área táctil de 44 px","Porque más de 5 destinos rompen el ancho de 320 px o encogen los objetivos táctiles"]} correcta={2}
+          explicacion={["Tres a cinco destinos es precisamente el estándar recomendado.","Todo control interactivo, dentro o fuera de un cajón, mantiene el mínimo táctil.","Correcto: 6 o más botones de 44 px con separación exceden los 320 px disponibles." ]}>
+  ¿Por qué la barra de navegación inferior móvil se limita normalmente a entre 3 y 5 destinos principales?
 </Pregunta>
 
 ## Tarjetas de repaso

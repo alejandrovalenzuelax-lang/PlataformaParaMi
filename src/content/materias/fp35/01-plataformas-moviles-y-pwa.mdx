@@ -2,7 +2,7 @@
 titulo: "Plataformas móviles: nativo, multiplataforma y PWA"
 materia: FP35
 orden: 1
-duracion_min: 25
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -41,6 +41,120 @@ PlataformaParaMi está hecha para estudiar en celular sin conexión y con costo 
 
 <Cuidado>En iOS, las PWA tienen más restricciones en notificaciones y ejecución en segundo plano que en Android; comprueba siempre qué APIs web necesitas antes de comprometer el alcance.</Cuidado>
 
+## De dónde venimos y por qué empezar por las capacidades reales
+
+Esta unidad abre **Desarrollo de aplicaciones móviles (FP35)**. Antes de escribir código móvil, el error más caro es elegir una tecnología por moda (por ejemplo, mantener dos apps nativas en Kotlin y Swift para un equipo de una sola persona) o elegir una PWA cuando tu app depende de Bluetooth en segundo plano o sensores propietarios.
+
+**Cuándo NO usar una PWA:** cuando tu aplicación requiere ejecución continua en segundo plano (rastreo GPS con pantalla apagada), Bluetooth BLE de bajo nivel en iOS, widgets nativos avanzados o descubrimiento orgánico dentro de las tiendas oficiales. En esos casos, multiplataforma (React Native o Flutter) o nativo justifica el costo adicional.
+
+## Ejemplo 1 · Evaluar tres proyectos ficticios para elegir arquitectura móvil
+
+| Proyecto ficticio | Restricciones clave | Mejor opción | Motivo |
+|---|---|---|---|
+| **PlataformaParaMi** (estudio offline) | 1 persona, presupuesto `$0`, despliegue diario | **PWA** | Reutiliza el sitio web, funciona offline con Service Worker + IndexedDB y se actualiza en segundos. |
+| **App de entregas locales** | GPS en segundo plano, cámara QR, tiendas | **Multiplataforma (React Native / Flutter)** | Comparte ~85 % del código entre Android e iOS y accede a SDKs nativos. |
+| **Escáner 3D con LiDAR** | Latencia mínima, APIs recién salidas del SO | **Nativo (Kotlin / Swift)** | Acceso directo al hardware y rendimiento gráfico sin puentes. |
+
+## Ejemplo 2 · Manifiesto web mínimo (`manifest.webmanifest`) para instalar una PWA
+
+Para que el navegador ofrezca «Instalar en pantalla de inicio», la PWA necesita HTTPS, un Service Worker registrado y un manifiesto válido:
+
+```json
+{
+  "name": "PlataformaParaMi",
+  "short_name": "Estudio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    { "src": "/iconos/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/iconos/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
+```
+
+`display: "standalone"` oculta la barra de direcciones del navegador y abre la PWA como una app independiente; `purpose: "any maskable"` evita bordes recortados en los íconos adaptativos de Android.
+
+## Errores comunes al elegir plataforma móvil
+
+- **Creer que «responsivo» equivale a «PWA»:** un sitio adaptable sin Service Worker ni manifiesto no se instala ni abre en modo avión.
+- **Subestimar el costo de mantenimiento de dos apps nativas:** corregir un bug o cambiar una regla de negocio cuesta el doble de tiempo, pruebas y revisiones de tienda.
+- **No probar en un teléfono real de gama media:** un emulador en una laptop rápida oculta tirones de memoria, teclado en pantalla y lentitud de red 3G/4G.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir entre PWA, multiplataforma y nativo"
+  pista="Considera presupuesto, tamaño del equipo, acceso a hardware en segundo plano y necesidad de tiendas."
+>
+  Un restaurante ficticio («Fonda Ejemplo A») quiere un menú digital instalable con modo sin conexión y actualización inmediata de precios diarios, con presupuesto limitado. ¿Qué enfoque recomiendas y por qué?
+
+<div slot="solucion">
+
+1. **Enfoque recomendado:** **PWA**.
+2. **Motivos:** no necesita hardware nativo en segundo plano, funciona sin conexión con Service Worker, no paga cuotas anuales de tiendas y cualquier cambio de precio se refleja en segundos sin esperar revisión de tienda.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar por qué una PWA no muestra el botón de instalar"
+  pista="Verifica los tres requisitos técnicos: HTTPS (o localhost), manifest válido con íconos 192/512 y Service Worker activo."
+>
+  Publicaste una PWA en `http://mi-sitio-ejemplo.test` (sin HTTPS) y con un solo ícono de `64×64`. El navegador nunca ofrece instalarla. Enumera los dos problemas exactos y cómo corregirlos.
+
+<div slot="solucion">
+
+1. **Sin HTTPS:** los Service Workers y la instalación PWA exigen origen seguro (`https://` o `localhost` en desarrollo).
+2. **Íconos insuficientes:** el manifiesto debe incluir al menos íconos de `192×192` y `512×512` (además de `start_url` y `display: "standalone"`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evaluar compatibilidad entre Android e iOS antes de comprometer alcance"
+  pista="Revisa si la función depende de notificaciones push en segundo plano o acceso a Bluetooth en iOS."
+>
+  Un cliente pide una PWA que sincronice datos cada 5 minutos por Bluetooth con un termómetro mientras el iPhone está bloqueado en el bolsillo. Explica por qué debes rechazar PWA para ese requisito y qué alternativa proponer.
+
+<div slot="solucion">
+
+1. **Por qué rechazar PWA:** Web Bluetooth y la ejecución periódica en segundo plano con pantalla bloqueada no están soportadas en Safari/iOS.
+2. **Alternativa:** desarrollo **nativo** o **multiplataforma** (React Native / Flutter) usando los módulos nativos de Bluetooth en segundo plano del sistema operativo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Auditar el manifiesto y los requisitos PWA de PlataformaParaMi"
+  pista="Inspecciona en el repo local si existe manifiesto, íconos y configuración de Workbox/Service Worker."
+>
+  Revisa `astro.config.mjs` y la carpeta `public/` de este repositorio e identifica: (1) qué archivo sirve los íconos de la app, (2) qué propiedad controla el modo de pantalla `standalone` y (3) qué biblioteca genera el Service Worker.
+
+<div slot="solucion">
+
+1. Los íconos viven en `public/` y son referenciados por la configuración del manifiesto PWA.
+2. La propiedad `"display": "standalone"` abre la app sin barra de navegador.
+3. El Service Worker se genera con **Workbox** (integrado en la compilación de Astro) para precachear activos estáticos y habilitar estudio sin conexión.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Compila localmente PlataformaParaMi (`npm run build` y `npm run preview`) y ábrela en Chrome/Edge DevTools → pestaña **Application** → **Manifest** y **Service Workers**.
+2. Comprueba que aparezcan `name`, `start_url`, `display: standalone` y los íconos sin advertencias críticas.
+3. **Cómo comprobar tu resultado:** en la pestaña **Application → Manifest** no deben figurar errores rojos de íconos faltantes ni de formato JSON.
+
+## Conexión con la siguiente lección
+
+Ya elegiste la plataforma correcta. En la **unidad 2 (Interfaz móvil y navegación)** diseñarás pantallas pensadas para el pulgar, objetivos táctiles de `44 × 44 px` y accesibilidad móvil desde `320 px` de ancho.
+
 ## Video de apoyo
 
 <Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30"
@@ -69,6 +183,21 @@ PlataformaParaMi está hecha para estudiar en celular sin conexión y con costo 
 <Pregunta opciones={["Flutter","HTML puro","SQL"]} correcta={0}
           explicacion={["Flutter dibuja su propia interfaz consistente en Android e iOS usando Dart y su motor gráfico.","HTML depende del navegador.","SQL es un lenguaje de consultas de datos." ]}>
   ¿Qué framework multiplataforma utiliza el lenguaje Dart y su propio motor de renderizado?
+</Pregunta>
+
+<Pregunta opciones={["Que el sitio muestre siempre la barra de direcciones completa del navegador","Que el sitio desactive el Service Worker cuando no hay conexión a internet","Que la PWA se abra como aplicación independiente sin la interfaz del navegador"]} correcta={2}
+          explicacion={["Mostrar toda la barra de direcciones corresponde a display: 'browser'.","display solo controla la presentación visual, no desactiva el Service Worker.","Correcto: standalone brinda apariencia de app instalada en la pantalla de inicio." ]}>
+  En el archivo `manifest.webmanifest`, ¿qué efecto tiene configurar `"display": "standalone"`?
+</Pregunta>
+
+<Pregunta opciones={["Cuando quieres publicar un catálogo informativo con actualización diaria a costo cero","Cuando buscas reutilizar una app web existente para lectura sin conexión","Cuando necesitas Bluetooth de bajo nivel y rastreo GPS en segundo plano en iOS"]} correcta={2}
+          explicacion={["Para un catálogo actualizable a bajo costo, PWA es excelente.","Lectura sin conexión reutilizando web es justamente el punto fuerte de PWA.","Correcto: esas capacidades de hardware en segundo plano en iOS exigen SDK nativo o multiplataforma." ]}>
+  ¿En qué caso conviene descartar una PWA y elegir desarrollo nativo o multiplataforma?
+</Pregunta>
+
+<Pregunta opciones={["Usar únicamente tablas HTML sin JavaScript en ningún archivo","Publicar el sitio sobre HTTP sin cifrar para acelerar la descarga inicial","Servir sobre HTTPS con un manifiesto válido, íconos adecuados y un Service Worker"]} correcta={2}
+          explicacion={["Las PWA modernas requieren Service Worker escrito en JavaScript.","Los navegadores bloquean Service Workers e instalación fuera de HTTPS (salvo localhost).","Correcto: HTTPS + manifest + Service Worker son los pilares técnicos de una PWA instalable." ]}>
+  ¿Qué tres requisitos técnicos permiten que un sitio web funcione como PWA instalable?
 </Pregunta>
 
 ## Tarjetas de repaso

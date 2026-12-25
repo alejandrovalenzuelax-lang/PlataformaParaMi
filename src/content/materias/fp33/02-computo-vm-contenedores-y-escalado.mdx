@@ -2,7 +2,7 @@
 titulo: "Cómputo: máquinas virtuales, contenedores Docker y escalado"
 materia: FP33
 orden: 2
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -51,6 +51,138 @@ Observa dos detalles clave de seguridad y caché: copiar `package*.json` antes d
 
 <Cuidado>Si tu app guarda sesiones en una variable en memoria del proceso, al escalar a dos contenedores la mitad de las peticiones de un usuario perderán su sesión.</Cuidado>
 
+## Conexión con la unidad anterior y cuándo NO usar contenedores
+
+En la **unidad 1** elegiste el modelo de nube por concepto. Ahora profundizas en la pieza de cómputo: cómo empaquetar tu aplicación en un **contenedor** reproducible y cuántas réplicas levantar cuando crece la demanda.
+
+**Cuándo NO usar contenedores Docker:** para un sitio puramente estático (HTML/CSS/JS como PlataformaParaMi), empaquetar Nginx en un contenedor y administrarlo es sobreingeniería innecesaria frente a un alojamiento estático directo en CDN. Tampoco conviene cuando necesitas aislamiento estricto a nivel de kernel para ejecutar código no confiable de terceros (ahí se usan micro-VMs o sandboxes de virtualización).
+
+## Ejemplo 1 · Dimensionar réplicas en escalado horizontal con margen `N + 1`
+
+Una API sin estado en contenedor atiende de forma cómoda `120 peticiones/s` por réplica (con uso de CPU al `70 %`). Esperas un pico de `420 peticiones/s` en inscripciones:
+1. Réplicas mínimas necesarias: `⌈420 / 120⌉ = ⌈3.5⌉ = 4` réplicas.
+2. Si falla una réplica durante el pico, quedarían solo `3` (`360 req/s < 420 req/s`) y el servicio se saturaría.
+3. Aplicando redundancia **`N + 1`**, configuras `4 + 1 = 5` réplicas detrás del balanceador de carga.
+
+## Ejemplo 2 · Optimizar un `Dockerfile` con construcción multietapa (*multi-stage*)
+
+Si compilas TypeScript dentro de la misma imagen que despliegas, la imagen final arrastra compilador y dependencias de desarrollo innecesarias (más superficie de ataque y arranque más lento):
+
+```dockerfile
+# Etapa 1: compilación
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# Etapa 2: ejecución limpia
+FROM node:24-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY --from=build /app/dist ./dist
+USER node
+EXPOSE 3000
+CMD ["node", "dist/servidor.js"]
+```
+
+## Errores comunes en contenedores y escalado
+
+- **Usar la etiqueta `:latest` en producción:** hoy `:latest` apunta a una versión estable y mañana puede actualizarse con un cambio incompatible; fija siempre versión (`node:24-alpine`).
+- **Omitir `.dockerignore`:** sin `.dockerignore`, `COPY . .` mete `node_modules/`, `.git/` y archivos `.env` locales dentro de la imagen.
+- **Escalar horizontalmente sin revisar la base de datos:** levantar `20` réplicas de tu API que abren `50` conexiones cada una (`1,000` conexiones) puede tumbar una base de datos pequeña si no usas un *pool* de conexiones.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Detectar tres fallos en un Dockerfile"
+  pista="Revisa la etiqueta de la imagen base, el orden de COPY respecto a npm ci y el usuario que ejecuta el proceso."
+>
+  Revisa este `Dockerfile` y enumera tres problemas concretos:
+  `FROM node:latest`
+  `WORKDIR /app`
+  `COPY . .`
+  `RUN npm install`
+  `CMD ["node", "index.js"]`
+
+<div slot="solucion">
+
+1. **`FROM node:latest`:** etiqueta flotante no reproducible; conviene fijar versión como `node:24-alpine`.
+2. **`COPY . .` antes de instalar dependencias:** invalida la caché de capas en cada cambio de código; además `npm ci --omit=dev` es más reproducible que `npm install`.
+3. **Ejecución como `root`:** falta `USER node` para aplicar mínimo privilegio dentro del contenedor.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular réplicas y costo ficticio al escalar horizontalmente"
+  pista="Divide el pico entre la capacidad por réplica redondeando hacia arriba, suma 1 por redundancia N+1 y multiplica por la tarifa ficticia."
+>
+  Cada réplica de un servicio atiende `150 req/s` y tiene una **tarifa ficticia** de `0.03 USD/hora`. Durante un evento de `6 horas` recibirás `500 req/s`. ¿Cuántas réplicas necesitas con margen `N + 1` y cuál es el costo ficticio total de esas `6 horas`?
+
+<div slot="solucion">
+
+1. Réplicas base: `⌈500 / 150⌉ = ⌈3.33⌉ = 4` réplicas.
+2. Con redundancia `N + 1`: `4 + 1 = 5` réplicas.
+3. Costo ficticio total: `5 réplicas × 6 horas × 0.03 USD/h = 0.90 USD`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una app con estado antes de escalar horizontalmente"
+  pista="Identifica qué datos viven en memoria RAM del proceso o en el disco local del contenedor y muévelos a un almacén externo."
+>
+  Una tienda ficticia («Tienda Ejemplo A») guarda el carrito en un objeto `const carritos = {}` en memoria de Node.js y las facturas PDF en `./facturas/` dentro del contenedor. Al subir a `3` réplicas, los clientes ven su carrito vacío al recargar. Explica por qué ocurre y qué dos cambios lo resuelven.
+
+<div slot="solucion">
+
+1. **Causa:** el balanceador envía la petición 1 a la réplica A (donde se guardó el carrito) y la petición 2 a la réplica B (cuya memoria `carritos` está vacía); además `./facturas/` se pierde al reiniciar el contenedor.
+2. **Solución:** mover las sesiones/carritos a un almacén compartido (base de datos o caché en memoria externa) y guardar los PDFs en **almacenamiento de objetos** externo.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Crear un .dockerignore seguro y verificar un flujo multietapa"
+  pista="Excluye dependencias locales, historial Git, secretos y carpetas de compilación previa."
+>
+  Escribe un archivo `.dockerignore` mínimo para un proyecto Node.js + TypeScript y explica qué riesgo de seguridad previene cada línea relacionada con `.env` y `.git`.
+
+<div slot="solucion">
+
+```text
+node_modules
+dist
+.git
+.env
+.env.*
+*.log
+```
+
+- Excluir `.env` y `.env.*` evita empaquetar secretos locales dentro de las capas de la imagen.
+- Excluir `.git` evita filtrar historial de commits y reduce decenas de megabytes innecesarios.
+- Excluir `node_modules` evita mezclar binarios compilados para Windows/macOS dentro de un contenedor Linux.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada sin tarjeta ni cuenta de pago (25 minutos)
+
+1. En una carpeta local crea un archivo `servidor.mjs` de 5 líneas con `node:http` que responda `{ ok: true, pid: process.pid }` en el puerto `3000`.
+2. Escribe un `Dockerfile` con `node:24-alpine`, `USER node` y `.dockerignore` (si no tienes Docker instalado, valida la sintaxis y prueba el servidor directamente con `node servidor.mjs` en dos puertos distintos `3001` y `3002` simulando dos réplicas sin estado).
+3. **Cómo comprobar tu resultado:** al consultar ambos procesos, ambos deben devolver `ok: true` con distinto `pid` y sin compartir variables globales en RAM.
+
+## Conexión con la siguiente lección
+
+Ya tienes contenedores ligeros y réplicas sin estado listos para escalar. En la **unidad 3 (Redes en la nube)** verás cómo llegan las peticiones de tus usuarios hasta esas réplicas pasando por DNS, CDN, balanceadores de carga y subredes privadas dentro de una VPC.
+
 ## Video de apoyo
 
 <Video youtube="Gjnup-PuquQ" inicio="0:00" fin="2:30"
@@ -79,6 +211,21 @@ Observa dos detalles clave de seguridad y caché: copiar `package*.json` antes d
 <Pregunta opciones={["Correr el proceso como root siempre","Cambiar a un usuario sin privilegios como USER node","Guardar secretos en variables ENV dentro del Dockerfile"]} correcta={1}
           explicacion={["Correr como root amplía el daño si alguien compromete la app.","Limitar privilegios con un usuario no root reduce el impacto de una falla.","Las variables ENV en una imagen quedan visibles en el historial de la imagen." ]}>
   ¿Qué buena práctica de seguridad conviene incluir en un Dockerfile de Node.js?
+</Pregunta>
+
+<Pregunta opciones={["Para que el archivo final incluya el código fuente original y las herramientas de compilación","Para ejecutar la aplicación únicamente dentro de máquinas virtuales de Windows","Para descartar dependencias de desarrollo y entregar una imagen final más ligera y segura"]} correcta={2}
+          explicacion={["Justo al revés: busca dejar fuera el compilador y las dependencias de desarrollo.","Las compilaciones multietapa funcionan sobre contenedores Linux estándar.","Correcto: separar la etapa de build de la de ejecución reduce peso y superficie de ataque." ]}>
+  ¿Qué beneficio principal aporta un `Dockerfile` multietapa (*multi-stage*) en una app TypeScript?
+</Pregunta>
+
+<Pregunta opciones={["Aumentar el número de copias idénticas del contenedor detrás de un balanceador","Evitar que el archivo .env y la carpeta .git se copien por accidente dentro de la imagen","Cambiar el kernel de Linux que usa el anfitrión del contenedor"]} correcta={1}
+          explicacion={["El escalado de réplicas se configura en el orquestador, no en .dockerignore.","Correcto: .dockerignore impide filtrar secretos locales y ahorra peso al construir la imagen.","Un contenedor nunca modifica el kernel del sistema operativo anfitrión." ]}>
+  ¿Para qué resulta crítico mantener un archivo `.dockerignore` bien configurado?
+</Pregunta>
+
+<Pregunta opciones={["Porque cada contenedor copia automáticamente la memoria RAM de los demás cada segundo","Porque las sesiones en memoria solo funcionan cuando la aplicación usa Docker Compose","Porque el balanceador puede dirigir peticiones consecutivas a distintas réplicas sin compartir RAM"]} correcta={2}
+          explicacion={["Los contenedores son procesos aislados y no sincronizan su memoria RAM entre sí.","Guardar estado en RAM falla en cualquier arquitectura con múltiples réplicas.","Correcto: las réplicas deben ser sin estado (stateless) y delegar sesiones a un almacén compartido." ]}>
+  ¿Por qué falla una aplicación que guarda sesiones en memoria local al escalar a 3 réplicas detrás de un balanceador?
 </Pregunta>
 
 ## Tarjetas de repaso

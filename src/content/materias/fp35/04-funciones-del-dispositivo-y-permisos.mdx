@@ -2,7 +2,7 @@
 titulo: "Ciclo de vida móvil, funciones del dispositivo y permisos"
 materia: FP35
 orden: 4
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -50,6 +50,117 @@ Abre la app, concede o deniega permisos, envíala a segundo plano, simula presi�
 
 <Cuidado>Pedir permisos innecesarios ("ubicación en segundo plano" en una app de apuntes) genera desconfianza inmediata y suele ser motivo de rechazo en tiendas.</Cuidado>
 
+## Conexión con la unidad anterior y por qué el ciclo de vida importa tanto
+
+En la **unidad 3** aseguraste que tus datos sobrevivan sin internet. Ahora aseguras que sobrevivan al propio **sistema operativo del teléfono**, que pausa y mata procesos en segundo plano sin avisar, y gestionas permisos sensibles (cámara, ubicación, notificaciones) respetando la privacidad del usuario.
+
+**Cuándo NO pedir permisos en absoluto:** si tu aplicación puede resolver la necesidad con un selector nativo del sistema (por ejemplo `<input type="file" accept="image/*">` para elegir una foto sin pedir permiso global de galería, o escribir una ciudad en texto sin pedir GPS), evita solicitar permisos permanentes. Menos permisos significan mayor confianza y menos fricción.
+
+## Ejemplo 1 · Traza completa de un borrador que sobrevive a un cierre por memoria
+
+Un estudiante redacta una nota larga en la PWA cuando entra una llamada:
+1. **Primer plano (`visible`):** el usuario escribe en el `<textarea>`; un guardado debounced actualiza el borrador en memoria.
+2. **Entra la llamada (`visibilitychange → hidden` / `onPause` → `onStop`):** el listener guarda inmediatamente el borrador en IndexedDB y pausa animaciones o temporizadores.
+3. **Presión de memoria:** el SO mata la pestaña/proceso en segundo plano para darle RAM a la cámara o a otra app (sin ejecutar `onDestroy`).
+4. **Regreso a la app:** al reabrir, la app lee el borrador pendiente desde IndexedDB y restaura exactamente el texto donde quedó.
+
+```javascript
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    guardarBorradorLocal();
+    pausarSensoresYTemporizadores();
+  }
+});
+```
+
+## Ejemplo 2 · Flujo de permisos en contexto con degradación elegante
+
+Una app de entregas necesita conocer la dirección del cliente:
+1. Muestra primero una pantalla explicativa propia: *«Usa tu ubicación para autocompletar tu calle, o escríbela a mano»* con dos botones claros: **«Usar ubicación»** y **«Escribir dirección»**.
+2. Solo si el usuario toca «Usar ubicación», invoca el diálogo nativo del SO.
+3. Si el usuario elige **«Denegar»**, abre automáticamente el formulario manual sin mostrar mensajes agresivos ni bloquear la pantalla.
+
+## Errores comunes en ciclo de vida y permisos
+
+- **Dejar un `setInterval` o escucha de GPS activa al pasar a segundo plano:** drena la batería en pocas horas y hace que el usuario desinstale la app.
+- **No distinguir «denegado una vez» de «denegado permanentemente»:** si el usuario marcó «No volver a preguntar», el SO ya no mostrará el diálogo del sistema; la app debe ofrecer un enlace claro a Ajustes del dispositivo junto a la alternativa manual.
+- **Guardar estado crítico solo en `beforeunload`:** en navegadores móviles `beforeunload` y `unload` frecuentemente nunca se disparan al cambiar de app; usa `visibilitychange` y `pagehide`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir qué liberar y qué guardar al pasar a segundo plano"
+  pista="Persiste el progreso del usuario en almacenamiento local y detén todo recurso que consuma batería o cámara."
+>
+  Tu app móvil de fotografía de recibos pasa a segundo plano (`onStop` / `visibilitychange: hidden`). Indica qué debes hacer con: (1) el formulario a medio llenar, (2) el flujo activo de la cámara y (3) el temporizador de actualización en pantalla.
+
+<div slot="solucion">
+
+1. **Formulario a medio llenar:** guardarlo inmediatamente en IndexedDB / almacenamiento local persistente.
+2. **Flujo activo de la cámara:** cerrarlo y liberar el recurso de hardware.
+3. **Temporizador de pantalla:** pausarlo o cancelarlo hasta que la app vuelva a primer plano.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar un mal patrón de permisos al iniciar la app"
+  pista="Recuerda las tres reglas: en contexto, solo lo necesario y con alternativa si se deniega."
+>
+  Al abrir por primera vez una app de lista de compras, aparecen tres alertas seguidas pidiendo cámara, ubicación «siempre» y notificaciones; si deniegas ubicación, la app muestra «Permiso obligatorio» y se cierra. Señala los tres errores y propón el flujo correcto.
+
+<div slot="solucion">
+
+1. **Permisos innecesarios:** una lista de compras no requiere ubicación «siempre».
+2. **Solicitud fuera de contexto:** pedir todos al inicio genera rechazo inmediato; pide cámara solo al tocar «Escanear código de barras» y notificaciones solo al activar un recordatorio.
+3. **Sin degradación elegante:** si se deniega cámara, permitir escribir el producto a mano en lugar de cerrar la app.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Sustituir beforeunload por visibilitychange en una PWA móvil"
+  pista="En Android e iOS el navegador puede suspender o matar una pestaña en segundo plano sin disparar beforeunload."
+>
+  Un compañero guarda las respuestas de un examen solo dentro de `window.addEventListener("beforeunload", guardar)` y varios estudiantes en Android pierden sus respuestas al cambiar brevemente a otra app. Explica por qué ocurre y corrige el evento.
+
+<div slot="solucion">
+
+1. **Causa:** en móviles, cambiar de app suspende la pestaña y el SO puede cerrarla después por memoria sin disparar jamás `beforeunload`.
+2. **Corrección:** guardar en cada cambio importante (con *debounce*) y obligatoriamente al dispararse `visibilitychange` (cuando `document.visibilityState === "hidden"`) y `pagehide`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Simular escenarios límite en CicloVidaMovil"
+  pista="Usa el simulador interactivo de esta página para probar ubicación 'solo en uso' + segundo plano + presión de memoria."
+>
+  En `<CicloVidaMovil />` arriba, ejecuta esta secuencia: (1) concede ubicación «solo mientras se usa», (2) intenta leer ubicación en primer plano, (3) envía la app a segundo plano e intenta leer ubicación, (4) simula presión de memoria. Explica qué sucede en los pasos 2, 3 y 4 y cómo debe reaccionar tu código.
+
+<div slot="solucion">
+
+1. **Paso 2 (primer plano):** el SO autoriza la lectura de ubicación.
+2. **Paso 3 (segundo plano):** el SO bloquea la lectura automáticamente al no estar en primer plano activo; tu código debe haber pausado las lecturas al salir.
+3. **Paso 4 (presión de memoria):** el proceso se termina sin `onDestroy`; como el estado se persistió en el paso 3, al reabrir la app el usuario no pierde su avance.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa `<CicloVidaMovil />` de esta lección para recorrer las 4 transiciones principales (`activa → pausada → segundo plano → terminada`) probando cámara, ubicación y notificaciones.
+2. Crea una página local sencilla con un `<textarea>` y un listener `visibilitychange` que guarde el contenido en `localStorage`/IndexedDB al ocultar la pestaña y lo restaure al recargar.
+3. **Cómo comprobar tu resultado:** escribe un texto, cambia de pestaña, vuelve y recarga la página: el borrador debe reaparecer intacto.
+
+## Conexión con la siguiente lección
+
+Ya dominas el ciclo de vida y los permisos del dispositivo. En la **unidad 5 (Seguridad móvil OWASP)** protegerás los datos guardados y las comunicaciones de tu app frente a extracción de secretos, almacenamiento inseguro y redes Wi-Fi públicas hostiles.
+
 ## Video de apoyo
 
 <Video youtube="sFsRylCQblw" inicio="0:00" fin="2:30"
@@ -75,6 +186,21 @@ Abre la app, concede o deniega permisos, envíala a segundo plano, simula presi�
 <Pregunta opciones={["Cerrar la app con un error fatal","Degradar con gracia y ofrecer una alternativa manual","Pedir el permiso en bucle infinito"]} correcta={1}
           explicacion={["Cerrar la app castiga al usuario por cuidar su privacidad.","Ofrecer ingreso manual mantiene útil la app sin forzar permisos.","Los bucles molestos son mala práctica y el SO termina bloqueando el diálogo." ]}>
   ¿Cómo debe responder una app bien diseñada cuando el usuario deniega un permiso?
+</Pregunta>
+
+<Pregunta opciones={["Porque visibilitychange solo existe en navegadores de escritorio con mouse","Porque beforeunload borra automáticamente las tablas de IndexedDB al cambiar de app","Porque en móviles el SO puede suspender y cerrar la pestaña sin disparar jamás beforeunload"]} correcta={2}
+          explicacion={["visibilitychange está ampliamente soportado en navegadores móviles modernos.","beforeunload no borra IndexedDB; el problema es que puede no ejecutarse.","Correcto: escuchar visibilitychange (hidden) y pagehide garantiza guardar antes de que el SO cierre la pestaña." ]}>
+  ¿Por qué en una PWA móvil debes guardar borradores en `visibilitychange` y `pagehide` en lugar de confiar solo en `beforeunload`?
+</Pregunta>
+
+<Pregunta opciones={["Mantener el GPS consultando cada segundo en segundo plano para acelerar el regreso","Esperar al método onDestroy para cerrar la cámara y detener los temporizadores","Pausar sensores, cámara y temporizadores al pasar a segundo plano para ahorrar batería"]} correcta={2}
+          explicacion={["Consultar GPS en segundo plano agota la batería y suele ser bloqueado por el SO.","onDestroy puede no ejecutarse cuando el SO mata el proceso por memoria.","Correcto: liberar recursos en onPause/onStop protege la batería y evita fallos de hardware." ]}>
+  ¿Qué práctica evita drenar la batería de un teléfono cuando el usuario cambia a otra aplicación?
+</Pregunta>
+
+<Pregunta opciones={["Solicitar permiso global de galería y cámara completa al instalar la app","Pedir permiso de ubicación en segundo plano para poder seleccionar una foto","Usar el selector nativo del sistema (como input type='file') sin pedir permisos permanentes"]} correcta={2}
+          explicacion={["Pedir acceso global cuando solo se elige una foto es innecesariamente invasivo.","La ubicación en segundo plano no tiene relación alguna con elegir una imagen.","Correcto: delegar la selección al SO respeta la privacidad y evita gestionar permisos innecesarios." ]}>
+  Si tu app solo necesita que el usuario adjunte una foto de un recibo ocasionalmente, ¿qué enfoque minimiza los permisos requeridos?
 </Pregunta>
 
 ## Tarjetas de repaso

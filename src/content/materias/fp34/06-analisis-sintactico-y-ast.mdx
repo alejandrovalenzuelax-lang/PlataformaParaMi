@@ -2,7 +2,7 @@
 titulo: "Análisis sintáctico: gramáticas libres de contexto y árboles (AST)"
 materia: FP34
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -49,6 +49,138 @@ Alterna entre `3 + 4 * 2`, `(3 + 4) * 2` y el caso con error `3 + * 2` para obse
 
 <Cuidado>Las expresiones regulares no pueden reconocer paréntesis arbitrariamente anidados; para estructuras anidadas siempre se necesita una gramática libre de contexto (y un parser con pila o recursión).</Cuidado>
 
+## Conexión con la unidad anterior: de tokens de **MiniCalc** a AST
+
+En la **unidad 5** tokenizaste `let total = 3 + 4 * 2` en `9` tokens. Ahora extiendes la gramática de expresiones para aceptar sentencias `let` y variables en **MiniCalc**, y trazas cómo el parser de descenso recursivo construye el **Árbol de Sintaxis Abstracta (AST)**.
+
+```text
+sentencia → 'let' ID '=' expresion | expresion
+expresion → termino ( ('+' | '-') termino )*
+termino   → unario  ( ('*' | '/') unario  )*
+unario    → '-' unario | primario
+primario  → NUM | ID | '(' expresion ')'
+```
+
+**Cuándo NO escribir un parser de descenso recursivo con recursión izquierda:** si escribes una regla como `expresion → expresion '+' termino`, tu función `expresion()` se llamará a sí misma sin consumir ningún token y provocará desbordamiento de pila (*stack overflow*) al instante. Por eso reescribimos la repetición con bucle `while` (`termino ('+' termino)*`).
+
+## Ejemplo 1 · Traza a mano del AST de `let total = 3 + 4 * 2`
+
+Partiendo de los tokens `[LET("let"), ID("total"), SIMB("="), NUM("3"), SIMB("+"), NUM("4"), SIMB("*"), NUM("2"), FIN]`:
+1. `sentencia()` ve `LET`, consume `LET`, consume `ID("total")`, exige `=` y llama a `expresion()`.
+2. `expresion()` llama a `termino()` → `primario()` devuelve hoja `NUM(3)`.
+3. `expresion()` ve `+`, lo consume y llama otra vez a `termino()`.
+4. `termino()` lee `NUM(4)`, ve `*`, lo consume y lee `NUM(2)`, devolviendo el subárbol `Binario('*', NUM(4), NUM(2))`.
+5. `expresion()` arma `Binario('+', NUM(3), Binario('*', NUM(4), NUM(2)))`.
+6. `sentencia()` envuelve todo en `Declaracion('total', ...)` y exige `FIN`.
+
+```text
+Declaracion(nombre="total")
+ └── Binario('+')
+      ├── NUM(3)
+      └── Binario('*')
+           ├── NUM(4)
+           └── NUM(2)
+```
+
+## Ejemplo 2 · Asociatividad izquierda en `10 - 3 - 2` (caso límite crítico)
+
+En matemáticas, `10 - 3 - 2` significa `(10 - 3) - 2 = 5`, NO `10 - (3 - 2) = 9`. Observa cómo el bucle `while` de descenso recursivo garantiza **asociatividad por la izquierda**:
+1. `izq = NUM(10)`.
+2. Primera vuelta del `while`: ve `-`, lee `NUM(3)` → `izq = Binario('-', 10, 3)`.
+3. Segunda vuelta del `while`: ve `-`, lee `NUM(2)` → `izq = Binario('-', Binario('-', 10, 3), 2)`.
+Evaluando en postorden: `(10 - 3) - 2 = 7 - 2 = 5`.
+
+## Errores comunes en análisis sintáctico
+
+- **Recursión izquierda accidental:** `expresion()` llamando a `expresion()` en su primera línea congela el programa con `RangeError: Maximum call stack size exceeded`.
+- **Olvidar consumir el token `FIN` al final:** si el usuario escribe `3 + 4 5` (un número extra suelto), un parser que no verifica `tokenActual === FIN` aceptará `3 + 4` e ignorará silenciosamente el error `5`.
+- **Confundir árbol de derivación concreto (CST) con AST:** el AST descarta paréntesis y tokens decorativos porque la propia jerarquía del árbol ya codifica el agrupamiento.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Dibujar el AST de la segunda línea de MiniCalc"
+  pista="La multiplicación tiene mayor precedencia que la resta, así que '*' queda más profundo que '-'."
+>
+  Dibuja (en texto) el AST que genera nuestra gramática para `total * 2 - 5` y escribe su recorrido postorden.
+
+<div slot="solucion">
+
+```text
+Binario('-')
+ ├── Binario('*')
+ │    ├── ID("total")
+ │    └── NUM(2)
+ └── NUM(5)
+```
+
+Recorrido postorden: **`total 2 * 5 -`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Detectar por qué una gramática ambigua rompe la precedencia"
+  pista="Prueba construir dos árboles distintos para `3 + 4 * 2` usando la regla ingenua `E → E + E | E * E | NUM`."
+>
+  Demuestra que la gramática `E → E + E | E * E | NUM` es **ambigua** construyendo dos árboles sintácticos distintos para `3 + 4 * 2` que dan resultados diferentes (`11` y `14`).
+
+<div slot="solucion">
+
+1. **Árbol 1 (raíz `+`):** `3 + (4 * 2) = 11` (expande primero `E + E` y luego el derecho a `E * E`).
+2. **Árbol 2 (raíz `*`):** `(3 + 4) * 2 = 14` (expande primero `E * E` y luego el izquierdo a `E + E`).
+3. Al existir dos árboles válidos para la misma cadena, la gramática es ambigua; separar niveles (`expresion` y `termino`) elimina esa ambigüedad.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Trazar qué ocurre con un paréntesis sin cerrar"
+  pista="Sigue la regla `primario → '(' expresion ')'` sobre la entrada `(3 + 4` hasta llegar al token FIN."
+>
+  Traza paso a paso qué hace el parser de descenso recursivo con `(3 + 4` y en qué punto exacto reporta el error sintáctico.
+
+<div slot="solucion">
+
+1. `primario()` consume `'('` y llama a `expresion()`.
+2. `expresion()` construye `Binario('+', 3, 4)` y regresa a `primario()`.
+3. `primario()` exige el token `')'`, pero el token actual es `FIN` → lanza **error sintáctico: «Se esperaba ')' al final de la expresión»**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Agregar el operador potencia `^` con asociatividad derecha"
+  pista="A diferencia de `-` que usa while (izquierda), la asociatividad derecha (2 ^ 3 ^ 2 = 2 ^ 9 = 512) se logra con llamada recursiva en el lado derecho."
+>
+  En matemáticas, `2 ^ 3 ^ 2` se agrupa a la derecha como `2 ^ (3 ^ 2) = 512` (no `(2 ^ 3) ^ 2 = 64`). Escribe la regla gramatical de `potencia` entre `unario` y `primario` para lograr mayor precedencia que `*` y asociatividad derecha.
+
+<div slot="solucion">
+
+```text
+termino  → potencia ( ('*' | '/') potencia )*
+potencia → unario ( '^' potencia )?
+```
+
+Al llamarse recursivamente a la **derecha** de `'^'`, `2 ^ 3 ^ 2` construye `Binario('^', 2, Binario('^', 3, 2))` = `2 ^ 9 = 512`, sin caer en recursión izquierda.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa `<AnalizadorExpresiones />` arriba y compara tres entradas: `10 - 3 - 2`, `3 + 4 * 2` y `(3 + 4) * 2`.
+2. Toma el archivo `minicalc_lexer.mjs` de la unidad 5 y agrega las funciones `expresion()`, `termino()` y `primario()` en `minicalc_parser.mjs` devolviendo objetos `{ tipo: "binario", op, izq, der }`.
+3. **Cómo comprobar tu resultado:** al parsear `10 - 3 - 2`, la raíz debe ser `op: "-"` con `der: 2` y `izq` igual a `10 - 3` (evaluando a `5`, nunca a `9`).
+
+## Conexión con la siguiente lección
+
+Ya tienes el AST completo de **MiniCalc** (`Declaracion('total', 3 + 4 * 2)` y `total * 2 - 5`). En la **unidad 7 (Del árbol al código)** cerrarás el compilador validando que cada variable exista antes de usarse y traduciendo ese AST a instrucciones de una **máquina virtual de pila**.
+
 ## Video de apoyo
 
 <Video youtube="bxpc9Pp5pZM" inicio="0:00" fin="10:00"
@@ -74,6 +206,21 @@ Alterna entre `3 + 4 * 2`, `(3 + 4) * 2` y el caso con error `3 + * 2` para obse
 <Pregunta opciones={["Una función por cada regla de la gramática que llama recursivamente a las demás","Una tabla hash sin recursión","Un solo bucle while sin estados"]} correcta={0}
           explicacion={["Esa correspondencia directa regla ↔ función define al descenso recursivo.","Una tabla hash no construye árboles sintácticos.","Un solo bucle sin pila no puede manejar anidamiento arbitrario." ]}>
   ¿Cómo se implementa un analizador de descenso recursivo?
+</Pregunta>
+
+<Pregunta opciones={["El parser construye automáticamente un AST más compacto y rápido","El parser corrige la precedencia de todos los operadores sin tocar el código","La función se llama a sí misma sin consumir tokens y provoca desbordamiento de pila"]} correcta={2}
+          explicacion={["La recursión izquierda impide avanzar sobre los tokens.","No corrige precedencia; bloquea la ejecución por completo.","Correcto: en descenso recursivo la recursión izquierda causa recursión infinita y se reemplaza por bucles while." ]}>
+  ¿Qué ocurre si implementas directamente una regla con **recursión izquierda** (`expresion → expresion '+' termino`) en un parser de descenso recursivo?
+</Pregunta>
+
+<Pregunta opciones={["Porque los paréntesis se guardan en una tabla hash aparte fuera del árbol","Porque el lenguaje MiniCalc prohíbe usar paréntesis en expresiones aritméticas","Porque la jerarquía padre-hijo del AST ya codifica el orden de agrupación"]} correcta={2}
+          explicacion={["Los paréntesis no se almacenan en una tabla hash aparte.","MiniCalc sí soporta paréntesis para alterar precedencia.","Correcto: una vez construido el subárbol correcto, los tokens '(' y ')' dejan de ser necesarios." ]}>
+  ¿Por qué el Árbol de Sintaxis Abstracta (AST) ya no conserva los paréntesis `(` y `)` como nodos?
+</Pregunta>
+
+<Pregunta opciones={["Que el parser solo debe aceptar exactamente un número y un operador por archivo","Que siempre se devuelve 9 porque la resta se agrupa primero desde la derecha","Que el bucle while anida el nodo anterior como hijo izquierdo, evaluando (10 - 3) - 2 = 5"]} correcta={2}
+          explicacion={["El parser acepta cadenas de cualquier longitud de términos.","Agrupar desde la derecha daría 9, que es matemáticamente incorrecto para la resta.","Correcto: actualizar `izq = Binario('-', izq, der)` en cada iteración garantiza asociatividad izquierda." ]}>
+  ¿Cómo garantiza el bucle `while` de `expresion()` que `10 - 3 - 2` se evalúe como `5` y no como `9`?
 </Pregunta>
 
 ## Tarjetas de repaso
