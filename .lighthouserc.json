@@ -7,7 +7,7 @@
         "http://localhost/materias/fp27/01-ejemplo/",
         "http://localhost/noticias/"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "formFactor": "mobile",
         "onlyCategories": [
