@@ -2,7 +2,7 @@
 titulo: "APIs REST, validación con Zod, códigos HTTP y OpenAPI"
 materia: FP37
 orden: 2
-duracion_min: 20
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -49,6 +49,156 @@ Validar con Zod en la frontera de entrada garantiza que tu lógica y tu base de 
 ## Documentar con OpenAPI
 
 La especificación **OpenAPI** describe en YAML o JSON todas tus rutas, parámetros, esquemas y códigos de respuesta. Permite generar documentación navegable y clientes tipados sin desincronizarse del código.
+
+## Conexión con la unidad anterior: diseñar «API de Biblioteca Ejemplo A»
+
+En la **unidad 1** levantaste el servidor base con `requestId` y manejo de errores. Ahora defines el contrato REST y la validación en tiempo de ejecución de **«API de Biblioteca Ejemplo A»**:
+- `GET /api/libros?pagina=1&limite=20` → lista paginada (`200 OK`).
+- `POST /api/libros` → alta de libro (`201 Created` + cabecera `Location`).
+- `POST /api/prestamos` → solicita préstamo de un ejemplar (`201 Created`, o `409 Conflict` si no hay copias disponibles).
+- `DELETE /api/prestamos/:id` → cancela reserva (`204 No Content`).
+
+**Cuándo NO usar solo tipos TypeScript sin validación en tiempo de ejecución:** TypeScript desaparece al compilar a JavaScript; un cliente externo puede enviar `{ "ejemplares": "muchos", "rol": "admin" }` y saltarse cualquier `interface`. Valida siempre con **Zod** (en Node) o **Pydantic** (en FastAPI) en la entrada.
+
+## Ejemplo 1 · Esquema estricto con Zod para `POST /api/libros`
+
+```ts
+import { z } from "zod";
+
+const esquemaCrearLibro = z.strictObject({
+  isbn: z.string().regex(/^[0-9-]{10,17}$/, "ISBN inválido"),
+  titulo: z.string().trim().min(2).max(160),
+  ejemplares: z.number().int().min(1).max(100),
+});
+```
+
+Al usar `z.strictObject(...)`, si alguien inyecta un campo extra no permitido (como `{ "activo": true, "esAdmin": true }`), Zod rechaza la petición con `400 Bad Request` y un listado claro de campos inválidos antes de tocar la base de datos.
+
+## Ejemplo 2 · Formato consistente de errores de validación (`400` / `422`)
+
+En vez de devolver cadenas distintas en cada ruta, usa un contrato uniforme de error (inspirado en RFC 9457 *Problem Details*):
+
+```json
+{
+  "error": "Datos de entrada inválidos",
+  "detalles": [
+    { "campo": "ejemplares", "mensaje": "Debe ser un entero mayor o igual a 1" }
+  ],
+  "requestId": "9a1f2c3d-..."
+}
+```
+
+## Errores comunes al diseñar APIs REST
+
+- **Devolver `200 OK` con `{ "ok": false, "error": "..." }`:** rompe la semántica HTTP, confunde a cachés, balanceadores y herramientas de monitoreo que vigilan tasas de `4xx`/`5xx`.
+- **Usar `GET` para borrar o modificar (`GET /api/libros/borrar/5`):** un rastreador o precarga del navegador puede disparar `GET` sin interacción y borrar datos.
+- **No paginar colecciones (`GET /api/libros` devolviendo 100,000 filas):** degrada la latencia y la memoria; exige siempre `pagina` y `limite` con un tope máximo (`<= 50`).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir método HTTP y código de estado para cuatro operaciones"
+  pista="GET lee (200), POST crea (201), PATCH actualiza parcial (200), DELETE borra (204), choque de estado = 409."
+>
+  Para «API de Biblioteca Ejemplo A», indica el método HTTP, la ruta REST y el código de estado correcto:
+  1. Registrar un libro nuevo.
+  2. Intentar prestar un libro que tiene `0` copias disponibles.
+  3. Eliminar una reserva pendiente por ID.
+  4. Consultar un libro cuyo ID no existe.
+
+<div slot="solucion">
+
+1. `POST /api/libros` → **`201 Created`**.
+2. `POST /api/prestamos` → **`409 Conflict`**.
+3. `DELETE /api/prestamos/:id` → **`204 No Content`**.
+4. `GET /api/libros/:id` → **`404 Not Found`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir un diseño de rutas estilo RPC a REST limpio"
+  pista="Reemplaza los verbos en la URL por sustantivos en plural y métodos HTTP semánticos."
+>
+  Reescribe estas tres rutas mal diseñadas siguiendo convenciones REST:
+  1. `GET /api/obtenerTodosLosLibros`
+  2. `POST /api/borrarPrestamoPorId?id=42`
+  3. `GET /api/actualizarTituloLibro?id=7&titulo=Nuevo`
+
+<div slot="solucion">
+
+1. `GET /api/libros?pagina=1&limite=20`
+2. `DELETE /api/prestamos/42`
+3. `PATCH /api/libros/7` con cuerpo JSON `{ "titulo": "Nuevo" }`
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Validar parámetros de paginación con Zod"
+  pista="Los query params llegan como texto desde la URL; usa z.coerce.number().int() con valores por defecto y tope máximo."
+>
+  Escribe un esquema Zod para `req.query` de `GET /api/libros` que acepte `pagina` (entero `>= 1`, default `1`) y `limite` (entero entre `1` y `50`, default `20`), rechazando `?limite=999999`.
+
+<div slot="solucion">
+
+```ts
+const esquemaPaginacion = z.object({
+  pagina: z.coerce.number().int().min(1).default(1),
+  limite: z.coerce.number().int().min(1).max(50).default(20),
+});
+```
+
+Con `z.coerce.number()`, `"20"` se convierte en `20`, mientras `"999999"` falla validación con `400 Bad Request`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Definir un fragmento OpenAPI 3.1 para POST /api/libros"
+  pista="Incluye el path, método post, requestBody application/json con campos requeridos y respuestas 201 y 400."
+>
+  Escribe en YAML el bloque OpenAPI mínimo para `POST /api/libros` documentando `isbn`, `titulo`, `ejemplares` y las respuestas `201` y `400`.
+
+<div slot="solucion">
+
+```yaml
+paths:
+  /api/libros:
+    post:
+      summary: Registrar un libro nuevo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [isbn, titulo, ejemplares]
+              properties:
+                isbn: { type: string }
+                titulo: { type: string, minLength: 2 }
+                ejemplares: { type: integer, minimum: 1 }
+      responses:
+        "201": { description: Libro creado }
+        "400": { description: Datos de entrada inválidos }
+```
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Usa `<DisenoRestHttp />` arriba para validar métodos, rutas y códigos de estado de distintos escenarios REST.
+2. Agrega `POST /api/libros` con validación de campos requeridos y `GET /api/libros` con tope `limite <= 50` al servidor de la unidad 1.
+3. **Cómo comprobar tu resultado:** enviar `ejemplares: -1` debe responder `400` con el campo señalado en `detalles`, y un libro válido debe responder `201` con el recurso creado.
+
+## Conexión con la siguiente lección
+
+Ya tienes el contrato REST validado de «API de Biblioteca Ejemplo A». En la **unidad 3 (Capa de datos, migraciones y transacciones)** sustituirás los arreglos en memoria por tablas SQL versionadas y transacciones atómicas para que dos usuarios nunca presten el último ejemplar a la vez.
 
 <Video youtube="-MTSQjw5DrM" inicio="0:00" fin="2:00" titulo="RESTful APIs in 100 Seconds" canal="Fireship (inglés)" />
 <Video youtube="0oXYLzuucwE" inicio="0:00" fin="6:00" titulo="What is a RESTful API?" canal="Academind (inglés)" />
@@ -117,6 +267,54 @@ La especificación **OpenAPI** describe en YAML o JSON todas tus rutas, parámet
   ]}
 >
   ¿Qué código HTTP es el más expresivo cuando un cliente intenta registrar un correo que ya existe?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque GET está prohibido en navegadores móviles cuando hay parámetros de consulta",
+    "Porque los servidores solo aceptan cuerpos JSON dentro de peticiones GET",
+    "Porque GET debe ser seguro e idempotente; precargas o rastreadores podrían borrar datos sin intención",
+  ]}
+  correcta={2}
+  explicacion={[
+    "GET funciona perfectamente en todos los navegadores con parámetros de consulta.",
+    "Al contrario, GET no debe llevar cuerpo para modificar estado.",
+    "Correcto: usar DELETE o POST para mutaciones respeta la semántica HTTP y evita borrados accidentales.",
+  ]}
+>
+  ¿Por qué diseñar `GET /api/libros/borrar/5` es un error grave en una API REST?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Convierte automáticamente los errores de base de datos en respuestas 200 OK",
+    "Elimina la necesidad de usar HTTPS porque valida la identidad del usuario",
+    "Rechaza campos extra no declarados para prevenir asignación masiva (mass assignment)",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Nunca debe ocultarse un error con 200 OK.",
+    "La validación de esquemas no sustituye el cifrado en tránsito ni la autenticación.",
+    "Correcto: strictObject impide que un cliente cuele propiedades privilegiadas como rol o precio.",
+  ]}
+>
+  ¿Qué ventaja de seguridad ofrece `z.strictObject(...)` frente a aceptar cualquier objeto JSON en un endpoint `POST`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Imponer paginación con un límite máximo (por ejemplo, 50 registros) validado en el servidor",
+    "Devolver los 200,000 libros en una sola respuesta JSON para ahorrar peticiones HTTP",
+    "Confiar en que el frontend siempre pedirá exactamente 10 registros por página",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: acotar el tamaño de página en el servidor protege la memoria, la red y la base de datos.",
+    "Enviar 200,000 filas de golpe satura la RAM y congela tanto servidor como cliente.",
+    "Cualquier cliente puede cambiar ?limite=999999 manualmente si el servidor no lo valida.",
+  ]}
+>
+  ¿Qué práctica evita que un endpoint `GET /api/libros` colapse la memoria del servidor cuando crece el catálogo?
 </Pregunta>
 
 <Tarjetas items={[

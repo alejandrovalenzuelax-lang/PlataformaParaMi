@@ -2,7 +2,7 @@
 titulo: "Autenticación y autorización: sesiones, tokens, OAuth y roles"
 materia: FP37
 orden: 4
-duracion_min: 20
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -31,6 +31,128 @@ fuentes:
 ## Autorización real: RBAC + propiedad
 
 No basta revisar `usuario.rol === 'cliente'`. Antes de leer o modificar `/api/pedidos/:id`, tu consulta debe filtrar también por `usuarioId === sesion.usuarioId` (o rol `admin` verificado en servidor).
+
+## Conexión con la unidad anterior: sesiones y roles en «API de Biblioteca Ejemplo A»
+
+En la **unidad 3** conectaste PostgreSQL/SQLite con transacciones seguras. Ahora proteges «API de Biblioteca Ejemplo A» con **autenticación** (sesión en servidor + cookie `HttpOnly; Secure; SameSite=Lax`) y **autorización** en dos capas:
+1. **RBAC (roles):** solo `bibliotecario` puede llamar `POST /api/libros`; cualquier `lector` autenticado puede pedir préstamos.
+2. **Propiedad:** un `lector` solo puede ver o cancelar **sus propios** préstamos (`WHERE id = $1 AND usuario_id = $2`).
+
+**Cuándo NO usar JWT sin estado para sesiones web clásicas:** si tu frontend y tu API viven en el mismo dominio y necesitas cerrar sesión de inmediato al detectar un robo o desactivar una cuenta, las **cookies de sesión con estado en servidor** son más simples, más seguras frente a XSS (`HttpOnly`) y revocables al instante sin tablas extra de revocación.
+
+## Ejemplo 1 · Middleware de autenticación y rol para «API de Biblioteca Ejemplo A»
+
+```ts
+function exigirRol(...rolesPermitidos: string[]) {
+  return (req, res, next) => {
+    if (!req.sesion) return res.status(401).json({ error: "Inicia sesión primero" });
+    if (!rolesPermitidos.includes(req.sesion.rol)) {
+      return res.status(403).json({ error: "No tienes permisos para esta acción" });
+    }
+    next();
+  };
+}
+
+app.post("/api/libros", exigirRol("bibliotecario"), crearLibro);
+app.get("/api/prestamos/:id", exigirRol("lector", "bibliotecario"), verPrestamoPropio);
+```
+
+Dentro de `verPrestamoPropio`, si el rol es `"lector"`, la consulta SQL exige `WHERE id = $1 AND usuario_id = $2` con `req.sesion.usuarioId`.
+
+## Ejemplo 2 · Rotar el ID de sesión al iniciar sesión (defensa contra *session fixation*)
+
+Cuando un visitante anónimo inicia sesión con usuario y contraseña válidos (`scrypt`/`Argon2id` de FP36):
+1. Nunca reutilices un identificador de sesión anterior; genera un **nuevo token de 32 bytes** con `crypto.randomBytes(32)`.
+2. Guarda en base de datos el **hash SHA-256** del token de sesión (así, incluso si se filtra la tabla `sesiones`, nadie puede secuestrar sesiones activas).
+3. Emite la cookie con `HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=86400`.
+
+## Errores comunes en autenticación y autorización
+
+- **Guardar el JWT en `localStorage`:** cualquier script XSS inyectado puede ejecutar `localStorage.getItem("token")` y robar la cuenta; prefiere cookies `HttpOnly`.
+- **Meter secretos o contraseñas en el payload de un JWT:** el payload de un JWT solo está codificado en Base64URL, cualquiera lo lee en un segundo.
+- **Devolver mensajes distintos para «usuario no existe» vs. «contraseña incorrecta»:** permite a un atacante enumerar qué correos están registrados; responde siempre `401 Credenciales inválidas`.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Distinguir 401 y 403 en tres peticiones a la API de Biblioteca"
+  pista="Sin sesión válida = 401; con sesión válida pero sin permiso para ese rol o recurso = 403."
+>
+  Indica si «API de Biblioteca Ejemplo A» debe responder `401` o `403` en cada caso:
+  1. Un visitante sin cookie llama a `POST /api/prestamos`.
+  2. Un usuario autenticado con rol `lector` intenta llamar a `POST /api/libros`.
+  3. Un usuario con cookie expirada llama a `GET /api/prestamos`.
+
+<div slot="solucion">
+
+1. **`401 Unauthorized`** (no está autenticado).
+2. **`403 Forbidden`** (sí está autenticado, pero su rol no tiene permiso).
+3. **`401 Unauthorized`** (la sesión expiró y debe volver a autenticarse).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Evitar enumeración de cuentas en POST /api/login"
+  pista="Usa el mismo código 401 y el mismo mensaje genérico tanto si falta el correo como si la contraseña falla."
+>
+  Un login devuelve `404 Usuario no encontrado` cuando el correo no existe y `401 Contraseña incorrecta` cuando sí existe. Explica qué información filtra y cómo corregirlo.
+
+<div slot="solucion">
+
+1. **Filtración:** permite a un atacante probar una lista de correos y confirmar cuáles tienen cuenta registrada en tu plataforma (enumeración de usuarios).
+2. **Corrección:** responder en ambos casos `401 { "error": "Credenciales inválidas" }` y ejecutar una verificación de tiempo comparable para no filtrar por latencia.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Cerrar una vulnerabilidad de propiedad en GET /api/prestamos/:id"
+  pista="No consultes solo por `id = $1`; filtra también por `usuario_id = req.sesion.usuarioId` cuando no es bibliotecario."
+>
+  El lector `usuarioId = 12` está autenticado y cambia la URL de `/api/prestamos/100` a `/api/prestamos/101` (que pertenece al usuario `19`). Escribe la consulta SQL segura que bloquea ese acceso.
+
+<div slot="solucion">
+
+```ts
+const fila = req.sesion.rol === "bibliotecario"
+  ? await db.oneOrNone("SELECT * FROM prestamos WHERE id = $1", [id])
+  : await db.oneOrNone("SELECT * FROM prestamos WHERE id = $1 AND usuario_id = $2", [id, req.sesion.usuarioId]);
+if (!fila) return res.status(404).json({ error: "Préstamo no encontrado" });
+```
+
+Devolver `404` (o `403`) sin exponer existencia ajena cierra por completo el acceso no autorizado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar cierre de sesión (logout) real con revocación inmediata"
+  pista="Borra la fila de sesión en base de datos y expira la cookie en el navegador."
+>
+  Describe qué debe hacer `POST /api/logout` cuando usas sesiones en servidor con cookie `HttpOnly` y explica por qué con un JWT puro de 24 horas sin lista de revocación el token robado seguiría funcionando tras el logout.
+
+<div slot="solucion">
+
+1. **Con sesión en servidor:** `POST /api/logout` borra el hash de la sesión de la tabla `sesiones` y envía `Set-Cookie: sid=; Max-Age=0; HttpOnly; Secure; SameSite=Lax`. Aunque alguien hubiera copiado la cookie, queda muerta en el instante siguiente.
+2. **Con JWT puro de 24 h:** borrar el token del navegador no invalida la firma en el servidor; si fue robado, seguirá siendo aceptado hasta completar las 24 horas (por eso los JWT de acceso se usan con vida muy corta).
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Extiende el servidor de «API de Biblioteca Ejemplo A» con el middleware `exigirRol` y dos cuentas ficticias de prueba (`lector` y `bibliotecario`, usando `scrypt` de FP36 para el hash de contraseñas).
+2. Comprueba 3 casos: sin sesión (`401`), `lector` intentando `POST /api/libros` (`403`) y `bibliotecario` creando un libro (`201`).
+3. **Cómo comprobar tu resultado:** las tres pruebas deben devolver exactamente `401`, `403` y `201`, y la cabecera `Set-Cookie` del login debe incluir `HttpOnly` y `SameSite=Lax`.
+
+## Conexión con la siguiente lección
+
+Ya autenticaste y autorizaste tu API. En la **unidad 5 (Seguridad OWASP API Top 10)** endurecerás todos los endpoints contra exposición excesiva de campos, consumo sin límites (*rate limiting*) y SSRF.
 
 <Video youtube="Oe421EPjeBE" inicio="6:30" fin="12:00" titulo="Autenticación y sesiones en backend" canal="freeCodeCamp.org (inglés)" />
 
@@ -82,6 +204,70 @@ No basta revisar `usuario.rol === 'cliente'`. Antes de leer o modificar `/api/pe
   ]}
 >
   ¿Qué verificación impide que un usuario autenticado lea pedidos de otro usuario cambiando el `:id` en la URL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque localStorage borra todos los datos cada vez que el usuario recarga la página",
+    "Porque localStorage no soporta cadenas de texto con puntos como los JWT",
+    "Porque cualquier script XSS en la página puede leer localStorage, mientras una cookie HttpOnly es inaccesible desde JS",
+  ]}
+  correcta={2}
+  explicacion={[
+    "localStorage persiste entre recargas; el problema es de seguridad, no de persistencia.",
+    "localStorage guarda cualquier cadena de texto.",
+    "Correcto: HttpOnly impide que JavaScript lea el token de sesión incluso ante una inyección XSS.",
+  ]}
+>
+  ¿Por qué se desaconseja guardar tokens de sesión en `localStorage` frente a cookies `HttpOnly`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Guardar el token de sesión en texto plano para depurar más fácil",
+    "Reutilizar el mismo ID de sesión que tenía el visitante antes de iniciar sesión",
+    "Generar un nuevo ID de sesión aleatorio al iniciar sesión y almacenar solo su hash en la base de datos",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Si se filtra la tabla de sesiones en texto plano, todas las sesiones activas quedan secuestradas.",
+    "Reutilizar el ID previo expone al sistema a fijación de sesión (session fixation).",
+    "Correcto: rotar al hacer login y guardar solo el hash protege contra fijación y filtraciones de tabla.",
+  ]}
+>
+  ¿Qué práctica fortalece la tabla de sesiones en el servidor de una API?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Responder 404 cuando el correo no existe y 401 cuando falla la contraseña para orientar al atacante",
+    "Responder siempre 401 con un mensaje genérico ('Credenciales inválidas') para evitar enumeración de cuentas",
+    "Responder 200 OK vacío cuando la contraseña no coincide",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Distinguir ambos casos permite enumerar fácilmente qué correos tienen cuenta registrada.",
+    "Correcto: un mensaje uniforme 401 evita confirmar si un correo pertenece o no a un usuario.",
+    "Devolver 200 OK ante un login fallido rompe el contrato HTTP.",
+  ]}
+>
+  ¿Cómo debe responder `POST /api/login` cuando falla el correo o la contraseña?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque el payload de un JWT está cifrado con AES-256 y no se puede leer en el servidor",
+    "Porque el payload de un JWT estándar solo admite números enteros sin texto",
+    "Porque el payload de un JWT estándar (JWS) solo está codificado en Base64URL y cualquiera puede leerlo",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Un JWT firmado estándar (JWS) no está cifrado.",
+    "El payload es un objeto JSON que admite cualquier dato serializable.",
+    "Correcto: la firma protege integridad, no confidencialidad; jamás incluyas contraseñas ni secretos dentro.",
+  ]}
+>
+  ¿Por qué nunca debes guardar datos secretos dentro del *payload* de un JWT estándar?
 </Pregunta>
 
 <Tarjetas items={[

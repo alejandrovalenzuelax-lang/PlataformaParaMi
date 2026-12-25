@@ -2,7 +2,7 @@
 titulo: "Funciones hash, HMAC y resguardo de contraseñas"
 materia: FP36
 orden: 3
-duracion_min: 20
+duracion_min: 50
 nivel: basico
 estado: borrador
 objetivos:
@@ -31,6 +31,141 @@ Una función hash criptográfica (como **SHA-256** o **SHA-3**) toma datos de cu
 - **SHA-256 / SHA-3:** sirven para verificar integridad de archivos o compromisos de datos; son **rápidos a propósito**, por lo que **no sirven solos para contraseñas**.
 - **HMAC (Hash-based Message Authentication Code):** combina una llave secreta con el hash para verificar que un mensaje (por ejemplo, un *webhook*) proviene de quien conoce la llave y no fue alterado.
 - **Argon2id / bcrypt / scrypt:** son funciones **lentas y costosas en memoria** con **sal aleatoria única por usuario**; frenan ataques de fuerza bruta incluso si se filtra la base de datos.
+
+## Conexión con la unidad anterior y cuándo NO usar SHA-256 solo
+
+En la **unidad 2** cifraste datos de forma reversible con `AES-256-GCM`. Ahora trabajas con operaciones **irreversibles** (hashes) para tres fines distintos: verificar integridad de archivos (`SHA-256`), autenticar mensajes con llave (`HMAC-SHA256`) y resguardar contraseñas (`Argon2id`/`scrypt`).
+
+**Cuándo NO usar `SHA-256` o `MD5`:** jamás uses `MD5` ni `SHA-1` para seguridad (tienen colisiones prácticas conocidas), jamás uses `SHA-256` directo para contraseñas (es demasiado rápido en GPUs), y jamás compares dos firmas HMAC con `===` porque la comparación carácter a carácter filtra tiempo (*timing attack*).
+
+## Ejemplo 1 · Verificar un webhook con `HMAC-SHA256` y `timingSafeEqual` en Node.js
+
+```javascript
+import crypto from "node:crypto";
+
+function verificarHmac(cuerpoCrudo, firmaRecibidaHex, secreto) {
+  const esperada = crypto.createHmac("sha256", secreto).update(cuerpoCrudo).digest();
+  const recibida = Buffer.from(firmaRecibidaHex, "hex");
+  if (esperada.length !== recibida.length) return false;
+  return crypto.timingSafeEqual(esperada, recibida);
+}
+```
+
+`crypto.timingSafeEqual` tarda exactamente el mismo tiempo sin importar en qué byte difieran ambos buffers, cerrando ataques de canal lateral por tiempo.
+
+## Ejemplo 2 · Resguardar contraseñas con `scrypt` (integrado en `node:crypto`) y sal aleatoria
+
+Si no tienes una librería nativa de `Argon2id` instalada, `node:crypto` incluye `scryptSync` (lento y costoso en memoria):
+
+```javascript
+import crypto from "node:crypto";
+
+function hashearContrasena(clave) {
+  const sal = crypto.randomBytes(16).toString("hex");
+  const derivado = crypto.scryptSync(clave, sal, 64).toString("hex");
+  return `${sal}:${derivado}`;
+}
+
+function verificarContrasena(clave, guardado) {
+  const [sal, hexGuardado] = guardado.split(":");
+  const derivado = crypto.scryptSync(clave, sal, 64);
+  return crypto.timingSafeEqual(derivado, Buffer.from(hexGuardado, "hex"));
+}
+```
+
+## Errores comunes con hashes y contraseñas
+
+- **Usar la misma sal fija para todos los usuarios:** permite atacar múltiples cuentas con la misma contraseña a la vez y revela qué usuarios comparten contraseña.
+- **Concatenar `SHA-256(secreto + mensaje)` en vez de usar `HMAC`:** en hashes tipo Merkle-Damgård como SHA-256, esa construcción casera sufre ataques de extensión de longitud (*length extension*); usa siempre la primitiva estándar `HMAC`.
+- **Tratar el hash como si fuera cifrado reversible:** si un usuario olvida su contraseña, nunca puedes «enviársela»; generas un token temporal de restablecimiento con CSPRNG.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Elegir entre SHA-256, HMAC-SHA256 y Argon2id/scrypt"
+  pista="Integridad pública = SHA-256; autenticidad con secreto compartido = HMAC; contraseñas = Argon2id/scrypt."
+>
+  Elige la herramienta correcta para cada caso:
+  1. Comprobar que un archivo ISO descargado no se corrompió en la red.
+  2. Verificar que una notificación webhook proviene de tu pasarela de pagos.
+  3. Guardar las contraseñas de usuarios en la tabla `usuarios`.
+
+<div slot="solucion">
+
+1. **`SHA-256`** (huella pública de integridad).
+2. **`HMAC-SHA256`** con `timingSafeEqual` (autenticidad + integridad con llave compartida).
+3. **`Argon2id` o `scrypt`** con sal aleatoria única por usuario.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Explicar por qué falla comparar HMAC con `===`"
+  pista="Piensa qué ocurre cuando el operador === se detiene en el primer carácter distinto."
+>
+  Un servidor verifica firmas HMAC con `if (firmaRecibida === firmaEsperada)`. Explica qué vulnerabilidad teórica introduce esa comparación y qué función de `node:crypto` la reemplaza.
+
+<div slot="solucion">
+
+1. **`===` corta al primer byte diferente:** un atacante que mide diferencias diminutas de tiempo de respuesta puede ir adivinando byte a byte la firma válida (*timing attack*).
+2. **Solución:** convertir ambos a `Buffer` de igual longitud y compararlos con **`crypto.timingSafeEqual(a, b)`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comprobar el efecto de la sal aleatoria en dos cuentas iguales"
+  pista="Recuerda que cada registro guarda `sal:hash` con una sal de 16 bytes recién generada."
+>
+  Dos usuarios eligen la misma contraseña `"cafe-2026"` al registrarse. Si usas `hashearContrasena` del Ejemplo 2, ¿los valores guardados en la base de datos serán iguales o distintos? ¿Por qué?
+
+<div slot="solucion">
+
+1. Serán **completamente distintos**, porque cada llamada genera una sal criptográfica aleatoria nueva de `16 bytes` (`crypto.randomBytes(16)`).
+2. Así, aunque se filtre la tabla completa, nadie puede saber siquiera que dos usuarios tienen la misma contraseña.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Probar el efecto avalancha de SHA-256 en Node.js"
+  pista="Calcula SHA-256 de 'hola' y 'holb' y cuenta cuántos bits difieren de los 256 bits totales."
+>
+  Escribe un script corto en Node.js que calcule el `SHA-256` de `"hola"` y `"holb"` y cuente cuántos de los `256` bits cambiaron al modificar una sola letra.
+
+<div slot="solucion">
+
+```javascript
+import crypto from "node:crypto";
+
+const h1 = crypto.createHash("sha256").update("hola").digest();
+const h2 = crypto.createHash("sha256").update("holb").digest();
+let bitsDistintos = 0;
+for (let i = 0; i < h1.length; i++) {
+  let x = h1[i] ^ h2[i];
+  while (x) { bitsDistintos += x & 1; x >>= 1; }
+}
+console.log(`Cambiaron ${bitsDistintos} de 256 bits (${((bitsDistintos / 256) * 100).toFixed(1)}%)`);
+```
+
+Aproximadamente la mitad (~50 %) de los 256 bits cambia por completo.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Prueba `<HashAvalancha />` arriba cambiando un solo carácter y observa el porcentaje de bits modificados.
+2. Ejecuta en Node.js `verificarHmac` y `hashearContrasena`/`verificarContrasena` de los Ejemplos 1 y 2.
+3. **Cómo comprobar tu resultado:** `verificarHmac` debe devolver `true` con la firma exacta y `false` si cambias un carácter del cuerpo; `hashearContrasena("demo")` llamado dos veces debe producir dos cadenas distintas que pasan ambas `verificarContrasena`.
+
+## Conexión con la siguiente lección
+
+Ya dominas cifrado simétrico y hashes. Pero en ambos casos necesitabas una llave secreta compartida previamente. En la **unidad 4 (Criptografía asimétrica)** verás cómo acordar esa llave en público con Diffie-Hellman y cómo funcionan RSA y las curvas elípticas.
 
 <Video youtube="b4b8ktEV4Bg" inicio="0:00" fin="7:30" titulo="Hashing Algorithms and Security - Computerphile" canal="Computerphile (inglés)" />
 <Video youtube="8ZtInClXe1Q" inicio="0:00" fin="7:00" titulo="How NOT to Store Passwords! - Computerphile" canal="Computerphile (inglés)" />
@@ -83,6 +218,70 @@ Una función hash criptográfica (como **SHA-256** o **SHA-3**) toma datos de cu
   ]}
 >
   ¿Qué mecanismo verifica que un webhook recibido realmente fue emitido por tu proveedor de pagos y no fue alterado?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Acelera el cálculo del hash al omitir la mitad de los bloques del archivo",
+    "Permite descifrar el hash para recuperar el mensaje original cuando hace falta",
+    "Evita ataques de temporización al tardar siempre lo mismo sin importar en qué byte difieran las firmas",
+  ]}
+  correcta={2}
+  explicacion={[
+    "timingSafeEqual no modifica el cálculo del hash; compara los resultados ya calculados.",
+    "Los hashes son irreversibles; timingSafeEqual solo devuelve verdadero o falso.",
+    "Correcto: evita que un atacante deduzca bytes de la firma midiendo microsegundos de respuesta.",
+  ]}
+>
+  ¿Por qué se usa `crypto.timingSafeEqual` en lugar de `===` al verificar una firma HMAC?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Usar la primitiva estándar HMAC en lugar de concatenar manualmente secreto + mensaje dentro de SHA-256",
+    "Reemplazar SHA-256 por MD5 porque MD5 es más corto y rápido",
+    "Usar la misma sal fija para todos los usuarios para ahorrar memoria",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: SHA-256(secreto + mensaje) es vulnerable a ataques de extensión de longitud; HMAC lo evita por diseño.",
+    "MD5 está criptográficamente roto por colisiones prácticas.",
+    "Una sal fija no impide detectar contraseñas repetidas entre cuentas.",
+  ]}
+>
+  ¿Cuál es la forma segura de autenticar un mensaje con una llave secreta usando hashes?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Enviar la contraseña descifrada por correo electrónico al usuario",
+    "Calcular SHA-256 de la contraseña vieja para recuperarla en texto claro",
+    "Generar un token aleatorio temporal de un solo uso con CSPRNG para definir una contraseña nueva",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Si puedes enviar la contraseña original, significa que estaba mal guardada (no hasheada).",
+    "SHA-256 es irreversible y no permite recuperar texto original.",
+    "Correcto: los hashes de contraseñas no son reversibles; se emite un enlace de restablecimiento temporal seguro.",
+  ]}
+>
+  Cuando un usuario olvida su contraseña en un sistema bien diseñado, ¿cómo debe gestionarse la recuperación?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Que MD5 y SHA-1 tienen colisiones prácticas demostradas y no deben usarse en seguridad",
+    "Que SHA-256 ya no funciona en navegadores modernos con Web Crypto",
+    "Que Argon2id sirve únicamente para verificar integridad de archivos ISO públicos",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: existen colisiones prácticas en MD5 y SHA-1; hoy se usan SHA-256/SHA-3 para integridad y Argon2id/scrypt para contraseñas.",
+    "SHA-256 está plenamente soportado en Web Crypto (crypto.subtle.digest).",
+    "Argon2id es lento a propósito para contraseñas; para archivos públicos basta SHA-256.",
+  ]}
+>
+  ¿Qué afirmación refleja el estado actual de los algoritmos de hash criptográfico?
 </Pregunta>
 
 <Tarjetas items={[

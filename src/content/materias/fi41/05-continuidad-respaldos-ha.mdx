@@ -2,7 +2,7 @@
 titulo: "Continuidad operativa: respaldos, RPO/RTO y alta disponibilidad"
 materia: FI41
 orden: 5
-duracion_min: 20
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -29,6 +29,106 @@ Los discos fallan, las actualizaciones rompen cosas y los incidentes de ransomwa
 
 - **Alta disponibilidad (HA):** evita caídas ante fallos locales comunes (dos servidores detrás de un balanceador, doble enlace ISP, réplica síncrona). **Cuidado:** si alguien borra una tabla por error (`DROP TABLE`), la replicación en tiempo real replica también el borrado.
 - **Respaldos y recuperación ante desastres (DR):** copias históricas separadas siguiendo la **regla 3-2-1** (3 copias, 2 medios/cuentas distintas, 1 copia fuera de sitio e idealmente **inmutable**), con simulacros trimestrales de restauración real.
+
+## Conexión con la unidad anterior y cuándo NO perseguir «cinco nueves» (`99.999 %`)
+
+En las unidades 1 a 4 cubriste redes/VLANs, energía/Tiers, virtualización y observabilidad. Aquí cierras **FI41** traduciendo esos diseños en números exactos de **disponibilidad anual**, **componentes en serie vs. en paralelo** y **continuidad 3-2-1**.
+
+**Cuándo NO prometer `99.999 %` (`5.26 min/año`):** pasar de `99.9 %` a `99.999 %` exige replicación multirregión activa-activa, conmutación automática sin intervención humana y guardias 24/7, multiplicando el costo por `10×` o más. Para una app escolar o comercio local, `99.9 %` con respaldos 3-2-1 probados es infinitamente más sensato que prometer un SLA imposible de cumplir.
+
+## Ejemplo 1 · Minutos de caída permitidos al año (año común de `525,600` minutos)
+
+Un año común tiene `365 × 24 × 60 = 525,600` minutos:
+- **`99.0 %` (dos nueves):** `525,600 × 0.01 = 5,256` min/año (`87.6 horas`, ~`3.65 días`).
+- **`99.9 %` (tres nueves):** `525,600 × 0.001 = 525.6` min/año (`8 h 45.6 min`).
+- **`99.99 %` (cuatro nueves):** `525,600 × 0.0001 = 52.56` min/año (menos de 1 hora en todo el año).
+
+## Ejemplo 2 · Disponibilidad en serie vs. en paralelo (el poder matemático de la redundancia)
+
+1. **En serie (ambos deben funcionar para que el servicio opere):** un balanceador (`99.9 %`) conectado a una sola base de datos (`99.9 %`):
+   `A_serie = 0.999 × 0.999 = 0.998001` (`99.80 %` → la disponibilidad **empeora** a `1,050` min de caída/año).
+2. **En paralelo (basta que uno de los dos funcione):** dos enlaces ISP independientes de `99.0 %` cada uno (`1 % = 0.01` de fallo individual):
+   `P(ambos fallen a la vez) = 0.01 × 0.01 = 0.0001` →
+   `A_paralelo = 1 − 0.0001 = 0.9999` (**`99.99 %`**, pasando de `87.6 horas` a solo `52.56 minutos` al año).
+
+## Errores comunes en continuidad y recuperación
+
+- **Guardar los respaldos en la misma cuenta con la misma credencial que producción:** si un ataque de ransomware compromete las credenciales administrativas, cifra tanto producción como los respaldos; usa **cuentas separadas + inmutabilidad (WORM / Object Lock)**.
+- **Prometer `RTO = 15 minutos` cuando restaurar un respaldo de `500 GB` tarda `2 horas`:** el RTO real debe medirse con cronómetro en un simulacro, no escribirse por deseo en un documento.
+- **Confundir `MTBF` (tiempo medio entre fallos) con `MTTR` (tiempo medio de recuperación):** reducir el MTTR con automatización y *runbooks* suele dar mayor mejora de disponibilidad que gastar fortunas intentando que nada falle jamás.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Calcular minutos de caída al año para 99.5 % y 99.95 %"
+  pista="Multiplica 525,600 minutos por (1 - disponibilidad)."
+>
+  Sobre un año común de `525,600` minutos, calcula los minutos (y horas) de indisponibilidad tolerados para `99.5 %` y para `99.95 %`.
+
+<div slot="solucion">
+
+1. **`99.5 %`:** `525,600 × 0.005 = 2,628` min/año = **`43.8 horas`**.
+2. **`99.95 %`:** `525,600 × 0.0005 = 262.8` min/año = **`4 h 22.8 min`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular la disponibilidad combinada de una cadena serie-paralelo"
+  pista="Resuelve primero el bloque en paralelo con 1 - (1 - A1)(1 - A2) y luego multiplícalo por el componente en serie."
+>
+  Un sistema tiene `2` servidores web en paralelo (`99.0 %` cada uno) conectados a `1` sola base de datos en serie (`99.9 %`). Calcula la disponibilidad total del sistema y explica qué componente limita la mejora.
+
+<div slot="solucion">
+
+1. Bloque web en paralelo: `1 − (0.01 × 0.01) = 0.9999` (`99.99 %`).
+2. Sistema completo (web en serie con BD): `0.9999 × 0.999 = 0.9989001` (`99.89 %`, ~`578` min/año).
+3. **Cuello de botella:** la base de datos única en serie (`99.9 %`) actúa como punto único de fallo y pone techo a todo el sistema; añadir un tercer servidor web apenas cambiaría el resultado.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir estrategia de respaldo según RPO y RTO del negocio"
+  pista="RPO determina la frecuencia de copia/replicación; RTO determina qué tan rápido debe levantarse el servicio restaurado."
+>
+  Una cooperativa acuerda `RPO = 24 horas` y `RTO = 4 horas`, mientras un sistema de pagos acuerda `RPO = 5 minutos` y `RTO = 15 minutos`. Indica qué estrategia de respaldo/recuperación corresponde a cada uno sin sobregastar.
+
+<div slot="solucion">
+
+1. **Cooperativa (`RPO 24 h / RTO 4 h`):** respaldo automático diario nocturno en almacenamiento de objetos inmutable fuera de sitio (3-2-1) con prueba trimestral de restauración; económico y suficiente.
+2. **Sistema de pagos (`RPO 5 min / RTO 15 min`):** archivado continuo de WAL/logs cada pocos minutos + réplica en espera (*warm standby*) en otra zona de disponibilidad con conmutación ensayada.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Evaluar el impacto de una copia inmutable frente a ransomware"
+  pista="Explica qué protege Object Lock / WORM incluso si el atacante roba las credenciales del administrador de producción."
+>
+  Un atacante logra acceder a la cuenta administrativa de un servidor y ejecuta `rm -rf` sobre la base y los respaldos locales. Explica cómo la regla **3-2-1-1-0** (añadiendo `1` copia inmutable/fuera de línea y `0` errores en pruebas de restauración) permite recuperar el negocio.
+
+<div slot="solucion">
+
+1. La copia **inmutable (WORM / Object Lock)** en una cuenta separada impide borrar o sobreescribir el respaldo antes de su fecha de retención incluso con credenciales de administrador.
+2. Al haber verificado `0` errores en simulacros previos, el equipo aprovisiona infraestructura limpia, restaura la última copia íntegra anterior al ataque y cumple el RTO pactado sin pagar rescates.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (20 minutos)
+
+1. Crea `disponibilidad_fi41.mjs` en Node.js con dos funciones: `disponibilidadSerie(lista)` y `disponibilidadParalelo(lista)`, más la conversión a minutos de caída por año (`525,600`).
+2. Comprueba los cálculos del Ejemplo 2 (`0.998001` en serie y `0.9999` en paralelo) y del ejercicio intermedio (`0.9989001`).
+3. **Cómo comprobar tu resultado:** confirma que dos enlaces de `99.0 %` en paralelo logran exactamente `52.56` minutos de caída esperada al año (`99.99 %`).
+
+## Cierre de FI41
+
+Completaste el bloque técnico del bloque 4 (FP36 Criptografía, FP37 Backend y FI41 Centros de datos y redes). Ahora pasas a la parte final del bloque 4: ética y defensa en hacking (FI40), marco legal de la innovación en México (FO21) y métricas aplicadas (FA08).
 
 <Video youtube="sdpxddDzXfE" inicio="6:00" fin="10:00" titulo="Resiliencia y protección de datos" canal="NOVA PBS Official (inglés)" />
 
@@ -96,6 +196,54 @@ Los discos fallan, las actualizaciones rompen cosas y los incidentes de ransomwa
   ]}
 >
   ¿Cuál es la única forma confiable de saber que un plan de respaldos funcionará en una emergencia?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Más de 5,000 minutos al año (alrededor de 87 horas)",
+    "Aproximadamente 525.6 minutos al año (casi 9 horas)",
+    "Aproximadamente 52.56 minutos al año (menos de una hora en todo el año)",
+  ]}
+  correcta={2}
+  explicacion={[
+    "5,256 minutos al año corresponde a 99.0 % (dos nueves).",
+    "525.6 minutos al año corresponde a 99.9 % (tres nueves).",
+    "Correcto: 525,600 × 0.0001 = 52.56 minutos de caída tolerados en un año común.",
+  ]}
+>
+  En un año común de `525,600` minutos, ¿cuánto tiempo total de caída admite un compromiso de **`99.99 %`** («cuatro nueves»)?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Sube a 99.99 % porque tener más componentes en serie siempre mejora la disponibilidad",
+    "Baja a 99.80 % porque la disponibilidad en serie es el producto 0.999 × 0.999 = 0.998001",
+    "Se mantiene exactamente en 99.9 % sin importar cuántos componentes se encadenen",
+  ]}
+  correcta={1}
+  explicacion={[
+    "Encadenar componentes en serie introduce más puntos de fallo y reduce la disponibilidad total.",
+    "Correcto: cada nuevo componente sin redundancia en serie multiplica las probabilidades y baja el total.",
+    "Solo con redundancia en paralelo aumenta la disponibilidad; en serie siempre disminuye.",
+  ]}
+>
+  Si conectas dos componentes sin redundancia **en serie**, cada uno con `99.9 %` de disponibilidad, ¿qué ocurre con la disponibilidad total?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Guardar una copia extra en el mismo disco del servidor usando la misma cuenta admin",
+    "Reemplazar todos los respaldos por replicación síncrona en vivo",
+    "Mantener al menos una copia fuera de sitio en cuenta separada con bloqueo inmutable (WORM)",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Un atacante con credenciales admin o ransomware destruirá tanto el original como la copia local.",
+    "La replicación síncrona replica también borrados o cifrados maliciosos en milisegundos.",
+    "Correcto: una copia inmutable en cuenta separada sobrevive incluso al compromiso de credenciales de producción.",
+  ]}
+>
+  ¿Qué elemento del plan de continuidad protege de forma más efectiva tus respaldos frente a un ataque de ransomware?
 </Pregunta>
 
 <Tarjetas items={[

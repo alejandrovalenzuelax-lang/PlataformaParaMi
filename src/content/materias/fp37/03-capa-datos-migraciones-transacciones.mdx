@@ -2,7 +2,7 @@
 titulo: "Capa de datos: consultas parametrizadas, migraciones y transacciones"
 materia: FP37
 orden: 3
-duracion_min: 20
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -29,6 +29,139 @@ Una API real rara vez guarda datos en memoria: persiste en una base relacional (
 ## Evitar el problema N+1
 
 Si consultas 50 pedidos y dentro de un ciclo `for` lanzas una consulta adicional por cada pedido para traer al cliente, hiciste **51 consultas** en lugar de **1 `JOIN`**. Medir cuántas consultas dispara cada endpoint mantiene rápida tu API.
+
+## Conexión con la unidad anterior: persistencia real de «API de Biblioteca Ejemplo A»
+
+En la **unidad 2** validaste las entradas de `/api/libros` y `/api/prestamos`. Ahora conectas la API a PostgreSQL/SQLite con **migraciones versionadas**, **consultas parametrizadas** y **transacciones ACID** que impiden prestar copias inexistentes.
+
+**Cuándo NO usar un ORM pesado sin mirar el SQL que genera:** si un ORM esconde 50 consultas N+1 detrás de un bucle aparentemente inocente o genera migraciones destructivas sin revisión, termina causando caídas en producción. Sea con SQL directo o con ORM, activa el log de consultas en desarrollo y revisa cada migración antes de aplicarla.
+
+## Ejemplo 1 · Migración inicial y transacción atómica de préstamo
+
+```sql
+-- migraciones/001_inicial.sql
+CREATE TABLE libros (
+  id INTEGER PRIMARY KEY,
+  isbn TEXT UNIQUE NOT NULL,
+  titulo TEXT NOT NULL,
+  disponibles INTEGER NOT NULL CHECK (disponibles >= 0)
+);
+
+CREATE TABLE prestamos (
+  id INTEGER PRIMARY KEY,
+  libro_id INTEGER NOT NULL REFERENCES libros(id),
+  usuario_id INTEGER NOT NULL,
+  creado_en TEXT NOT NULL
+);
+```
+
+Al procesar `POST /api/prestamos` dentro de una **transacción**:
+```sql
+BEGIN;
+UPDATE libros SET disponibles = disponibles - 1 WHERE id = $1 AND disponibles >= 1;
+-- Si filas_afectadas === 0 -> ROLLBACK y responder 409 Conflict ("Sin ejemplares disponibles")
+INSERT INTO prestamos (libro_id, usuario_id, creado_en) VALUES ($1, $2, NOW());
+COMMIT;
+```
+
+Nota la doble defensa: `CHECK (disponibles >= 0)` en el esquema y `AND disponibles >= 1` en la transacción.
+
+## Ejemplo 2 · Eliminar un problema N+1 en `GET /api/prestamos`
+
+- **Mal (N+1 = 51 consultas para 50 préstamos):** primero `SELECT * FROM prestamos LIMIT 50` y luego dentro de un `for` lanzar `SELECT titulo FROM libros WHERE id = $1` 50 veces.
+- **Bien (1 sola consulta con `JOIN`):**
+```sql
+SELECT p.id, p.creado_en, l.titulo, l.isbn
+FROM prestamos p
+JOIN libros l ON l.id = p.libro_id
+WHERE p.usuario_id = $1
+ORDER BY p.creado_en DESC
+LIMIT $2 OFFSET $3;
+```
+
+## Errores comunes en la capa de datos
+
+- **Concatenar variables en SQL (`"WHERE id = " + req.params.id`):** abre inyección SQL directa; usa siempre parámetros (`$1`, `?`).
+- **Editar una migración ya aplicada en producción:** rompe la sincronización con el historial de migraciones; crea siempre una migración nueva (`002_agregar_indice.sql`).
+- **Olvidar índices en llaves foráneas (`prestamos.usuario_id`):** sin índice, consultar los préstamos de un usuario escanea toda la tabla completa (`O(n)`).
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar el orden seguro de una devolución en transacción"
+  pista="Marcar devuelto y sumar +1 a disponibles deben ocurrir juntos en una sola transacción."
+>
+  Al devolver un libro (`POST /api/prestamos/:id/devolver`), tu API debe: (1) marcar `devuelto_en = NOW()` solo si aún es `NULL` y (2) incrementar `libros.disponibles = disponibles + 1`. ¿Qué ocurre si el usuario pulsa «Devolver» dos veces rápido y no validas `AND devuelto_en IS NULL` dentro de la transacción?
+
+<div slot="solucion">
+
+1. Sin comprobar `AND devuelto_en IS NULL`, la segunda petición volvería a sumar `+1` a `disponibles`, inflando artificialmente el inventario de ejemplares.
+2. Con `UPDATE prestamos SET devuelto_en = NOW() WHERE id = $1 AND devuelto_en IS NULL`, la segunda petición afecta `0` filas, hace `ROLLBACK` y responde `409 Conflict`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Contar consultas en un endpoint con problema N+1"
+  pista="1 consulta principal + 1 consulta por cada fila devuelta (o 2 si también buscas al usuario por separado)."
+>
+  `GET /api/prestamos?limite=30` trae `30` préstamos y dentro de un `for` hace `1` consulta a `libros` y `1` consulta a `usuarios` por cada préstamo. ¿Cuántas consultas totales dispara una sola petición HTTP? ¿A cuántas baja usando `JOIN`?
+
+<div slot="solucion">
+
+1. Con N+1 doble: `1 + 30 + 30 = 61` consultas SQL por cada petición HTTP.
+2. Con dos `JOIN` (`prestamos JOIN libros JOIN usuarios`): exactamente **`1` sola consulta SQL**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir una consulta vulnerable a inyección SQL"
+  pista="Pasa el término de búsqueda como parámetro separado ($1) en lugar de interpolarlo con template literals."
+>
+  Reescribe de forma segura esta línea vulnerable:
+  `db.query(\`SELECT id, titulo FROM libros WHERE titulo LIKE '%\${req.query.q}%'\`)`
+
+<div slot="solucion">
+
+```ts
+const patron = `%${String(req.query.q ?? "").trim()}%`;
+await db.query("SELECT id, titulo, disponibles FROM libros WHERE titulo LIKE $1 LIMIT 20", [patron]);
+```
+
+El motor SQL trata `$1` estrictamente como dato, jamás como sintaxis SQL ejecutable.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar una migración sin caída (expand and contract) para renombrar una columna"
+  pista="Nunca renombres destructivamente mientras la versión vieja del código sigue leyendo la columna anterior."
+>
+  En producción, la versión v1 de la API lee `libros.titulo` y quieres pasar a `libros.nombre_obra` sin tumbar el servicio durante el despliegue. Explica en 3 pasos cómo hacerlo con migraciones incrementales.
+
+<div slot="solucion">
+
+1. **Expandir (`002`):** agregar `nombre_obra` (permitiendo nulo), copiar datos de `titulo` y hacer que v2 escriba en ambas columnas.
+2. **Migrar código:** desplegar v2 leyendo `nombre_obra` y comprobar que v1 ya no corre.
+3. **Contraer (`003`):** aplicar `NOT NULL` en `nombre_obra` y eliminar la columna vieja `titulo`.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 minutos)
+
+1. Crea `migraciones/001_biblioteca.sql` con las tablas `libros` y `prestamos` (incluyendo `CHECK (disponibles >= 0)` y un índice en `prestamos(usuario_id)`).
+2. Prueba la transacción de préstamo y la de devolución en SQLite local (o con un script Node.js) verificando que intentar prestar cuando `disponibles = 0` hace `ROLLBACK`.
+3. **Cómo comprobar tu resultado:** `disponibles` jamás puede volverse negativo y una doble devolución debe rechazar la segunda operación.
+
+## Conexión con la siguiente lección
+
+Tu API ya persiste libros y préstamos con integridad ACID. Pero todavía cualquiera puede crear libros o ver los préstamos de otra persona: en la **unidad 4 (Autenticación y autorización)** agregarás sesiones `HttpOnly` y control de roles (`lector` vs. `bibliotecario`).
 
 <Video youtube="HXV3zeQKqGY" inicio="0:00" fin="6:00" titulo="SQL y persistencia en backend" canal="freeCodeCamp.org (inglés)" />
 
@@ -80,6 +213,70 @@ Si consultas 50 pedidos y dentro de un ciclo `for` lanzas una consulta adicional
   ]}
 >
   ¿Qué garantiza envolver el descuento de inventario y la creación de un pedido en una transacción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Editar retroactivamente el archivo 001_inicial.sql ya ejecutado en producción",
+    "Desactivar las restricciones CHECK para evitar errores al insertar datos",
+    "Crear un nuevo archivo de migración incremental (002_...) versionado en Git",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Modificar migraciones ya aplicadas rompe la consistencia entre entornos y no se vuelve a ejecutar.",
+    "Las restricciones CHECK son una última línea de defensa vital para la integridad de los datos.",
+    "Correcto: las migraciones siempre avanzan hacia adelante con archivos nuevos auditables.",
+  ]}
+>
+  ¿Cómo debes agregar una columna o un índice nuevo cuando la migración `001` ya se aplicó en producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Agregar la condición `AND devuelto_en IS NULL` dentro de la transacción de devolución",
+    "Desactivar el botón en React y asumir que nadie llamará dos veces al endpoint",
+    "Permitir que `disponibles` sea mayor que el total de ejemplares comprados",
+  ]}
+  correcta={0}
+  explicacion={[
+    "Correcto: condicionar el UPDATE en la base impide procesar dos veces la misma devolución.",
+    "Dos peticiones concurrentes o una llamada directa por curl eluden cualquier bloqueo visual del frontend.",
+    "Inflar artificialmente el inventario corrompe los registros de la biblioteca.",
+  ]}
+>
+  En «API de Biblioteca Ejemplo A», ¿cómo evitas que dos clics rápidos en «Devolver» sumen `+2` ejemplares en lugar de `+1`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Porque los motores SQL prohíben usar parámetros con el operador LIKE",
+    "Porque interpolar con template literals hace la consulta más lenta en índices",
+    "Porque enviar valores como parámetros separados impide que el texto del usuario se interprete como código SQL",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Los parámetros funcionan perfectamente con LIKE pasando el patrón como dato.",
+    "El problema principal de concatenar es de seguridad crítica (SQL injection), no de velocidad.",
+    "Correcto: la parametrización separa estrictamente la estructura SQL de los datos del usuario.",
+  ]}
+>
+  ¿Por qué las consultas parametrizadas (`$1`, `?`) bloquean la inyección SQL?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    "Agregar una columna adicional a la tabla libros sin modificar la consulta",
+    "Ejecutar la consulta dentro de un bucle for para leer un libro a la vez",
+    "Crear un índice sobre prestamos(usuario_id) y reemplazar el bucle por un JOIN",
+  ]}
+  correcta={2}
+  explicacion={[
+    "Agregar columnas no resuelve escaneos completos ni consultas repetitivas.",
+    "El bucle for es precisamente lo que crea el problema N+1.",
+    "Correcto: el índice evita escaneos completos y el JOIN elimina las N consultas adicionales.",
+  ]}
+>
+  ¿Qué combinación resuelve un endpoint `GET /api/prestamos` lento por escaneo completo y consultas N+1?
 </Pregunta>
 
 <Tarjetas items={[
