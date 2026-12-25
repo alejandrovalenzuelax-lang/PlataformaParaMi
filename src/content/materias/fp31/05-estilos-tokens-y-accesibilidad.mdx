@@ -2,7 +2,7 @@
 titulo: "Estilos, sistemas de diseño y accesibilidad con Tailwind"
 materia: FP31
 orden: 5
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -31,6 +31,114 @@ Un buen sistema de diseño hornea la accesibilidad desde el inicio:
 - **Contraste AA:** mínimo `4.5:1` en texto normal en ambos temas.
 - **Teclado y regiones con scroll:** todo control interactivo es un `<button>` o `<a>` nativo con foco visible; cualquier tabla con `overflow-x-auto` lleva `tabIndex={0}` y `role="region"` con etiqueta accesible.
 - **Movimiento reducido:** animar únicamente `transform` y `opacity`, y desactivar transiciones cuando el usuario activa `prefers-reduced-motion` o el ajuste manual (`usarReducirMovimiento()`).
+
+## Por qué el uso de `rem` y tokens semánticos importa en lectura larga
+
+Cuando un estudiante aumenta el tamaño base de fuente en Ajustes (de `16 px` a `18 px` o `20 px` para leer durante horas), cualquier interfaz medida en `px` fijos se desproporciona o corta texto. Al expresar tipografía, márgenes y anchos máximos en **`rem`** y **`ch`** (por ejemplo `68ch` de ancho de lectura e interlineado `1.72`), toda la página escala armónicamente sin desbordamientos horizontales ni siquiera a `360 px` de ancho en móvil.
+
+Errores frecuentes al diseñar estilos y accesibilidad:
+
+- **Usar `<div onClick={...}>` en lugar de `<button type="button">`:** un `<div>` no entra en el orden de tabulación (`Tab`), no responde a `Enter` ni `Espacio` y los lectores de pantalla no lo anuncian como botón.
+- **Usar tokens con contraste suficiente en claro pero roto en oscuro:** un azul `#2563eb` sobre fondo blanco `#ffffff` tiene contraste `5.17:1` (pasa AA), pero sobre fondo oscuro `#111827` cae a `3.21:1` (falla AA para texto normal). Por eso cada tema define su propia variante de `--color-acento`.
+- **Omitir `type="button"` en botones dentro de `<form>`:** por defecto en HTML, un `<button>` sin `type` actúa como `submit` y recarga la página inesperadamente al pulsarlo.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Escalar de `px` a `rem` con fuente base ajustable
+
+Supón un botón con `padding: 0.75rem 1rem` y `min-height: 2.75rem`:
+
+1. Con fuente base estándar (`16 px`): altura mínima `2.75 × 16 = 44 px` (cumple área táctil WCAG) y relleno `12 px` vertical × `16 px` horizontal.
+2. Si Howard sube la letra en Ajustes a **Muy grande (`20 px`)**: la altura mínima escala automáticamente a `2.75 × 20 = 55 px`, evitando que el texto grande se pegue a los bordes del botón.
+
+### Ejemplo 2: Comprobar relación de contraste WCAG AA
+
+La fórmula WCAG de contraste entre dos luminancias relativas (`L1 ≥ L2`) es `(L1 + 0.05) / (L2 + 0.05)`:
+
+1. Texto oscuro (`L2 = 0.02`) sobre fondo claro (`L1 = 0.92`): `(0.92 + 0.05) / (0.02 + 0.05) = 0.97 / 0.07 ≈ 13.86:1` → pasa AA (`≥ 4.5:1`) y AAA (`≥ 7:1`).
+2. Gris claro (`L2 = 0.25`) sobre fondo blanco (`L1 = 1.0`): `1.05 / 0.30 = 3.5:1` → **falla AA** para texto normal (`3.5 < 4.5`), aunque alcanza el mínimo `3.0:1` para bordes o iconos grandes.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Convertir tamaños fijos a rem"
+  pista="Divide el valor en píxeles entre 16 (el tamaño base estándar del navegador)."
+>
+  Convierte a `rem` (con base `16 px`): `12 px`, `18 px`, `24 px` y `44 px`, e indica cuánto miden en píxeles si el usuario sube la base de fuente a `20 px`.
+<div slot="solucion">
+
+- `12 px = 0.75rem` → con base `20 px` mide **`15 px`**.
+- `18 px = 1.125rem` → con base `20 px` mide **`22.5 px`**.
+- `24 px = 1.5rem` → con base `20 px` mide **`30 px`**.
+- `44 px = 2.75rem` → con base `20 px` mide **`55 px`**.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular contraste WCAG AA con luminancias dadas"
+  pista="Aplica (L_claro + 0.05) / (L_oscuro + 0.05) y compara contra 4.5 (texto normal) y 3.0 (controles)."
+>
+  Un botón en modo oscuro tiene fondo de luminancia `L2 = 0.05` y texto claro de luminancia `L1 = 0.40`. ¿Cumple WCAG AA para texto normal (`4.5:1`)?
+<div slot="solucion">
+
+- Contraste: `(0.40 + 0.05) / (0.05 + 0.05) = 0.45 / 0.10 = 4.5:1`.
+- **Sí cumple** exactamente el umbral mínimo WCAG AA (`4.5:1`) para texto normal. Para tener margen cómodo conviene subir aún más `L1` (por ejemplo `≥ 0.55`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Corregir un elemento interactivo inaccesible y con estilo en línea"
+  pista="Cambia el <div> por <button type='button'>, quita style={{...}} y usa tokens semánticos."
+>
+  Corrige este fragmento de React para que funcione con teclado, respete la CSP estricta y use tokens del proyecto:
+
+  ```tsx
+  <div style={{ background: '#2563eb', color: '#fff' }} onClick={guardar}>
+    Guardar
+  </div>
+  ```
+<div slot="solucion">
+
+```tsx
+<button
+  type="button"
+  className="min-h-toque rounded bg-acento px-4 py-2 text-fondo focus-visible:outline-2"
+  onClick={guardar}
+>
+  Guardar
+</button>
+```
+
+Al usar `<button type="button">` gana soporte nativo de teclado (`Tab`, `Enter`, `Espacio`) y rol semántico; al quitar `style={{...}}` cumple la CSP y se adapta a tema claro y oscuro.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Respetar prefers-reduced-motion en animaciones"
+  pista="Si el usuario activó movimiento reducido, evita desplazamientos bruscos y usa cambios instantáneos o fundidos muy suaves."
+>
+  Un panel desplegable usa `transition: transform 300ms ease, opacity 300ms ease`. ¿Qué dos reglas debes agregar (una en CSS y otra en React si animas con GSAP) para respetar la preferencia de movimiento reducido?
+<div slot="solucion">
+
+1. **En CSS (`tokens.css`):** bajo `@media (prefers-reduced-motion: reduce)` (y la clase de ajuste manual), reducir las duraciones de transición a `0ms` o desactivar `transform`.
+2. **En React / GSAP:** consultar `const reducir = usarReducirMovimiento();` y, si `reducir === true`, saltar los tweens o aplicar el estado final inmediatamente con `gsap.set(...)` en lugar de animar.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `src/estilos/tokens.css` en este repositorio y compara los valores de `--color-fondo`, `--color-texto` y `--color-acento` entre `:root` (claro) y `[data-tema="oscuro"]`.
+2. Abre `/ajustes/` en tu navegador local, cambia el tamaño de letra a **Muy grande** y activa el **modo oscuro**.
+3. Recorre una lección con la tecla `Tab` únicamente (sin ratón) y comprueba que cada botón y enlace muestra un anillo de foco claro.
+4. **Criterio de comprobación:** ningún texto se corta a `360 px` de ancho y todos los controles de la página son alcanzables y activables solo con teclado.
 
 <Video youtube="mr15Xzb1Ook" inicio="0:00" fin="2:20" titulo="Tailwind in 100 Seconds" canal="Fireship (inglés)" />
 
@@ -82,6 +190,70 @@ Un buen sistema de diseño hornea la accesibilidad desde el inicio:
   ]}
 >
   ¿Qué combinación respeta los fundamentos de accesibilidad en componentes de interfaz?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el navegador ignora la configuración de zoom del usuario porque las unidades rem son absolutas.',
+    'Que el botón conserva siempre 44 píxeles exactos aunque el usuario elija letra Muy grande.',
+    'Que la altura y el relleno del botón escalan proporcionalmente junto con el tamaño de letra de Ajustes.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'rem es una unidad relativa al tamaño de fuente del elemento raíz, precisamente para escalar con la preferencia del usuario.',
+    'Quedarse fijo en 44 px ocurriría con unidades px, no con rem.',
+    'Correcto: con base 20 px, 2.75rem escala automáticamente a 55 px evitando textos apretados.',
+  ]}
+>
+  ¿Qué ventaja directa ofrece definir `min-height: 2.75rem` en lugar de `min-height: 44px` en los botones de la plataforma?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Pierde la accesibilidad nativa de teclado (Tab, Enter, Espacio) y los lectores de pantalla no lo anuncian como botón.',
+    'El navegador rechaza ejecutar el manejador onClick en dispositivos táctiles Android e iOS.',
+    'Tailwind elimina automáticamente todas las clases CSS aplicadas sobre elementos div interactivos.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: usar <button type="button"> entrega semántica, foco y teclado gratis sin hacks.',
+    'onClick funciona con el dedo en un div, pero excluye a usuarios de teclado y tecnologías de asistencia.',
+    'Tailwind no elimina clases de un div; el problema es de accesibilidad y semántica HTML.',
+  ]}
+>
+  ¿Cuál es el principal problema de construir un botón con `<div onClick={guardar}>Guardar</div>` en lugar de `<button type="button">`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    '3.5:1, suficiente para aprobar WCAG AA tanto en controles como en párrafos de texto normal.',
+    '4.5:1, exactamente el umbral mínimo de WCAG AA para texto normal en ese tema.',
+    '9.0:1, por encima de WCAG AAA gracias a que la luminancia oscura vale cero punto cero cinco.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'El cálculo (0.40 + 0.05) / (0.05 + 0.05) da 4.5, no 3.5; además 3.5 no aprueba AA para texto normal.',
+    'Correcto: 0.45 / 0.10 = 4.5:1, cumpliendo el mínimo AA para texto normal.',
+    '9.0:1 requeriría una luminancia clara de 0.85 sobre 0.05.',
+  ]}
+>
+  Si un texto tiene luminancia `L1 = 0.40` sobre un fondo oscuro con `L2 = 0.05`, ¿qué relación de contraste WCAG obtiene?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'No ocurre nada especial porque HTML trata por defecto todo botón sin atributo type como botón simple.',
+    'El navegador lo oculta visualmente hasta que se le agrega un atributo aria-label explícito.',
+    'Actúa por defecto como type="submit" y puede enviar o recargar el formulario de manera inesperada.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El valor por defecto de <button> dentro de un formulario es submit, no button.',
+    'Los botones sin type son visibles normalmente; el riesgo es el envío accidental del formulario.',
+    'Correcto: escribir siempre type="button" en botones de acción secundaria evita envíos involuntarios.',
+  ]}
+>
+  ¿Qué sucede si colocas un `<button onClick={limpiar}>Limpiar</button>` (sin `type`) dentro de un `<form>` HTML?
 </Pregunta>
 
 ## Tarjetas para repasar

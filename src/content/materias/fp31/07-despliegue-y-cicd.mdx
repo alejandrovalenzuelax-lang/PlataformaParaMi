@@ -2,7 +2,7 @@
 titulo: "Despliegue moderno: variables de entorno, CI/CD y hosting estático"
 materia: FP31
 orden: 7
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -28,6 +28,107 @@ Proveedores como **Cloudflare Pages**, **GitHub Pages** o **Netlify** se conecta
 
 - **Secretos de compilación o servidor** (por ejemplo, una llave de API usada por un script en GitHub Actions): viven en *GitHub Secrets* o variables privadas del proveedor y **nunca** llevan prefijo público ni se envían al navegador.
 - **Variables públicas** (`PUBLIC_*` en Astro o `VITE_*` en Vite): quedan incrustadas en el JavaScript que descarga cualquier visitante, así que solo deben contener valores públicos (como la URL base del sitio), jamás contraseñas ni llaves privadas.
+
+## Cómo un pipeline CI/CD protege `main` y errores frecuentes al desplegar
+
+Integración Continua (CI) significa comprobar automáticamente cada Pull Request antes de integrarlo; Entrega Continua (CD) significa publicar la carpeta `dist/` en el CDN en cuanto `main` avanza. Cuando un PR rompe tipos, pruebas, accesibilidad o presupuesto de JS, la CI se pone en rojo y **bloquea el error antes de que llegue a los usuarios**.
+
+Errores frecuentes al desplegar sitios estáticos y pipelines:
+
+- **Subir `.env` al repositorio por descuido:** aunque luego borres el archivo en otro commit, el secreto queda expuesto en el historial de Git para siempre y debe **rotarse de inmediato**. Por eso existen `.gitignore` y escáneres automáticos como **Gitleaks**.
+- **Usar acciones de terceros sin fijar versión ni permisos mínimos:** en GitHub Actions conviene declarar `permissions: contents: read` por defecto (mínimo privilegio) para que un flujo de prueba nunca pueda escribir código ni filtrar secretos.
+- **Olvidar encabezados de caché y seguridad en `_headers`:** servir assets con hash (`/assets/app.8f3a1.js`) con caché larga (`immutable`) acelera visitas repetidas, mientras el HTML usa revalidación para mostrar cambios nuevos enseguida.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Flujo real de un cambio en PlataformaParaMi (de rama local a producción)
+
+1. Creas una rama desde `main`, editas una lección y corres `npm run check` en local.
+2. Subes tu rama y abres un Pull Request en GitHub.
+3. **GitHub Actions** dispara automáticamente: instalación con `npm ci` (respeta `package-lock.json` exacto), `astro check`, `vitest run`, `astro build`, `presupuesto:js`, Playwright (E2E + CSP + `axe-core`) y Lighthouse.
+4. Solo cuando las comprobaciones pasan y hay revisión, se integra a `main` y **Cloudflare Pages** compila `dist/` y lo distribuye en su CDN global con HTTPS y `public/_headers`.
+
+### Ejemplo 2: Clasificar cuatro variables antes de desplegar
+
+| Variable | ¿Dónde se usa? | ¿Puede llevar prefijo `PUBLIC_`? | Motivo |
+|---|---|---|---|
+| `PUBLIC_SITIO_URL` | Frontend (enlaces canónicos) | **Sí** | Es una URL pública visible en la barra del navegador |
+| `GEMINI_API_KEY` | Script en GitHub Actions | **No** (solo *GitHub Secret*) | Es una credencial privada; en el cliente cualquiera la robaría |
+| `DATABASE_URL` | Backend / servidor | **No** | Contiene credenciales de acceso a la base de datos |
+| `PUBLIC_VERSION_APP` | Pie de página | **Sí** | Dato informativo no sensible |
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Clasificar secretos frente a variables públicas"
+  pista="Pregúntate: si cualquiera abre DevTools y lee este valor, ¿puede causar daño o generar cobros?"
+>
+  Indica si cada valor puede ir en una variable `PUBLIC_*` o debe guardarse como secreto privado del servidor/CI:
+  a) Llave privada de Stripe (`sk_live_...`).
+  b) Nombre público del proyecto (`"PlataformaParaMi"`).
+  c) Token personal de GitHub con permiso de escritura.
+  d) URL pública del repositorio.
+<div slot="solucion">
+
+- a) **Secreto privado** (nunca en el cliente).
+- b) **Pública** (`PUBLIC_*`).
+- c) **Secreto privado** (nunca en el cliente ni en Git).
+- d) **Pública** (`PUBLIC_*`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="¿Por qué npm ci en lugar de npm install dentro de GitHub Actions?"
+  pista="Piensa en reproducibilidad exacta y velocidad cuando ya existe package-lock.json."
+>
+  Explica dos razones por las que el flujo de CI de PlataformaParaMi usa `npm ci` en vez de `npm install`.
+<div slot="solucion">
+
+1. **Reproducibilidad exacta:** `npm ci` instala las versiones exactas fijadas en `package-lock.json` y falla si `package.json` y `package-lock.json` están desincronizados, en lugar de actualizar dependencias silenciosamente.
+2. **Entorno limpio y más rápido:** borra cualquier `node_modules` previo antes de instalar y omite la resolución de árbol de versiones, reduciendo sorpresas entre máquinas.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Respuesta correcta ante un secreto subido por accidente"
+  pista="Borrar el archivo en un segundo commit NO elimina el primer commit del historial de Git."
+>
+  Alguien sube por error una llave de API en un commit y hace `git push` a un repositorio público, luego la borra en el siguiente commit. ¿Ya quedó segura la llave? ¿Qué dos pasos son obligatorios?
+<div slot="solucion">
+
+- **No quedó segura:** cualquiera puede leer la llave en el historial anterior (`git log -p`) y bots automáticos escanean repositorios públicos en segundos.
+- **Pasos obligatorios:**
+  1. **Revocar y rotar la llave de inmediato** en el proveedor (asumirla comprometida).
+  2. Verificar que `.env` esté en `.gitignore`, mover la nueva llave a *GitHub Secrets* y limpiar el historial si aplica.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Diseñar estrategia de caché para HTML frente a activos con hash"
+  pista="Los archivos JS/CSS generados por Astro llevan un hash de contenido en el nombre (ej. app.a1b2c3.js)."
+>
+  ¿Por qué en un CDN conviene configurar `Cache-Control: public, max-age=31536000, immutable` para `/_astro/*`, pero **no** para `/index.html`?
+<div slot="solucion">
+
+- Cada archivo dentro de `/_astro/` incluye un **hash de su contenido** en el nombre: si cambias una línea de CSS o JS, el nombre del archivo cambia automáticamente, así que el navegador puede cachear la versión anterior durante un año (`31 536 000 s`) sin riesgo de mostrar código viejo.
+- En cambio `/index.html` mantiene siempre la **misma URL**: si lo cachearas un año con `immutable`, los usuarios no verían nuevos despliegues ni los nombres con hash actualizados durante meses.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre `public/_headers` y `.github/workflows/ci.yml` en este repositorio.
+2. En `public/_headers`, identifica al menos 4 encabezados de seguridad aplicados a `/*` y observa la regla especial de CSP para `/vista-previa.html`.
+3. En `.github/workflows/ci.yml`, identifica el orden exacto de pasos (`npm ci`, `tipos`, `test`, `build`, `presupuesto:js`, Playwright) y verifica qué bloque `permissions:` utiliza el flujo.
+4. **Criterio de comprobación:** puedes explicar por qué `ci.yml` usa `npm ci` y nombrar al menos 4 encabezados de seguridad reales de `public/_headers`.
 
 <Video youtube="R8_veQiYBjI" inicio="0:00" fin="14:00" titulo="GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker" canal="TechWorld with Nana (inglés)" />
 
@@ -79,6 +180,70 @@ Proveedores como **Cloudflare Pages**, **GitHub Pages** o **Netlify** se conecta
   ]}
 >
   ¿Qué aporta conectar GitHub Actions antes del despliegue a producción?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Instala las versiones exactas de package-lock.json de forma reproducible y falla si el lockfile está desincronizado.',
+    'Actualiza todas las dependencias del proyecto a la última versión mayor disponible en internet en cada despliegue.',
+    'Compila directamente los archivos Astro sin necesidad de descargar las librerías listadas en package.json.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: npm ci garantiza compilaciones deterministas y evita sorpresas por actualizaciones silenciosas.',
+    'Al contrario: npm ci nunca modifica package-lock.json ni actualiza versiones por su cuenta.',
+    'npm ci sí descarga todas las dependencias declaradas en el lockfile.',
+  ]}
+>
+  ¿Por qué los pipelines de CI prefieren `npm ci` en lugar de `npm install`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Queda totalmente protegida en cuanto haces un segundo commit que borra la línea del archivo.',
+    'Basta con renombrar el archivo .env a .env.bak para que Git oculte su contenido previo.',
+    'Debe considerarse comprometida y revocarse/rotarse de inmediato porque sigue visible en el historial de Git.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El commit original permanece en el historial público y puede leerse en segundos.',
+    'Renombrar no borra los commits anteriores donde ya se expuso el valor.',
+    'Correcto: la única medida segura ante una exposición pública es revocar y generar una llave nueva.',
+  ]}
+>
+  Si subes accidentalmente una llave secreta de API a un repositorio público y la borras en el siguiente commit, ¿qué debes hacer?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Porque los navegadores modernos prohíben cachear archivos con extensión .js más de cinco minutos.',
+    'Porque /_astro/* usa nombres con hash de contenido que cambian en cada edición, mientras /index.html conserva siempre la misma URL.',
+    'Porque Cloudflare Pages solo permite configurar encabezados HTTP sobre archivos de texto plano sin hash.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Los navegadores soportan perfectamente cachés de un año con immutable en archivos JS/CSS con hash.',
+    'Correcto: el hash de contenido invalida la caché automáticamente cuando hay cambios; el HTML necesita revalidarse para apuntar a los nuevos hashes.',
+    'Cloudflare Pages aplica reglas de _headers sobre cualquier ruta y tipo de archivo.',
+  ]}
+>
+  ¿Por qué es seguro aplicar `max-age=31536000, immutable` a los archivos de `/_astro/*` pero peligroso aplicarlo a `/index.html`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Otorgar permisos completos de escritura en todo el repositorio para que cualquier acción de terceros pueda hacer commits.',
+    'Desactivar el escaneo de Gitleaks y las pruebas de accesibilidad para que el pipeline termine en menos de un minuto.',
+    'Declarar permisos mínimos (como contents: read) en el workflow para reducir el impacto si falla o se compromete un paso.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Dar permisos amplios innecesarios amplía el riesgo ante compromisos en la cadena de suministro.',
+    'Desactivar controles de seguridad y calidad deja pasar errores reales a producción.',
+    'Correcto: aplicar mínimo privilegio en GitHub Actions limita estrictamente qué puede tocar cada job.',
+  ]}
+>
+  ¿Qué buena práctica de seguridad debe aplicarse en la configuración de `permissions:` de un flujo de GitHub Actions que solo corre pruebas?
 </Pregunta>
 
 ## Tarjetas para repasar

@@ -2,7 +2,7 @@
 titulo: "Calidad en frontend: TypeScript, pruebas y rendimiento"
 materia: FP31
 orden: 6
-duracion_min: 30
+duracion_min: 55
 nivel: intermedio
 estado: borrador
 objetivos:
@@ -31,6 +31,122 @@ En cada interactivo de PlataformaParaMi:
 ## Carga diferida y presupuesto de JavaScript
 
 Una librería pesada como Three.js (~180 KB gzip) nunca debe entrar en el paquete global de todo el sitio. Cargándola únicamente mediante `import()` dinámico dentro de la página o isla que realmente la usa —y midiendo cada lección con `npm run presupuesto:js`— el resto del sitio se mantiene ligero (~31 KB gzip).
+
+## Pirámide de pruebas en frontend y errores comunes
+
+Probarlo todo solo con Playwright es lento y frágil; probar solo funciones puras sin navegador deja escapar errores de accesibilidad, CSP o diseño roto. Combinar **TypeScript estricto** (segundos) + **Vitest** sobre `logica.ts` (milisegundos) + **Playwright + axe-core** (flujos críticos y auditoría real) ofrece retroalimentación rápida y confianza alta.
+
+Errores frecuentes en calidad y rendimiento frontend:
+
+- **Usar `any` para «callar» un error de TypeScript:** en vez de usar `unknown` y acotar el tipo (*type narrowing*), `any` apaga al compilador en toda la cadena donde viaja ese dato.
+- **Importar librerías enteras cuando solo necesitas una función:** un `import * as lib` mal empaquetado impide el *tree-shaking* y engorda el bundle innecesariamente.
+- **Probar detalles internos de implementación en vez del comportamiento:** si tu prueba falla cada vez que renombras una clase CSS, la prueba frena refactorizaciones en lugar de proteger al usuario.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: Reemplazar `any` por `unknown` con *type narrowing*
+
+```ts
+// ❌ Apaga la verificación de tipos
+function leerMensajeMalo(datos: any): string {
+  return datos.mensaje.toUpperCase();
+}
+
+// ✅ Seguro en compilación y ejecución
+function leerMensajeSeguro(datos: unknown): string {
+  if (typeof datos === 'object' && datos !== null && 'mensaje' in datos && typeof datos.mensaje === 'string') {
+    return datos.mensaje.toUpperCase();
+  }
+  return 'Sin mensaje';
+}
+```
+
+### Ejemplo 2: Impacto real del *code splitting* con `import()` dinámico
+
+Supón un sitio con `100` páginas de lección y `1` página con visor 3D (`180 KB` gzip):
+
+1. **Sin `import()` dinámico (importado en el layout global):** las `100` lecciones descargan `31.6 + 180 = 211.6 KB` gzip → **falla el presupuesto de `150 KB` en el 100 % del sitio**.
+2. **Con `import('three')` dinámico solo en la isla 3D:** `99` lecciones pesan `31.6 KB` gzip y únicamente la lección 3D descarga Three.js cuando el usuario llega al visor.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Escribir una prueba unitaria en Vitest para una función pura"
+  pista="Usa describe(), it() y expect(...).toBe(...) sobre una función exportada de logica.ts."
+>
+  Tienes en `logica.ts` la función `export function porcentaje(completadas: number, total: number): number` que devuelve `0` si `total <= 0`, y `Math.round((completadas / total) * 100)` en caso contrario. Escribe dos casos de prueba en Vitest (caso normal `3/4` y caso límite `0/0`).
+<div slot="solucion">
+
+```ts
+import { describe, expect, it } from 'vitest';
+import { porcentaje } from './logica';
+
+describe('porcentaje', () => {
+  it('calcula el porcentaje redondeado', () => {
+    expect(porcentaje(3, 4)).toBe(75);
+  });
+
+  it('devuelve 0 cuando el total es 0', () => {
+    expect(porcentaje(0, 0)).toBe(0);
+  });
+});
+```
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Elegir entre astro check, Vitest y Playwright"
+  pista="Tipos = astro check; lógica pura = Vitest; navegador, CSP y axe-core = Playwright."
+>
+  ¿Qué herramienta de `npm run check` atraparía cada uno de estos 3 fallos?
+  a) Una prop `titulo` requerida se renombró a `etiqueta` y olvidaste actualizar una página `.astro`.
+  b) Un componente agregó `style={{ color: 'red' }}` rompiendo la política CSP.
+  c) La fórmula de interés compuesto en `logica.ts` devolvió `NaN` cuando la tasa es `0`.
+<div slot="solucion">
+
+- a) **`astro check`** (error de tipos en compilación).
+- b) **Playwright (`csp.spec.ts`)** (detecta violaciones de CSP en navegador real).
+- c) **Vitest (`logica.test.ts`)** (prueba unitaria rápida sobre la función pura).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Calcular el ahorro por tree-shaking e importación diferida"
+  pista="Compara el tráfico total de 1000 visitas a una lección normal con y sin la librería de 180 KB en el bundle global."
+>
+  Si `1000` lectores abren una lección normal sin 3D (`31.6 KB` gzip), ¿cuántos megabytes totales de JavaScript ahorras en la red al aislar `Three.js` (`180 KB` gzip) con `import()` dinámico?
+<div slot="solucion">
+
+- Ahorro por visita: `180 KB` gzip.
+- Ahorro en `1000` visitas: `1000 × 180 KB = 180 000 KB ≈ 175.8 MiB` de JavaScript que los teléfonos nunca descargan ni analizan.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Evitar pruebas frágiles en Playwright usando selectores accesibles"
+  pista="getByRole('button', { name: '...' }) valida al mismo tiempo la accesibilidad y el flujo del usuario."
+>
+  Compara `page.locator('div > div:nth-child(3) > button.btn-azul')` frente a `page.getByRole('button', { name: 'Guardar apunte' })`. ¿Por qué la segunda opción mejora tanto el mantenimiento como la accesibilidad?
+<div slot="solucion">
+
+- El selector CSS posicional se rompe en cuanto cambias un contenedor o renombras una clase visual, aunque el botón siga funcionando perfecto.
+- `getByRole('button', { name: 'Guardar apunte' })` consulta el árbol de accesibilidad igual que un lector de pantalla: solo pasa si realmente es un `<button>` con nombre accesible claro y resiste refactorizaciones visuales.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Ejecuta `npm run tipos` y `npm test` en tu copia local de PlataformaParaMi y observa el tiempo total de ejecución de las más de 230 pruebas unitarias en Vitest.
+2. Abre `src/lib/presupuesto-js.test.ts` y un archivo `logica.test.ts` de cualquier interactivo para ver cómo están estructurados.
+3. **Criterio de comprobación:** `astro check` reporta `0 errors` y Vitest ejecuta toda la suite en verde en pocos segundos.
 
 <Video youtube="r9HdJ8P6GQI" inicio="0:00" fin="14:00" titulo="JavaScript Testing Introduction Tutorial - Unit Tests, Integration Tests & e2e Tests" canal="Academind (inglés)" />
 
@@ -82,6 +198,70 @@ Una librería pesada como Three.js (~180 KB gzip) nunca debe entrar en el paquet
   ]}
 >
   ¿Qué verifica el comando `astro check` en un proyecto Astro + TypeScript?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'unknown obliga a comprobar el tipo antes de usar propiedades; any desactiva el chequeo y deja pasar fallos.',
+    'any ocupa el doble de memoria RAM en el navegador que unknown al ejecutarse en JavaScript.',
+    'unknown solo se permite dentro de archivos de prueba Vitest y nunca en código de producción.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: unknown fuerza type narrowing seguro antes de acceder a métodos o propiedades.',
+    'Ambos tipos se borran al compilar a JavaScript; la diferencia es la seguridad estática en compilación.',
+    'unknown es el tipo recomendado en producción para cualquier entrada externa aún no validada.',
+  ]}
+>
+  ¿Por qué TypeScript recomienda usar `unknown` en lugar de `any` al recibir datos externos?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Selectores CSS largos por posición como div > ul > li:nth-child(4) para asegurar la estructura exacta del DOM.',
+    'Consultas basadas en roles y nombres accesibles como getByRole("button", { name: "Enviar" }).',
+    'Coordenadas fijas en píxeles (x: 320, y: 450) para simular exactamente el dedo en un solo monitor.',
+  ]}
+  correcta={1}
+  explicacion={[
+    'Los selectores posicionales se rompen con cualquier ajuste de maquetación.',
+    'Correcto: getByRole resiste cambios visuales y valida además que el control sea accesible.',
+    'Las coordenadas fijas fallan en cuanto cambia el tamaño de pantalla o la fuente del usuario.',
+  ]}
+>
+  ¿Qué tipo de selector hace más robustas y útiles las pruebas E2E en Playwright?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Comprimir imágenes PNG a formato JPEG automáticamente durante la ejecución de Vitest.',
+    'Medir únicamente el peso de los archivos Markdown antes de convertirlos a HTML.',
+    'Eliminar exportaciones no utilizadas durante el empaquetado para reducir el peso final del JavaScript.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El tree-shaking actúa sobre módulos ES (import/export) en el bundler, no sobre imágenes.',
+    'No mide Markdown; optimiza el grafo de módulos JavaScript.',
+    'Correcto: el bundler descarta código muerto que nunca se importa, manteniendo liviano el bundle.',
+  ]}
+>
+  ¿Qué hace el ***tree-shaking*** durante el empaquetado de una aplicación frontend moderna?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Playwright con su verificación de CSP y @axe-core/playwright en navegador real.',
+    'Únicamente Vitest ejecutando pruebas de funciones matemáticas puras sin navegador.',
+    'El formateador de código al ordenar las importaciones alfabéticamente en el editor.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: solo un navegador real aplicando los encabezados CSP y evaluando el DOM detecta violaciones de CSP y contraste.',
+    'Vitest en Node no evalúa encabezados HTTP CSP ni el renderizado real de estilos.',
+    'Un formateador solo ajusta estilo de texto, no valida seguridad ni accesibilidad.',
+  ]}
+>
+  ¿Qué capa de pruebas detecta si un componente rompió la `Content-Security-Policy` o dejó un botón sin contraste suficiente?
 </Pregunta>
 
 ## Tarjetas para repasar

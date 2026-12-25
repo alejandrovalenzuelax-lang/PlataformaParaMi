@@ -2,7 +2,7 @@
 titulo: "Por qué usar un framework web: componentes, estado y renderizado"
 materia: FP31
 orden: 1
-duracion_min: 30
+duracion_min: 55
 nivel: basico
 estado: borrador
 objetivos:
@@ -29,6 +29,97 @@ Un framework de componentes invierte el modelo: en lugar de dar instrucciones im
 1. **CSR (Cliente):** el servidor manda un HTML casi vacío y JavaScript dibuja toda la pantalla en el navegador.
 2. **SSR (Servidor):** el servidor genera HTML listo en cada petición HTTP.
 3. **SSG (Estático):** el HTML se pregenera en tiempo de compilación (*build*), ideal para sitios educativos como **PlataformaParaMi**.
+
+## Por qué fallan las interfaces imperativas al crecer y errores comunes
+
+Cuando diez widgets distintos leen y modifican el mismo contador o lista de tareas mediante `querySelector`, cualquier camino nuevo (un atajo de teclado, un botón «Limpiar todo», una respuesta tardía de red) puede olvidar actualizar uno de los nodos HTML. El modelo `UI = f(estado)` garantiza una **única fuente de verdad**: si actualizas el estado, toda la interfaz derivada permanece coherente.
+
+Errores frecuentes al empezar con frameworks web:
+
+- **Duplicar estado derivado en otro `useState`:** guardar `items` y aparte `totalItems` en estado obliga a mantener ambos sincronizados a mano; basta calcular `items.length` en el renderizado.
+- **Elegir CSR puro para contenido editorial o documentación:** descargar cientos de kilobytes de JS antes de pintar el primer párrafo empeora el tiempo de carga (*LCP*) en celulares de gama media y dificulta la indexación.
+- **Usar SSR cuando el contenido casi nunca cambia:** generar el mismo HTML en un servidor por cada visita añade latencia y costo de cómputo innecesario frente a SSG servido desde un CDN.
+
+## Ejemplos resueltos paso a paso
+
+### Ejemplo 1: De código imperativo propenso a desincronización a vista declarativa
+
+Supón un carrito con contador de productos y aviso «Envío gratis a partir de \$500»:
+
+1. **Imperativo (frágil):** cada botón (`agregar`, `quitar`, `vaciar`, `aplicarCupon`) debe acordarse de recalcular el total, actualizar `#total-texto`, cambiar la clase de `#envio-badge` y deshabilitar `#btn-pagar` si está vacío.
+2. **Declarativo (`UI = f(estado)`):** el único estado es `items`. A partir de `items` se calculan `total`, `envioGratis = total >= 500` y `estaVacio = items.length === 0`. Cualquier acción solo actualiza `items` y la vista entera se sincroniza sola.
+
+### Ejemplo 2: Elegir estrategia de renderizado (CSR, SSR, SSG o Islas)
+
+1. **Catálogo de lecciones de PlataformaParaMi (cambian en cada PR):** **SSG + Islas** — HTML precompilado servido desde CDN en milisegundos, con JS únicamente en los simuladores.
+2. **Página de resultados de vuelos con precios en tiempo real y SEO:** **SSR** — el servidor consulta la disponibilidad vigente y devuelve HTML listo en cada petición.
+3. **Editor de diagramas o pizarra privada tras inicio de sesión:** **CSR** — no requiere indexación pública y toda la interacción ocurre en memoria en el cliente.
+
+## Ejercicios graduados
+
+<Ejercicio
+  nivel="basico"
+  titulo="Identificar el estado mínimo vs. estado derivado"
+  pista="Pregunta: ¿puedo calcular este valor directamente a partir de otro dato que ya existe en el estado?"
+>
+  Un panel de cursos guarda en estado: `cursos` (arreglo de objetos con `titulo` y `completado`), `textoBusqueda`, `cursosFiltrados` y `porcentajeAvance`. ¿Cuáles dos campos **sobran** en el estado y deberían calcularse durante el renderizado?
+<div slot="solucion">
+
+- **Estado mínimo necesario:** `cursos` y `textoBusqueda`.
+- **Estado derivado (sobran en `useState`):** `cursosFiltrados` (se obtiene filtrando `cursos` con `textoBusqueda`) y `porcentajeAvance` (se calcula contando `completado === true` dividido entre `cursos.length`).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Comparar latencia inicial de CSR frente a SSG en móvil"
+  pista="En CSR el navegador primero baja el HTML vacío, luego baja el bundle JS, lo ejecuta y recién entonces pinta el contenido."
+>
+  En una conexión móvil 4G lenta, descargar el HTML tarda `80 ms`, descargar un bundle JS de `200 KB` tarda `320 ms` y ejecutarlo tarda `180 ms`. Estima el tiempo hasta que el usuario ve el título y texto de la lección en **SSG** frente a **CSR puro**.
+<div slot="solucion">
+
+- **En SSG:** el HTML ya contiene el texto completo → visible en **`~80 ms`** (apenas termina de descargarse el HTML y CSS).
+- **En CSR puro:** debe esperar HTML (`80 ms`) + descarga JS (`320 ms`) + ejecución JS (`180 ms`) = **`580 ms`** antes de pintar el primer párrafo (`7.25×` más lento).
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="intermedio"
+  titulo="Descomponer una tarjeta de lección en componentes"
+  pista="Busca piezas que se repiten con datos distintos y dale a cada una props claras de entrada."
+>
+  Observa la página `/materias/` de esta plataforma. Propón una jerarquía de 3 componentes (`ListaMaterias`, `TarjetaMateria`, `BarraProgreso`) indicando qué `props` recibe cada hijo desde su padre.
+<div slot="solucion">
+
+- **`ListaMaterias`** recibe `materias: Materia[]` y renderiza un `TarjetaMateria` por cada elemento.
+- **`TarjetaMateria`** recibe `codigo`, `titulo`, `leccionesCompletadas`, `totalLecciones` y `href`.
+- **`BarraProgreso`** recibe `completadas` y `total`, calcula `porcentaje = total > 0 ? Math.round((completadas / total) * 100) : 0` y pinta la barra accesible con `role="progressbar"`.
+
+</div>
+</Ejercicio>
+
+<Ejercicio
+  nivel="reto"
+  titulo="Justificar arquitectura para un tablero mixto"
+  pista="Piensa qué partes cambian solo con despliegues y qué partes dependen de datos por usuario en tiempo real."
+>
+  Un negocio local quiere un sitio con: (a) portada, servicios y precios públicos (cambian cada mes) y (b) panel privado donde el dueño actualiza pedidos en vivo cada minuto. ¿Qué estrategia de renderizado eliges para cada parte y por qué?
+<div slot="solucion">
+
+- **(a) Portada y servicios:** **SSG** — máxima velocidad en celular, excelente SEO local y costo de hosting cero.
+- **(b) Panel privado de pedidos:** **CSR** (o SSR autenticado) — los datos cambian minuto a minuto, requieren sesión privada y no deben indexarse ni precompilarse como HTML público.
+
+</div>
+</Ejercicio>
+
+## Práctica guiada (25 min)
+
+1. Abre una lección de esta plataforma en las DevTools del navegador (pestaña **Network** / Red) y recarga filtrando por **Doc** y **JS**.
+2. Inspecciona la respuesta del documento HTML (`index.html`): comprueba que todo el texto de la lección ya viene en el HTML sin esperar a JavaScript (**SSG**).
+3. Compara el tamaño de descarga en **JS** de una lección sin simulador (`~31 KB` gzip) frente a una con simulador (`~105 KB` gzip).
+4. **Criterio de comprobación:** confirmas en la pestaña Network que el HTML trae el texto completo y anotas los KB transferidos de JS en ambas páginas.
 
 <Video youtube="Tn6-PIqc4UM" inicio="0:00" fin="2:20" titulo="React in 100 Seconds" canal="Fireship (inglés)" />
 
@@ -80,6 +171,70 @@ Un framework de componentes invierte el modelo: en lugar de dar instrucciones im
   ]}
 >
   ¿Cuál es la diferencia esencial entre CSR y SSG?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Guardar el total en un useState separado y actualizarlo con un useEffect tras cada cambio de carrito.',
+    'Escribir el total directamente en el DOM con document.getElementById dentro de cada manejador de clic.',
+    'Calcular el total directamente a partir del arreglo de productos durante el renderizado sin duplicar estado.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'Duplicar estado derivado en otro useState genera renderizados extra y riesgo de desincronización.',
+    'Manipular el DOM manualmente rompe el modelo declarativo del framework.',
+    'Correcto: el total es estado derivado; calcularlo al vuelo mantiene una sola fuente de verdad.',
+  ]}
+>
+  En un componente de carrito de compras que ya tiene `items` en estado, ¿cuál es la forma más limpia de obtener el importe total?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Generación estática (SSG) con islas interactivas solo donde haga falta, porque el contenido cambia poco y prioriza velocidad.',
+    'Renderizado exclusivamente en cliente (CSR) enviando toda la documentación dentro de un archivo JavaScript único.',
+    'Renderizado en servidor (SSR) regenerando la misma documentación desde cero en una base de datos en cada visita.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: SSG entrega HTML instantáneo desde CDN y reduce el trabajo del navegador móvil.',
+    'CSR retrasa el primer pintado útil en conexiones lentas sin aportar beneficio para documentación estática.',
+    'SSR añade costo de servidor y latencia innecesaria cuando el texto es idéntico para todos los lectores.',
+  ]}
+>
+  Vas a construir un sitio de documentación técnica pública que se actualiza dos veces por semana y recibe tráfico móvil. ¿Qué estrategia de renderizado encaja mejor?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el servidor web envía imágenes en formato SVG en lugar de archivos PNG comprimidos.',
+    'Que un componente solo puede recibir una propiedad de tipo numérico como entrada.',
+    'Que ante un mismo estado actual, el componente describe siempre exactamente la misma interfaz.',
+  ]}
+  correcta={2}
+  explicacion={[
+    'El formato de imágenes es independiente del modelo declarativo de componentes.',
+    'Los componentes aceptan múltiples props de cualquier tipo.',
+    'Correcto: tratar la interfaz como una función pura del estado vuelve predecible el comportamiento visual.',
+  ]}
+>
+  ¿Qué implica en la práctica el principio `UI = f(estado)`?
+</Pregunta>
+
+<Pregunta
+  opciones={[
+    'Que el primer pintado útil se retrasa porque el navegador debe descargar y ejecutar JS antes de mostrar el contenido.',
+    'Que el navegador no puede ejecutar código JavaScript cuando el usuario abre la página desde un teléfono móvil.',
+    'Que las aplicaciones CSR son incapaces de realizar peticiones fetch hacia una API REST externa.',
+  ]}
+  correcta={0}
+  explicacion={[
+    'Correcto: en redes lentas o equipos de gama media, la cascada HTML → descarga JS → ejecución penaliza el LCP.',
+    'Los navegadores móviles ejecutan JavaScript con normalidad, aunque su CPU es más limitada.',
+    'CSR utiliza precisamente fetch para traer datos desde APIs externas.',
+  ]}
+>
+  ¿Cuál es la principal desventaja de usar CSR puro en una página cuyo contenido principal es lectura de artículos?
 </Pregunta>
 
 ## Tarjetas para repasar
