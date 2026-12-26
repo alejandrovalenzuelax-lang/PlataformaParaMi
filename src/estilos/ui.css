@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    PlataformaParaMi · Controles y superficies reutilizables
-   Dirección: Papel y Pino — menos cajas, jerarquía por espacio y tipografía.
+   Dirección: Café y Miel — menos cajas, jerarquía por espacio y tipografía.
    Reglas: todo en rem/em, solo tokens.css, solo transform y opacity en motion.
    ========================================================================== */
 
@@ -260,6 +260,72 @@
     border-color: var(--color-acento);
     color: var(--color-acento);
     font-weight: 600;
+  }
+
+  /* En celular las pestañas van en una sola fila que se desliza, para llegar antes a las notas. */
+  .pestanas-noticias {
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 39.99rem) {
+    .pestanas-noticias {
+      flex-wrap: nowrap;
+      margin-inline: -1rem;
+      padding: 0.25rem 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+  }
+
+  /* Titular con enlace: se lee como texto y muestra que es enlace al pasar o enfocar */
+  .titular {
+    color: var(--color-texto);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-borde-fuerte);
+    text-underline-offset: 0.24em;
+  }
+
+  .titular:hover {
+    color: var(--color-acento);
+    text-decoration-color: currentColor;
+  }
+
+  /* Bloques plegables: los cerrados comparten fila y el abierto ocupa todo el ancho */
+  .bloques-plegables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .bloques-plegables > details {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+
+  .bloques-plegables > details[open] {
+    flex-basis: 100%;
+  }
+
+  /* Etapas de un camino de la ruta: una columna por etapa, todas del mismo ancho */
+  .etapas-camino {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .etapas-camino {
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  /* Ayudas que solo se ven mientras no hay nada que mostrar */
+  [data-buscador]:has([data-campo-busqueda]:not(:placeholder-shown)) .sugerencias-busqueda,
+  .lista-apuntes:not(:empty) + .ayuda-apuntes,
+  .lista-apuntes:empty {
+    display: none;
   }
 
   /* --- Estado vacío y carga --- */

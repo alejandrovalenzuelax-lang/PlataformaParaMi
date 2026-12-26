@@ -1,56 +1,57 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   PlataformaParaMi · Tokens de diseño (Dirección: Papel y Pino)
+   PlataformaParaMi · Tokens de diseño (Dirección: Café y Miel)
    Fuente de verdad: docs/DISENO.md
-   Paleta cálida de bajo deslumbramiento diseñada por separado para claro y oscuro.
+   Paleta cálida diseñada primero en oscuro (espresso, crema y miel) y después en claro.
+   Los dos bloques oscuros llevan los mismos valores: src/estilos/tokens.test.ts lo comprueba.
    ========================================================================== */
 
 @theme {
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Superficies y texto (modo claro: papel lino cálido y tinta carbón) */
-  --color-fondo: #f5f1e8;
-  --color-superficie: #fbf9f4;
-  --color-superficie-alt: #eae3d5;
-  --color-texto: #211f1b;
-  --color-secundario: #4e4a42;
-  --color-texto-tenue: #635e54;
+  /* Superficies y texto (modo claro: crema y tinta café) */
+  --color-fondo: #f7efe3;
+  --color-superficie: #fdf8f0;
+  --color-superficie-alt: #ede1cf;
+  --color-texto: #2d1f18;
+  --color-secundario: #5d483b;
+  --color-texto-tenue: #705a4a;
 
   /* Bordes */
-  --color-borde: #d7cebe;
-  --color-borde-fuerte: #756d5f;
+  --color-borde: #dccbb4;
+  --color-borde-fuerte: #886f59;
 
-  /* Acento principal (Verde Pino Profundo) */
-  --color-acento: #1b5e4b;
-  --color-acento-hover: #14493a;
-  --color-acento-suave: #dfece7;
-  --color-seleccion: #dfece7;
-  --color-sobre-acento: #fbf9f4;
+  /* Acento principal (caramelo tostado) */
+  --color-acento: #904912;
+  --color-acento-hover: #773a10;
+  --color-acento-suave: #f7ddbe;
+  --color-seleccion: #f7ddbe;
+  --color-sobre-acento: #fefaf1;
 
-  /* Estados semánticos (distinguibles del acento y entre sí) */
-  --color-exito: #2d6a2e;
-  --color-exito-suave: #e5f2e4;
-  --color-dominio: #224f7a;
-  --color-dominio-suave: #e1ecf5;
-  --color-aviso: #995108;
-  --color-aviso-suave: #fbf0dc;
-  --color-error: #b33226;
-  --color-error-suave: #fce9e7;
-  --color-info: #245a78;
-  --color-info-suave: #e2eef4;
+  /* Estados semánticos: cada uno con su tono, y siempre con texto o icono */
+  --color-exito: #34622a;
+  --color-exito-suave: #dbefd1;
+  --color-dominio: #763e7f;
+  --color-dominio-suave: #f0e0f2;
+  --color-aviso: #6e5803;
+  --color-aviso-suave: #f6ecc2;
+  --color-error: #a82037;
+  --color-error-suave: #fddddd;
+  --color-info: #245c79;
+  --color-info-suave: #daebf4;
 
   /* Marcadores de subrayado (P-03) — alto contraste en claro y oscuro */
-  --color-subrayado-amarillo: #f6e38f;
-  --color-subrayado-verde: #c5e8cd;
-  --color-subrayado-azul: #c6dff2;
-  --color-subrayado-durazno: #f8d2b2;
+  --color-subrayado-amarillo: #f2df87;
+  --color-subrayado-verde: #c1e8b9;
+  --color-subrayado-azul: #bddff3;
+  --color-subrayado-durazno: #fec7a2;
 
   /* Escala espacial, contenedores y radios */
   --spacing: 0.25rem;
   --spacing-toque: 2.75rem;
-  --container-contenido: 137.5rem;
+  --container-contenido: 2200px;
   --container-lectura: 46rem;
 
   --radius-sm: 0.25rem;
@@ -58,6 +59,17 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-completo: 9999px;
+
+  /* Portada de noticias: tamaño de los titulares y tope de altura de las fotos */
+  --text-titular-principal: 1.875rem;
+  --text-titular-principal--line-height: 1.18;
+  --text-titular: 1.125rem;
+  --text-titular--line-height: 1.32;
+  --alto-foto-principal: 40rem;
+  --ancho-miniatura: 8rem;
+  --ancho-miniatura-celular: 7rem;
+  --ancho-miniatura-minimo: 4.5rem;
+  --ancho-foto-lateral: 30rem;
 
   /* Movimiento */
   --default-transition-duration: 140ms;
@@ -71,91 +83,99 @@
 
 :root {
   color-scheme: light dark;
+  --escala-letra: 100%;
+  --escala-pantalla: 1;
   /* Lectura larga: ver src/estilos/prosa.css */
   --texto-lectura: 1.0625rem;
   --interlineado-lectura: 1.72;
   --medida-lectura: 66ch;
   --color-superficie-vidrio: color-mix(in oklab, var(--color-superficie) 92%, transparent);
-  --color-superficie-diagrama: #fbf9f4;
-  --sombra-flotante: 0 4px 16px rgba(33, 31, 27, 0.12);
+  --color-superficie-diagrama: #fdf8f0;
+  --sombra-flotante: 0 4px 16px rgba(45, 31, 24, 0.14);
 }
 
-/* Modo oscuro automático (carbón cálido y salvia luminosa, sin negro puro) */
+/* Modo oscuro automático (espresso, crema y miel; sin negro puro) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --color-fondo: #171613;
-    --color-superficie: #201e1a;
-    --color-superficie-alt: #2a2722;
-    --color-texto: #e7e1d6;
-    --color-secundario: #b6aea0;
-    --color-texto-tenue: #9b9284;
+    --color-fondo: #231812;
+    --color-superficie: #2e221a;
+    --color-superficie-alt: #3c2e24;
+    --color-texto: #efe5d3;
+    --color-secundario: #cbbba6;
+    --color-texto-tenue: #ae9b87;
 
-    --color-borde: #38342d;
-    --color-borde-fuerte: #7c7467;
+    --color-borde: #514033;
+    --color-borde-fuerte: #957c68;
 
-    --color-acento: #6ec4a7;
-    --color-acento-hover: #8bd3ba;
-    --color-acento-suave: #183029;
-    --color-seleccion: #183029;
-    --color-sobre-acento: #101c18;
+    --color-acento: #f1ae62;
+    --color-acento-hover: #fac280;
+    --color-acento-suave: #472e18;
+    --color-seleccion: #472e18;
+    --color-sobre-acento: #23140b;
 
-    --color-exito: #84d47a;
-    --color-exito-suave: #1a3019;
-    --color-dominio: #7db8e8;
-    --color-dominio-suave: #16293a;
-    --color-aviso: #ebb45c;
-    --color-aviso-suave: #332610;
-    --color-error: #f08a7e;
-    --color-error-suave: #381c1a;
-    --color-info: #7cc0dd;
-    --color-info-suave: #162b35;
+    --color-exito: #95d181;
+    --color-exito-suave: #253420;
+    --color-dominio: #d7a4df;
+    --color-dominio-suave: #3c2a3f;
+    --color-aviso: #eed161;
+    --color-aviso-suave: #3f3218;
+    --color-error: #fa8389;
+    --color-error-suave: #4c2426;
+    --color-info: #85c5df;
+    --color-info-suave: #1e343d;
 
-    --color-subrayado-amarillo: #4d4012;
-    --color-subrayado-verde: #1b3b26;
-    --color-subrayado-azul: #1c354c;
-    --color-subrayado-durazno: #4d2c18;
+    --color-subrayado-amarillo: #5d4f18;
+    --color-subrayado-verde: #384f32;
+    --color-subrayado-azul: #2f4c5d;
+    --color-subrayado-durazno: #713e26;
 
-    --color-superficie-diagrama: #f5f1e8;
-    --sombra-flotante: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --color-superficie-diagrama: #f7efe3;
+    --sombra-flotante: 0 6px 20px rgba(18, 10, 6, 0.5);
   }
 }
 
-/* Modo oscuro manual */
+/* Modo oscuro manual: los mismos valores que el automático */
 :root[data-tema="oscuro"] {
   color-scheme: dark;
 
-  --color-fondo: #171613;
-  --color-superficie: #201e1a;
-  --color-superficie-alt: #2a2722;
-  --color-texto: #e7e1d6;
-  --color-secundario: #b6aea0;
-  --color-texto-tenue: #9b9284;
+  --color-fondo: #231812;
+  --color-superficie: #2e221a;
+  --color-superficie-alt: #3c2e24;
+  --color-texto: #efe5d3;
+  --color-secundario: #cbbba6;
+  --color-texto-tenue: #ae9b87;
 
-  --color-borde: #38342d;
-  --color-borde-fuerte: #7c7467;
+  --color-borde: #514033;
+  --color-borde-fuerte: #957c68;
 
-  --color-acento: #6ec4a7;
-  --color-acento-hover: #8bd3ba;
-  --color-acento-suave: #183029;
-  --color-seleccion: #183029;
-  --color-sobre-acento: #101c18;
+  --color-acento: #f1ae62;
+  --color-acento-hover: #fac280;
+  --color-acento-suave: #472e18;
+  --color-seleccion: #472e18;
+  --color-sobre-acento: #23140b;
 
-  --color-exito: #78d08b;
-  --color-exito-suave: #172e1f;
-  --color-aviso: #ebb45c;
-  --color-aviso-suave: #332610;
-  --color-error: #f08a7e;
-  --color-error-suave: #381c1a;
-  --color-info: #7cc0dd;
-  --color-info-suave: #162b35;
+  --color-exito: #95d181;
+  --color-exito-suave: #253420;
+  --color-dominio: #d7a4df;
+  --color-dominio-suave: #3c2a3f;
+  --color-aviso: #eed161;
+  --color-aviso-suave: #3f3218;
+  --color-error: #fa8389;
+  --color-error-suave: #4c2426;
+  --color-info: #85c5df;
+  --color-info-suave: #1e343d;
 
-  --color-subrayado-amarillo: #4d4012;
-  --color-subrayado-verde: #1b3b26;
-  --color-subrayado-azul: #1c354c;
-  --color-subrayado-durazno: #4d2c18;
+  --color-subrayado-amarillo: #5d4f18;
+  --color-subrayado-verde: #384f32;
+  --color-subrayado-azul: #2f4c5d;
+  --color-subrayado-durazno: #713e26;
 
-  --color-superficie-diagrama: #f5f1e8;
-  --sombra-flotante: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --color-superficie-diagrama: #f7efe3;
+  --sombra-flotante: 0 6px 20px rgba(18, 10, 6, 0.5);
+}
+
+:root[data-tema="claro"] {
+  color-scheme: light;
 }
 
 @media (min-width: 64rem) {
@@ -164,13 +184,27 @@
   }
 }
 
+/* En monitores anchos todo lo que se mide en rem crece un poco: el texto y las columnas
+   ocupan mejor la pantalla sin pasar de la medida de lectura. */
+@media (min-width: 100rem) {
+  :root {
+    --escala-pantalla: 1.0625;
+    --ancho-miniatura: 10rem;
+    --texto-lectura: 1.1875rem;
+  }
+}
+
 /* Tamaño de letra elegido en Ajustes: escala todo lo que se mide en rem. */
+:root {
+  font-size: calc(var(--escala-letra) * var(--escala-pantalla));
+}
+
 :root[data-tamano-letra="grande"] {
-  font-size: 112.5%;
+  --escala-letra: 112.5%;
 }
 
 :root[data-tamano-letra="muy-grande"] {
-  font-size: 125%;
+  --escala-letra: 125%;
 }
 
 @media (prefers-reduced-motion: reduce) {

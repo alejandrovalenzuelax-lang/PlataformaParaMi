@@ -1,68 +1,77 @@
 ---
 // Plantilla de una tarjeta de noticia (G-46). La llena src/scripts/pagina-noticias.ts con
 // textContent: el texto de los feeds y del modelo nunca se interpreta como HTML.
-// content-visibility deja sin maquetar las tarjetas fuera de pantalla hasta que se acercan.
+// El lugar que ocupa en la portada lo decide src/estilos/portada.css según el orden, no la fuente.
 // El estado del contraste usa el mismo estilo neutro para todos los valores: describe, no califica.
-// En celular la foto va en miniatura: a todo lo ancho era lo más grande de la pantalla y su carga,
-// que depende del sitio de la fuente, retrasaba la página (LCP).
+// El contraste completo va plegado en "Comparar": la tarjeta no crece y no se pierde nada.
 ---
 <template data-tarjeta-noticia>
-  <li class="min-w-0 overflow-hidden [contain-intrinsic-size:auto_30rem] [content-visibility:auto] rounded-lg border border-borde bg-superficie">
-    <figure data-figura-noticia hidden class="max-sm:float-right max-sm:mt-4 max-sm:me-4 max-sm:mb-2 max-sm:ms-3 max-sm:w-28">
-      <img data-imagen-noticia loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360" alt="" class="w-full bg-superficie-alt object-cover max-sm:aspect-4/3 max-sm:rounded-md sm:aspect-video" />
-      <figcaption class="pt-2 text-xs text-texto-tenue max-sm:wrap-anywhere sm:px-5">Imagen: <span data-credito-noticia></span></figcaption>
-    </figure>
-    <article class="p-4 sm:p-5">
-      <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-secundario">
-        <span data-estado-contraste hidden class="rounded-control border border-borde-fuerte bg-superficie-alt px-2 py-0.5 text-xs font-medium text-secundario"></span>
-        <span data-meta-noticia class="tabular-nums"></span>
-      </p>
-      <h2 data-titulo-noticia class="mt-2 text-lg font-semibold leading-snug text-texto wrap-anywhere sm:text-balance"></h2>
+  <li class="nota">
+    <div class="nota-contenido">
+      <figure data-figura-noticia hidden class="nota-foto">
+        <img data-imagen-noticia loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360" alt="" />
+        <figcaption>Imagen: <span data-credito-noticia></span></figcaption>
+      </figure>
+      <article class="nota-texto">
+        <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-secundario">
+          <span data-estado-contraste hidden class="rounded-sm border border-borde-fuerte bg-superficie-alt px-1.5 py-0.5 font-medium text-secundario"></span>
+          <span data-meta-noticia class="tabular-nums"></span>
+        </p>
+        <h2 data-titulo-noticia class="nota-titulo text-texto"></h2>
+        <p data-resumen-noticia class="nota-resumen"></p>
 
-      <div class="prosa mt-3">
-        <p data-resumen-noticia class="wrap-anywhere text-secundario"></p>
-
-        <section data-seccion-noticia="se-sabe" hidden>
-          <h3 class="font-semibold">Qué se sabe</h3>
-          <ul data-lista-noticia class="mt-1 list-disc space-y-1 ps-5"></ul>
-        </section>
-
-        <section data-seccion-noticia="difieren" hidden>
-          <h3 class="font-semibold">En qué difieren</h3>
-          <div data-lista-noticia class="mt-1 space-y-3"></div>
-        </section>
-
-        <section data-seccion-noticia="sin-confirmar" hidden>
-          <h3 class="font-semibold">Qué no está confirmado</h3>
-          <ul data-lista-noticia class="mt-1 list-disc space-y-1 ps-5"></ul>
-        </section>
-
-        <section data-seccion-noticia="como-lo-cuenta" hidden>
-          <h3 class="font-semibold">Cómo lo cuenta cada fuente</h3>
-          <ul data-lista-noticia class="mt-1 space-y-2"></ul>
-        </section>
-
-        <details data-seccion-noticia="para-pensar" hidden class="group rounded-md border border-borde bg-superficie-alt px-3">
-          <summary class="flex min-h-toque cursor-pointer list-none items-center gap-2 font-semibold [&::-webkit-details-marker]:hidden">
-            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="shrink-0 transition-transform duration-(--duracion-base) ease-(--curva-estandar) group-open:rotate-90 motion-reduce:transition-none">
-              <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            Para pensar
-          </summary>
-          <ul data-lista-noticia class="list-disc space-y-1 pb-3 ps-5"></ul>
-        </details>
-
-        <p data-mas-noticia hidden class="text-sm text-secundario">
+        <p data-mas-noticia hidden class="mt-2 text-sm text-secundario">
           También en <span data-alternativas-noticia></span>
         </p>
-      </div>
 
-      <div class="mt-3 flex flex-wrap gap-x-4">
-        <a data-fuente-noticia target="_blank" rel="noopener noreferrer" class="inline-flex min-h-toque items-center text-acento underline underline-offset-4">Leer en la fuente</a>
-        <button type="button" data-guardar-noticia aria-pressed="false" class="min-h-toque text-acento underline underline-offset-4">Guardar</button>
-        <button type="button" data-apuntar-noticia class="min-h-toque text-acento underline underline-offset-4">Convertir en apunte</button>
-      </div>
-      <p data-estado-noticia role="status" class="text-sm text-secundario"></p>
-    </article>
+        <details data-comparar-noticia hidden class="nota-comparar group/comparar">
+          <summary class="flex min-h-toque cursor-pointer list-none items-center gap-2 text-sm font-semibold text-texto [&::-webkit-details-marker]:hidden">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="shrink-0 text-secundario transition-transform duration-(--duracion-rapida) ease-(--curva-salida-rapida) group-open/comparar:rotate-90 motion-reduce:transition-none">
+              <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span data-resumen-comparar></span>
+          </summary>
+
+          <div class="grid gap-4 pb-3 wrap-anywhere">
+            <section data-seccion-noticia="se-sabe" hidden>
+              <h3>Qué se sabe</h3>
+              <ul data-lista-noticia class="mt-1 list-disc space-y-1 ps-5"></ul>
+            </section>
+
+            <section data-seccion-noticia="difieren" hidden>
+              <h3>En qué difieren</h3>
+              <div data-lista-noticia class="mt-1 space-y-3"></div>
+            </section>
+
+            <section data-seccion-noticia="sin-confirmar" hidden>
+              <h3>Qué no está confirmado</h3>
+              <ul data-lista-noticia class="mt-1 list-disc space-y-1 ps-5"></ul>
+            </section>
+
+            <section data-seccion-noticia="como-lo-cuenta" hidden>
+              <h3>Cómo lo cuenta cada fuente</h3>
+              <ul data-lista-noticia class="mt-1 space-y-2"></ul>
+            </section>
+
+            <details data-seccion-noticia="para-pensar" hidden class="group/pensar rounded-md border border-borde bg-superficie-alt px-3">
+              <summary class="flex min-h-toque cursor-pointer list-none items-center gap-2 font-semibold [&::-webkit-details-marker]:hidden">
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="shrink-0 transition-transform duration-(--duracion-rapida) ease-(--curva-salida-rapida) group-open/pensar:rotate-90 motion-reduce:transition-none">
+                  <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Para pensar
+              </summary>
+              <ul data-lista-noticia class="list-disc space-y-1 pb-3 ps-5"></ul>
+            </details>
+          </div>
+        </details>
+
+        <div class="nota-acciones">
+          <a data-fuente-noticia target="_blank" rel="noopener noreferrer" class="enlace inline-flex min-h-toque items-center font-medium">Leer en la fuente</a>
+          <button type="button" data-guardar-noticia aria-pressed="false" class="nota-accion">Guardar</button>
+          <button type="button" data-apuntar-noticia class="nota-accion">Convertir en apunte</button>
+        </div>
+        <p data-estado-noticia role="status" class="text-sm text-secundario"></p>
+      </article>
+    </div>
   </li>
 </template>

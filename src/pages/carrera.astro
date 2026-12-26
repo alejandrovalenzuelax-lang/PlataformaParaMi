@@ -97,11 +97,11 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
         {mapa.bloques.map((bloque) => (
           <section id={bloque.id} class="scroll-mt-20" aria-labelledby={`titulo-${bloque.id}`}>
             <h3 id={`titulo-${bloque.id}`} class="mb-3 border-b border-borde pb-2 text-lg font-semibold text-texto">{bloque.titulo}</h3>
-            <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3 min-[100rem]:grid-cols-4">
               {bloque.materias.map((m) => {
                 const temario = temarios.get(m.clave);
                 return (
-                  <li id={`materia-${m.clave.toLowerCase()}`} class="tarjeta flex flex-col justify-between">
+                  <li id={`materia-${m.clave.toLowerCase()}`} class="tarjeta">
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
                       <p class="font-semibold text-texto">
                         <span class="me-2 font-mono text-xs text-secundario">{m.clave}</span>

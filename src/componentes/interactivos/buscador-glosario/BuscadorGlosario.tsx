@@ -83,7 +83,7 @@ export function BuscadorGlosario({ entradas }: Props) {
                 <h2 id={`titulo-letra-${letra}`} className="border-b border-borde pb-1.5 font-mono text-xl font-semibold text-texto">
                   {letra}
                 </h2>
-                <dl className="mt-4 grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+                <dl className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3 min-[100rem]:grid-cols-4">
                   {items.map((item) => (
                     <div
                       key={item.id}

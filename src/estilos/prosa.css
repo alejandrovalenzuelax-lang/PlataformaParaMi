@@ -1,7 +1,7 @@
 @reference "./tokens.css";
 
 /* ==========================================================================
-   Lectura larga (.prosa) — Papel y Pino
+   Lectura larga (.prosa) — Café y Miel
    17 px en celular, 18 px en computadora, interlineado 1.72 y medida 66ch.
    Jerarquía editorial con espacio y tipografía, sin exceso de cajas.
    ========================================================================== */
@@ -29,6 +29,28 @@
 
   .prosa > * + * {
     margin-block-start: 1.15em;
+  }
+
+  /* Presentación de una materia: dos columnas de texto cuando el panel es ancho */
+  @media (min-width: 80rem) {
+    .prosa-columnas {
+      max-width: none;
+      columns: 2;
+      column-gap: 3rem;
+      font-size: 1rem;
+    }
+
+    .prosa-columnas > :where(h2, h3, h4) {
+      break-after: avoid;
+    }
+
+    .prosa-columnas :where(li, p) {
+      break-inside: avoid;
+    }
+
+    .prosa-columnas > h2 {
+      margin-block-start: 1.75em;
+    }
   }
 
   /* Títulos de sección limpios con separador sutil y marca mínima */

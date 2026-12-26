@@ -24,14 +24,14 @@ for (const clave of Object.keys(materias)) {
       <a href="/carrera/" class="btn btn-secundario">Ver mapa de la carrera</a>
     </div>
 
-    <div class="mt-8 grid gap-10">
+    <div class="mt-7 grid gap-9">
       {bloquesMaterias.map((bloque) => (
         <section aria-labelledby={`bloque-${bloque.id}`} class="scroll-mt-20">
           <div class="border-b border-borde pb-2.5">
             <h2 id={`bloque-${bloque.id}`} class="text-xl font-semibold text-texto">{bloque.titulo}</h2>
             <p class="mt-1 text-sm text-secundario">{bloque.descripcion}</p>
           </div>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
             {bloque.claves.map((clave) => {
               const ids = leccionesPorMateria.get(clave) ?? [];
               return (

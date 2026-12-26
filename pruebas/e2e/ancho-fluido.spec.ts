@@ -91,3 +91,24 @@ test('a 2560 px el contenido queda limitado a <= 2200 px y centrado', async ({ p
   const margenDer = 2560 - med.maxR;
   expect(Math.abs(margenIzq - margenDer)).toBeLessThanOrEqual(40);
 });
+
+for (const ancho of [1366, 1920]) {
+  test(`en la lección a ${ancho} px el texto queda cerca de los apuntes y con medida cómoda`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 900 });
+    await page.goto('/materias/fp27/04-aritmetica-y-alu/', { waitUntil: 'networkidle' });
+    const { hueco, caracteres } = await page.evaluate(() => {
+      const parrafo = [...document.querySelectorAll<HTMLElement>('[data-lectura] > p')]
+        .sort((a, b) => b.textContent!.length - a.textContent!.length)[0];
+      const rango = document.createRange();
+      rango.selectNodeContents(parrafo);
+      const renglones = new Set([...rango.getClientRects()].map(({ bottom }) => Math.round(bottom / 20))).size;
+      return {
+        hueco: document.querySelector('[data-anotaciones]')!.getBoundingClientRect().left - parrafo.getBoundingClientRect().right,
+        caracteres: parrafo.textContent!.length / renglones,
+      };
+    });
+    expect(hueco).toBeLessThanOrEqual(240);
+    expect(caracteres).toBeGreaterThanOrEqual(55);
+    expect(caracteres).toBeLessThanOrEqual(85);
+  });
+}

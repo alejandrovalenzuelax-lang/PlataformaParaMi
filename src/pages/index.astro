@@ -76,28 +76,23 @@ const conCierre = (await getCollection('recursos'))
 ---
 
 <Base titulo="Inicio">
-  <div class="grid max-w-contenido grid-cols-1 gap-10" data-inicio data-catalogo={JSON.stringify(catalogo)}>
-    {/* Qué estudiar ahora: claro en 5 segundos sin parecer tablero SaaS */}
-    <section
-      aria-labelledby="hoy"
-      class="rounded-lg border border-borde bg-superficie p-5 sm:p-6"
-    >
-      <div class="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center">
-        <div>
-          <h2 id="hoy" class="text-sm font-semibold text-acento">Hoy te toca</h2>
-          <p data-siguiente class="mt-2 text-xl font-semibold leading-snug text-texto sm:text-2xl">
-            {propuestaInicial
-              ? <>Empieza: <a href={propuestaInicial.leccion.url} class="enlace">{propuestaInicial.leccion.titulo}</a></>
-              : 'Aún no hay lecciones.'}
-          </p>
-        </div>
+  <div class="grid max-w-contenido grid-cols-1 gap-8" data-inicio data-catalogo={JSON.stringify(catalogo)}>
+    {/* Qué estudiar ahora: la lección a la izquierda, repaso y racha a la derecha */}
+    <section aria-labelledby="hoy" class="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div class="rounded-lg bg-acento-suave p-5 sm:p-7">
+        <h2 id="hoy" class="text-base font-semibold text-acento">Hoy te toca</h2>
+        <p data-siguiente class="mt-2 text-2xl font-semibold leading-snug text-balance text-texto sm:text-3xl">
+          {propuestaInicial
+            ? <>Empieza: <a href={propuestaInicial.leccion.url} class="enlace">{propuestaInicial.leccion.titulo}</a></>
+            : 'Aún no hay lecciones.'}
+        </p>
+      </div>
 
-        <div class="grid gap-2 border-t border-borde pt-4 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
-          <a href="/repasar/" data-tarjetas-hoy class="enlace inline-flex min-h-toque items-center font-medium">
-            No tienes tarjetas por repasar hoy
-          </a>
-          <p data-racha class="text-sm text-secundario">Sin racha todavía: estudia hoy para empezar una.</p>
-        </div>
+      <div class="tarjeta grid content-center gap-1 sm:px-7">
+        <a href="/repasar/" data-tarjetas-hoy class="enlace inline-flex min-h-toque items-center text-lg font-medium">
+          No tienes tarjetas por repasar hoy
+        </a>
+        <p data-racha class="text-secundario">Sin racha todavía: estudia hoy para empezar una.</p>
       </div>
     </section>
 
@@ -118,11 +113,11 @@ const conCierre = (await getCollection('recursos'))
       {/* Materias en curso (aparece automáticamente cuando hay alguna iniciada) */}
       <div data-bloque-en-curso hidden class="mt-5 rounded-lg border border-acento/35 bg-superficie p-4 sm:p-5">
         <h3 class="text-base font-semibold text-texto">En curso ahora</h3>
-        <ul data-lista-en-curso class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6"></ul>
+        <ul data-lista-en-curso class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6"></ul>
       </div>
 
       {catalogo.length > 0 ? (
-        <div class="mt-5 grid gap-3">
+        <div class="bloques-plegables mt-5">
           {seccionesBloques.map((bloque) => (
             <details open={bloque.abierto} class="group rounded-lg border border-borde bg-superficie px-4 py-1">
               <summary class="flex min-h-toque cursor-pointer list-none items-center justify-between gap-3 py-2 font-semibold text-texto">
@@ -131,7 +126,7 @@ const conCierre = (await getCollection('recursos'))
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </summary>
-              <ul class="grid gap-x-6 gap-y-4 border-t border-borde py-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
+              <ul class:list={['grid gap-x-6 gap-y-4 border-t border-borde py-4 sm:grid-cols-2', bloque.id === 'ruta' ? 'lg:grid-cols-4' : 'lg:grid-cols-3 2xl:grid-cols-6']}>
                 {bloque.items.map(({ grupo, nombre, url, lecciones }) => (
                   <li data-avance-grupo={grupo} data-nombre-grupo={nombre} data-url-grupo={url} class="grid gap-1.5">
                     <p class="flex items-baseline justify-between gap-2 text-sm">
@@ -170,12 +165,12 @@ const conCierre = (await getCollection('recursos'))
           </a>
         </div>
         {noticias.length > 0 ? (
-          <ol class="mt-1 divide-y divide-borde wrap-anywhere">
-            {noticias.map(({ titulo, fuente, fecha, resumen, url }) => (
-              <li class="py-4">
-                <a href={url} rel="noopener noreferrer" class="enlace font-semibold text-base">{titulo}</a>
+          <ol class="mt-1 wrap-anywhere md:grid md:grid-cols-2 md:gap-x-8">
+            {noticias.map(({ titulo, fuente, fecha, resumen, url }, indice) => (
+              <li class="border-b border-borde py-4 first:md:col-span-2 max-md:last:border-b-0 md:nth-last-[-n+2]:border-b-0">
+                <a href={url} rel="noopener noreferrer" class:list={['titular leading-snug', indice === 0 ? 'text-xl sm:text-2xl' : 'text-base']}>{titulo}</a>
                 <p class="mt-1 text-sm text-texto-tenue">{fuente} · {formatoFecha.format(new Date(fecha))}</p>
-                <p class="mt-1.5 text-sm leading-relaxed text-secundario">{resumen}</p>
+                <p class="mt-1.5 max-w-lectura text-sm leading-relaxed text-secundario">{resumen}</p>
               </li>
             ))}
           </ol>
@@ -191,7 +186,7 @@ const conCierre = (await getCollection('recursos'))
         <ul class="mt-1 divide-y divide-borde wrap-anywhere">
           {conCierre.map(({ id, titulo, proveedor, fecha_limite }) => (
             <li data-cierre={fecha_limite} hidden class="py-3">
-              <a href={`/cursos/#recurso-${id}`} class="enlace font-medium">{titulo}</a>
+              <a href={`/cursos/#recurso-${id}`} class="titular">{titulo}</a>
               <p class="mt-0.5 text-sm text-secundario">
                 {proveedor} · cierra el <time datetime={fecha_limite}>{formatoFecha.format(new Date(`${fecha_limite}T12:00:00Z`))}</time>
               </p>
