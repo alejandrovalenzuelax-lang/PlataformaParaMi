@@ -40,7 +40,7 @@ describe('paleta', () => {
   it.each([['claro', claro], ['oscuro', oscuroManual]] as const)('cumple AA en %s', (_, paleta) => {
     const color = (nombre: string) => paleta[`color-${nombre}`];
     const estados = ['acento', 'exito', 'dominio', 'aviso', 'error', 'info'];
-    for (const fondo of ['fondo', 'superficie', 'superficie-alt']) {
+    for (const fondo of ['fondo', 'superficie', 'superficie-alt', 'luz', 'luz-baja']) {
       for (const texto of ['texto', 'secundario', 'texto-tenue', ...estados]) {
         expect(contraste(color(texto), color(fondo)), `${texto} sobre ${fondo}`).toBeGreaterThanOrEqual(4.5);
       }
