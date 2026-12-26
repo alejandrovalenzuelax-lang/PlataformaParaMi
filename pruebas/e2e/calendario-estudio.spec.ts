@@ -93,8 +93,13 @@ test('al terminar una lección queda leída y el plan avanza', async ({ page }) 
   await abrir(page, '2026-12-28');
   await panelHoy(page).getByRole('link', { name: 'Abrir lección' }).click();
   await page.waitForURL(/01-la-terminal/);
-  await page.goto('/');
-  await expect(panelHoy(page).getByRole('link', { name: 'Continuar lección' })).toBeVisible();
+  // La lección guarda su avance en segundo plano: volver a Inicio hasta que aparezca.
+  const volverHasta = (comprobar: () => Promise<void>) => expect(async () => {
+    await page.goto('/');
+    await comprobar();
+  }).toPass();
+  await expect(page.getByRole('progressbar', { name: 'Avance de lectura' })).not.toHaveJSProperty('value', 0);
+  await volverHasta(() => expect(panelHoy(page).getByRole('link', { name: 'Continuar lección' })).toBeVisible({ timeout: 1500 }));
   await expect(dia(page, '2026-12-28')).toContainText('En curso');
   await expect(hoyTeToca(page)).toContainText(`Continúa: ${terminal}`);
 
@@ -103,8 +108,7 @@ test('al terminar una lección queda leída y el plan avanza', async ({ page }) 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.getByRole('progressbar', { name: 'Avance de lectura' })).toHaveJSProperty('value', 100, { timeout: 500 });
   }).toPass();
-  await page.goto('/');
-  await expect(dia(page, '2026-12-28')).toContainText('Leída');
+  await volverHasta(() => expect(dia(page, '2026-12-28')).toContainText('Leída', { timeout: 1500 }));
   await expect(panelHoy(page)).toContainText('Ya cumpliste con lo de hoy');
   await expect(hoyTeToca(page)).toContainText(`Listo por hoy. Sigue: ${web}`);
   await expect(page.locator('[data-resumen-plan]')).toContainText('1 de 71 lecciones leídas');
