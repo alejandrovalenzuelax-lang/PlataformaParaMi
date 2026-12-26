@@ -53,5 +53,5 @@ test('permite estudiar y conservar el avance a 320 px con la política de produc
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 
   await page.getByRole('link', { name: 'Arquitectura de computadoras', exact: true }).click();
-  await expect(page.getByText('Avance: 100 %')).toBeVisible();
+  await expect(page.getByText(/Lectura: 100 %/)).toBeVisible();
 });

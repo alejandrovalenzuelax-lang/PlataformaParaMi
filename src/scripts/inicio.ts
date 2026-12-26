@@ -25,7 +25,7 @@ function enlace(texto: string, url: string) {
   const elemento = document.createElement('a');
   elemento.href = url;
   elemento.textContent = texto;
-  elemento.className = 'font-medium text-acento underline underline-offset-4';
+  elemento.className = 'enlace font-semibold';
   return elemento;
 }
 
@@ -34,6 +34,8 @@ async function mostrarEstudio(raiz: HTMLElement, catalogo: LeccionCatalogo[]) {
   const tarjetas = raiz.querySelector<HTMLAnchorElement>('[data-tarjetas-hoy]')!;
   const racha = raiz.querySelector<HTMLElement>('[data-racha]')!;
   const grupos = raiz.querySelectorAll<HTMLElement>('[data-avance-grupo]');
+  const bloqueEnCurso = raiz.querySelector<HTMLElement>('[data-bloque-en-curso]');
+  const listaEnCurso = raiz.querySelector<HTMLElement>('[data-lista-en-curso]');
 
   try {
     const [registros, avance, dias, pendientes] = await Promise.all([
@@ -55,13 +57,54 @@ async function mostrarEstudio(raiz: HTMLElement, catalogo: LeccionCatalogo[]) {
       : dias_seguidos === 1 ? 'Racha: 1 día' : `Racha: ${dias_seguidos} días seguidos`;
 
     const porGrupo = new Map(avancePorGrupo(catalogo, avance).map(({ grupo, porcentaje }) => [grupo, porcentaje]));
+    const enCurso: { grupo: string; nombre: string; url: string; porcentaje: number }[] = [];
+
     for (const grupo of grupos) {
-      const porcentaje = porGrupo.get(grupo.dataset.avanceGrupo ?? '') ?? 0;
+      const clave = grupo.dataset.avanceGrupo ?? '';
+      const porcentaje = porGrupo.get(clave) ?? 0;
       grupo.querySelector<HTMLElement>('[data-porcentaje]')!.textContent = String(porcentaje);
       grupo.querySelector<HTMLProgressElement>('progress')!.value = porcentaje;
+      if (porcentaje > 0 && porcentaje < 100) {
+        enCurso.push({
+          grupo: clave,
+          nombre: grupo.dataset.nombreGrupo ?? clave,
+          url: grupo.dataset.urlGrupo ?? '#',
+          porcentaje,
+        });
+      }
+    }
+
+    if (bloqueEnCurso && listaEnCurso) {
+      if (enCurso.length > 0) {
+        bloqueEnCurso.hidden = false;
+        const nodos = enCurso.map(({ grupo, nombre, url, porcentaje }) => {
+          const li = document.createElement('li');
+          li.className = 'grid gap-1.5';
+          const fila = document.createElement('p');
+          fila.className = 'flex items-baseline justify-between gap-2 text-sm';
+          const a = document.createElement('a');
+          a.href = url;
+          a.className = 'font-medium text-texto hover:text-acento hover:underline underline-offset-4';
+          a.textContent = nombre === grupo ? grupo : `${grupo} · ${nombre}`;
+          const pct = document.createElement('span');
+          pct.className = 'shrink-0 font-mono text-xs text-acento tabular-nums';
+          pct.textContent = `Lectura: ${porcentaje} %`;
+          fila.append(a, pct);
+          const prog = document.createElement('progress');
+          prog.max = 100;
+          prog.value = porcentaje;
+          prog.setAttribute('aria-label', `Lectura en curso de ${grupo}`);
+          prog.className = 'block h-1.5 w-full overflow-hidden rounded-full';
+          li.append(fila, prog);
+          return li;
+        });
+        listaEnCurso.replaceChildren(...nodos);
+      } else {
+        bloqueEnCurso.hidden = true;
+      }
     }
   } catch {
-    siguiente.textContent = 'Tu avance no está disponible en este navegador.';
+    siguiente.textContent = 'Tu lectura no está disponible en este navegador.';
     racha.textContent = '';
   }
 }

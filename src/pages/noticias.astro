@@ -46,7 +46,7 @@ try {
           tabindex={id === 'todas' ? 0 : -1}
           aria-controls="panel-noticias"
           data-categoria={id}
-          class="min-h-toque rounded-completo border border-borde px-4 text-sm transition-transform duration-(--duracion-rapida) ease-(--curva-estandar) hover:border-borde-fuerte active:scale-[0.97] motion-reduce:transition-none aria-selected:border-acento aria-selected:bg-seleccion aria-selected:font-semibold aria-selected:text-acento"
+          class="chip aria-selected:border-acento aria-selected:bg-seleccion aria-selected:font-semibold aria-selected:text-acento"
         >{titulo}</button>
       ))}
     </div>
@@ -55,7 +55,7 @@ try {
         {error ? 'No se pudo cargar el lote de noticias.' : 'Aún no hay noticias.'}
       </p>
       <ul data-tarjetas-noticias class="grid gap-6"></ul>
-      <button type="button" data-mas-noticias hidden class="mt-6 min-h-toque w-full rounded-completo border border-borde px-4 text-sm text-acento hover:border-borde-fuerte">Mostrar más noticias</button>
+      <button type="button" data-mas-noticias hidden class="btn btn-secundario mt-6 w-full">Mostrar más noticias</button>
     </div>
     <Tarjeta />
     <noscript>

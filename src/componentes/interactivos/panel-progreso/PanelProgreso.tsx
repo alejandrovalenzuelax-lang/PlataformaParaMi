@@ -88,36 +88,53 @@ export function PanelProgreso({ catalogo }: Props) {
   const transicion = reducirMovimiento ? '' : 'transition-opacity duration-150';
 
   return (
-    <div className={`grid max-w-contenido gap-6 ${transicion}`}>
+    <div className={`grid max-w-contenido gap-8 ${transicion}`}>
       <p role="status" className="text-sm font-medium text-secundario tabular-nums">
         {cargando
           ? 'Cargando tu historial guardado en este navegador...'
           : `${iniciadasTotal} de ${catalogo.length} lecciones iniciadas · ${dominadasTotal} dominadas · Racha actual: ${calendario.rachaActual} ${calendario.rachaActual === 1 ? 'día' : 'días'}.`}
       </p>
 
-      <section className="tarjeta min-w-0" aria-labelledby="regla-dominio">
-        <h2 id="regla-dominio" className="text-lg font-semibold text-texto">Cómo se calcula el dominio</h2>
-        <p className="mt-2 max-w-lectura text-sm leading-relaxed text-secundario">
-          Cada lección recibe un puntaje de 0 a 100 % combinando tres señales guardadas localmente en tu navegador:
+      <section className="seccion-abierta min-w-0" aria-labelledby="regla-dominio">
+        <h2 id="regla-dominio" className="text-xl font-semibold text-texto">Cómo se calcula el dominio</h2>
+        <p className="mt-2 max-w-lectura text-base leading-relaxed text-secundario">
+          La plataforma mide dos señales distintas y las muestra por separado para no confundir recorrer una página con dominar un tema:
         </p>
-        <ul className="mt-2.5 list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
-          <li><strong>40 % avance de lectura:</strong> porcentaje leído de la lección.</li>
-          <li><strong>30 % práctica:</strong> porcentaje de aciertos en las preguntas respondidas de esa lección.</li>
-          <li><strong>30 % memoria FSRS:</strong> estabilidad promedio de sus tarjetas repasadas frente a una meta de {META_ESTABILIDAD_DIAS} días.</li>
-        </ul>
-        <p className="mt-2.5 text-xs text-secundario">
-          Niveles: Sin iniciar (0 % sin actividad) · En inicio (1–39 %) · En progreso (40–74 %) · Dominada (75–100 %).
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="tarjeta min-w-0">
+            <p className="font-semibold text-texto">Lectura</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-secundario">
+              Mide hasta dónde bajaste en la página de cada lección. Sirve para saber dónde retomarla, pero no prueba que hayas entendido el tema. En una materia es el promedio de sus lecciones.
+            </p>
+          </div>
+
+          <div className="tarjeta min-w-0">
+            <p className="font-semibold text-texto">Dominio (0 a 100 %)</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-secundario">
+              Combina tres evidencias guardadas solo en tu navegador:
+            </p>
+            <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-relaxed text-texto">
+              <li><strong>40 % lectura:</strong> porcentaje leído de la lección.</li>
+              <li><strong>30 % preguntas:</strong> porcentaje de aciertos en las preguntas respondidas.</li>
+              <li><strong>30 % memoria FSRS:</strong> estabilidad promedio de tus tarjetas repasadas frente a una meta de {META_ESTABILIDAD_DIAS} días.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="mt-3 text-sm text-secundario">
+          Niveles de dominio: Sin iniciar (0 % sin actividad) · En inicio (1–39 %) · En progreso (40–74 %) · Dominada (75–100 %).
         </p>
       </section>
 
-      <section className="tarjeta min-w-0" aria-labelledby="calendario-estudio">
-        <h2 id="calendario-estudio" className="text-lg font-semibold text-texto">Calendario de estudio (últimas 12 semanas)</h2>
+      <section className="seccion-abierta min-w-0" aria-labelledby="calendario-estudio">
+        <h2 id="calendario-estudio" className="text-xl font-semibold text-texto">Calendario de estudio (últimas 12 semanas)</h2>
         <p className="mt-1.5 text-sm text-secundario tabular-nums">
-          Estudiaste <strong>{calendario.diasEstudiadosEnPeriodo.length} de los últimos 84 días</strong> · Racha actual: <strong>{calendario.rachaActual} {calendario.rachaActual === 1 ? 'día' : 'días'}</strong> · Mejor racha: <strong>{calendario.rachaMaxima} {calendario.rachaMaxima === 1 ? 'día' : 'días'}</strong>.
+          Estudiaste <strong className="text-texto">{calendario.diasEstudiadosEnPeriodo.length} de los últimos 84 días</strong> · Racha actual: <strong className="text-texto">{calendario.rachaActual} {calendario.rachaActual === 1 ? 'día' : 'días'}</strong> · Mejor racha: <strong className="text-texto">{calendario.rachaMaxima} {calendario.rachaMaxima === 1 ? 'día' : 'días'}</strong>.
         </p>
 
         <div
-          className="mt-4 max-w-full overflow-x-auto pb-2"
+          className="mt-4 max-w-full overflow-x-auto rounded-control border border-borde bg-superficie p-4"
           tabIndex={0}
           role="region"
           aria-label="Cuadrícula de estudio de las últimas 12 semanas"
@@ -143,12 +160,12 @@ export function PanelProgreso({ catalogo }: Props) {
           </div>
         </div>
 
-        <p className="mt-2 text-xs text-secundario">
+        <p className="mt-2 text-sm text-secundario">
           Leyenda: recuadro relleno = día con estudio registrado; recuadro vacío = sin actividad.
         </p>
 
         <details className="mt-3 text-sm">
-          <summary className="cursor-pointer font-medium text-acento underline underline-offset-4">
+          <summary className="inline-flex min-h-toque cursor-pointer items-center font-medium text-acento underline underline-offset-4">
             Ver lista en texto de días estudiados ({calendario.diasEstudiadosEnPeriodo.length})
           </summary>
           {calendario.diasEstudiadosEnPeriodo.length > 0 ? (
@@ -163,78 +180,137 @@ export function PanelProgreso({ catalogo }: Props) {
         </details>
       </section>
 
-      <div className="grid min-w-0 gap-6 lg:grid-cols-2">
-        <section className="tarjeta min-w-0" aria-labelledby="avance-materias">
-          <h2 id="avance-materias" className="text-lg font-semibold text-texto">Avance por materia</h2>
-          <ul className="mt-3.5 grid gap-3.5">
-            {materiasResumen.map((g) => (
-              <li key={g.grupo}>
-                <p className="flex flex-wrap justify-between gap-x-2 gap-y-0.5 text-sm">
-                  <span className="font-mono font-semibold text-texto">{g.grupo}</span>
-                  <span className="text-xs text-secundario tabular-nums">
-                    Dominio {g.dominioPromedio} % · Lectura {g.avancePromedio} % ({g.dominadas}/{g.totalLecciones} dominadas)
-                  </span>
-                </p>
-                <progress
-                  max={100}
-                  value={g.dominioPromedio}
-                  className="mt-1.5 block h-1.5 w-full accent-acento"
-                  aria-label={`Dominio promedio de ${g.grupo}: ${g.dominioPromedio} por ciento`}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
+      <section className="seccion-abierta min-w-0" aria-labelledby="resumen-lectura-dominio">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="resumen-lectura-dominio" className="text-xl font-semibold text-texto">Lectura y dominio por grupo</h2>
+          <details className="ayuda-metrica">
+            <summary>¿Qué diferencia hay entre Dominio y Lectura?</summary>
+            <div className="ayuda-metrica-cuerpo">
+              <p>
+                <strong>Dominio</strong> (barra gruesa) reúne 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas.{' '}
+                <strong>Lectura</strong> (barra delgada) solo registra cuánto bajaste en las páginas.
+              </p>
+            </div>
+          </details>
+        </div>
 
-        <section className="tarjeta min-w-0" aria-labelledby="avance-caminos">
-          <h2 id="avance-caminos" className="text-lg font-semibold text-texto">Avance por camino de la ruta</h2>
-          <ul className="mt-3.5 grid gap-3.5">
-            {caminosResumen.map((g) => (
-              <li key={g.grupo}>
-                <p className="flex flex-wrap justify-between gap-x-2 gap-y-0.5 text-sm">
-                  <span className="font-semibold text-texto">{g.grupo}</span>
-                  <span className="text-xs text-secundario tabular-nums">
-                    Dominio {g.dominioPromedio} % · Lectura {g.avancePromedio} % ({g.dominadas}/{g.totalLecciones} dominadas)
-                  </span>
-                </p>
-                <progress
-                  max={100}
-                  value={g.dominioPromedio}
-                  className="mt-1.5 block h-1.5 w-full accent-acento"
-                  aria-label={`Dominio promedio de ${g.grupo}: ${g.dominioPromedio} por ciento`}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+        <div className="mt-5 grid min-w-0 gap-6 lg:grid-cols-2">
+          <section className="tarjeta min-w-0" aria-labelledby="avance-materias">
+            <h3 id="avance-materias" className="text-lg font-semibold text-texto">Materias</h3>
+            <ul className="mt-4 grid gap-4">
+              {materiasResumen.map((g) => (
+                <li key={g.grupo} className="border-b border-borde pb-3.5 last:border-b-0 last:pb-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm">
+                    <span className="font-mono font-semibold text-texto">{g.grupo}</span>
+                    <span className="text-sm text-secundario tabular-nums">
+                      {g.dominadas}/{g.totalLecciones} dominadas
+                    </span>
+                  </div>
 
-      <section className="tarjeta min-w-0" aria-labelledby="mas-dificil">
-        <h2 id="mas-dificil" className="text-lg font-semibold text-texto">Lo que más te cuesta</h2>
+                  <div className="mt-2 grid gap-1.5">
+                    <div>
+                      <div className="flex justify-between text-xs tabular-nums">
+                        <span className="font-medium text-exito">Dominio</span>
+                        <span className="font-semibold text-texto">{g.dominioPromedio} %</span>
+                      </div>
+                      <progress
+                        max={100}
+                        value={g.dominioPromedio}
+                        className="barra-dominio mt-1 block h-2 w-full"
+                        aria-label={`Dominio promedio de ${g.grupo}: ${g.dominioPromedio} por ciento`}
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between text-xs tabular-nums text-secundario">
+                        <span>Lectura</span>
+                        <span>{g.avancePromedio} %</span>
+                      </div>
+                      <progress
+                        max={100}
+                        value={g.avancePromedio}
+                        className="mt-1 block h-1 w-full accent-acento opacity-80"
+                        aria-label={`Lectura promedio de ${g.grupo}: ${g.avancePromedio} por ciento`}
+                      />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="tarjeta min-w-0" aria-labelledby="avance-caminos">
+            <h3 id="avance-caminos" className="text-lg font-semibold text-texto">Caminos de la ruta</h3>
+            <ul className="mt-4 grid gap-4">
+              {caminosResumen.map((g) => (
+                <li key={g.grupo} className="border-b border-borde pb-3.5 last:border-b-0 last:pb-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm">
+                    <span className="font-semibold text-texto">{g.grupo}</span>
+                    <span className="text-sm text-secundario tabular-nums">
+                      {g.dominadas}/{g.totalLecciones} dominadas
+                    </span>
+                  </div>
+
+                  <div className="mt-2 grid gap-1.5">
+                    <div>
+                      <div className="flex justify-between text-xs tabular-nums">
+                        <span className="font-medium text-exito">Dominio</span>
+                        <span className="font-semibold text-texto">{g.dominioPromedio} %</span>
+                      </div>
+                      <progress
+                        max={100}
+                        value={g.dominioPromedio}
+                        className="barra-dominio mt-1 block h-2 w-full"
+                        aria-label={`Dominio promedio de ${g.grupo}: ${g.dominioPromedio} por ciento`}
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between text-xs tabular-nums text-secundario">
+                        <span>Lectura</span>
+                        <span>{g.avancePromedio} %</span>
+                      </div>
+                      <progress
+                        max={100}
+                        value={g.avancePromedio}
+                        className="mt-1 block h-1 w-full accent-acento opacity-80"
+                        aria-label={`Lectura promedio de ${g.grupo}: ${g.avancePromedio} por ciento`}
+                      />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section className="seccion-abierta min-w-0" aria-labelledby="mas-dificil">
+        <h2 id="mas-dificil" className="text-xl font-semibold text-texto">Lo que más te cuesta</h2>
         {masDificil.length > 0 ? (
           <ul className="mt-3 divide-y divide-borde border-y border-borde">
             {masDificil.map(({ dominio: item, motivo }) => (
-              <li key={item.leccion.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+              <li key={item.leccion.id} className="flex flex-wrap items-center justify-between gap-2 py-3.5">
                 <div className="min-w-0">
                   <a href={item.leccion.url} className="enlace font-medium">
                     {item.leccion.titulo}
                   </a>
-                  <p className="text-xs text-secundario">{item.leccion.grupo}</p>
+                  <p className="text-sm text-secundario">{item.leccion.grupo}</p>
                 </div>
                 <span className="insignia">{motivo}</span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-sm leading-relaxed text-secundario">
+          <p className="mt-2 max-w-lectura text-sm leading-relaxed text-secundario">
             Todavía no hay lecciones con fallos u olvidos registrados. Conforme respondas preguntas y repases tarjetas, aquí verás tus prioridades de refuerzo.
           </p>
         )}
       </section>
 
-      <section className="tarjeta min-w-0" aria-labelledby="dominio-por-leccion">
+      <section className="seccion-abierta min-w-0" aria-labelledby="dominio-por-leccion">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="dominio-por-leccion" className="text-lg font-semibold text-texto">Dominio por lección</h2>
+          <h2 id="dominio-por-leccion" className="text-xl font-semibold text-texto">Detalle por lección</h2>
           <label className="flex flex-wrap items-center gap-2 text-sm">
             <span className="font-medium text-secundario">Filtrar grupo:</span>
             <select
@@ -250,35 +326,35 @@ export function PanelProgreso({ catalogo }: Props) {
           </label>
         </div>
 
-        <div className="mt-4 max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Tabla de dominio por lección">
-          <table className="w-full min-w-[34rem] border-collapse text-start text-sm">
+        <div className="mt-4 max-w-full overflow-x-auto rounded-control border border-borde bg-superficie" tabIndex={0} role="region" aria-label="Tabla de dominio por lección">
+          <table className="w-full min-w-[36rem] border-collapse text-start text-sm">
             <thead>
-              <tr className="border-b border-borde text-xs uppercase tracking-wide text-secundario">
-                <th className="py-2.5 pe-4 font-semibold">Lección</th>
-                <th className="py-2.5 pe-4 font-semibold">Grupo</th>
-                <th className="py-2.5 pe-4 font-semibold">Lectura</th>
-                <th className="py-2.5 pe-4 font-semibold">Aciertos</th>
-                <th className="py-2.5 pe-4 font-semibold">Memoria FSRS</th>
-                <th className="py-2.5 pe-4 font-semibold">Dominio</th>
-                <th className="py-2.5 font-semibold">Nivel</th>
+              <tr className="border-b border-borde bg-superficie-alt text-secundario">
+                <th className="px-3.5 py-2.5 font-semibold">Lección</th>
+                <th className="px-3.5 py-2.5 font-semibold">Grupo</th>
+                <th className="px-3.5 py-2.5 font-semibold">Lectura</th>
+                <th className="px-3.5 py-2.5 font-semibold">Aciertos</th>
+                <th className="px-3.5 py-2.5 font-semibold">Memoria FSRS</th>
+                <th className="px-3.5 py-2.5 font-semibold">Dominio</th>
+                <th className="px-3.5 py-2.5 font-semibold">Nivel</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-borde tabular-nums">
               {dominiosFiltrados.map((item) => (
                 <tr key={item.leccion.id}>
-                  <td className="py-2.5 pe-4">
+                  <td className="px-3.5 py-2.5">
                     <a href={item.leccion.url} className="enlace">{item.leccion.titulo}</a>
                   </td>
-                  <td className="py-2.5 pe-4 font-mono text-xs text-secundario">{item.leccion.grupo}</td>
-                  <td className="py-2.5 pe-4">{item.lectura} %</td>
-                  <td className="py-2.5 pe-4">
+                  <td className="px-3.5 py-2.5 font-mono text-xs text-secundario">{item.leccion.grupo}</td>
+                  <td className="px-3.5 py-2.5">{item.lectura} %</td>
+                  <td className="px-3.5 py-2.5">
                     {item.intentos > 0 ? `${item.aciertos}/${item.intentos} (${item.aciertosPct} %)` : '—'}
                   </td>
-                  <td className="py-2.5 pe-4">
+                  <td className="px-3.5 py-2.5">
                     {item.estabilidadPromedio > 0 ? `${item.estabilidadPromedio} d (${item.memoriaPct} %)` : '—'}
                   </td>
-                  <td className="py-2.5 pe-4 font-semibold">{item.dominio} %</td>
-                  <td className="py-2.5 text-secundario">{item.nivel}</td>
+                  <td className="px-3.5 py-2.5 font-semibold text-exito">{item.dominio} %</td>
+                  <td className="px-3.5 py-2.5 text-secundario">{item.nivel}</td>
                 </tr>
               ))}
             </tbody>

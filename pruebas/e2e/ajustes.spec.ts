@@ -23,7 +23,7 @@ test('exporta, borra e importa nota, avance y tarjeta consultable por vencimient
   await page.getByRole('heading', { name: 'Fuentes' }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('progressbar', { name: 'Avance de lectura' })).toHaveJSProperty('value', 100);
   await page.goto('/materias/fp27/');
-  await expect(page.getByText('Avance: 100 %')).toBeVisible();
+  await expect(page.getByText(/Lectura: 100 %/)).toBeVisible();
   await page.goto('/repasar/');
   await expect(page.getByText('1 tarjeta lista para repasar.')).toBeVisible();
 
@@ -48,7 +48,7 @@ test('exporta, borra e importa nota, avance y tarjeta consultable por vencimient
   await page.goto('/apuntes/');
   await expect(page.getByText('No hay apuntes para mostrar.')).toBeVisible();
   await page.goto('/materias/fp27/');
-  await expect(page.locator('[data-progreso="materias/fp27/01-ejemplo"]')).toHaveText('Avance: 0 %');
+  await expect(page.locator('[data-progreso="materias/fp27/01-ejemplo"]')).toContainText('Lectura: 0 %');
   await page.goto('/repasar/');
   await expect(page.getByText('No tienes tarjetas listas para repasar.')).toBeVisible();
 
@@ -61,7 +61,7 @@ test('exporta, borra e importa nota, avance y tarjeta consultable por vencimient
   await page.goto('/apuntes/');
   await expect(page.getByText('Repasar la tabla con el respaldo.')).toBeVisible();
   await page.goto('/materias/fp27/');
-  await expect(page.getByText('Avance: 100 %')).toBeVisible();
+  await expect(page.getByText(/Lectura: 100 %/)).toBeVisible();
   await page.goto('/repasar/');
   await expect(page.getByText('1 tarjeta lista para repasar.')).toBeVisible();
   await expect(page.getByRole('heading', { name: '¿Cuándo devuelve 1 una AND?' })).toBeVisible();

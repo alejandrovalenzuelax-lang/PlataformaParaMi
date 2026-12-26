@@ -1,0 +1,32 @@
+---
+interface Props {
+  tipo: 'lectura' | 'dominio' | 'ambas';
+}
+
+const { tipo } = Astro.props;
+const etiqueta =
+  tipo === 'lectura'
+    ? '¿Qué es Lectura?'
+    : tipo === 'dominio'
+      ? '¿Qué es Dominio?'
+      : 'Lectura y Dominio';
+---
+
+<details class="ayuda-metrica">
+  <summary aria-label={`Explicación: ${etiqueta}`}>
+    <span aria-hidden="true">?</span>
+    <span>{etiqueta}</span>
+  </summary>
+  <div class="ayuda-metrica-panel max-w-[34rem]">
+    {(tipo === 'lectura' || tipo === 'ambas') && (
+      <p>
+        <strong class="text-texto">Lectura:</strong> qué tanto bajaste en la página de cada lección (en una materia es el promedio de sus lecciones). No prueba que hayas entendido el tema.
+      </p>
+    )}
+    {(tipo === 'dominio' || tipo === 'ambas') && (
+      <p class:list={[tipo === 'ambas' && 'mt-2']}>
+        <strong class="text-texto">Dominio:</strong> combina 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas de repaso.
+      </p>
+    )}
+  </div>
+</details>

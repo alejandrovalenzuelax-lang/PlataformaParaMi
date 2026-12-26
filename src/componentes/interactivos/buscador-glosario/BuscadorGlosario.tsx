@@ -80,20 +80,20 @@ export function BuscadorGlosario({ entradas }: Props) {
               <h2 id={`titulo-letra-${letra}`} className="border-b border-borde pb-1.5 font-mono text-xl font-semibold text-texto">
                 {letra}
               </h2>
-              <dl className="mt-3 grid gap-3">
+              <dl className="mt-3 divide-y divide-borde border-b border-borde">
                 {items.map((item) => (
                   <div
                     key={item.id}
                     id={`termino-${item.id}`}
-                    className="tarjeta"
+                    className="py-4"
                   >
                     <dt className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-semibold text-texto">{item.termino}</span>
+                      <span className="text-base font-semibold text-texto">{item.termino}</span>
                       <span className="insignia">{etiquetaGrupo(item)}</span>
                     </dt>
-                    <dd className="mt-2 text-sm leading-relaxed text-secundario">
+                    <dd className="mt-1.5 text-base leading-relaxed text-secundario">
                       <p>{item.definicion}</p>
-                      <p className="mt-2.5">
+                      <p className="mt-2 text-sm">
                         <a href={item.leccion} className="enlace font-medium">
                           Ver en la lección
                         </a>

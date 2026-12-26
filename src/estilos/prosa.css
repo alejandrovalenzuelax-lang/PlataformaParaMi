@@ -1,10 +1,9 @@
 @reference "./tokens.css";
 
 /* ==========================================================================
-   Lectura larga (.prosa)
-   Texto de las lecciones e índices de materia. Pensado para sesiones de una o
-   dos horas: letra más grande que la interfaz, interlineado amplio, renglones
-   de 60 a 72 caracteres y títulos que marcan secciones como en una libreta.
+   Lectura larga (.prosa) — Papel y Pino
+   17 px en celular, 18 px en computadora, interlineado 1.72 y medida 66ch.
+   Jerarquía editorial con espacio y tipografía, sin exceso de cajas.
    ========================================================================== */
 
 @layer components {
@@ -22,35 +21,26 @@
     margin-block-start: 1.15em;
   }
 
-  /* Cada sección arranca con una pestaña de color, como el separador de una libreta. */
+  /* Títulos de sección limpios con separador sutil y marca mínima */
   .prosa > h2 {
-    position: relative;
-    margin-block-start: 2.6em;
-    padding-block-start: 0.9em;
+    margin-block-start: 2.75em;
+    padding-block-start: 1em;
     border-block-start: 1px solid var(--color-borde);
-    font-size: 1.42em;
-    line-height: 1.25;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 1.44em;
+    line-height: 1.24;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-texto);
     scroll-margin-top: 4.5rem;
   }
 
-  .prosa > h2::before {
-    content: "";
-    position: absolute;
-    inset-block-start: -2px;
-    inset-inline-start: 0;
-    inline-size: 2.5rem;
-    block-size: 3px;
-    border-radius: 0 0 2px 2px;
-    background: var(--color-acento);
-  }
-
   .prosa > h3 {
-    margin-block-start: 2em;
-    font-size: 1.14em;
-    line-height: 1.35;
+    margin-block-start: 2.05em;
+    font-size: 1.16em;
+    line-height: 1.32;
     font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--color-texto);
     scroll-margin-top: 4.5rem;
   }
 
@@ -64,7 +54,7 @@
   .prosa > h2 + *,
   .prosa > h3 + *,
   .prosa > h4 + * {
-    margin-block-start: 0.6em;
+    margin-block-start: 0.65em;
   }
 
   .prosa > :first-child {
@@ -84,8 +74,8 @@
     color: var(--color-acento);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    text-decoration-color: color-mix(in oklab, var(--color-acento) 45%, transparent);
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in oklab, var(--color-acento) 48%, transparent);
   }
 
   .prosa a:not(astro-island *):hover {
@@ -94,7 +84,7 @@
 
   .prosa > ul,
   .prosa > ol {
-    padding-inline-start: 1.4em;
+    padding-inline-start: 1.45em;
   }
 
   .prosa > ul {
@@ -115,25 +105,26 @@
   }
 
   .prosa > :is(ul, ol) li::marker {
-    color: var(--color-texto-tenue);
+    color: var(--color-acento);
   }
 
   .prosa > ol > li::marker {
     font-family: var(--font-mono);
-    font-size: 0.9em;
+    font-size: 0.88em;
+    font-weight: 500;
   }
 
   .prosa > blockquote {
-    padding: 0.2em 0 0.2em 1.1em;
-    border-inline-start: 3px solid var(--color-borde-fuerte);
+    padding: 0.35em 0 0.35em 1.15em;
+    border-inline-start: 2px solid var(--color-acento);
     color: var(--color-secundario);
   }
 
   .prosa :not(pre) > code:not(astro-island *) {
-    padding: 0.12em 0.36em;
+    padding: 0.12em 0.38em;
     border-radius: var(--radius-sm);
     background: var(--color-superficie-alt);
-    font-size: 0.88em;
+    font-size: 0.87em;
     color: var(--color-texto);
     overflow-wrap: anywhere;
   }
@@ -146,7 +137,7 @@
   .prosa > hr {
     border: 0;
     border-block-start: 1px solid var(--color-borde);
-    margin-block: 2.4em;
+    margin-block: 2.5em;
   }
 
   .prosa > table {
@@ -159,7 +150,7 @@
 
   .prosa > table th,
   .prosa > table td {
-    padding: 0.55em 0.75em;
+    padding: 0.6em 0.75em;
     border-block-end: 1px solid var(--color-borde);
     text-align: start;
     vertical-align: top;
@@ -169,6 +160,7 @@
   .prosa > table th {
     font-weight: 600;
     background: var(--color-superficie-alt);
+    color: var(--color-texto);
   }
 
   .prosa img,
@@ -176,6 +168,14 @@
   .prosa video,
   .prosa iframe {
     max-inline-size: 100%;
+  }
+
+  /* Diagramas SVG propios (public/imagenes/*.svg): superficie clara en modo oscuro para legibilidad */
+  .prosa img[src$=".svg"] {
+    background: var(--color-superficie-diagrama);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
   }
 
   /* Los interactivos conservan su tamaño de interfaz; los avisos, uno apenas menor que el texto. */
@@ -198,7 +198,7 @@
 @layer base {
   progress {
     appearance: none;
-    block-size: 0.5rem;
+    block-size: 0.4375rem;
     border: 0;
     border-radius: var(--radius-completo);
     overflow: hidden;
@@ -219,5 +219,18 @@
   progress::-moz-progress-bar {
     background: var(--color-acento);
     border-radius: var(--radius-completo);
+  }
+
+  /* Distinción visual para barra de Dominio frente a barra de Lectura */
+  progress.barra-dominio {
+    color: var(--color-exito);
+  }
+
+  progress.barra-dominio::-webkit-progress-value {
+    background: var(--color-exito);
+  }
+
+  progress.barra-dominio::-moz-progress-bar {
+    background: var(--color-exito);
   }
 }

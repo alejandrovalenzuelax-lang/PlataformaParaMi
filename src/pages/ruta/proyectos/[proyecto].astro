@@ -40,13 +40,13 @@ const { proyecto, previas } = Astro.props;
       <span class="insignia">Etapa {proyecto.etapa} · {proyecto.une}</span>
     </div>
 
-    <div class="mt-6 grid gap-6">
-      <section class="tarjeta" aria-labelledby="objetivo">
+    <div class="mt-6 grid gap-8">
+      <section class="seccion-abierta" aria-labelledby="objetivo">
         <h2 id="objetivo" class="text-lg font-semibold text-texto">Objetivo</h2>
         <p class="mt-2 leading-relaxed text-texto">{proyecto.objetivo}</p>
       </section>
 
-      <section class="tarjeta" aria-labelledby="lecciones-previas">
+      <section class="seccion-abierta" aria-labelledby="lecciones-previas">
         <h2 id="lecciones-previas" class="text-lg font-semibold text-texto">Lecciones previas recomendadas</h2>
         <ul class="mt-2.5 list-disc space-y-1.5 ps-5">
           {previas.map((item) => (
@@ -57,23 +57,23 @@ const { proyecto, previas } = Astro.props;
         </ul>
       </section>
 
-      <section class="tarjeta" aria-labelledby="requisitos">
+      <section class="seccion-abierta" aria-labelledby="requisitos">
         <h2 id="requisitos" class="text-lg font-semibold text-texto">Requisitos</h2>
-        <ul class="mt-2.5 list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-texto">
+        <ul class="mt-2.5 list-disc space-y-1.5 ps-5 text-base leading-relaxed text-texto">
           {proyecto.requisitos.map((req) => <li>{req}</li>)}
         </ul>
       </section>
 
       <ListaProyecto client:load proyecto={proyecto} />
 
-      <section class="tarjeta" aria-labelledby="criterios-terminado">
+      <section class="seccion-abierta" aria-labelledby="criterios-terminado">
         <h2 id="criterios-terminado" class="text-lg font-semibold text-texto">Criterios de «terminado»</h2>
-        <ul class="mt-2.5 list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-texto">
+        <ul class="mt-2.5 list-disc space-y-1.5 ps-5 text-base leading-relaxed text-texto">
           {proyecto.criteriosTerminado.map((criterio) => <li>{criterio}</li>)}
         </ul>
       </section>
 
-      <section class="tarjeta" aria-labelledby="recursos">
+      <section class="seccion-abierta" aria-labelledby="recursos">
         <h2 id="recursos" class="text-lg font-semibold text-texto">Recursos comprobados</h2>
         <ul class="mt-3 divide-y divide-borde border-y border-borde">
           {proyecto.recursos.map((recurso) => (
