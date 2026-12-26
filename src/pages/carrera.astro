@@ -62,16 +62,16 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
       <MapaSeriacion client:visible bloques={mapa.bloques} aristas={mapa.aristas} />
     </section>
 
-    <section class="mt-10 max-w-lectura" aria-labelledby="bases-ahora">
+    <section class="seccion-abierta mt-10 max-w-lectura" aria-labelledby="bases-ahora">
       <h2 id="bases-ahora" class="text-xl font-semibold text-texto">Bases que complementar desde ahora</h2>
       <p class="mt-1.5 text-sm text-secundario">
         Temas transversales que piden varias materias y que puedes adelantar hoy en la <a href="/ruta/" class="enlace">ruta de estudio</a>.
       </p>
-      <ol class="mt-4 grid gap-3">
+      <ol class="mt-4 divide-y divide-borde border-y border-borde">
         {mapa.bases.map((base) => {
           const enlaces = enlazarBaseConRuta(base.titulo, rutasPublicadas);
           return (
-            <li class="tarjeta">
+            <li class="py-4">
               <p class="font-semibold text-texto">
                 <span class="me-1.5 font-mono text-xs text-secundario">{base.numero}.</span>
                 {base.titulo}
@@ -80,7 +80,7 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
               <p class="mt-1 text-sm text-secundario">
                 La piden: {base.laPiden.length > 0 ? base.laPiden.join(', ') : 'Todas'} · Cuándo: {base.cuando}
               </p>
-              <div class="mt-2.5 flex flex-wrap gap-3 text-sm">
+              <div class="mt-2 flex flex-wrap gap-3 text-sm">
                 {enlaces.map((e) => (
                   <a href={e.href} class="enlace font-medium">{e.texto}</a>
                 ))}
@@ -91,17 +91,17 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
       </ol>
     </section>
 
-    <section class="mt-10 max-w-lectura" aria-labelledby="bloques-temarios">
+    <section class="seccion-abierta mt-10 max-w-lectura" aria-labelledby="bloques-temarios">
       <h2 id="bloques-temarios" class="mb-4 text-xl font-semibold text-texto">Bloques y temarios propuestos</h2>
       <div class="grid gap-8">
         {mapa.bloques.map((bloque) => (
           <section id={bloque.id} class="scroll-mt-20" aria-labelledby={`titulo-${bloque.id}`}>
-            <h3 id={`titulo-${bloque.id}`} class="mb-3 border-b border-borde pb-2 text-lg font-semibold text-texto">{bloque.titulo}</h3>
-            <ul class="grid gap-3">
+            <h3 id={`titulo-${bloque.id}`} class="mb-2 border-b border-borde pb-2 text-lg font-semibold text-texto">{bloque.titulo}</h3>
+            <ul class="divide-y divide-borde border-b border-borde">
               {bloque.materias.map((m) => {
                 const temario = temarios.get(m.clave);
                 return (
-                  <li id={`materia-${m.clave.toLowerCase()}`} class="tarjeta">
+                  <li id={`materia-${m.clave.toLowerCase()}`} class="py-4">
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
                       <p class="font-semibold text-texto">
                         <span class="me-2 font-mono text-xs text-secundario">{m.clave}</span>
@@ -113,7 +113,7 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
                         </a>
                       )}
                     </div>
-                    <p class="mt-1.5 text-sm text-secundario">
+                    <p class="mt-1 text-sm text-secundario">
                       Requiere: {m.requiere.length > 0 ? m.requiere.join(', ') : '—'}
                       {m.abreA.length > 0 && ` · Abre a: ${m.abreA.join(', ')}`}
                     </p>
@@ -121,8 +121,8 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
                       <p class="mt-1 text-sm text-secundario">Qué adelantar: {m.adelantarRuta}</p>
                     )}
                     {temario && temario.unidades.length > 0 && (
-                      <details class="mt-3 border-t border-borde pt-2.5 text-sm">
-                        <summary class="cursor-pointer font-medium text-acento underline underline-offset-4">
+                      <details class="mt-2.5 text-sm">
+                        <summary class="inline-flex min-h-toque cursor-pointer items-center font-medium text-acento underline underline-offset-4">
                           Ver temario propuesto ({temario.unidades.length} unidades)
                         </summary>
                         {temario.basesAntes && (

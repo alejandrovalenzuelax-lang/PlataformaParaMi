@@ -1,48 +1,49 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   PlataformaParaMi · Tokens de diseño (Dirección A: Cuaderno de Ingeniería)
+   PlataformaParaMi · Tokens de diseño (Dirección: Papel y Pino)
    Fuente de verdad: docs/DISENO.md
+   Paleta cálida de bajo deslumbramiento diseñada por separado para claro y oscuro.
    ========================================================================== */
 
 @theme {
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Superficies y texto */
-  --color-fondo: #f2f3f0;
-  --color-superficie: #fafaf8;
-  --color-superficie-alt: #e8eae5;
-  --color-texto: #1e222a;
-  --color-secundario: #454c58;
-  --color-texto-tenue: #59606c;
+  /* Superficies y texto (modo claro: papel lino cálido y tinta carbón) */
+  --color-fondo: #f5f1e8;
+  --color-superficie: #fbf9f4;
+  --color-superficie-alt: #eae3d5;
+  --color-texto: #211f1b;
+  --color-secundario: #4e4a42;
+  --color-texto-tenue: #635e54;
 
   /* Bordes */
-  --color-borde: #d2d6ce;
-  --color-borde-fuerte: #6f7682;
+  --color-borde: #d7cebe;
+  --color-borde-fuerte: #756d5f;
 
-  /* Acento principal (Cobalto Técnico) */
-  --color-acento: #1d4fb5;
-  --color-acento-hover: #173f91;
-  --color-acento-suave: #e2e9f7;
-  --color-seleccion: #e2e9f7;
-  --color-sobre-acento: #ffffff;
+  /* Acento principal (Verde Pino Profundo) */
+  --color-acento: #1b5e4b;
+  --color-acento-hover: #14493a;
+  --color-acento-suave: #dfece7;
+  --color-seleccion: #dfece7;
+  --color-sobre-acento: #fbf9f4;
 
-  /* Estados semánticos */
-  --color-exito: #156e3e;
-  --color-exito-suave: #e5f5ec;
-  --color-aviso: #9a4a06;
-  --color-aviso-suave: #fef3e2;
-  --color-error: #b91c1c;
-  --color-error-suave: #fdecec;
-  --color-info: #0e6278;
-  --color-info-suave: #e4f4f8;
+  /* Estados semánticos (distinguibles del acento y entre sí) */
+  --color-exito: #1f6b3b;
+  --color-exito-suave: #e2f1e7;
+  --color-aviso: #995108;
+  --color-aviso-suave: #fbf0dc;
+  --color-error: #b33226;
+  --color-error-suave: #fce9e7;
+  --color-info: #245a78;
+  --color-info-suave: #e2eef4;
 
-  /* Marcadores de subrayado (P-03) */
-  --color-subrayado-amarillo: #fef08a;
-  --color-subrayado-verde: #bbf7d0;
-  --color-subrayado-azul: #bfdbfe;
-  --color-subrayado-durazno: #fed7aa;
+  /* Marcadores de subrayado (P-03) — alto contraste en claro y oscuro */
+  --color-subrayado-amarillo: #f6e38f;
+  --color-subrayado-verde: #c5e8cd;
+  --color-subrayado-azul: #c6dff2;
+  --color-subrayado-durazno: #f8d2b2;
 
   /* Escala espacial, contenedores y radios */
   --spacing: 0.25rem;
@@ -57,10 +58,10 @@
   --radius-completo: 9999px;
 
   /* Movimiento */
-  --default-transition-duration: 120ms;
-  --duracion-rapida: 120ms;
+  --default-transition-duration: 140ms;
+  --duracion-rapida: 140ms;
   --duracion-base: 220ms;
-  --duracion-lenta: 420ms;
+  --duracion-lenta: 400ms;
   --curva-estandar: cubic-bezier(0.2, 0, 0, 1);
   --curva-salida: cubic-bezier(0.4, 0, 1, 1);
   --curva-salida-rapida: cubic-bezier(0.23, 1, 0.32, 1);
@@ -71,81 +72,86 @@
   /* Lectura larga: ver src/estilos/prosa.css */
   --texto-lectura: 1.0625rem;
   --interlineado-lectura: 1.72;
-  --medida-lectura: 68ch;
+  --medida-lectura: 66ch;
   --color-superficie-vidrio: color-mix(in oklab, var(--color-superficie) 92%, transparent);
-  --sombra-flotante: 0 2px 8px rgba(20, 25, 35, 0.1);
+  --color-superficie-diagrama: #fbf9f4;
+  --sombra-flotante: 0 4px 16px rgba(33, 31, 27, 0.12);
 }
 
+/* Modo oscuro automático (carbón cálido y salvia luminosa, sin negro puro) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --color-fondo: #16191e;
-    --color-superficie: #1c2027;
-    --color-superficie-alt: #242a33;
-    --color-texto: #d9dee6;
-    --color-secundario: #a9b1be;
-    --color-texto-tenue: #8f98a7;
+    --color-fondo: #171613;
+    --color-superficie: #201e1a;
+    --color-superficie-alt: #2a2722;
+    --color-texto: #e7e1d6;
+    --color-secundario: #b6aea0;
+    --color-texto-tenue: #9b9284;
 
-    --color-borde: #2f3640;
-    --color-borde-fuerte: #6f7988;
+    --color-borde: #38342d;
+    --color-borde-fuerte: #7c7467;
 
-    --color-acento: #8db5f6;
-    --color-acento-hover: #aac8fa;
-    --color-acento-suave: #1e2b42;
-    --color-seleccion: #1e2b42;
-    --color-sobre-acento: #10161f;
+    --color-acento: #6ec4a7;
+    --color-acento-hover: #8bd3ba;
+    --color-acento-suave: #183029;
+    --color-seleccion: #183029;
+    --color-sobre-acento: #101c18;
 
-    --color-exito: #4ade80;
-    --color-exito-suave: #122d21;
-    --color-aviso: #f5b041;
-    --color-aviso-suave: #33240d;
-    --color-error: #f87171;
-    --color-error-suave: #3a161a;
-    --color-info: #5ce1e6;
-    --color-info-suave: #102c34;
+    --color-exito: #78d08b;
+    --color-exito-suave: #172e1f;
+    --color-aviso: #ebb45c;
+    --color-aviso-suave: #332610;
+    --color-error: #f08a7e;
+    --color-error-suave: #381c1a;
+    --color-info: #7cc0dd;
+    --color-info-suave: #162b35;
 
-    --color-subrayado-amarillo: #4a3e0a;
-    --color-subrayado-verde: #123824;
-    --color-subrayado-azul: #173259;
-    --color-subrayado-durazno: #4a2712;
+    --color-subrayado-amarillo: #4d4012;
+    --color-subrayado-verde: #1b3b26;
+    --color-subrayado-azul: #1c354c;
+    --color-subrayado-durazno: #4d2c18;
 
-    --sombra-flotante: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --color-superficie-diagrama: #f5f1e8;
+    --sombra-flotante: 0 6px 20px rgba(0, 0, 0, 0.45);
   }
 }
 
+/* Modo oscuro manual */
 :root[data-tema="oscuro"] {
   color-scheme: dark;
 
-  --color-fondo: #16191e;
-  --color-superficie: #1c2027;
-  --color-superficie-alt: #242a33;
-  --color-texto: #d9dee6;
-  --color-secundario: #a9b1be;
-  --color-texto-tenue: #8f98a7;
+  --color-fondo: #171613;
+  --color-superficie: #201e1a;
+  --color-superficie-alt: #2a2722;
+  --color-texto: #e7e1d6;
+  --color-secundario: #b6aea0;
+  --color-texto-tenue: #9b9284;
 
-  --color-borde: #2f3640;
-  --color-borde-fuerte: #6f7988;
+  --color-borde: #38342d;
+  --color-borde-fuerte: #7c7467;
 
-  --color-acento: #8db5f6;
-  --color-acento-hover: #aac8fa;
-  --color-acento-suave: #1e2b42;
-  --color-seleccion: #1e2b42;
-  --color-sobre-acento: #10161f;
+  --color-acento: #6ec4a7;
+  --color-acento-hover: #8bd3ba;
+  --color-acento-suave: #183029;
+  --color-seleccion: #183029;
+  --color-sobre-acento: #101c18;
 
-  --color-exito: #4ade80;
-  --color-exito-suave: #122d21;
-  --color-aviso: #f5b041;
-  --color-aviso-suave: #33240d;
-  --color-error: #f87171;
-  --color-error-suave: #3a161a;
-  --color-info: #5ce1e6;
-  --color-info-suave: #102c34;
+  --color-exito: #78d08b;
+  --color-exito-suave: #172e1f;
+  --color-aviso: #ebb45c;
+  --color-aviso-suave: #332610;
+  --color-error: #f08a7e;
+  --color-error-suave: #381c1a;
+  --color-info: #7cc0dd;
+  --color-info-suave: #162b35;
 
-  --color-subrayado-amarillo: #4a3e0a;
-  --color-subrayado-verde: #123824;
-  --color-subrayado-azul: #173259;
-  --color-subrayado-durazno: #4a2712;
+  --color-subrayado-amarillo: #4d4012;
+  --color-subrayado-verde: #1b3b26;
+  --color-subrayado-azul: #1c354c;
+  --color-subrayado-durazno: #4d2c18;
 
-  --sombra-flotante: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --color-superficie-diagrama: #f5f1e8;
+  --sombra-flotante: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
 @media (min-width: 64rem) {
@@ -186,15 +192,25 @@
 }
 
 @layer base {
+  html {
+    scrollbar-color: var(--color-borde-fuerte) var(--color-fondo);
+  }
+
   body {
     @apply bg-fondo text-texto font-sans antialiased;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
+    caret-color: var(--color-acento);
   }
 
   h1,
   h2 {
     text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    letter-spacing: -0.028em;
   }
 
   code,

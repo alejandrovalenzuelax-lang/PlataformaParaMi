@@ -240,7 +240,7 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
         </div>
 
         <article className="tarjeta min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-secundario">Unidad: {actual.unidad}</p>
+          <p className="text-sm font-medium text-secundario">Unidad: {actual.unidad}</p>
           <h2 id="pregunta-actual" className="mt-2 text-lg font-semibold leading-snug text-texto">{actual.enunciado}</h2>
 
           <ul className="mt-4 grid gap-2.5">
@@ -252,9 +252,12 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
                     type="button"
                     aria-pressed={marcada}
                     onClick={() => setSeleccionadas((prev) => ({ ...prev, [actual.id]: idx }))}
-                    className="w-full min-h-toque rounded-control border border-borde bg-fondo px-4 py-2.5 text-start text-texto hover:border-borde-fuerte hover:bg-superficie-alt aria-pressed:border-acento aria-pressed:bg-seleccion aria-pressed:font-medium aria-pressed:text-acento"
+                    className="flex w-full min-h-toque items-center justify-between gap-3 rounded-control border border-borde bg-fondo px-4 py-2.5 text-start text-texto hover:border-borde-fuerte hover:bg-superficie-alt aria-pressed:border-acento aria-pressed:bg-seleccion aria-pressed:font-medium aria-pressed:text-acento"
                   >
-                    {opcion}
+                    <span>{opcion}</span>
+                    {marcada && (
+                      <span className="shrink-0 text-xs font-semibold text-acento" aria-hidden="true">Seleccionada</span>
+                    )}
                   </button>
                 </li>
               );
@@ -333,25 +336,25 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
       </section>
 
       {ultimoResultado && ultimoResultado.porUnidad.length > 0 && (
-        <section className="tarjeta min-w-0" aria-labelledby="resultado-por-unidad">
+        <section className="seccion-abierta min-w-0" aria-labelledby="resultado-por-unidad">
           <h2 id="resultado-por-unidad" className="text-lg font-semibold text-texto">Resultado por unidad</h2>
-          <div className="mt-3 max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Tabla de resultados por unidad">
+          <div className="mt-3 max-w-full overflow-x-auto rounded-control border border-borde bg-superficie" tabIndex={0} role="region" aria-label="Tabla de resultados por unidad">
             <table className="w-full border-collapse text-start text-sm">
               <thead>
-                <tr className="border-b border-borde text-xs uppercase tracking-wide text-secundario">
-                  <th className="py-2 pe-4 font-semibold">Unidad</th>
-                  <th className="py-2 pe-4 font-semibold">Aciertos</th>
-                  <th className="py-2 font-semibold">Porcentaje</th>
+                <tr className="border-b border-borde bg-superficie-alt text-secundario">
+                  <th className="px-3.5 py-2.5 font-semibold">Unidad</th>
+                  <th className="px-3.5 py-2.5 font-semibold">Aciertos</th>
+                  <th className="px-3.5 py-2.5 font-semibold">Porcentaje</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-borde tabular-nums">
                 {ultimoResultado.porUnidad.map((u) => (
                   <tr key={u.leccion}>
-                    <td className="py-2.5 pe-4">
+                    <td className="px-3.5 py-2.5">
                       <a href={`/${u.leccion}/`} className="enlace">{u.unidad}</a>
                     </td>
-                    <td className="py-2.5 pe-4">{u.aciertos} / {u.total}</td>
-                    <td className="py-2.5 font-semibold">{u.porcentaje} %</td>
+                    <td className="px-3.5 py-2.5">{u.aciertos} / {u.total}</td>
+                    <td className="px-3.5 py-2.5 font-semibold">{u.porcentaje} %</td>
                   </tr>
                 ))}
               </tbody>
@@ -361,22 +364,38 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
       )}
 
       {falladasResultado.length > 0 && (
-        <section className="tarjeta min-w-0" aria-labelledby="preguntas-falladas">
+        <section className="seccion-abierta min-w-0" aria-labelledby="preguntas-falladas">
           <h2 id="preguntas-falladas" className="text-lg font-semibold text-texto">Preguntas para repasar ({falladasResultado.length})</h2>
-          <ul className="mt-3 grid gap-3.5">
+          <ul className="mt-4 grid gap-4">
             {falladasResultado.map((pregunta) => {
               const elegida = seleccionadas[pregunta.id];
               return (
-                <li key={pregunta.id} className="rounded-control border border-borde bg-fondo p-4">
+                <li key={pregunta.id} className="tarjeta min-w-0">
                   <p className="text-xs text-secundario">{pregunta.unidad}</p>
                   <p className="mt-1 font-semibold text-texto">{pregunta.enunciado}</p>
-                  <p className="mt-2 text-sm text-secundario">
-                    Tu respuesta: {elegida !== undefined ? pregunta.opciones[elegida] : 'Sin responder'}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-acento">
-                    Correcta: {pregunta.opciones[pregunta.correcta]}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-secundario">{pregunta.explicacion[pregunta.correcta]}</p>
+
+                  <div className="mt-3 grid gap-2 text-sm">
+                    <p className="flex items-start gap-2 rounded-control border border-error bg-error-suave px-3 py-2 text-error">
+                      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="mt-0.5 h-4 w-4 shrink-0">
+                        <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                      </svg>
+                      <span>
+                        <strong>Tu respuesta (incorrecta):</strong>{' '}
+                        {elegida !== undefined ? pregunta.opciones[elegida] : 'Sin responder'}
+                      </span>
+                    </p>
+
+                    <p className="flex items-start gap-2 rounded-control border border-exito bg-exito-suave px-3 py-2 text-exito">
+                      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="mt-0.5 h-4 w-4 shrink-0">
+                        <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span>
+                        <strong>Respuesta correcta:</strong> {pregunta.opciones[pregunta.correcta]}
+                      </span>
+                    </p>
+                  </div>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-texto">{pregunta.explicacion[pregunta.correcta]}</p>
                 </li>
               );
             })}

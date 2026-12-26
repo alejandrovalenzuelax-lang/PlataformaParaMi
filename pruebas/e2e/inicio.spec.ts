@@ -38,5 +38,5 @@ test('el inicio propone la siguiente lección, cuenta la racha y muestra el avan
   const repaso = tarjetasDeLeccion === 0 ? 'No tienes tarjetas por repasar hoy'
     : tarjetasDeLeccion === 1 ? 'Repasar 1 tarjeta de hoy' : `Repasar ${tarjetasDeLeccion} tarjetas de hoy`;
   await expect(hoy.getByRole('link', { name: /tarjeta/ })).toContainText(repaso);
-  await expect(page.getByRole('progressbar', { name: /^Avance de / }).first()).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: /^Lectura de / }).first()).toBeVisible();
 });

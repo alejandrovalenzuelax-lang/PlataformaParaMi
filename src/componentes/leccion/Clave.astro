@@ -1,4 +1,10 @@
-<aside class="my-6 rounded-lg border border-borde border-s-4 border-s-acento bg-seleccion/60 p-4 sm:p-5">
-  <p class="text-xs font-semibold uppercase tracking-wide text-acento">Idea clave</p>
-  <div class="mt-1.5"><slot /></div>
+<aside class="my-6 rounded-lg border border-acento/30 bg-acento-suave/65 p-4 sm:p-5">
+  <p class="flex items-center gap-2 text-sm font-semibold text-acento">
+    <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10" cy="10" r="7.5" />
+      <path d="M10 9v4.5M10 6.2h.01" />
+    </svg>
+    <span>Idea clave</span>
+  </p>
+  <div class="mt-2 text-texto"><slot /></div>
 </aside>

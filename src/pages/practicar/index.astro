@@ -2,13 +2,14 @@
 import { getCollection } from 'astro:content';
 import Base from '../../disenos/Base.astro';
 import { extraerPreguntasMdx } from '../../lib/examenes';
-import { materias } from '../../lib/materias';
+import { bloquesMaterias, materias } from '../../lib/materias';
 import { caminos } from '../../lib/ruta';
 
 const entradasMaterias = await getCollection('materias');
 const entradasRuta = await getCollection('ruta');
 
-const tarjetasMaterias = Object.entries(materias).map(([clave, nombre]) => {
+const conteoPorMateria = new Map<string, number>();
+for (const clave of Object.keys(materias)) {
   const total = entradasMaterias
     .filter((e) => e.data.materia.toLowerCase() === clave && 'orden' in e.data)
     .reduce((acc, e) => acc + extraerPreguntasMdx(e.body ?? '', {
@@ -16,8 +17,8 @@ const tarjetasMaterias = Object.entries(materias).map(([clave, nombre]) => {
       unidad: e.data.titulo,
       ordenUnidad: 'orden' in e.data ? e.data.orden : 0,
     }).length, 0);
-  return { clave, nombre, total };
-});
+  conteoPorMateria.set(clave, total);
+}
 
 const tarjetasCaminos = caminos.map(({ clave, titulo }) => {
   const total = entradasRuta
@@ -37,30 +38,47 @@ const tarjetasCaminos = caminos.map(({ clave, titulo }) => {
       Elige una materia o un camino para resolver un examen aleatorio con las preguntas de sus lecciones. Las preguntas que falles se agregan automáticamente a tu repaso espaciado.
     </p>
 
-    <section class="mt-8" aria-labelledby="examenes-materias">
-      <h2 id="examenes-materias" class="border-b border-borde pb-2.5 text-xl font-semibold text-texto">Materias del bloque actual</h2>
-      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {tarjetasMaterias.map(({ clave, nombre, total }) => (
-          <li>
-            <a
-              href={`/practicar/${clave}/`}
-              class="tarjeta-interactiva flex h-full flex-col justify-between gap-3"
-            >
-              <div>
-                <span class="font-mono text-xs font-semibold uppercase tracking-wide text-secundario">
-                  {clave.toUpperCase()}
-                </span>
-                <p class="mt-1 font-semibold leading-snug text-texto">{nombre}</p>
-              </div>
-              <span class="insignia w-fit font-mono tabular-nums">{total} preguntas</span>
-            </a>
-          </li>
+    <section class="seccion-abierta mt-8" aria-labelledby="examenes-materias">
+      <h2 id="examenes-materias" class="text-xl font-semibold text-texto">Materias por bloque</h2>
+
+      <div class="mt-4 grid gap-4">
+        {bloquesMaterias.map((bloque, idx) => (
+          <details open={idx === 0} class="rounded-tarjeta border border-borde bg-superficie">
+            <summary class="flex min-h-toque cursor-pointer flex-wrap items-center justify-between gap-2 px-4 py-3 font-semibold text-texto">
+              <span>{bloque.titulo}</span>
+              <span class="text-sm font-normal text-secundario tabular-nums">
+                {bloque.claves.length} materias
+              </span>
+            </summary>
+            <ul class="grid gap-3 border-t border-borde p-4 sm:grid-cols-2 lg:grid-cols-3">
+              {bloque.claves.map((clave) => {
+                const nombre = materias[clave];
+                const total = conteoPorMateria.get(clave) ?? 0;
+                return (
+                  <li>
+                    <a
+                      href={`/practicar/${clave}/`}
+                      class="tarjeta-interactiva flex h-full flex-col justify-between gap-3 bg-fondo"
+                    >
+                      <div>
+                        <span class="font-mono text-xs font-semibold text-secundario">
+                          {clave.toUpperCase()}
+                        </span>
+                        <p class="mt-1 font-semibold leading-snug text-texto">{nombre}</p>
+                      </div>
+                      <span class="insignia w-fit font-mono tabular-nums">{total} preguntas</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
         ))}
-      </ul>
+      </div>
     </section>
 
-    <section class="mt-10" aria-labelledby="examenes-ruta">
-      <h2 id="examenes-ruta" class="border-b border-borde pb-2.5 text-xl font-semibold text-texto">Caminos de la ruta</h2>
+    <section class="seccion-abierta mt-10" aria-labelledby="examenes-ruta">
+      <h2 id="examenes-ruta" class="text-xl font-semibold text-texto">Caminos de la ruta</h2>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tarjetasCaminos.map(({ clave, titulo, total }) => (
           <li>

@@ -10,7 +10,7 @@ test('muestra los caminos por etapas y abre una lección de seguridad con su sig
   await expect(seguridad.getByRole('heading', { level: 3, name: 'Etapa 1 · Bloque actual' })).toBeVisible();
   await expect(seguridad.getByText('Tríada CIA, modelado de amenazas, permiso y legalidad')).toBeVisible();
   await expect(seguridad.getByText('Próximamente').first()).toBeVisible();
-  await expect(seguridad.getByText('Avance: 0 %').first()).toBeVisible();
+  await expect(seguridad.getByText(/Lectura: 0 %/).first()).toBeVisible();
   await expect(page.locator('#fundamentos').getByRole('heading', { level: 3, name: 'Etapa 1 · Bloque actual' })).toBeVisible();
 
   await seguridad.getByRole('link', { name: 'Pensar como atacante, actuar con permiso' }).click();

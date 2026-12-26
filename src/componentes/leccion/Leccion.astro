@@ -25,27 +25,32 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
 ---
 
 <Base titulo={data.titulo}>
-  <div class="sticky top-14 z-10 -mx-4 mb-6 bg-fondo/95 px-4 py-1 sm:-mx-6 sm:px-6 md:top-16">
-    <label for="avance-lectura" class="sr-only">Avance de lectura</label>
-    <progress
-      id="avance-lectura"
-      data-avance-lectura
-      value="0"
-      max="100"
-      class="barra-lectura block h-1 w-full overflow-hidden rounded-full"
-    ></progress>
+  <div class="sticky top-0 z-20 -mx-4 mb-6 border-b border-borde/70 bg-fondo/95 px-4 py-2 sm:-mx-6 sm:px-6">
+    <div class="flex items-center gap-3">
+      <label for="avance-lectura" class="sr-only">Avance de lectura</label>
+      <progress
+        id="avance-lectura"
+        data-avance-lectura
+        value="0"
+        max="100"
+        class="barra-lectura block h-1.5 w-full overflow-hidden rounded-full"
+      ></progress>
+      <span data-texto-lectura class="shrink-0 font-mono text-xs text-texto-tenue tabular-nums">
+        Lectura: 0 %
+      </span>
+    </div>
   </div>
 
-  <div class="flex max-w-[66rem] flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,var(--medida-lectura))_16.5rem] lg:items-start lg:gap-10">
+  <div class="flex max-w-[66rem] flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,var(--medida-lectura))_16.5rem] lg:items-start lg:gap-12">
     {apartados.length > 0 && (
-      <aside class="lg:sticky lg:top-24 lg:order-2 lg:self-start">
+      <aside class="lg:sticky lg:top-16 lg:order-2 lg:self-start">
         <nav
           aria-label="Contenido de la lección"
-          class="rounded-lg border border-borde bg-superficie p-4"
+          class="rounded-lg border border-borde bg-superficie px-4 py-2 lg:rounded-none lg:border-0 lg:border-s lg:border-borde lg:bg-transparent lg:py-0 lg:pe-0 lg:ps-4"
         >
           <details data-toc-leccion class="group">
             <summary class="flex min-h-toque cursor-pointer list-none items-center justify-between gap-2 font-semibold text-texto lg:min-h-0">
-              <span class="text-sm uppercase tracking-wide text-secundario">Contenido</span>
+              <span class="text-sm font-semibold text-texto">Contenido</span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -59,12 +64,13 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </summary>
-            <ul class="mt-2.5 grid gap-0.5 border-t border-borde pt-2.5 lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto">
+            <ul class="mt-2 grid gap-0.5 border-t border-borde pt-2 lg:max-h-[calc(100vh-12rem)] lg:overflow-y-auto lg:border-0 lg:pt-1">
               {apartados.map(({ depth, slug, text }) => (
                 <li class:list={[depth === 3 && 'ms-3 border-s border-borde ps-2.5']}>
                   <a
                     href={`#${slug}`}
-                    class="flex min-h-toque items-center rounded-control px-2 py-1.5 text-sm leading-snug text-secundario hover:bg-superficie-alt hover:text-texto lg:min-h-0 lg:py-1.5"
+                    data-toc-enlace={slug}
+                    class="toc-enlace flex min-h-toque items-center rounded-control px-2 py-1.5 text-sm leading-snug text-secundario hover:bg-superficie-alt hover:text-texto lg:min-h-0 lg:py-1.5"
                   >
                     {text}
                   </a>
@@ -74,7 +80,7 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
             <div class="mt-3 border-t border-borde pt-2.5">
               <a
                 href="#anotaciones-leccion"
-                class="inline-flex min-h-toque items-center gap-1.5 text-xs font-medium text-secundario hover:text-acento lg:min-h-0"
+                class="inline-flex min-h-toque items-center gap-1.5 text-sm font-medium text-secundario hover:text-acento lg:min-h-0"
               >
                 <span>Ir a tus apuntes</span>
                 <span aria-hidden="true">↓</span>
@@ -98,7 +104,7 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
             <span aria-hidden="true">←</span>
             <span>{indice.titulo}</span>
           </a>
-          <div class="flex flex-wrap items-center gap-2 text-xs text-secundario">
+          <div class="flex flex-wrap items-center gap-2 text-sm text-secundario">
             <span class="insignia">{data.duracion_min} min</span>
             <span class:list={['insignia', data.estado === 'revisada' ? 'insignia-exito' : '']}>
               {data.estado === 'borrador' ? 'Borrador' : 'Revisada'}
@@ -106,9 +112,9 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
           </div>
         </div>
 
-        <section class="tarjeta mt-6">
-          <h2 class="text-sm font-semibold uppercase tracking-wide text-secundario">Objetivos de esta lección</h2>
-          <ul class="mt-3 grid grid-cols-1 gap-2 wrap-anywhere text-[1.0625rem] leading-[1.68] text-texto sm:text-[1.125rem] sm:leading-[1.72] list-disc ps-5">
+        <section class="mt-6 rounded-e-lg border-s-2 border-acento bg-superficie px-5 py-4">
+          <h2 class="text-base font-semibold text-texto">Objetivos</h2>
+          <ul class="mt-2.5 grid grid-cols-1 gap-2 wrap-anywhere text-[1.0625rem] leading-[1.68] text-texto sm:text-[1.125rem] sm:leading-[1.72] list-disc ps-5">
             {data.objetivos.map((objetivo) => (
               <li class="ps-1">{objetivo}</li>
             ))}
@@ -144,7 +150,7 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
                 rel="prev"
                 class="tarjeta-interactiva flex flex-col gap-1 text-start"
               >
-                <span class="text-xs font-medium uppercase tracking-wide text-secundario">← Anterior</span>
+                <span class="text-sm font-medium text-secundario">← Anterior</span>
                 <span class="font-semibold text-texto">{anterior.titulo}</span>
               </a>
             ) : (
@@ -157,7 +163,7 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
                 rel="next"
                 class="tarjeta-interactiva flex flex-col gap-1 text-start sm:items-end sm:text-end"
               >
-                <span class="text-xs font-medium uppercase tracking-wide text-acento">Siguiente →</span>
+                <span class="text-sm font-medium text-acento">Siguiente →</span>
                 <span class="font-semibold text-texto">{siguiente.titulo}</span>
               </a>
             )}
@@ -181,6 +187,42 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
     sincronizar();
     escritorio.addEventListener('change', sincronizar);
   }
+
+  // Sincronizar etiqueta "Lectura: N %" con la barra de lectura
+  const barra = document.querySelector<HTMLProgressElement>('[data-avance-lectura]');
+  const textoLectura = document.querySelector<HTMLElement>('[data-texto-lectura]');
+  if (barra && textoLectura) {
+    const actualizarEtiqueta = () => {
+      textoLectura.textContent = `Lectura: ${Math.round(barra.value)} %`;
+    };
+    actualizarEtiqueta();
+    const obs = new MutationObserver(actualizarEtiqueta);
+    obs.observe(barra, { attributes: true, attributeFilter: ['value'] });
+    window.addEventListener('scroll', actualizarEtiqueta, { passive: true });
+  }
+
+  // Resaltar sección activa en Contenido para ubicarse en lecciones largas
+  const enlacesToc = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-enlace]')];
+  if (enlacesToc.length > 0 && 'IntersectionObserver' in window) {
+    const mapa = new Map(enlacesToc.map((a) => [a.dataset.tocEnlace!, a]));
+    const marcar = (slug: string) => {
+      for (const a of enlacesToc) {
+        if (a.dataset.tocEnlace === slug) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const headings = [...mapa.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const io = new IntersectionObserver(
+      (entradas) => {
+        const visible = entradas.find((e) => e.isIntersecting);
+        if (visible?.target.id) marcar(visible.target.id);
+      },
+      { rootMargin: '-15% 0px -70% 0px', threshold: 0 },
+    );
+    for (const h of headings) io.observe(h);
+  }
 </script>
 
 <style>
@@ -189,12 +231,12 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
   .barra-lectura {
     appearance: none;
     -webkit-appearance: none;
-    background-color: var(--color-borde);
+    background-color: var(--color-superficie-alt);
     border: 0;
   }
 
   .barra-lectura::-webkit-progress-bar {
-    background-color: var(--color-borde);
+    background-color: var(--color-superficie-alt);
     border-radius: 9999px;
   }
 
@@ -206,5 +248,11 @@ const materiaOcamino = 'materia' in data ? data.materia : data.ruta;
   .barra-lectura::-moz-progress-bar {
     background-color: var(--color-acento);
     border-radius: 9999px;
+  }
+
+  .toc-enlace[aria-current="true"] {
+    background: var(--color-acento-suave);
+    color: var(--color-acento);
+    font-weight: 600;
   }
 </style>
