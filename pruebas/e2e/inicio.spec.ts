@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 // No supone cuál lección va primero en el catálogo: toma la que el inicio proponga.
 test('el inicio propone la siguiente lección, cuenta la racha y muestra el avance', async ({ page }) => {
+  // Un lunes del plan: en fin de semana o en día de repaso, Inicio propone otra cosa.
+  await page.clock.setFixedTime(new Date('2026-12-28T18:00:00Z'));
   await page.goto('/');
   const hoy = page.getByRole('region', { name: 'Hoy te toca' });
   await expect(hoy).toContainText('Empieza:');

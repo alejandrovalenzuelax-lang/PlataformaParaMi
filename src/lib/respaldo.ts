@@ -17,7 +17,7 @@ const estado = z.looseObject({
 const registros = {
   progreso: z.looseObject({
     leccion: clave, porcentaje: z.number().min(0).max(100), vista: z.boolean().optional(),
-    ultima_visita: fechaIso.optional(),
+    ultima_visita: fechaIso.optional(), terminada: fechaIso.optional(),
   }),
   respuestas: z.looseObject({ id: clave, leccion: clave, pregunta: clave, aciertos: contador, intentos: contador }),
   tarjetas: z.looseObject({
@@ -65,6 +65,10 @@ export const bases = {
 export type NombreBase = keyof typeof bases;
 export type Datos = { [B in NombreBase]?: { [A in (typeof bases)[B][number]]?: unknown[] } };
 export type Respaldo = { formato: 'plataforma-para-mi'; version: 1; exportado: string; preferencias?: unknown; datos: Datos };
+// Los respaldos anteriores no traen `diasEstudio`; el resto se corrige en `normalizarPreferencias`.
+const preferencias = z.looseObject({
+  diasEstudio: z.array(z.number().int().min(1).max(7)).min(1).max(7).optional(),
+});
 const encabezado = z.object({
   formato: z.literal('plataforma-para-mi'), version: z.literal(1),
   exportado: fechaIso, preferencias: z.unknown().optional(), datos: z.record(z.string(), z.unknown()),
@@ -83,6 +87,10 @@ export function leerRespaldo(texto: string): Respaldo {
   }
   const resultado = encabezado.safeParse(valor);
   if (!resultado.success) throw new Error('El archivo no es un respaldo de PlataformaParaMi.');
+
+  if (resultado.data.preferencias && !preferencias.safeParse(resultado.data.preferencias).success) {
+    throw new Error('Las preferencias del respaldo no tienen un formato válido.');
+  }
 
   const datos: Datos = {};
   for (const [base, almacenes] of Object.entries(resultado.data.datos)) {

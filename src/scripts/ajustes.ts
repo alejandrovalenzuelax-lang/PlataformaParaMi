@@ -3,7 +3,7 @@ import { abrirBaseExamenes } from '../lib/examenes-locales';
 import { abrir as abrirNotas } from '../lib/notas';
 import { abrirGuardadas } from '../lib/noticias-locales';
 import { abrirBaseProyectos } from '../lib/proyectos-locales';
-import { aplicarPreferencias, clavePreferencias, normalizarPreferencias } from '../lib/preferencias';
+import { aplicarPreferencias, clavePreferencias, leerPreferencias, normalizarPreferencias } from '../lib/preferencias';
 import type { Preferencias } from '../lib/preferencias';
 import { abrirBase } from '../lib/progreso';
 import { armarRespaldo, bases, leerRespaldo } from '../lib/respaldo';
@@ -29,14 +29,6 @@ async function conBase<T>(nombre: NombreBase, trabajo: (base: Base) => Promise<T
     return await trabajo(base);
   } finally {
     if (cerrar) base.close();
-  }
-}
-
-function leerPreferencias(): Preferencias {
-  try {
-    return normalizarPreferencias(JSON.parse(localStorage.getItem(clavePreferencias) ?? '{}'));
-  } catch {
-    return normalizarPreferencias(null);
   }
 }
 
@@ -110,7 +102,7 @@ function iniciar(raiz: HTMLElement) {
   const cambiarPreferencias = () => {
     const tema = temas.find(({ checked }) => checked)?.value;
     const tamanoLetra = tamanos.find(({ checked }) => checked)?.value;
-    guardarPreferencias(normalizarPreferencias({ tema, tamanoLetra, reducirMovimiento: movimiento.checked }));
+    guardarPreferencias(normalizarPreferencias({ ...leerPreferencias(), tema, tamanoLetra, reducirMovimiento: movimiento.checked }));
     estado.textContent = 'Preferencias guardadas.';
   };
   for (const opcion of temas) opcion.addEventListener('change', cambiarPreferencias);

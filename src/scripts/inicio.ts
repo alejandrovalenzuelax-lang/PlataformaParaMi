@@ -1,13 +1,24 @@
 import { diasHasta } from '../lib/fechas-cursos';
 import { avancePorGrupo, calcularRacha, diaLocal, siguienteLeccion } from '../lib/inicio';
 import type { LeccionCatalogo } from '../lib/inicio';
+import type { Propuesta } from '../lib/plan-estudio';
 import { leerAvance, leerDiasEstudio, leerRegistrosProgreso, tarjetasPendientes } from '../lib/progreso';
+import { pintarCalendario } from './calendario-estudio';
 
 const raiz = document.querySelector<HTMLElement>('[data-inicio]');
 if (raiz) {
   const catalogo = JSON.parse(raiz.dataset.catalogo ?? '[]') as LeccionCatalogo[];
   mostrarCierres(raiz);
-  window.addEventListener('pageshow', () => void mostrarEstudio(raiz, catalogo));
+  const mostrar = () => void mostrarEstudio(raiz, catalogo);
+  window.addEventListener('pageshow', mostrar);
+  raiz.addEventListener('cambio-dias-estudio', mostrar);
+  // Si la página quedó abierta de un día para otro, el plan se pone al día al volver.
+  let dia = diaLocal(new Date());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || dia === diaLocal(new Date())) return;
+    dia = diaLocal(new Date());
+    mostrar();
+  });
 }
 
 function mostrarCierres(raiz: HTMLElement) {
@@ -29,6 +40,20 @@ function enlace(texto: string, url: string) {
   return elemento;
 }
 
+/** Lo mismo que propone el calendario, en una línea. `null` cuando el plan ya se terminó. */
+function textoPropuesta(propuesta: Propuesta | null): (Node | string)[] | null {
+  if (!propuesta || propuesta.tipo === 'terminado') return null;
+  if (propuesta.tipo === 'repaso') {
+    const { practica } = propuesta;
+    return ['Toca repaso: ', enlace('tus tarjetas', '/repasar/'), ...(practica ? [' y ', enlace(`práctica de ${practica.materia}`, practica.urlPractica)] : [])];
+  }
+  const inicio = {
+    continuar: 'Continúa: ', empezar: 'Empieza: ', antes: 'Empieza: ',
+    listo: 'Listo por hoy. Sigue: ', libre: 'Hoy es día libre. Para adelantar: ',
+  }[propuesta.tipo];
+  return [inicio, enlace(propuesta.leccion.titulo, propuesta.leccion.url)];
+}
+
 async function mostrarEstudio(raiz: HTMLElement, catalogo: LeccionCatalogo[]) {
   const siguiente = raiz.querySelector<HTMLElement>('[data-siguiente]')!;
   const tarjetas = raiz.querySelector<HTMLAnchorElement>('[data-tarjetas-hoy]')!;
@@ -42,8 +67,11 @@ async function mostrarEstudio(raiz: HTMLElement, catalogo: LeccionCatalogo[]) {
       leerRegistrosProgreso(), leerAvance(), leerDiasEstudio(), tarjetasPendientes(),
     ]);
 
+    const delPlan = textoPropuesta(pintarCalendario(registros, catalogo));
     const propuesta = siguienteLeccion(catalogo, registros);
-    if (propuesta) {
+    if (delPlan) {
+      siguiente.replaceChildren(...delPlan);
+    } else if (propuesta) {
       siguiente.replaceChildren(propuesta.continuar ? 'Continúa: ' : 'Empieza: ', enlace(propuesta.leccion.titulo, propuesta.leccion.url));
     } else {
       siguiente.textContent = catalogo.length ? 'Terminaste todas las lecciones. Toca repasar.' : 'Aún no hay lecciones.';
@@ -104,6 +132,7 @@ async function mostrarEstudio(raiz: HTMLElement, catalogo: LeccionCatalogo[]) {
       }
     }
   } catch {
+    pintarCalendario(null, catalogo);
     siguiente.textContent = 'Tu lectura no está disponible en este navegador.';
     racha.textContent = '';
   }

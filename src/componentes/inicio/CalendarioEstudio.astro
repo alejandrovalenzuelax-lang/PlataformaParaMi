@@ -1,0 +1,177 @@
+---
+import { getCollection } from 'astro:content';
+import { fases, inicioPlan, minutosPorDia, minutosRepaso, paralelas, tronco, turnos } from '../../datos/plan-estudio';
+import { lunesDe, ordenarPlan, repartirPlan, resolverPlan, semanaDe, sumarDias } from '../../lib/plan-estudio';
+import { diasEstudioIniciales } from '../../lib/preferencias';
+
+const contenido = new Map<string, { titulo: string; minutos: number }>();
+for (const { id, data } of await getCollection('materias')) {
+  if ('orden' in data) contenido.set(`materias/${id}`, { titulo: data.titulo, minutos: data.duracion_min });
+}
+for (const { id, data } of await getCollection('ruta')) {
+  contenido.set(`ruta/${id}`, { titulo: data.titulo, minutos: data.duracion_min });
+}
+const plan = resolverPlan(ordenarPlan(tronco, turnos, paralelas), contenido);
+
+// Versión sin JavaScript: el plan original por semanas.
+const reparto = repartirPlan({
+  plan, registros: [], hoy: inicioPlan, inicio: inicioPlan, diasEstudio: diasEstudioIniciales, minutosPorDia,
+});
+const semanas = [];
+for (let lunes = lunesDe(inicioPlan); lunes <= reparto.ultimoDia; lunes = sumarDias(lunes, 7)) {
+  semanas.push({ lunes, dias: semanaDe(lunes).map(reparto.dia).filter(({ tipo }) => tipo !== 'libre') });
+}
+const formatoDia = new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const formatoSemana = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'UTC' });
+const fecha = (valor: string) => new Date(`${valor}T12:00:00Z`);
+
+const diasSemana = [
+  { numero: 1, corto: 'Lun', nombre: 'lunes' },
+  { numero: 2, corto: 'Mar', nombre: 'martes' },
+  { numero: 3, corto: 'Mié', nombre: 'miércoles' },
+  { numero: 4, corto: 'Jue', nombre: 'jueves' },
+  { numero: 5, corto: 'Vie', nombre: 'viernes' },
+  { numero: 6, corto: 'Sáb', nombre: 'sábado' },
+  { numero: 7, corto: 'Dom', nombre: 'domingo' },
+];
+---
+
+<section
+  aria-labelledby="calendario-estudio"
+  class="seccion-abierta"
+  data-calendario={JSON.stringify({ plan, inicio: inicioPlan, minutosPorDia, minutosRepaso })}
+>
+  <div class="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+    <div class="min-w-0">
+      <h2 id="calendario-estudio" class="text-xl font-semibold text-texto">Tu calendario de estudio</h2>
+      <p data-resumen-plan class="mt-1 text-sm text-secundario">
+        {plan.length} lecciones, cerca de una hora al día.
+      </p>
+    </div>
+
+    <details class="noscript:hidden group">
+      <summary class="btn btn-secundario list-none">
+        <span>Días de estudio</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-secundario transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <fieldset data-dias-estudio class="mt-3">
+        <legend class="text-sm text-secundario">Elige qué días estudias. El último de la semana es de repaso.</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {diasSemana.map(({ numero, corto, nombre }) => (
+            <label class="flex min-h-toque cursor-pointer items-center gap-2 rounded-control border border-borde bg-superficie px-3 text-sm font-medium text-texto hover:border-borde-fuerte has-[:checked]:border-acento has-[:checked]:bg-seleccion has-[:checked]:text-acento">
+              <input type="checkbox" value={numero} checked={diasEstudioIniciales.includes(numero)} aria-label={nombre} class="accent-acento" />
+              <span aria-hidden="true">{corto}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </details>
+  </div>
+  <p data-aviso-calendario role="status" class="mt-2 text-sm text-secundario empty:hidden"></p>
+
+  <div class="mt-5 grid grid-cols-1 gap-8 noscript:hidden lg:grid-cols-2 lg:items-start 2xl:grid-cols-3">
+    <section aria-labelledby="calendario-hoy" class="min-w-0 rounded-lg bg-seleccion p-5">
+      <h3 id="calendario-hoy" class="text-lg font-semibold text-texto">Hoy</h3>
+      <div data-calendario-hoy class="min-h-48">
+        <p class="mt-2 text-secundario">Preparando tu plan…</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="calendario-semana" class="min-w-0 lg:row-span-2 2xl:col-start-1">
+      <h3 id="calendario-semana" class="text-lg font-semibold text-texto">Esta semana</h3>
+      <ol data-calendario-semana class="mt-2 min-h-96 divide-y divide-borde"></ol>
+    </section>
+
+    <section
+      aria-labelledby="calendario-mes"
+      class="min-w-0 lg:order-last lg:col-span-2 2xl:order-none 2xl:col-start-2 2xl:row-span-2 2xl:row-start-1"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 id="calendario-mes" aria-live="polite" class="text-lg font-semibold text-texto first-letter:uppercase">Mes</h3>
+        <div class="flex gap-2">
+          <button type="button" data-mes="anterior" class="btn btn-secundario" aria-label="Mes anterior">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6" /></svg>
+          </button>
+          <button type="button" data-mes="hoy" class="btn btn-secundario">Ir a hoy</button>
+          <button type="button" data-mes="siguiente" class="btn btn-secundario" aria-label="Mes siguiente">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Pantallas anchas: cuadrícula. En las demás las celdas quedarían ilegibles y el mes es una lista. */}
+      <table class="mt-3 hidden w-full table-fixed border-collapse lg:table" aria-labelledby="calendario-mes">
+        <thead>
+          <tr data-calendario-columnas>
+            {diasSemana.map(({ corto, nombre }) => (
+              <th scope="col" abbr={nombre} class="pb-2 text-start text-sm font-medium text-secundario">{corto}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody data-calendario-mes></tbody>
+      </table>
+      <details data-detalle-mes class="mt-3 lg:hidden">
+        <summary class="flex min-h-toque cursor-pointer items-center font-medium text-acento">Ver los días del mes</summary>
+        <ol data-calendario-lista-mes class="divide-y divide-borde"></ol>
+      </details>
+    </section>
+
+    <section aria-labelledby="calendario-fases" class="min-w-0 2xl:col-span-2 2xl:col-start-2">
+      <h3 id="calendario-fases" class="text-lg font-semibold text-texto">Fases del plan</h3>
+      <ul class="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        {Object.entries(fases).map(([clave, titulo]) => (
+          <li data-fase={clave} class="grid gap-1.5">
+            <p class="text-sm font-medium text-texto" id={`fase-${clave}`}>{titulo}</p>
+            <progress
+              max={plan.filter(({ fase }) => fase === clave).length}
+              value="0"
+              aria-labelledby={`fase-${clave}`}
+              class="block h-1.5 w-full overflow-hidden rounded-full"
+            ></progress>
+            <p data-detalle-fase class="min-h-5 text-sm text-secundario tabular-nums"></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <noscript>
+    <ol class="mt-5 grid gap-6 lg:grid-cols-2 2xl:grid-cols-3">
+      {semanas.map(({ lunes, dias }) => (
+        <li>
+          <h3 class="font-semibold text-texto">Semana del {formatoSemana.format(fecha(lunes))}</h3>
+          <ul class="mt-2 divide-y divide-borde">
+            {dias.map((dia) => (
+              <li class="py-2">
+                <p class="text-sm text-secundario first-letter:uppercase">{formatoDia.format(fecha(dia.fecha))}</p>
+                {dia.tipo === 'repaso' && (
+                  <p>
+                    Repaso: <a href="/repasar/" class="enlace">tus tarjetas</a>
+                    {dia.practica && <> y <a href={dia.practica.urlPractica} class="enlace">práctica de {dia.practica.materia}</a></>}
+                  </p>
+                )}
+                {dia.lecciones.map(({ leccion }) => (
+                  <p>
+                    <a href={leccion.url} class="enlace">{leccion.titulo}</a>{' '}
+                    <span class="text-sm text-secundario">
+                      <a href={leccion.urlTemario} class="enlace">Temario de {leccion.materia}</a> · <span class="whitespace-nowrap">{leccion.minutos} min</span>
+                    </span>
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </noscript>
+
+  <template data-icono="leida">
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+  </template>
+  <template data-icono="en-curso">
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 2" /></svg>
+  </template>
+</section>

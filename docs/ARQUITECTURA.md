@@ -41,6 +41,7 @@ src/
     leccion/                     # Video, Imagen, Nota, Pregunta, Tarjetas, Recurso…
     interactivos/<nombre>/       # un simulador por carpeta, con su prueba
     noticias/
+  datos/plan-estudio.ts          # orden del calendario de estudio de Inicio
   lib/                           # lógica pura: progreso, repaso, notas, filtros (con pruebas)
   paginas/ (src/pages)           # inicio, materias, ruta, noticias, cursos, apuntes, ajustes
   estilos/tokens.css
@@ -99,10 +100,11 @@ Cada grupo guarda en `contraste` (esquema `contraste` de `src/lib/esquemas.ts`):
 | Almacén (IndexedDB) | Guarda |
 |---|---|
 | `notas` | id, lección, ancla del párrafo, texto subrayado, nota, color, fecha |
-| `progreso` | lección, vista, porcentaje, dominada, última visita |
+| `progreso` | lección, vista, porcentaje, dominada, última visita, cuándo se terminó |
 | `tarjetas` | estado FSRS de cada tarjeta |
 | `guardados` | noticias guardadas |
 
+- **Plan de estudio (Inicio):** el orden vive en `src/datos/plan-estudio.ts` y las fechas se calculan al abrir la página en `src/lib/plan-estudio.ts`, comparando el plan con `progreso`. No se guardan fechas. Los días de estudio son una preferencia (`diasEstudio` en `localStorage`) y van en el respaldo.
 - **Exportar / importar** todo en un JSON desde Ajustes, y las notas también como Markdown.
 - Aviso visible: "Tus notas viven en este navegador. Exporta un respaldo de vez en cuando."
 - Sincronizar entre dispositivos queda como decisión futura (ver §9).
