@@ -244,6 +244,8 @@ test.describe('portada', () => {
             const { left, right, top, bottom, width, height } = elemento.getBoundingClientRect();
             return { left, right, top, bottom, width, height };
           };
+          // Fuera de pantalla, content-visibility daría un alto provisional en lugar del real.
+          document.querySelectorAll<HTMLElement>('.nota').forEach((nota) => { nota.style.contentVisibility = 'visible'; });
           return {
             portada: caja(document.querySelector('.portada')!),
             tarjetas: [...document.querySelectorAll('.nota')].map(caja),

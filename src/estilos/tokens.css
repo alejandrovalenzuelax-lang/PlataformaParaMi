@@ -67,6 +67,8 @@
   --text-titular--line-height: 1.32;
   --alto-foto-principal: 40rem;
   --ancho-miniatura: 8rem;
+  --ancho-miniatura-celular: 7rem;
+  --ancho-miniatura-minimo: 4.5rem;
   --ancho-foto-lateral: 30rem;
 
   /* Movimiento */
