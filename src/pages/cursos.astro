@@ -55,7 +55,7 @@ const formato = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone
   <p data-cierres hidden class="mt-5 rounded-lg border border-borde border-s-4 border-s-acento bg-seleccion/60 p-3.5 text-sm font-medium text-acento"></p>
   <p data-conteo role="status" class="my-4 text-sm font-medium text-secundario tabular-nums">{recursos.length} recursos</p>
 
-  <ul aria-label="Catálogo de cursos y becas" class="grid items-start gap-4 sm:grid-cols-2">
+  <ul aria-label="Catálogo de cursos y becas" class="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
     {recursos.map((recurso) => {
       const { titulo, proveedor, tema, fecha_limite, idioma, materia, camino, url, certificado, duracion, gratis, comprobado_el } = recurso;
       const tipo = recurso.tipo ?? 'curso';

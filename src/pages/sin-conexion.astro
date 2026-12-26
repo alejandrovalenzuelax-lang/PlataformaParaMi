@@ -4,12 +4,21 @@ import EstadoVacio from '../componentes/ui/EstadoVacio.astro';
 ---
 
 <Base titulo="Sin conexión">
-  <div class="max-w-lectura">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-start">
     <EstadoVacio
       titulo="Sin acceso a internet"
       descripcion="Esta página aún no está disponible sin internet. Puedes volver a una lección que ya abriste."
       accionTexto="Ir a Inicio"
       accionUrl="/"
     />
+
+    <aside class="tarjeta grid gap-3 text-sm text-secundario">
+      <h2 class="text-base font-semibold text-texto">Qué puedes hacer sin conexión</h2>
+      <ul class="list-disc space-y-1.5 ps-5 leading-relaxed">
+        <li>Releer cualquier lección que hayas abierto antes en este navegador.</li>
+        <li>Repasar tus tarjetas locales en <a href="/repasar/" class="enlace font-medium">Repasar</a>.</li>
+        <li>Consultar y exportar tus notas en <a href="/apuntes/" class="enlace font-medium">Apuntes</a> o <a href="/ajustes/" class="enlace font-medium">Ajustes</a>.</li>
+      </ul>
+    </aside>
   </div>
 </Base>

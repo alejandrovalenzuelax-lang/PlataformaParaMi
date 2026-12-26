@@ -1,4 +1,6 @@
-import { leerAvance } from '../lib/progreso';
+import { siguienteLeccion } from '../lib/inicio';
+import type { LeccionCatalogo } from '../lib/inicio';
+import { leerRegistrosProgreso } from '../lib/progreso';
 
 function textoEstado(porcentaje: number): { texto: string; estado: 'sin-empezar' | 'en-curso' | 'leida' } {
   if (porcentaje >= 100) return { texto: 'Leída · Lectura: 100 %', estado: 'leida' };
@@ -11,12 +13,14 @@ async function mostrarAvance() {
   const barraMateria = document.querySelector<HTMLProgressElement>('[data-lectura-materia-barra]');
   const textoMateria = document.querySelector<HTMLElement>('[data-lectura-materia-texto]');
   const ctaPrincipal = document.querySelector<HTMLAnchorElement>('[data-cta-materia]');
+  const ctaPracticarSecundario = document.querySelector<HTMLAnchorElement>('[data-cta-practicar-secundario]');
 
   try {
-    const avance = await leerAvance();
+    const registros = await leerRegistrosProgreso();
+    const avance = new Map(registros.map((r) => [r.leccion, r.porcentaje]));
     let suma = 0;
     let total = 0;
-    let primeraSinTerminar: { url: string; titulo: string; enCurso: boolean } | null = null;
+    const catalogo: LeccionCatalogo[] = [];
 
     for (const indicador of indicadores) {
       const clave = indicador.dataset.progreso ?? '';
@@ -33,8 +37,13 @@ async function mostrarAvance() {
         total++;
         const enlace = indicador.closest('a');
         const titulo = indicador.dataset.tituloLeccion ?? enlace?.dataset.tituloLeccion ?? '';
-        if (enlace && !primeraSinTerminar && pct < 100) {
-          primeraSinTerminar = { url: enlace.getAttribute('href') ?? '#', titulo, enCurso: pct > 0 };
+        if (enlace && clave) {
+          catalogo.push({
+            id: clave,
+            titulo,
+            url: enlace.getAttribute('href') ?? '#',
+            grupo: '',
+          });
         }
       }
     }
@@ -45,12 +54,19 @@ async function mostrarAvance() {
       textoMateria.textContent = `Lectura: ${promedio} %`;
     }
 
-    if (ctaPrincipal && primeraSinTerminar) {
-      const hayAvance = suma > 0;
-      ctaPrincipal.href = primeraSinTerminar.url;
-      ctaPrincipal.textContent = hayAvance
-        ? `Continuar: ${primeraSinTerminar.titulo}`
-        : 'Empezar';
+    if (ctaPrincipal && catalogo.length > 0) {
+      const siguiente = siguienteLeccion(catalogo, registros);
+      if (!siguiente) {
+        ctaPrincipal.href = ctaPrincipal.dataset.urlPracticar ?? '/practicar/';
+        ctaPrincipal.textContent = 'Practicar examen';
+        if (ctaPracticarSecundario) ctaPracticarSecundario.hidden = true;
+      } else {
+        ctaPrincipal.href = siguiente.leccion.url;
+        ctaPrincipal.textContent = siguiente.continuar || suma > 0
+          ? `Continuar: ${siguiente.leccion.titulo}`
+          : 'Empezar';
+        if (ctaPracticarSecundario) ctaPracticarSecundario.hidden = false;
+      }
     }
   } catch {
     for (const indicador of indicadores) indicador.textContent = 'Lectura no disponible';
