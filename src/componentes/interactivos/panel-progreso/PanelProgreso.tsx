@@ -95,39 +95,40 @@ export function PanelProgreso({ catalogo }: Props) {
           : `${iniciadasTotal} de ${catalogo.length} lecciones iniciadas · ${dominadasTotal} dominadas · Racha actual: ${calendario.rachaActual} ${calendario.rachaActual === 1 ? 'día' : 'días'}.`}
       </p>
 
-      <section className="seccion-abierta min-w-0" aria-labelledby="regla-dominio">
-        <h2 id="regla-dominio" className="text-xl font-semibold text-texto">Cómo se calcula el dominio</h2>
-        <p className="mt-2 max-w-lectura text-base leading-relaxed text-secundario">
-          La plataforma mide dos señales distintas y las muestra por separado para no confundir recorrer una página con dominar un tema:
-        </p>
+      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1.2fr)] xl:items-start">
+        <section className="seccion-abierta min-w-0" aria-labelledby="regla-dominio">
+          <h2 id="regla-dominio" className="text-xl font-semibold text-texto">Cómo se calcula el dominio</h2>
+          <p className="mt-2 max-w-lectura text-base leading-relaxed text-secundario">
+            La plataforma mide dos señales distintas y las muestra por separado para no confundir recorrer una página con dominar un tema:
+          </p>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="tarjeta min-w-0">
-            <p className="font-semibold text-texto">Lectura</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-secundario">
-              Mide hasta dónde bajaste en la página de cada lección. Sirve para saber dónde retomarla, pero no prueba que hayas entendido el tema. En una materia es el promedio de sus lecciones.
-            </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="tarjeta min-w-0">
+              <p className="font-semibold text-acento">Lectura</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-secundario">
+                Mide hasta dónde bajaste en la página de cada lección. Sirve para saber dónde retomarla, pero no prueba que hayas entendido el tema. En una materia es el promedio de sus lecciones.
+              </p>
+            </div>
+
+            <div className="tarjeta min-w-0">
+              <p className="font-semibold text-dominio">Dominio (0 a 100 %)</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-secundario">
+                Combina tres evidencias guardadas solo en tu navegador:
+              </p>
+              <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-relaxed text-texto">
+                <li><strong>40 % lectura:</strong> porcentaje leído de la lección.</li>
+                <li><strong>30 % preguntas:</strong> porcentaje de aciertos en las preguntas respondidas.</li>
+                <li><strong>30 % memoria FSRS:</strong> estabilidad promedio de tus tarjetas repasadas frente a una meta de {META_ESTABILIDAD_DIAS} días.</li>
+              </ul>
+            </div>
           </div>
 
-          <div className="tarjeta min-w-0">
-            <p className="font-semibold text-texto">Dominio (0 a 100 %)</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-secundario">
-              Combina tres evidencias guardadas solo en tu navegador:
-            </p>
-            <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-relaxed text-texto">
-              <li><strong>40 % lectura:</strong> porcentaje leído de la lección.</li>
-              <li><strong>30 % preguntas:</strong> porcentaje de aciertos en las preguntas respondidas.</li>
-              <li><strong>30 % memoria FSRS:</strong> estabilidad promedio de tus tarjetas repasadas frente a una meta de {META_ESTABILIDAD_DIAS} días.</li>
-            </ul>
-          </div>
-        </div>
+          <p className="mt-3 text-sm text-secundario">
+            Niveles de dominio: Sin iniciar (0 % sin actividad) · En inicio (1–39 %) · En progreso (40–74 %) · Dominada (75–100 %).
+          </p>
+        </section>
 
-        <p className="mt-3 text-sm text-secundario">
-          Niveles de dominio: Sin iniciar (0 % sin actividad) · En inicio (1–39 %) · En progreso (40–74 %) · Dominada (75–100 %).
-        </p>
-      </section>
-
-      <section className="seccion-abierta min-w-0" aria-labelledby="calendario-estudio">
+        <section className="seccion-abierta min-w-0" aria-labelledby="calendario-estudio">
         <h2 id="calendario-estudio" className="text-xl font-semibold text-texto">Calendario de estudio (últimas 12 semanas)</h2>
         <p className="mt-1.5 text-sm text-secundario tabular-nums">
           Estudiaste <strong className="text-texto">{calendario.diasEstudiadosEnPeriodo.length} de los últimos 84 días</strong> · Racha actual: <strong className="text-texto">{calendario.rachaActual} {calendario.rachaActual === 1 ? 'día' : 'días'}</strong> · Mejor racha: <strong className="text-texto">{calendario.rachaMaxima} {calendario.rachaMaxima === 1 ? 'día' : 'días'}</strong>.
@@ -179,30 +180,31 @@ export function PanelProgreso({ catalogo }: Props) {
           )}
         </details>
       </section>
+      </div>
 
       <section className="seccion-abierta min-w-0" aria-labelledby="resumen-lectura-dominio">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="resumen-lectura-dominio" className="text-xl font-semibold text-texto">Lectura y dominio por grupo</h2>
           <details className="ayuda-metrica">
             <summary>¿Qué diferencia hay entre Dominio y Lectura?</summary>
-            <div className="ayuda-metrica-cuerpo">
+            <div className="ayuda-metrica-panel">
               <p>
-                <strong>Dominio</strong> (barra gruesa) reúne 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas.{' '}
-                <strong>Lectura</strong> (barra delgada) solo registra cuánto bajaste en las páginas.
+                <strong>Dominio</strong> (barra gruesa azul) reúne 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas.{' '}
+                <strong>Lectura</strong> (barra delgada verde) solo registra cuánto bajaste en las páginas.
               </p>
             </div>
           </details>
         </div>
 
-        <div className="mt-5 grid min-w-0 gap-6 lg:grid-cols-2">
+        <div className="mt-5 grid min-w-0 gap-6 xl:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] xl:items-start">
           <section className="tarjeta min-w-0" aria-labelledby="avance-materias">
             <h3 id="avance-materias" className="text-lg font-semibold text-texto">Materias</h3>
-            <ul className="mt-4 grid gap-4">
+            <ul className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
               {materiasResumen.map((g) => (
-                <li key={g.grupo} className="border-b border-borde pb-3.5 last:border-b-0 last:pb-0">
+                <li key={g.grupo} className="border-b border-borde pb-3.5">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm">
                     <span className="font-mono font-semibold text-texto">{g.grupo}</span>
-                    <span className="text-sm text-secundario tabular-nums">
+                    <span className="text-xs text-secundario tabular-nums">
                       {g.dominadas}/{g.totalLecciones} dominadas
                     </span>
                   </div>
@@ -210,8 +212,8 @@ export function PanelProgreso({ catalogo }: Props) {
                   <div className="mt-2 grid gap-1.5">
                     <div>
                       <div className="flex justify-between text-xs tabular-nums">
-                        <span className="font-medium text-exito">Dominio</span>
-                        <span className="font-semibold text-texto">{g.dominioPromedio} %</span>
+                        <span className="font-semibold text-dominio">Dominio</span>
+                        <span className="font-semibold text-dominio">{g.dominioPromedio} %</span>
                       </div>
                       <progress
                         max={100}
@@ -229,7 +231,7 @@ export function PanelProgreso({ catalogo }: Props) {
                       <progress
                         max={100}
                         value={g.avancePromedio}
-                        className="mt-1 block h-1 w-full accent-acento opacity-80"
+                        className="mt-1 block h-1 w-full accent-acento opacity-85"
                         aria-label={`Lectura promedio de ${g.grupo}: ${g.avancePromedio} por ciento`}
                       />
                     </div>
@@ -246,7 +248,7 @@ export function PanelProgreso({ catalogo }: Props) {
                 <li key={g.grupo} className="border-b border-borde pb-3.5 last:border-b-0 last:pb-0">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm">
                     <span className="font-semibold text-texto">{g.grupo}</span>
-                    <span className="text-sm text-secundario tabular-nums">
+                    <span className="text-xs text-secundario tabular-nums">
                       {g.dominadas}/{g.totalLecciones} dominadas
                     </span>
                   </div>
@@ -254,8 +256,8 @@ export function PanelProgreso({ catalogo }: Props) {
                   <div className="mt-2 grid gap-1.5">
                     <div>
                       <div className="flex justify-between text-xs tabular-nums">
-                        <span className="font-medium text-exito">Dominio</span>
-                        <span className="font-semibold text-texto">{g.dominioPromedio} %</span>
+                        <span className="font-semibold text-dominio">Dominio</span>
+                        <span className="font-semibold text-dominio">{g.dominioPromedio} %</span>
                       </div>
                       <progress
                         max={100}
@@ -273,7 +275,7 @@ export function PanelProgreso({ catalogo }: Props) {
                       <progress
                         max={100}
                         value={g.avancePromedio}
-                        className="mt-1 block h-1 w-full accent-acento opacity-80"
+                        className="mt-1 block h-1 w-full accent-acento opacity-85"
                         aria-label={`Lectura promedio de ${g.grupo}: ${g.avancePromedio} por ciento`}
                       />
                     </div>
@@ -353,7 +355,7 @@ export function PanelProgreso({ catalogo }: Props) {
                   <td className="px-3.5 py-2.5">
                     {item.estabilidadPromedio > 0 ? `${item.estabilidadPromedio} d (${item.memoriaPct} %)` : '—'}
                   </td>
-                  <td className="px-3.5 py-2.5 font-semibold text-exito">{item.dominio} %</td>
+                  <td className="px-3.5 py-2.5 font-semibold text-dominio">{item.dominio} %</td>
                   <td className="px-3.5 py-2.5 text-secundario">{item.nivel}</td>
                 </tr>
               ))}

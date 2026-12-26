@@ -30,8 +30,10 @@
   --color-sobre-acento: #fbf9f4;
 
   /* Estados semánticos (distinguibles del acento y entre sí) */
-  --color-exito: #1f6b3b;
-  --color-exito-suave: #e2f1e7;
+  --color-exito: #2d6a2e;
+  --color-exito-suave: #e5f2e4;
+  --color-dominio: #224f7a;
+  --color-dominio-suave: #e1ecf5;
   --color-aviso: #995108;
   --color-aviso-suave: #fbf0dc;
   --color-error: #b33226;
@@ -48,8 +50,8 @@
   /* Escala espacial, contenedores y radios */
   --spacing: 0.25rem;
   --spacing-toque: 2.75rem;
-  --container-contenido: 72rem;
-  --container-lectura: 44rem;
+  --container-contenido: 137.5rem;
+  --container-lectura: 46rem;
 
   --radius-sm: 0.25rem;
   --radius-control: 0.5rem;
@@ -97,8 +99,10 @@
     --color-seleccion: #183029;
     --color-sobre-acento: #101c18;
 
-    --color-exito: #78d08b;
-    --color-exito-suave: #172e1f;
+    --color-exito: #84d47a;
+    --color-exito-suave: #1a3019;
+    --color-dominio: #7db8e8;
+    --color-dominio-suave: #16293a;
     --color-aviso: #ebb45c;
     --color-aviso-suave: #332610;
     --color-error: #f08a7e;

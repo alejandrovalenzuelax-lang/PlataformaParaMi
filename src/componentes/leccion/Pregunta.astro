@@ -32,9 +32,9 @@ if (opciones.length < 2 || !Number.isInteger(correcta) || !(correcta in opciones
         </li>
       ))}
     </ul>
+    <p data-anuncio-estado role="status" class="sr-only"></p>
     <div
       data-resultado
-      role="status"
       hidden
       class="pregunta-explicacion mt-2.5 rounded-control border px-3.5 py-3 text-sm leading-relaxed"
     ></div>
@@ -77,6 +77,7 @@ if (opciones.length < 2 || !Number.isInteger(correcta) || !(correcta in opciones
         if (!(target instanceof HTMLButtonElement)) return;
         const pulsado = target;
         const resultado = this.querySelector<HTMLElement>('[data-resultado]');
+        const anuncio = this.querySelector<HTMLElement>('[data-anuncio-estado]');
         if (!resultado) return;
 
         for (const btn of this.querySelectorAll<HTMLButtonElement>('button[data-correcta]')) {
@@ -123,9 +124,10 @@ if (opciones.length < 2 || !Number.isInteger(correcta) || !(correcta in opciones
         tituloEstado.textContent = correcta ? 'Correcto.' : 'Respuesta incorrecta.';
         encabezado.append(crearIcono(correcta), tituloEstado);
 
+        const explicacion = pulsado.dataset.explicacion || '';
         const detalle = document.createElement('p');
         detalle.className = 'mt-1 text-texto';
-        detalle.textContent = pulsado.dataset.explicacion || '';
+        detalle.textContent = explicacion;
 
         if (correcta) {
           resultado.replaceChildren(encabezado, detalle);
@@ -134,6 +136,12 @@ if (opciones.length < 2 || !Number.isInteger(correcta) || !(correcta in opciones
           reintento.className = 'mt-1.5 text-xs font-medium text-secundario';
           reintento.textContent = 'Intenta con otra opción.';
           resultado.replaceChildren(encabezado, detalle, reintento);
+        }
+
+        if (anuncio) {
+          const textoEstado = correcta ? 'Correcto.' : 'Respuesta incorrecta.';
+          const sufijo = correcta ? '' : ' Intenta con otra opción.';
+          anuncio.textContent = `${textoEstado} ${explicacion}${sufijo}`.trim();
         }
       });
     }

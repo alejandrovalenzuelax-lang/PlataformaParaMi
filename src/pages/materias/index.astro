@@ -31,7 +31,7 @@ for (const clave of Object.keys(materias)) {
             <h2 id={`bloque-${bloque.id}`} class="text-xl font-semibold text-texto">{bloque.titulo}</h2>
             <p class="mt-1 text-sm text-secundario">{bloque.descripcion}</p>
           </div>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
             {bloque.claves.map((clave) => {
               const ids = leccionesPorMateria.get(clave) ?? [];
               return (

@@ -10,38 +10,54 @@ const respuestas = [
 ---
 
 <Base titulo="Repasar">
-  <section data-repaso class="max-w-lectura">
-    <p data-total-repaso role="status" class="text-base font-medium text-secundario"></p>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.85fr)] lg:items-start">
+    <section data-repaso class="min-w-0">
+      <p data-total-repaso role="status" class="text-base font-medium text-secundario"></p>
 
-    <div data-tarjeta-repaso hidden class="tarjeta mt-5 p-6 sm:p-8">
-      <p class="text-xs font-medium text-secundario">Tarjeta de memoria activa</p>
-      <h2 data-frente-repaso tabindex="-1" class="mt-2 text-xl font-semibold leading-snug text-texto sm:text-2xl"></h2>
-      <p data-reverso-repaso hidden class="mt-5 border-t border-borde pt-5 whitespace-pre-wrap text-base leading-relaxed text-texto"></p>
+      <div data-tarjeta-repaso hidden class="tarjeta mt-5 p-6 sm:p-8">
+        <p class="text-xs font-medium text-secundario">Tarjeta de memoria activa</p>
+        <h2 data-frente-repaso tabindex="-1" class="mt-2 max-w-lectura text-xl font-semibold leading-snug text-texto sm:text-2xl"></h2>
+        <p data-reverso-repaso hidden class="mt-5 max-w-lectura border-t border-borde pt-5 whitespace-pre-wrap text-base leading-relaxed text-texto"></p>
 
-      <button type="button" data-voltear-repaso class="btn btn-primario mt-6">
-        Mostrar respuesta
-      </button>
+        <button type="button" data-voltear-repaso class="btn btn-primario mt-6">
+          Mostrar respuesta
+        </button>
 
-      <div data-respuestas-repaso hidden class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {respuestas.map(({ etiqueta, clase }) => (
-          <button
-            type="button"
-            data-calificacion={etiqueta}
-            class={clase}
-          >
-            {etiqueta}
-          </button>
-        ))}
+        <div data-respuestas-repaso hidden class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {respuestas.map(({ etiqueta, clase }) => (
+            <button
+              type="button"
+              data-calificacion={etiqueta}
+              class={clase}
+            >
+              {etiqueta}
+            </button>
+          ))}
+        </div>
+
+        <p data-error-repaso role="status" class="mt-3 text-sm text-secundario"></p>
       </div>
 
-      <p data-error-repaso role="status" class="mt-3 text-sm text-secundario"></p>
-    </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/materias/" class="btn btn-secundario">Ir a Materias</a>
+        <a href="/practicar/" class="btn btn-fantasma">Exámenes de práctica</a>
+      </div>
+      <noscript><p class="mt-4 text-sm text-secundario">Activa JavaScript para ver las tarjetas guardadas en tu navegador.</p></noscript>
+    </section>
 
-    <div class="mt-6">
-      <a href="/materias/" class="btn btn-fantasma">Ir a Materias</a>
-    </div>
-    <noscript><p class="mt-4 text-sm text-secundario">Activa JavaScript para ver las tarjetas guardadas en tu navegador.</p></noscript>
-  </section>
+    <aside class="tarjeta grid gap-3 text-sm text-secundario">
+      <h2 class="text-base font-semibold text-texto">Cómo calificar cada tarjeta</h2>
+      <ul class="space-y-2 leading-relaxed">
+        <li><strong class="text-error">Otra vez:</strong> no la recordaste; volverá muy pronto.</li>
+        <li><strong class="text-aviso">Difícil:</strong> la recordaste con esfuerzo; intervalo corto.</li>
+        <li><strong class="text-acento">Bien:</strong> respuesta clara; sigue el ritmo normal de FSRS.</li>
+        <li><strong class="text-exito">Fácil:</strong> salió al instante; se espacia más días.</li>
+      </ul>
+      <p class="border-t border-borde pt-3">
+        El repaso alimenta el 30 % de tu <a href="/progreso/" class="enlace font-medium">Dominio</a> en cada lección.
+      </p>
+    </aside>
+  </div>
 </Base>
 
 <script src="../scripts/repasar.ts"></script>
