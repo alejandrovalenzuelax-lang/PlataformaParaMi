@@ -1,6 +1,131 @@
 {
   "noticias": [
     {
+      "titulo": "México se consolida como el primer importador de maíz a nivel mundial",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T20:03:25.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De enero a noviembre de 2026, México importó 45.51 millones de toneladas de granos y oleaginosas por 14,873 mdd, nuevo récord según el GCMA.",
+      "url": "https://www.excelsior.com.mx/nacional/mexico-rompe-record-importacion-granos-oleaginosas-maiz-2026",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/26/6b300dc1dd6d8.jpeg",
+        "alt": "Imagen de la nota: México se consolida como el primer importador de maíz a nivel mundial",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/mexico-rompe-record-importacion-granos-oleaginosas-maiz-2026",
+            "titulo": "México se consolida como el primer importador de maíz a nivel mundial",
+            "extracto": "De enero a noviembre de 2026, México importó 45.51 millones de toneladas de granos y oleaginosas por 14,873 mdd, nuevo récord según el GCMA."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Dos mexicanas denuncian agresiones sexuales por agentes del ICE en Atlanta",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T19:17:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Ante las denuncias, el Consulado General de México en Atlanta informó que brinda asistencia y protección consular a las afectadas.",
+      "url": "https://www.excelsior.com.mx/internacional/dos-mexicanas-denuncian-agresiones-sexuales-por-agentes-ice-atlanta",
+      "tambien_en": [
+        {
+          "fuente": "El Universal (Nación)",
+          "url": "https://www.eluniversal.com.mx/nacion/mexicanas-denuncian-agresion-sexual-durante-traslado-del-ice-reciben-asistencia-consular"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/26/6b3012caa1c92.jpeg",
+        "alt": "Imagen de la nota: Dos mexicanas denuncian agresiones sexuales por agentes del ICE en Atlanta",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/dos-mexicanas-denuncian-agresiones-sexuales-por-agentes-ice-atlanta",
+            "titulo": "Dos mexicanas denuncian agresiones sexuales por agentes del ICE en Atlanta",
+            "extracto": "Ante las denuncias, el Consulado General de México en Atlanta informó que brinda asistencia y protección consular a las afectadas."
+          },
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexicanas-denuncian-agresion-sexual-durante-traslado-del-ice-reciben-asistencia-consular",
+            "titulo": "Mexicanas denuncian agresión sexual durante traslado del ICE; reciben asistencia consular",
+            "extracto": "El consulado general de México en Atlanta expresó su profunda preocupación ante ambos casos"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Morena condena amenazas de intervención militar en Cuba; exige libre suministro de alimentos, combustible y medicinas",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-26T16:52:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El partido guinda expresó su respaldo a la isla y recordó que México mantiene profundas raíces con el pueblo cubano",
+      "url": "https://www.eluniversal.com.mx/nacion/morena-condena-amenazas-de-intervencion-militar-en-cuba-exige-libre-suministro-de-alimentos-combustible-y-medicinas",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/VAKN3CKFQFEZXIPPADHDEXCFLI.jpg?auth=460308b62d7ddd7558f7a88916da74d083537467dff98f94319d2b144080dbbc&smart=true&width=500",
+        "alt": "Bandera de Cuba. Foto: iStock",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/morena-condena-amenazas-de-intervencion-militar-en-cuba-exige-libre-suministro-de-alimentos-combustible-y-medicinas",
+            "titulo": "Morena condena amenazas de intervención militar en Cuba; exige libre suministro de alimentos, combustible y medicinas",
+            "extracto": "El partido guinda expresó su respaldo a la isla y recordó que México mantiene profundas raíces con el pueblo cubano"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "En ocho años, el IMSS registra 47 casos de usurpación de identidad en pacientes",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-26T11:48:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cerca del 80 por ciento de las víctimas son mujeres; Ciudad de México y Estado de México concentran la mayoría de los reportes",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/en-ocho-anos-el-imss-registra-47-casos-de-usurpacion-de-identidad-en-pacientes-33733412",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/en-ocho-anos-el-imss-registra-47-casos-de-usurpacion-de-identidad-en-pacientes-33733412",
+            "titulo": "En ocho años, el IMSS registra 47 casos de usurpación de identidad en pacientes",
+            "extracto": "Cerca del 80 por ciento de las víctimas son mujeres; Ciudad de México y Estado de México concentran la mayoría de los reportes"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "En Navidad, la ciudad amanece con las calles llenas de basura",
       "fuente": "La Jornada",
       "fecha": "2026-12-26T09:46:15.000Z",
@@ -245,6 +370,36 @@
       }
     },
     {
+      "titulo": "Mexico City’s last living river",
+      "fuente": "El País México",
+      "fecha": "2026-12-26T04:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Between forest and asphalt, the Magdalena River continues to flow through the southern part of the capital, recharging aquifers and supplying water to thousands of city residents",
+      "url": "https://english.elpais.com/climate/2026-12-26/mexico-citys-last-living-river.html",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://images.english.elpais.com/resizer/v2/BJZR6NRAANCCLLCQ5KN67ZPITQ.JPG?auth=c8c7190bfcecba48f50d11d381ba3f3612b821e7264f6e59a7957b70de3abd9a",
+        "alt": "NO USAR-AMÉRICA FUTURA-RÍO MAGDALENA",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://english.elpais.com/climate/2026-12-26/mexico-citys-last-living-river.html",
+            "titulo": "Mexico City’s last living river",
+            "extracto": "Between forest and asphalt, the Magdalena River continues to flow through the southern part of the capital, recharging aquifers and supplying water to thousands of city residents"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "El caos de La Familia Michoacana en el Estado de México: “5.000 pesos semanales solo por sembrar y los taxistas en apoyo de los extorsionadores”",
       "fuente": "El País México",
       "fecha": "2026-12-24T09:30:00.000Z",
@@ -270,6 +425,640 @@
             "url": "https://elpais.com/mexico/2026-12-24/el-caos-de-la-familia-michoacana-en-el-estado-de-mexico-5000-pesos-semanales-solo-por-sembrar-y-los-taxistas-en-apoyo-de-los-extorsionadores.html",
             "titulo": "El caos de La Familia Michoacana en el Estado de México: “5.000 pesos semanales solo por sembrar y los taxistas en apoyo de los extorsionadores”",
             "extracto": "EL PAÍS reconstruye la batalla campal registrada esta semana en el municipio de Coatepec Harinas, después de que presuntos integrantes del grupo criminal retuvieran a líderes campesinos"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Leche para el Bienestar atendió a ocho millones de mexicanos en 2026",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T21:31:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Leche para el Bienestar sumó más de 8 millones de derechohabientes en 2026 (+23.1% vs 2024) y distribuyó 562 millones de litros en 2,244 municipios.",
+      "url": "https://www.excelsior.com.mx/nacional/leche-para-bienestar-ocho-millones",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/26/6b3013fc04a8c.jpeg",
+        "alt": "Imagen de la nota: Leche para el Bienestar atendió a ocho millones de mexicanos en 2026",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/leche-para-bienestar-ocho-millones",
+            "titulo": "Leche para el Bienestar atendió a ocho millones de mexicanos en 2026",
+            "extracto": "Leche para el Bienestar sumó más de 8 millones de derechohabientes en 2026 (+23.1% vs 2024) y distribuyó 562 millones de litros en 2,244 municipios."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Colectivo localiza restos óseos calcinados en una cisterna en Reynosa",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T21:30:55.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Integrantes de Lazos Unidos por Encontrarlos realizaron el hallazgo en una zona rural de Tamaulipas y solicitaron la intervención de las autoridades.",
+      "url": "https://www.excelsior.com.mx/nacional/hallan-restos-calcinados-cisterna-reynosa",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/26/6b303098bd3a1.jpeg",
+        "alt": "Imagen de la nota: Colectivo localiza restos óseos calcinados en una cisterna en Reynosa",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/hallan-restos-calcinados-cisterna-reynosa",
+            "titulo": "Colectivo localiza restos óseos calcinados en una cisterna en Reynosa",
+            "extracto": "Integrantes de Lazos Unidos por Encontrarlos realizaron el hallazgo en una zona rural de Tamaulipas y solicitaron la intervención de las autoridades."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Del relevo en el INE al regreso del ascenso en la Liga MX: La agenda pendiente del Congreso para 2027",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-26T21:24:59.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Cámara de Diputados y el Senado deberán retomar en 2027 asuntos que van desde la elección de la presidencia del INE hasta cambios en el futbol mexicano.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/26/del-relevo-en-el-ine-al-regreso-del-ascenso-en-la-liga-mx-la-agenda-pendiente-del-congreso-para-2027",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/V_LJe1h81DC42dgOGWL2lH3CK5c=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/R3B36FPDCBGWXAYXKUUQHBIMDM.jpg",
+        "alt": "Estos son los cuatro temas que quedaron pendientes en San Lázaro que deberán avanzar en el arranque legislativo de 2027.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/26/del-relevo-en-el-ine-al-regreso-del-ascenso-en-la-liga-mx-la-agenda-pendiente-del-congreso-para-2027",
+            "titulo": "Del relevo en el INE al regreso del ascenso en la Liga MX: La agenda pendiente del Congreso para 2027",
+            "extracto": "La Cámara de Diputados y el Senado deberán retomar en 2027 asuntos que van desde la elección de la presidencia del INE hasta cambios en el futbol mexicano."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Nigeria: 20 muertos en estampida durante reparto navideño de alimentos",
+      "fuente": "DW Español",
+      "fecha": "2026-12-26T21:18:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La tragedia ocurrió en el estado de Bauchi, un día después de que otra estampida dejara 19 muertos en el sur del país. Las autoridades suspendieron el evento y abrieron una investigación.",
+      "url": "https://www.dw.com/es/nigeria-20-muertos-en-estampida-durante-reparto-navide%C3%B1o-de-alimentos/a-80299363",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80298860_6.jpg",
+        "alt": "Un efectivo carga a una mujer.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/nigeria-20-muertos-en-estampida-durante-reparto-navide%C3%B1o-de-alimentos/a-80299363",
+            "titulo": "Nigeria: 20 muertos en estampida durante reparto navideño de alimentos",
+            "extracto": "La tragedia ocurrió en el estado de Bauchi, un día después de que otra estampida dejara 19 muertos en el sur del país. Las autoridades suspendieron el evento y abrieron una investigación."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sofocan incendio en recicladora de Matamoros; activan Plan Marina",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T21:08:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Incendio en recicladora de Matamoros fue sofocado por Semar, Bomberos y fuerzas federales en Rigo Tovar; sin víctimas al no haber personal en el sitio.",
+      "url": "https://www.excelsior.com.mx/nacional/incendio-recicladora-matamoros-plan-marina",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/26/6b30121b369e7.jpeg",
+        "alt": "Imagen de la nota: Sofocan incendio en recicladora de Matamoros; activan Plan Marina",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/incendio-recicladora-matamoros-plan-marina",
+            "titulo": "Sofocan incendio en recicladora de Matamoros; activan Plan Marina",
+            "extracto": "Incendio en recicladora de Matamoros fue sofocado por Semar, Bomberos y fuerzas federales en Rigo Tovar; sin víctimas al no haber personal en el sitio."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Israel asegura haber atacado al jefe del Estado Mayor de Hezbolá en un bombardeo cerca de Beirut",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-26T20:56:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Israel asegura haber atacado al jefe del Estado Mayor de Hezbolá en un bombardeo cerca de Beirut",
+      "url": "https://www.france24.com/es/medio-oriente/20261226-israel-atac%C3%B3-y-elimin%C3%B3-al-jefe-del-estado-mayor-de-hezbol%C3%A1-en-un-bombardeo-cerca-de-beirut",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/c550cd40-0173-11f2-abe0-c96e65c7c051/w:1280/p:16x9/2026-12-26T210517Z-722619933-RC2XFPACJGJZ-RTRMADP-3-LEBANON-ISRAEL.jpg",
+        "alt": "Imagen de la nota: Israel asegura haber atacado al jefe del Estado Mayor de Hezbolá en un bombardeo cerca de Beirut",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/medio-oriente/20261226-israel-atac%C3%B3-y-elimin%C3%B3-al-jefe-del-estado-mayor-de-hezbol%C3%A1-en-un-bombardeo-cerca-de-beirut",
+            "titulo": "Israel asegura haber atacado al jefe del Estado Mayor de Hezbolá en un bombardeo cerca de Beirut"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cuba, bajo presión: ¿qué significan los movimientos militares de EE. UU.?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-26T20:20:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cuba sigue en la mira de la región y del mundo ante la creciente incertidumbre por movimientos y declaraciones que apuntan a una eventual operación militar de Estados Unidos contra la isla y sus líderes. ¿Qué significan los despliegues por mar y aire? Lo analizamos con Alex…",
+      "url": "https://www.france24.com/es/video/20261226-cuba-bajo-presi%C3%B3n-qu%C3%A9-significan-los-movimientos-militares-de-ee-uu",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/6f818d2c-0165-11f2-bbb2-b345180e84f4/w:1024/p:16x9/ES-20261226-123544-124041-CS.jpg",
+        "alt": "Imagen de la nota: Cuba, bajo presión: ¿qué significan los movimientos militares de EE. UU.?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261226-cuba-bajo-presi%C3%B3n-qu%C3%A9-significan-los-movimientos-militares-de-ee-uu",
+            "titulo": "Cuba, bajo presión: ¿qué significan los movimientos militares de EE. UU.?",
+            "extracto": "Cuba sigue en la mira de la región y del mundo ante la creciente incertidumbre por movimientos y declaraciones que apuntan a una eventual operación militar de Estados Unidos contra la isla y sus líderes. ¿Qué significan los despliegues por mar y aire? Lo analizamos con Alex…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Polonia afirma que un dron ruso violó su espacio aéreo en medio de las tensiones entre la OTAN y Moscú",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-26T19:56:06.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El espacio aéreo de Polonia fue violado por un dron ruso el sábado 26 de diciembre, informó el Ejército de esa nación europea, en medio de crecientes tensiones en el flanco oriental de la OTAN tras una serie de incidentes similares.",
+      "url": "https://www.france24.com/es/europa/20261226-polonia-afirma-que-un-dron-ruso-viol%C3%B3-su-espacio-a%C3%A9reo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/ef1ae1a0-0165-11f2-838b-dda51d11c6f2/w:1024/p:16x9/2026-12-21T091813Z-1069635771-RC2AAPAUOQIR-RTRMADP-3-UKRAINE-CRISIS-POLAND-RUSSIA.jpg",
+        "alt": "Imagen de la nota: Polonia afirma que un dron ruso violó su espacio aéreo en medio de las tensiones entre la OTAN y Moscú",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/europa/20261226-polonia-afirma-que-un-dron-ruso-viol%C3%B3-su-espacio-a%C3%A9reo",
+            "titulo": "Polonia afirma que un dron ruso violó su espacio aéreo en medio de las tensiones entre la OTAN y Moscú",
+            "extracto": "El espacio aéreo de Polonia fue violado por un dron ruso el sábado 26 de diciembre, informó el Ejército de esa nación europea, en medio de crecientes tensiones en el flanco oriental de la OTAN tras una serie de incidentes similares."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"¡Qué bello es vivir!\": por qué esta clásica película navideña estuvo en la mira del FBI",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-26T18:41:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Lo que hoy es un clásico navideño tuvo una recepción decepcionante en la taquilla y hasta estuvo en la mira de las autoridades por su supuesto mensaje \"antiamericano\" y \"comunista\".",
+      "url": "https://www.bbc.com/mundo/articles/cqy0e6z64ln6o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6425/live/1be27970-f7be-11f1-a11e-7d1d67700488.jpg",
+        "alt": "Imagen de la nota: \"¡Qué bello es vivir!\": por qué esta clásica película navideña estuvo en la mira del FBI",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqy0e6z64ln6o",
+            "titulo": "\"¡Qué bello es vivir!\": por qué esta clásica película navideña estuvo en la mira del FBI",
+            "extracto": "Lo que hoy es un clásico navideño tuvo una recepción decepcionante en la taquilla y hasta estuvo en la mira de las autoridades por su supuesto mensaje \"antiamericano\" y \"comunista\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Corea del Norte inaugura una estación turística de esquí",
+      "fuente": "DW Español",
+      "fecha": "2026-12-26T17:16:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La estación, situada cerca de la frontera con China, forma parte de los esfuerzos de Pyongyang por generar ingresos turísticos en una economía golpeada por las sanciones y el aislamiento internacional.",
+      "url": "https://www.dw.com/es/corea-del-norte-inaugura-una-estaci%C3%B3n-tur%C3%ADstica-de-esqu%C3%AD/a-80298835",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80298167_6.jpg",
+        "alt": "Kim Jong Un en la inauguración del complejo turístico, cultural y de esquí Bukpo Taesan.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/corea-del-norte-inaugura-una-estaci%C3%B3n-tur%C3%ADstica-de-esqu%C3%AD/a-80298835",
+            "titulo": "Corea del Norte inaugura una estación turística de esquí",
+            "extracto": "La estación, situada cerca de la frontera con China, forma parte de los esfuerzos de Pyongyang por generar ingresos turísticos en una economía golpeada por las sanciones y el aislamiento internacional."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La rareza evolutiva del hoacín, el \"pájaro apestoso\" amazónico que come como una vaca",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-26T17:01:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El hoatzin nace con garras en las alas, trepa a los árboles, nada antes de poder volar y digiere la comida como una vaca. Su evolución sigue siendo un enigma para los científicos.",
+      "url": "https://www.bbc.com/mundo/articles/cv988dnlr1ywo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/fe6d/live/367c91e0-ffab-11f1-857b-116d6e26972c.jpg",
+        "alt": "Imagen de la nota: La rareza evolutiva del hoacín, el \"pájaro apestoso\" amazónico que come como una vaca",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cv988dnlr1ywo",
+            "titulo": "La rareza evolutiva del hoacín, el \"pájaro apestoso\" amazónico que come como una vaca",
+            "extracto": "El hoatzin nace con garras en las alas, trepa a los árboles, nada antes de poder volar y digiere la comida como una vaca. Su evolución sigue siendo un enigma para los científicos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-26T16:49:38.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack",
+            "titulo": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+            "extracto": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-26T16:19:19.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://epoch.ai/data-insights/laptop-open-models-eci-gap Comments URL: https://news.ycombinator.com/item?id=51062875 Points: 564 # Comments: 232",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+            "titulo": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+            "extracto": "Article URL: https://epoch.ai/data-insights/laptop-open-models-eci-gap Comments URL: https://news.ycombinator.com/item?id=51062875 Points: 564 # Comments: 232"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "En un contexto de violencia racista, Israel se prepara para nuevas manifestaciones contra Eisenkot",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-26T16:16:28.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En Israel, la tensión no remite a pocas horas de una nueva manifestación de la derecha y la extrema derecha, prevista para el sábado 26 de diciembre contra el Gobierno de Gadi Eisenkot. Desde hace dos semanas, las concentraciones se multiplican y degeneran con frecuencia en…",
+      "url": "https://www.rfi.fr/es/oriente-medio/20261226-en-un-contexto-de-violencia-racista-israel-se-prepara-para-nuevas-manifestaciones-contra-eisenkot",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/1c458d1a-00f3-11f2-84a4-216aed18483f/w:1024/p:16x9/AP26355670355771.jpg",
+        "alt": "Imagen de la nota: En un contexto de violencia racista, Israel se prepara para nuevas manifestaciones contra Eisenkot",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261226-en-un-contexto-de-violencia-racista-israel-se-prepara-para-nuevas-manifestaciones-contra-eisenkot",
+            "titulo": "En un contexto de violencia racista, Israel se prepara para nuevas manifestaciones contra Eisenkot",
+            "extracto": "En Israel, la tensión no remite a pocas horas de una nueva manifestación de la derecha y la extrema derecha, prevista para el sábado 26 de diciembre contra el Gobierno de Gadi Eisenkot. Desde hace dos semanas, las concentraciones se multiplican y degeneran con frecuencia en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rusia: controvertida campaña antiaborto ante la caída de la natalidad",
+      "fuente": "DW Español",
+      "fecha": "2026-12-26T15:48:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La tasa de natalidad rusa se encuentra en su nivel más bajo en dos siglos. El Estado invierte millones de rublos en proyectos antiaborto. ¿Quién está detrás de ellos?",
+      "url": "https://www.dw.com/es/rusia-controvertida-campa%C3%B1a-antiaborto-ante-la-ca%C3%ADda-de-la-natalidad/a-80298268",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/79701498_6.jpg",
+        "alt": "Una madre con sus hijos espera para cruzar la calle en Rusia.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/rusia-controvertida-campa%C3%B1a-antiaborto-ante-la-ca%C3%ADda-de-la-natalidad/a-80298268",
+            "titulo": "Rusia: controvertida campaña antiaborto ante la caída de la natalidad",
+            "extracto": "La tasa de natalidad rusa se encuentra en su nivel más bajo en dos siglos. El Estado invierte millones de rublos en proyectos antiaborto. ¿Quién está detrás de ellos?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Serbia elige presidente tras la mortífera explosión y ola de cambio en las legislativas",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-26T15:44:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Serbia celebra este domingo elecciones a la presidencia, bajo sombra de la reciente explosión devastadora en una fábrica de armamento, que conmocionó al país y paralizó prácticamente la campaña electoral y luego de los comicios parlamentarios de octubre que dieron la mayoría al…",
+      "url": "https://www.rfi.fr/es/europa/20261226-serbia-elige-presidente-tras-la-mort%C3%ADfera-explosi%C3%B3n-y-ola-de-cambio-en-las-legislativas",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/c0eb082e-0141-11f2-aba0-216aed18483f/w:1024/p:16x9/AFP-20261224-E3D483H-v1-HighRes-SerbiaPoliticsElection.jpg",
+        "alt": "Imagen de la nota: Serbia elige presidente tras la mortífera explosión y ola de cambio en las legislativas",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20261226-serbia-elige-presidente-tras-la-mort%C3%ADfera-explosi%C3%B3n-y-ola-de-cambio-en-las-legislativas",
+            "titulo": "Serbia elige presidente tras la mortífera explosión y ola de cambio en las legislativas",
+            "extracto": "Serbia celebra este domingo elecciones a la presidencia, bajo sombra de la reciente explosión devastadora en una fábrica de armamento, que conmocionó al país y paralizó prácticamente la campaña electoral y luego de los comicios parlamentarios de octubre que dieron la mayoría al…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-26T15:32:34.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals",
+            "titulo": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+            "extracto": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tell HN: Everyone is building something and no one is using anything",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-26T15:10:46.000Z",
+      "categoria": "tecnologia",
+      "resumen": "We have a serious supply and demand problem in software right now. There are thousands of amazing non \"fire and forget slop\" projects being released every single day but no one is actually installing and using any of it. Every person that is part of a niche community or used to…",
+      "url": "https://news.ycombinator.com/item?id=51061881",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://news.ycombinator.com/item?id=51061881",
+            "titulo": "Tell HN: Everyone is building something and no one is using anything",
+            "extracto": "We have a serious supply and demand problem in software right now. There are thousands of amazing non \"fire and forget slop\" projects being released every single day but no one is actually installing and using any of it. Every person that is part of a niche community or used to…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Más de 200 vuelos cancelados en Japón debido a la nieve",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-26T15:07:12.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En Japón, las fuertes nevadas obligaron este sábado a las aerolíneas a cancelar más de 200 vuelos, mientras miles de viajeros se encontraban bloqueados en los aeropuertos en periodo vacacional.",
+      "url": "https://www.rfi.fr/es/asia-pacifico/20261226-m%C3%A1s-de-200-vuelos-cancelados-en-jap%C3%B3n-debido-a-la-nieve",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/c6cc9824-013d-11f2-a427-dda51d11c6f2/w:1024/p:16x9/AP070226045782.jpg",
+        "alt": "Imagen de la nota: Más de 200 vuelos cancelados en Japón debido a la nieve",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/asia-pacifico/20261226-m%C3%A1s-de-200-vuelos-cancelados-en-jap%C3%B3n-debido-a-la-nieve",
+            "titulo": "Más de 200 vuelos cancelados en Japón debido a la nieve",
+            "extracto": "En Japón, las fuertes nevadas obligaron este sábado a las aerolíneas a cancelar más de 200 vuelos, mientras miles de viajeros se encontraban bloqueados en los aeropuertos en periodo vacacional."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ucrania: un sobreviviente de 102 años recuerda la hambruna de 1933",
+      "fuente": "DW Español",
+      "fecha": "2026-12-26T14:34:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Mijailo Rudenko, de 102 años, relata a DW cómo su familia fue despojada de sus alimentos durante el Holodomor de 1932 y 1933, cómo varios familiares murieron de hambre y cómo su madre intentó salvar a sus hijos.",
+      "url": "https://www.dw.com/es/ucrania-un-sobreviviente-de-102-a%C3%B1os-recuerda-la-hambruna-de-1933/a-80272743",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80077500_6.jpg",
+        "alt": "sobreviviente del Holodomor en Ucrania en la puerta de su casa.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ucrania-un-sobreviviente-de-102-a%C3%B1os-recuerda-la-hambruna-de-1933/a-80272743",
+            "titulo": "Ucrania: un sobreviviente de 102 años recuerda la hambruna de 1933",
+            "extracto": "Mijailo Rudenko, de 102 años, relata a DW cómo su familia fue despojada de sus alimentos durante el Holodomor de 1932 y 1933, cómo varios familiares murieron de hambre y cómo su madre intentó salvar a sus hijos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-26T14:31:40.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51",
+            "titulo": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+            "extracto": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "De asistentes con IA a electrodomésticos autónomos: las tecnologías que podrían transformar los hogares en 2027",
+      "fuente": "El Economista",
+      "fecha": "2026-12-26T13:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La inteligencia artificial, la robótica doméstica y los sistemas de gestión energética podrían cambiar la manera en que las personas realizan sus actividades cotidianas.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/asistentes-ia-electrodomesticos-autonomos-tecnologias-transformar-hogares-20261226-849611.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/13/6b1f7824680df.png",
+        "alt": "Imagen de la nota: De asistentes con IA a electrodomésticos autónomos: las tecnologías que podrían transformar los hogares en 2027",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/asistentes-ia-electrodomesticos-autonomos-tecnologias-transformar-hogares-20261226-849611.html",
+            "titulo": "De asistentes con IA a electrodomésticos autónomos: las tecnologías que podrían transformar los hogares en 2027",
+            "extracto": "La inteligencia artificial, la robótica doméstica y los sistemas de gestión energética podrían cambiar la manera en que las personas realizan sus actividades cotidianas."
           }
         ]
       }
@@ -315,13 +1104,21 @@
         {
           "fuente": "RFI Español",
           "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261226-al-menos-17-muertos-en-ecuador-tras-fuertes-lluvias"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261226-el-fen%C3%B3meno-de-el-ni%C3%B1o-golpea-a-paraguay-y-ecuador-con-fuertes-lluvias"
+        },
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261226-paraguay-evac%C3%BAa-la-ciudad-de-alberdi-tras-fuertes-lluvias-asociadas-al-fen%C3%B3meno-de-el-ni%C3%B1o"
         }
       ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://s.rfi.fr/media/display/5978c25e-0122-11f2-baf2-216aed18483f/w:1024/p:16x9/AP26340720256799.jpg",
-        "alt": "Imagen de la nota: Al menos 17 muertos en Ecuador tras fuertes lluvias",
-        "credito": "RFI Español"
+        "url": "https://s.france24.com/media/display/ccb94b82-0166-11f2-8105-216aed18483f/w:1024/p:16x9/ES-20261226-130800-130934-CS.jpg",
+        "alt": "Imagen de la nota: El fenómeno de El Niño golpea a Paraguay y Ecuador con fuertes lluvias",
+        "credito": "France 24 Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -340,6 +1137,12 @@
             "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261226-al-menos-17-muertos-en-ecuador-tras-fuertes-lluvias",
             "titulo": "Al menos 17 muertos en Ecuador tras fuertes lluvias",
             "extracto": "Fuertes lluvias en Ecuador relacionadas al fenómeno de El Niño dejan al menos 17 muertos, entre ellos una menor, tras los aludes en la región costera de Esmeraldas, según informó el gobierno."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261226-el-fen%C3%B3meno-de-el-ni%C3%B1o-golpea-a-paraguay-y-ecuador-con-fuertes-lluvias",
+            "titulo": "El fenómeno de El Niño golpea a Paraguay y Ecuador con fuertes lluvias",
+            "extracto": "Las fuertes tormentas siguen afectando a América Latina. En Paraguay, las lluvias no solo generaron inundaciones, sino que también provocaron el desbordamiento de ríos y arroyos. Ante el riesgo de nuevas inundaciones, el Gobierno de Pedro Alliana instó a los habitantes de…"
           }
         ]
       }
