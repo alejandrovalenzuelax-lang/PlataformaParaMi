@@ -88,22 +88,20 @@ export function BuscadorGlosario({ entradas }: Props) {
                     <div
                       key={item.id}
                       id={`termino-${item.id}`}
-                      className="tarjeta flex flex-col justify-between gap-2"
+                      className="tarjeta flex flex-col gap-2"
                     >
-                      <div>
-                        <dt className="flex flex-wrap items-baseline justify-between gap-2">
-                          <span className="text-base font-semibold text-texto">{item.termino}</span>
-                          <span className="insignia">{etiquetaGrupo(item)}</span>
-                        </dt>
-                        <dd className="mt-2 text-sm leading-relaxed text-secundario">
-                          <p>{item.definicion}</p>
-                        </dd>
-                      </div>
-                      <p className="pt-1 text-sm">
-                        <a href={item.leccion} className="enlace font-medium">
-                          Ver en la lección
-                        </a>
-                      </p>
+                      <dt className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-base font-semibold text-texto">{item.termino}</span>
+                        <span className="insignia">{etiquetaGrupo(item)}</span>
+                      </dt>
+                      <dd className="flex flex-1 flex-col justify-between gap-2 text-sm leading-relaxed text-secundario">
+                        <p>{item.definicion}</p>
+                        <p className="pt-1">
+                          <a href={item.leccion} className="enlace font-medium">
+                            Ver en la lección
+                          </a>
+                        </p>
+                      </dd>
                     </div>
                   ))}
                 </dl>
