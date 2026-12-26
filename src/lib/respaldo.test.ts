@@ -84,4 +84,14 @@ describe('respaldo', () => {
     expect(() => leerRespaldo('')).toThrow('JSON válido');
     expect(() => leerRespaldo('null')).toThrow('no es un respaldo');
   });
+
+  test('acepta respaldos sin días de estudio y rechaza días que no existen', () => {
+    const con = (preferencias: unknown) => JSON.stringify(armarRespaldo({}, preferencias, ahora));
+    expect(leerRespaldo(con({ tema: 'claro' })).preferencias).toEqual({ tema: 'claro' });
+    expect(leerRespaldo(con(undefined)).preferencias).toBeUndefined();
+    expect(leerRespaldo(con({ diasEstudio: [2, 6] })).preferencias).toEqual({ diasEstudio: [2, 6] });
+    for (const diasEstudio of [[], [0], [8], ['1'], 'lunes']) {
+      expect(() => leerRespaldo(con({ diasEstudio }))).toThrow('preferencias del respaldo');
+    }
+  });
 });
