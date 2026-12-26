@@ -43,14 +43,14 @@ const tarjetasCaminos = caminos.map(({ clave, titulo }) => {
 
       <div class="mt-4 grid gap-4">
         {bloquesMaterias.map((bloque, idx) => (
-          <details open={idx === 0} class="rounded-tarjeta border border-borde bg-superficie">
+          <details open={idx === 0} class="rounded-lg border border-borde bg-superficie">
             <summary class="flex min-h-toque cursor-pointer flex-wrap items-center justify-between gap-2 px-4 py-3 font-semibold text-texto">
               <span>{bloque.titulo}</span>
               <span class="text-sm font-normal text-secundario tabular-nums">
                 {bloque.claves.length} materias
               </span>
             </summary>
-            <ul class="grid gap-3 border-t border-borde p-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="grid gap-3 border-t border-borde p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
               {bloque.claves.map((clave) => {
                 const nombre = materias[clave];
                 const total = conteoPorMateria.get(clave) ?? 0;

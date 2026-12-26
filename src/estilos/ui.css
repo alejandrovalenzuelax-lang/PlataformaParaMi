@@ -7,6 +7,32 @@
    ========================================================================== */
 
 @layer components {
+  /* --- Contenedor fluido compartido (encabezado, contenido y pie) --- */
+  .contenedor-fluido {
+    width: 100%;
+    max-width: var(--container-contenido);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .contenedor-fluido {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .contenedor-fluido {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 100rem) {
+    .contenedor-fluido {
+      padding-inline: 3rem;
+    }
+  }
+
   /* --- Botones --- */
   .btn {
     display: inline-flex;
@@ -262,9 +288,9 @@
   .ayuda-metrica > summary {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    min-height: 2rem;
-    padding: 0.125rem 0.5rem;
+    gap: 0.3rem;
+    min-height: var(--spacing-toque);
+    padding: 0.25rem 0.75rem;
     border-radius: var(--radius-completo);
     border: 1px solid var(--color-borde);
     background: var(--color-superficie-alt);

@@ -23,7 +23,7 @@ const lecciones = await getCollection('ruta');
       <a href="#proyectos-puente" class="chip">Proyectos puente</a>
     </nav>
 
-    <div class="mt-8 grid max-w-lectura gap-12">
+    <div class="mt-8 grid gap-12">
       {caminos.map(({ clave, titulo, descripcion }) => {
         const escritas = leccionesDeCamino(lecciones, clave);
         const plan = leerPlan(rutaMd, clave);
@@ -49,7 +49,7 @@ const lecciones = await getCollection('ruta');
                   <h3 class="text-sm font-semibold text-secundario">
                     Etapa {etapa.numero} · {etapa.cuando}
                   </h3>
-                  <ul class="mt-3 grid gap-2.5">
+                  <ul class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {delaEtapa.map(({ orden, titulo: planeado, objetivo }) => {
                       const leccion = escritas.find(({ data }) => data.orden === orden);
                       return (
@@ -113,7 +113,7 @@ const lecciones = await getCollection('ruta');
         <p class="mt-1.5 text-sm text-secundario">
           Cinco proyectos integradores que conectan los caminos de la ruta con entregables reales para tu portafolio.
         </p>
-        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {proyectosPuente.map((p) => (
             <li>
               <a

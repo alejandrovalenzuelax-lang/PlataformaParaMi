@@ -62,7 +62,7 @@ const trazosIcono: Record<(typeof navegacion)[number]['icono'], string> = {
     </a>
 
     <header class="border-b border-borde bg-superficie">
-      <div class="mx-auto flex max-w-contenido items-center justify-between gap-3 px-4 py-2.5 sm:px-6 md:py-3">
+      <div class="contenedor-fluido flex items-center justify-between gap-3 py-2.5 md:py-3">
         <a href="/" class="inline-flex min-h-toque items-center gap-2 rounded-control px-1 text-base font-bold tracking-tight text-texto hover:text-acento sm:text-lg">
           <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-acento" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -125,7 +125,7 @@ const trazosIcono: Record<(typeof navegacion)[number]['icono'], string> = {
       </div>
     </header>
 
-    <main id="contenido" tabindex="-1" class="mx-auto min-h-[85svh] w-full max-w-contenido flex-1 px-4 py-7 sm:px-6 sm:py-10">
+    <main id="contenido" tabindex="-1" class="contenedor-fluido min-h-[85svh] flex-1 py-7 sm:py-10">
       {!ocultarTitulo && (
         <h1 class="mb-6 text-2xl font-bold tracking-tight text-texto sm:text-3xl lg:text-4xl">{titulo}</h1>
       )}

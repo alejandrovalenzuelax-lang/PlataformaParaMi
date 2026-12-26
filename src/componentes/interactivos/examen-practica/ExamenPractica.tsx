@@ -149,7 +149,7 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
 
   if (fase === 'configurar') {
     return (
-      <div className={`grid max-w-lectura gap-6 ${transicion}`}>
+      <div className={`grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-start ${transicion}`}>
         <section className="tarjeta min-w-0" aria-labelledby="config-examen">
           <h2 id="config-examen" className="text-xl font-semibold text-texto">Configura tu examen de {titulo}</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-secundario">
@@ -202,7 +202,7 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
           </div>
         </section>
 
-        {historial.length > 0 && (
+        {historial.length > 0 ? (
           <section className="tarjeta min-w-0" aria-labelledby="historial-examenes">
             <h2 id="historial-examenes" className="text-lg font-semibold text-texto">Intentos anteriores</h2>
             <ul className="mt-3 divide-y divide-borde border-y border-borde tabular-nums">
@@ -218,6 +218,15 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
               })}
             </ul>
           </section>
+        ) : (
+          <aside className="tarjeta min-w-0 text-sm text-secundario">
+            <h2 className="text-base font-semibold text-texto">Cómo funciona el examen</h2>
+            <ul className="mt-2.5 list-disc space-y-1.5 ps-5 leading-relaxed">
+              <li>El banco tiene <strong className="text-texto">{preguntas.length} preguntas</strong> de las lecciones publicadas.</li>
+              <li>Puedes moverte entre preguntas antes de calificar.</li>
+              <li>Las preguntas que falles se agregan automáticamente a <a href="/repasar/" className="enlace font-medium">Repasar</a>.</li>
+            </ul>
+          </aside>
         )}
       </div>
     );
@@ -232,68 +241,96 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
       : `Tiempo: ${formatearTiempo(segundosTranscurridos)}`;
 
     return (
-      <section className={`grid max-w-lectura gap-5 ${transicion}`} aria-labelledby="pregunta-actual">
-        <div className="tarjeta flex flex-wrap items-center justify-between gap-3 py-3 text-sm tabular-nums">
-          <span className="font-semibold text-texto">Pregunta {indice + 1} de {activas.length}</span>
-          <span className="text-secundario">Respondidas: {respondidas} / {activas.length}</span>
-          <span className="insignia font-mono">{tiempoMostrar}</span>
-        </div>
+      <section className={`grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(17rem,0.75fr)] lg:items-start ${transicion}`} aria-labelledby="pregunta-actual">
+        <div className="grid min-w-0 gap-5">
+          <article className="tarjeta min-w-0">
+            <p className="text-sm font-medium text-secundario">Unidad: {actual.unidad}</p>
+            <h2 id="pregunta-actual" className="mt-2 max-w-lectura text-lg font-semibold leading-snug text-texto sm:text-xl">{actual.enunciado}</h2>
 
-        <article className="tarjeta min-w-0">
-          <p className="text-sm font-medium text-secundario">Unidad: {actual.unidad}</p>
-          <h2 id="pregunta-actual" className="mt-2 text-lg font-semibold leading-snug text-texto">{actual.enunciado}</h2>
+            <ul className="mt-4 grid gap-2.5">
+              {actual.opciones.map((opcion, idx) => {
+                const marcada = seleccionadas[actual.id] === idx;
+                return (
+                  <li key={idx}>
+                    <button
+                      type="button"
+                      aria-pressed={marcada}
+                      onClick={() => setSeleccionadas((prev) => ({ ...prev, [actual.id]: idx }))}
+                      className="flex w-full min-h-toque items-center justify-between gap-3 rounded-control border border-borde bg-fondo px-4 py-2.5 text-start text-texto hover:border-borde-fuerte hover:bg-superficie-alt aria-pressed:border-acento aria-pressed:bg-seleccion aria-pressed:font-medium aria-pressed:text-acento"
+                    >
+                      <span>{opcion}</span>
+                      {marcada && (
+                        <span className="shrink-0 text-xs font-semibold text-acento" aria-hidden="true">Seleccionada</span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
 
-          <ul className="mt-4 grid gap-2.5">
-            {actual.opciones.map((opcion, idx) => {
-              const marcada = seleccionadas[actual.id] === idx;
-              return (
-                <li key={idx}>
-                  <button
-                    type="button"
-                    aria-pressed={marcada}
-                    onClick={() => setSeleccionadas((prev) => ({ ...prev, [actual.id]: idx }))}
-                    className="flex w-full min-h-toque items-center justify-between gap-3 rounded-control border border-borde bg-fondo px-4 py-2.5 text-start text-texto hover:border-borde-fuerte hover:bg-superficie-alt aria-pressed:border-acento aria-pressed:bg-seleccion aria-pressed:font-medium aria-pressed:text-acento"
-                  >
-                    <span>{opcion}</span>
-                    {marcada && (
-                      <span className="shrink-0 text-xs font-semibold text-acento" aria-hidden="true">Seleccionada</span>
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </article>
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              disabled={indice === 0}
-              onClick={() => setIndice((i) => Math.max(0, i - 1))}
-              className="btn btn-secundario disabled:opacity-50"
-            >
-              Anterior
-            </button>
-            {indice < activas.length - 1 && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => setIndice((i) => Math.min(activas.length - 1, i + 1))}
-                className="btn btn-secundario"
+                disabled={indice === 0}
+                onClick={() => setIndice((i) => Math.max(0, i - 1))}
+                className="btn btn-secundario disabled:opacity-50"
               >
-                Siguiente
+                Anterior
               </button>
-            )}
-          </div>
+              {indice < activas.length - 1 && (
+                <button
+                  type="button"
+                  onClick={() => setIndice((i) => Math.min(activas.length - 1, i + 1))}
+                  className="btn btn-secundario"
+                >
+                  Siguiente
+                </button>
+              )}
+            </div>
 
-          <button
-            type="button"
-            onClick={() => void terminarExamen(activas, seleccionadas, segundosTranscurridos, minutosLimite > 0, false)}
-            className="btn btn-primario"
-          >
-            Calificar examen
-          </button>
+            <button
+              type="button"
+              onClick={() => void terminarExamen(activas, seleccionadas, segundosTranscurridos, minutosLimite > 0, false)}
+              className="btn btn-primario"
+            >
+              Calificar examen
+            </button>
+          </div>
         </div>
+
+        <aside className="tarjeta grid gap-3 text-sm tabular-nums lg:sticky lg:top-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-texto">Pregunta {indice + 1} de {activas.length}</span>
+            <span className="insignia font-mono">{tiempoMostrar}</span>
+          </div>
+          <p className="text-secundario">Respondidas: {respondidas} / {activas.length}</p>
+          <div className="flex flex-wrap gap-1.5 pt-1" role="group" aria-label="Ir a una pregunta">
+            {activas.map((p, i) => {
+              const contestada = seleccionadas[p.id] !== undefined;
+              const esActual = i === indice;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setIndice(i)}
+                  aria-current={esActual ? 'step' : undefined}
+                  className={[
+                    'min-h-toque min-w-[2.75rem] rounded-control border font-mono text-xs font-semibold',
+                    esActual
+                      ? 'border-acento bg-acento text-sobre-acento'
+                      : contestada
+                        ? 'border-acento bg-seleccion text-acento'
+                        : 'border-borde bg-fondo text-secundario hover:border-borde-fuerte',
+                  ].join(' ')}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+        </aside>
       </section>
     );
   }
@@ -303,8 +340,9 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
     : 0;
 
   return (
-    <div className={`grid max-w-lectura gap-6 ${transicion}`}>
-      <section className="tarjeta min-w-0" aria-labelledby="resumen-examen">
+    <div className={`grid gap-8 ${transicion}`}>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
+        <section className="tarjeta min-w-0" aria-labelledby="resumen-examen">
         <h2 id="resumen-examen" className="text-xl font-semibold text-texto">Resultado del examen</h2>
         {tiempoAgotado && (
           <p className="mt-2 font-medium text-error">Se terminó el tiempo límite y el examen se calificó con tus respuestas hasta ese momento.</p>
@@ -336,9 +374,9 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
       </section>
 
       {ultimoResultado && ultimoResultado.porUnidad.length > 0 && (
-        <section className="seccion-abierta min-w-0" aria-labelledby="resultado-por-unidad">
+        <section className="tarjeta min-w-0" aria-labelledby="resultado-por-unidad">
           <h2 id="resultado-por-unidad" className="text-lg font-semibold text-texto">Resultado por unidad</h2>
-          <div className="mt-3 max-w-full overflow-x-auto rounded-control border border-borde bg-superficie" tabIndex={0} role="region" aria-label="Tabla de resultados por unidad">
+          <div className="mt-3 max-w-full overflow-x-auto rounded-control border border-borde bg-fondo" tabIndex={0} role="region" aria-label="Tabla de resultados por unidad">
             <table className="w-full border-collapse text-start text-sm">
               <thead>
                 <tr className="border-b border-borde bg-superficie-alt text-secundario">
@@ -362,11 +400,12 @@ export function ExamenPractica({ materia, titulo, preguntas }: Props) {
           </div>
         </section>
       )}
+      </div>
 
       {falladasResultado.length > 0 && (
         <section className="seccion-abierta min-w-0" aria-labelledby="preguntas-falladas">
           <h2 id="preguntas-falladas" className="text-lg font-semibold text-texto">Preguntas para repasar ({falladasResultado.length})</h2>
-          <ul className="mt-4 grid gap-4">
+          <ul className="mt-4 grid gap-4 xl:grid-cols-2">
             {falladasResultado.map((pregunta) => {
               const elegida = seleccionadas[pregunta.id];
               return (

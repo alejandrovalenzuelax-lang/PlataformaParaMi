@@ -17,6 +17,16 @@
     overflow-wrap: break-word;
   }
 
+  /* En la columna principal de lección, el texto corrido conserva 66–74ch
+     mientras tablas, código, diagramas e interactivos aprovechan el ancho disponible. */
+  .prosa-ancha {
+    max-width: 100%;
+  }
+
+  .prosa-ancha > :where(p, ul, ol, blockquote, h2, h3, h4, aside, hr, pregunta-leccion) {
+    max-width: var(--medida-lectura);
+  }
+
   .prosa > * + * {
     margin-block-start: 1.15em;
   }
@@ -223,14 +233,14 @@
 
   /* Distinción visual para barra de Dominio frente a barra de Lectura */
   progress.barra-dominio {
-    color: var(--color-exito);
+    color: var(--color-dominio);
   }
 
   progress.barra-dominio::-webkit-progress-value {
-    background: var(--color-exito);
+    background: var(--color-dominio);
   }
 
   progress.barra-dominio::-moz-progress-bar {
-    background: var(--color-exito);
+    background: var(--color-dominio);
   }
 }

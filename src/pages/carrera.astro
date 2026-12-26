@@ -62,16 +62,16 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
       <MapaSeriacion client:visible bloques={mapa.bloques} aristas={mapa.aristas} />
     </section>
 
-    <section class="seccion-abierta mt-10 max-w-lectura" aria-labelledby="bases-ahora">
+    <section class="seccion-abierta mt-10" aria-labelledby="bases-ahora">
       <h2 id="bases-ahora" class="text-xl font-semibold text-texto">Bases que complementar desde ahora</h2>
-      <p class="mt-1.5 text-sm text-secundario">
+      <p class="mt-1.5 max-w-lectura text-sm text-secundario">
         Temas transversales que piden varias materias y que puedes adelantar hoy en la <a href="/ruta/" class="enlace">ruta de estudio</a>.
       </p>
-      <ol class="mt-4 divide-y divide-borde border-y border-borde">
+      <ol class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {mapa.bases.map((base) => {
           const enlaces = enlazarBaseConRuta(base.titulo, rutasPublicadas);
           return (
-            <li class="py-4">
+            <li class="tarjeta flex flex-col justify-between gap-2">
               <p class="font-semibold text-texto">
                 <span class="me-1.5 font-mono text-xs text-secundario">{base.numero}.</span>
                 {base.titulo}
@@ -91,17 +91,17 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
       </ol>
     </section>
 
-    <section class="seccion-abierta mt-10 max-w-lectura" aria-labelledby="bloques-temarios">
+    <section class="seccion-abierta mt-10" aria-labelledby="bloques-temarios">
       <h2 id="bloques-temarios" class="mb-4 text-xl font-semibold text-texto">Bloques y temarios propuestos</h2>
-      <div class="grid gap-8">
+      <div class="grid gap-10">
         {mapa.bloques.map((bloque) => (
           <section id={bloque.id} class="scroll-mt-20" aria-labelledby={`titulo-${bloque.id}`}>
-            <h3 id={`titulo-${bloque.id}`} class="mb-2 border-b border-borde pb-2 text-lg font-semibold text-texto">{bloque.titulo}</h3>
-            <ul class="divide-y divide-borde border-b border-borde">
+            <h3 id={`titulo-${bloque.id}`} class="mb-3 border-b border-borde pb-2 text-lg font-semibold text-texto">{bloque.titulo}</h3>
+            <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {bloque.materias.map((m) => {
                 const temario = temarios.get(m.clave);
                 return (
-                  <li id={`materia-${m.clave.toLowerCase()}`} class="py-4">
+                  <li id={`materia-${m.clave.toLowerCase()}`} class="tarjeta flex flex-col justify-between">
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
                       <p class="font-semibold text-texto">
                         <span class="me-2 font-mono text-xs text-secundario">{m.clave}</span>
@@ -147,27 +147,29 @@ const rutasPublicadas = entradasRuta.map((e) => ({ id: e.id, titulo: e.data.titu
       </div>
     </section>
 
-    {mapa.aprobadas.length > 0 && (
-      <section class="tarjeta mt-10 max-w-lectura" aria-labelledby="ya-aprobadas">
-        <h2 id="ya-aprobadas" class="text-lg font-semibold text-texto">Ya aprobadas</h2>
-        <ul class="mt-3 divide-y divide-borde">
-          {mapa.aprobadas.map((a) => (
-            <li class="flex flex-wrap justify-between gap-2 py-2.5 text-sm">
-              <span><strong class="font-mono">{a.clave}</strong> · {a.materia}</span>
-              <span class="text-secundario tabular-nums">{a.periodo} · Calificación {a.calificacion}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:items-start">
+      {mapa.aprobadas.length > 0 && (
+        <section class="tarjeta" aria-labelledby="ya-aprobadas">
+          <h2 id="ya-aprobadas" class="text-lg font-semibold text-texto">Ya aprobadas</h2>
+          <ul class="mt-3 divide-y divide-borde">
+            {mapa.aprobadas.map((a) => (
+              <li class="flex flex-wrap justify-between gap-2 py-2.5 text-sm">
+                <span><strong class="font-mono">{a.clave}</strong> · {a.materia}</span>
+                <span class="text-secundario tabular-nums">{a.periodo} · Calificación {a.calificacion}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-    {mapa.observaciones.length > 0 && (
-      <section class="tarjeta mt-8 max-w-lectura" aria-labelledby="notas-mapa">
-        <h2 id="notas-mapa" class="text-lg font-semibold text-texto">Lo que se ve en el mapa</h2>
-        <ul class="mt-2.5 list-disc space-y-2 ps-5 text-sm leading-relaxed text-secundario">
-          {mapa.observaciones.map((obs) => <li>{obs}</li>)}
-        </ul>
-      </section>
-    )}
+      {mapa.observaciones.length > 0 && (
+        <section class="tarjeta" aria-labelledby="notas-mapa">
+          <h2 id="notas-mapa" class="text-lg font-semibold text-texto">Lo que se ve en el mapa</h2>
+          <ul class="mt-2.5 list-disc space-y-2 ps-5 text-sm leading-relaxed text-secundario">
+            {mapa.observaciones.map((obs) => <li>{obs}</li>)}
+          </ul>
+        </section>
+      )}
+    </div>
   </div>
 </Base>

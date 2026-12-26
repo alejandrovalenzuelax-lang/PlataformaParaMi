@@ -112,7 +112,7 @@ const conCierre = (await getCollection('recursos'))
       {/* Materias en curso (aparece automáticamente cuando hay alguna iniciada) */}
       <div data-bloque-en-curso hidden class="mt-5 rounded-lg border border-acento/35 bg-superficie p-4 sm:p-5">
         <h3 class="text-base font-semibold text-texto">En curso ahora</h3>
-        <ul data-lista-en-curso class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
+        <ul data-lista-en-curso class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6"></ul>
       </div>
 
       {catalogo.length > 0 ? (
@@ -125,7 +125,7 @@ const conCierre = (await getCollection('recursos'))
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </summary>
-              <ul class="grid gap-x-6 gap-y-3.5 border-t border-borde py-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul class="grid gap-x-6 gap-y-4 border-t border-borde py-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
                 {bloque.items.map(({ grupo, nombre, url, lecciones }) => (
                   <li data-avance-grupo={grupo} data-nombre-grupo={nombre} data-url-grupo={url} class="grid gap-1.5">
                     <p class="flex items-baseline justify-between gap-2 text-sm">

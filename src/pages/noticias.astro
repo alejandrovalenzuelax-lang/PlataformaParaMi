@@ -31,8 +31,8 @@ try {
 ---
 
 <Base titulo="Noticias">
-  <section data-noticias data-lote={JSON.stringify(lote)} data-categorias={JSON.stringify(pestanas)} data-error-carga={error ? 'si' : 'no'} class="max-w-lectura">
-    <p class="mb-4 text-secundario">
+  <section data-noticias data-lote={JSON.stringify(lote)} data-categorias={JSON.stringify(pestanas)} data-error-carga={error ? 'si' : 'no'}>
+    <p class="mb-4 max-w-lectura text-secundario">
       Cada nota reúne cómo cuentan el mismo hecho distintas fuentes. La etiqueta dice si coinciden, difieren o se
       contradicen; no califica a ninguna. Cada afirmación lleva el nombre de quien la publica.
     </p>
@@ -54,7 +54,7 @@ try {
       <p data-mensaje-noticias role="status" class="text-secundario">
         {error ? 'No se pudo cargar el lote de noticias.' : 'Aún no hay noticias.'}
       </p>
-      <ul data-tarjetas-noticias class="grid gap-6"></ul>
+      <ul data-tarjetas-noticias class="grid items-start gap-6 lg:grid-cols-2 2xl:grid-cols-3"></ul>
       <button type="button" data-mas-noticias hidden class="btn btn-secundario mt-6 w-full">Mostrar más noticias</button>
     </div>
     <Tarjeta />
