@@ -10,7 +10,8 @@
  *   sale de `turnos`, en rueda; al terminarse el tronco, siguen las que falten.
  * - Cuando lleguen los temarios oficiales basta con reordenar `turnos` o la lista
  *   de esa materia en `paralelas`, sin tocar el tronco.
- * - Dentro de una misma materia las lecciones van en su orden (lo revisa una prueba).
+ * - Dentro de una misma materia las lecciones van en su orden, salvo las de `ordenPropio`
+ *   (lo revisa una prueba).
  */
 
 export const fases = {
@@ -34,6 +35,16 @@ export const minutosRepaso = 45;
 
 export const turnoParalelo = 'turno-paralelo';
 
+/**
+ * Materias que el plan recorre en un orden distinto al de su temario, para no pedir algo que aún
+ * no se explica: en FP26 el lenguaje JavaScript va antes de usarlo en la página, y en Fullstack
+ * TypeScript se deja para cuando hace falta. Cada número es el `orden` de una lección.
+ */
+export const ordenPropio: Readonly<Record<string, readonly number[]>> = {
+  'materias/fp26': [1, 2, 3, 5, 6, 4, 7, 8, 9],
+  'ruta/fullstack': [6, 7, 3, 8],
+};
+
 export const tronco: readonly (Paso | typeof turnoParalelo)[] = [
   // Semanas 1 y 2
   { fase: 'vacaciones', id: 'ruta/fundamentos/01-la-terminal', para: 'Moverte por la computadora sin depender del ratón.' },
@@ -44,68 +55,68 @@ export const tronco: readonly (Paso | typeof turnoParalelo)[] = [
   { fase: 'vacaciones', id: 'materias/fp26/02-html-semantico-y-accesibilidad', para: 'Dar estructura a una página para que todos la entiendan.' },
   { fase: 'vacaciones', id: 'materias/fp27/02-informacion-en-bits', para: 'Entender cómo se guardan números y texto.' },
   { fase: 'vacaciones', id: 'ruta/fundamentos/07-pensar-como-programador', para: 'Partir un problema grande en pasos que sí puedes resolver.' },
-  // Semana 3
+  // Semana 3: todo el CSS junto
   { fase: 'web', id: 'materias/fp26/03-css-modelo-cajas-y-maquetacion', para: 'Acomodar los elementos de una página.' },
   { fase: 'universidad', id: 'materias/fp27/03-logica-digital', para: 'Armar decisiones combinando compuertas.' },
-  { fase: 'web', id: 'materias/fp26/04-javascript-dom-apis-y-seguridad', para: 'Hacer que una página responda, sin abrir huecos de seguridad.' },
-  { fase: 'universidad', id: 'materias/fp27/04-aritmetica-y-alu', para: 'Ver cómo suma y resta el procesador.' },
-  // Semana 4: entran las materias en paralelo
   { fase: 'web', id: 'materias/fp26/05-css-maquetacion-adaptable-y-variables', para: 'Lograr que un sitio se vea bien en celular y computadora.' },
-  turnoParalelo,
-  { fase: 'web', id: 'ruta/fundamentos/08-redes-del-cable-a-http', para: 'Seguir el camino de un dato por la red.' },
-  turnoParalelo,
-  // Semana 5
+  { fase: 'universidad', id: 'materias/fp27/04-aritmetica-y-alu', para: 'Ver cómo suma y resta el procesador.' },
+  // Semana 4: el lenguaje JavaScript va antes de usarlo en la página. Entran las materias en paralelo
   { fase: 'web', id: 'materias/fp26/06-javascript-el-lenguaje-y-modulos', para: 'Leer y escribir JavaScript con confianza.' },
-  turnoParalelo,
-  { fase: 'universidad', id: 'materias/fp27/05-logica-secuencial-y-memoria', para: 'Entender cómo recuerda datos un circuito.' },
-  turnoParalelo,
-  // Semana 6
-  { fase: 'web', id: 'materias/fp26/07-dom-formularios-y-almacenamiento', para: 'Recibir datos de una persona y guardarlos en el navegador.' },
-  turnoParalelo,
-  { fase: 'web', id: 'materias/fp26/08-asincronia-apis-rest-y-cors', para: 'Pedir y enviar datos a otro sistema: esto es usar una API.' },
-  turnoParalelo,
-  // Semana 7
-  { fase: 'web', id: 'materias/fp26/09-calidad-seguridad-y-proyecto-final', para: 'Juntar todo en un proyecto web completo.' },
-  turnoParalelo,
-  { fase: 'universidad', id: 'materias/fp27/06-cpu-y-ensamblador', para: 'Seguir una instrucción por dentro del procesador.' },
-  turnoParalelo,
-  // Semana 8: SQL y modelado caben en un mismo día
-  { fase: 'datos', id: 'ruta/fullstack/06-sql', para: 'Hacerle preguntas a una base de datos.' },
-  { fase: 'datos', id: 'ruta/fullstack/07-modelado-de-datos', para: 'Pasar de un problema real a tablas.' },
   turnoParalelo,
   { fase: 'datos', id: 'materias/fp32/01-conceptos-modelo-relacional', para: 'Saber por qué los datos se guardan en tablas relacionadas.' },
   turnoParalelo,
-  // Semana 9
+  // Semana 5
+  { fase: 'web', id: 'materias/fp26/04-javascript-dom-apis-y-seguridad', para: 'Hacer que una página responda, sin abrir huecos de seguridad.' },
+  turnoParalelo,
   { fase: 'datos', id: 'materias/fp32/02-modelo-entidad-relacion', para: 'Dibujar los datos antes de crear las tablas.' },
   turnoParalelo,
-  { fase: 'universidad', id: 'materias/fp27/07-rendimiento-y-pipeline', para: 'Saber qué hace rápido a un procesador.' },
+  // Semana 6: SQL y modelado caben en un mismo día
+  { fase: 'universidad', id: 'materias/fp27/05-logica-secuencial-y-memoria', para: 'Entender cómo recuerda datos un circuito.' },
   turnoParalelo,
-  // Semana 10
+  { fase: 'datos', id: 'ruta/fullstack/06-sql', para: 'Hacerle preguntas a una base de datos.' },
+  { fase: 'datos', id: 'ruta/fullstack/07-modelado-de-datos', para: 'Pasar de un problema real a tablas.' },
+  turnoParalelo,
+  // Semana 7
+  { fase: 'web', id: 'materias/fp26/07-dom-formularios-y-almacenamiento', para: 'Recibir datos de una persona y guardarlos en el navegador.' },
+  turnoParalelo,
   { fase: 'datos', id: 'materias/fp32/03-normalizacion-1fn-2fn-3fn', para: 'Evitar datos repetidos que luego se contradicen.' },
+  turnoParalelo,
+  // Semana 8
+  { fase: 'web', id: 'materias/fp26/08-asincronia-apis-rest-y-cors', para: 'Pedir y enviar datos a otro sistema: esto es usar una API.' },
   turnoParalelo,
   { fase: 'datos', id: 'materias/fp32/04-sql-consultas-joins-y-vistas', para: 'Combinar tablas para responder preguntas reales.' },
   turnoParalelo,
-  // Semana 11
+  // Semana 9
+  { fase: 'web', id: 'ruta/fundamentos/08-redes-del-cable-a-http', para: 'Seguir el camino de un dato por la red.' },
+  turnoParalelo,
+  { fase: 'universidad', id: 'materias/fp27/06-cpu-y-ensamblador', para: 'Seguir una instrucción por dentro del procesador.' },
+  turnoParalelo,
+  // Semana 10
+  { fase: 'web', id: 'materias/fp26/09-calidad-seguridad-y-proyecto-final', para: 'Juntar todo en un proyecto web completo.' },
+  turnoParalelo,
   { fase: 'datos', id: 'materias/fp32/05-integridad-y-transacciones', para: 'Evitar que un cambio a medias dañe los datos.' },
+  turnoParalelo,
+  // Semana 11
+  { fase: 'universidad', id: 'materias/fp27/07-rendimiento-y-pipeline', para: 'Saber qué hace rápido a un procesador.' },
+  turnoParalelo,
+  { fase: 'datos', id: 'materias/fp32/07-nosql-y-cuando-usarlo', para: 'Saber cuándo conviene algo distinto a las tablas.' },
+  turnoParalelo,
+  // Semana 12: TypeScript va antes de las lecciones que lo usan
+  { fase: 'apis', id: 'ruta/fullstack/03-typescript', para: 'Leer el código con tipos que aparece en servidores y frameworks.' },
+  { fase: 'apis', id: 'materias/fp37/01-el-servidor-ciclo-http', para: 'Seguir una petición desde que llega hasta que se contesta.' },
   turnoParalelo,
   { fase: 'universidad', id: 'materias/fp27/08-jerarquia-de-memoria', para: 'Entender por qué existen la caché y la RAM.' },
   turnoParalelo,
-  // Semana 12: el backend y el ciclo HTTP caben en un mismo día
-  { fase: 'datos', id: 'materias/fp32/07-nosql-y-cuando-usarlo', para: 'Saber cuándo conviene algo distinto a las tablas.' },
-  turnoParalelo,
-  { fase: 'apis', id: 'ruta/fullstack/08-backend-con-nodejs', para: 'Ver el otro lado de una API: quién responde y cómo.' },
-  { fase: 'apis', id: 'materias/fp37/01-el-servidor-ciclo-http', para: 'Seguir una petición desde que llega hasta que se contesta.' },
-  turnoParalelo,
-  // Semana 13: dos lecciones cortas de FP37 en un mismo día
+  // Semana 13: primero qué es una API ordenada y luego cómo se programa
   { fase: 'apis', id: 'materias/fp37/02-apis-rest-validacion-openapi', para: 'Reconocer una API ordenada y bien documentada.' },
+  { fase: 'apis', id: 'ruta/fullstack/08-backend-con-nodejs', para: 'Ver el otro lado de una API: quién responde y cómo.' },
+  turnoParalelo,
   { fase: 'apis', id: 'materias/fp37/04-autenticacion-autorizacion', para: 'Distinguir quién eres de qué tienes permitido hacer.' },
   turnoParalelo,
+  // Semanas 14 y 15: la idea de los frameworks, no dominar React. FP31 02 y 03 son más técnicas y quedan opcionales
   { fase: 'universidad', id: 'materias/fp27/09-entrada-salida-y-paralelismo', para: 'Ver cómo se conecta el procesador con todo lo demás.' },
   turnoParalelo,
-  // Semanas 14 y 15: la idea de los frameworks, no dominar React
   { fase: 'frameworks', id: 'materias/fp31/01-por-que-un-framework', para: 'Entender qué problema resuelve un framework.' },
-  turnoParalelo,
-  { fase: 'frameworks', id: 'materias/fp31/03-enrutamiento-datos-y-errores', para: 'Seguir la lógica: qué página toca, qué datos pide y qué pasa si falla.' },
   turnoParalelo,
   { fase: 'frameworks', id: 'materias/fp31/04-frameworks-completos-astro-islas', para: 'Ver cómo está hecha esta misma plataforma.' },
 ];

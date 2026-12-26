@@ -41,14 +41,34 @@ describe('datos del plan', () => {
     expect(() => resolverPlan([{ fase: 'web', id: 'materias/fp26/99-nada', para: '' }], contenido)).toThrow('99-nada');
   });
 
-  test('respeta el orden dentro de cada materia', () => {
-    const ultimo = new Map<string, number>();
+  test('respeta el orden de cada materia, o el propio del plan si lo tiene', () => {
+    const porMateria = new Map<string, number[]>();
     for (const { id } of pasos) {
       const materia = id.slice(0, id.lastIndexOf('/'));
-      const { orden } = contenido.get(id)!;
-      expect(orden, id).toBeGreaterThan(ultimo.get(materia) ?? 0);
-      ultimo.set(materia, orden);
+      porMateria.set(materia, [...(porMateria.get(materia) ?? []), contenido.get(id)!.orden]);
     }
+    for (const [materia, ordenes] of porMateria) {
+      expect(ordenes, materia).toEqual(datos.ordenPropio[materia] ?? ordenes.toSorted((a, b) => a - b));
+    }
+    for (const materia of Object.keys(datos.ordenPropio)) expect(porMateria.has(materia), materia).toBe(true);
+  });
+
+  test('nada se usa antes de explicarse', () => {
+    const lugar = (id: string) => {
+      const indice = pasos.findIndex((paso) => paso.id === id);
+      expect(indice, id).toBeGreaterThanOrEqual(0);
+      return indice;
+    };
+    for (const [antes, despues] of [
+      ['materias/fp26/06-javascript-el-lenguaje-y-modulos', 'materias/fp26/04-javascript-dom-apis-y-seguridad'],
+      ['materias/fp32/01-conceptos-modelo-relacional', 'ruta/fullstack/06-sql'],
+      ['materias/fp32/02-modelo-entidad-relacion', 'ruta/fullstack/07-modelado-de-datos'],
+      ['ruta/fullstack/06-sql', 'materias/fp32/04-sql-consultas-joins-y-vistas'],
+      ['ruta/fullstack/03-typescript', 'materias/fp37/01-el-servidor-ciclo-http'],
+      ['materias/fp37/02-apis-rest-validacion-openapi', 'ruta/fullstack/08-backend-con-nodejs'],
+      ['materias/fp26/08-asincronia-apis-rest-y-cors', 'materias/fp37/01-el-servidor-ciclo-http'],
+      ['ruta/fullstack/03-typescript', 'materias/fp31/01-por-que-un-framework'],
+    ]) expect(lugar(antes), `${antes} va antes de ${despues}`).toBeLessThan(lugar(despues));
   });
 
   test('incluye todas las lecciones de las materias actuales', () => {
@@ -73,7 +93,7 @@ describe('datos del plan', () => {
       if (lecciones.length > 1) expect(minutos, fecha).toBeLessThanOrEqual(datos.minutosPorDia);
     }
     // SQL y modelado son cortas: van el mismo día.
-    expect(ids(reparto, '2027-02-15')).toEqual(['ruta/fullstack/06-sql', 'ruta/fullstack/07-modelado-de-datos']);
+    expect(ids(reparto, '2027-02-03')).toEqual(['ruta/fullstack/06-sql', 'ruta/fullstack/07-modelado-de-datos']);
   });
 });
 
