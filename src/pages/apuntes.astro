@@ -32,7 +32,17 @@ import { materias } from '../lib/materias';
 
     <section class="tarjeta min-w-0" aria-label="Lista de apuntes">
       <p data-estado-apuntes role="status" class="mb-4 text-sm font-medium text-secundario tabular-nums"></p>
-      <ul data-lista-apuntes class="divide-y divide-borde border-t border-borde"></ul>
+      <ul data-lista-apuntes class="lista-apuntes divide-y divide-borde border-t border-borde"></ul>
+      <div class="ayuda-apuntes">
+        <p class="max-w-lectura text-secundario">
+          Para crear uno, abre una lección, selecciona texto de un párrafo y elige Subrayar o Nota. También puedes
+          convertir una noticia en apunte.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="/materias/" class="btn btn-secundario">Ir a Materias</a>
+          <a href="/noticias/" class="btn btn-fantasma">Ir a Noticias</a>
+        </div>
+      </div>
     </section>
   </div>
 </Base>

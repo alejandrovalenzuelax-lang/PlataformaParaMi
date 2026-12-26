@@ -28,8 +28,8 @@ const primera = lecciones[0];
 ---
 
 <Base titulo={tituloMateria} ocultarTitulo={true}>
-  <div class="grid gap-8 xl:grid-cols-[minmax(0,1.45fr)_minmax(22rem,1fr)] xl:items-start xl:gap-10">
-    {/* Columna principal: encabezado compacto, CTA y lista de lecciones */}
+  <div class="grid gap-8">
+    {/* Encabezado compacto, CTA y lista de lecciones */}
     <div class="min-w-0">
       {/* 1. Encabezado compacto con nombre, clave y lectura */}
       <header class="border-b border-borde pb-5">
@@ -83,11 +83,11 @@ const primera = lecciones[0];
         </div>
       </header>
 
-      {/* 3. Lista de lecciones visible arriba del pliegue; 2 columnas en escritorio cuando caben */}
+      {/* 3. Lista de lecciones visible arriba del pliegue, a todo lo ancho */}
       <section class="mt-6" aria-labelledby="lecciones">
         <h2 id="lecciones" class="text-lg font-semibold text-texto">Lecciones</h2>
         {lecciones.length > 0 ? (
-          <ul class="mt-3 grid gap-3 md:grid-cols-2">
+          <ul class:list={['mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3', lecciones.length % 3 !== 0 && 'min-[100rem]:grid-cols-4']}>
             {lecciones.map(({ id, titulo, duracion_min, estado }, idx) => (
               <li class="min-w-0">
                 <a
@@ -121,8 +121,8 @@ const primera = lecciones[0];
       </section>
     </div>
 
-    {/* 4. Columna lateral en escritorio (abajo en celular): presentación, proyecto, criterios y temario */}
-    <aside class="min-w-0 grid gap-4 xl:border-s xl:border-borde xl:ps-8">
+    {/* 4. Debajo: presentación, proyecto y criterios en columnas de lectura, con el temario al lado */}
+    <aside class:list={['grid min-w-0 items-start gap-4', descripcion && 'xl:grid-cols-[minmax(0,3fr)_minmax(18rem,1fr)]']}>
       {descripcion && (
         <section aria-labelledby="presentacion-materia">
           <details open class="group rounded-lg border border-borde bg-superficie px-4 py-1">
@@ -132,7 +132,7 @@ const primera = lecciones[0];
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </summary>
-            <div class="prosa border-t border-borde pb-5 pt-4">
+            <div class="prosa prosa-columnas border-t border-borde pb-5 pt-4">
               <descripcion.Content components={componentesLeccion} />
             </div>
           </details>

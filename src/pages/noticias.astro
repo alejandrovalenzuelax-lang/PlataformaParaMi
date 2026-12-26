@@ -4,6 +4,7 @@ import Base from '../disenos/Base.astro';
 import Tarjeta from '../componentes/noticias/Tarjeta.astro';
 import { loteReciente } from '../lib/lote-noticias';
 import type { Noticia } from '../lib/noticias';
+import '../estilos/portada.css';
 
 const pestanas = {
   todas: 'Todas',
@@ -32,30 +33,32 @@ try {
 
 <Base titulo="Noticias">
   <section data-noticias data-lote={JSON.stringify(lote)} data-categorias={JSON.stringify(pestanas)} data-error-carga={error ? 'si' : 'no'}>
-    <p class="mb-4 max-w-lectura text-secundario">
-      Cada nota reúne cómo cuentan el mismo hecho distintas fuentes. La etiqueta dice si coinciden, difieren o se
-      contradicen; no califica a ninguna. Cada afirmación lleva el nombre de quien la publica.
-    </p>
-    <div role="tablist" aria-label="Categorías de noticias" class="flex flex-wrap gap-2">
-      {Object.entries(pestanas).map(([id, titulo]) => (
-        <button
-          type="button"
-          id={`tab-${id}`}
-          role="tab"
-          aria-selected={id === 'todas' ? 'true' : 'false'}
-          tabindex={id === 'todas' ? 0 : -1}
-          aria-controls="panel-noticias"
-          data-categoria={id}
-          class="chip aria-selected:border-acento aria-selected:bg-seleccion aria-selected:font-semibold aria-selected:text-acento"
-        >{titulo}</button>
-      ))}
+    <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] xl:items-end xl:gap-10">
+      <div role="tablist" aria-label="Categorías de noticias" class="pestanas-noticias flex gap-2">
+        {Object.entries(pestanas).map(([id, titulo]) => (
+          <button
+            type="button"
+            id={`tab-${id}`}
+            role="tab"
+            aria-selected={id === 'todas' ? 'true' : 'false'}
+            tabindex={id === 'todas' ? 0 : -1}
+            aria-controls="panel-noticias"
+            data-categoria={id}
+            class="chip shrink-0"
+          >{titulo}</button>
+        ))}
+      </div>
+      <p class="text-sm leading-relaxed text-secundario max-xl:-order-1 max-xl:max-w-lectura">
+        Van de la más reciente a la más antigua; el tamaño depende del orden, no de la fuente. La etiqueta dice si las
+        fuentes coinciden, difieren o se contradicen, sin calificar a ninguna.
+      </p>
     </div>
-    <div id="panel-noticias" role="tabpanel" aria-labelledby="tab-todas" tabindex="0" class="mt-6">
+    <div id="panel-noticias" role="tabpanel" aria-labelledby="tab-todas" tabindex="0" class="mt-5">
       <p data-mensaje-noticias role="status" class="text-secundario">
         {error ? 'No se pudo cargar el lote de noticias.' : 'Aún no hay noticias.'}
       </p>
-      <ul data-tarjetas-noticias class="grid items-start gap-6 lg:grid-cols-2 2xl:grid-cols-3"></ul>
-      <button type="button" data-mas-noticias hidden class="btn btn-secundario mt-6 w-full">Mostrar más noticias</button>
+      <ul data-tarjetas-noticias class="portada"></ul>
+      <button type="button" data-mas-noticias hidden class="btn btn-secundario mx-auto mt-6 flex w-full sm:w-auto">Mostrar más noticias</button>
     </div>
     <Tarjeta />
     <noscript>

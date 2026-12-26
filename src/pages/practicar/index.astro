@@ -41,7 +41,7 @@ const tarjetasCaminos = caminos.map(({ clave, titulo }) => {
     <section class="seccion-abierta mt-8" aria-labelledby="examenes-materias">
       <h2 id="examenes-materias" class="text-xl font-semibold text-texto">Materias por bloque</h2>
 
-      <div class="mt-4 grid gap-4">
+      <div class="bloques-plegables mt-4">
         {bloquesMaterias.map((bloque, idx) => (
           <details open={idx === 0} class="rounded-lg border border-borde bg-superficie">
             <summary class="flex min-h-toque cursor-pointer flex-wrap items-center justify-between gap-2 px-4 py-3 font-semibold text-texto">
@@ -50,7 +50,7 @@ const tarjetasCaminos = caminos.map(({ clave, titulo }) => {
                 {bloque.claves.length} materias
               </span>
             </summary>
-            <ul class="grid gap-3 border-t border-borde p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
+            <ul class="grid gap-3 border-t border-borde p-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
               {bloque.claves.map((clave) => {
                 const nombre = materias[clave];
                 const total = conteoPorMateria.get(clave) ?? 0;

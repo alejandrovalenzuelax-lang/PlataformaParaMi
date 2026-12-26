@@ -97,7 +97,7 @@ function iniciar(raiz: HTMLElement) {
     mostrarImagen(elemento, noticia.imagen, prioritaria);
 
     if (noticia.contraste) {
-      mostrarContraste(elemento, noticia.contraste);
+      mostrarContraste(elemento, noticia, noticia.contraste);
     } else if (noticia.tambien_en.length) {
       const mas = elemento.querySelector<HTMLElement>('[data-mas-noticia]')!;
       const alternativas = mas.querySelector('[data-alternativas-noticia]')!;
@@ -226,11 +226,19 @@ function nodo<K extends keyof HTMLElementTagNameMap>(etiqueta: K, texto: string,
 }
 
 /** Secciones del contraste de G-44. Cada afirmación lleva el nombre de quien la dice. */
-function mostrarContraste(elemento: HTMLElement, contraste: Contraste) {
+function mostrarContraste(elemento: HTMLElement, noticia: Noticia, contraste: Contraste) {
   const etiqueta = elemento.querySelector<HTMLElement>('[data-estado-contraste]')!;
   const fuentes = contraste.como_lo_cuenta.length;
   etiqueta.textContent = contraste.estado ? estados[contraste.estado] : `${fuentes} fuentes, sin contraste`;
   etiqueta.hidden = false;
+
+  // Con una sola fuente, su título y su enlace suelen ser los mismos de la tarjeta: no se repiten.
+  const repetida = fuentes === 1 && contraste.como_lo_cuenta[0].titulo === noticia.titulo
+    && contraste.como_lo_cuenta[0].url === noticia.url;
+  const comparar = elemento.querySelector<HTMLDetailsElement>('[data-comparar-noticia]')!;
+  if (repetida || fuentes === 0) return comparar.remove();
+  comparar.hidden = false;
+  comparar.querySelector('[data-resumen-comparar]')!.textContent = fuentes === 1 ? 'Cómo lo cuenta la fuente' : `Comparar ${fuentes} fuentes`;
 
   seccion(elemento, 'se-sabe', (lista) => {
     for (const { texto, fuentes: quienes } of contraste.se_sabe) {
@@ -245,7 +253,7 @@ function mostrarContraste(elemento: HTMLElement, contraste: Contraste) {
       const bloque = nodo('div', '');
       bloque.append(nodo('h4', tema, 'font-medium text-secundario'));
       // Columnas iguales: cada versión ocupa el mismo espacio.
-      const pares = nodo('dl', '', 'mt-1 grid gap-2 sm:grid-cols-2');
+      const pares = nodo('dl', '', 'mt-1 grid gap-2 @min-[26rem]:grid-cols-2');
       for (const { fuente, dice } of versiones) {
         const version = nodo('div', '', 'rounded-md border border-borde p-2');
         version.append(nodo('dt', fuente, 'text-sm font-semibold'), nodo('dd', dice));
@@ -284,12 +292,16 @@ function mostrarContraste(elemento: HTMLElement, contraste: Contraste) {
 /** La imagen se pide a su origen (no se copia al sitio). Si no carga, la tarjeta queda sin ella. */
 function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen'], prioritaria: boolean) {
   const figura = elemento.querySelector<HTMLElement>('[data-figura-noticia]')!;
-  if (!imagen) return figura.remove();
+  const quitar = () => {
+    figura.remove();
+    elemento.classList.add('nota-sin-foto');
+  };
+  if (!imagen) return quitar();
   try {
     const origen = new URL(imagen.url);
-    if (origen.protocol !== 'https:' || origen.username || origen.password) return figura.remove();
+    if (origen.protocol !== 'https:' || origen.username || origen.password) return quitar();
     const foto = figura.querySelector<HTMLImageElement>('[data-imagen-noticia]')!;
-    foto.addEventListener('error', () => figura.remove(), { once: true });
+    foto.addEventListener('error', quitar, { once: true });
     foto.alt = imagen.alt;
     // La de la primera tarjeta queda en la primera pantalla: se pide ya y con prioridad.
     if (prioritaria) {
@@ -305,7 +317,7 @@ function mostrarImagen(elemento: HTMLElement, imagen: Noticia['imagen'], priorit
     figura.querySelector('[data-credito-noticia]')!.textContent = imagen.credito;
     figura.hidden = false;
   } catch {
-    figura.remove();
+    quitar();
   }
 }
 

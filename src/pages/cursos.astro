@@ -52,10 +52,10 @@ const formato = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone
     </div>
   </form>
 
-  <p data-cierres hidden class="mt-5 rounded-lg border border-borde border-s-4 border-s-acento bg-seleccion/60 p-3.5 text-sm font-medium text-acento"></p>
+  <p data-cierres hidden class="mt-5 rounded-lg bg-seleccion p-3.5 text-sm font-medium text-acento"></p>
   <p data-conteo role="status" class="my-4 text-sm font-medium text-secundario tabular-nums">{recursos.length} recursos</p>
 
-  <ul aria-label="Catálogo de cursos y becas" class="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+  <ul aria-label="Catálogo de cursos y becas" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[100rem]:grid-cols-5">
     {recursos.map((recurso) => {
       const { titulo, proveedor, tema, fecha_limite, idioma, materia, camino, url, certificado, duracion, gratis, comprobado_el } = recurso;
       const tipo = recurso.tipo ?? 'curso';
@@ -77,7 +77,7 @@ const formato = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone
             <span class="text-xs font-medium text-secundario">{proveedor}</span>
           </div>
           <h2 class="text-lg font-semibold leading-snug text-texto">
-            <a href={url} rel="noopener noreferrer" class="enlace">{titulo}</a>
+            <a href={url} rel="noopener noreferrer" class="titular">{titulo}</a>
           </h2>
           <p class="text-sm text-secundario">{tema}{area && ` · ${area}`}</p>
           <p class="text-sm text-texto">{gratis ? 'Gratis' : 'De pago'} · {duracion} · {idioma}</p>
@@ -91,7 +91,7 @@ const formato = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone
               <span data-estado-cierre>Cierre</span> · <time datetime={fecha_limite}>{fecha}</time>
             </p>
           )}
-          <p class="mt-1 border-t border-borde pt-2 text-xs text-texto-tenue">
+          <p class="mt-auto border-t border-borde pt-2 text-xs text-texto-tenue">
             Comprobado el <time datetime={comprobado_el}>{formato.format(new Date(comprobado_el))}</time>
           </p>
         </li>

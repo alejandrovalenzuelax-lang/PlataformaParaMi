@@ -40,7 +40,7 @@ const { proyecto, previas } = Astro.props;
       <span class="insignia">Etapa {proyecto.etapa} · {proyecto.une}</span>
     </div>
 
-    <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,1fr)] lg:items-start">
+    <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,1fr)] lg:items-start min-[100rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] min-[100rem]:gap-10">
       <div class="grid min-w-0 gap-8">
         <section class="seccion-abierta" aria-labelledby="objetivo">
           <h2 id="objetivo" class="text-lg font-semibold text-texto">Objetivo</h2>
@@ -50,7 +50,7 @@ const { proyecto, previas } = Astro.props;
         <ListaProyecto client:load proyecto={proyecto} />
       </div>
 
-      <aside class="grid min-w-0 gap-8 lg:border-s lg:border-borde lg:ps-8">
+      <aside class="min-w-0 max-[99.99rem]:grid max-[99.99rem]:gap-8 lg:border-s lg:border-borde lg:ps-8 min-[100rem]:columns-2 min-[100rem]:gap-10 min-[100rem]:[&>section]:mb-8 min-[100rem]:[&>section]:break-inside-avoid">
         <section class="seccion-abierta lg:border-t-0 lg:pt-0" aria-labelledby="lecciones-previas">
           <h2 id="lecciones-previas" class="text-lg font-semibold text-texto">Lecciones previas recomendadas</h2>
           <ul class="mt-2.5 list-disc space-y-1.5 ps-5">

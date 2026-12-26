@@ -1,0 +1,412 @@
+@reference "./tokens.css";
+
+/* ==========================================================================
+   Portada de noticias
+   El lugar y el tamaño dependen solo del orden (primero la más reciente), nunca de la fuente.
+   Tanda de 12 en escritorio: 1 principal, 3 apiladas a su lado y 2 filas de 4. Con otras
+   cantidades, la última fila se reparte entre las que queden para no dejar huecos.
+   ========================================================================== */
+
+@layer components {
+  .portada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .nota {
+    container: nota / inline-size;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-lg);
+    background: var(--color-superficie);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 26rem;
+  }
+
+  .nota-contenido {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .nota-foto {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .nota-foto img {
+    display: block;
+    flex: 1 0 auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--color-superficie-alt);
+  }
+
+  .nota-foto figcaption {
+    padding: 0.375rem 1rem 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--color-texto-tenue);
+    overflow-wrap: anywhere;
+  }
+
+  .nota-texto {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0.875rem 1rem 0.375rem;
+  }
+
+  .nota-titulo {
+    margin-block-start: 0.5rem;
+    font-size: var(--text-titular);
+    line-height: var(--text-titular--line-height);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .nota-resumen {
+    margin-block-start: 0.5rem;
+    max-width: var(--medida-lectura);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-secundario);
+    overflow-wrap: anywhere;
+  }
+
+  /* Los botones quedan a la misma altura en todas las tarjetas de una fila. */
+  .nota-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.125rem;
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  @container nota (max-width: 24rem) {
+    .nota-acciones {
+      column-gap: 0.75rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  .nota-accion {
+    min-height: var(--spacing-toque);
+    color: var(--color-secundario);
+    cursor: pointer;
+  }
+
+  .nota-accion:hover:not(:disabled) {
+    color: var(--color-texto);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .nota-accion[aria-pressed="true"] {
+    color: var(--color-acento);
+    font-weight: 600;
+  }
+
+  .nota-comparar {
+    margin-block-start: 0.75rem;
+    border-block-start: 1px solid var(--color-borde);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .nota-comparar h3 {
+    font-weight: 600;
+  }
+
+  /* --- Celular: miniatura a la derecha; solo la principal lleva la foto a lo ancho --- */
+  @media (max-width: 39.99rem) {
+    .nota:not(:first-child) .nota-contenido {
+      display: block;
+    }
+
+    .nota:not(:first-child) .nota-foto {
+      float: inline-end;
+      width: 7rem;
+      margin: 0.875rem 0.875rem 0.5rem 0.75rem;
+    }
+
+    .nota:not(:first-child) .nota-foto img {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+    }
+
+    .nota:not(:first-child) .nota-foto figcaption {
+      padding-inline: 0;
+    }
+
+    .nota:not(:first-child) .nota-texto {
+      display: block;
+    }
+
+    .nota:first-child .nota-foto img {
+      aspect-ratio: 2 / 1;
+    }
+
+    .nota:first-child .nota-titulo {
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .portada {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .nota {
+      grid-column: span 6;
+    }
+
+    .nota:first-child {
+      grid-column: span 12;
+    }
+
+    .nota:first-child .nota-titulo {
+      font-size: var(--text-titular-principal);
+      line-height: var(--text-titular-principal--line-height);
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+    }
+
+    .nota:first-child .nota-resumen {
+      font-size: 1.0625rem;
+    }
+
+    .nota:first-child .nota-texto {
+      padding: 1.25rem 1.5rem 0.625rem;
+    }
+
+    /* Sin foto, el titular toma más cuerpo para que la tarjeta no quede vacía. */
+    .nota-sin-foto:not(:first-child) .nota-titulo {
+      font-size: 1.3125rem;
+      line-height: 1.28;
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .nota:nth-child(2n + 2):last-child {
+      grid-column: span 12;
+    }
+  }
+
+  /* Tarjeta mediana: foto chica a un lado. Tarjeta ancha: foto y texto a partes parecidas. */
+  @container nota (min-width: 30rem) {
+    .nota-contenido {
+      flex-direction: row;
+    }
+
+    .nota-foto {
+      flex: 0 0 var(--ancho-miniatura);
+      padding: 1rem 0 0.875rem 1rem;
+    }
+
+    .nota-foto img {
+      flex: 0 1 auto;
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+    }
+
+    .nota-foto figcaption {
+      padding-inline: 0;
+    }
+
+    .nota-texto {
+      flex: 1 1 0;
+    }
+  }
+
+  @container nota (min-width: 48rem) {
+    .nota-foto {
+      flex-basis: min(42%, var(--ancho-foto-lateral));
+    }
+
+    .nota-foto img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .nota:nth-child(n + 4) {
+      grid-column: span 4;
+    }
+
+    .nota:nth-child(2):last-child,
+    .nota:nth-child(3n + 4):last-child {
+      grid-column: span 12;
+    }
+
+    .nota:nth-child(3n + 4):nth-last-child(2),
+    .nota:nth-child(3n + 4):nth-last-child(2) + .nota {
+      grid-column: span 6;
+    }
+  }
+
+  /* Principal sin foto: titular a la izquierda y resumen a la derecha, a todo lo ancho. */
+  @media (min-width: 64rem) {
+    .nota-sin-foto:first-child .nota-texto {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 3rem;
+    }
+
+    .nota-sin-foto:first-child .nota-texto > * {
+      grid-column: 2;
+    }
+
+    .nota-sin-foto:first-child .nota-texto > :is(:first-child, .nota-titulo) {
+      grid-column: 1;
+    }
+
+    .nota-sin-foto:first-child .nota-titulo {
+      grid-row: 2 / span 5;
+    }
+
+    .nota-sin-foto:first-child .nota-resumen {
+      grid-row: 1 / span 2;
+      margin-block-start: 0;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .portada {
+      gap: 1.25rem;
+    }
+
+    .nota:nth-child(n + 2) {
+      grid-column: span 3;
+    }
+
+    .nota-sin-foto:not(:first-child) .nota-titulo {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      letter-spacing: -0.018em;
+    }
+
+    .nota-sin-foto:not(:first-child) .nota-resumen {
+      font-size: 1.0625rem;
+    }
+
+    /* Principal con foto: siete doceavos y el alto de las tres notas apiladas a su lado.
+       Si ellas son más altas, crece la foto (con tope) y no un hueco. */
+    .nota:first-child:not(.nota-sin-foto, :only-child) {
+      grid-column: span 7;
+      grid-row: span 3;
+
+      .nota-contenido {
+        flex-direction: column;
+      }
+
+      .nota-foto {
+        flex: 100 0 auto;
+        max-height: var(--alto-foto-principal);
+        padding: 0;
+      }
+
+      .nota-foto img {
+        flex: 1 0 auto;
+        aspect-ratio: 2 / 1;
+        border-radius: 0;
+      }
+
+      .nota-foto figcaption {
+        padding-inline: 1.5rem;
+      }
+
+      .nota-texto {
+        flex: 1 0 auto;
+      }
+    }
+
+    .portada:not(:has(> .nota-sin-foto:first-child)) {
+      .nota:nth-child(n + 2):nth-child(-n + 4) {
+        grid-column: span 5;
+      }
+
+      /* Solo una o dos notas además de la principal: cierran todo el alto. */
+      .nota:first-child:nth-last-child(2) + .nota {
+        grid-row: span 3;
+
+        .nota-contenido {
+          flex-direction: column;
+        }
+
+        .nota-foto {
+          flex: none;
+          padding: 0;
+        }
+
+        .nota-foto img {
+          aspect-ratio: 16 / 9;
+          border-radius: 0;
+        }
+
+        .nota-foto figcaption {
+          padding-inline: 1rem;
+        }
+
+        .nota-texto {
+          flex: 1 0 auto;
+        }
+      }
+
+      .nota:first-child:nth-last-child(3):not(.nota-sin-foto) {
+        grid-row: span 2;
+      }
+
+      /* Última fila incompleta */
+      .nota:nth-child(4n + 5):last-child {
+        grid-column: span 12;
+      }
+
+      .nota:nth-child(4n + 5):nth-last-child(2),
+      .nota:nth-child(4n + 5):nth-last-child(2) + .nota {
+        grid-column: span 6;
+      }
+
+      .nota:nth-child(4n + 5):nth-last-child(3),
+      .nota:nth-child(4n + 5):nth-last-child(3) ~ .nota {
+        grid-column: span 4;
+      }
+    }
+
+    /* Principal sin foto: el resto va en filas de cuatro. */
+    .portada:has(> .nota-sin-foto:first-child) {
+      .nota:nth-child(4n + 2):last-child {
+        grid-column: span 12;
+      }
+
+      .nota:nth-child(4n + 2):nth-last-child(2),
+      .nota:nth-child(4n + 2):nth-last-child(2) + .nota {
+        grid-column: span 6;
+      }
+
+      .nota:nth-child(4n + 2):nth-last-child(3),
+      .nota:nth-child(4n + 2):nth-last-child(3) ~ .nota {
+        grid-column: span 4;
+      }
+    }
+  }
+
+  @media (min-width: 100rem) {
+    .nota:first-child .nota-titulo {
+      font-size: 2.125rem;
+    }
+  }
+}

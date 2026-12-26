@@ -151,6 +151,9 @@ test('muestra el contraste de fuentes con etiqueta neutra, secciones atribuidas,
   await page.goto('/noticias/');
   const sismo = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Sismo en Oaxaca' }) });
   await expect(sismo.getByText('Las fuentes se contradicen')).toBeVisible();
+  // El contraste va plegado para no alargar la portada; al abrirlo está completo.
+  await expect(sismo.getByRole('heading', { name: 'Qué se sabe' })).toBeHidden();
+  await sismo.getByText('Comparar 2 fuentes').click();
   await expect(sismo.getByRole('heading', { name: 'Qué se sabe' })).toBeVisible();
   await expect(sismo.getByText('Según Diario A y Diario B.')).toBeVisible();
   await expect(sismo.getByRole('heading', { name: 'En qué difieren' })).toBeVisible();
@@ -168,6 +171,9 @@ test('muestra el contraste de fuentes con etiqueta neutra, secciones atribuidas,
   await expect(unam.getByText('Una sola fuente')).toBeVisible();
   await expect(unam.getByRole('heading', { name: 'En qué difieren' })).toHaveCount(0);
   await expect(unam.getByText('Para pensar')).toHaveCount(0);
+  // Su única fuente ya está en la tarjeta con el mismo título y enlace: no se repite plegada.
+  await expect(unam.getByText('Cómo lo cuenta la fuente')).toHaveCount(0);
+  await expect(unam.getByRole('link', { name: 'Leer en la fuente' })).toHaveAttribute('href', 'https://example.com/unam');
 
   // La etiqueta usa el mismo estilo para todos los estados: no juzga con colores.
   const clases = await page.locator('[data-estado-contraste]').evaluateAll((etiquetas) => etiquetas.map((etiqueta) => etiqueta.className));
@@ -204,4 +210,54 @@ test('dibuja las noticias por tandas de 12 y muestra más con el botón', async 
 
   await page.getByRole('tab', { name: 'IA', exact: true }).click();
   await expect(tarjetas).toHaveCount(12);
+});
+
+// El service worker respondería las recargas sin pasar por page.route.
+test.describe('portada', () => {
+  test.use({ serviceWorkers: 'block' });
+  for (const [ancho, alto] of [[1920, 1080], [1366, 768], [1100, 800], [800, 1000]]) for (const conFoto of [true, false]) {
+    test(`la portada destaca la primera nota y reparte las filas sin huecos a ${ancho} px, principal ${conFoto ? 'con' : 'sin'} foto`, async ({ page }) => {
+      const area = ({ width, height }: { width: number; height: number }) => width * height;
+      const imagen = { url: 'https://imagenes.example/foto.png', alt: 'Foto', credito: 'Diario' };
+      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+      let notas: object[] = [];
+      await page.route('https://imagenes.example/**', (ruta) => ruta.fulfill({ status: 200, contentType: 'image/png', body: png }));
+      await page.route('**/noticias/', async (ruta) => {
+        const respuesta = await ruta.fetch();
+        const datos = JSON.stringify(notas).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+        const html = (await respuesta.text()).replace(/data-lote="[^"]*"/, `data-lote="${datos}"`);
+        await ruta.fulfill({ response: respuesta, body: html });
+      });
+
+      await page.setViewportSize({ width: ancho, height: alto });
+      for (const cantidad of [1, 2, 3, 4, 5, 6, 7, 12]) {
+        const caso = `${cantidad} notas a ${ancho} px, principal ${conFoto ? 'con' : 'sin'} foto`;
+        notas = Array.from({ length: cantidad }, (_, indice) => ({
+          titulo: `Nota ${indice + 1}`, fuente: `Diario ${indice}`, fecha: '2026-11-28T19:00:00Z', categoria: 'ia',
+          resumen: 'Resumen.', url: `https://example.com/${indice}`, tambien_en: [], relevancia: 1,
+          ...(indice === 0 && !conFoto ? {} : { imagen }),
+        }));
+        await page.goto('/noticias/');
+        await expect(page.locator('.nota')).toHaveCount(cantidad);
+        const { portada, tarjetas, titulos, fotos } = await page.evaluate(() => {
+          const caja = (elemento: Element) => {
+            const { left, right, top, bottom, width, height } = elemento.getBoundingClientRect();
+            return { left, right, top, bottom, width, height };
+          };
+          return {
+            portada: caja(document.querySelector('.portada')!),
+            tarjetas: [...document.querySelectorAll('.nota')].map(caja),
+            titulos: [...document.querySelectorAll('.nota-titulo')].map((titulo) => parseFloat(getComputedStyle(titulo).fontSize)),
+            fotos: [...document.querySelectorAll('.nota img')].map(caja),
+          };
+        });
+        // El borde derecho de la última tarjeta coincide con el de la portada: no queda hueco al final.
+        expect(Math.abs(tarjetas.at(-1)!.right - portada.right), caso).toBeLessThanOrEqual(2);
+        // La principal lleva el titular más grande; con foto, también ocupa más área que cualquier otra.
+        for (const titulo of titulos.slice(1)) expect(titulos[0], caso).toBeGreaterThan(titulo);
+        if (conFoto) for (const otra of tarjetas.slice(1)) expect(area(tarjetas[0]), caso).toBeGreaterThan(area(otra));
+        for (const foto of fotos) expect(foto.height, caso).toBeLessThan(alto * 0.8);
+      }
+    });
+  }
 });

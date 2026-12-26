@@ -151,8 +151,8 @@ export function PanelProgreso({ catalogo }: Props) {
                     aria-label={`${dia.fecha}: ${dia.estudiado ? 'estudiado' : 'sin estudio'}`}
                     className={
                       dia.estudiado
-                        ? 'inline-block h-4 w-4 rounded-sm border border-acento bg-acento'
-                        : 'inline-block h-4 w-4 rounded-sm border border-borde bg-fondo'
+                        ? 'inline-block h-4 w-4 rounded-sm border border-acento bg-acento xl:h-5 xl:w-8 min-[100rem]:w-12'
+                        : 'inline-block h-4 w-4 rounded-sm border border-borde bg-fondo xl:h-5 xl:w-8 min-[100rem]:w-12'
                     }
                   />
                 ))}
@@ -189,17 +189,17 @@ export function PanelProgreso({ catalogo }: Props) {
             <summary>¿Qué diferencia hay entre Dominio y Lectura?</summary>
             <div className="ayuda-metrica-panel">
               <p>
-                <strong>Dominio</strong> (barra gruesa azul) reúne 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas.{' '}
-                <strong>Lectura</strong> (barra delgada verde) solo registra cuánto bajaste en las páginas.
+                <strong>Dominio</strong> (barra gruesa ciruela) reúne 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas.{' '}
+                <strong>Lectura</strong> (barra delgada miel) solo registra cuánto bajaste en las páginas.
               </p>
             </div>
           </details>
         </div>
 
-        <div className="mt-5 grid min-w-0 gap-6 xl:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] xl:items-start">
+        <div className="mt-5 grid min-w-0 gap-6">
           <section className="tarjeta min-w-0" aria-labelledby="avance-materias">
             <h3 id="avance-materias" className="text-lg font-semibold text-texto">Materias</h3>
-            <ul className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 min-[100rem]:grid-cols-6">
               {materiasResumen.map((g) => (
                 <li key={g.grupo} className="border-b border-borde pb-3.5">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm">
@@ -243,9 +243,9 @@ export function PanelProgreso({ catalogo }: Props) {
 
           <section className="tarjeta min-w-0" aria-labelledby="avance-caminos">
             <h3 id="avance-caminos" className="text-lg font-semibold text-texto">Caminos de la ruta</h3>
-            <ul className="mt-4 grid gap-4">
+            <ul className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
               {caminosResumen.map((g) => (
-                <li key={g.grupo} className="border-b border-borde pb-3.5 last:border-b-0 last:pb-0">
+                <li key={g.grupo} className="max-xl:border-b max-xl:border-borde max-xl:pb-3.5 max-xl:last:border-b-0 max-xl:last:pb-0">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm">
                     <span className="font-semibold text-texto">{g.grupo}</span>
                     <span className="text-xs text-secundario tabular-nums">

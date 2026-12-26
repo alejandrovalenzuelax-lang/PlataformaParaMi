@@ -6,7 +6,7 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 ---
 
 <Base titulo="Buscar">
-  <div class="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
+  <div data-buscador class="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
     <aside class="grid gap-4 lg:sticky lg:top-6">
       <form data-busqueda role="search" action="/buscar/" class="tarjeta grid gap-3">
         <label for="buscar-tema" class="etiqueta-campo">Buscar lecciones y recursos</label>
@@ -36,6 +36,14 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 
     <section class="tarjeta min-w-0" aria-label="Resultados de búsqueda">
       <p data-estado-busqueda role="status" class="mb-4 text-sm font-medium text-secundario tabular-nums"></p>
+      <div class="sugerencias-busqueda">
+        <p class="text-sm text-secundario">Por ejemplo:</p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {['SQL', 'HTTP', 'caché', 'Python', 'criptografía', 'regresión'].map((tema) => (
+            <li><a href={`/buscar/?q=${encodeURIComponent(tema)}`} class="chip">{tema}</a></li>
+          ))}
+        </ul>
+      </div>
       <ol data-resultados-busqueda class="divide-y divide-borde"></ol>
       <noscript><p class="mt-4 text-sm text-secundario">Activa JavaScript para usar el buscador.</p></noscript>
     </section>
