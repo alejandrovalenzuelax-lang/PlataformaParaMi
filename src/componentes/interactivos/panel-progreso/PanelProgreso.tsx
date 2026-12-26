@@ -189,8 +189,8 @@ export function PanelProgreso({ catalogo }: Props) {
             <summary>¿Qué diferencia hay entre Dominio y Lectura?</summary>
             <div className="ayuda-metrica-panel">
               <p>
-                <strong>Dominio</strong> (barra gruesa ciruela) reúne 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas.{' '}
-                <strong>Lectura</strong> (barra delgada miel) solo registra cuánto bajaste en las páginas.
+                <strong>Dominio</strong> (barra gruesa violeta) reúne 40 % lectura, 30 % aciertos en preguntas y 30 % memoria de tarjetas.{' '}
+                <strong>Lectura</strong> (barra delgada rosa) solo registra cuánto bajaste en las páginas.
               </p>
             </div>
           </details>

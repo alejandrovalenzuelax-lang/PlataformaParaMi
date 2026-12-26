@@ -1,6 +1,6 @@
 # PlataformaParaMi · Dirección visual y sistema de diseño
 
-Dirección vigente: **Café y Miel**. Sustituye a «Papel y Pino» (fondo carbón y acento verde), que se sentía fría y dejaba vacíos los lados en pantallas grandes.
+Dirección vigente: **Vino y Rosa**. Howard la eligió entre tres ambientes montados sobre pantallas reales (Biblioteca, Vino y Rosa, y Cacao y Salvia). Sustituye a «Papel y Pino», que se sentía fría, y a «Café y Miel», descartada por su acento naranja.
 
 La plataforma se usa sobre todo de noche, en una pantalla de 1920 px y en sesiones largas, y también en un Android de gama media. Por eso el modo oscuro se diseñó primero.
 
@@ -10,85 +10,95 @@ Los valores viven en `src/estilos/tokens.css`. Si cambias uno, actualiza este do
 
 ## 1. Principios
 
-1. **Cálido de verdad.** Fondos espresso o crema, texto crema o café y acento de miel o caramelo. No hay blanco ni negro puros, ni grises neutros.
-2. **El ancho se usa para poner cosas a la par,** no para estirar renglones. El texto corrido se queda en 65 a 80 caracteres; lo que crece son las columnas.
-3. **El color nunca va solo.** Lectura, Dominio, acierto, error y aviso llevan siempre texto o icono.
-4. **El diseño no toma partido.** Ninguna fuente de noticias recibe un color, un tamaño o un lugar mejor que otra.
-5. **Pocas cajas y poco movimiento.** Bordes de 1 px, sin sombras en las tarjetas; solo se animan `transform` y `opacity`.
+1. **Ambiente, no adorno.** Una luz de vino arriba a la izquierda y otra violeta abajo a la derecha, quietas y detrás de todo. Las superficies son casi neutras para que el contenido lleve el color.
+2. **Un solo lugar intenso por pantalla.** En Inicio es «Hoy te toca». Tarjetas, objetivos y avisos usan la superficie neutra; el acento queda para la acción principal, los enlaces y lo seleccionado.
+3. **Sin naranja, ni blanco o negro puros.**
+4. **El ancho se usa para poner cosas a la par,** no para estirar renglones. El texto corrido se queda en 65 a 80 caracteres; lo que crece son las columnas.
+5. **El color nunca va solo.** Lectura, Dominio, acierto, error y aviso llevan siempre texto o icono.
+6. **El diseño no toma partido.** Ninguna fuente de noticias recibe un color, un tamaño o un lugar mejor que otra.
+7. **Pocas cajas y poco movimiento.** Bordes de 1 px, sin sombras en las tarjetas; solo se animan `transform` y `opacity`.
 
 ---
 
 ## 2. Paleta y contrastes medidos
 
-Los contrastes son WCAG 2.1, redondeados hacia abajo. El mínimo es 4.5:1 para texto y 3:1 para contornos de controles. `src/estilos/tokens.test.ts` falla si alguno baja del mínimo, si los dos bloques oscuros (sistema y manual) difieren, o si `theme-color` y `public/app.webmanifest` no coinciden con los fondos.
+Los contrastes son WCAG 2.1, redondeados hacia abajo. El mínimo es 4.5:1 para texto y 3:1 para contornos de controles. `src/estilos/tokens.test.ts` falla si alguno baja del mínimo, también sobre la luz de ambiente, si los dos bloques oscuros (sistema y manual) difieren, o si `theme-color` y `public/app.webmanifest` no coinciden con los fondos.
 
-### Oscuro: espresso, crema y miel
-
-| Token | Color | Uso | Fondo | Superficie | Superficie alt. | Su tono suave |
-| --- | --- | --- | --- | --- | --- | --- |
-| `--color-fondo` | `#231812` | Lienzo | — | — | — | — |
-| `--color-superficie` | `#2e221a` | Tarjetas, barra y paneles | — | — | — | — |
-| `--color-superficie-alt` | `#3c2e24` | Código, insignias y carril de las barras | — | — | — | — |
-| `--color-texto` | `#efe5d3` | Lectura y títulos | 13.88 | 12.36 | 10.45 | — |
-| `--color-secundario` | `#cbbba6` | Resúmenes y subtítulos | 9.24 | 8.23 | 6.96 | — |
-| `--color-texto-tenue` | `#ae9b87` | Fechas, créditos y metadatos | 6.47 | 5.76 | 4.87 | — |
-| `--color-borde` | `#514033` | Divisores (decorativo) | — | — | — | — |
-| `--color-borde-fuerte` | `#957c68` | Contorno de campos y botones (mínimo 3:1) | 4.42 | 3.94 | 3.33 | — |
-| `--color-acento` | `#f1ae62` | Enlaces, acción principal, foco y **Lectura** | 9.06 | 8.06 | 6.82 | `#472e18` · 6.56 |
-| `--color-acento-hover` | `#fac280` | Botón principal al pasar el cursor | 10.81 | 9.62 | 8.14 | — |
-| `--color-exito` | `#95d181` | Acierto | 9.67 | 8.61 | 7.28 | `#253420` · 7.36 |
-| `--color-dominio` | `#d7a4df` | **Dominio** | 8.47 | 7.54 | 6.38 | `#3c2a3f` · 6.43 |
-| `--color-aviso` | `#eed161` | Cuidado y fechas límite | 11.50 | 10.24 | 8.65 | `#3f3218` · 8.28 |
-| `--color-error` | `#fa8389` | Error y borrado | 7.16 | 6.37 | 5.39 | `#4c2426` · 5.46 |
-| `--color-info` | `#85c5df` | Información técnica | 9.12 | 8.12 | 6.86 | `#1e343d` · 6.84 |
-
-`--color-sobre-acento` (`#23140b`), el texto del botón principal, da 9.32 sobre el acento y 11.13 al pasar el cursor. `--color-seleccion` es igual a `--color-acento-suave`; el texto encima da 10.05.
-
-### Claro: crema, tinta café y caramelo
+### Oscuro: vino profundo, crema y rosa viejo
 
 | Token | Color | Uso | Fondo | Superficie | Superficie alt. | Su tono suave |
 | --- | --- | --- | --- | --- | --- | --- |
-| `--color-fondo` | `#f7efe3` | Lienzo | — | — | — | — |
-| `--color-superficie` | `#fdf8f0` | Tarjetas, barra y paneles | — | — | — | — |
-| `--color-superficie-alt` | `#ede1cf` | Código, insignias y carril de las barras | — | — | — | — |
-| `--color-texto` | `#2d1f18` | Lectura y títulos | 13.93 | 15.03 | 12.32 | — |
-| `--color-secundario` | `#5d483b` | Resúmenes y subtítulos | 7.49 | 8.08 | 6.62 | — |
-| `--color-texto-tenue` | `#705a4a` | Fechas, créditos y metadatos | 5.66 | 6.11 | 5.00 | — |
-| `--color-borde` | `#dccbb4` | Divisores (decorativo) | — | — | — | — |
-| `--color-borde-fuerte` | `#886f59` | Contorno de campos y botones (mínimo 3:1) | 4.12 | 4.44 | 3.64 | — |
-| `--color-acento` | `#904912` | Enlaces, acción principal, foco y **Lectura** | 5.84 | 6.31 | 5.16 | `#f7ddbe` · 5.09 |
-| `--color-acento-hover` | `#773a10` | Botón principal al pasar el cursor | 7.68 | 8.28 | 6.78 | — |
-| `--color-exito` | `#34622a` | Acierto | 6.29 | 6.78 | 5.56 | `#dbefd1` · 5.90 |
-| `--color-dominio` | `#763e7f` | **Dominio** | 6.65 | 7.18 | 5.88 | `#f0e0f2` · 6.01 |
-| `--color-aviso` | `#6e5803` | Cuidado y fechas límite | 6.01 | 6.49 | 5.31 | `#f6ecc2` · 5.78 |
-| `--color-error` | `#a82037` | Error y borrado | 6.29 | 6.78 | 5.55 | `#fddddd` · 5.65 |
-| `--color-info` | `#245c79` | Información técnica | 6.38 | 6.89 | 5.64 | `#daebf4` · 5.95 |
+| `--color-fondo` | `#1d1314` | Lienzo | — | — | — | — |
+| `--color-superficie` | `#291c1d` | Tarjetas, barra y paneles | — | — | — | — |
+| `--color-superficie-alt` | `#39292b` | Código, insignias y carril de las barras | — | — | — | — |
+| `--color-texto` | `#f0e6dd` | Lectura y títulos | 14.77 | 13.35 | 11.18 | — |
+| `--color-secundario` | `#d2bdb6` | Resúmenes y subtítulos | 10.12 | 9.14 | 7.66 | — |
+| `--color-texto-tenue` | `#bea29d` | Fechas, créditos y metadatos | 7.65 | 6.91 | 5.79 | — |
+| `--color-borde` | `#4d3a3c` | Divisores (decorativo) | — | — | — | — |
+| `--color-borde-fuerte` | `#9f7b7e` | Contorno de campos y botones (mínimo 3:1) | 4.85 | 4.38 | 3.67 | — |
+| `--color-acento` | `#f0b6bd` | Enlaces, acción principal, foco y **Lectura** | 10.49 | 9.49 | 7.94 | `#55252e` · 7.17 |
+| `--color-acento-hover` | `#f9c9ce` | Botón principal al pasar el cursor | 12.35 | 11.16 | 9.35 | — |
+| `--color-exito` | `#a4eeae` | Acierto | 13.34 | 12.06 | 10.10 | `#203524` · 9.66 |
+| `--color-dominio` | `#bea6eb` | **Dominio** | 8.51 | 7.70 | 6.45 | `#352c47` · 6.14 |
+| `--color-aviso` | `#e9d574` | Cuidado y fechas límite | 12.31 | 11.13 | 9.32 | `#3a341b` · 8.43 |
+| `--color-error` | `#fe7174` | Error y borrado | 6.77 | 6.12 | 5.12 | `#4a191a` · 5.41 |
+| `--color-info` | `#8cc8e0` | Información técnica | 9.91 | 8.96 | 7.50 | `#1f333d` · 7.16 |
 
-`--color-sobre-acento` (`#fefaf1`), el texto del botón principal, da 6.40 sobre el acento y 8.40 al pasar el cursor. `--color-seleccion` es igual a `--color-acento-suave`; el texto encima da 12.14.
+`--color-sobre-acento` (`#261115`), el texto del botón principal, da 10.33 sobre el acento y 12.16 al pasar el cursor. `--color-seleccion` es igual a `--color-acento-suave`; el texto encima da 10.09.
+
+Luz de ambiente: `--color-luz` `#57252d` y `--color-luz-baja` `#3e1f32`. En su punto más intenso, el texto tenue da 5.17 y el estado con menos contraste, 4.58.
+
+### Claro: crema, tinta vino y vino
+
+| Token | Color | Uso | Fondo | Superficie | Superficie alt. | Su tono suave |
+| --- | --- | --- | --- | --- | --- | --- |
+| `--color-fondo` | `#f9f2ee` | Lienzo | — | — | — | — |
+| `--color-superficie` | `#fefaf7` | Tarjetas, barra y paneles | — | — | — | — |
+| `--color-superficie-alt` | `#f1e3df` | Código, insignias y carril de las barras | — | — | — | — |
+| `--color-texto` | `#301a1e` | Lectura y títulos | 14.67 | 15.65 | 12.99 | — |
+| `--color-secundario` | `#614447` | Resúmenes y subtítulos | 7.81 | 8.33 | 6.92 | — |
+| `--color-texto-tenue` | `#735456` | Fechas, créditos y metadatos | 6.05 | 6.46 | 5.36 | — |
+| `--color-borde` | `#e1ceca` | Divisores (decorativo) | — | — | — | — |
+| `--color-borde-fuerte` | `#926c6f` | Contorno de campos y botones (mínimo 3:1) | 4.12 | 4.40 | 3.65 | — |
+| `--color-acento` | `#7b293e` | Enlaces, acción principal, foco y **Lectura** | 8.50 | 9.07 | 7.53 | `#f4d7da` · 6.98 |
+| `--color-acento-hover` | `#601f30` | Botón principal al pasar el cursor | 10.92 | 11.65 | 9.67 | — |
+| `--color-exito` | `#296e38` | Acierto | 5.60 | 5.98 | 4.96 | `#d3f1d9` · 5.13 |
+| `--color-dominio` | `#614092` | **Dominio** | 7.13 | 7.61 | 6.32 | `#e9e1fb` · 6.25 |
+| `--color-aviso` | `#6e5803` | Cuidado y fechas límite | 6.19 | 6.61 | 5.48 | `#f6ecc2` · 5.78 |
+| `--color-error` | `#bb1423` | Error y borrado | 5.85 | 6.24 | 5.18 | `#ffe2e0` · 5.31 |
+| `--color-info` | `#245c79` | Información técnica | 6.58 | 7.02 | 5.82 | `#daebf4` · 5.95 |
+
+`--color-sobre-acento` (`#fefaf7`), el texto del botón principal, da 9.07 sobre el acento y 11.65 al pasar el cursor. `--color-seleccion` es igual a `--color-acento-suave`; el texto encima da 12.05.
+
+Luz de ambiente: `--color-luz` `#f8e3e2` y `--color-luz-baja` `#f3e6ed`. En su punto más intenso, el texto tenue da 5.45 y el estado con menos contraste, 5.04.
 
 ### Subrayados de Apuntes
 
 | Token | Oscuro | Texto encima | Claro | Texto encima |
 | --- | --- | --- | --- | --- |
-| `--color-subrayado-amarillo` | `#5d4f18` | 6.47 | `#f2df87` | 11.87 |
-| `--color-subrayado-verde` | `#384f32` | 7.21 | `#c1e8b9` | 11.74 |
-| `--color-subrayado-azul` | `#2f4c5d` | 7.27 | `#bddff3` | 11.36 |
-| `--color-subrayado-durazno` | `#713e26` | 6.95 | `#fec7a2` | 10.52 |
+| `--color-subrayado-amarillo` | `#5c4f1d` | 6.58 | `#f2df87` | 12.13 |
+| `--color-subrayado-verde` | `#315038` | 7.30 | `#b8e9c1` | 11.96 |
+| `--color-subrayado-azul` | `#2e4b60` | 7.44 | `#bfdef4` | 11.58 |
+| `--color-subrayado-durazno` | `#7a3a33` | 6.88 | `#fec0b0` | 10.35 |
 
 ### Qué significa cada color
 
 | Tono | Significado | Cómo se distingue sin color |
 | --- | --- | --- |
-| Miel / caramelo | Acción, enlace, foco y **Lectura** | Subrayado en enlaces; etiqueta «Lectura» |
-| Ciruela | **Dominio** | Etiqueta «Dominio» |
-| Verde hoja | Acierto | Texto e icono |
-| Frambuesa | Error y borrado | Texto e icono |
-| Amarillo limón | Aviso y fechas límite | Texto e icono |
+| Rosa viejo / vino | Acción, enlace, foco y **Lectura** | Subrayado en enlaces; etiqueta «Lectura» |
+| Violeta | **Dominio** | Etiqueta «Dominio» |
+| Verde | Acierto | Texto e icono |
+| Rojo | Error y borrado | Texto e icono |
+| Amarillo | Aviso y fechas límite | Texto e icono |
 | Azul | Información técnica | Texto e icono |
 
-El acento es naranja, así que el error se movió hacia el frambuesa y el aviso hacia el amarillo para que no se confundan con él. Dominio dejó de compartir el verde con el acierto.
+El rojo de error comparte familia con el vino, así que es mucho más saturado y siempre lleva texto. Con daltonismo rojo-verde, el acento y el acierto se separan por luminosidad.
 
-Los diagramas SVG se dibujaron para fondo claro: en oscuro se muestran sobre `--color-superficie-diagrama` (`#f7efe3`).
+Los diagramas SVG se dibujaron para fondo claro: en oscuro se muestran sobre `--color-superficie-diagrama` (`#f8edeb`).
+
+### Luz de ambiente
+
+Es `body::before` en `tokens.css`: fija, sin animación, sin eventos y con colores propios (`--color-luz`, `--color-luz-baja`). No se agregan otros degradados ni resplandores.
 
 ---
 
@@ -129,7 +139,7 @@ El contenido llega a `--container-contenido` (2200 px) con los mismos márgenes 
 - **Familias:** `IBM Plex Sans` (interfaz y prosa) e `IBM Plex Mono` (código, claves y datos), autoalojadas.
 - **Lectura (`.prosa`):** 17 px en celular, 18 px en escritorio y 19 px (más la escala de pantalla) desde 1600 px; interlineado 1.72 y medida máxima de `66ch`. Ajustes ofrece Normal, Grande (112.5 %) y Muy grande (125 %).
 - **Titulares:** `--text-titular` (18 px) y `--text-titular-principal` (30 px).
-- **Métricas:** **Lectura** usa la barra miel y **Dominio** (40 % lectura, 30 % preguntas y 30 % tarjetas) la barra ciruela, siempre con etiqueta y ayuda accesible (`.ayuda-metrica`).
+- **Métricas:** **Lectura** usa la barra rosa y **Dominio** (40 % lectura, 30 % preguntas y 30 % tarjetas) la barra violeta, siempre con etiqueta y ayuda accesible (`.ayuda-metrica`).
 - **Controles:** al menos 44 px de alto (`--spacing-toque`) y foco visible con el acento.
 - **Movimiento:** solo `transform` y `opacity`, con las duraciones de `tokens.css`; se apaga con `prefers-reduced-motion` o desde Ajustes.
 - **Seguridad:** sin atributos `style` en línea (CSP estricta).

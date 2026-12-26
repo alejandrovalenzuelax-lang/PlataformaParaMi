@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   PlataformaParaMi · Tokens de diseño (Dirección: Café y Miel)
+   PlataformaParaMi · Tokens de diseño (Dirección: Vino y Rosa)
    Fuente de verdad: docs/DISENO.md
-   Paleta cálida diseñada primero en oscuro (espresso, crema y miel) y después en claro.
+   Diseñada primero en oscuro (vino profundo, crema y rosa viejo) y después en claro.
    Los dos bloques oscuros llevan los mismos valores: src/estilos/tokens.test.ts lo comprueba.
    ========================================================================== */
 
@@ -11,42 +11,46 @@
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Superficies y texto (modo claro: crema y tinta café) */
-  --color-fondo: #f7efe3;
-  --color-superficie: #fdf8f0;
-  --color-superficie-alt: #ede1cf;
-  --color-texto: #2d1f18;
-  --color-secundario: #5d483b;
-  --color-texto-tenue: #705a4a;
+  /* Superficies y texto (modo claro: crema rosada y tinta vino) */
+  --color-fondo: #f9f2ee;
+  --color-superficie: #fefaf7;
+  --color-superficie-alt: #f1e3df;
+  --color-texto: #301a1e;
+  --color-secundario: #614447;
+  --color-texto-tenue: #735456;
 
   /* Bordes */
-  --color-borde: #dccbb4;
-  --color-borde-fuerte: #886f59;
+  --color-borde: #e1ceca;
+  --color-borde-fuerte: #926c6f;
 
-  /* Acento principal (caramelo tostado) */
-  --color-acento: #904912;
-  --color-acento-hover: #773a10;
-  --color-acento-suave: #f7ddbe;
-  --color-seleccion: #f7ddbe;
-  --color-sobre-acento: #fefaf1;
+  /* Acento principal (vino) */
+  --color-acento: #7b293e;
+  --color-acento-hover: #601f30;
+  --color-acento-suave: #f4d7da;
+  --color-seleccion: #f4d7da;
+  --color-sobre-acento: #fefaf7;
+
+  /* Luz de ambiente detrás del contenido */
+  --color-luz: #f8e3e2;
+  --color-luz-baja: #f3e6ed;
 
   /* Estados semánticos: cada uno con su tono, y siempre con texto o icono */
-  --color-exito: #34622a;
-  --color-exito-suave: #dbefd1;
-  --color-dominio: #763e7f;
-  --color-dominio-suave: #f0e0f2;
+  --color-exito: #296e38;
+  --color-exito-suave: #d3f1d9;
+  --color-dominio: #614092;
+  --color-dominio-suave: #e9e1fb;
   --color-aviso: #6e5803;
   --color-aviso-suave: #f6ecc2;
-  --color-error: #a82037;
-  --color-error-suave: #fddddd;
+  --color-error: #bb1423;
+  --color-error-suave: #ffe2e0;
   --color-info: #245c79;
   --color-info-suave: #daebf4;
 
   /* Marcadores de subrayado (P-03) — alto contraste en claro y oscuro */
   --color-subrayado-amarillo: #f2df87;
-  --color-subrayado-verde: #c1e8b9;
-  --color-subrayado-azul: #bddff3;
-  --color-subrayado-durazno: #fec7a2;
+  --color-subrayado-verde: #b8e9c1;
+  --color-subrayado-azul: #bfdef4;
+  --color-subrayado-durazno: #fec0b0;
 
   /* Escala espacial, contenedores y radios */
   --spacing: 0.25rem;
@@ -90,47 +94,51 @@
   --interlineado-lectura: 1.72;
   --medida-lectura: 66ch;
   --color-superficie-vidrio: color-mix(in oklab, var(--color-superficie) 92%, transparent);
-  --color-superficie-diagrama: #fdf8f0;
-  --sombra-flotante: 0 4px 16px rgba(45, 31, 24, 0.14);
+  --color-superficie-diagrama: #fefaf7;
+  --sombra-flotante: 0 4px 16px rgba(48, 26, 30, 0.14);
 }
 
-/* Modo oscuro automático (espresso, crema y miel; sin negro puro) */
+/* Modo oscuro automático (vino, crema y rosa viejo; sin negro puro) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --color-fondo: #231812;
-    --color-superficie: #2e221a;
-    --color-superficie-alt: #3c2e24;
-    --color-texto: #efe5d3;
-    --color-secundario: #cbbba6;
-    --color-texto-tenue: #ae9b87;
+    --color-fondo: #1d1314;
+    --color-superficie: #291c1d;
+    --color-superficie-alt: #39292b;
+    --color-texto: #f0e6dd;
+    --color-secundario: #d2bdb6;
+    --color-texto-tenue: #bea29d;
 
-    --color-borde: #514033;
-    --color-borde-fuerte: #957c68;
+    --color-borde: #4d3a3c;
+    --color-borde-fuerte: #9f7b7e;
 
-    --color-acento: #f1ae62;
-    --color-acento-hover: #fac280;
-    --color-acento-suave: #472e18;
-    --color-seleccion: #472e18;
-    --color-sobre-acento: #23140b;
+    --color-acento: #f0b6bd;
+    --color-acento-hover: #f9c9ce;
+    --color-acento-suave: #55252e;
+    --color-seleccion: #55252e;
+    --color-sobre-acento: #261115;
 
-    --color-exito: #95d181;
-    --color-exito-suave: #253420;
-    --color-dominio: #d7a4df;
-    --color-dominio-suave: #3c2a3f;
-    --color-aviso: #eed161;
-    --color-aviso-suave: #3f3218;
-    --color-error: #fa8389;
-    --color-error-suave: #4c2426;
-    --color-info: #85c5df;
-    --color-info-suave: #1e343d;
+    /* Luz de ambiente detrás del contenido */
+    --color-luz: #57252d;
+    --color-luz-baja: #3e1f32;
 
-    --color-subrayado-amarillo: #5d4f18;
-    --color-subrayado-verde: #384f32;
-    --color-subrayado-azul: #2f4c5d;
-    --color-subrayado-durazno: #713e26;
+    --color-exito: #a4eeae;
+    --color-exito-suave: #203524;
+    --color-dominio: #bea6eb;
+    --color-dominio-suave: #352c47;
+    --color-aviso: #e9d574;
+    --color-aviso-suave: #3a341b;
+    --color-error: #fe7174;
+    --color-error-suave: #4a191a;
+    --color-info: #8cc8e0;
+    --color-info-suave: #1f333d;
 
-    --color-superficie-diagrama: #f7efe3;
-    --sombra-flotante: 0 6px 20px rgba(18, 10, 6, 0.5);
+    --color-subrayado-amarillo: #5c4f1d;
+    --color-subrayado-verde: #315038;
+    --color-subrayado-azul: #2e4b60;
+    --color-subrayado-durazno: #7a3a33;
+
+    --color-superficie-diagrama: #f8edeb;
+    --sombra-flotante: 0 6px 20px rgba(16, 7, 9, 0.5);
   }
 }
 
@@ -138,40 +146,44 @@
 :root[data-tema="oscuro"] {
   color-scheme: dark;
 
-  --color-fondo: #231812;
-  --color-superficie: #2e221a;
-  --color-superficie-alt: #3c2e24;
-  --color-texto: #efe5d3;
-  --color-secundario: #cbbba6;
-  --color-texto-tenue: #ae9b87;
+  --color-fondo: #1d1314;
+  --color-superficie: #291c1d;
+  --color-superficie-alt: #39292b;
+  --color-texto: #f0e6dd;
+  --color-secundario: #d2bdb6;
+  --color-texto-tenue: #bea29d;
 
-  --color-borde: #514033;
-  --color-borde-fuerte: #957c68;
+  --color-borde: #4d3a3c;
+  --color-borde-fuerte: #9f7b7e;
 
-  --color-acento: #f1ae62;
-  --color-acento-hover: #fac280;
-  --color-acento-suave: #472e18;
-  --color-seleccion: #472e18;
-  --color-sobre-acento: #23140b;
+  --color-acento: #f0b6bd;
+  --color-acento-hover: #f9c9ce;
+  --color-acento-suave: #55252e;
+  --color-seleccion: #55252e;
+  --color-sobre-acento: #261115;
 
-  --color-exito: #95d181;
-  --color-exito-suave: #253420;
-  --color-dominio: #d7a4df;
-  --color-dominio-suave: #3c2a3f;
-  --color-aviso: #eed161;
-  --color-aviso-suave: #3f3218;
-  --color-error: #fa8389;
-  --color-error-suave: #4c2426;
-  --color-info: #85c5df;
-  --color-info-suave: #1e343d;
+  /* Luz de ambiente detrás del contenido */
+  --color-luz: #57252d;
+  --color-luz-baja: #3e1f32;
 
-  --color-subrayado-amarillo: #5d4f18;
-  --color-subrayado-verde: #384f32;
-  --color-subrayado-azul: #2f4c5d;
-  --color-subrayado-durazno: #713e26;
+  --color-exito: #a4eeae;
+  --color-exito-suave: #203524;
+  --color-dominio: #bea6eb;
+  --color-dominio-suave: #352c47;
+  --color-aviso: #e9d574;
+  --color-aviso-suave: #3a341b;
+  --color-error: #fe7174;
+  --color-error-suave: #4a191a;
+  --color-info: #8cc8e0;
+  --color-info-suave: #1f333d;
 
-  --color-superficie-diagrama: #f7efe3;
-  --sombra-flotante: 0 6px 20px rgba(18, 10, 6, 0.5);
+  --color-subrayado-amarillo: #5c4f1d;
+  --color-subrayado-verde: #315038;
+  --color-subrayado-azul: #2e4b60;
+  --color-subrayado-durazno: #7a3a33;
+
+  --color-superficie-diagrama: #f8edeb;
+  --sombra-flotante: 0 6px 20px rgba(16, 7, 9, 0.5);
 }
 
 :root[data-tema="claro"] {
@@ -232,6 +244,18 @@
 @layer base {
   html {
     scrollbar-color: var(--color-borde-fuerte) var(--color-fondo);
+  }
+
+  /* Luz de ambiente: dos focos quietos y tenues, detrás de todo y fijos al desplazarse. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(70rem 36rem at 12% -6rem, var(--color-luz), transparent 72%),
+      radial-gradient(56rem 40rem at 104% 104%, var(--color-luz-baja), transparent 75%);
   }
 
   body {
