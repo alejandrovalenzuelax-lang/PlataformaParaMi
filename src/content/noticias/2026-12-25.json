@@ -1,6 +1,136 @@
 {
   "noticias": [
     {
+      "titulo": "México actualiza norma para proteger especies en riesgo; peyote, ballena gris y tortuga casquito elevan su nivel de protección",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-26T02:57:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La NOM-059 contempla la inclusión de 65 especies, la exclusión de una y el cambio de categoría de 11",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-actualiza-norma-para-proteger-especies-en-riesgo-peyote-ballena-gris-y-tortuga-casquito-elevan-su-nivel-de-proteccion",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/FQ22FBIRMZHG7BEO6ADVWPZJYM.png?auth=05cc275dd3e744baee492592bc72f7769bfc57c0c15876c0031ea3d7984c3094&smart=true&width=500",
+        "alt": "México amplía protección de especies silvestres, actualizan lista de animales y plantas en riesgo (25/12/2026). Foto: Cortesía / Archivo",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-actualiza-norma-para-proteger-especies-en-riesgo-peyote-ballena-gris-y-tortuga-casquito-elevan-su-nivel-de-proteccion",
+            "titulo": "México actualiza norma para proteger especies en riesgo; peyote, ballena gris y tortuga casquito elevan su nivel de protección",
+            "extracto": "La NOM-059 contempla la inclusión de 65 especies, la exclusión de una y el cambio de categoría de 11"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Claudia Sheinbaum alerta por frío, heladas y lluvias ante tormenta invernal en México",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T02:56:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El frente frío 14 y la segunda tormenta invernal provocarán heladas y lluvias fuertes en México; Sheinbaum pide tomar precauciones ante el frío.",
+      "url": "https://www.excelsior.com.mx/nacional/tormenta-invernal-mexico",
+      "tambien_en": [
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/25/sheinbaum-alerta-por-clima-extremo-en-mexico-frente-frio-14-y-tormenta-invernal-traeran-heladas-y-lluvias"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/IcnJZWqTBy5RzWNsMKoJU200cG4=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/75KUF2WDKVAGPJOBZCPRZK2T3E.png",
+        "alt": "La presidente Claudia Sheinbaum pidió a la población seguir las recomendaciones de Protección Civil.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/tormenta-invernal-mexico",
+            "titulo": "Claudia Sheinbaum alerta por frío, heladas y lluvias ante tormenta invernal en México",
+            "extracto": "El frente frío 14 y la segunda tormenta invernal provocarán heladas y lluvias fuertes en México; Sheinbaum pide tomar precauciones ante el frío."
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/25/sheinbaum-alerta-por-clima-extremo-en-mexico-frente-frio-14-y-tormenta-invernal-traeran-heladas-y-lluvias",
+            "titulo": "Sheinbaum alerta por clima extremo en México: Frente frío 14 y tormenta invernal traerán heladas y lluvias",
+            "extracto": "Sheinbaum advirtió sobre las condiciones meteorológicas que afectarán al país por el frente frío 14 y la segunda tormenta invernal de la temporada."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Prepara tu PET-taka: así debes armar la mochila de emergencia para perros y gatos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-26T02:30:17.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La Secretaría de Seguridad Ciudadana (SSC) de la Ciudad de México recomendó revisar la mochila cada seis meses para reemplazar agua, medicamentos o alimentos próximos a caducar o vencidos.",
+      "url": "https://www.eleconomista.com.mx/politica/prepara-pet-taka-asi-debes-armar-mochila-emergencia-perros-gatos-20261225-850747.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2f24c8a1724.jpeg",
+        "alt": "Imagen de la nota: Prepara tu PET-taka: así debes armar la mochila de emergencia para perros y gatos",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/politica/prepara-pet-taka-asi-debes-armar-mochila-emergencia-perros-gatos-20261225-850747.html",
+            "titulo": "Prepara tu PET-taka: así debes armar la mochila de emergencia para perros y gatos",
+            "extracto": "La Secretaría de Seguridad Ciudadana (SSC) de la Ciudad de México recomendó revisar la mochila cada seis meses para reemplazar agua, medicamentos o alimentos próximos a caducar o vencidos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Pipa sale del camino y derrama combustible en la México-Tuxpan",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T02:04:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La salida del camino de una pipa que circulaba por la carretera México-Tuxpan, a la altura del kilómetro 124+900, provocó un derrame de combustible,...",
+      "url": "https://www.excelsior.com.mx/nacional/pipa-derrame-combustible-mexico-tuxpan",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2f1f7d86f4f.jpeg",
+        "alt": "Imagen de la nota: Pipa sale del camino y derrama combustible en la México-Tuxpan",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/pipa-derrame-combustible-mexico-tuxpan",
+            "titulo": "Pipa sale del camino y derrama combustible en la México-Tuxpan",
+            "extracto": "La salida del camino de una pipa que circulaba por la carretera México-Tuxpan, a la altura del kilómetro 124+900, provocó un derrame de combustible,..."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Embajador Johnson destaca inversión de EU en México por 11 mdd; financiación es para Escuela de Protección Civil",
       "fuente": "El Universal (Nación)",
       "fecha": "2026-12-25T22:48:16.000Z",
@@ -116,6 +246,31 @@
             "url": "https://elpais.com/mexico/2026-12-25/la-navidad-en-ciudad-de-mexico-llega-con-mala-calidad-de-aire.html",
             "titulo": "La Navidad en Ciudad de México llega con mala calidad de aire",
             "extracto": "La quema de pirotecnia, las fogatas y las condiciones meteorológicas del invierno han causado la acumulación de contaminantes en el Valle de México durante las fiestas navideñas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum aprovecha la Navidad para hablar de la flor que representa a México",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-25T21:34:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Desde Palacio Nacional, la presidenta explicó que México es uno de los principales productores de esta flor; pasa las fiestas navideñas sin actividades públicas",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/sheinbaum-aprovecha-la-navidad-para-hablar-de-la-flor-que-representa-a-mexico-33730977",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/sheinbaum-aprovecha-la-navidad-para-hablar-de-la-flor-que-representa-a-mexico-33730977",
+            "titulo": "Sheinbaum aprovecha la Navidad para hablar de la flor que representa a México",
+            "extracto": "Desde Palacio Nacional, la presidenta explicó que México es uno de los principales productores de esta flor; pasa las fiestas navideñas sin actividades públicas"
           }
         ]
       }
@@ -391,6 +546,36 @@
       }
     },
     {
+      "titulo": "Tarjetas de crédito y préstamos para autos presionan la morosidad de los bancos",
+      "fuente": "Expansión",
+      "fecha": "2026-12-25T14:00:50.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cuatro de cada 10 bancos en México registran niveles de morosidad superiores al indicador del sistema financiero. Ualá, Openbank y Nu destacan entre las instituciones con mayores índices.",
+      "url": "https://expansion.mx/economia/2026/12/25/tarjetas-de-credito-y-prestamos-para-autos-presionan-la-morosidad-de-los-bancos",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/2e404dc/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F77%2F59%2Fbb6211cf47d195a05d78b4fc1657%2Fmorosidad-bancaria-mexico.jpg",
+        "alt": "Imagen de la nota: Tarjetas de crédito y préstamos para autos presionan la morosidad de los bancos",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/25/tarjetas-de-credito-y-prestamos-para-autos-presionan-la-morosidad-de-los-bancos",
+            "titulo": "Tarjetas de crédito y préstamos para autos presionan la morosidad de los bancos",
+            "extracto": "Cuatro de cada 10 bancos en México registran niveles de morosidad superiores al indicador del sistema financiero. Ualá, Openbank y Nu destacan entre las instituciones con mayores índices."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Mexico, Brazil and Canada, a new progressive alliance to counter Donald Trump",
       "fuente": "El País México",
       "fecha": "2026-12-25T10:06:40.000Z",
@@ -416,6 +601,326 @@
             "url": "https://english.elpais.com/international/2026-12-25/mexico-brazil-and-canada-a-new-progressive-alliance-to-counter-donald-trump.html",
             "titulo": "Mexico, Brazil and Canada, a new progressive alliance to counter Donald Trump",
             "extracto": "The recent G20 summit provides a fresh opportunity for diplomatic cooperation to challenge US dominance in the region amid a growing conservative wave"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "6 factores que explican el sorpresivo y espectacular colapso de la Unión Soviética hace 35 años (y su impacto hasta nuestros días)",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-26T04:59:27.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Unión de Repúblicas Socialistas Soviéticas (URSS) era un enorme y poderoso Estado integrado por 15 repúblicas, que llegó a tener una enorme influencia política, económica y tecnológica. ¿Cómo se explica su disolución tan rápida e inesperada, que se oficializó en la Navidad…",
+      "url": "https://www.bbc.com/mundo/articles/c65y178j7zx5o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e8f8/live/e9fda270-f87d-11f1-9aef-8f395e25563d.jpg",
+        "alt": "Imagen de la nota: 6 factores que explican el sorpresivo y espectacular colapso de la Unión Soviética hace 35 años (y su impacto hasta nuestros días)",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c65y178j7zx5o",
+            "titulo": "6 factores que explican el sorpresivo y espectacular colapso de la Unión Soviética hace 35 años (y su impacto hasta nuestros días)",
+            "extracto": "La Unión de Repúblicas Socialistas Soviéticas (URSS) era un enorme y poderoso Estado integrado por 15 repúblicas, que llegó a tener una enorme influencia política, económica y tecnológica. ¿Cómo se explica su disolución tan rápida e inesperada, que se oficializó en la Navidad…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "China prevé \"caos\" si Trump firma la ley de restricción de chips",
+      "fuente": "DW Español",
+      "fecha": "2026-12-26T04:03:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El ministerio chino de Comercio advirtió que adoptará sin duda “contramedidas firmes” y “defenderá con determinación sus intereses de desarrollo”.",
+      "url": "https://www.dw.com/es/china-prev%C3%A9-caos-si-trump-firma-la-ley-de-restricci%C3%B3n-de-chips/a-80296674",
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cqd00edzlkgdo"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/79428023_6.jpg",
+        "alt": "En la imagen de archivo aparecen las banderas de Estados Unidos y China.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/china-prev%C3%A9-caos-si-trump-firma-la-ley-de-restricci%C3%B3n-de-chips/a-80296674",
+            "titulo": "China prevé \"caos\" si Trump firma la ley de restricción de chips",
+            "extracto": "El ministerio chino de Comercio advirtió que adoptará sin duda “contramedidas firmes” y “defenderá con determinación sus intereses de desarrollo”."
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cqd00edzlkgdo",
+            "titulo": "China advierte de un caos económico mundial por la ley estadounidense sobre chips",
+            "extracto": "Trump ha reconocido que la legislación \"probablemente provocaría una guerra comercial a gran escala, y algo peor\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Decomisan 85 kilos de pirotecnia durante operativo decembrino en Hidalgo",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T03:58:39.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Operativo Pirotecnia 2026 en Mineral de la Reforma aseguró 85 kg de pirotecnia (60 kg decomisados por Seguridad Ciudadana y 25 kg por Protección Civil) para prevenir incendios y quemaduras",
+      "url": "https://www.excelsior.com.mx/nacional/decomisan-85-kilos-pirotecnia-operativo-decembrino-hidalgo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/25/6b2f3a81d3cb5.jpeg",
+        "alt": "Imagen de la nota: Decomisan 85 kilos de pirotecnia durante operativo decembrino en Hidalgo",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/decomisan-85-kilos-pirotecnia-operativo-decembrino-hidalgo",
+            "titulo": "Decomisan 85 kilos de pirotecnia durante operativo decembrino en Hidalgo",
+            "extracto": "El Operativo Pirotecnia 2026 en Mineral de la Reforma aseguró 85 kg de pirotecnia (60 kg decomisados por Seguridad Ciudadana y 25 kg por Protección Civil) para prevenir incendios y quemaduras"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Avistan buque de guerra estadunidense frente a costas de Cuba",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-26T03:56:16.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las imágenes captó al buque Hershel “Woody” Williams a 12 km de Playa Covarrubias, Cuba.",
+      "url": "https://www.excelsior.com.mx/internacional/avistan-buque-guerra-eu-frente-cuba",
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261226-un-buque-de-guerra-de-ee-uu-fue-visto-frente-a-las-costas-de-cuba-en-medio-del-temor-a-un-ataque-militar"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/c099e066-00d8-11f2-be73-216aed18483f/w:1024/p:16x9/buque-de-guerra-de-Estados-Unidos-frente-a-las-costas-de-Cuba.jpg",
+        "alt": "Imagen de la nota: Un buque de guerra de EE. UU. fue visto frente a las costas de Cuba en medio del temor a un ataque militar",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/avistan-buque-guerra-eu-frente-cuba",
+            "titulo": "Avistan buque de guerra estadunidense frente a costas de Cuba",
+            "extracto": "Las imágenes captó al buque Hershel “Woody” Williams a 12 km de Playa Covarrubias, Cuba."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261226-un-buque-de-guerra-de-ee-uu-fue-visto-frente-a-las-costas-de-cuba-en-medio-del-temor-a-un-ataque-militar",
+            "titulo": "Un buque de guerra de EE. UU. fue visto frente a las costas de Cuba en medio del temor a un ataque militar",
+            "extracto": "El buque de guerra de la Armada estadounidense Hershel \"Woody\" Williams fue avistado durante las vacaciones de Navidad frente a la costa de Cuba por pasajeros de un crucero, según verificó la agencia Reuters. Mientras, los temores de un posible ataque militar estadounidense se…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Grupo armado iraquí proiraní reivindica ataque contra Kuwait",
+      "fuente": "DW Español",
+      "fecha": "2026-12-26T01:55:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El grupo Kataeb Hezbolás afirmó que el ataque se realizó en respuesta a la última agresión estadounidense contra Irak.",
+      "url": "https://www.dw.com/es/grupo-armado-iraqu%C3%AD-proiran%C3%AD-reivindica-ataque-contra-kuwait/a-80296627",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/77483938_6.jpg",
+        "alt": "En la imagen de referencia se observan varios misiles iraníes.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/grupo-armado-iraqu%C3%AD-proiran%C3%AD-reivindica-ataque-contra-kuwait/a-80296627",
+            "titulo": "Grupo armado iraquí proiraní reivindica ataque contra Kuwait",
+            "extracto": "El grupo Kataeb Hezbolás afirmó que el ataque se realizó en respuesta a la última agresión estadounidense contra Irak."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ataques aéreos israelíes en Gaza golpean edificios residenciales en tres localidades",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-26T01:34:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los palestinos de Gaza se despertaron este 25 de diciembre ante un panorama de destrucción después de que los ataques aéreos israelíes alcanzaran tres lugares del territorio. Los residentes afirmaron que se les había advertido la noche anterior que evacuaran esas zonas. Los…",
+      "url": "https://www.france24.com/es/video/20261226-ataques-a%C3%A9reos-israel%C3%ADes-en-gaza-golpean-edificios-residenciales-en-tres-localidades",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/7f8539a8-00ca-11f2-82c1-c96e65c7c051/w:1024/p:16x9/Captura-de-pantalla-2026-12-25-a-la-s-8-19-26-p-m.png",
+        "alt": "Imagen de la nota: Ataques aéreos israelíes en Gaza golpean edificios residenciales en tres localidades",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261226-ataques-a%C3%A9reos-israel%C3%ADes-en-gaza-golpean-edificios-residenciales-en-tres-localidades",
+            "titulo": "Ataques aéreos israelíes en Gaza golpean edificios residenciales en tres localidades",
+            "extracto": "Los palestinos de Gaza se despertaron este 25 de diciembre ante un panorama de destrucción después de que los ataques aéreos israelíes alcanzaran tres lugares del territorio. Los residentes afirmaron que se les había advertido la noche anterior que evacuaran esas zonas. Los…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Israel bombardea y devasta tres puntos de Gaza después de ordenar la evacuación de los residentes",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-26T01:11:14.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los palestinos de Gaza vivieron el viernes 25 de diciembre nuevas escenas de destrucción después de que los ataques aéreos israelíes alcanzaran tres lugares del territorio, donde, según los residentes, habían recibido la advertencia de evacuar la noche anterior.",
+      "url": "https://www.france24.com/es/medio-oriente/20261226-israel-bombardea-y-devasta-tres-puntos-de-gaza-despu%C3%A9s-de-ordenar-la-evacuaci%C3%B3n-de-los-residentes",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/78eba698-00c7-11f2-a03a-93f4f5b28d02/w:1024/p:16x9/2b87c798971b48e5952ca893aba6c088e30621a0w.jpg",
+        "alt": "Imagen de la nota: Israel bombardea y devasta tres puntos de Gaza después de ordenar la evacuación de los residentes",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/medio-oriente/20261226-israel-bombardea-y-devasta-tres-puntos-de-gaza-despu%C3%A9s-de-ordenar-la-evacuaci%C3%B3n-de-los-residentes",
+            "titulo": "Israel bombardea y devasta tres puntos de Gaza después de ordenar la evacuación de los residentes",
+            "extracto": "Los palestinos de Gaza vivieron el viernes 25 de diciembre nuevas escenas de destrucción después de que los ataques aéreos israelíes alcanzaran tres lugares del territorio, donde, según los residentes, habían recibido la advertencia de evacuar la noche anterior."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tormenta en EE. UU. deja cientos de vuelos afectados y miles de hogares sin luz en plena Navidad",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-26T00:27:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Una potente tormenta que sacude el centro y el este de Estados Unidos provocó este 25 de diciembre el retraso o la cancelación de cientos de vuelos y cortes de electricidad en miles de hogares, mientras millones celebran la Navidad. Las fuertes lluvias, nevadas y vientos…",
+      "url": "https://www.france24.com/es/video/20261226-tormenta-en-ee-uu-deja-cientos-de-vuelos-afectados-y-miles-de-hogares-sin-luz-en-plena-navidad",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/7569a7b6-00bf-11f2-b9cd-93f4f5b28d02/w:1024/p:16x9/ES-20261225-183842-184018-CS.jpg",
+        "alt": "Imagen de la nota: Tormenta en EE. UU. deja cientos de vuelos afectados y miles de hogares sin luz en plena Navidad",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261226-tormenta-en-ee-uu-deja-cientos-de-vuelos-afectados-y-miles-de-hogares-sin-luz-en-plena-navidad",
+            "titulo": "Tormenta en EE. UU. deja cientos de vuelos afectados y miles de hogares sin luz en plena Navidad",
+            "extracto": "Una potente tormenta que sacude el centro y el este de Estados Unidos provocó este 25 de diciembre el retraso o la cancelación de cientos de vuelos y cortes de electricidad en miles de hogares, mientras millones celebran la Navidad. Las fuertes lluvias, nevadas y vientos…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ucrania condena a 15 años de cárcel a ciudadano por traición en Jersón",
+      "fuente": "El Economista",
+      "fecha": "2026-12-26T00:23:37.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Un tribunal ucraniano sentenció a 15 años de prisión y confiscó los bienes a un hombre de Jersón por traición. Según el Servicio de Seguridad de Ucrania,",
+      "url": "https://www.eleconomista.com.mx/internacionales/ucrania-condena-15-anos-carcel-ciudadano-traicion-jerson-20261225-850738.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2022/12/16/66e4d452a2768.png",
+        "alt": "Imagen de la nota: Ucrania condena a 15 años de cárcel a ciudadano por traición en Jersón",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/ucrania-condena-15-anos-carcel-ciudadano-traicion-jerson-20261225-850738.html",
+            "titulo": "Ucrania condena a 15 años de cárcel a ciudadano por traición en Jersón",
+            "extracto": "Un tribunal ucraniano sentenció a 15 años de prisión y confiscó los bienes a un hombre de Jersón por traición. Según el Servicio de Seguridad de Ucrania,"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cómo el Imperio romano logró convertir una fiesta pagana en la Navidad",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-26T00:01:10.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cada 25 de diciembre, millones de personas en todo el mundo celebran el nacimiento de Jesús, pero esta fecha ya tenía un significado religioso en la antigua Roma.",
+      "url": "https://www.bbc.com/mundo/watch/cm1dd3evvpx4o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/de09/live/62e205c0-00bf-11f2-857b-116d6e26972c.jpg",
+        "alt": "Imagen de la nota: Cómo el Imperio romano logró convertir una fiesta pagana en la Navidad",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/watch/cm1dd3evvpx4o",
+            "titulo": "Cómo el Imperio romano logró convertir una fiesta pagana en la Navidad",
+            "extracto": "Cada 25 de diciembre, millones de personas en todo el mundo celebran el nacimiento de Jesús, pero esta fecha ya tenía un significado religioso en la antigua Roma."
           }
         ]
       }
@@ -915,7 +1420,7 @@
             "fuente": "Hacker News (más de 300 puntos)",
             "url": "https://grugbrain.dev/",
             "titulo": "The Grug Brained Developer (2022)",
-            "extracto": "Article URL: https://grugbrain.dev/ Comments URL: https://news.ycombinator.com/item?id=51049398 Points: 537 # Comments: 180"
+            "extracto": "Article URL: https://grugbrain.dev/ Comments URL: https://news.ycombinator.com/item?id=51049398 Points: 614 # Comments: 198"
           }
         ]
       }
