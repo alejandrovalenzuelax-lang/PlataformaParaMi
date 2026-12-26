@@ -8,6 +8,8 @@ type Progreso = {
   porcentaje: number;
   vista?: boolean;
   ultima_visita?: string;
+  /** Cuándo llegó al 100 %. No cambia si la lección se vuelve a abrir. */
+  terminada?: string;
 };
 
 type Respuesta = {
@@ -85,11 +87,17 @@ export async function leerAvance() {
 }
 
 export function actualizarAvance(anterior: Progreso | undefined, leccion: string, porcentaje: number, ahora: Date): Progreso {
+  const nuevo = Math.max(anterior?.porcentaje ?? 0, Math.max(0, Math.min(100, porcentaje)));
+  // Los registros anteriores a `terminada` toman la última visita que tenían.
+  const terminada = anterior?.terminada
+    ?? (anterior?.porcentaje === 100 ? anterior.ultima_visita : undefined)
+    ?? (nuevo === 100 ? ahora.toISOString() : undefined);
   return {
     leccion,
-    porcentaje: Math.max(anterior?.porcentaje ?? 0, Math.max(0, Math.min(100, porcentaje))),
+    porcentaje: nuevo,
     vista: true,
     ultima_visita: ahora.toISOString(),
+    ...(terminada && { terminada }),
   };
 }
 

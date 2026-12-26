@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../disenos/Base.astro';
+import CalendarioEstudio from '../componentes/inicio/CalendarioEstudio.astro';
 import AyudaMetrica from '../componentes/ui/AyudaMetrica.astro';
+import { tronco } from '../datos/plan-estudio';
 import { bloquesMaterias, materias } from '../lib/materias';
 import { caminos, leccionesDeCamino } from '../lib/ruta';
 import { avancePorGrupo, siguienteLeccion, type LeccionCatalogo } from '../lib/inicio';
@@ -23,7 +25,9 @@ for (const { clave, titulo } of caminos) {
   }
 }
 
-const propuestaInicial = siguienteLeccion(catalogo, []);
+// Sin avance guardado, lo primero es la primera lección del plan de estudio.
+const primeraDelPlan = tronco.find((paso) => typeof paso === 'object')?.id;
+const propuestaInicial = siguienteLeccion(catalogo.filter(({ id }) => id === primeraDelPlan), []);
 const gruposIniciales = avancePorGrupo(catalogo, new Map());
 const mapaGrupos = new Map(gruposIniciales.map((g) => [g.grupo, g]));
 
@@ -96,6 +100,8 @@ const conCierre = (await getCollection('recursos'))
         </div>
       </div>
     </section>
+
+    <CalendarioEstudio />
 
     {/* Lectura: prioriza en curso y agrupa las 30 materias por bloque */}
     <section aria-labelledby="lectura-inicio" class="seccion-abierta">
