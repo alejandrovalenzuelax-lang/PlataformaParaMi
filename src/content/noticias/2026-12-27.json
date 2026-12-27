@@ -1,6 +1,326 @@
 {
   "noticias": [
     {
+      "titulo": "Frente frío 15: ¿Qué estados tendrán lluvias y vientos fuertes hasta Año Nuevo?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-27T21:37:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El frente frío 15 provocará lluvias, evento de Norte y fuertes rachas de viento en México. Consulta el pronóstico del 27 al 31 de diciembre.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/27/frente-frio-15-que-estados-tendran-lluvias-y-vientos-fuertes-hasta-ano-nuevo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/aImB6FuYUXZDY1joBmiZRw60Lck=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/JKT3PTSFSBFQ3OW5WPHNLGHA4Q.jpg",
+        "alt": "El frente frío 15 provocará lluvias intensas y fuertes rachas de viento en varias regiones de México. (Cuartoscuro: Estrella Josento).",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/27/frente-frio-15-que-estados-tendran-lluvias-y-vientos-fuertes-hasta-ano-nuevo",
+            "titulo": "Frente frío 15: ¿Qué estados tendrán lluvias y vientos fuertes hasta Año Nuevo?",
+            "extracto": "El frente frío 15 provocará lluvias, evento de Norte y fuertes rachas de viento en México. Consulta el pronóstico del 27 al 31 de diciembre."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Personas con discapacidad enfrentan barreras para ejercer sus derechos; México mantiene pendientes a 20 años de la Convención",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-27T21:36:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Autoridades y activistas señalaron que, pese a los avances legales, persisten obstáculos para garantizar los derechos de las personas con discapacidad",
+      "url": "https://www.eluniversal.com.mx/nacion/personas-con-discapacidad-enfrentan-barreras-para-ejercer-sus-derechos-mexico-mantiene-pendientes-a-20-anos-de-la-convencion",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/TCEKWKXEQFGVDCLPPLMVDFRFDI.jpg?auth=bc1cd94fffda44ac58afbb2754898e5f58c0f9c7782558919663a977e3e5a03d&smart=true&width=500",
+        "alt": "Personas con discapacidad. Foto: Freepik",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/personas-con-discapacidad-enfrentan-barreras-para-ejercer-sus-derechos-mexico-mantiene-pendientes-a-20-anos-de-la-convencion",
+            "titulo": "Personas con discapacidad enfrentan barreras para ejercer sus derechos; México mantiene pendientes a 20 años de la Convención",
+            "extracto": "Autoridades y activistas señalaron que, pese a los avances legales, persisten obstáculos para garantizar los derechos de las personas con discapacidad"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México rechaza intervención militar en Cuba y llama al diálogo; Díaz-Canel agradece el respaldo",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-27T19:49:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Ante tensiones entre EE. UU. y Cuba, México rechazó el uso de la fuerza e intervención militar en la isla y llamó al diálogo; Díaz-Canel agradeció el apoyo.",
+      "url": "https://www.excelsior.com.mx/nacional/mexico-rechaza-uso-fuerza-intervencion-militar-cuba-llama-dialogo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/27/6b316b470e4eb.jpeg",
+        "alt": "Imagen de la nota: México rechaza intervención militar en Cuba y llama al diálogo; Díaz-Canel agradece el respaldo",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/mexico-rechaza-uso-fuerza-intervencion-militar-cuba-llama-dialogo",
+            "titulo": "México rechaza intervención militar en Cuba y llama al diálogo; Díaz-Canel agradece el respaldo",
+            "extracto": "Ante tensiones entre EE. UU. y Cuba, México rechazó el uso de la fuerza e intervención militar en la isla y llamó al diálogo; Díaz-Canel agradeció el apoyo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Iglesia llama a fortalecer a la familia en México; cuidarla es responsabilidad de todos, asegura",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-27T18:29:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Iglesia señaló que el fortalecimiento de las familias debe ocupar un lugar prioritario en el diseño de las políticas públicas en México",
+      "url": "https://www.eluniversal.com.mx/nacion/iglesia-llama-a-fortalecer-a-la-familia-en-mexico-cuidarla-es-responsabilidad-de-todos-asegura",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/XNEVPLFBY5BOLKIQHTVMJNOYAU.jpg?auth=b668425cbde7a45db2ae2c184c5de137944d2fae96ead0f53c5dd04dc729fae8&smart=true&width=500",
+        "alt": "La Iglesia aseguró que “nuestro deber es que toda familia encuentre la certeza de que Dios la ama. Foto: Archivo EL UNIVERSAL.",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/iglesia-llama-a-fortalecer-a-la-familia-en-mexico-cuidarla-es-responsabilidad-de-todos-asegura",
+            "titulo": "Iglesia llama a fortalecer a la familia en México; cuidarla es responsabilidad de todos, asegura",
+            "extracto": "La Iglesia señaló que el fortalecimiento de las familias debe ocupar un lugar prioritario en el diseño de las políticas públicas en México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EU ha respondido a 89 mil peticiones de México para rastreo de armas: Johnson",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-27T18:23:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El embajador Ronald Johnson informó que los 32 estados de México ya operan eTrace con 89,000 rastreos de armas y destacó otros logros binacionales.",
+      "url": "https://www.excelsior.com.mx/nacional/ronald-johnson-32-estados-mexico-etrace-rastreo-armas-logros",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/files/fp/uploads/2026/12/27/6b315752e8e8e.r_d.2293-1205-0.jpeg",
+        "alt": "Imagen de la nota: EU ha respondido a 89 mil peticiones de México para rastreo de armas: Johnson",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/ronald-johnson-32-estados-mexico-etrace-rastreo-armas-logros",
+            "titulo": "EU ha respondido a 89 mil peticiones de México para rastreo de armas: Johnson",
+            "extracto": "El embajador Ronald Johnson informó que los 32 estados de México ya operan eTrace con 89,000 rastreos de armas y destacó otros logros binacionales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "STPS: En 2026 se fortaleció la justicia laboral en México; destaca resolución de conflictos sin llegar a juicio",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-27T18:15:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La STPS recalcó que la conciliación se mantiene como una vía efectiva para resolver los conflictos laborales",
+      "url": "https://www.eluniversal.com.mx/nacion/stps-en-2026-se-fortalecio-la-justicia-laboral-en-mexico-destaca-resolucion-de-conflictos-sin-llegar-a-juicio",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/D7Q4SSN6XVED3HVDXNOMUA2W4I.jpg?auth=7a27bc50dc0f7259876efab70d4586869dcec5ed4781c7fc2a8fc5ec11ac4e5a&smart=true&width=500",
+        "alt": "Secretaría de Trabajo de la CDMX recupera más de 3 mdp favor de la población trabajadora. Foto: Especial.",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/stps-en-2026-se-fortalecio-la-justicia-laboral-en-mexico-destaca-resolucion-de-conflictos-sin-llegar-a-juicio",
+            "titulo": "STPS: En 2026 se fortaleció la justicia laboral en México; destaca resolución de conflictos sin llegar a juicio",
+            "extracto": "La STPS recalcó que la conciliación se mantiene como una vía efectiva para resolver los conflictos laborales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México fija postura ante tensiones entre Cuba y EU: rechaza amenazas e intervención militar",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-27T17:48:42.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México reiteró su respaldo a la soberanía y autodeterminación del pueblo cubano, además de expresar su solidaridad y mantener la asistencia humanitaria.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/27/mexico-fija-postura-ante-tensiones-entre-cuba-y-eu-rechaza-intervencion-militar",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/rhngJb_ybqwJVA8iti5nv1gtMSI=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/TRJ7RLQOLFHLZAKS7T2KSOPC6A.jpg",
+        "alt": "La administración de Sheinbaum rechazó cualquier amenaza contra la isla y respaldó el fin del embargo económico impuesto a Cuba. (Cuartoscuro: Andrea Murcia).",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/27/mexico-fija-postura-ante-tensiones-entre-cuba-y-eu-rechaza-intervencion-militar",
+            "titulo": "México fija postura ante tensiones entre Cuba y EU: rechaza amenazas e intervención militar",
+            "extracto": "México reiteró su respaldo a la soberanía y autodeterminación del pueblo cubano, además de expresar su solidaridad y mantener la asistencia humanitaria."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México reafirma compromiso con soberanía de Cuba; canciller Velasco rechaza uso de la fuerza",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-27T16:55:23.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Gobierno de México llama a privilegiar el diálogo, la diplomacia y los mecanismos multilaterales ante las tensiones con Estados Unidos",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-reafirma-compromiso-con-soberania-de-cuba-canciller-velasco-rechaza-uso-de-la-fuerza",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/AN724V56TFE2DLELEZWCMEK5ZQ.jpg?auth=285f476c366f917dd74dbe69782ec7f30c7f7fe0b45ef039c2b304fa6735d822&smart=true&width=500",
+        "alt": "Foto: iStock",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-reafirma-compromiso-con-soberania-de-cuba-canciller-velasco-rechaza-uso-de-la-fuerza",
+            "titulo": "México reafirma compromiso con soberanía de Cuba; canciller Velasco rechaza uso de la fuerza",
+            "extracto": "El Gobierno de México llama a privilegiar el diálogo, la diplomacia y los mecanismos multilaterales ante las tensiones con Estados Unidos"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Lluvias en México hoy 27 de diciembre; estos serán los estados afectados por las precipitaciones",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-27T16:31:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Servicio Meteorológico Nacional reporta precipitaciones de distinta intensidad para este domingo en el sureste y oriente del país",
+      "url": "https://www.eluniversal.com.mx/nacion/lluvias-en-mexico-hoy-27-de-diciembre-estos-seran-los-estados-afectados-por-las-precipitaciones",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/4ATPH5ZIRNCZDIX6YP73VR62O4.jpg?auth=1ea4f6a255915b4b58bca366999e1cfa8a51ba4da4ae1f06c27e02cf49800237&smart=true&width=500",
+        "alt": "Foto: Archivo El UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/lluvias-en-mexico-hoy-27-de-diciembre-estos-seran-los-estados-afectados-por-las-precipitaciones",
+            "titulo": "Lluvias en México hoy 27 de diciembre; estos serán los estados afectados por las precipitaciones",
+            "extracto": "El Servicio Meteorológico Nacional reporta precipitaciones de distinta intensidad para este domingo en el sureste y oriente del país"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Estrenas celular por Navidad? Esto debes hacer con el registro obligatorio de líneas",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-27T15:01:59.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Más de 113 millones de líneas ya están vinculadas en México, pero los números terminados en 9 tienen hasta el 31 de diciembre para evitar la suspensión del servicio",
+      "url": "https://oem.com.mx/elsoldemexico/finanzas/estrenas-celular-por-navidad-esto-debes-hacer-con-el-registro-obligatorio-de-lineas-33742313",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/finanzas/estrenas-celular-por-navidad-esto-debes-hacer-con-el-registro-obligatorio-de-lineas-33742313",
+            "titulo": "¿Estrenas celular por Navidad? Esto debes hacer con el registro obligatorio de líneas",
+            "extracto": "Más de 113 millones de líneas ya están vinculadas en México, pero los números terminados en 9 tienen hasta el 31 de diciembre para evitar la suspensión del servicio"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México rechaza una intervención militar en Cuba y llama a resolver la crisis mediante el diálogo",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-27T12:44:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México mantendrá la asistencia humanitaria a Cuba y respaldó el fin del embargo, conforme a una resolución de la ONU",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-rechaza-una-intervencion-militar-en-cuba-y-llama-a-resolver-la-crisis-mediante-el-dialogo-33741344",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-rechaza-una-intervencion-militar-en-cuba-y-llama-a-resolver-la-crisis-mediante-el-dialogo-33741344",
+            "titulo": "México rechaza una intervención militar en Cuba y llama a resolver la crisis mediante el diálogo",
+            "extracto": "México mantendrá la asistencia humanitaria a Cuba y respaldó el fin del embargo, conforme a una resolución de la ONU"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Desperdician hogares 731 toneladas de alimentos todos los días: estudio",
       "fuente": "La Jornada",
       "fecha": "2026-12-27T10:55:32.000Z",
@@ -290,7 +610,697 @@
             "fuente": "El Sol de México",
             "url": "https://oem.com.mx/elsoldemexico/mexico/en-2027-cada-voto-costara-mas-de-100-pesos-33703915",
             "titulo": "En 2027 cada voto costará más de 100 pesos",
-            "extracto": "El próximo año 102 millones de personas podrán votar, la cifra más grande en la istoria democrática de México"
+            "extracto": "El próximo año, 102 millones de personas podrán votar, la cifra más grande en la historia democrática de México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tiara Roxanne: ‘The border between Mexico and the US has become a lab for control technology’",
+      "fuente": "El País México",
+      "fecha": "2026-12-27T04:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "The American artist and scholar analyzes how artificial intelligence and digital technologies participate in territorial extraction, environmental devastation, and the displacement of Indigenous communities, and raises concerns about border control",
+      "url": "https://english.elpais.com/usa/2026-12-27/tiara-roxanne-the-border-between-mexico-and-the-us-has-become-a-lab-for-control-technology.html",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://images.english.elpais.com/resizer/v2/6JKKOCNIVNFGRAWLWJIYHLSBGE.jpg?auth=8a2d31dceaf8051e23c4c31a7849165586ecd56013103cd608091b5a36839ac5",
+        "alt": "Planeta",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://english.elpais.com/usa/2026-12-27/tiara-roxanne-the-border-between-mexico-and-the-us-has-become-a-lab-for-control-technology.html",
+            "titulo": "Tiara Roxanne: ‘The border between Mexico and the US has become a lab for control technology’",
+            "extracto": "The American artist and scholar analyzes how artificial intelligence and digital technologies participate in territorial extraction, environmental devastation, and the displacement of Indigenous communities, and raises concerns about border control"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El momento en el que Cuba y Estados Unidos se hicieron rivales: la historia del bloqueo y su relación",
+      "fuente": "Expansión",
+      "fecha": "2026-12-27T22:07:54.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Tras más de 65 años de tensiones políticas y comerciales, el conflicto entre las dos naciones podría escalar a un nuevo nivel en caso de concretarse la intervención militar.",
+      "url": "https://expansion.mx/mundo/2026/12/27/cuba-y-estados-unidos-historia-del-bloqueo-y-su-relacion",
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261227-estados-unidos-moviliza-m%C3%A1s-de-20-aeronaves-cerca-de-cuba-y-aumenta-la-tensi%C3%B3n-en-el-caribe"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/d2e203f4-01a3-11f2-ac47-c96e65c7c051/w:1024/p:16x9/274bb77c8d12c7766365a0841f35fd357bcc903b.jpg",
+        "alt": "Imagen de la nota: Estados Unidos moviliza más de 20 aeronaves cerca de Cuba y aumenta la tensión en el Caribe",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/mundo/2026/12/27/cuba-y-estados-unidos-historia-del-bloqueo-y-su-relacion",
+            "titulo": "El momento en el que Cuba y Estados Unidos se hicieron rivales: la historia del bloqueo y su relación",
+            "extracto": "Tras más de 65 años de tensiones políticas y comerciales, el conflicto entre las dos naciones podría escalar a un nuevo nivel en caso de concretarse la intervención militar."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261227-estados-unidos-moviliza-m%C3%A1s-de-20-aeronaves-cerca-de-cuba-y-aumenta-la-tensi%C3%B3n-en-el-caribe",
+            "titulo": "Estados Unidos moviliza más de 20 aeronaves cerca de Cuba y aumenta la tensión en el Caribe",
+            "extracto": "Al menos 22 aviones cisterna fueron desplegados por el Ejército de Estados Unidos en bases de Florida, el estado más cercano a Cuba, el sábado 26 de diciembre, según un informe de la agencia AFP. Este movimiento tiene lugar en medio de la creciente presión estadounidense sobre…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Irán asegura que continuará sus actividades nucleares \"con más fuerza que antes\" tras la guerra",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-27T21:51:18.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El director de la Organización de la Energía Atómica de Irán, Mohammad Eslami, afirmó el domingo a los medios estatales que su país continuará con su...",
+      "url": "https://www.excelsior.com.mx/internacional/iran-asegura-que-continuara-actividades-nucleares-con-mas-fuerza-que-antes-tras-guerra",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2021/09/08/692073d0d5caa.jpeg",
+        "alt": "Imagen de la nota: Irán asegura que continuará sus actividades nucleares \"con más fuerza que antes\" tras la guerra",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/iran-asegura-que-continuara-actividades-nucleares-con-mas-fuerza-que-antes-tras-guerra",
+            "titulo": "Irán asegura que continuará sus actividades nucleares \"con más fuerza que antes\" tras la guerra",
+            "extracto": "El director de la Organización de la Energía Atómica de Irán, Mohammad Eslami, afirmó el domingo a los medios estatales que su país continuará con su..."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Muere niño tras caerle un portón en Montemorelos, Nuevo León",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-27T21:37:40.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un menor falleció en una quinta de Los Lirios, Montemorelos, al desprenderse el riel de un portón. Paramédicos de la Cruz Roja acudieron al lugar",
+      "url": "https://www.excelsior.com.mx/nacional/muere-nino-tras-caerle-porton-montemorelos-nuevo-leon",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/27/6b31844adce6d.webp",
+        "alt": "Imagen de la nota: Muere niño tras caerle un portón en Montemorelos, Nuevo León",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/muere-nino-tras-caerle-porton-montemorelos-nuevo-leon",
+            "titulo": "Muere niño tras caerle un portón en Montemorelos, Nuevo León",
+            "extracto": "Un menor falleció en una quinta de Los Lirios, Montemorelos, al desprenderse el riel de un portón. Paramédicos de la Cruz Roja acudieron al lugar"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Activan alertas amarilla y naranja por bajas temperaturas en CDMX",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-27T21:29:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las mínimas podrían alcanzar un grado",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/activan-alertas-amarilla-y-naranja-por-bajas-temperaturas-cdmx",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/27/6b3183016018a.jpeg",
+        "alt": "Imagen de la nota: Activan alertas amarilla y naranja por bajas temperaturas en CDMX",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/activan-alertas-amarilla-y-naranja-por-bajas-temperaturas-cdmx",
+            "titulo": "Activan alertas amarilla y naranja por bajas temperaturas en CDMX",
+            "extracto": "Las mínimas podrían alcanzar un grado"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Condena de Roberto ‘N’: ¿Por qué EU incluyó exgobernador de Nayarit ligado al CJNG en su lista negra?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-27T20:49:42.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Tesoro de EU acusó a Roberto 'N' de recibir sobornos del CJNG y favorecer sus operaciones. Su familia también fue incluida en las sanciones.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/27/condena-de-roberto-n-por-que-eu-incluyo-exgobernador-de-nayarit-ligado-al-cjng-en-su-lista-negra",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/mDOj-f6X2_SDbXCGAtAMhbV37fY=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/6TKOKRV6UBCV5JFYCHABIN6T2Q.jpeg",
+        "alt": "Imagen de la nota: Condena de Roberto ‘N’: ¿Por qué EU incluyó exgobernador de Nayarit ligado al CJNG en su lista negra?",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/27/condena-de-roberto-n-por-que-eu-incluyo-exgobernador-de-nayarit-ligado-al-cjng-en-su-lista-negra",
+            "titulo": "Condena de Roberto ‘N’: ¿Por qué EU incluyó exgobernador de Nayarit ligado al CJNG en su lista negra?",
+            "extracto": "El Tesoro de EU acusó a Roberto 'N' de recibir sobornos del CJNG y favorecer sus operaciones. Su familia también fue incluida en las sanciones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Al menos 21 muertos en Camerún en estampida previa a un concierto",
+      "fuente": "DW Español",
+      "fecha": "2026-12-27T19:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La tragedia ocurrió durante el acceso al estadio militar de Ngoa-Ekelle. Entre las víctimas hay numerosos jóvenes y varias familias acudieron a la morgue para identificar a sus hijos.",
+      "url": "https://www.dw.com/es/al-menos-21-muertos-en-camer%C3%BAn-en-estampida-previa-a-un-concierto/a-80301962",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80300905_6.jpg",
+        "alt": "Personas buscan pertencias de sus familiares en las calles.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/al-menos-21-muertos-en-camer%C3%BAn-en-estampida-previa-a-un-concierto/a-80301962",
+            "titulo": "Al menos 21 muertos en Camerún en estampida previa a un concierto",
+            "extracto": "La tragedia ocurrió durante el acceso al estadio militar de Ngoa-Ekelle. Entre las víctimas hay numerosos jóvenes y varias familias acudieron a la morgue para identificar a sus hijos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tercer sábado de violentas manifestaciones en Israel contra el Gobierno de Eisenkot",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-27T19:06:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los disturbios del sábado 26 de diciembre dejaron al menos 37 agentes heridos y más de un centenar de detenidos, según las autoridades israelíes. La concentración, celebrada en Tel Aviv por tercer sábado consecutivo, estuvo acompañada por consignas racistas y episodios de…",
+      "url": "https://www.france24.com/es/video/20261227-tercer-s%C3%A1bado-de-violentas-manifestaciones-en-israel-contra-el-gobierno-de-eisenkot",
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/oriente-medio/20261227-israel-la-manifestaci%C3%B3n-contra-el-gobierno-en-tel-aviv-degenera-en-violentos-enfrentamientos"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/21ba2264-0225-11f2-bf88-b345180e84f4/w:1024/p:16x9/ES-20261227-113603-113751-CS.jpg",
+        "alt": "Imagen de la nota: Tercer sábado de violentas manifestaciones en Israel contra el Gobierno de Eisenkot",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261227-tercer-s%C3%A1bado-de-violentas-manifestaciones-en-israel-contra-el-gobierno-de-eisenkot",
+            "titulo": "Tercer sábado de violentas manifestaciones en Israel contra el Gobierno de Eisenkot",
+            "extracto": "Los disturbios del sábado 26 de diciembre dejaron al menos 37 agentes heridos y más de un centenar de detenidos, según las autoridades israelíes. La concentración, celebrada en Tel Aviv por tercer sábado consecutivo, estuvo acompañada por consignas racistas y episodios de…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261227-israel-la-manifestaci%C3%B3n-contra-el-gobierno-en-tel-aviv-degenera-en-violentos-enfrentamientos",
+            "titulo": "Israel: la manifestación contra el Gobierno en Tel Aviv degenera en violentos enfrentamientos",
+            "extracto": "Miles de personas se manifestaron para protestar contra el nuevo Gobierno la tarde del sábado 26 de diciembre. Tel Aviv fue escenario de violentos enfrentamientos entre las fuerzas del orden y los manifestantes: 31 policías resultaron heridos y unas 100 personas fueron…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Informe desde Tokio: Japón aprueba presupuesto récord para defensa",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-27T19:03:35.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Japón aprobó un presupuesto récord para el próximo año fiscal con un importante aumento en materia de defensa, en medio de un contexto de tensiones con China y Corea del Norte. La primera ministra, Sanae Takaichi, fijó la cifra en 82.200 millones de dólares que se priorizarán…",
+      "url": "https://www.france24.com/es/video/20261227-informe-desde-tokio-jap%C3%B3n-aprueba-presupuesto-r%C3%A9cord-para-defensa",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/c6ca169e-0223-11f2-8f64-216aed18483f/w:1024/p:16x9/ES-20261227-091237-091439-CS.jpg",
+        "alt": "Imagen de la nota: Informe desde Tokio: Japón aprueba presupuesto récord para defensa",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261227-informe-desde-tokio-jap%C3%B3n-aprueba-presupuesto-r%C3%A9cord-para-defensa",
+            "titulo": "Informe desde Tokio: Japón aprueba presupuesto récord para defensa",
+            "extracto": "Japón aprobó un presupuesto récord para el próximo año fiscal con un importante aumento en materia de defensa, en medio de un contexto de tensiones con China y Corea del Norte. La primera ministra, Sanae Takaichi, fijó la cifra en 82.200 millones de dólares que se priorizarán…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Muere mujer tras caer del tercer piso de Plaza Forum Buenavista en CDMX",
+      "fuente": "El Economista",
+      "fecha": "2026-12-27T18:44:36.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La Secretaría de Seguridad Ciudadana confirmó que la víctima tenía 51 años; en 2024 se reportaron dos fallecimientos similares en el centro comercial en menos de 24 horas.",
+      "url": "https://www.eleconomista.com.mx/politica/muere-mujer-caer-tercer-piso-plaza-forum-buenavista-cdmx-20261227-850831.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/27/6b315c0d49cdb.jpeg",
+        "alt": "Imagen de la nota: Muere mujer tras caer del tercer piso de Plaza Forum Buenavista en CDMX",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/politica/muere-mujer-caer-tercer-piso-plaza-forum-buenavista-cdmx-20261227-850831.html",
+            "titulo": "Muere mujer tras caer del tercer piso de Plaza Forum Buenavista en CDMX",
+            "extracto": "La Secretaría de Seguridad Ciudadana confirmó que la víctima tenía 51 años; en 2024 se reportaron dos fallecimientos similares en el centro comercial en menos de 24 horas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Desaté una oleada de furia en internet por el simple hecho de admitir que disfruto aplaudiendo cuando aterriza el avión\"",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-27T17:17:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "¿Por qué unos pocos segundos de aplausos cuando aterriza un avión pueden provocar reacciones sorprendentemente fuertes? ¿Qué dicen los psicólogos?",
+      "url": "https://www.bbc.com/mundo/articles/cw8dv1yqq029o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1f7d/live/aafc0280-e831-11f1-917e-35f1674fb52c.jpg",
+        "alt": "Imagen de la nota: \"Desaté una oleada de furia en internet por el simple hecho de admitir que disfruto aplaudiendo cuando aterriza el avión\"",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cw8dv1yqq029o",
+            "titulo": "\"Desaté una oleada de furia en internet por el simple hecho de admitir que disfruto aplaudiendo cuando aterriza el avión\"",
+            "extracto": "¿Por qué unos pocos segundos de aplausos cuando aterriza un avión pueden provocar reacciones sorprendentemente fuertes? ¿Qué dicen los psicólogos?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Vodafone data breach exposes banking details of some UK customers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-27T16:40:59.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers",
+            "titulo": "Vodafone data breach exposes banking details of some UK customers",
+            "extracto": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "AfD no está solo: ¿cuáles son los partidos de ultraderecha en Europa?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-27T16:32:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los partidos situados más a la derecha en el espectro político están en auge en el Viejo Continente, y algunos incluso ya son gobierno. ¿A qué se debe su éxito y en qué se diferencian entre ellos?",
+      "url": "https://www.dw.com/es/afd-no-est%C3%A1-solo-%C2%BFcu%C3%A1les-son-los-partidos-de-ultraderecha-en-europa/a-80300891",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/afd-no-est%C3%A1-solo-%C2%BFcu%C3%A1les-son-los-partidos-de-ultraderecha-en-europa/a-80300891",
+            "titulo": "AfD no está solo: ¿cuáles son los partidos de ultraderecha en Europa?",
+            "extracto": "Los partidos situados más a la derecha en el espectro político están en auge en el Viejo Continente, y algunos incluso ya son gobierno. ¿A qué se debe su éxito y en qué se diferencian entre ellos?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "DW verifica: una selección de los bulos virales de 2026",
+      "fuente": "DW Español",
+      "fecha": "2026-12-27T15:48:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Desde injerencia electoral y contenidos falsos generados con IA hasta propaganda de guerra y mitos sobre las olas de calor, el equipo de DW verifica desmintió más de 100 falsedades virales en 2026.",
+      "url": "https://www.dw.com/es/dw-verifica-una-selecci%C3%B3n-de-los-bulos-virales-de-2026/a-80289942",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80280325_6.jpg",
+        "alt": "Un 'collage' de los bulos desmentidos por DW en 2026.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/dw-verifica-una-selecci%C3%B3n-de-los-bulos-virales-de-2026/a-80289942",
+            "titulo": "DW verifica: una selección de los bulos virales de 2026",
+            "extracto": "Desde injerencia electoral y contenidos falsos generados con IA hasta propaganda de guerra y mitos sobre las olas de calor, el equipo de DW verifica desmintió más de 100 falsedades virales en 2026."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rogers warns of data breach impacting internet and TV customers",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-27T15:37:46.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers",
+            "titulo": "Rogers warns of data breach impacting internet and TV customers",
+            "extracto": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Presidente colombiano ordena bombardear una vía presuntamente construída por disidencias de las FARC",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-27T15:32:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Abelardo De la Espriella, presidente de Colombia, anunció el inicio del bombardeo de una carretera presuntamente ilegal y que pertenecería a disidencias de las FARC. El tramo de casi 14 kilómetros se encuentra entre el norte del Cauca y el Valle del Cauca, suroeste del país.",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261227-presidente-colombiano-ordena-bombardear-una-v%C3%ADa-presuntamente-constru%C3%ADda-por-disidencias-de-las-farc",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/4e9716a4-f873-11f1-86ed-e7639e026c33/w:1024/p:16x9/AP26338711310301.jpg",
+        "alt": "Imagen de la nota: Presidente colombiano ordena bombardear una vía presuntamente construída por disidencias de las FARC",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261227-presidente-colombiano-ordena-bombardear-una-v%C3%ADa-presuntamente-constru%C3%ADda-por-disidencias-de-las-farc",
+            "titulo": "Presidente colombiano ordena bombardear una vía presuntamente construída por disidencias de las FARC",
+            "extracto": "Abelardo De la Espriella, presidente de Colombia, anunció el inicio del bombardeo de una carretera presuntamente ilegal y que pertenecería a disidencias de las FARC. El tramo de casi 14 kilómetros se encuentra entre el norte del Cauca y el Valle del Cauca, suroeste del país."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Fiscal de Bangladés advierte que ex primera ministra Hasina será detenida si regresa",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-27T15:03:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La depuesta primera ministra de Bangladés, Sheikh Hasina, se expone a ser \"arrestada inmediatamente\" si regresa de su exilio en India, advirtió el fiscal jefe del país del sur de Asia.",
+      "url": "https://www.rfi.fr/es/asia-pacifico/20261227-fiscal-de-banglad%C3%A9s-advierte-que-ex-primera-ministra-hasina-ser%C3%A1-detenida-si-regresa",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/9835574a-0074-11f2-acfb-dda51d11c6f2/w:1024/p:16x9/hasina-1.jpg",
+        "alt": "Imagen de la nota: Fiscal de Bangladés advierte que ex primera ministra Hasina será detenida si regresa",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/asia-pacifico/20261227-fiscal-de-banglad%C3%A9s-advierte-que-ex-primera-ministra-hasina-ser%C3%A1-detenida-si-regresa",
+            "titulo": "Fiscal de Bangladés advierte que ex primera ministra Hasina será detenida si regresa",
+            "extracto": "La depuesta primera ministra de Bangladés, Sheikh Hasina, se expone a ser \"arrestada inmediatamente\" si regresa de su exilio en India, advirtió el fiscal jefe del país del sur de Asia."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tras décadas de restricciones Irán anuncia la tramitación de carnés de conducir motos a mujeres",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-27T14:43:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Este domingo la Policía iraní informó sobre el inicio de la tramitación de carnés de conducir motocicletas para mujeres en 26 de las 31 provincias del país, tras décadas de restricciones.",
+      "url": "https://www.rfi.fr/es/oriente-medio/20261227-tras-d%C3%A9cadas-de-restricciones-ir%C3%A1n-anuncia-la-tramitaci%C3%B3n-de-carn%C3%A9s-de-conducir-motos-a-mujeres",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/027f041a-f21b-11f1-8ebf-39135063a4e7/w:1024/p:16x9/AP26341187187005.jpg",
+        "alt": "Imagen de la nota: Tras décadas de restricciones Irán anuncia la tramitación de carnés de conducir motos a mujeres",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261227-tras-d%C3%A9cadas-de-restricciones-ir%C3%A1n-anuncia-la-tramitaci%C3%B3n-de-carn%C3%A9s-de-conducir-motos-a-mujeres",
+            "titulo": "Tras décadas de restricciones Irán anuncia la tramitación de carnés de conducir motos a mujeres",
+            "extracto": "Este domingo la Policía iraní informó sobre el inicio de la tramitación de carnés de conducir motocicletas para mujeres en 26 de las 31 provincias del país, tras décadas de restricciones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ucrania confirma uso de misil FP-7 en ataque a fábrica rusa",
+      "fuente": "DW Español",
+      "fecha": "2026-12-27T14:37:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Se trata del primer uso del misil balístico ucraniano contra un objetivo en territorio ruso. \"Esta era la meta fijada para 2026: lograr la aplicación práctica de la balística ucraniana”, dijo Zelenski.",
+      "url": "https://www.dw.com/es/ucrania-confirma-uso-de-misil-fp-7-en-ataque-a-f%C3%A1brica-rusa/a-80301086",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80279921_6.jpg",
+        "alt": "Misil balístico FP-7.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ucrania-confirma-uso-de-misil-fp-7-en-ataque-a-f%C3%A1brica-rusa/a-80301086",
+            "titulo": "Ucrania confirma uso de misil FP-7 en ataque a fábrica rusa",
+            "extracto": "Se trata del primer uso del misil balístico ucraniano contra un objetivo en territorio ruso. \"Esta era la meta fijada para 2026: lograr la aplicación práctica de la balística ucraniana”, dijo Zelenski."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ola de calor asociada al Niño deja 13 muertos en dos regiones en Bolivia mientras que en La Paz las lluvias causan la muerte de 9 personas",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-27T14:12:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Varios países sudamericanos están sufriendo las consecuencias mortales de fenómenos meteorológicos vinculados a El Niño, entre ellos Bolivia.",
+      "url": "https://www.bbc.com/mundo/articles/cq3dd58lex2go",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9ae5/live/4cca36d0-01f6-11f2-aefa-21b6bf996b48.jpg",
+        "alt": "Imagen de la nota: Ola de calor asociada al Niño deja 13 muertos en dos regiones en Bolivia mientras que en La Paz las lluvias causan la muerte de 9 personas",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cq3dd58lex2go",
+            "titulo": "Ola de calor asociada al Niño deja 13 muertos en dos regiones en Bolivia mientras que en La Paz las lluvias causan la muerte de 9 personas",
+            "extracto": "Varios países sudamericanos están sufriendo las consecuencias mortales de fenómenos meteorológicos vinculados a El Niño, entre ellos Bolivia."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Día de los Santos Inocentes 2026: ¿cómo detectar noticias falsas y engaños creados con inteligencia artificial?",
+      "fuente": "El Economista",
+      "fecha": "2026-12-27T14:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La inteligencia artificial permite crear imágenes, videos y audios cada vez más realistas, lo que dificulta distinguir entre una broma y un acontecimiento verdadero.",
+      "url": "https://www.eleconomista.com.mx/arteseideas/dia-santos-inocentes-2026-detectar-noticias-falsas-enganos-creados-inteligencia-artificial-20261227-850681.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/02/24/699e20b758e65.jpeg",
+        "alt": "Imagen de la nota: Día de los Santos Inocentes 2026: ¿cómo detectar noticias falsas y engaños creados con inteligencia artificial?",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/arteseideas/dia-santos-inocentes-2026-detectar-noticias-falsas-enganos-creados-inteligencia-artificial-20261227-850681.html",
+            "titulo": "Día de los Santos Inocentes 2026: ¿cómo detectar noticias falsas y engaños creados con inteligencia artificial?",
+            "extracto": "La inteligencia artificial permite crear imágenes, videos y audios cada vez más realistas, lo que dificulta distinguir entre una broma y un acontecimiento verdadero."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-27T13:29:24.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://epoch.ai/data-insights/nvidia-euv-capacity-share Comments URL: https://news.ycombinator.com/item?id=51073598 Points: 305 # Comments: 219",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+            "titulo": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+            "extracto": "Article URL: https://epoch.ai/data-insights/nvidia-euv-capacity-share Comments URL: https://news.ycombinator.com/item?id=51073598 Points: 305 # Comments: 219"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Mi padre me robó mi buen nombre y me dejó sólo la fama vacía de ser su hijo\": la verdadera historia de Christopher Robin, el niño que inspiró los libros de Winnie the Pooh",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-27T13:01:29.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El primer libro de Winnie the Pooh de A.A. Milne se publicó hace un siglo y, desde entonces, generaciones de niños lo aman. Pero su inspiración, el propio hijo del autor, le dijo a la BBC que \"huía cuando la gente abordaba el tema\".",
+      "url": "https://www.bbc.com/mundo/articles/cm4gn21kpyd9o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/dfe0/live/7c316940-00aa-11f2-bcf6-c5edd08de8a1.jpg",
+        "alt": "Imagen de la nota: \"Mi padre me robó mi buen nombre y me dejó sólo la fama vacía de ser su hijo\": la verdadera historia de Christopher Robin, el niño que inspiró los libros de Winnie the Pooh",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm4gn21kpyd9o",
+            "titulo": "\"Mi padre me robó mi buen nombre y me dejó sólo la fama vacía de ser su hijo\": la verdadera historia de Christopher Robin, el niño que inspiró los libros de Winnie the Pooh",
+            "extracto": "El primer libro de Winnie the Pooh de A.A. Milne se publicó hace un siglo y, desde entonces, generaciones de niños lo aman. Pero su inspiración, el propio hijo del autor, le dijo a la BBC que \"huía cuando la gente abordaba el tema\"."
           }
         ]
       }
@@ -402,7 +1412,12 @@
       "categoria": "mexico-mundo",
       "resumen": "Este sábado se desplegaron aviones en la base aérea de MacDill, en Florida, cerca de Cuba, país al que Donald Trump amenaza con una operación militar. La semana pasada, el presidente Donald Trump declaró en una entrevista que “algo muy espectacular” iba a ocurrir en Cuba en los…",
       "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261227-el-ej%C3%A9rcito-estadounidense-moviliza-aviones-militares-cerca-de-cuba",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261227-ee-uu-despliega-una-veintena-de-aviones-cisterna-en-florida-en-medio-de-la-tensi%C3%B3n-con-cuba"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.rfi.fr/media/display/3addedee-016b-11f2-9319-dda51d11c6f2/w:1024/p:16x9/AFP-20260413-A7KZ79E-v3-HighRes-TopshotUsIsraelIranWar.jpg",
@@ -410,7 +1425,6 @@
         "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -421,6 +1435,11 @@
             "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261227-el-ej%C3%A9rcito-estadounidense-moviliza-aviones-militares-cerca-de-cuba",
             "titulo": "El Ejército estadounidense envía a Florida aviones cisterna en plena tensión con Cuba",
             "extracto": "Este sábado se desplegaron aviones en la base aérea de MacDill, en Florida, cerca de Cuba, país al que Donald Trump amenaza con una operación militar. La semana pasada, el presidente Donald Trump declaró en una entrevista que “algo muy espectacular” iba a ocurrir en Cuba en los…"
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261227-ee-uu-despliega-una-veintena-de-aviones-cisterna-en-florida-en-medio-de-la-tensi%C3%B3n-con-cuba",
+            "titulo": "\"Tenemos la oportunidad de liberar a Cuba\": Trump a 'Fox' en plena tensión con La Habana"
           }
         ]
       }
@@ -522,7 +1541,12 @@
       "categoria": "mexico-mundo",
       "resumen": "El ejército israelí llevó a cabo este domingo al menos un ataque en el este del Líbano, tras haber ordenado a los habitantes de una zona de la localidad de Nabi Chit, cerca de la frontera con Siria, que evacuaran sus viviendas. Se trata de las primeras operaciones israelíes de…",
       "url": "https://www.rfi.fr/es/oriente-medio/20261227-l%C3%ADbano-israel-reanuda-sus-ataques-tras-haber-matado-al-jefe-militar-de-hezbol%C3%A1",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/ck2003991qd9o"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.rfi.fr/media/display/c55dc08a-01ce-11f2-88be-93f4f5b28d02/w:1024/p:16x9/2026-12-27T081445Z-1685647885-RC26GPA06VK2-RTRMADP-3-LEBANON-ISRAEL.jpg",
@@ -530,7 +1554,6 @@
         "credito": "RFI Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -541,6 +1564,12 @@
             "url": "https://www.rfi.fr/es/oriente-medio/20261227-l%C3%ADbano-israel-reanuda-sus-ataques-tras-haber-matado-al-jefe-militar-de-hezbol%C3%A1",
             "titulo": "Líbano: Israel reanuda sus ataques tras haber matado al jefe militar de Hezbolá",
             "extracto": "El ejército israelí llevó a cabo este domingo al menos un ataque en el este del Líbano, tras haber ordenado a los habitantes de una zona de la localidad de Nabi Chit, cerca de la frontera con Siria, que evacuaran sus viviendas. Se trata de las primeras operaciones israelíes de…"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/ck2003991qd9o",
+            "titulo": "Israel mata al jefe militar de Hezbolá en un ataque aéreo cerca de Beirut",
+            "extracto": "Desde que iniciaron los ataques al Líbano por parte de Israel han muerto más de 4.000 personas entre civiles y militantes del grupo radical islamista."
           }
         ]
       }
@@ -631,6 +1660,31 @@
             "url": "https://www.dw.com/es/fiscal%C3%ADa-polaca-confirma-ca%C3%ADda-de-dron-ruso-en-el-sureste-del-pa%C3%ADs/a-80300425",
             "titulo": "Fiscalía polaca confirma caída de dron ruso en el sureste del país",
             "extracto": "La aeronave violó el espacio aéreo de Polonia, y por tanto de la OTAN, durante dos minutos y medio. “Sentimos cierta sensación de inseguridad y amenaza”, dijo alcaldesa."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-27T09:16:39.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.nippon.com/en/articles/-/58275 Comments URL: https://news.ycombinator.com/item?id=51072023 Points: 468 # Comments: 238",
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "tambien_en": [],
+      "relevancia": 4,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.nippon.com/en/articles/-/58275",
+            "titulo": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+            "extracto": "Article URL: https://www.nippon.com/en/articles/-/58275 Comments URL: https://news.ycombinator.com/item?id=51072023 Points: 468 # Comments: 238"
           }
         ]
       }
