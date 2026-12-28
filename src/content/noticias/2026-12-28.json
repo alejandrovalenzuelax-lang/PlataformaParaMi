@@ -1,6 +1,534 @@
 {
   "noticias": [
     {
+      "titulo": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-28T19:59:35.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks",
+      "tambien_en": [],
+      "relevancia": 25,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks",
+            "titulo": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+            "extracto": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Aumentan 144 por ciento los casos de influenza en México",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-28T21:19:28.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De acuerdo con el último reporte de la Secretaría de Salud -correspondiente a la semana epidemiológica 49- se confirmaron 2 mil 322 contagios",
+      "url": "https://www.excelsior.com.mx/nacional/aumentan-casos-influenza-estados-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/09/6b19f74f46df5.jpeg",
+        "alt": "Imagen de la nota: Aumentan 144 por ciento los casos de influenza en México",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/aumentan-casos-influenza-estados-mexico",
+            "titulo": "Aumentan 144 por ciento los casos de influenza en México",
+            "extracto": "De acuerdo con el último reporte de la Secretaría de Salud -correspondiente a la semana epidemiológica 49- se confirmaron 2 mil 322 contagios"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México evalúa denuncia en EU por agresión sexual contra dos mexicanas: ‘Se está viendo la posibilidad’",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-28T21:06:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sheinbaum indicó que las acciones legales dependerán también de la voluntad de las afectadas quienes acusaron una posible agresión sexual.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/mexico-evalua-denuncia-en-eu-por-agresion-sexual-contra-dos-mexicanas-se-esta-viendo-la-posibilidad",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/31_ZRVP-_m6gvgVtB3H10y1yH40=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/3PA7RNM7MZBURGHPTUQNHW5J3Q.jpg",
+        "alt": "El Consulado General de México en Atlanta expresó su “profunda preocupación por las denuncias de agresión sexual contra dos mexicanas.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/mexico-evalua-denuncia-en-eu-por-agresion-sexual-contra-dos-mexicanas-se-esta-viendo-la-posibilidad",
+            "titulo": "México evalúa denuncia en EU por agresión sexual contra dos mexicanas: ‘Se está viendo la posibilidad’",
+            "extracto": "Sheinbaum indicó que las acciones legales dependerán también de la voluntad de las afectadas quienes acusaron una posible agresión sexual."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México suspende vuelos a Cuba tras ataque de Trump: ¿Qué aerolíneas cancelaron viajes y hasta cuándo?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-28T18:52:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Aeroméxico y Viva Aerobus cancelaron una serie de vuelos a Cuba tras el ataque del gobierno de Donald Trump a Cuba durante esta madrugada.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/mexico-suspende-vuelos-a-cuba-tras-ataque-de-trump-que-aerolineas-cancelaron-viajes-y-hasta-cuando",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/9nLq9aYFm4l4xXqpIUb7PwyQ8DQ=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/CAAZ4H2O7BDXJGBE54NFBWMLHU.webp",
+        "alt": "Un avión despega del Aeropuerto Internacional José Martí en La Habana, Cuba.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/mexico-suspende-vuelos-a-cuba-tras-ataque-de-trump-que-aerolineas-cancelaron-viajes-y-hasta-cuando",
+            "titulo": "México suspende vuelos a Cuba tras ataque de Trump: ¿Qué aerolíneas cancelaron viajes y hasta cuándo?",
+            "extracto": "Aeroméxico y Viva Aerobus cancelaron una serie de vuelos a Cuba tras el ataque del gobierno de Donald Trump a Cuba durante esta madrugada."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Desde el PAN hasta MC y legisladores; políticos se pronuncian sobre ataque de EU a Cuba",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-28T18:09:08.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Dirigentes de partidos políticos en México y funcionarios del gobierno manifiestan sus posturas en redes sociales tras la incursión militar estadounidense en el puerto de La Habana",
+      "url": "https://www.eluniversal.com.mx/nacion/desde-el-pan-hasta-mc-y-legisladores-politicos-se-pronuncian-sobre-ataque-de-eu-a-cuba",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/GWTADCIISJEMXBVG5XC2FBESGE.png?auth=0d8946f90155fed63b3984e80b2c3b6a60e9c310b2d0bd5e81f276045fc75677&smart=true&width=500",
+        "alt": "Dirigentes de partidos políticos en México y funcionarios del gobierno manifiestan sus posturas en redes sociales tras la incursión militar estadounidense en el puerto de La Habana Foto: Imagen…",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/desde-el-pan-hasta-mc-y-legisladores-politicos-se-pronuncian-sobre-ataque-de-eu-a-cuba",
+            "titulo": "Desde el PAN hasta MC y legisladores; políticos se pronuncian sobre ataque de EU a Cuba",
+            "extracto": "Dirigentes de partidos políticos en México y funcionarios del gobierno manifiestan sus posturas en redes sociales tras la incursión militar estadounidense en el puerto de La Habana"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Chevrolet Spark EUV: autonomía, carga y tecnología | Adrián Enciso, GM de México",
+      "fuente": "El Economista",
+      "fecha": "2026-12-28T17:36:37.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Conversamos con Adrián Enciso, director de Vehículos Eléctricos de GM de México, sobre la estrategia de electromovilidad de la compañía, la evolución de su portafolio eléctrico y la llegada del Chevrolet Spark EUV, una SUV del segmento B enfocada en diseño, autonomía,…",
+      "url": "https://www.eleconomista.com.mx/empresas/chevrolet-spark-euv-autonomia-carga-tecnologia-adrian-enciso-gm-mexico-20261228-850926.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/28/6b327fc0776a2.png",
+        "alt": "Imagen de la nota: Chevrolet Spark EUV: autonomía, carga y tecnología | Adrián Enciso, GM de México",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/empresas/chevrolet-spark-euv-autonomia-carga-tecnologia-adrian-enciso-gm-mexico-20261228-850926.html",
+            "titulo": "Chevrolet Spark EUV: autonomía, carga y tecnología | Adrián Enciso, GM de México",
+            "extracto": "Conversamos con Adrián Enciso, director de Vehículos Eléctricos de GM de México, sobre la estrategia de electromovilidad de la compañía, la evolución de su portafolio eléctrico y la llegada del Chevrolet Spark EUV, una SUV del segmento B enfocada en diseño, autonomía,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ataque de EE. UU. contra Cuba: Rusia y China condenan la ofensiva y dividen posturas en América Latina y Europa",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-28T16:55:33.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Luego del ataque en La Habana llevado a cabo por la Fuerzas Armadas de Estados Unidos, los países del mundo reaccionaron al actuar del Gobierno de Donald Trump. Rusia y China rechazaron lo ocurrido y pidieron que respete la soberanía cubana. En Europa, Francia, Alemania y Reino…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261228-ataque-de-ee-uu-contra-cuba-rusia-y-china-condenan-la-ofensiva-y-dividen-posturas-en-am%C3%A9rica-latina-y-europa",
+      "tambien_en": [
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/sheinbaum-lamenta-ataque-militar-de-trump-contra-la-habana-demandamos-respeto-a-la-soberania-de-cuba"
+        },
+        {
+          "fuente": "El País México",
+          "url": "https://elpais.com/america/2026-12-28/america-latina-dividida-por-el-ataque-a-cuba-argentina-lo-defiende-brasil-y-mexico-lo-condenan.html"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/c65yyv12n15no"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/watch/cv988380jre2o"
+        },
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/berl%C3%ADn-pone-en-duda-la-legalidad-del-ataque-de-trump-contra-cuba/a-80309521"
+        },
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/ataques-de-ee-uu-contra-cuba-claves-para-entender-lo-ocurrido/a-80309659"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/2b000eaa-02cb-11f2-b9ae-93f4f5b28d02/w:1024/p:16x9/2026-12-28T134924Z-253916794-RC2XGPARB5BS-RTRMADP-3-CUBA-CRISIS-USA.jpg",
+        "alt": "Imagen de la nota: Ataque de EE. UU. contra Cuba: Rusia y China condenan la ofensiva y dividen posturas en América Latina y Europa",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261228-ataque-de-ee-uu-contra-cuba-rusia-y-china-condenan-la-ofensiva-y-dividen-posturas-en-am%C3%A9rica-latina-y-europa",
+            "titulo": "Ataque de EE. UU. contra Cuba: Rusia y China condenan la ofensiva y dividen posturas en América Latina y Europa",
+            "extracto": "Luego del ataque en La Habana llevado a cabo por la Fuerzas Armadas de Estados Unidos, los países del mundo reaccionaron al actuar del Gobierno de Donald Trump. Rusia y China rechazaron lo ocurrido y pidieron que respete la soberanía cubana. En Europa, Francia, Alemania y Reino…"
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/sheinbaum-lamenta-ataque-militar-de-trump-contra-la-habana-demandamos-respeto-a-la-soberania-de-cuba",
+            "titulo": "Sheinbaum lamenta ataque militar de Trump contra La Habana: ‘Demandamos respeto a la soberanía de Cuba’",
+            "extracto": "'México manifiesta su firme oposición al ataque militar de Estados Unidos contra Cuba', dijo Sheinbaum tras el ataque militar de Trump contra La Habana."
+          },
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/america/2026-12-28/america-latina-dividida-por-el-ataque-a-cuba-argentina-lo-defiende-brasil-y-mexico-lo-condenan.html",
+            "titulo": "América Latina, dividida por el ataque a Cuba: Argentina y Colombia lo defienden, Brasil y México lo condenan",
+            "extracto": "Milei retuitea un mensaje que apoya la acción militar como necesaria “para la protección del continente”. Lula lo considera “una flagrante violación del derecho internacional”"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c65yyv12n15no",
+            "titulo": "Qué dicen los expertos sobre la supuesta amenaza de los drones de Cuba a EE.UU. (y cuál es la capacidad militar de la isla)",
+            "extracto": "Estados Unidos asegura haber destruido un programa de armamento ofensivo cubano, pero los expertos cuestionan el alcance de la amenaza y destacan el deterioro de las Fuerzas Armadas de la isla."
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/berl%C3%ADn-pone-en-duda-la-legalidad-del-ataque-de-trump-contra-cuba/a-80309521",
+            "titulo": "Berlín pone en duda la legalidad del ataque de Trump contra Cuba",
+            "extracto": "El Gobierno alemán pide explicaciones a Washington y llama a evitar una escalada militar, mientras que representantes políticos y medios alemanes cuestionan los argumentos de Trump."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EU pide a sus connacionales tomar precauciones ante protestas en su embajada en México",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-28T16:53:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Grupos de personas han acudido a las inmediaciones de la Embajada de EU en la CDMX para protestar por los ataques militares contra Cuba",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/eu-pide-a-sus-connacionales-tomar-precauciones-ante-protestas-en-su-embajada-en-mexico-33755370",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/eu-pide-a-sus-connacionales-tomar-precauciones-ante-protestas-en-su-embajada-en-mexico-33755370",
+            "titulo": "EU pide a sus connacionales tomar precauciones ante protestas en su embajada en México",
+            "extracto": "Grupos de personas han acudido a las inmediaciones de la Embajada de EU en la CDMX para protestar por los ataques militares contra Cuba"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Trump anuncia que sumará nueva demanda contra Maduro por liberar presos para enviarlos a EU a través de México",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-28T16:16:36.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El depuesto presidente venezolano los envió a través de la frontera con México, “una frontera que Joe Biden dejó abierta”, afirma el mandatario estadounidense",
+      "url": "https://oem.com.mx/elsoldemexico/mundo/trump-anuncia-que-sumara-nueva-demanda-contra-maduro-por-liberar-presos-para-enviarlos-a-eu-33754681",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mundo/trump-anuncia-que-sumara-nueva-demanda-contra-maduro-por-liberar-presos-para-enviarlos-a-eu-33754681",
+            "titulo": "Trump anuncia que sumará nueva demanda contra Maduro por liberar presos para enviarlos a EU a través de México",
+            "extracto": "El depuesto presidente venezolano los envió a través de la frontera con México, “una frontera que Joe Biden dejó abierta”, afirma el mandatario estadounidense"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Se duplica el número de becarios en México; casi 20 millones reciben apoyo en 2026: SEP",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-28T16:06:30.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Con una bolsa superior a los 140 mil millones de pesos, los apoyos educativos duplicaron su cobertura respecto a 2024",
+      "url": "https://www.eluniversal.com.mx/nacion/se-duplica-el-numero-de-becarios-en-mexico-casi-20-millones-reciben-apoyo-en-2026-sep",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/4DILO4ADINBFXNY6M3L7NBC26U.jpeg?auth=d94a49e3c88d6de3d06f7869891ba4b115dd126a545f20fe0499271a4ad132a5&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta Claudia Sheinbaum Pardo y Mario Delgado Carrillo, secretario de Educación Pública en Palacio Nacional el 28 de diciembre de 2026. Foto: Gabriel Pano/EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/se-duplica-el-numero-de-becarios-en-mexico-casi-20-millones-reciben-apoyo-en-2026-sep",
+            "titulo": "Se duplica el número de becarios en México; casi 20 millones reciben apoyo en 2026: SEP",
+            "extracto": "Con una bolsa superior a los 140 mil millones de pesos, los apoyos educativos duplicaron su cobertura respecto a 2024"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Muere Sofía, la joven que estaba embarazada cuando explotó la pirotecnia en un auto en Ciudad de México",
+      "fuente": "El País México",
+      "fecha": "2026-12-28T16:00:47.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La adolescente, de 17 años, había sufrido quemaduras graves. Al llegar al hospital se le practicó una cesárea de emergencia y el bebé está estable",
+      "url": "https://elpais.com/mexico/2026-12-28/muere-sofia-la-joven-que-estaba-embarazada-cuando-exploto-la-pirotecnia-en-un-auto-en-ciudad-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/GS74VTVL6VHFBAABKTGMCNB3YA.jpg?auth=3bc8a7e7592f8b5e7bf39c3773cc068ee5520132712b976efe1923ccf6e734f2",
+        "alt": "MÉXICO - EXPLOSIÓN",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-28/muere-sofia-la-joven-que-estaba-embarazada-cuando-exploto-la-pirotecnia-en-un-auto-en-ciudad-de-mexico.html",
+            "titulo": "Muere Sofía, la joven que estaba embarazada cuando explotó la pirotecnia en un auto en Ciudad de México",
+            "extracto": "La adolescente, de 17 años, había sufrido quemaduras graves. Al llegar al hospital se le practicó una cesárea de emergencia y el bebé está estable"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Entre el miedo y el enojo: Cuba intenta seguir con su vida tras ataque de EU",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-28T14:33:47.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "“Hoy la gente ha seguido su vida, no hay de otra. Estamos preocupados, con miedo, empingado”, dijo un testigo a El Sol de México",
+      "url": "https://oem.com.mx/elsoldemexico/mundo/entre-el-miedo-y-el-enojo-cuba-intenta-seguir-con-su-vida-tras-ataque-de-eu-33752634",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mundo/entre-el-miedo-y-el-enojo-cuba-intenta-seguir-con-su-vida-tras-ataque-de-eu-33752634",
+            "titulo": "Entre el miedo y el enojo: Cuba intenta seguir con su vida tras ataque de EU",
+            "extracto": "“Hoy la gente ha seguido su vida, no hay de otra. Estamos preocupados, con miedo, empingado”, dijo un testigo a El Sol de México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum condena el ataque a Cuba y “levanta la voz para evitar cualquier nueva acción militar”",
+      "fuente": "El País México",
+      "fecha": "2026-12-28T14:19:50.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta de México, una de las voces más críticas con la escalada estadounidense, insta a las Naciones Unidas a actuar en favor de la paz y la seguridad internacionales",
+      "url": "https://elpais.com/mexico/2026-12-28/sheinbaum-condena-el-ataque-a-cuba-y-levanta-la-voz-para-evitar-cualquier-nueva-accion-militar.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/5KKBPUDFIRKUTBL5O5CK6HGF7I.jpg?auth=ef91194f0d85f7ccd6f858c270cd52f35c8170787413f15ee09bb845095fc0c6",
+        "alt": "Sheinbaum sobre el ataque a Cuba",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-28/sheinbaum-condena-el-ataque-a-cuba-y-levanta-la-voz-para-evitar-cualquier-nueva-accion-militar.html",
+            "titulo": "Sheinbaum condena el ataque a Cuba y “levanta la voz para evitar cualquier nueva acción militar”",
+            "extracto": "La presidenta de México, una de las voces más críticas con la escalada estadounidense, insta a las Naciones Unidas a actuar en favor de la paz y la seguridad internacionales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La mañanera de Sheinbaum, 28 de diciembre, minuto a minuto",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-28T13:35:33.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sigue la conferencia de la Presidenta de México",
+      "url": "https://www.eluniversal.com.mx/nacion/la-mananera-de-sheinbaum-28-de-diciembre-minuto-a-minuto",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/KURBBPN3H5AOFG7LTLY2MEK5ZI.jpg?auth=f69f283733d8d5cbee695b5ed076970dc6307b1df43a59c48963dd80258a706a&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta de Claudia Sheinbaum Pardo en Palacio Nacional el 23 de diciembre de 2026. Foto: Fernanda Rojas/EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/la-mananera-de-sheinbaum-28-de-diciembre-minuto-a-minuto",
+            "titulo": "La mañanera de Sheinbaum, 28 de diciembre, minuto a minuto",
+            "extracto": "Sigue la conferencia de la Presidenta de México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tras ataque, embajada de México en Cuba ofrece ayuda consular a connacionales",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-28T13:23:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Embajada de México en Cuba mantiene comunicación con los connacionales y ofrece asistencia consular tras el ataque militar estadounidense.",
+      "url": "https://www.excelsior.com.mx/internacional/embajada-pendiente-comunidad-mexicana-cuba",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/09/26/6ab8908c4be2b.jpeg",
+        "alt": "Imagen de la nota: Tras ataque, embajada de México en Cuba ofrece ayuda consular a connacionales",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/embajada-pendiente-comunidad-mexicana-cuba",
+            "titulo": "Tras ataque, embajada de México en Cuba ofrece ayuda consular a connacionales",
+            "extracto": "La Embajada de México en Cuba mantiene comunicación con los connacionales y ofrece asistencia consular tras el ataque militar estadounidense."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México buscará llevar ante la justicia casos de abuso sexual contra mexicanas bajo custodia del ICE",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-28T13:21:06.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Presidenta informó que la Cancillería envió una comunicación diplomática y analiza presentar una denuncia en Estados Unidos, conforme a la decisión de las víctimas",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-buscara-llevar-ante-la-justicia-casos-de-abuso-sexual-contra-mexicanas-bajo-custodia-del-ice-33751146",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-buscara-llevar-ante-la-justicia-casos-de-abuso-sexual-contra-mexicanas-bajo-custodia-del-ice-33751146",
+            "titulo": "México buscará llevar ante la justicia casos de abuso sexual contra mexicanas bajo custodia del ICE",
+            "extracto": "La Presidenta informó que la Cancillería envió una comunicación diplomática y analiza presentar una denuncia en Estados Unidos, conforme a la decisión de las víctimas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México debe enfocarse en los cárteles, dice Trump tras posicionamiento de Sheinbaum sobre Cuba",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-28T13:08:57.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Trump insiste en que los cárteles controlan México y pide a Sheinbaum combatirlos; la presidenta ha rechazado cualquier intervención extranjera y defiende la cooperación bilateral con respeto a la soberanía nacional",
+      "url": "https://oem.com.mx/elsoldemexico/mundo/mexico-debe-enfocarse-en-los-carteles-dice-trump-tras-posicionamiento-de-sheinbaum-sobre-cuba-33752093",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mundo/mexico-debe-enfocarse-en-los-carteles-dice-trump-tras-posicionamiento-de-sheinbaum-sobre-cuba-33752093",
+            "titulo": "México debe enfocarse en los cárteles, dice Trump tras posicionamiento de Sheinbaum sobre Cuba",
+            "extracto": "Trump insiste en que los cárteles controlan México y pide a Sheinbaum combatirlos; la presidenta ha rechazado cualquier intervención extranjera y defiende la cooperación bilateral con respeto a la soberanía nacional"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "México defiende la no intervención: Claudia Sheinbaum rechaza amenaza de EU sobre Cuba",
       "fuente": "El Financiero (Nacional)",
       "fecha": "2026-12-28T06:12:34.000Z",
@@ -11,13 +539,25 @@
         {
           "fuente": "El Universal (Nación)",
           "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-refrenda-defensa-de-la-autodeterminacion-de-cuba-mexico-rechaza-cualquier-intervencion-militar"
+        },
+        {
+          "fuente": "El Economista",
+          "url": "https://www.eleconomista.com.mx/politica/mexico-respalda-reunion-emergencia-consejo-seguridad-onu-bombardeo-eu-cuba-20261228-850989.html"
+        },
+        {
+          "fuente": "El Universal (Nación)",
+          "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-descarta-riesgo-de-intervencion-militar-de-estados-unidos-en-mexico-no-tenemos-ninguna-informacion"
+        },
+        {
+          "fuente": "El Universal (Nación)",
+          "url": "https://www.eluniversal.com.mx/nacion/ataque-de-eu-a-cuba-mexico-siempre-sera-un-puente-de-dialogo-indica-sheinbaum-se-mantendra-la-ayuda-humanitaria-asegura"
         }
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://www.eluniversal.com.mx/resizer/v2/KURBBPN3H5AOFG7LTLY2MEK5ZI.jpg?auth=f69f283733d8d5cbee695b5ed076970dc6307b1df43a59c48963dd80258a706a&smart=true&width=500",
-        "alt": "Conferencia matutina de la presidenta de Claudia Sheinbaum Pardo en Palacio Nacional el 23 de diciembre de 2026. Foto: Fernanda Rojas/EL UNIVERSAL",
-        "credito": "El Universal (Nación)"
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/28/6b32d2974096b.jpeg",
+        "alt": "Imagen de la nota: México respalda reunión de emergencia del Consejo de Seguridad de la ONU por bombardeo de EU a Cuba",
+        "credito": "El Economista"
       },
       "contraste": {
         "se_sabe": [],
@@ -36,6 +576,12 @@
             "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-refrenda-defensa-de-la-autodeterminacion-de-cuba-mexico-rechaza-cualquier-intervencion-militar",
             "titulo": "Sheinbaum refrenda defensa de la autodeterminación de Cuba; México rechaza cualquier intervención militar",
             "extracto": "La Secretaría de Relaciones Exteriores llamó a privilegiar el diálogo y rechazó cualquier amenaza o intervención militar contra la isla"
+          },
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/politica/mexico-respalda-reunion-emergencia-consejo-seguridad-onu-bombardeo-eu-cuba-20261228-850989.html",
+            "titulo": "México respalda reunión de emergencia del Consejo de Seguridad de la ONU por bombardeo de EU a Cuba",
+            "extracto": "En el marco de la crisis internacional entre Estados Unidos y el régimen cubano, la presidenta Claudia Sheinbaum indicó en sus redes sociales que México siempre estará a favor de la paz."
           }
         ]
       }
@@ -111,18 +657,118 @@
       }
     },
     {
-      "titulo": "Horario de Sam’s Club y Costco el 25 de diciembre, ¿hasta qué hora abren las sucursales en México?",
-      "fuente": "Expansión",
-      "fecha": "2026-12-25T17:32:30.000Z",
+      "titulo": "Colmex: alzas en rentas y ventas de viviendas, ligadas a oferta de Airbnb",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-28T09:03:01.000Z",
       "categoria": "mexico-mundo",
-      "resumen": "Las dos cadenas tendrán modificaciones en sus horarios de servicio, situación que podría afectar a las compras programadas por los consumidores.",
-      "url": "https://expansion.mx/empresas/2026/12/25/abre-costco-sams-hoy-25-de-diciembre",
+      "resumen": "La oferta de inmuebles anunciados en la plataforma Airbnb está asociada con el incremento de los precios de renta y venta de vivienda en la Ciudad de México, con mayores impactos en las alcaldías Cuauhtémoc y Miguel Hidalgo, donde existe una mayor concentración de alojamientos…",
+      "url": "https://www.jornada.com.mx/2026/12/28/capital/028n1cap?partner=rss",
       "tambien_en": [],
-      "relevancia": 10,
+      "relevancia": 14,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/28/capital/028n1cap?partner=rss",
+            "titulo": "Colmex: alzas en rentas y ventas de viviendas, ligadas a oferta de Airbnb",
+            "extracto": "La oferta de inmuebles anunciados en la plataforma Airbnb está asociada con el incremento de los precios de renta y venta de vivienda en la Ciudad de México, con mayores impactos en las alcaldías Cuauhtémoc y Miguel Hidalgo, donde existe una mayor concentración de alojamientos…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Población callejera suma a su precaria condición problemas de salud mental",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-28T09:03:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En la Ciudad de México, los trastornos neurológicos y de salud mental ocuparon el segundo lugar entre los padecimientos registrados por autoridades capitalinas en la población en situación de calle, de la cual, 64 por ciento manifestó no haber recibido atención sicológica.",
+      "url": "https://www.jornada.com.mx/2026/12/28/capital/029n1cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 14,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/28/capital/029n1cap?partner=rss",
+            "titulo": "Población callejera suma a su precaria condición problemas de salud mental",
+            "extracto": "En la Ciudad de México, los trastornos neurológicos y de salud mental ocuparon el segundo lugar entre los padecimientos registrados por autoridades capitalinas en la población en situación de calle, de la cual, 64 por ciento manifestó no haber recibido atención sicológica."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "A medias cumplió la bancada de Morena en el Congreso local su propia agenda legislativa",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-28T09:03:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Al cierre del periodo ordinario de sesiones del Congreso de la Ciudad de México, la bancada de Morena, la de mayor prevalencia, cumplió a medias su propia agenda legislativa, pues quedó a deber las leyes de salud mental –propuesta por la jefatura de Gobierno–, la de movilidad,…",
+      "url": "https://www.jornada.com.mx/2026/12/28/capital/029n2cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 14,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/28/capital/029n2cap?partner=rss",
+            "titulo": "A medias cumplió la bancada de Morena en el Congreso local su propia agenda legislativa",
+            "extracto": "Al cierre del periodo ordinario de sesiones del Congreso de la Ciudad de México, la bancada de Morena, la de mayor prevalencia, cumplió a medias su propia agenda legislativa, pues quedó a deber las leyes de salud mental –propuesta por la jefatura de Gobierno–, la de movilidad,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Esto también cuenta registra la incursión de Felipe Ehrenberg en el arte-correo",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-28T09:03:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Para el artista y neólogo Felipe Ehrenberg (1943-2017) tender puentes por medio de la obra era un objetivo primordial. Ahora, un trabajo suyo, inédito, y otro poco conocido, de arte-correo, corriente surgida en los años 60, se exhibe en la galería Acapulco 62 con el título Esto…",
+      "url": "https://www.jornada.com.mx/2026/12/28/cultura/a02n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 14,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/28/cultura/a02n1cul?partner=rss",
+            "titulo": "Esto también cuenta registra la incursión de Felipe Ehrenberg en el arte-correo",
+            "extracto": "Para el artista y neólogo Felipe Ehrenberg (1943-2017) tender puentes por medio de la obra era un objetivo primordial. Ahora, un trabajo suyo, inédito, y otro poco conocido, de arte-correo, corriente surgida en los años 60, se exhibe en la galería Acapulco 62 con el título Esto…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Polémica por salida de la Colección Gelman a España marcó el ámbito cultural en 2026",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-28T09:03:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El año 2026 fue un parteaguas para el patrimonio artístico de México. Uno de los temas que ocuparon la agenda nacional fue la polémica por la salida de la Colección Gelman hacia España. Además de la apertura de la Bodega Nacional de Arte, el registro de la mayor cantidad…",
+      "url": "https://www.jornada.com.mx/2026/12/28/cultura/a05n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 14,
       "imagen": {
-        "url": "https://cdn-3.expansion.mx/dims4/default/83fc76f/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fb7%2F9c%2F9b7cb386456081e26a47fe851eb5%2Fhorarios-de-costco-y-sams-club-en-navidad.jpg",
-        "alt": "Imagen de la nota: Horario de Sam’s Club y Costco el 25 de diciembre, ¿hasta qué hora abren las sucursales en México?",
-        "credito": "Expansión"
+        "url": "https://www.jornada.com.mx/2026/12/28/fotos/a05n1cul-1.jpg",
+        "alt": "Imagen de la nota: Polémica por salida de la Colección Gelman a España marcó el ámbito cultural en 2026",
+        "credito": "La Jornada"
       },
       "contraste": {
         "estado": "una sola fuente",
@@ -132,10 +778,1004 @@
         "para_pensar": [],
         "como_lo_cuenta": [
           {
-            "fuente": "Expansión",
-            "url": "https://expansion.mx/empresas/2026/12/25/abre-costco-sams-hoy-25-de-diciembre",
-            "titulo": "Horario de Sam’s Club y Costco el 25 de diciembre, ¿hasta qué hora abren las sucursales en México?",
-            "extracto": "Las dos cadenas tendrán modificaciones en sus horarios de servicio, situación que podría afectar a las compras programadas por los consumidores."
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/28/cultura/a05n1cul?partner=rss",
+            "titulo": "Polémica por salida de la Colección Gelman a España marcó el ámbito cultural en 2026",
+            "extracto": "El año 2026 fue un parteaguas para el patrimonio artístico de México. Uno de los temas que ocuparon la agenda nacional fue la polémica por la salida de la Colección Gelman hacia España. Además de la apertura de la Bodega Nacional de Arte, el registro de la mayor cantidad…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "OriGen, una base de datos con la información genética de 100.000 mexicanos",
+      "fuente": "El País México",
+      "fecha": "2026-12-28T08:15:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un biobanco, desarrollado por el Tecnológico de Monterrey, reúne datos genómicos y clínicos para explorar la salud de la población de México",
+      "url": "https://elpais.com/mexico/economia/2026-12-28/origen-una-base-de-datos-con-la-informacion-genetica-de-100000-mexicanos.html",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/YABAMUURLRGFHNUO6DHY4FRSQE.JPG?auth=0441d882c272e0614775c2ed8dc7ca92225caa5e0bc303410e78e4e1f1184bbf",
+        "alt": "MÉXICO - OriGen",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/economia/2026-12-28/origen-una-base-de-datos-con-la-informacion-genetica-de-100000-mexicanos.html",
+            "titulo": "OriGen, una base de datos con la información genética de 100.000 mexicanos",
+            "extracto": "Un biobanco, desarrollado por el Tecnológico de Monterrey, reúne datos genómicos y clínicos para explorar la salud de la población de México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Lo bueno, lo malo y lo feo del curso ambiental en México",
+      "fuente": "El País México",
+      "fecha": "2026-12-28T08:14:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En 2026 México culminó una serie de cambios profundos en su marco legislativo, mientras discutía sobre si volver o no al fracturamiento hidráulico y ocurrían desastres ambientales en sus costas",
+      "url": "https://elpais.com/mexico/2026-12-28/lo-bueno-lo-malo-y-lo-feo-del-curso-ambiental-en-mexico.html",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/TP7L4PKO2JHIPNWNY2VFXOQTU4.jpg?auth=1965b2f74fbc773be6ca03e4ac3ae3492377a516bdd54e3cc21ce7fe9a849834",
+        "alt": "MÉXICO-PAPANTLA-FRACKING",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-28/lo-bueno-lo-malo-y-lo-feo-del-curso-ambiental-en-mexico.html",
+            "titulo": "Lo bueno, lo malo y lo feo del curso ambiental en México",
+            "extracto": "En 2026 México culminó una serie de cambios profundos en su marco legislativo, mientras discutía sobre si volver o no al fracturamiento hidráulico y ocurrían desastres ambientales en sus costas"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EU ataca Cuba: así han sido las sanciones que han llevado a la isla al borde del colapso",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-28T22:17:33.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Estados Unidos lanzó en la madrugada del lunes 28 de diciembre un ataque aéreo contra una instalación militar y un astillero naval en el puerto de La...",
+      "url": "https://www.excelsior.com.mx/internacional/eu-ataca-cuba-han-sido-sanciones-que-han-llevado-isla-borde-colapso",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/28/6b32db3bb45a8.jpeg",
+        "alt": "Imagen de la nota: EU ataca Cuba: así han sido las sanciones que han llevado a la isla al borde del colapso",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/eu-ataca-cuba-han-sido-sanciones-que-han-llevado-isla-borde-colapso",
+            "titulo": "EU ataca Cuba: así han sido las sanciones que han llevado a la isla al borde del colapso",
+            "extracto": "Estados Unidos lanzó en la madrugada del lunes 28 de diciembre un ataque aéreo contra una instalación militar y un astillero naval en el puerto de La..."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Herido por explosión de pirotecnia continúa en estado grave",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-28T22:04:55.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La mañana de este martes falleció Sofía, joven de 17 años a la que se le practicó una cesárea de emergencia para salvar a su bebé",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/herido-explosion-pirotecnia-continua-grave",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/28/6b329bf042b71.jpeg",
+        "alt": "Imagen de la nota: Herido por explosión de pirotecnia continúa en estado grave",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/herido-explosion-pirotecnia-continua-grave",
+            "titulo": "Herido por explosión de pirotecnia continúa en estado grave",
+            "extracto": "La mañana de este martes falleció Sofía, joven de 17 años a la que se le practicó una cesárea de emergencia para salvar a su bebé"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Hielo negro impide recuperar cuerpo de alpinista fallecida en el Pico de Orizaba",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-28T22:01:08.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presencia de hielo negro en las partes altas del Pico de Orizaba mantiene suspendidas las maniobras para recuperar el cuerpo de Diana, de 31 años",
+      "url": "https://www.excelsior.com.mx/nacional/hielo-negro-impide-recuperar-cuerpo-alpinista-fallecida-pico-orizaba",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/28/6b32d6d857f25.jpeg",
+        "alt": "Imagen de la nota: Hielo negro impide recuperar cuerpo de alpinista fallecida en el Pico de Orizaba",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/hielo-negro-impide-recuperar-cuerpo-alpinista-fallecida-pico-orizaba",
+            "titulo": "Hielo negro impide recuperar cuerpo de alpinista fallecida en el Pico de Orizaba",
+            "extracto": "La presencia de hielo negro en las partes altas del Pico de Orizaba mantiene suspendidas las maniobras para recuperar el cuerpo de Diana, de 31 años"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Blackboard confirms security breach behind global LMS outage",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-28T21:37:41.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage",
+            "titulo": "Blackboard confirms security breach behind global LMS outage",
+            "extracto": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Más que döner: 65 años de gastronomía turca en Alemania",
+      "fuente": "DW Español",
+      "fecha": "2026-12-28T20:46:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La inmigración turca ha enriquecido la gastronomía alemana con mucho más que el popular kebab. Sopas, pasteles salados, ensaladas y especialidades de desayuno forman parte de una oferta aún por descubrir.",
+      "url": "https://www.dw.com/es/m%C3%A1s-que-d%C3%B6ner-65-a%C3%B1os-de-gastronom%C3%ADa-turca-en-alemania/a-80302204",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/73540010_6.jpg",
+        "alt": "Döner kebab con patatas fritas servido sobre una tabla de madera.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/m%C3%A1s-que-d%C3%B6ner-65-a%C3%B1os-de-gastronom%C3%ADa-turca-en-alemania/a-80302204",
+            "titulo": "Más que döner: 65 años de gastronomía turca en Alemania",
+            "extracto": "La inmigración turca ha enriquecido la gastronomía alemana con mucho más que el popular kebab. Sopas, pasteles salados, ensaladas y especialidades de desayuno forman parte de una oferta aún por descubrir."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Identifica desinformación creada con inteligencia artificial",
+      "fuente": "El Economista",
+      "fecha": "2026-12-28T20:45:30.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La inteligencia artificial permite crear imágenes, videos y audios cada vez más realistas, lo que dificulta distinguir entre una broma y un acontecimiento verdadero.",
+      "url": "https://www.eleconomista.com.mx/videos/identifica-desinformacion-creada-inteligencia-artificial-20261228-850980.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/28/6b32ca39e37ff.jpeg",
+        "alt": "Imagen de la nota: Identifica desinformación creada con inteligencia artificial",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/videos/identifica-desinformacion-creada-inteligencia-artificial-20261228-850980.html",
+            "titulo": "Identifica desinformación creada con inteligencia artificial",
+            "extracto": "La inteligencia artificial permite crear imágenes, videos y audios cada vez más realistas, lo que dificulta distinguir entre una broma y un acontecimiento verdadero."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Exinvestigadores de OpenAI y Anthropic detallaron intento de bajar estándar de seguridad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-28T20:31:31.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las declaraciones se presentan junto con una demanda interpuesta en diciembre contra estas y otras empresas de IA.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/exinvestigadores-openai-anthropic-detallaron-intento-bajar-estandar-seguridad-20261228-850976.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/10/25/6adea9cfc8faa.webp",
+        "alt": "Imagen de la nota: Exinvestigadores de OpenAI y Anthropic detallaron intento de bajar estándar de seguridad",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/exinvestigadores-openai-anthropic-detallaron-intento-bajar-estandar-seguridad-20261228-850976.html",
+            "titulo": "Exinvestigadores de OpenAI y Anthropic detallaron intento de bajar estándar de seguridad",
+            "extracto": "Las declaraciones se presentan junto con una demanda interpuesta en diciembre contra estas y otras empresas de IA."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Finlandia asegura que Putin admitió la \"gravedad\" del caso del misil ruso derribado en territorio finlandés",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-28T20:09:14.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente ruso, Vladímir Putin, admitió hoy la \"gravedad\" y asumió la responsabilidad del incidente ocurrido la pasada semana, cuando Finlandia derribó un misil ruso KH-101. Su declaración tuvo lugar este lunes 28 de diciembre, durante una conversación telefónica con el…",
+      "url": "https://www.france24.com/es/europa/20261228-finlandia-asegura-que-putin-admiti%C3%B3-la-gravedad-del-caso-del-misil-ruso-derribado-en-territorio-finland%C3%A9s",
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/putin-promete-que-no-se-repetir%C3%A1-un-incidente-como-el-de-finlandia/a-80309587"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/01b8e664-02d7-11f2-90d3-dda51d11c6f2/w:1024/p:16x9/AP26360413175685.jpg",
+        "alt": "Imagen de la nota: Finlandia asegura que Putin admitió la \"gravedad\" del caso del misil ruso derribado en territorio finlandés",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/europa/20261228-finlandia-asegura-que-putin-admiti%C3%B3-la-gravedad-del-caso-del-misil-ruso-derribado-en-territorio-finland%C3%A9s",
+            "titulo": "Finlandia asegura que Putin admitió la \"gravedad\" del caso del misil ruso derribado en territorio finlandés",
+            "extracto": "El presidente ruso, Vladímir Putin, admitió hoy la \"gravedad\" y asumió la responsabilidad del incidente ocurrido la pasada semana, cuando Finlandia derribó un misil ruso KH-101. Su declaración tuvo lugar este lunes 28 de diciembre, durante una conversación telefónica con el…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/putin-promete-que-no-se-repetir%C3%A1-un-incidente-como-el-de-finlandia/a-80309587",
+            "titulo": "Putin promete que no se repetirá un incidente como el de Finlandia",
+            "extracto": "El presidente ruso admite la \"gravedad\" del hecho, pero achaca la incursión de un misil ruso en el país a un \"fallo técnico\". Y asegura que \"hará todo lo posible\" para que no se repita en el futuro."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ucrania: la música techno como forma de resistencia ante la guerra",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-28T19:25:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En una Ucrania marcada por la guerra, la música techno se ha convertido en una forma de resistencia y supervivencia para toda una generación. De Kiev a Járkov, pese a los toques de queda, los cortes de electricidad y los bombardeos, civiles y militares se reúnen en las pistas…",
+      "url": "https://www.france24.com/es/programas/reporteros/20261228-ucrania-la-m%C3%BAsica-techno-como-forma-de-resistencia-ante-la-guerra",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/cd46331a-02f3-11f2-934e-c96e65c7c051/w:1024/p:16x9/Reporteros-plus.jpeg",
+        "alt": "Imagen de la nota: Ucrania: la música techno como forma de resistencia ante la guerra",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/programas/reporteros/20261228-ucrania-la-m%C3%BAsica-techno-como-forma-de-resistencia-ante-la-guerra",
+            "titulo": "Ucrania: la música techno como forma de resistencia ante la guerra",
+            "extracto": "En una Ucrania marcada por la guerra, la música techno se ha convertido en una forma de resistencia y supervivencia para toda una generación. De Kiev a Járkov, pese a los toques de queda, los cortes de electricidad y los bombardeos, civiles y militares se reúnen en las pistas…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El balance de palestinos muertos en la guerra en Gaza sube a 75.000",
+      "fuente": "DW Español",
+      "fecha": "2026-12-28T19:14:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La muerte de un enfermero a disparos de las tropas israelíes eleva la cifra de víctimas mortales palestinas en la Franja de Gaza desde los ataques terroristas del 7 de octubre de 2023.",
+      "url": "https://www.dw.com/es/el-balance-de-palestinos-muertos-en-la-guerra-en-gaza-sube-a-75-000/a-80309734",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/el-balance-de-palestinos-muertos-en-la-guerra-en-gaza-sube-a-75-000/a-80309734",
+            "titulo": "El balance de palestinos muertos en la guerra en Gaza sube a 75.000",
+            "extracto": "La muerte de un enfermero a disparos de las tropas israelíes eleva la cifra de víctimas mortales palestinas en la Franja de Gaza desde los ataques terroristas del 7 de octubre de 2023."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las grandes noticias que marcaron al mundo en 2026",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-28T18:38:10.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La derrota de Donald Trump y los republicanos en las 'midterms' de Estados Unidos, la captura de Nicolás Maduro el 3 de enero, la guerra en Irán, que ha hecho subir los precios del petróleo; o la salida del poder de Benjamin Netanyahu en Israel, pero también el éxito de la…",
+      "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261228-las-grandes-noticias-que-marcaron-al-mundo-en-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/749904bc-f8c2-11f1-849b-216aed18483f/w:1024/p:16x9/WhatsApp-Image-2026-12-15-at-15-01-03.jpeg",
+        "alt": "Imagen de la nota: Las grandes noticias que marcaron al mundo en 2026",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261228-las-grandes-noticias-que-marcaron-al-mundo-en-2026",
+            "titulo": "Las grandes noticias que marcaron al mundo en 2026",
+            "extracto": "La derrota de Donald Trump y los republicanos en las 'midterms' de Estados Unidos, la captura de Nicolás Maduro el 3 de enero, la guerra en Irán, que ha hecho subir los precios del petróleo; o la salida del poder de Benjamin Netanyahu en Israel, pero también el éxito de la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Paraguay: las inundaciones obligan a muchos habitantes a evacuar Asunción",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-28T18:37:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Estos habitantes de Asunción, la capital de Paraguay, se enfrentan a graves inundaciones después de que las fuertes lluvias elevaran el nivel del río Paraguay hasta alcanzar cifras récord.",
+      "url": "https://www.france24.com/es/video/20261228-paraguay-las-inundaciones-obligan-a-muchos-habitantes-a-evacuar-asunci%C3%B3n",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/1392c678-02ed-11f2-ac58-216aed18483f/w:1024/p:16x9/Paraguay-inundaciones.jpg",
+        "alt": "Imagen de la nota: Paraguay: las inundaciones obligan a muchos habitantes a evacuar Asunción",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261228-paraguay-las-inundaciones-obligan-a-muchos-habitantes-a-evacuar-asunci%C3%B3n",
+            "titulo": "Paraguay: las inundaciones obligan a muchos habitantes a evacuar Asunción",
+            "extracto": "Estos habitantes de Asunción, la capital de Paraguay, se enfrentan a graves inundaciones después de que las fuertes lluvias elevaran el nivel del río Paraguay hasta alcanzar cifras récord."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Por qué es tan significativo el ataque de EE.UU. a Cuba más allá de los objetivos militares",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-28T18:14:21.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La acción anunciada por Trump es trascendente desde el punto de vista político e histórico, aunque sus consecuencias son inciertas.",
+      "url": "https://www.bbc.com/mundo/articles/c8r446ynxgnxo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5941/live/6e2e7d50-02ea-11f2-a4a7-53525c6acf58.jpg",
+        "alt": "Imagen de la nota: Por qué es tan significativo el ataque de EE.UU. a Cuba más allá de los objetivos militares",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c8r446ynxgnxo",
+            "titulo": "Por qué es tan significativo el ataque de EE.UU. a Cuba más allá de los objetivos militares",
+            "extracto": "La acción anunciada por Trump es trascendente desde el punto de vista político e histórico, aunque sus consecuencias son inciertas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Major breach of Ansible's official registry",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-28T17:00:54.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://lava.security/blog/ansible-galaxy-compromise Comments URL: https://news.ycombinator.com/item?id=51090466 Points: 347 # Comments: 79",
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://lava.security/blog/ansible-galaxy-compromise",
+            "titulo": "Major breach of Ansible's official registry",
+            "extracto": "Article URL: https://lava.security/blog/ansible-galaxy-compromise Comments URL: https://news.ycombinator.com/item?id=51090466 Points: 347 # Comments: 79"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "6 ways to stick to your 2027 resolutions with Search",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-28T16:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Animation with varying color backgrounds and \"2027\". Instead of the 0 there are different products, one at a time, and a Google search bar over each product",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2027_hero.max-600x600.format-webp.webp",
+        "alt": "Animation with varying color backgrounds and \"2027\". Instead of the 0 there are different products, one at a time, and a Google search bar over each product",
+        "credito": "Google AI Blog"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Google AI Blog",
+            "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
+            "titulo": "6 ways to stick to your 2027 resolutions with Search",
+            "extracto": "Animation with varying color backgrounds and \"2027\". Instead of the 0 there are different products, one at a time, and a Google search bar over each product"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Springer Nature’s websites have been offline for days after a cyberattack",
+      "fuente": "The Verge",
+      "fecha": "2026-12-28T15:46:39.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Nature, BioMed Central, and other websites from Springer Nature have been unavailable for three days after the publisher detected a cyberattack on December 24th, Bleeping Computer reports. Springer Nature said in a LinkedIn post on Friday that it had \"proactively suspended some…",
+      "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "A number of cursors point toward an unhappy face on a laptop",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+            "titulo": "Springer Nature’s websites have been offline for days after a cyberattack",
+            "extracto": "Nature, BioMed Central, and other websites from Springer Nature have been unavailable for three days after the publisher detected a cyberattack on December 24th, Bleeping Computer reports. Springer Nature said in a LinkedIn post on Friday that it had \"proactively suspended some…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Mistral AI discloses breach, asks users to rotate credentials",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-28T15:45:22.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+            "titulo": "Mistral AI discloses breach, asks users to rotate credentials",
+            "extracto": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las imágenes de la destrucción causada por el bombardeo de EE.UU. en Cuba",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-28T15:40:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Trump alega que su gobierno buscaba destruir un arsenal de drones y misiles cubanos que podía ser usado en su contra, algo que la isla niega.",
+      "url": "https://www.bbc.com/mundo/articles/cwx22k9xy1nro",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2b0c/live/c85b93b0-02ce-11f2-abcf-c1c05d62fe1b.jpg",
+        "alt": "Imagen de la nota: Las imágenes de la destrucción causada por el bombardeo de EE.UU. en Cuba",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cwx22k9xy1nro",
+            "titulo": "Las imágenes de la destrucción causada por el bombardeo de EE.UU. en Cuba",
+            "extracto": "Trump alega que su gobierno buscaba destruir un arsenal de drones y misiles cubanos que podía ser usado en su contra, algo que la isla niega."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Anthropic removes Claude app system scanner after privacy backlash",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-28T15:23:54.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash",
+            "titulo": "Anthropic removes Claude app system scanner after privacy backlash",
+            "extracto": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cuba tras el ataque: expectativa de opositores y cálculos políticos en Washington",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-28T15:21:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "¿Qué busca la administración Trump con el ataque contra instalaciones militares en Cuba este lunes? Mientras que para el opositor cubano José Daniel Ferrer la operación constituye una última advertencia a los dirigentes de la isla, el investigador Arturo López Levy enmarca la…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-cuba-tras-el-ataque-expectativa-de-opositores-y-c%C3%A1lculos-pol%C3%ADticos-en-washington",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/99fe590a-f8d6-11f1-a375-93f4f5b28d02/w:1024/p:16x9/2026-12-15T222506Z-522690024-RC2F8PA9AXJL-RTRMADP-3-G20-SUMMIT.jpg",
+        "alt": "Imagen de la nota: Cuba tras el ataque: expectativa de opositores y cálculos políticos en Washington",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-cuba-tras-el-ataque-expectativa-de-opositores-y-c%C3%A1lculos-pol%C3%ADticos-en-washington",
+            "titulo": "Cuba tras el ataque: expectativa de opositores y cálculos políticos en Washington",
+            "extracto": "¿Qué busca la administración Trump con el ataque contra instalaciones militares en Cuba este lunes? Mientras que para el opositor cubano José Daniel Ferrer la operación constituye una última advertencia a los dirigentes de la isla, el investigador Arturo López Levy enmarca la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "fuente": "The Verge",
+      "fecha": "2026-12-28T15:13:10.000Z",
+      "categoria": "ia",
+      "resumen": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310719563.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "US-POLITICS-HOLIDAY-CHRISTMAS-MILITARY",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+            "titulo": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+            "extracto": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Big scientific publisher down for five days due to cybersecurity incident",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-28T15:13:05.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "So far, no details on what's gone wrong, or schedule for restoring access.",
+      "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2248538911-500x500.jpg",
+        "alt": "Imagen de la nota: Big scientific publisher down for five days due to cybersecurity incident",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident",
+            "titulo": "Big scientific publisher down for five days due to cybersecurity incident",
+            "extracto": "So far, no details on what's gone wrong, or schedule for restoring access."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cuba: “Incertidumbre, no sabemos qué va a pasar”",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-28T14:48:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Estados Unidos atacó en la madrugada del lunes objetivos militares en La Habana. El bombardeo despertó a los habitantes de la capital cubana, que dan testimonio de cómo viven la situación.",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-cuba-incertidumbre-no-sabemos-qu%C3%A9-va-a-pasar",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/4d91fff6-02c5-11f2-ac6a-93f4f5b28d02/w:1024/p:16x9/66807986ea09ad6625174b9f83b5e0e7aef2e02a.jpg",
+        "alt": "Imagen de la nota: Cuba: “Incertidumbre, no sabemos qué va a pasar”",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-cuba-incertidumbre-no-sabemos-qu%C3%A9-va-a-pasar",
+            "titulo": "Cuba: “Incertidumbre, no sabemos qué va a pasar”",
+            "extracto": "Estados Unidos atacó en la madrugada del lunes objetivos militares en La Habana. El bombardeo despertó a los habitantes de la capital cubana, que dan testimonio de cómo viven la situación."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Microsoft to disable Exchange Online basic auth by default in January",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-28T14:39:18.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Microsoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027. [...]",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january",
+            "titulo": "Microsoft to disable Exchange Online basic auth by default in January",
+            "extracto": "Microsoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Cómo detectar información poco fiable en las respuestas de los chatbots? Hacia una metodología escalable",
+      "fuente": "Chequeado",
+      "fecha": "2026-12-28T13:30:09.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "¿Cómo detectar información poco fiable en las respuestas de los chatbots? Hacia una metodología escalable",
+      "url": "https://chequeado.com/como-detectar-la-informacion-problematica-que-dan-los-chatbots-hacia-una-metodologia-escalable",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Chequeado",
+            "url": "https://chequeado.com/como-detectar-la-informacion-problematica-que-dan-los-chatbots-hacia-una-metodologia-escalable",
+            "titulo": "¿Cómo detectar información poco fiable en las respuestas de los chatbots? Hacia una metodología escalable"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El presidente cubano califica de “totalmente injustificado” el ataque de EEUU",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-28T13:11:56.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Miguel Díaz-Canel estimó el lunes que el ataque ordenado esta madrugada por el presidente Donald Trump contra instalaciones militares en La Habana fue \"totalmente injustificado\". Además, llamó a la población cubana a seguir “las actividades laborales” con normalidad.",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-el-presidente-cubano-califica-de-totalmente-injustificado-el-ataque-de-eeuu",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/d9525a38-0291-11f2-84b2-dda51d11c6f2/w:1024/p:16x9/AFP-20261227-E3FP3G3-v2-HighRes-ComboUsCubaDiplomacy.jpg",
+        "alt": "Imagen de la nota: El presidente cubano califica de “totalmente injustificado” el ataque de EEUU",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-el-presidente-cubano-califica-de-totalmente-injustificado-el-ataque-de-eeuu",
+            "titulo": "El presidente cubano califica de “totalmente injustificado” el ataque de EEUU",
+            "extracto": "Miguel Díaz-Canel estimó el lunes que el ataque ordenado esta madrugada por el presidente Donald Trump contra instalaciones militares en La Habana fue \"totalmente injustificado\". Además, llamó a la población cubana a seguir “las actividades laborales” con normalidad."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "2026 was the year that AI changed security forever",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-28T13:00:38.000Z",
+      "categoria": "ia",
+      "resumen": "The good, the bad, and the hype of AI's role in today's security regimens.",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2023/04/getty-security-illustration-500x500.jpg",
+        "alt": "Imagen de la nota: 2026 was the year that AI changed security forever",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever",
+            "titulo": "2026 was the year that AI changed security forever",
+            "extracto": "The good, the bad, and the hype of AI's role in today's security regimens."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "I’m ready to hand my inbox over to AI",
+      "fuente": "The Verge",
+      "fecha": "2026-12-28T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STK_414_AI_CHATBOT_R2_CVirginia_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "STK_414_AI_CHATBOT_R2_CVirginia_C",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+            "titulo": "I’m ready to hand my inbox over to AI",
+            "extracto": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "The year AI broke our faith in the written world",
+      "fuente": "The Verge",
+      "fecha": "2026-12-28T12:30:00.000Z",
+      "categoria": "ia",
+      "resumen": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being…",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/BOOKS.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "BOOKS",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+            "titulo": "The year AI broke our faith in the written world",
+            "extracto": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "The AI race to where?",
+      "fuente": "The Verge",
+      "fecha": "2026-12-28T12:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-RACE.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "AI-RACE",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+            "titulo": "The AI race to where?",
+            "extracto": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Haití: el proceso electoral avanza con la publicación de la lista de candidatos",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-28T11:45:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los haitianos están llamados a votar en julio por primera vez en diez años. En una nueva etapa del proceso electoral, el Consejo Electoral Provisional ha publicado la lista preliminar de candidatos admitidos a la presidencia, al Senado y a la Cámara de Diputados. Informe de…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-hait%C3%AD-el-proceso-electoral-avanza-con-la-publicaci%C3%B3n-de-la-lista-de-candidatos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/185ef274-0295-11f2-90e5-b345180e84f4/w:1024/p:16x9/AFP-20261030-D4VM89E-v1-MidRes-GovernmentCommissionerJeanErnestMuscadinRegister.jpg",
+        "alt": "Imagen de la nota: Haití: el proceso electoral avanza con la publicación de la lista de candidatos",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261228-hait%C3%AD-el-proceso-electoral-avanza-con-la-publicaci%C3%B3n-de-la-lista-de-candidatos",
+            "titulo": "Haití: el proceso electoral avanza con la publicación de la lista de candidatos",
+            "extracto": "Los haitianos están llamados a votar en julio por primera vez en diez años. En una nueva etapa del proceso electoral, el Consejo Electoral Provisional ha publicado la lista preliminar de candidatos admitidos a la presidencia, al Senado y a la Cámara de Diputados. Informe de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "En Irán, “se ha sacrificado a la población”, lamenta Fariba Hachtroudi, un año después de las manifestaciones",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-28T11:13:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Hace exactamente un año, los comerciantes del Gran Bazar de Teherán, pulmón económico de la capital iraní, cerraron sus negocios, hartos de la inflación. Así iniciaron el mayor movimiento de protesta popular contra las autoridades de la República Islámica desde su instauración…",
+      "url": "https://www.rfi.fr/es/oriente-medio/20261228-en-ir%C3%A1n-se-ha-sacrificado-a-la-poblaci%C3%B3n-lamenta-fariba-hachtroudi-un-a%C3%B1o-despu%C3%A9s-de-las-manifestaciones",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/c87f768a-0289-11f2-8d73-216aed18483f/w:1024/p:16x9/Fariba-Hachtroudi-%C3%A9crivaine-ancienne-grand-reporter-pr%C3%A9sidente-de-l-association-Mohsen-Hachtroudi-Mo-Ha.png",
+        "alt": "Imagen de la nota: En Irán, “se ha sacrificado a la población”, lamenta Fariba Hachtroudi, un año después de las manifestaciones",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/oriente-medio/20261228-en-ir%C3%A1n-se-ha-sacrificado-a-la-poblaci%C3%B3n-lamenta-fariba-hachtroudi-un-a%C3%B1o-despu%C3%A9s-de-las-manifestaciones",
+            "titulo": "En Irán, “se ha sacrificado a la población”, lamenta Fariba Hachtroudi, un año después de las manifestaciones",
+            "extracto": "Hace exactamente un año, los comerciantes del Gran Bazar de Teherán, pulmón económico de la capital iraní, cerraron sus negocios, hartos de la inflación. Así iniciaron el mayor movimiento de protesta popular contra las autoridades de la República Islámica desde su instauración…"
           }
         ]
       }
@@ -417,7 +2057,16 @@
       "categoria": "mexico-mundo",
       "resumen": "\"¡Estados Unidos de América debería tener el tipo de interés más bajo del mundo!\", alegó el magnate presidente, en un recurrente reclamo a la Reserva Federal de su país.",
       "url": "https://www.dw.com/es/trump-dice-que-la-fed-es-el-mayor-enemigo-de-estados-unidos/a-80302560",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/c84ggpw9z1epo"
+        },
+        {
+          "fuente": "Expansión",
+          "url": "https://expansion.mx/mundo/2026/12/27/caricom-se-ofrece-como-mediadora-entre-cuba-y-estados-unidos"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://static.dw.com/image/79299498_6.jpg",
@@ -425,7 +2074,6 @@
         "credito": "DW Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -436,6 +2084,18 @@
             "url": "https://www.dw.com/es/trump-dice-que-la-fed-es-el-mayor-enemigo-de-estados-unidos/a-80302560",
             "titulo": "Trump dice que la Fed es el \"mayor\" enemigo de Estados Unidos",
             "extracto": "\"¡Estados Unidos de América debería tener el tipo de interés más bajo del mundo!\", alegó el magnate presidente, en un recurrente reclamo a la Reserva Federal de su país."
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c84ggpw9z1epo",
+            "titulo": "\"Llegaron los Estados Unidos (...) Yo me sentía como en una película\": los testimonios de los cubanos que presenciaron el ataque estadounidense en La Habana",
+            "extracto": "Varios testigos relataron el momento en que descubrieron que la isla estaba bajo ataque al escuchar el sonido de las explosiones."
+          },
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/mundo/2026/12/27/caricom-se-ofrece-como-mediadora-entre-cuba-y-estados-unidos",
+            "titulo": "La Comunidad del Caribe se ofrece como mediadora entre Cuba y Estados Unidos",
+            "extracto": "El comunicado no fue respaldado ni por Guyana ni por Trinidad y Tobago, naciones estrechamente aliadas al gobierno de los Estados Unidos."
           }
         ]
       }
@@ -671,6 +2331,36 @@
             "url": "https://tinyapps.org/",
             "titulo": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
             "extracto": "Article URL: https://tinyapps.org/ Comments URL: https://news.ycombinator.com/item?id=51073734 Points: 363 # Comments: 77"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ahorro voluntario en las Afores choca con brecha salarial y educativa, dice Consar",
+      "fuente": "Expansión",
+      "fecha": "2026-12-27T20:00:29.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Del total de ahorradores voluntarios, el 42% de los aportantes son mujeres",
+      "url": "https://expansion.mx/economia/2026/12/27/ahorro-voluntario-en-las-afores-choca-con-brecha-salarial-y-educativa-informo-la-consar",
+      "tambien_en": [],
+      "relevancia": 3,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/f79c450/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F47%2Fd8%2Fe79451e54c8389b5c0cd12ff4589%2Fafore-ahorro-voluntario-consar.jpg",
+        "alt": "Imagen de la nota: Ahorro voluntario en las Afores choca con brecha salarial y educativa, dice Consar",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/27/ahorro-voluntario-en-las-afores-choca-con-brecha-salarial-y-educativa-informo-la-consar",
+            "titulo": "Ahorro voluntario en las Afores choca con brecha salarial y educativa, dice Consar",
+            "extracto": "Del total de ahorradores voluntarios, el 42% de los aportantes son mujeres"
           }
         ]
       }
