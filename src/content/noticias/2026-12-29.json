@@ -1,6 +1,531 @@
 {
   "noticias": [
     {
+      "titulo": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-29T19:17:32.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "tambien_en": [],
+      "relevancia": 35,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+            "titulo": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+            "extracto": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Morena convoca a una movilización en CDMX en solidaridad con Cuba el 3 de enero: ‘Que el amor nos mueva’",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-29T18:56:58.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Ariadna Montiel Reyes convocó al pueblo de México a movilizarse de manera pacífica para expresar su solidaridad con el hermano pueblo de Cuba.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/29/morena-convoca-a-una-movilizacion-en-cdmx-en-solidaridad-con-cuba-el-3-de-enero-que-el-amor-nos-mueva",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/sau4MSjr7g-u4Q4yER9YNqWK8t8=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/KZAWITS76VBMDGTWO2QIXDMH7Y.jpg",
+        "alt": "La presidenta del Comité Ejecutivo Nacional de Morena, Ariadna Montiel Reyes.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/29/morena-convoca-a-una-movilizacion-en-cdmx-en-solidaridad-con-cuba-el-3-de-enero-que-el-amor-nos-mueva",
+            "titulo": "Morena convoca a una movilización en CDMX en solidaridad con Cuba el 3 de enero: ‘Que el amor nos mueva’",
+            "extracto": "Ariadna Montiel Reyes convocó al pueblo de México a movilizarse de manera pacífica para expresar su solidaridad con el hermano pueblo de Cuba."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum solicita que México participe en reunión del Consejo de Seguridad de la ONU; pedirá no intervención en Cuba",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-29T16:41:23.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La petición de la Presidenta se dio durante la llamada telefónica con António Guterres, secretario general de Naciones Unidas",
+      "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-solicita-que-mexico-participe-en-reunion-del-consejo-de-seguridad-de-la-onu-pedira-no-intervencion-en-cuba",
+      "tambien_en": [
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/mundo/mexico-rechaza-intervencion-militar-en-cuba-y-ofrece-facilitar-el-dialogo-33763167"
+        },
+        {
+          "fuente": "El Economista",
+          "url": "https://www.eleconomista.com.mx/internacionales/comunidad-internacional-condena-onu-ataque-eu-cuba-20261229-851123.html"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/29/6b33ef8b9d9cf.jpeg",
+        "alt": "Imagen de la nota: Comunidad internacional condena en la ONU el ataque de EU contra Cuba",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-solicita-que-mexico-participe-en-reunion-del-consejo-de-seguridad-de-la-onu-pedira-no-intervencion-en-cuba",
+            "titulo": "Sheinbaum solicita que México participe en reunión del Consejo de Seguridad de la ONU; pedirá no intervención en Cuba",
+            "extracto": "La petición de la Presidenta se dio durante la llamada telefónica con António Guterres, secretario general de Naciones Unidas"
+          },
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mundo/mexico-rechaza-intervencion-militar-en-cuba-y-ofrece-facilitar-el-dialogo-33763167",
+            "titulo": "México rechaza intervención militar en Cuba y ofrece facilitar el diálogo",
+            "extracto": "Ante el Consejo de Seguridad de la ONU, el embajador Héctor Vasconcelos defendió la soberanía de la isla y pidió poner fin al embargo"
+          },
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/comunidad-internacional-condena-onu-ataque-eu-cuba-20261229-851123.html",
+            "titulo": "Comunidad internacional condena en la ONU el ataque de EU contra Cuba",
+            "extracto": "Rusia, China y Panamá advirtieron ante el Consejo de Seguridad de la ONU sobre los riesgos de una escalada militar, mientras Washington justificó el ataque contra Cuba por motivos de seguridad nacional."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum no asistirá a toma de protesta de Lula da Silva; Cárdenas Batel irá a Brasil en su representación",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-29T15:54:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Presidenta adelantó que invitará formalmente al mandatario brasileño para que visite México el próximo año",
+      "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-no-asistira-a-toma-de-protesta-de-lula-da-silva-cardenas-batel-ira-en-su-representacion",
+      "tambien_en": [
+        {
+          "fuente": "Excélsior",
+          "url": "https://www.excelsior.com.mx/nacional/sheinbaum-no-asistira-investidura-lula-brasil-invitara-visitar-mexico"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/29/6b33e07e796b2.jpeg",
+        "alt": "Imagen de la nota: Sheinbaum no asistirá a investidura de Lula en Brasil; lo invitará a visitar México",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-no-asistira-a-toma-de-protesta-de-lula-da-silva-cardenas-batel-ira-en-su-representacion",
+            "titulo": "Sheinbaum no asistirá a toma de protesta de Lula da Silva; Cárdenas Batel irá a Brasil en su representación",
+            "extracto": "La Presidenta adelantó que invitará formalmente al mandatario brasileño para que visite México el próximo año"
+          },
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/sheinbaum-no-asistira-investidura-lula-brasil-invitara-visitar-mexico",
+            "titulo": "Sheinbaum no asistirá a investidura de Lula en Brasil; lo invitará a visitar México",
+            "extracto": "En representación del gobierno de México acudirán el titular de la SRE, Roberto Velasco, y Lázaro Cárdenas Batel, jefe de la Oficina de la Presidencia de la República."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum suspende mañaneras por fin de año; retomará conferencias el 4 de enero",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-29T15:37:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Mandataria federal adelantó que permanecerá en la Ciudad de México para recibir el Año Nuevo",
+      "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-suspende-mananeras-por-fin-de-ano-retomara-conferencias-el-4-de-enero",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/DZHQKDA4TBHIXBUCMNPLT6PA5A.jpg?auth=49396dbce5dea9d763d16a6cbb4b5c7bb4655d99eeb3a628f9c6bfc66dc674d2&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta Claudia Sheinbaum Pardo en Palacio Nacional el 29 de diciembre de 2026. Foto: Yaretzi Osnaya/EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-suspende-mananeras-por-fin-de-ano-retomara-conferencias-el-4-de-enero",
+            "titulo": "Sheinbaum suspende mañaneras por fin de año; retomará conferencias el 4 de enero",
+            "extracto": "La Mandataria federal adelantó que permanecerá en la Ciudad de México para recibir el Año Nuevo"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum descarta que México sea mediador entre EU y Cuba tras ataque militar; prioriza exigir el levantamiento del bloqueo",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-29T15:31:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Presidenta recordó que la postura de nuestro país es defender los principios constitucionales",
+      "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-descarta-que-mexico-sea-mediador-entre-eu-y-cuba-tras-ataque-militar-prioriza-exigir-el-levantamiento-del-bloqueo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/6FH2Q6TCQ5FI5O5ZLOGECHYCXY.jpg?auth=24ddc201506934e529ebb551879962ad4131f1c3ae0fff79d29e8d6679f92dba&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta Claudia Sheinbaum Pardo en Palacio Nacional el 29 de diciembre de 2026. Foto: Yaretzi Osnaya/EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-descarta-que-mexico-sea-mediador-entre-eu-y-cuba-tras-ataque-militar-prioriza-exigir-el-levantamiento-del-bloqueo",
+            "titulo": "Sheinbaum descarta que México sea mediador entre EU y Cuba tras ataque militar; prioriza exigir el levantamiento del bloqueo",
+            "extracto": "La Presidenta recordó que la postura de nuestro país es defender los principios constitucionales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum defiende postura histórica de México ante Cuba; pide a EU no intervenir y levantar el bloqueo",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-29T15:18:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta defendió la postura de México frente a las presiones y acciones de EU contra Cuba, responde a los principios constitucionales de política exterior.",
+      "url": "https://www.excelsior.com.mx/nacional/sheinbaum-defiende-postura-historica-mexico-cuba-pide-eu-no-intervenir-y-levantar-bloqueo",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/29/6b33cd8c19f48.jpeg",
+        "alt": "Imagen de la nota: Sheinbaum defiende postura histórica de México ante Cuba; pide a EU no intervenir y levantar el bloqueo",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/sheinbaum-defiende-postura-historica-mexico-cuba-pide-eu-no-intervenir-y-levantar-bloqueo",
+            "titulo": "Sheinbaum defiende postura histórica de México ante Cuba; pide a EU no intervenir y levantar el bloqueo",
+            "extracto": "La presidenta defendió la postura de México frente a las presiones y acciones de EU contra Cuba, responde a los principios constitucionales de política exterior."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Estamos haciendo nuestro trabajo en México\", responde Sheinbaum a Trump; defiende postura histórica contra bloqueo a Cuba",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-29T15:10:55.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Presidenta leyó posicionamientos de expresidentes para señalar que la posición de su gobierno no representa una excepción, sino una continuidad",
+      "url": "https://www.eluniversal.com.mx/nacion/estamos-haciendo-nuestro-trabajo-en-mexico-responde-sheinbaum-a-trump-defiende-postura-historica-contra-bloqueo-a-cuba",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/6VJXL2ZDDRGERBLQ4G6CITPAMY.jpeg?auth=cba942006f11559e43241e2e8b5056d2329edc8f826648f84450333c7c29b5e9&smart=true&width=500",
+        "alt": "Conferencia matutina de la presidenta Claudia Sheinbaum Pardo en Palacio Nacional el 28 de diciembre de 2026. Foto: Gabriel Pano/EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/estamos-haciendo-nuestro-trabajo-en-mexico-responde-sheinbaum-a-trump-defiende-postura-historica-contra-bloqueo-a-cuba",
+            "titulo": "\"Estamos haciendo nuestro trabajo en México\", responde Sheinbaum a Trump; defiende postura histórica contra bloqueo a Cuba",
+            "extracto": "La Presidenta leyó posicionamientos de expresidentes para señalar que la posición de su gobierno no representa una excepción, sino una continuidad"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Continúa la suspensión de vuelos entre México y Cuba; aerolíneas aún no prevén normalizar operaciones",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-29T14:20:53.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las afectaciones alcanzan las seis rutas comerciales directas entre ambos países y cinco aeropuertos mexicanos; las aerolíneas aún no confirman cuándo normalizarán sus operaciones",
+      "url": "https://oem.com.mx/elsoldemexico/finanzas/continua-la-suspension-de-vuelos-entre-mexico-y-cuba-aerolineas-aun-no-preven-normalizar-operaciones-33763731",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/finanzas/continua-la-suspension-de-vuelos-entre-mexico-y-cuba-aerolineas-aun-no-preven-normalizar-operaciones-33763731",
+            "titulo": "Continúa la suspensión de vuelos entre México y Cuba; aerolíneas aún no prevén normalizar operaciones",
+            "extracto": "Las afectaciones alcanzan las seis rutas comerciales directas entre ambos países y cinco aeropuertos mexicanos; las aerolíneas aún no confirman cuándo normalizarán sus operaciones"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las reformas laborales que vieron la luz en 2026",
+      "fuente": "El Economista",
+      "fecha": "2026-12-29T14:05:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "En 2026, México concretó cuatro reformas laborales que modificaron las condiciones de trabajo y ampliaron las obligaciones empresariales. Los cambios abarcaron la igualdad sustantiva, la reducción de la jornada laboral, la certificación para la agroexportación y la protección…",
+      "url": "https://www.eleconomista.com.mx/capital-humano/reformas-laborales-vieron-luz-20261229-850685.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2024/12/30/67732db02eda2.jpeg",
+        "alt": "Imagen de la nota: Las reformas laborales que vieron la luz en 2026",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/capital-humano/reformas-laborales-vieron-luz-20261229-850685.html",
+            "titulo": "Las reformas laborales que vieron la luz en 2026",
+            "extracto": "En 2026, México concretó cuatro reformas laborales que modificaron las condiciones de trabajo y ampliaron las obligaciones empresariales. Los cambios abarcaron la igualdad sustantiva, la reducción de la jornada laboral, la certificación para la agroexportación y la protección…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Qué puede hacer México para evitar una espiral de violencia regional y proteger sus intereses?",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-29T13:33:16.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Especialistas sugieren que el gobierno de Claudia Sheinbaum trascienda la retorica de condena y se inserte en una estrategia de mediación activa",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/que-mas-puede-hacer-mexico-para-evitar-una-espiral-de-violencia-regional-y-proteger-sus-intereses-33763275",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/que-mas-puede-hacer-mexico-para-evitar-una-espiral-de-violencia-regional-y-proteger-sus-intereses-33763275",
+            "titulo": "¿Qué puede hacer México para evitar una espiral de violencia regional y proteger sus intereses?",
+            "extracto": "Especialistas sugieren que el gobierno de Claudia Sheinbaum trascienda la retorica de condena y se inserte en una estrategia de mediación activa"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El Art nouveau de Alphonse Mucha llega al Museo Kaluz",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-29T12:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La primera exposición en México dedicada al artista checo reúne más de 130 obras y una experiencia inmersiva que explora su influencia en la cultura visual contemporánea",
+      "url": "https://oem.com.mx/elsoldemexico/cultura/el-art-nouveau-de-alphonse-mucha-llega-al-museo-kaluz-33232899",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/cultura/el-art-nouveau-de-alphonse-mucha-llega-al-museo-kaluz-33232899",
+            "titulo": "El Art nouveau de Alphonse Mucha llega al Museo Kaluz",
+            "extracto": "La primera exposición en México dedicada al artista checo reúne más de 130 obras y una experiencia inmersiva que explora su influencia en la cultura visual contemporánea"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México suspende vuelos a Cuba tras ataque de EU; cancelaciones hasta mañana",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-29T09:50:45.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Siguiendo las recomendaciones de autoridades aeronáuticas, varias aerolíneas detuvieron los despegues desde la CDMX, Monterrey, Cancún y Mérida",
+      "url": "https://www.excelsior.com.mx/internacional/mexico-suspende-vuelos-cuba-ataque-eu-30-diciembre",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/29/6b3381e0c7482.jpeg",
+        "alt": "Imagen de la nota: México suspende vuelos a Cuba tras ataque de EU; cancelaciones hasta mañana",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/mexico-suspende-vuelos-cuba-ataque-eu-30-diciembre",
+            "titulo": "México suspende vuelos a Cuba tras ataque de EU; cancelaciones hasta mañana",
+            "extracto": "Siguiendo las recomendaciones de autoridades aeronáuticas, varias aerolíneas detuvieron los despegues desde la CDMX, Monterrey, Cancún y Mérida"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Este año, la IA ocupó un lugar relevante en la literatura mundial",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-29T09:34:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La literatura en México vivió un año de cambios y polémica en 2026, ejemplificado con el proceso de liquidación de Ediciones Era, uno de los sellos más importantes del país; la revelación de que la escritora Ximena Santaolalla convirtió en novela el abuso sexual que sufrió en…",
+      "url": "https://www.jornada.com.mx/2026/12/29/cultura/a05n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/29/cultura/a05n1cul?partner=rss",
+            "titulo": "Este año, la IA ocupó un lugar relevante en la literatura mundial",
+            "extracto": "La literatura en México vivió un año de cambios y polémica en 2026, ejemplificado con el proceso de liquidación de Ediciones Era, uno de los sellos más importantes del país; la revelación de que la escritora Ximena Santaolalla convirtió en novela el abuso sexual que sufrió en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los pronósticos de crecimiento para 2026 mejoraron de 1.2 a 1.9%",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-29T09:34:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Hace 12 meses, la carrera de los pronósticos de crecimiento para 2026 arrancó a la baja, pues las instituciones financieras del país pasaron de apostar que la economía de México avanzaría en promedio 1.2 por ciento a un 1.9 por ciento.",
+      "url": "https://www.jornada.com.mx/2026/12/29/economia/022n1eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/29/economia/022n1eco?partner=rss",
+            "titulo": "Los pronósticos de crecimiento para 2026 mejoraron de 1.2 a 1.9%",
+            "extracto": "Hace 12 meses, la carrera de los pronósticos de crecimiento para 2026 arrancó a la baja, pues las instituciones financieras del país pasaron de apostar que la economía de México avanzaría en promedio 1.2 por ciento a un 1.9 por ciento."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cayó 3.9% la suficiencia alimentaria: analistas",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-29T09:34:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Entre 2018 y 2026, la producción de granos en México cayó 16.2 por ciento y las importaciones aumentaron 35.2 por ciento; el reto no es abandonar la vocación exportadora, sino fortalecer la producción que México necesita con una política pública incluyente, afirmó el Grupo…",
+      "url": "https://www.jornada.com.mx/2026/12/29/economia/023n1eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/29/economia/023n1eco?partner=rss",
+            "titulo": "Cayó 3.9% la suficiencia alimentaria: analistas",
+            "extracto": "Entre 2018 y 2026, la producción de granos en México cayó 16.2 por ciento y las importaciones aumentaron 35.2 por ciento; el reto no es abandonar la vocación exportadora, sino fortalecer la producción que México necesita con una política pública incluyente, afirmó el Grupo…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Subieron los bancos 20% sus reservas en caso de impagos",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-29T09:34:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Entre enero y octubre, el conjunto de bancos privados que operan en México ha generado reservas para enfrentar posibles pérdidas por un monto que alcanza 221 mil 404 millones de pesos, de acuerdo con datos de la Comisión Nacional Bancaria y de Valores (CNBV).",
+      "url": "https://www.jornada.com.mx/2026/12/29/economia/023n2eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/29/economia/023n2eco?partner=rss",
+            "titulo": "Subieron los bancos 20% sus reservas en caso de impagos",
+            "extracto": "Entre enero y octubre, el conjunto de bancos privados que operan en México ha generado reservas para enfrentar posibles pérdidas por un monto que alcanza 221 mil 404 millones de pesos, de acuerdo con datos de la Comisión Nacional Bancaria y de Valores (CNBV)."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El precio del jitomate hizo crecer más la inflación",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-29T09:34:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La presidenta Claudia Shein-baum Pardo aseguró que el incremento en el precio del jitomate fue uno de los factores que presionaron la inflación en México el último mes de 2026.",
+      "url": "https://www.jornada.com.mx/2026/12/29/economia/023n3eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/29/economia/023n3eco?partner=rss",
+            "titulo": "El precio del jitomate hizo crecer más la inflación",
+            "extracto": "La presidenta Claudia Shein-baum Pardo aseguró que el incremento en el precio del jitomate fue uno de los factores que presionaron la inflación en México el último mes de 2026."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Roberta Lajous: “El Gobierno cubano no ve a México como un mediador con Estados Unidos”",
       "fuente": "El País México",
       "fecha": "2026-12-29T04:30:00.000Z",
@@ -11,13 +536,21 @@
         {
           "fuente": "France 24 Español",
           "url": "https://www.france24.com/es/video/20261228-as%C3%AD-reacciona-am%C3%A9rica-latina-al-ataque-de-estados-unidos-contra-cuba"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261229-el-inter%C3%A9s-hist%C3%B3rico-de-estados-unidos-sobre-cuba"
+        },
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261229-milei-viaja-a-estados-unidos-para-apoyar-a-trump-tras-su-decisi%C3%B3n-de-atacar-cuba"
         }
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://s.france24.com/media/display/5ec466f4-0312-11f2-8529-c96e65c7c051/w:1024/p:16x9/ES-20261228-110704-111450-CS.jpg",
-        "alt": "Imagen de la nota: Así reacciona América Latina al ataque de Estados Unidos contra Cuba",
-        "credito": "France 24 Español"
+        "url": "https://s.rfi.fr/media/display/8084380e-0372-11f2-a3da-595a5dbdf734/w:1024/p:16x9/2026-12-15T173320Z-72387871-RC2H8PAOIWOJ-RTRMADP-3-G20-SUMMIT.jpg",
+        "alt": "Imagen de la nota: Milei viaja a Estados Unidos para apoyar a Trump tras su decisión de atacar Cuba",
+        "credito": "RFI Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -36,6 +569,12 @@
             "url": "https://www.france24.com/es/video/20261228-as%C3%AD-reacciona-am%C3%A9rica-latina-al-ataque-de-estados-unidos-contra-cuba",
             "titulo": "Así reacciona América Latina al ataque de Estados Unidos contra Cuba",
             "extracto": "El mundo reacciona al ataque de Estados Unidos contra Cuba en la madrugada de este 28 de diciembre. En Latinoamérica, la presidenta de México, Claudia Sheinbaum, pidió respeto \"irrestricto\" a la soberanía de la isla, y el Gobierno de Brasil rechazó la \"injerencia en asuntos…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261229-milei-viaja-a-estados-unidos-para-apoyar-a-trump-tras-su-decisi%C3%B3n-de-atacar-cuba",
+            "titulo": "Milei viaja a Estados Unidos para apoyar a Trump tras su decisión de atacar Cuba",
+            "extracto": "El presidente argentino es uno de los pocos jefes de Estado de América Latina que decidió participar en la reunión del “Escudo de las Américas” este martes 29 de diciembre en Mar-a-Lago. El encuentro funcionará, en la práctica, como una reunión regional para avalar el ataque de…"
           }
         ]
       }
@@ -47,15 +586,19 @@
       "categoria": "mexico-mundo",
       "resumen": "El ataque contra La Habana exhibe una América Latina dividida y coloca al Gobierno de Sheinbaum con un menor margen diplomático debido a la presión de Washington",
       "url": "https://elpais.com/mexico/2026-12-29/de-venezuela-a-cuba-el-intervencionismo-de-trump-pone-en-alerta-la-seguridad-en-mexico.html",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cq0llz3k80rzo"
+        }
+      ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://imagenes.elpais.com/resizer/v2/5AWRSLLOWBCNLBSFOSWANZVUK4.jpg?auth=a720194fd4424eabf329adb39318fb0e41a8044492d6859b33f240fd70cbd03f",
-        "alt": "CUBA - ATAQUE EEUU",
-        "credito": "El País México"
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d814/live/fd004ee0-038b-11f2-961e-b970dd85c568.jpg",
+        "alt": "Imagen de la nota: Por qué a Trump le será difícil replicar en Cuba el modelo de Venezuela",
+        "credito": "BBC News Mundo"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -66,6 +609,12 @@
             "url": "https://elpais.com/mexico/2026-12-29/de-venezuela-a-cuba-el-intervencionismo-de-trump-pone-en-alerta-la-seguridad-en-mexico.html",
             "titulo": "De Venezuela a Cuba: el intervencionismo de Trump pone en alerta la seguridad en México",
             "extracto": "El ataque contra La Habana exhibe una América Latina dividida y coloca al Gobierno de Sheinbaum con un menor margen diplomático debido a la presión de Washington"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cq0llz3k80rzo",
+            "titulo": "Por qué a Trump le será difícil replicar en Cuba el modelo de Venezuela",
+            "extracto": "La captura de Nicolás Maduro en Venezuela abrió una nueva etapa de presión estadounidense sobre Cuba. Pero las diferencias políticas, militares e institucionales hacen mucho más difícil que Trump repita con éxito la fórmula venezolana en la isla."
           }
         ]
       }
@@ -81,13 +630,21 @@
         {
           "fuente": "El Sol de México",
           "url": "https://oem.com.mx/elsoldemexico/mundo/mexico-brasil-y-canada-piden-moderacion-y-desescalamiento-tras-ataques-de-eu-a-cuba-33758371"
+        },
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/trump-responde-a-sheinbaum-tras-condena-de-mexico-al-ataque-a-cuba-que-se-ocupe-de-sus-asuntos"
+        },
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-llevara-a-la-onu-postura-contra-intervencion-militar-y-bloqueo-a-cuba-sheinbaum-33761767"
         }
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://imagenes.elpais.com/resizer/v2/J33SDISEOVOJDB4NLANB5CLRYI.jpg?auth=fe21f01a28861d87790f0d891410bca1925d341b0a8c4bde88292059bfb639a0",
-        "alt": "México se ofrece como \"puente de diálogo\" tras el ataque de EE.UU. contra Cuba",
-        "credito": "El País México"
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/Dj2UKnD8XGOYuXFfbLHtUCWAAuU=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/TLSIHSHJUZCVPODZ6IS57ESTRI.jpeg",
+        "alt": "Trump responde a Sheinbaum tras condenar el ataque a Cuba. (Foto: EL FINANCIERO)",
+        "credito": "El Financiero (Nacional)"
       },
       "contraste": {
         "se_sabe": [],
@@ -106,6 +663,12 @@
             "url": "https://oem.com.mx/elsoldemexico/mundo/mexico-brasil-y-canada-piden-moderacion-y-desescalamiento-tras-ataques-de-eu-a-cuba-33758371",
             "titulo": "México, Brasil y Canadá piden moderación y desescalamiento tras ataques de EU a Cuba",
             "extracto": "Los Gobiernos de los tres países se mostraron dispuestos a apoyar y facilitar el diálogo, junto con sus socios regionales e internacionales y con el respaldo de las Naciones Unidas"
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/trump-responde-a-sheinbaum-tras-condena-de-mexico-al-ataque-a-cuba-que-se-ocupe-de-sus-asuntos",
+            "titulo": "Trump responde a Sheinbaum tras condena de México al ataque a Cuba: ‘Que se ocupe de sus asuntos’",
+            "extracto": "Trump respondió a Claudia Sheinbaum tras el ataque militar de Estados Unidos contra Cuba y pidió a la presidenta de México que se concentre en los problemas de seguridad de su país."
           }
         ]
       }
@@ -441,36 +1004,6 @@
       }
     },
     {
-      "titulo": "Trump responde a Sheinbaum tras condena de México al ataque a Cuba: ‘Que se ocupe de sus asuntos’",
-      "fuente": "El Financiero (Nacional)",
-      "fecha": "2026-12-28T17:37:55.000Z",
-      "categoria": "mexico-mundo",
-      "resumen": "Trump respondió a Claudia Sheinbaum tras el ataque militar de Estados Unidos contra Cuba y pidió a la presidenta de México que se concentre en los problemas de seguridad de su país.",
-      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/trump-responde-a-sheinbaum-tras-condena-de-mexico-al-ataque-a-cuba-que-se-ocupe-de-sus-asuntos",
-      "tambien_en": [],
-      "relevancia": 14,
-      "imagen": {
-        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/Dj2UKnD8XGOYuXFfbLHtUCWAAuU=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/TLSIHSHJUZCVPODZ6IS57ESTRI.jpeg",
-        "alt": "Trump responde a Sheinbaum tras condenar el ataque a Cuba. (Foto: EL FINANCIERO)",
-        "credito": "El Financiero (Nacional)"
-      },
-      "contraste": {
-        "estado": "una sola fuente",
-        "se_sabe": [],
-        "difieren": [],
-        "sin_confirmar": [],
-        "para_pensar": [],
-        "como_lo_cuenta": [
-          {
-            "fuente": "El Financiero (Nacional)",
-            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/28/trump-responde-a-sheinbaum-tras-condena-de-mexico-al-ataque-a-cuba-que-se-ocupe-de-sus-asuntos",
-            "titulo": "Trump responde a Sheinbaum tras condena de México al ataque a Cuba: ‘Que se ocupe de sus asuntos’",
-            "extracto": "Trump respondió a Claudia Sheinbaum tras el ataque militar de Estados Unidos contra Cuba y pidió a la presidenta de México que se concentre en los problemas de seguridad de su país."
-          }
-        ]
-      }
-    },
-    {
       "titulo": "Los subsidios a gasolinas cuestan 80,000 millones al erario, el gobierno descarta incentivos extras al IEPS",
       "fuente": "Expansión",
       "fecha": "2026-12-28T16:23:19.000Z",
@@ -586,6 +1119,793 @@
             "url": "https://expansion.mx/economia/2026/12/28/mexico-2027-inflacion-presiones-fiscales-tmec",
             "titulo": "México encara un 2027 de inflación persistente, presiones fiscales y tensiones comerciales",
             "extracto": "Economistas entrevistados por Expansión anticipan un crecimiento de apenas 2% en el mejor de los escenarios, aunque con dificultades para reducir el déficit público y riesgos derivados de la revisión del T-MEC."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cobalto, níquel y otros recursos naturales: ¿la riqueza que persigue Trump en Cuba?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-29T19:53:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cobalto, níquel y otros recursos naturales: ¿la riqueza que persigue Trump en Cuba?",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261229-cobalto-n%C3%ADquel-y-otros-recursos-naturales-la-riqueza-que-persigue-trump-en-cuba",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/187ce0f8-03a9-11f2-b3a5-b345180e84f4/w:1280/p:16x9/img-usa-cuba-nickel-cobalt-v1.jpg",
+        "alt": "Imagen de la nota: Cobalto, níquel y otros recursos naturales: ¿la riqueza que persigue Trump en Cuba?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261229-cobalto-n%C3%ADquel-y-otros-recursos-naturales-la-riqueza-que-persigue-trump-en-cuba",
+            "titulo": "Cobalto, níquel y otros recursos naturales: ¿la riqueza que persigue Trump en Cuba?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El \"lulismo\" vuelve a triunfar en Brasil: ¿cómo se explica la remontada?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-29T19:49:50.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Luiz Inácio Lula da Silva escribió una nueva página en la historia de Brasil con una remontada electoral sin precedentes que desafió a las encuestas, al bolsonarismo y a la tendencia política regional. A sus 81 años, el líder del Partido de los Trabajadores afronta su cuarto…",
+      "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261229-el-lulismo-vuelve-a-triunfar-en-brasil-c%C3%B3mo-se-explica-la-remontada",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/2af14f18-f8ae-11f1-8cc0-c96e65c7c051/w:1024/p:16x9/WEB-PORTADA-ESPECIALES-15DIC-BRASIL-LULA.png",
+        "alt": "Imagen de la nota: El \"lulismo\" vuelve a triunfar en Brasil: ¿cómo se explica la remontada?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261229-el-lulismo-vuelve-a-triunfar-en-brasil-c%C3%B3mo-se-explica-la-remontada",
+            "titulo": "El \"lulismo\" vuelve a triunfar en Brasil: ¿cómo se explica la remontada?",
+            "extracto": "Luiz Inácio Lula da Silva escribió una nueva página en la historia de Brasil con una remontada electoral sin precedentes que desafió a las encuestas, al bolsonarismo y a la tendencia política regional. A sus 81 años, el líder del Partido de los Trabajadores afronta su cuarto…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Google confirma el robo del código de dos modelos de inteligencia artificial de Gemini",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-29T19:47:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Google investiga el robo del código de dos de sus modelos de IA, mientras sigue sin confirmarse una posible relación con el incidente reportado por Mistral.",
+      "url": "https://www.excelsior.com.mx/tecnologia/google-confirma-robo-codigo-dos-modelos-inteligencia-artificial-gemini",
+      "tambien_en": [
+        {
+          "fuente": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/29/6b340d04d191b.png",
+        "alt": "Imagen de la nota: Google confirma el robo del código de dos modelos de inteligencia artificial de Gemini",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/tecnologia/google-confirma-robo-codigo-dos-modelos-inteligencia-artificial-gemini",
+            "titulo": "Google confirma el robo del código de dos modelos de inteligencia artificial de Gemini",
+            "extracto": "Google investiga el robo del código de dos de sus modelos de IA, mientras sigue sin confirmarse una posible relación con el incidente reportado por Mistral."
+          },
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach",
+            "titulo": "Google confirms hackers stole Gemini 4 AI model code in breach",
+            "extracto": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Juan Belikow: \"A EE. UU. parece no importarle la reacción internacional\"",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-29T19:47:41.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Pocas horas después del ataque de Estados Unidos contra Cuba, decenas de mandatarios, entre ellos los representantes de Rusia, China y Francia, alzaron la voz para repudiar la acción militar en la isla. Incluso la ONU convocó de emergencia a su Consejo de Seguridad. Aun así, en…",
+      "url": "https://www.france24.com/es/video/20261229-juan-belikow-a-ee-uu-parece-no-importarle-la-recci%C3%B3n-internacional",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/9bd43ede-03bc-11f2-9f89-c96e65c7c051/w:1024/p:16x9/ES-20261229-090646-091206-CS.jpg",
+        "alt": "Imagen de la nota: Juan Belikow: \"A EE. UU. parece no importarle la reacción internacional\"",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261229-juan-belikow-a-ee-uu-parece-no-importarle-la-recci%C3%B3n-internacional",
+            "titulo": "Juan Belikow: \"A EE. UU. parece no importarle la reacción internacional\"",
+            "extracto": "Pocas horas después del ataque de Estados Unidos contra Cuba, decenas de mandatarios, entre ellos los representantes de Rusia, China y Francia, alzaron la voz para repudiar la acción militar en la isla. Incluso la ONU convocó de emergencia a su Consejo de Seguridad. Aun así, en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Emmanuel Macron: una década en el poder y un legado difícil de definir",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-29T19:42:09.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En 2017, Emmanuel Macron llegó al Elíseo como el presidente más joven de la Quinta República, con la promesa de superar las divisiones tradicionales y modernizar Francia. Diez años y dos mandatos después, su balance está marcado por reformas económicas, protestas sociales, una…",
+      "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261229-emmanuel-macron-una-d%C3%A9cada-en-el-poder-y-un-legado-dif%C3%ADcil-de-definir",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/498f22a6-03bc-11f2-aa41-dda51d11c6f2/w:1024/p:16x9/WEB-PORTADA-14DIC-10-AN%CC%83OS-MACRON-1.jpg",
+        "alt": "Imagen de la nota: Emmanuel Macron: una década en el poder y un legado difícil de definir",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261229-emmanuel-macron-una-d%C3%A9cada-en-el-poder-y-un-legado-dif%C3%ADcil-de-definir",
+            "titulo": "Emmanuel Macron: una década en el poder y un legado difícil de definir",
+            "extracto": "En 2017, Emmanuel Macron llegó al Elíseo como el presidente más joven de la Quinta República, con la promesa de superar las divisiones tradicionales y modernizar Francia. Diez años y dos mandatos después, su balance está marcado por reformas económicas, protestas sociales, una…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Zuckerberg, Musk, Altman y otros directivos de la IA declararán ante el Congreso de EU",
+      "fuente": "El Economista",
+      "fecha": "2026-12-29T18:15:08.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La audiencia del 9 de febrero se enmarca en los esfuerzos del Congreso estadounidense por regular la IA ante la creciente preocupación por sus efectos en el empleo, la privacidad y la seguridad nacional.",
+      "url": "https://www.eleconomista.com.mx/internacionales/zuckerberg-musk-altman-otros-directivos-ia-declararan-congreso-eu-20261229-851127.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2023/08/11/66e82c49f0e75.jpeg",
+        "alt": "Imagen de la nota: Zuckerberg, Musk, Altman y otros directivos de la IA declararán ante el Congreso de EU",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/zuckerberg-musk-altman-otros-directivos-ia-declararan-congreso-eu-20261229-851127.html",
+            "titulo": "Zuckerberg, Musk, Altman y otros directivos de la IA declararán ante el Congreso de EU",
+            "extracto": "La audiencia del 9 de febrero se enmarca en los esfuerzos del Congreso estadounidense por regular la IA ante la creciente preocupación por sus efectos en el empleo, la privacidad y la seguridad nacional."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ucrania: bombardeos rusos dejan al menos cuatro muertos en Zaporiyia",
+      "fuente": "DW Español",
+      "fecha": "2026-12-29T18:02:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los ataques dejan también al menos nueve heridos. Zelenski había advertido de una intensificación de los ataques rusos.",
+      "url": "https://www.dw.com/es/ucrania-bombardeos-rusos-dejan-al-menos-cuatro-muertos-en-zaporiyia/a-80317097",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80315940_6.jpg",
+        "alt": "El agente toma fotos con su celular de un edificio de cuatro plantas con el techo hundido y todavía humeante tras un ataque aéreo ruso.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ucrania-bombardeos-rusos-dejan-al-menos-cuatro-muertos-en-zaporiyia/a-80317097",
+            "titulo": "Ucrania: bombardeos rusos dejan al menos cuatro muertos en Zaporiyia",
+            "extracto": "Los ataques dejan también al menos nueve heridos. Zelenski había advertido de una intensificación de los ataques rusos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La IA encuentra las fallas más rápido de lo que las empresas pueden corregirlas",
+      "fuente": "El Economista",
+      "fecha": "2026-12-29T17:51:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Un informe de Capgemini advierte que 85% de las organizaciones teme verse desbordado por las vulnerabilidades que revelan los modelos de vanguardia, mientras casi dos tercios tarda hasta 48 horas en corregir las críticas.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/ia-encuentra-fallas-rapido-empresas-corregirlas-20261229-851126.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/29/6b33f2991fb9f.jpeg",
+        "alt": "Imagen de la nota: La IA encuentra las fallas más rápido de lo que las empresas pueden corregirlas",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/ia-encuentra-fallas-rapido-empresas-corregirlas-20261229-851126.html",
+            "titulo": "La IA encuentra las fallas más rápido de lo que las empresas pueden corregirlas",
+            "extracto": "Un informe de Capgemini advierte que 85% de las organizaciones teme verse desbordado por las vulnerabilidades que revelan los modelos de vanguardia, mientras casi dos tercios tarda hasta 48 horas en corregir las críticas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Tanto Rusia como China muestran su apoyo a Cuba",
+      "fuente": "DW Español",
+      "fecha": "2026-12-29T17:49:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente cubano, Miguel Díaz-Canel, habló con Vladimir Putin por teléfono y ambos coincidieron en el \"carácter ilegal\" del ataque de Estados Unidos. El representante chino ante la ONU rechazó \"cualquier injerencia\".",
+      "url": "https://www.dw.com/es/tanto-rusia-como-china-muestran-su-apoyo-a-cuba/a-80317028",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80317025_6.jpg",
+        "alt": "Vista general de la reunión.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/tanto-rusia-como-china-muestran-su-apoyo-a-cuba/a-80317028",
+            "titulo": "Tanto Rusia como China muestran su apoyo a Cuba",
+            "extracto": "El presidente cubano, Miguel Díaz-Canel, habló con Vladimir Putin por teléfono y ambos coincidieron en el \"carácter ilegal\" del ataque de Estados Unidos. El representante chino ante la ONU rechazó \"cualquier injerencia\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "DW verifica: circulan videos engañosos sobre el ataque a Cuba",
+      "fuente": "DW Español",
+      "fecha": "2026-12-29T17:37:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Publicaciones virales en redes sociales muestran explosiones y calles en llamas, supuestamente tras el ataque de EE. UU. a Cuba. Pero los videos fueron grabados en otros lugares.",
+      "url": "https://www.dw.com/es/dw-verifica-circulan-videos-enga%C3%B1osos-sobre-el-ataque-a-cuba/a-80316371",
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cmd99274dw1go"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/c51kkmkwz4xeo"
+        },
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cv2dd3drjkrwo"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80307076_6.jpg",
+        "alt": "Militares caminan sobre los escombros de edificación.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/dw-verifica-circulan-videos-enga%C3%B1osos-sobre-el-ataque-a-cuba/a-80316371",
+            "titulo": "DW verifica: circulan videos engañosos sobre el ataque a Cuba",
+            "extracto": "Publicaciones virales en redes sociales muestran explosiones y calles en llamas, supuestamente tras el ataque de EE. UU. a Cuba. Pero los videos fueron grabados en otros lugares."
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cmd99274dw1go",
+            "titulo": "Las imágenes satelitales que muestran el antes y el después del ataque de EE.UU. contra Cuba",
+            "extracto": "Las imágenes del lugar exacto donde ocurrió el ataque perpetrado por EE.UU. tomadas antes y después permiten visualizar el daño provocado por las explosiones."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "3 de los momentos más tensos de la turbulenta relación entre Cuba y EE.UU.",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-29T17:35:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El bombardeo del 28 de diciembre es el último episodio de una turbulenta relación marcada por la tensión desde hace más de un siglo.",
+      "url": "https://www.bbc.com/mundo/articles/cm3vvwz6v4wpo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/43b0/live/a4b118e0-03aa-11f2-a41a-23ad6c33c3a9.jpg",
+        "alt": "Imagen de la nota: 3 de los momentos más tensos de la turbulenta relación entre Cuba y EE.UU.",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm3vvwz6v4wpo",
+            "titulo": "3 de los momentos más tensos de la turbulenta relación entre Cuba y EE.UU.",
+            "extracto": "El bombardeo del 28 de diciembre es el último episodio de una turbulenta relación marcada por la tensión desde hace más de un siglo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Donald Trump anuncia nuevo intercambio de prisioneros en Ucrania",
+      "fuente": "DW Español",
+      "fecha": "2026-12-29T16:34:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El presidente estadounidense afirma que 1.400 prisioneros rusos y ucranianos serán intercambiados los días 30 y 31 de diciembre a través de Bielorrusia gracias a la mediación de Estados Unidos.",
+      "url": "https://www.dw.com/es/donald-trump-anuncia-nuevo-intercambio-de-prisioneros-en-ucrania/a-80316765",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80316423_6.jpg",
+        "alt": "Una mujer y una niña pasan delante del cartel, que muestra el dibujo de un soldado ruso y la dirección de contacto para alistarse.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/donald-trump-anuncia-nuevo-intercambio-de-prisioneros-en-ucrania/a-80316765",
+            "titulo": "Donald Trump anuncia nuevo intercambio de prisioneros en Ucrania",
+            "extracto": "El presidente estadounidense afirma que 1.400 prisioneros rusos y ucranianos serán intercambiados los días 30 y 31 de diciembre a través de Bielorrusia gracias a la mediación de Estados Unidos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Wyoming declares state of emergency after flood of cyberattacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-29T16:32:43.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks",
+            "titulo": "Wyoming declares state of emergency after flood of cyberattacks",
+            "extracto": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Wall Street cae por segunda jornada ante repunte de rendimientos de los bonos",
+      "fuente": "El Economista",
+      "fecha": "2026-12-29T16:31:53.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los inversionistas mantienen la cautela ante las dudas sobre las inversiones en inteligencia artificial y las tensiones geopolíticas, en espera de las minutas de la Reserva Federal.",
+      "url": "https://www.eleconomista.com.mx/mercados/wall-street-cae-segunda-jornada-repunte-rendimientos-bonos-20261229-851113.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/image_1200_600/uploads/2026/09/16/6aaafda02b356.jpeg",
+        "alt": "Imagen de la nota: Wall Street cae por segunda jornada ante repunte de rendimientos de los bonos",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/mercados/wall-street-cae-segunda-jornada-repunte-rendimientos-bonos-20261229-851113.html",
+            "titulo": "Wall Street cae por segunda jornada ante repunte de rendimientos de los bonos",
+            "extracto": "Los inversionistas mantienen la cautela ante las dudas sobre las inversiones en inteligencia artificial y las tensiones geopolíticas, en espera de las minutas de la Reserva Federal."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "España: Alberto Núñez Feijóo recibe el encargo de formar gobierno",
+      "fuente": "DW Español",
+      "fecha": "2026-12-29T16:15:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El rey de encarga la tarea al líder del Partido Popular, que afirma disponer de mayoría para celebrar la investidura, fijada para el 12 y 13 de enero, a tiempo para representar a España en la próxima cumbre en Bruselas.",
+      "url": "https://www.dw.com/es/espa%C3%B1a-alberto-n%C3%BA%C3%B1ez-feij%C3%B3o-recibe-el-encargo-de-formar-gobierno/a-80316509",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80316538_6.jpg",
+        "alt": "El rey y el encargado de formar gobierno en España, con un tapiz de temática histórica detrás.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/espa%C3%B1a-alberto-n%C3%BA%C3%B1ez-feij%C3%B3o-recibe-el-encargo-de-formar-gobierno/a-80316509",
+            "titulo": "España: Alberto Núñez Feijóo recibe el encargo de formar gobierno",
+            "extracto": "El rey de encarga la tarea al líder del Partido Popular, que afirma disponer de mayoría para celebrar la investidura, fijada para el 12 y 13 de enero, a tiempo para representar a España en la próxima cumbre en Bruselas."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "The latest AI news we announced in December 2026",
+      "fuente": "Google AI Blog",
+      "fecha": "2026-12-29T15:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/dec-2026-ai-recap-hero-alt-mode.max-600x600.format-webp.webp",
+        "alt": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+        "credito": "Google AI Blog"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Google AI Blog",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
+            "titulo": "The latest AI news we announced in December 2026",
+            "extracto": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Hidden Claude Code data collector used on less than 10% of users",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-29T14:43:10.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users",
+            "titulo": "Hidden Claude Code data collector used on less than 10% of users",
+            "extracto": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Unauthorized exfiltration from a testing environment",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-29T14:16:35.000Z",
+      "categoria": "tecnologia",
+      "resumen": "https://www.theguardian.com/technology/2026/dec/29/google-sa... https://www.nytimes.com/2026/12/29/technology/google-attacke... ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=51104011 Points: 1148 # Comments: 601",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment",
+            "titulo": "Unauthorized exfiltration from a testing environment",
+            "extracto": "https://www.theguardian.com/technology/2026/dec/29/google-sa... https://www.nytimes.com/2026/12/29/technology/google-attacke... ---------------------------------------- Comments URL: https://news.ycombinator.com/item?id=51104011 Points: 1148 # Comments: 601"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "PlayStation has been training AI on your personal data for months",
+      "fuente": "The Verge",
+      "fecha": "2026-12-29T13:57:14.000Z",
+      "categoria": "ia",
+      "resumen": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom…",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "A photo of the PlayStation 5 console with its controller in front of a blue illustrative background made up of tiled PS5 consoles.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+            "titulo": "PlayStation has been training AI on your personal data for months",
+            "extracto": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "A guide to Congress’ big plans for Big Tech",
+      "fuente": "The Verge",
+      "fecha": "2026-12-29T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to…",
+      "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "Donkey with pixels",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+            "titulo": "A guide to Congress’ big plans for Big Tech",
+            "extracto": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La retirada de la FINUL amenaza con dejar un vacío de seguridad en el sur del Líbano",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-29T12:52:30.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Fuerza Provisional de las Naciones Unidas en el Líbano (FINUL), una misión de mantenimiento de la paz de la ONU desplegada en el sur del país, se retirará el 31 de diciembre. Líbano y Francia buscan que la FINUL siga operativa durante su desmantelamiento para evitar un vacío…",
+      "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261229-la-retirada-de-la-finul-amenaza-con-dejar-un-vac%C3%ADo-de-seguridad-en-el-sur-del-l%C3%ADbano",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/a4d387b4-ed65-11f1-bb86-7f8fe5b7a3f8/w:1024/p:16x9/AP26328632031430.jpg",
+        "alt": "Imagen de la nota: La retirada de la FINUL amenaza con dejar un vacío de seguridad en el sur del Líbano",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261229-la-retirada-de-la-finul-amenaza-con-dejar-un-vac%C3%ADo-de-seguridad-en-el-sur-del-l%C3%ADbano",
+            "titulo": "La retirada de la FINUL amenaza con dejar un vacío de seguridad en el sur del Líbano",
+            "extracto": "La Fuerza Provisional de las Naciones Unidas en el Líbano (FINUL), una misión de mantenimiento de la paz de la ONU desplegada en el sur del país, se retirará el 31 de diciembre. Líbano y Francia buscan que la FINUL siga operativa durante su desmantelamiento para evitar un vacío…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Canadá, víctima colateral del enfrentamiento de EEUU con Cuba",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-29T12:33:28.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los ataques estadounidenses contra Cuba aumentan la incertidumbre para cientos de trabajadores canadienses. A diferencia de Estados Unidos, Canadá nunca rompió sus relaciones diplomáticas con Cuba tras la revolución castrista. Incluso se consolidó como uno de los principales…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261229-canad%C3%A1-v%C3%ADctima-colateral-del-enfrentamiento-de-eeuu-con-cuba",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/1659a6bc-0359-11f2-8bb1-c96e65c7c051/w:1024/p:16x9/AP26350685492834.jpg",
+        "alt": "Imagen de la nota: Canadá, víctima colateral del enfrentamiento de EEUU con Cuba",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261229-canad%C3%A1-v%C3%ADctima-colateral-del-enfrentamiento-de-eeuu-con-cuba",
+            "titulo": "Canadá, víctima colateral del enfrentamiento de EEUU con Cuba",
+            "extracto": "Los ataques estadounidenses contra Cuba aumentan la incertidumbre para cientos de trabajadores canadienses. A diferencia de Estados Unidos, Canadá nunca rompió sus relaciones diplomáticas con Cuba tras la revolución castrista. Incluso se consolidó como uno de los principales…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cuba: Detenido el dirigente opositor Manuel Cuesta Morúa",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-29T12:11:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El líder disidente fue detenido el lunes en La Habana poco después del ataque estadounidense contra instalaciones militares, denunció este martes la organización que preside.",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261229-cuba-detenido-el-dirigente-opositor-manuel-cuesta-mor%C3%BAa",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/cae417f4-6f05-11f1-8d9a-005056bfb2b6/w:1024/p:16x9/000-15W9UQ.jpg",
+        "alt": "Imagen de la nota: Cuba: Detenido el dirigente opositor Manuel Cuesta Morúa",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261229-cuba-detenido-el-dirigente-opositor-manuel-cuesta-mor%C3%BAa",
+            "titulo": "Cuba: Detenido el dirigente opositor Manuel Cuesta Morúa",
+            "extracto": "El líder disidente fue detenido el lunes en La Habana poco después del ataque estadounidense contra instalaciones militares, denunció este martes la organización que preside."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Le Pen y Mélenchon lideran y Lisnard irrumpe en la carrera a tres meses de las presidenciales",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-29T11:44:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "A poco más de tres meses de la primera vuelta, adelantada al 11 de abril, las encuestas dibujan un panorama convulsionado. RFI analiza las relaciones de fuerzas: un favorito que pierde impulso, un candidato inesperado que se ha convertido en un serio aspirante y una serie de…",
+      "url": "https://www.rfi.fr/es/francia/20261229-le-pen-y-m%C3%A9lenchon-lideran-y-lisnard-irrumpe-en-la-carrera-a-tres-meses-de-las-presidenciales",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/1fab8788-02e3-11f2-94f7-216aed18483f/w:1024/p:16x9/Montage-presidentielle-Le-Pen-Melenchon-Lisnard.jpg",
+        "alt": "Imagen de la nota: Le Pen y Mélenchon lideran y Lisnard irrumpe en la carrera a tres meses de las presidenciales",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/francia/20261229-le-pen-y-m%C3%A9lenchon-lideran-y-lisnard-irrumpe-en-la-carrera-a-tres-meses-de-las-presidenciales",
+            "titulo": "Le Pen y Mélenchon lideran y Lisnard irrumpe en la carrera a tres meses de las presidenciales",
+            "extracto": "A poco más de tres meses de la primera vuelta, adelantada al 11 de abril, las encuestas dibujan un panorama convulsionado. RFI analiza las relaciones de fuerzas: un favorito que pierde impulso, un candidato inesperado que se ha convertido en un serio aspirante y una serie de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-29T11:37:46.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html Comments URL: https://news.ycombinator.com/item?id=51102198 Points: 606 # Comments: 342",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+            "titulo": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+            "extracto": "Article URL: https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html Comments URL: https://news.ycombinator.com/item?id=51102198 Points: 606 # Comments: 342"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Anthropic removes Claude feature that silently scanned your devices",
+      "fuente": "The Verge",
+      "fecha": "2026-12-29T11:11:29.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "STKB364_CLAUDE_2_C_96d15c (3)",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+            "titulo": "Anthropic removes Claude feature that silently scanned your devices",
+            "extracto": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese…"
           }
         ]
       }
@@ -712,15 +2032,19 @@
       "categoria": "mexico-mundo",
       "resumen": "El presidente de Estados Unidos, Donald Trump, justificó el ataque militar del lunes contra La Habana al afirmar que el arsenal de drones de Cuba amenazaba...",
       "url": "https://www.excelsior.com.mx/internacional/expertos-califican-pequenos-y-poco-sofisticados-drones-atacados-por-eu-cuba",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261229-pedro-vel%C3%A1zquez-ee-uu-hizo-una-jugada-para-demostrar-que-tiene-poder-sobre-cuba"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/28/6b3332f2789d5.jpeg",
-        "alt": "Imagen de la nota: Expertos califican de \"pequeños\" y \"poco sofisticados\" los drones atacados por EU en Cuba",
-        "credito": "Excélsior"
+        "url": "https://s.france24.com/media/display/dfa0f138-032c-11f2-a781-59ec80bf33d0/w:1024/p:16x9/ES-20261228-193918-194048-CS.jpg",
+        "alt": "Imagen de la nota: Pedro Velázquez: \"EE. UU. hizo una jugada para demostrar que tiene poder sobre Cuba\"",
+        "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -731,6 +2055,12 @@
             "url": "https://www.excelsior.com.mx/internacional/expertos-califican-pequenos-y-poco-sofisticados-drones-atacados-por-eu-cuba",
             "titulo": "Expertos califican de \"pequeños\" y \"poco sofisticados\" los drones atacados por EU en Cuba",
             "extracto": "El presidente de Estados Unidos, Donald Trump, justificó el ataque militar del lunes contra La Habana al afirmar que el arsenal de drones de Cuba amenazaba..."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261229-pedro-vel%C3%A1zquez-ee-uu-hizo-una-jugada-para-demostrar-que-tiene-poder-sobre-cuba",
+            "titulo": "Pedro Velázquez: \"EE. UU. hizo una jugada para demostrar que tiene poder sobre Cuba\"",
+            "extracto": "El presidente de Estados Unidos, Donald Trump, llevó a cabo este 28 de diciembre un \"ataque de precisión\" contra Cuba. Aunque la ofensiva tuvo un amplio alcance contra instalaciones militares y generó reacciones internacionales, no provocó un impacto similar al de la captura…"
           }
         ]
       }
@@ -796,36 +2126,6 @@
       }
     },
     {
-      "titulo": "Pedro Velázquez: \"EE. UU. hizo una jugada para demostrar que tiene poder sobre Cuba\"",
-      "fuente": "France 24 Español",
-      "fecha": "2026-12-29T02:36:39.000Z",
-      "categoria": "mexico-mundo",
-      "resumen": "El presidente de Estados Unidos, Donald Trump, llevó a cabo este 28 de diciembre un \"ataque de precisión\" contra Cuba. Aunque la ofensiva tuvo un amplio alcance contra instalaciones militares y generó reacciones internacionales, no provocó un impacto similar al de la captura…",
-      "url": "https://www.france24.com/es/video/20261229-pedro-vel%C3%A1zquez-ee-uu-hizo-una-jugada-para-demostrar-que-tiene-poder-sobre-cuba",
-      "tambien_en": [],
-      "relevancia": 5,
-      "imagen": {
-        "url": "https://s.france24.com/media/display/dfa0f138-032c-11f2-a781-59ec80bf33d0/w:1024/p:16x9/ES-20261228-193918-194048-CS.jpg",
-        "alt": "Imagen de la nota: Pedro Velázquez: \"EE. UU. hizo una jugada para demostrar que tiene poder sobre Cuba\"",
-        "credito": "France 24 Español"
-      },
-      "contraste": {
-        "estado": "una sola fuente",
-        "se_sabe": [],
-        "difieren": [],
-        "sin_confirmar": [],
-        "para_pensar": [],
-        "como_lo_cuenta": [
-          {
-            "fuente": "France 24 Español",
-            "url": "https://www.france24.com/es/video/20261229-pedro-vel%C3%A1zquez-ee-uu-hizo-una-jugada-para-demostrar-que-tiene-poder-sobre-cuba",
-            "titulo": "Pedro Velázquez: \"EE. UU. hizo una jugada para demostrar que tiene poder sobre Cuba\"",
-            "extracto": "El presidente de Estados Unidos, Donald Trump, llevó a cabo este 28 de diciembre un \"ataque de precisión\" contra Cuba. Aunque la ofensiva tuvo un amplio alcance contra instalaciones militares y generó reacciones internacionales, no provocó un impacto similar al de la captura…"
-          }
-        ]
-      }
-    },
-    {
       "titulo": "EEUU destruye dron marítimo iraní sospechoso de colocar minas en Ormuz",
       "fuente": "DW Español",
       "fecha": "2026-12-29T02:06:00.000Z",
@@ -862,15 +2162,23 @@
       "categoria": "mexico-mundo",
       "resumen": "La Pequeña Habana de Miami se llenó este lunes de personas que celebraron el ataque que EE.UU. lanzó contra Cuba esta madrugada. Sin embargo, también se oyeron que expresaron su rechazo a una guerra en la isla.",
       "url": "https://www.bbc.com/mundo/articles/cmj667eg620wo",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261229-el-ataque-de-trump-as%C3%AD-fue-la-primera-ofensiva-militar-en-suelo-cubano-en-m%C3%A1s-de-60-a%C3%B1os"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261229-el-fin-de-la-revoluci%C3%B3n-no-garantiza-una-cuba-libre-puede-ser-controlada-por-ee-uu-ted-henken"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/accb/live/24e5fc90-0317-11f2-86f1-53db17295282.jpg",
-        "alt": "Imagen de la nota: \"Trump está haciendo lo que ningún presidente hizo\": el exilio cubano en Miami celebra el ataque de EE.UU. a Cuba pese a las dudas sobre lo que viene",
-        "credito": "BBC News Mundo"
+        "url": "https://s.france24.com/media/display/e24ec558-031e-11f2-9a9b-216aed18483f/w:1024/p:16x9/2026-12-28T211622Z-1364620064-RC28HPALSRQD-RTRMADP-3-CUBA-CRISIS-SATELLITE.jpg",
+        "alt": "Imagen de la nota: El ataque de Trump: así fue la primera ofensiva militar en suelo cubano en más de 60 años",
+        "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -881,66 +2189,12 @@
             "url": "https://www.bbc.com/mundo/articles/cmj667eg620wo",
             "titulo": "\"Trump está haciendo lo que ningún presidente hizo\": el exilio cubano en Miami celebra el ataque de EE.UU. a Cuba pese a las dudas sobre lo que viene",
             "extracto": "La Pequeña Habana de Miami se llenó este lunes de personas que celebraron el ataque que EE.UU. lanzó contra Cuba esta madrugada. Sin embargo, también se oyeron que expresaron su rechazo a una guerra en la isla."
-          }
-        ]
-      }
-    },
-    {
-      "titulo": "El ataque de Trump: así fue la primera ofensiva militar en suelo cubano en más de 60 años",
-      "fuente": "France 24 Español",
-      "fecha": "2026-12-29T01:45:20.000Z",
-      "categoria": "mexico-mundo",
-      "resumen": "Estados Unidos puso fin a la especulación y atacó a Cuba en la madrugada del 28 de diciembre, tras semanas de amenazas por parte de Donald Trump. Según el presidente, la isla había desarrollado un arsenal con drones “ sofisticados”. La Habana negó las acusaciones y subraya su…",
-      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261229-el-ataque-de-trump-as%C3%AD-fue-la-primera-ofensiva-militar-en-suelo-cubano-en-m%C3%A1s-de-60-a%C3%B1os",
-      "tambien_en": [],
-      "relevancia": 5,
-      "imagen": {
-        "url": "https://s.france24.com/media/display/e24ec558-031e-11f2-9a9b-216aed18483f/w:1024/p:16x9/2026-12-28T211622Z-1364620064-RC28HPALSRQD-RTRMADP-3-CUBA-CRISIS-SATELLITE.jpg",
-        "alt": "Imagen de la nota: El ataque de Trump: así fue la primera ofensiva militar en suelo cubano en más de 60 años",
-        "credito": "France 24 Español"
-      },
-      "contraste": {
-        "estado": "una sola fuente",
-        "se_sabe": [],
-        "difieren": [],
-        "sin_confirmar": [],
-        "para_pensar": [],
-        "como_lo_cuenta": [
+          },
           {
             "fuente": "France 24 Español",
             "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261229-el-ataque-de-trump-as%C3%AD-fue-la-primera-ofensiva-militar-en-suelo-cubano-en-m%C3%A1s-de-60-a%C3%B1os",
             "titulo": "El ataque de Trump: así fue la primera ofensiva militar en suelo cubano en más de 60 años",
             "extracto": "Estados Unidos puso fin a la especulación y atacó a Cuba en la madrugada del 28 de diciembre, tras semanas de amenazas por parte de Donald Trump. Según el presidente, la isla había desarrollado un arsenal con drones “ sofisticados”. La Habana negó las acusaciones y subraya su…"
-          }
-        ]
-      }
-    },
-    {
-      "titulo": "'El fin de la revolución no garantiza una Cuba libre, puede ser controlada por EE. UU.': Ted Henken",
-      "fuente": "France 24 Español",
-      "fecha": "2026-12-29T01:26:36.000Z",
-      "categoria": "mexico-mundo",
-      "resumen": "En Miami, cubanos se congregaron para celebrar el ataque de Estados Unidos contra La Habana con consignas como \"Cuba libre\", una expresión que tiene distintos matices según la perspectiva desde la que se analice. Además, para algunos expertos, la libertad de Cuba también pasa…",
-      "url": "https://www.france24.com/es/video/20261229-el-fin-de-la-revoluci%C3%B3n-no-garantiza-una-cuba-libre-puede-ser-controlada-por-ee-uu-ted-henken",
-      "tambien_en": [],
-      "relevancia": 5,
-      "imagen": {
-        "url": "https://s.france24.com/media/display/93e689fc-0321-11f2-839b-93f4f5b28d02/w:1024/p:16x9/ES-20261228-193259-193516-CS.jpg",
-        "alt": "Imagen de la nota: 'El fin de la revolución no garantiza una Cuba libre, puede ser controlada por EE. UU.': Ted Henken",
-        "credito": "France 24 Español"
-      },
-      "contraste": {
-        "estado": "una sola fuente",
-        "se_sabe": [],
-        "difieren": [],
-        "sin_confirmar": [],
-        "para_pensar": [],
-        "como_lo_cuenta": [
-          {
-            "fuente": "France 24 Español",
-            "url": "https://www.france24.com/es/video/20261229-el-fin-de-la-revoluci%C3%B3n-no-garantiza-una-cuba-libre-puede-ser-controlada-por-ee-uu-ted-henken",
-            "titulo": "'El fin de la revolución no garantiza una Cuba libre, puede ser controlada por EE. UU.': Ted Henken",
-            "extracto": "En Miami, cubanos se congregaron para celebrar el ataque de Estados Unidos contra La Habana con consignas como \"Cuba libre\", una expresión que tiene distintos matices según la perspectiva desde la que se analice. Además, para algunos expertos, la libertad de Cuba también pasa…"
           }
         ]
       }
