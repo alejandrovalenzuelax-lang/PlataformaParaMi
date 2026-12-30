@@ -1,6 +1,626 @@
 {
   "noticias": [
     {
+      "titulo": "Retira Semar más de 78 mil toneladas de sargazo en Quintana Roo en 2026",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-30T18:35:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Armada de México reforzó las labores de vigilancia y recolección durante la temporada vacacional",
+      "url": "https://www.excelsior.com.mx/nacional/retira-semar-mas-78-mil-toneladas-sargazo-quintana-roo-2026",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/30/6b354a0b77b2b.jpeg",
+        "alt": "Imagen de la nota: Retira Semar más de 78 mil toneladas de sargazo en Quintana Roo en 2026",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/retira-semar-mas-78-mil-toneladas-sargazo-quintana-roo-2026",
+            "titulo": "Retira Semar más de 78 mil toneladas de sargazo en Quintana Roo en 2026",
+            "extracto": "La Armada de México reforzó las labores de vigilancia y recolección durante la temporada vacacional"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Influenza golpea a Colima y Jalisco; duplican muertes en una semana",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-30T18:33:38.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Ambas entidades concentran el 24 por ciento de las defunciones por influenza en México, con seis fallecimientos cada una.",
+      "url": "https://www.excelsior.com.mx/nacional/influenza-golpea-colima-y-jalisco-duplican-muertes-semana",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/30/6b354db92b9ec.jpeg",
+        "alt": "Imagen de la nota: Influenza golpea a Colima y Jalisco; duplican muertes en una semana",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/influenza-golpea-colima-y-jalisco-duplican-muertes-semana",
+            "titulo": "Influenza golpea a Colima y Jalisco; duplican muertes en una semana",
+            "extracto": "Ambas entidades concentran el 24 por ciento de las defunciones por influenza en México, con seis fallecimientos cada una."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Holman busca rentabilizar la compra de Ariza con contratos regionales y servicios para flotillas",
+      "fuente": "Expansión",
+      "fecha": "2026-12-30T18:28:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Josué Chávez, director interino de Holman México, explica cómo la compañía aprovechará su cartera de clientes en EU y Canadá, ampliará sus servicios de administración de flotillas y la penetración del arrendamiento.",
+      "url": "https://expansion.mx/empresas/2026/12/30/holman-rentabilizar-compra-ariza-contrato-regional-flotillas",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/49a6c10/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fc8%2F0a%2F8663d12946e0b7d57cd59994ff37%2Fholman-ariza-grupo-zapata-mexico.png",
+        "alt": "Imagen de la nota: Holman busca rentabilizar la compra de Ariza con contratos regionales y servicios para flotillas",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/empresas/2026/12/30/holman-rentabilizar-compra-ariza-contrato-regional-flotillas",
+            "titulo": "Holman busca rentabilizar la compra de Ariza con contratos regionales y servicios para flotillas",
+            "extracto": "Josué Chávez, director interino de Holman México, explica cómo la compañía aprovechará su cartera de clientes en EU y Canadá, ampliará sus servicios de administración de flotillas y la penetración del arrendamiento."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿No tienes IMSS ni ISSSTE? El Servicio Universal de Salud te podrá atender gratis en caso de emergencia",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2026-12-30T18:15:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "México pondrá en marcha el próximo 1 de enero la primera etapa de su Servicio Universal de Salud (SUS), que permitirá a los pacientes recibir atención médica de urgencia gratuita en 24 de los 32 estados del país.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/30/no-tienes-imss-ni-issste-el-servicio-universal-de-salud-te-podra-atender-gratis-en-caso-de-emergencia",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/iSo3FdYENWcfiZ2vPkJyB-huTvo=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/KMXU4VYCKVFJJAV34QRIMJBCMQ.jpg",
+        "alt": "El programa, anunciado en abril pasado, comenzará en los 24 estados donde el Gobierno federal asumió la administración de los servicios sanitarios estatales a través del IMSS-Bienestar. EFE",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/30/no-tienes-imss-ni-issste-el-servicio-universal-de-salud-te-podra-atender-gratis-en-caso-de-emergencia",
+            "titulo": "¿No tienes IMSS ni ISSSTE? El Servicio Universal de Salud te podrá atender gratis en caso de emergencia",
+            "extracto": "México pondrá en marcha el próximo 1 de enero la primera etapa de su Servicio Universal de Salud (SUS), que permitirá a los pacientes recibir atención médica de urgencia gratuita en 24 de los 32 estados del país."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México cierra 2026 con mejores números, pero sin recuperar la confianza empresarial",
+      "fuente": "Expansión",
+      "fecha": "2026-12-30T18:04:42.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Coparmex advierte que la incertidumbre jurídica, la inseguridad y la informalidad dificultan consolidar la recuperación económica del país.",
+      "url": "https://expansion.mx/economia/2026/12/30/mexico-recuperacion-economica-confianza-empresarial-coparmex",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/009898c/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F8c%2F8d%2Fa7efcfc641918491dcf76cb75406%2Feconomia-mexico-2026-crecimiento-confianza-empresarial.jpg",
+        "alt": "Imagen de la nota: México cierra 2026 con mejores números, pero sin recuperar la confianza empresarial",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/30/mexico-recuperacion-economica-confianza-empresarial-coparmex",
+            "titulo": "México cierra 2026 con mejores números, pero sin recuperar la confianza empresarial",
+            "extracto": "La Coparmex advierte que la incertidumbre jurídica, la inseguridad y la informalidad dificultan consolidar la recuperación económica del país."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "PRI rechaza que México se convierta en refugio de líderes del régimen cubano; es un tema de seguridad nacional, considera",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-30T17:57:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Alito Moreno, dirigente del partido, expresó su solidaridad con el pueblo cubano ante la dictadura",
+      "url": "https://www.eluniversal.com.mx/nacion/pri-rechaza-que-mexico-se-convierta-en-refugio-de-lideres-del-regimen-cubano-es-un-tema-de-seguridad-nacional-considera",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/ET3WRT7WR5HPRDT7WAANUJU5Z4.jpg?auth=3c655bb067e4adb1dccf807d8a2c2563b6d7fb57182c7ee4f4380a57f1847ad0&smart=true&width=500",
+        "alt": "Alito Moreno, dirigente del PRI. Foto: Galo Cañas / Cuartoscuro",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/pri-rechaza-que-mexico-se-convierta-en-refugio-de-lideres-del-regimen-cubano-es-un-tema-de-seguridad-nacional-considera",
+            "titulo": "PRI rechaza que México se convierta en refugio de líderes del régimen cubano; es un tema de seguridad nacional, considera",
+            "extracto": "Alito Moreno, dirigente del partido, expresó su solidaridad con el pueblo cubano ante la dictadura"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México despliega fuerzas especiales ante la ola de violencia en Sinaloa",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-30T17:52:22.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Gobierno de Claudia Sheinbaum desplegó a cerca de 100 integrantes de las fuerzas especiales del ejército mexicano en Sinaloa para intentar contener la ola de violencia que azota al estado. En los últimos días se han registrado más de 20 víctimas fatales, en medio de disputas…",
+      "url": "https://www.france24.com/es/video/20261230-m%C3%A9xico-despliega-fuerzas-especiales-ante-la-ola-de-violencia-en-sinaloa",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/c6a0ca94-0473-11f2-b46a-595a5dbdf734/w:1024/p:16x9/ES-20261230-080736-081038-CS.jpg",
+        "alt": "Imagen de la nota: México despliega fuerzas especiales ante la ola de violencia en Sinaloa",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261230-m%C3%A9xico-despliega-fuerzas-especiales-ante-la-ola-de-violencia-en-sinaloa",
+            "titulo": "México despliega fuerzas especiales ante la ola de violencia en Sinaloa",
+            "extracto": "El Gobierno de Claudia Sheinbaum desplegó a cerca de 100 integrantes de las fuerzas especiales del ejército mexicano en Sinaloa para intentar contener la ola de violencia que azota al estado. En los últimos días se han registrado más de 20 víctimas fatales, en medio de disputas…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum defiende ayuda humanitaria a Cuba y cuestiona a quienes rechazan el apoyo; \"no tienen corazón\", les dice",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-30T16:28:09.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Presidenta sostuvo que México continuará enviando ayuda mediante distintos mecanismos de cooperación internacional",
+      "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-defiende-ayuda-humanitaria-a-cuba-y-cuestiona-a-quienes-rechazan-el-apoyo-no-tienen-corazon-les-dice",
+      "tambien_en": [
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/mexico/cuba-no-representaba-una-amenaza-que-justificara-el-ataque-de-eu-dice-sheinbaum-33772224"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/73CP6CYSKFA3ZEGDMISAKWJ7Y4.jpg?auth=8cf9a67f9e2457d294b13b7dfa51443512c7693ca4562cafd697231173712af9&smart=true&width=500",
+        "alt": "Presidenta Claudia Sheinbaum durante su conferencia de prensa desde Palacio Nacional este 30 de diciembre. Foto: Gabriel Pano / EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-defiende-ayuda-humanitaria-a-cuba-y-cuestiona-a-quienes-rechazan-el-apoyo-no-tienen-corazon-les-dice",
+            "titulo": "Sheinbaum defiende ayuda humanitaria a Cuba y cuestiona a quienes rechazan el apoyo; \"no tienen corazón\", les dice",
+            "extracto": "La Presidenta sostuvo que México continuará enviando ayuda mediante distintos mecanismos de cooperación internacional"
+          },
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/cuba-no-representaba-una-amenaza-que-justificara-el-ataque-de-eu-dice-sheinbaum-33772224",
+            "titulo": "Cuba no representaba una amenaza que justificara el ataque de EU, dice Sheinbaum",
+            "extracto": "México pidió ante la ONU evitar nuevas incursiones militares y permitir el ingreso de combustible a la isla por razones humanitarias"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Sheinbaum desea feliz Año Nuevo al pueblo de México; \"que sea un año muy bueno para todas y todos en 2027\", expresa",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-30T15:56:57.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Al finalizar su última conferencia de prensa del 2026, la Presidenta se tomó fotografías con algunos youtubers",
+      "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-desea-feliz-ano-nuevo-al-pueblo-de-mexico-que-sea-un-ano-muy-bueno-para-todas-y-todos-en-2027-expresa",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/7B4FE5CNFNEQNEGUSMNQEJPH3M.jpg?auth=8a520148ff578a8e75beebda71cdf74b8fdf0592851e7227eeff6faa743f8480&smart=true&width=500",
+        "alt": "Presidenta Claudia Sheinbaum durante su conferencia de prensa desde Palacio Nacional este 30 de diciembre. Foto: Gabriel Pano / EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/sheinbaum-desea-feliz-ano-nuevo-al-pueblo-de-mexico-que-sea-un-ano-muy-bueno-para-todas-y-todos-en-2027-expresa",
+            "titulo": "Sheinbaum desea feliz Año Nuevo al pueblo de México; \"que sea un año muy bueno para todas y todos en 2027\", expresa",
+            "extracto": "Al finalizar su última conferencia de prensa del 2026, la Presidenta se tomó fotografías con algunos youtubers"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Salud reporta aumento de influenza H1N1 en México; registra 52 muertes, tres víctimas ya vacunadas",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-30T15:56:20.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "David Kershenobich, secretario de Salud, hizo un llamado a la población a que se vacune durante la temporada invernal",
+      "url": "https://www.eluniversal.com.mx/nacion/salud-reporta-aumento-de-influenza-h1n1-en-mexico-registra-52-muertes-tres-victimas-ya-vacunadas",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/XAZSEC6EEVAW5IXCZQM64EWP7U.jpg?auth=992454def85934a5ac377c8a3149ede8439e84212fdd5c3e42be69da41b23307&smart=true&width=500",
+        "alt": "David Kershenobich, secretario de Salud, durante la conferencia de prensa de la presidenta Claudia Sheinbaum este 30 de diciembre desde Palacio Nacional. Foto: Gabriel Pano / EL UNIVERSAL",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/salud-reporta-aumento-de-influenza-h1n1-en-mexico-registra-52-muertes-tres-victimas-ya-vacunadas",
+            "titulo": "Salud reporta aumento de influenza H1N1 en México; registra 52 muertes, tres víctimas ya vacunadas",
+            "extracto": "David Kershenobich, secretario de Salud, hizo un llamado a la población a que se vacune durante la temporada invernal"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México emite alerta de viaje a China por MERS-CoV: qué es, síntomas y cómo se transmite",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-30T15:46:08.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Secretaría de Salud alertó sobre tres casos confirmados y una defunción por el síndrome respiratorio de Oriente Medio (MERS-CoV) en Urumqi, China.",
+      "url": "https://www.excelsior.com.mx/salud/secretaria-salud-mexico-emite-alerta-viaje-china-mers-cov-que-es-sintomas-como-transmite",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/30/6b3523b3d4c37.jpeg",
+        "alt": "Imagen de la nota: México emite alerta de viaje a China por MERS-CoV: qué es, síntomas y cómo se transmite",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/salud/secretaria-salud-mexico-emite-alerta-viaje-china-mers-cov-que-es-sintomas-como-transmite",
+            "titulo": "México emite alerta de viaje a China por MERS-CoV: qué es, síntomas y cómo se transmite",
+            "extracto": "La Secretaría de Salud alertó sobre tres casos confirmados y una defunción por el síndrome respiratorio de Oriente Medio (MERS-CoV) en Urumqi, China."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Pastelería Ideal empezó con un pequeño expendio en plena guerra y hoy esconde un negocio que alimenta al Valle de México",
+      "fuente": "Expansión",
+      "fecha": "2026-12-30T15:34:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Casi un siglo después de su fundación, la empresa conserva un esquema de distribución que conecta su establecimiento del Centro Histórico con cientos de vendedores.",
+      "url": "https://expansion.mx/empresas/2026/12/30/pasteleria-ideal-historia-modelo-negocio-centenario",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/45606ef/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fbe%2F33%2F56b04bdb46fd927cb2362e7c5510%2Fpasteleria-ideal.jpg",
+        "alt": "Imagen de la nota: Pastelería Ideal empezó con un pequeño expendio en plena guerra y hoy esconde un negocio que alimenta al Valle de México",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/empresas/2026/12/30/pasteleria-ideal-historia-modelo-negocio-centenario",
+            "titulo": "Pastelería Ideal empezó con un pequeño expendio en plena guerra y hoy esconde un negocio que alimenta al Valle de México",
+            "extracto": "Casi un siglo después de su fundación, la empresa conserva un esquema de distribución que conecta su establecimiento del Centro Histórico con cientos de vendedores."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "DIF CDMX abre curso gratuito de Lengua de Señas Mexicana: ¿cuáles son los requisitos para inscribirse?",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-30T11:42:07.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El registro estará abierto hasta el 11 de enero de 2027, contará con dos modalidades y el cupo será limitado",
+      "url": "https://oem.com.mx/elsoldemexico/metropoli/dif-cdmx-abre-curso-gratuito-de-lengua-de-senas-mexicana-cuales-son-los-requisitos-para-inscribirse-33769224",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/metropoli/dif-cdmx-abre-curso-gratuito-de-lengua-de-senas-mexicana-cuales-son-los-requisitos-para-inscribirse-33769224",
+            "titulo": "DIF CDMX abre curso gratuito de Lengua de Señas Mexicana: ¿cuáles son los requisitos para inscribirse?",
+            "extracto": "El registro estará abierto hasta el 11 de enero de 2027, contará con dos modalidades y el cupo será limitado"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México no necesita sumarse al Escudo de las Américas: Sheinbaum",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-30T11:36:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sheinbaum descartó impulsar una nueva alianza regional y señaló que México mantendrá su comunicación bilateral con Estados Unidos",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-no-necesita-sumarse-al-escudo-de-las-americas-sheinbaum-33772483",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/mexico-no-necesita-sumarse-al-escudo-de-las-americas-sheinbaum-33772483",
+            "titulo": "México no necesita sumarse al Escudo de las Américas: Sheinbaum",
+            "extracto": "Sheinbaum descartó impulsar una nueva alianza regional y señaló que México mantendrá su comunicación bilateral con Estados Unidos"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "En dos años, los socavones pasaron de ser excepción a regla en las 16 alcaldías",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-30T10:33:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En apenas dos años, los socavones en la Ciudad de México se multiplicaron y pasaron de ser una emergencia que sólo aparecía en la temporada de lluvias a una trampa cotidiana que mantiene en vilo a automovilistas, motociclistas y peatones, y que en 2026 superó los 7 mil 750…",
+      "url": "https://www.jornada.com.mx/2026/12/30/capital/028n1cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/30/capital/028n1cap?partner=rss",
+            "titulo": "En dos años, los socavones pasaron de ser excepción a regla en las 16 alcaldías",
+            "extracto": "En apenas dos años, los socavones en la Ciudad de México se multiplicaron y pasaron de ser una emergencia que sólo aparecía en la temporada de lluvias a una trampa cotidiana que mantiene en vilo a automovilistas, motociclistas y peatones, y que en 2026 superó los 7 mil 750…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Quinto cambio en el gabinete local: Alejandra Frausto deja Turismo",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-30T10:33:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Alejandra Frausto Guerrero dejará la Secretaría de Turismo de la Ciudad de México para ocupar “un encargo importante de la Cuarta Transformación”, informó la jefa de Gobierno, Clara Brugada Molina.",
+      "url": "https://www.jornada.com.mx/2026/12/30/capital/030n3cap?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/30/capital/030n3cap?partner=rss",
+            "titulo": "Quinto cambio en el gabinete local: Alejandra Frausto deja Turismo",
+            "extracto": "Alejandra Frausto Guerrero dejará la Secretaría de Turismo de la Ciudad de México para ocupar “un encargo importante de la Cuarta Transformación”, informó la jefa de Gobierno, Clara Brugada Molina."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Declaran El Eco y el Espacio Escultórico de la UNAM monumentos artísticos",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-30T10:33:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El Museo Experimental El Eco y el Espacio Escultórico, ambos pertenecientes a la Universidad Nacional Autónoma de México (UNAM), así como la zona de Monumentos Históricos de la ciudad de Cadereyta de Montes, en Querétaro, fueron declarados monumentos artísticos. Los tres…",
+      "url": "https://www.jornada.com.mx/2026/12/30/cultura/a04n1cul?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/30/cultura/a04n1cul?partner=rss",
+            "titulo": "Declaran El Eco y el Espacio Escultórico de la UNAM monumentos artísticos",
+            "extracto": "El Museo Experimental El Eco y el Espacio Escultórico, ambos pertenecientes a la Universidad Nacional Autónoma de México (UNAM), así como la zona de Monumentos Históricos de la ciudad de Cadereyta de Montes, en Querétaro, fueron declarados monumentos artísticos. Los tres…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Elevada concentración en la industria de seguros médicos",
+      "fuente": "La Jornada",
+      "fecha": "2026-12-30T10:33:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La industria de gastos médicos en México está altamente concentrada, tanto las aseguradoras como la infraestructura hospitalaria y su distribución geográfica.",
+      "url": "https://www.jornada.com.mx/2026/12/30/economia/020n1eco?partner=rss",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/30/economia/020n1eco?partner=rss",
+            "titulo": "Elevada concentración en la industria de seguros médicos",
+            "extracto": "La industria de gastos médicos en México está altamente concentrada, tanto las aseguradoras como la infraestructura hospitalaria y su distribución geográfica."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las mejores imágenes de 2026 en América",
+      "fuente": "El País México",
+      "fecha": "2026-12-30T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La detención de Nicolás Maduro, los terremotos en Venezuela y Colombia, los crímenes de ICE, la crisis económica en Cuba y los operativos del crimen organizado en México marcaron el año en el continente",
+      "url": "https://elpais.com/america/2026-12-30/las-mejores-imagenes-de-2026-en-america.html",
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/crz99nlxkzp5o"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/URVZIIMB4FBZ3IAZTZ7TI3LZYA.jpg?auth=a72fdd13233d319df4000fe3718f0807b489cca9d13af26f1e44db73d585399e",
+        "alt": "Fotogalería fotos 2026 Latinoamérica",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/america/2026-12-30/las-mejores-imagenes-de-2026-en-america.html",
+            "titulo": "Las mejores imágenes de 2026 en América",
+            "extracto": "La detención de Nicolás Maduro, los terremotos en Venezuela y Colombia, los crímenes de ICE, la crisis económica en Cuba y los operativos del crimen organizado en México marcaron el año en el continente"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/crz99nlxkzp5o",
+            "titulo": "Cómo América Latina vuelve a dividirse por EE.UU. y Cuba",
+            "extracto": "El ataque de Estados Unidos a Cuba en la madrugada del pasado lunes volvió a poner de relieve una vieja división política en América Latina sobre la enemistad entre esos dos países."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Karla Ceceña, la creadora que pasea por las historias enterradas de Ciudad de México",
+      "fuente": "El País México",
+      "fecha": "2026-12-30T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El proyecto Ciudad Literaria, que amasa casi 130.000 seguidores en Instagram, lleva su contenido literario e histórico a un libro",
+      "url": "https://elpais.com/mexico/2026-12-30/karla-cecena-la-creadora-que-pasea-por-las-historias-enterradas-de-ciudad-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/DHOBYFHR4BERZA7MGP23GYAQ4Q.jpg?auth=182f6887eb7c4d4c95e9c761c357b35a92e598e1bb0824ebae85e4dc5a8a4fff",
+        "alt": "MÉXICO-KARLA CECEÑA-ESCRITORA",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-30/karla-cecena-la-creadora-que-pasea-por-las-historias-enterradas-de-ciudad-de-mexico.html",
+            "titulo": "Karla Ceceña, la creadora que pasea por las historias enterradas de Ciudad de México",
+            "extracto": "El proyecto Ciudad Literaria, que amasa casi 130.000 seguidores en Instagram, lleva su contenido literario e histórico a un libro"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El Gobierno abre la puerta a sentar las bases en 2027 de una reforma fiscal para México",
+      "fuente": "El País México",
+      "fecha": "2026-12-30T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El próximo año se discutirán cambios tributarios, ante la presión de la estrechez de las cuentas públicas y las exigencias del sector privado, pero sin querer comprometer la inversión ni el crecimiento",
+      "url": "https://elpais.com/mexico/economia/2026-12-30/el-gobierno-abre-la-puerta-a-sentar-las-bases-en-2027-de-una-reforma-fiscal-para-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/TFJVOT6NGJAZDLCB4MYFFVSPMY.jpeg?auth=3ffbc4def3a20c691f5cdb3752781662384936f67eaadec6535c604ff1bda244",
+        "alt": "Aspectos fachada edificio del Servicio de Administración Tributaria SAT en Toluca.",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/economia/2026-12-30/el-gobierno-abre-la-puerta-a-sentar-las-bases-en-2027-de-una-reforma-fiscal-para-mexico.html",
+            "titulo": "El Gobierno abre la puerta a sentar las bases en 2027 de una reforma fiscal para México",
+            "extracto": "El próximo año se discutirán cambios tributarios, ante la presión de la estrechez de las cuentas públicas y las exigencias del sector privado, pero sin querer comprometer la inversión ni el crecimiento"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Muere un tercer herido en la explosión del vehículo con pirotecnia en Ciudad de México",
       "fuente": "El País México",
       "fecha": "2026-12-30T03:52:01.000Z",
@@ -41,6 +661,14 @@
         {
           "fuente": "El Universal (Nación)",
           "url": "https://www.eluniversal.com.mx/nacion/mexico-pide-informacion-a-rusia-y-ucrania-sobre-victimas-de-reclutamiento-sre-investigacion-de-crimenes-corresponde-a-fgr-dice"
+        },
+        {
+          "fuente": "El País México",
+          "url": "https://elpais.com/mexico/2026-12-30/mexico-busca-rescindir-los-contratos-militares-de-los-reclutados-a-la-guerra-en-rusia-y-ucrania.html"
+        },
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/trump-habl%C3%B3-con-putin-y-parece-querer-terminar-la-guerra-en-ucrania/a-80322514"
         }
       ],
       "relevancia": 15,
@@ -66,6 +694,18 @@
             "url": "https://www.eluniversal.com.mx/nacion/mexico-pide-informacion-a-rusia-y-ucrania-sobre-victimas-de-reclutamiento-sre-investigacion-de-crimenes-corresponde-a-fgr-dice",
             "titulo": "México busca traer de vuelta a connacionales atrapados en la guerra Rusia-Ucrania: SRE; investigación sobre reclutamiento es de la FGR, dice",
             "extracto": "En un comunicado, dijo que México mantiene gestiones diplomáticas y humanitarias, brinda atención jurídica y consular y facilita retornos"
+          },
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-30/mexico-busca-rescindir-los-contratos-militares-de-los-reclutados-a-la-guerra-en-rusia-y-ucrania.html",
+            "titulo": "México busca rescindir los contratos militares de los reclutados a la guerra en Rusia y Ucrania",
+            "extracto": "La Secretaría de Relaciones Exteriores asegura que ya ha conseguido algunos retornos con apoyos económicos"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/trump-habl%C3%B3-con-putin-y-parece-querer-terminar-la-guerra-en-ucrania/a-80322514",
+            "titulo": "Trump habló con Putin y parece querer terminar la guerra en Ucrania",
+            "extracto": "El presidente estadounidense habló con su par ruso tras la primera fase del actual canje de prisioneros entre Rusia y Ucrania. Mientras tanto, Kiev anuncia un intercambio adicional de otros 500 prisioneros por bando."
           }
         ]
       }
@@ -226,13 +866,21 @@
         {
           "fuente": "El Economista",
           "url": "https://www.eleconomista.com.mx/internacionales/reclaman-eu-bombardeo-cuba-onu-20261229-851214.html"
+        },
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/30/claudia-sheinbaum-mananera-temas-hoy-30-de-diciembre-de-2026-en-vivo"
+        },
+        {
+          "fuente": "France 24 Español",
+          "url": "https://www.france24.com/es/video/20261230-bajo-la-lupa-las-motivaciones-de-trump-para-atacar-cuba"
         }
       ],
       "relevancia": 15,
       "imagen": {
-        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/29/6b348df6cbe9a.jpeg",
-        "alt": "Imagen de la nota: Reclaman a EU bombardeo a Cuba en ONU",
-        "credito": "El Economista"
+        "url": "https://s.france24.com/media/display/14f56bc4-0478-11f2-943f-59ec80bf33d0/w:1024/p:16x9/ES-20261230-120444-121036-CS.jpg",
+        "alt": "Imagen de la nota: Bajo la lupa: las motivaciones de Trump para atacar Cuba",
+        "credito": "France 24 Español"
       },
       "contraste": {
         "se_sabe": [],
@@ -251,6 +899,18 @@
             "url": "https://www.eleconomista.com.mx/internacionales/reclaman-eu-bombardeo-cuba-onu-20261229-851214.html",
             "titulo": "Reclaman a EU bombardeo a Cuba en ONU",
             "extracto": "La mayor parte de la comunidad internacional condenó el ataque de EU a Cuba en una extensa y dura reunión de urgencia del Consejo de Seguridad de la ONU en Nueva York solicitada por Rusia y China, aliados históricos de Cuba."
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/30/claudia-sheinbaum-mananera-temas-hoy-30-de-diciembre-de-2026-en-vivo",
+            "titulo": "Sheinbaum respalda postura de México ante la ONU para enviar combustible a Cuba: ‘Son razones humanitarias’",
+            "extracto": "Durante la conferencia matutina de la presidenta Sheinbaum se presentó la sección 'Detector de mentiras'."
+          },
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261230-bajo-la-lupa-las-motivaciones-de-trump-para-atacar-cuba",
+            "titulo": "Bajo la lupa: las motivaciones de Trump para atacar Cuba",
+            "extracto": "El ataque de Estados Unidos contra Cuba plantea interrogantes sobre las motivaciones de Donald Trump y el alcance de la operación. Mientras el Gobierno de Miguel Díaz-Canel denuncia una violación de la soberanía cubana, las pruebas presentadas por Trump no han demostrado que la…"
           }
         ]
       }
@@ -341,6 +1001,36 @@
       }
     },
     {
+      "titulo": "México consideraría ofrecer asilo a cubanos; relación de respeto mutuo",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-30T07:16:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La administración de Claudia Sheinbaum podría recibir a integrantes del régimen insular como parte de una solución pacífica",
+      "url": "https://www.excelsior.com.mx/internacional/mexico-consideraria-ofrecer-asilo-cubanos-relacion-respeto-mutuo",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/30/6b34af09c18ce.jpeg",
+        "alt": "Imagen de la nota: México consideraría ofrecer asilo a cubanos; relación de respeto mutuo",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/mexico-consideraria-ofrecer-asilo-cubanos-relacion-respeto-mutuo",
+            "titulo": "México consideraría ofrecer asilo a cubanos; relación de respeto mutuo",
+            "extracto": "La administración de Claudia Sheinbaum podría recibir a integrantes del régimen insular como parte de una solución pacífica"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Nuevo puente vehicular en Veracruz destruirá casi una hectárea de manglar en Coatzacoalcos",
       "fuente": "El Sol de México",
       "fecha": "2026-12-29T17:18:46.000Z",
@@ -391,6 +1081,921 @@
             "url": "https://expansion.mx/economia/2026/12/29/que-compra-mexico-a-cuba-comercio-exterior",
             "titulo": "Ron, puros y medicamentos, lo que México aún compra a Cuba",
             "extracto": "Cuba representa apenas el 0.01% de las exportaciones mexicanas, mientras sus productos más emblemáticos conservan espacio en el mercado nacional."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El Supremo de Brasil decide mantener la pena de 27 años por golpismo para Bolsonaro",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-30T19:27:45.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El magistrado Alexandre de Moraes concluyó que el expresidente no cumple los requisitos para beneficiarse de una nueva legislación aprobada por el Congreso, que tiene potencial para rebajar el tiempo en prisión para los involucrados en la trama que intentó evitar la investidura…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261230-el-supremo-de-brasil-decide-mantener-la-pena-de-27-a%C3%B1os-por-golpismo-para-bolsonaro",
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/cv0ll0w960wno"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/5d864682-e552-11f1-a095-ebb478925cf0/w:1024/p:16x9/AP25257640460204.jpg",
+        "alt": "Imagen de la nota: El Supremo de Brasil decide mantener la pena de 27 años por golpismo para Bolsonaro",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261230-el-supremo-de-brasil-decide-mantener-la-pena-de-27-a%C3%B1os-por-golpismo-para-bolsonaro",
+            "titulo": "El Supremo de Brasil decide mantener la pena de 27 años por golpismo para Bolsonaro",
+            "extracto": "El magistrado Alexandre de Moraes concluyó que el expresidente no cumple los requisitos para beneficiarse de una nueva legislación aprobada por el Congreso, que tiene potencial para rebajar el tiempo en prisión para los involucrados en la trama que intentó evitar la investidura…"
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cv0ll0w960wno",
+            "titulo": "Muere a los 25 años Diógenes, arquero del Santos de Brasil, en un accidente de lancha junto a su hijo",
+            "extracto": "Además del futbolista, en el accidente también murieron su hijo, Miguel, de 11 meses; su madre, Vilma Maria Silva, y la niñera del bebé, Kátia Regina Nunes."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Hallan sin vida a fotógrafa desaparecida en Nuevo León",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-30T19:26:02.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Junto a Paola Santoy estaba su mascota, un conejo que sobrevivió porque la mujer llevaba consigo su alimento.",
+      "url": "https://www.excelsior.com.mx/nacional/hallan-sin-vida-fotografa-desaparecida-nuevo-leon",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/30/6b355943e6592.jpeg",
+        "alt": "Imagen de la nota: Hallan sin vida a fotógrafa desaparecida en Nuevo León",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/hallan-sin-vida-fotografa-desaparecida-nuevo-leon",
+            "titulo": "Hallan sin vida a fotógrafa desaparecida en Nuevo León",
+            "extracto": "Junto a Paola Santoy estaba su mascota, un conejo que sobrevivió porque la mujer llevaba consigo su alimento."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Cinco riesgos para la economía mundial en 2027",
+      "fuente": "DW Español",
+      "fecha": "2026-12-30T18:33:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "2026 dejó al descubierto graves problemas en la energía, el comercio, la inflación, la IA y la deuda pública. ¿Traerá el nuevo año el cambio de rumbo que necesita la economía mundial o estallará alguna de estas crisis?",
+      "url": "https://www.dw.com/es/cinco-riesgos-para-la-econom%C3%ADa-mundial-en-2027/a-80322883",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/70262145_6.jpg",
+        "alt": "Un portátil abierto en el que se ve un programa de hacking en tonos verdes y azules.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/cinco-riesgos-para-la-econom%C3%ADa-mundial-en-2027/a-80322883",
+            "titulo": "Cinco riesgos para la economía mundial en 2027",
+            "extracto": "2026 dejó al descubierto graves problemas en la energía, el comercio, la inflación, la IA y la deuda pública. ¿Traerá el nuevo año el cambio de rumbo que necesita la economía mundial o estallará alguna de estas crisis?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Un ejecutivo de la empresa dueña de Gucci y Balenciaga se disculpa por decir que \"ordeñan\" a sus grandes clientes como vacas",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-30T18:25:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La empresa Kering señaló en los medios de comunicación que los comentarios de De Meo \"no reflejan el fondo ni el espíritu del debate\".",
+      "url": "https://www.bbc.com/mundo/articles/cw244q57l40vo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/615d/live/fb9542c0-0473-11f2-922a-7dfd0ce134df.jpg",
+        "alt": "Imagen de la nota: Un ejecutivo de la empresa dueña de Gucci y Balenciaga se disculpa por decir que \"ordeñan\" a sus grandes clientes como vacas",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cw244q57l40vo",
+            "titulo": "Un ejecutivo de la empresa dueña de Gucci y Balenciaga se disculpa por decir que \"ordeñan\" a sus grandes clientes como vacas",
+            "extracto": "La empresa Kering señaló en los medios de comunicación que los comentarios de De Meo \"no reflejan el fondo ni el espíritu del debate\"."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Perú: habitantes de los Andes demandan a un gigante eléctrico por el deshielo de los glaciares",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-30T18:08:08.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En los Andes, la ciudad peruana de Huaraz está amenazada por el desbordamiento del lago glaciar Palcacocha. Según sus habitantes, el productor alemán de electricidad RWE sería responsable de esta situación, porque sus emisiones de gases de efecto invernadero contribuyen al…",
+      "url": "https://www.france24.com/es/video/20261230-per%C3%BA-habitantes-de-los-andes-demandan-a-un-gigante-el%C3%A9ctrico-por-el-deshielo-de-los-glaciares",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/3bffeb76-03a7-11f2-a8d7-b345180e84f4/w:1024/p:16x9/Andes.jpg",
+        "alt": "Imagen de la nota: Perú: habitantes de los Andes demandan a un gigante eléctrico por el deshielo de los glaciares",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261230-per%C3%BA-habitantes-de-los-andes-demandan-a-un-gigante-el%C3%A9ctrico-por-el-deshielo-de-los-glaciares",
+            "titulo": "Perú: habitantes de los Andes demandan a un gigante eléctrico por el deshielo de los glaciares",
+            "extracto": "En los Andes, la ciudad peruana de Huaraz está amenazada por el desbordamiento del lago glaciar Palcacocha. Según sus habitantes, el productor alemán de electricidad RWE sería responsable de esta situación, porque sus emisiones de gases de efecto invernadero contribuyen al…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bolivia: una comunidad indígena intoxicada por el mercurio de las minas de oro",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-30T18:04:54.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Como muchos habitantes de la comunidad de Eyiyoquibo, en el norte de Bolivia, este hombre ha pescado durante años en el río Beni, en el corazón de la Amazonía boliviana. Hoy vive con una discapacidad que atribuye al consumo de peces contaminados con mercurio, producto de la…",
+      "url": "https://www.france24.com/es/video/20261230-bolivia-una-comunidad-ind%C3%ADgena-intoxicada-por-el-mercurio-de-las-minas-de-oro",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/0501d80c-046d-11f2-9f0d-c96e65c7c051/w:1024/p:16x9/Bolivia-pescado.jpg",
+        "alt": "Imagen de la nota: Bolivia: una comunidad indígena intoxicada por el mercurio de las minas de oro",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261230-bolivia-una-comunidad-ind%C3%ADgena-intoxicada-por-el-mercurio-de-las-minas-de-oro",
+            "titulo": "Bolivia: una comunidad indígena intoxicada por el mercurio de las minas de oro",
+            "extracto": "Como muchos habitantes de la comunidad de Eyiyoquibo, en el norte de Bolivia, este hombre ha pescado durante años en el río Beni, en el corazón de la Amazonía boliviana. Hoy vive con una discapacidad que atribuye al consumo de peces contaminados con mercurio, producto de la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "SpaceX utilizó en secreto la IA de Anthropic para entrenar a Grok: NYT",
+      "fuente": "El Economista",
+      "fecha": "2026-12-30T18:04:44.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Según The New York Times, las quejas de Anthropic provocaron el bloqueo del acceso a sus modelos de inteligencia artificial y la paralización de proyectos en los que participaban cientos de trabajadores de SpaceX.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/spacex-utilizo-secreto-ia-anthropic-entrenar-grok-nyt-20261230-851275.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/01/14/6968254571c37.jpeg",
+        "alt": "Imagen de la nota: SpaceX utilizó en secreto la IA de Anthropic para entrenar a Grok: NYT",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/spacex-utilizo-secreto-ia-anthropic-entrenar-grok-nyt-20261230-851275.html",
+            "titulo": "SpaceX utilizó en secreto la IA de Anthropic para entrenar a Grok: NYT",
+            "extracto": "Según The New York Times, las quejas de Anthropic provocaron el bloqueo del acceso a sus modelos de inteligencia artificial y la paralización de proyectos en los que participaban cientos de trabajadores de SpaceX."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Snapchat llega a un acuerdo en el caso por adicción a redes sociales",
+      "fuente": "DW Español",
+      "fecha": "2026-12-30T17:57:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La red social limitará el tiempo que los menores pueden utilizar su aplicación en la mayoría de estados estadounidenses, incorporará restricciones nocturnas y reducirá las notificaciones en horario escolar.",
+      "url": "https://www.dw.com/es/snapchat-llega-a-un-acuerdo-en-el-caso-por-adicci%C3%B3n-a-redes-sociales/a-80323095",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/77612725_6.jpg",
+        "alt": "Los logos de Instagram, TikTok, Snapchat, YouTube, Facebook y otros en la pantalla de un celular inteligente.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/snapchat-llega-a-un-acuerdo-en-el-caso-por-adicci%C3%B3n-a-redes-sociales/a-80323095",
+            "titulo": "Snapchat llega a un acuerdo en el caso por adicción a redes sociales",
+            "extracto": "La red social limitará el tiempo que los menores pueden utilizar su aplicación en la mayoría de estados estadounidenses, incorporará restricciones nocturnas y reducirá las notificaciones en horario escolar."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Por qué la moneda de Bolivia fue la que más se depreció en el mundo en 2026 (y qué revela sobre la economía del país)",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-30T17:30:49.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los años de prosperidad económica de Bolivia han dado paso a una etapa de inflación, recesión e incertidumbre que pone a prueba al nuevo gobierno de Rodrigo Paz.",
+      "url": "https://www.bbc.com/mundo/articles/cq0mmznynl1lo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1587/live/f9ba8200-ff12-11f1-aebd-79a7a320d3e1.jpg",
+        "alt": "Imagen de la nota: Por qué la moneda de Bolivia fue la que más se depreció en el mundo en 2026 (y qué revela sobre la economía del país)",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cq0mmznynl1lo",
+            "titulo": "Por qué la moneda de Bolivia fue la que más se depreció en el mundo en 2026 (y qué revela sobre la economía del país)",
+            "extracto": "Los años de prosperidad económica de Bolivia han dado paso a una etapa de inflación, recesión e incertidumbre que pone a prueba al nuevo gobierno de Rodrigo Paz."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Wall Street cae por tercera jornada consecutiva en espera de las minutas de la Fed",
+      "fuente": "El Economista",
+      "fecha": "2026-12-30T16:36:51.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los inversionistas esperan conocer más detalles sobre las perspectivas de las tasas en Estados Unidos, mientras persisten las dudas sobre la IA.",
+      "url": "https://www.eleconomista.com.mx/mercados/wall-street-cae-tercera-jornada-consecutiva-espera-minutas-fed-20261230-851266.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/11/16/6afb7f2936a5a.jpeg",
+        "alt": "Imagen de la nota: Wall Street cae por tercera jornada consecutiva en espera de las minutas de la Fed",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/mercados/wall-street-cae-tercera-jornada-consecutiva-espera-minutas-fed-20261230-851266.html",
+            "titulo": "Wall Street cae por tercera jornada consecutiva en espera de las minutas de la Fed",
+            "extracto": "Los inversionistas esperan conocer más detalles sobre las perspectivas de las tasas en Estados Unidos, mientras persisten las dudas sobre la IA."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Irán afirma que Israel estuvo detrás del asesinato de dos científicos",
+      "fuente": "DW Español",
+      "fecha": "2026-12-30T16:33:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Medios iraníes atribuyen a Israel una explosión cerca de Teherán que mató a dos personas e hirio a varias y lo califican como \"asesinato selectivo\". Además informan de la detención de un grupo de saboteadores armados.",
+      "url": "https://www.dw.com/es/ir%C3%A1n-afirma-que-israel-estuvo-detr%C3%A1s-del-asesinato-de-dos-cient%C3%ADficos/a-80322882",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80279523_6.jpg",
+        "alt": "Un bombero echa agua a un vehículo completamente destrozado y envuelto en humo junto a un muro.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/ir%C3%A1n-afirma-que-israel-estuvo-detr%C3%A1s-del-asesinato-de-dos-cient%C3%ADficos/a-80322882",
+            "titulo": "Irán afirma que Israel estuvo detrás del asesinato de dos científicos",
+            "extracto": "Medios iraníes atribuyen a Israel una explosión cerca de Teherán que mató a dos personas e hirio a varias y lo califican como \"asesinato selectivo\". Además informan de la detención de un grupo de saboteadores armados."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Princess Cruises phishing emails use real customer booking data",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-30T16:31:42.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data",
+            "titulo": "Princess Cruises phishing emails use real customer booking data",
+            "extracto": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Confianza de los inversionistas en mercados emergentes cae a mínimos de dos años",
+      "fuente": "El Economista",
+      "fecha": "2026-12-30T16:00:21.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Las perspectivas de tasas de interés elevadas en Estados Unidos y el temor a que el auge de la inteligencia artificial pierda impulso figuran entre las principales preocupaciones de los inversionistas para 2027.",
+      "url": "https://www.eleconomista.com.mx/mercados/confianza-inversionistas-mercados-emergentes-cae-minimos-dos-anos-20261230-851262.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2024/06/26/66e94d8ead761.png",
+        "alt": "Imagen de la nota: Confianza de los inversionistas en mercados emergentes cae a mínimos de dos años",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/mercados/confianza-inversionistas-mercados-emergentes-cae-minimos-dos-anos-20261230-851262.html",
+            "titulo": "Confianza de los inversionistas en mercados emergentes cae a mínimos de dos años",
+            "extracto": "Las perspectivas de tasas de interés elevadas en Estados Unidos y el temor a que el auge de la inteligencia artificial pierda impulso figuran entre las principales preocupaciones de los inversionistas para 2027."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Cómo han cambiado Bulgaria y Rumania tras 20 años en la UE?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-30T15:43:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El 1 de enero se cumplen 20 años del ingreso de Bulgaria y Rumania en la Unión Europea, apenas 17 años después de abandonar el comunismo. ¿Cómo han evolucionado ambos países y qué les ha aportado su adhesión a la UE?",
+      "url": "https://www.dw.com/es/%C2%BFc%C3%B3mo-han-cambiado-bulgaria-y-rumania-tras-20-a%C3%B1os-en-la-ue/a-80322132",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/%C2%BFc%C3%B3mo-han-cambiado-bulgaria-y-rumania-tras-20-a%C3%B1os-en-la-ue/a-80322132",
+            "titulo": "¿Cómo han cambiado Bulgaria y Rumania tras 20 años en la UE?",
+            "extracto": "El 1 de enero se cumplen 20 años del ingreso de Bulgaria y Rumania en la Unión Europea, apenas 17 años después de abandonar el comunismo. ¿Cómo han evolucionado ambos países y qué les ha aportado su adhesión a la UE?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-30T15:26:18.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes",
+            "titulo": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+            "extracto": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Venezuela: seis meses después del terremoto, centenares de damnificados siguen sin techo",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-30T15:13:46.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Seis meses después del terremoto que azotó La Guaira, en el norte de Venezuela, centenares de personas siguen viviendo en tiendas de campaña, a pesar de que la presidenta interina, Delcy Rodríguez, asegura que todas serán realojadas antes de este 31 de diciembre. Informe de…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261230-venezuela-seis-meses-despu%C3%A9s-del-terremoto-centenares-de-damnificados-siguen-sin-techo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/407fa4c4-0434-11f2-bf98-dda51d11c6f2/w:1024/p:16x9/AP26329632222667.jpg",
+        "alt": "Imagen de la nota: Venezuela: seis meses después del terremoto, centenares de damnificados siguen sin techo",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261230-venezuela-seis-meses-despu%C3%A9s-del-terremoto-centenares-de-damnificados-siguen-sin-techo",
+            "titulo": "Venezuela: seis meses después del terremoto, centenares de damnificados siguen sin techo",
+            "extracto": "Seis meses después del terremoto que azotó La Guaira, en el norte de Venezuela, centenares de personas siguen viviendo en tiendas de campaña, a pesar de que la presidenta interina, Delcy Rodríguez, asegura que todas serán realojadas antes de este 31 de diciembre. Informe de…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Amnistía Internacional llama al régimen cubano a liberar de inmediato a opositores detenidos",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-30T15:09:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La ONG exhortó este miércoles al presidente cubano a dejar en libertad a disidentes arrestados tras el ataque de EEUU a instalaciones militares de la isla caribeña. Amnistía Internacional expresó también su preocupación por \"las denuncias de detenciones arbitrarias, vigilancia…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261230-amnist%C3%ADa-internacional-llama-al-r%C3%A9gimen-cubano-a-liberar-de-inmediato-a-opositores-detenidos",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/d53672a6-0438-11f2-a837-dda51d11c6f2/w:1024/p:16x9/AP23081567148932.jpg",
+        "alt": "Imagen de la nota: Amnistía Internacional llama al régimen cubano a liberar de inmediato a opositores detenidos",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261230-amnist%C3%ADa-internacional-llama-al-r%C3%A9gimen-cubano-a-liberar-de-inmediato-a-opositores-detenidos",
+            "titulo": "Amnistía Internacional llama al régimen cubano a liberar de inmediato a opositores detenidos",
+            "extracto": "La ONG exhortó este miércoles al presidente cubano a dejar en libertad a disidentes arrestados tras el ataque de EEUU a instalaciones militares de la isla caribeña. Amnistía Internacional expresó también su preocupación por \"las denuncias de detenciones arbitrarias, vigilancia…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Oracle pedirá hasta 16,000 millones de dólares para comprar chips \"Jalapeño\" de OpenAI",
+      "fuente": "El Economista",
+      "fecha": "2026-12-30T15:09:26.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Broadcom financiaría la adquisición de los procesadores diseñados a medida por OpenAI, mediante un acuerdo que permitiría a Oracle convertirse en propietaria de los chips y arrendárselos al desarrollador de inteligencia artificial.",
+      "url": "https://www.eleconomista.com.mx/empresas/oracle-pedira-16-000-millones-dolares-comprar-chips-jalapeno-openai-20261230-851255.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2022/06/13/66e841608b0e7.jpeg",
+        "alt": "Imagen de la nota: Oracle pedirá hasta 16,000 millones de dólares para comprar chips \"Jalapeño\" de OpenAI",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/empresas/oracle-pedira-16-000-millones-dolares-comprar-chips-jalapeno-openai-20261230-851255.html",
+            "titulo": "Oracle pedirá hasta 16,000 millones de dólares para comprar chips \"Jalapeño\" de OpenAI",
+            "extracto": "Broadcom financiaría la adquisición de los procesadores diseñados a medida por OpenAI, mediante un acuerdo que permitiría a Oracle convertirse en propietaria de los chips y arrendárselos al desarrollador de inteligencia artificial."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Treinta años de los Acuerdos de paz, ¿Guatemala Nunca más?",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-30T15:06:24.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El 29 de diciembre de 1996, las guerrillas agrupadas en Unidad Revolucionaria Nacional Guatemalteca (URN) y el Gobierno de Álvaro Arzú firmaron en Guatemala el último de una docena de acuerdos de paz, con más de 300 compromisos a asumir por el Estado. Tres décadas después,…",
+      "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261230-treinta-a%C3%B1os-de-los-acuerdos-de-paz-guatemala-nunca-m%C3%A1s",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/39e3ab46-0462-11f2-b516-dda51d11c6f2/w:1024/p:16x9/Guatemala-aniversario.jpg",
+        "alt": "Imagen de la nota: Treinta años de los Acuerdos de paz, ¿Guatemala Nunca más?",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/noticias-de-am%C3%A9rica/20261230-treinta-a%C3%B1os-de-los-acuerdos-de-paz-guatemala-nunca-m%C3%A1s",
+            "titulo": "Treinta años de los Acuerdos de paz, ¿Guatemala Nunca más?",
+            "extracto": "El 29 de diciembre de 1996, las guerrillas agrupadas en Unidad Revolucionaria Nacional Guatemalteca (URN) y el Gobierno de Álvaro Arzú firmaron en Guatemala el último de una docena de acuerdos de paz, con más de 300 compromisos a asumir por el Estado. Tres décadas después,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bombas, bonos y bots definen los mercados en 2026",
+      "fuente": "El Economista",
+      "fecha": "2026-12-30T14:38:20.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La incertidumbre geopolítica, el auge de la inteligencia artificial y el endurecimiento de la política monetaria marcaron un año de fuertes contrastes en los mercados financieros internacionales.",
+      "url": "https://www.eleconomista.com.mx/mercados/bombas-bonos-bots-definen-mercados-20261230-851253.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/01/21/697186b0cb25f.png",
+        "alt": "Imagen de la nota: Bombas, bonos y bots definen los mercados en 2026",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/mercados/bombas-bonos-bots-definen-mercados-20261230-851253.html",
+            "titulo": "Bombas, bonos y bots definen los mercados en 2026",
+            "extracto": "La incertidumbre geopolítica, el auge de la inteligencia artificial y el endurecimiento de la política monetaria marcaron un año de fuertes contrastes en los mercados financieros internacionales."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "fuente": "The Verge",
+      "fecha": "2026-12-30T14:28:47.000Z",
+      "categoria": "ia",
+      "resumen": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the…",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "STK255_Google_Gemini_B_474198",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+            "titulo": "Google’s Gemini AI code breach is being investigated by the FBI",
+            "extracto": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
+      "fuente": "The Verge",
+      "fecha": "2026-12-30T14:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Ihave never been a big fan of color E Ink displays. I love artwork and photographs with rich, vibrant colors, and E Ink's muted palette has never appealed to me. But after spending some time with SwitchBot's second-generation Art Frame, I'm slowly coming around. Not only was I…",
+      "url": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268907_SwitchBot_AI_Art_Frame_2_SVasani_0004.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "268907_SwitchBot_AI_Art_Frame_2_SVasani_0004",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
+            "titulo": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
+            "extracto": "Ihave never been a big fan of color E Ink displays. I love artwork and photographs with rich, vibrant colors, and E Ink's muted palette has never appealed to me. But after spending some time with SwitchBot's second-generation Art Frame, I'm slowly coming around. Not only was I…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Apache Software Foundation discloses breach, resets credentials",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-30T13:58:29.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials",
+            "titulo": "Apache Software Foundation discloses breach, resets credentials",
+            "extracto": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Economía mundial: las convulsiones de la era Trump perdurarán más allá de su mandato",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-30T13:49:21.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Si bien Trump ha contribuido a la creciente brutalidad de las relaciones internacionales, el fin de su mandato dentro de dos años no marcará el regreso al mundo anterior a él, dice en esta entrevista para RFI Karine Van der Straeten, economista que acaba de publicar un libro…",
+      "url": "https://www.rfi.fr/es/economia/20261230-econom%C3%ADa-mundial-las-convulsiones-de-la-era-trump-perdurar%C3%A1n-m%C3%A1s-all%C3%A1-de-su-mandato",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/6969a38c-0356-11f2-88c0-c96e65c7c051/w:1024/p:16x9/Le-pr%C3%A9sident-Donald-Trump-participe-%C3%A0-une-visioconf%C3%A9rence-avec-des-militaires-depuis-le-domaine-de-Mar-a-Lago-%C3%A0-Palm-Beach-en-Floride-ce-jeudi-24-d%C3%A9cembre-2026.jpg",
+        "alt": "Imagen de la nota: Economía mundial: las convulsiones de la era Trump perdurarán más allá de su mandato",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/economia/20261230-econom%C3%ADa-mundial-las-convulsiones-de-la-era-trump-perdurar%C3%A1n-m%C3%A1s-all%C3%A1-de-su-mandato",
+            "titulo": "Economía mundial: las convulsiones de la era Trump perdurarán más allá de su mandato",
+            "extracto": "Si bien Trump ha contribuido a la creciente brutalidad de las relaciones internacionales, el fin de su mandato dentro de dos años no marcará el regreso al mundo anterior a él, dice en esta entrevista para RFI Karine Van der Straeten, economista que acaba de publicar un libro…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La Unión Europea prohíbe la importación de productos vinculados a la deforestación",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-30T13:41:29.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "A partir de este miércoles 30 de diciembre, ya no se podrán importar a la Unión Europea (UE) determinados productos agrícolas vinculados a la deforestación. Publicado en 2023 y aplazado en dos ocasiones, el reglamento europeo sobre la deforestación importada supone un avance en…",
+      "url": "https://www.rfi.fr/es/medioambiente/20261230-la-uni%C3%B3n-europea-proh%C3%ADbe-la-importaci%C3%B3n-de-productos-vinculados-a-la-deforestaci%C3%B3n",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/ed2aa2f8-d449-11f0-b22e-005056bfb2b6/w:1024/p:16x9/AP25238759888078.jpg",
+        "alt": "Imagen de la nota: La Unión Europea prohíbe la importación de productos vinculados a la deforestación",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/medioambiente/20261230-la-uni%C3%B3n-europea-proh%C3%ADbe-la-importaci%C3%B3n-de-productos-vinculados-a-la-deforestaci%C3%B3n",
+            "titulo": "La Unión Europea prohíbe la importación de productos vinculados a la deforestación",
+            "extracto": "A partir de este miércoles 30 de diciembre, ya no se podrán importar a la Unión Europea (UE) determinados productos agrícolas vinculados a la deforestación. Publicado en 2023 y aplazado en dos ocasiones, el reglamento europeo sobre la deforestación importada supone un avance en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"La muerte es para todos, pero no para morir de esa manera\": BBC Mundo en San Vicente, una de las localidades de Ecuador más afectadas por el fenómeno de El Niño",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-30T13:26:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La provincia ecuatoriana de Manabí ha sido una de las más afectadas por el fenómeno climatológico. En esta localidad, dos aluviones en menos de dos semanas dejaron 29 muertos.",
+      "url": "https://www.bbc.com/mundo/articles/cx1llp0peeepo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d10e/live/58dfb2a0-0440-11f2-867a-3f6d23f2a099.jpg",
+        "alt": "Imagen de la nota: \"La muerte es para todos, pero no para morir de esa manera\": BBC Mundo en San Vicente, una de las localidades de Ecuador más afectadas por el fenómeno de El Niño",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cx1llp0peeepo",
+            "titulo": "\"La muerte es para todos, pero no para morir de esa manera\": BBC Mundo en San Vicente, una de las localidades de Ecuador más afectadas por el fenómeno de El Niño",
+            "extracto": "La provincia ecuatoriana de Manabí ha sido una de las más afectadas por el fenómeno climatológico. En esta localidad, dos aluviones en menos de dos semanas dejaron 29 muertos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+      "fuente": "Ars Technica",
+      "fecha": "2026-12-30T13:00:27.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Op-ed: A fridge should keep food cold, even without the latest software.",
+      "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/08/PDP-AF105-Carousel-07-500x500.webp",
+        "alt": "Imagen de la nota: Customers paid the price for smart gadget companies’ growing pains in 2026",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026",
+            "titulo": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+            "extracto": "Op-ed: A fridge should keep food cold, even without the latest software."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "fuente": "The Verge",
+      "fecha": "2026-12-30T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave,…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STKS521_AI_BUBBLE_2.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "Bubble full of money about to be popped by a thumbtack.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+            "titulo": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+            "extracto": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "The year AI hacked it all",
+      "fuente": "The Verge",
+      "fecha": "2026-12-30T12:00:00.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious,…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-HACK.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "AI-HACK",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+            "titulo": "The year AI hacked it all",
+            "extracto": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious,…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "fuente": "The Verge",
+      "fecha": "2026-12-30T11:00:48.000Z",
+      "categoria": "ia",
+      "resumen": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be automatically removed from the Camera app on Pixel 10 and Pixel…",
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+        "alt": "Pixel 10 Pro on a colorful peg board showing back panel",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+            "titulo": "Google pulls yet another Pixel AI feature that it hyped at launch",
+            "extracto": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be automatically removed from the Camera app on Pixel 10 and Pixel…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Show HN: Websites that closed for the holidays for security reasons",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-30T10:37:45.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Article URL: https://www.adriankrebs.ch/blog/holiday-shutdowns/ Comments URL: https://news.ycombinator.com/item?id=51117176 Points: 323 # Comments: 192",
+      "url": "https://www.adriankrebs.ch/blog/holiday-shutdowns",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.adriankrebs.ch/blog/holiday-shutdowns",
+            "titulo": "Show HN: Websites that closed for the holidays for security reasons",
+            "extracto": "Article URL: https://www.adriankrebs.ch/blog/holiday-shutdowns/ Comments URL: https://news.ycombinator.com/item?id=51117176 Points: 323 # Comments: 192"
           }
         ]
       }
@@ -462,7 +2067,12 @@
       "categoria": "mexico-mundo",
       "resumen": "La recién nacida de una de las víctimas permanece hospitalizada y bajo tratamiento médico, con estado de salud delicado",
       "url": "https://www.excelsior.com.mx/nacional/muere-francisco-cuarta-victima-explosion-pirotecnia-san-juan-aragon",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "La Jornada",
+          "url": "https://www.jornada.com.mx/2026/12/30/capital/029n1cap?partner=rss"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/29/6b3488f6a08e5.jpeg",
@@ -470,7 +2080,6 @@
         "credito": "Excélsior"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -481,6 +2090,12 @@
             "url": "https://www.excelsior.com.mx/nacional/muere-francisco-cuarta-victima-explosion-pirotecnia-san-juan-aragon",
             "titulo": "Muere Francisco, cuarta víctima de la explosión de pirotecnia en San Juan de Aragón",
             "extracto": "La recién nacida de una de las víctimas permanece hospitalizada y bajo tratamiento médico, con estado de salud delicado"
+          },
+          {
+            "fuente": "La Jornada",
+            "url": "https://www.jornada.com.mx/2026/12/30/capital/029n1cap?partner=rss",
+            "titulo": "Probar algo nuevo, la oferta en el mercado de San Juan para la cena de fin de año",
+            "extracto": "En los mercados públicos de la Ciudad de México, los visitantes pueden adquirir alimentos para todos los gustos y bolsillos para preparar la cena con la que recibirán el Año Nuevo, los cuales van desde los más tradicionales, como carne de pollo, de puerco, res y pavo, hasta las…"
           }
         ]
       }
@@ -612,15 +2227,19 @@
       "categoria": "mexico-mundo",
       "resumen": "\"Condenamos en los términos más enérgicos el ataque militar de Estados Unidos contra Cuba”, expresó Kim Jong-un.",
       "url": "https://www.dw.com/es/corea-del-norte-acusa-a-estados-unidos-de-violar-la-soberan%C3%ADa-de-cuba/a-80318107",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "Expansión",
+          "url": "https://expansion.mx/economia/2026/12/30/mexico-immex-4-0-presion-estados-unidos"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://static.dw.com/image/79965772_6.jpg",
-        "alt": "En la imagen aparece el líder norcoreano, Kim Jong-un.",
-        "credito": "DW Español"
+        "url": "https://cdn-3.expansion.mx/dims4/default/534e920/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F22%2Fbb%2F4c61cf6349538b8461f05ce55d1d%2Fimmex-4-0-industria-manufactura-mexico.jpeg",
+        "alt": "Imagen de la nota: México pone orden en su industria exportadora para evitar sospechas de Estados Unidos",
+        "credito": "Expansión"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -631,6 +2250,12 @@
             "url": "https://www.dw.com/es/corea-del-norte-acusa-a-estados-unidos-de-violar-la-soberan%C3%ADa-de-cuba/a-80318107",
             "titulo": "Corea del Norte acusa a Estados Unidos de violar la soberanía de Cuba",
             "extracto": "\"Condenamos en los términos más enérgicos el ataque militar de Estados Unidos contra Cuba”, expresó Kim Jong-un."
+          },
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/30/mexico-immex-4-0-presion-estados-unidos",
+            "titulo": "México pone orden en su industria exportadora para evitar sospechas de Estados Unidos",
+            "extracto": "Los industriales buscan reforzar la trazabilidad de las mercancías para evitar que EU señale a México como una puerta trasera comercial."
           }
         ]
       }
@@ -712,15 +2337,19 @@
       "categoria": "mexico-mundo",
       "resumen": "El gobernante estadounidense advirtió a Cuba que Washington se reserva \"todas las opciones\" para defenderse.",
       "url": "https://www.dw.com/es/eeuu-tiene-conversaciones-extremadamente-buenas-con-cuba-seg%C3%BAn-trump/a-80317760",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "The Verge",
+          "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
-        "url": "https://static.dw.com/image/80317822_6.jpg",
-        "alt": "En la imagen aparecen todos los dignatarios que asistieron a la reunión del Escudo de las Américas.",
-        "credito": "DW Español"
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1240122286.jpg?quality=90&strip=all&crop=0%2C10.774015657569%2C100%2C78.451968684863&w=1200",
+        "alt": "Gas Exports Reckoning",
+        "credito": "The Verge"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -731,6 +2360,12 @@
             "url": "https://www.dw.com/es/eeuu-tiene-conversaciones-extremadamente-buenas-con-cuba-seg%C3%BAn-trump/a-80317760",
             "titulo": "EEUU tiene conversaciones extremadamente buenas con Cuba, según Trump",
             "extracto": "El gobernante estadounidense advirtió a Cuba que Washington se reserva \"todas las opciones\" para defenderse."
+          },
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+            "titulo": "Trump’s strikes on Cuba put key energy shipping routes at risk",
+            "extracto": "The Trump administration's attacks on Cuban military facilities this week suddenly thrust the security of major oil and gas shipping lanes into question. The US is the world's biggest exporter of liquefied natural gas (LNG) used for electricity and heating, and nearly all of it…"
           }
         ]
       }
@@ -885,36 +2520,6 @@
       }
     },
     {
-      "titulo": "Trump’s strikes on Cuba put key energy shipping routes at risk",
-      "fuente": "The Verge",
-      "fecha": "2026-12-29T23:24:45.000Z",
-      "categoria": "tecnologia",
-      "resumen": "The Trump administration's attacks on Cuban military facilities this week suddenly thrust the security of major oil and gas shipping lanes into question. The US is the world's biggest exporter of liquefied natural gas (LNG) used for electricity and heating, and nearly all of it…",
-      "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
-      "tambien_en": [],
-      "relevancia": 5,
-      "imagen": {
-        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1240122286.jpg?quality=90&strip=all&crop=0%2C10.774015657569%2C100%2C78.451968684863&w=1200",
-        "alt": "Gas Exports Reckoning",
-        "credito": "The Verge"
-      },
-      "contraste": {
-        "estado": "una sola fuente",
-        "se_sabe": [],
-        "difieren": [],
-        "sin_confirmar": [],
-        "para_pensar": [],
-        "como_lo_cuenta": [
-          {
-            "fuente": "The Verge",
-            "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
-            "titulo": "Trump’s strikes on Cuba put key energy shipping routes at risk",
-            "extracto": "The Trump administration's attacks on Cuban military facilities this week suddenly thrust the security of major oil and gas shipping lanes into question. The US is the world's biggest exporter of liquefied natural gas (LNG) used for electricity and heating, and nearly all of it…"
-          }
-        ]
-      }
-    },
-    {
       "titulo": "Happy 17th Birthday to KrebsOnSecurity.com",
       "fuente": "Krebs on Security",
       "fecha": "2026-12-29T23:17:21.000Z",
@@ -1055,6 +2660,56 @@
             "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
             "titulo": "60 of our biggest announcements in 2026",
             "extracto": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "1700 rave tapes from 1988-1995 uploaded to Internet Archive",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-28T21:12:02.000Z",
+      "categoria": "tecnologia",
+      "resumen": "https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-t... https://archive.org/details/rave-tapes-1988-1991 https://archive.org/details/rave-tapes-1992 https://archive.org/details/rave-tapes-1993 https://archive.org/details/rave-tapes-1994…",
+      "url": "https://www.reddit.com/r/jungle/comments/1ysho3i/1700_rave_tapes_from_19881995_uploaded_to",
+      "tambien_en": [],
+      "relevancia": 2,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://www.reddit.com/r/jungle/comments/1ysho3i/1700_rave_tapes_from_19881995_uploaded_to",
+            "titulo": "1700 rave tapes from 1988-1995 uploaded to Internet Archive",
+            "extracto": "https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-t... https://archive.org/details/rave-tapes-1988-1991 https://archive.org/details/rave-tapes-1992 https://archive.org/details/rave-tapes-1993 https://archive.org/details/rave-tapes-1994…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-28T16:44:20.000Z",
+      "categoria": "tecnologia",
+      "resumen": "I applied for an engineering role and was sent a 90-minute HackerRank assessment that requires their Desktop App on macOS. Before you can even see a question, the app blocks you from continuing unless you grant: - Screen Recording - Accessibility - Full Disk Access On macOS,…",
+      "url": "https://news.ycombinator.com/item?id=51090202",
+      "tambien_en": [],
+      "relevancia": 1,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://news.ycombinator.com/item?id=51090202",
+            "titulo": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+            "extracto": "I applied for an engineering role and was sent a 90-minute HackerRank assessment that requires their Desktop App on macOS. Before you can even see a question, the app blocks you from continuing unless you grant: - Screen Recording - Accessibility - Full Disk Access On macOS,…"
           }
         ]
       }
