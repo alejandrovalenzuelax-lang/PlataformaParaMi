@@ -1,6 +1,411 @@
 {
   "noticias": [
     {
+      "titulo": "Consulado de México en Miami reporta muerte de connacional herido por asalto en Georgia; era de San Luis Potosí",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-31T23:26:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En un comunicado, afirmó que desde que ocurrió en enero de 2025 desplegó acciones e, inclusive, gestionó el acceso a un trasplante multiorgánico",
+      "url": "https://www.eluniversal.com.mx/nacion/consulado-de-mexico-en-miami-reporta-muerte-de-connacional-herido-por-asalto-en-georgia-era-de-san-luis-potosi",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/5HMINU3OIVENHCXRUXJ25LCKW4.jpg?auth=f0b9125ec6a7ec9fe0b8d326c48b2e5af570a30792b32a3a1d6472a960fa8b93&smart=true&width=500",
+        "alt": "Cirugía. Foto: Pixabay",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/consulado-de-mexico-en-miami-reporta-muerte-de-connacional-herido-por-asalto-en-georgia-era-de-san-luis-potosi",
+            "titulo": "Consulado de México en Miami reporta muerte de connacional herido por asalto en Georgia; era de San Luis Potosí",
+            "extracto": "En un comunicado, afirmó que desde que ocurrió en enero de 2025 desplegó acciones e, inclusive, gestionó el acceso a un trasplante multiorgánico"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Así funcionará el nuevo Servicio Universal de Salud que operará a partir del 1 de enero en México",
+      "fuente": "El País México",
+      "fecha": "2026-12-31T22:51:57.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El nuevo modelo de atención médica unifica los servicios del IMSS, ISSSTE e IMSS-Bienestar en 24 Estados",
+      "url": "https://elpais.com/mexico/2026-12-31/asi-funcionara-el-nuevo-servicio-universal-de-salud-que-operara-a-partir-del-1-de-enero-en-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/VJJWBFDATRE4LA6BMBWUK76B5Y.jpg?auth=0c4fb332b3a74052dda36c55fcfa0093c8d5b195dd5a3d4c328071e2fd112ed4",
+        "alt": "MÉXICO-DESABASTO DE MEDICAMENTOS-HOSPITALES",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-31/asi-funcionara-el-nuevo-servicio-universal-de-salud-que-operara-a-partir-del-1-de-enero-en-mexico.html",
+            "titulo": "Así funcionará el nuevo Servicio Universal de Salud que operará a partir del 1 de enero en México",
+            "extracto": "El nuevo modelo de atención médica unifica los servicios del IMSS, ISSSTE e IMSS-Bienestar en 24 Estados"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "10 tendencias que impactarán a las empresas y el empleo en México en 2027",
+      "fuente": "El Economista",
+      "fecha": "2026-12-31T22:30:03.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La inteligencia artificial, la ciberseguridad y el bajo crecimiento económico encabezan las 10 tendencias que transformarán a las empresas en México.",
+      "url": "https://www.eleconomista.com.mx/capital-humano/10-tendencias-impactaran-empresas-empleo-mexico-20261231-851478.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/15/6b21e6f1f0c90.png",
+        "alt": "Imagen de la nota: 10 tendencias que impactarán a las empresas y el empleo en México en 2027",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/capital-humano/10-tendencias-impactaran-empresas-empleo-mexico-20261231-851478.html",
+            "titulo": "10 tendencias que impactarán a las empresas y el empleo en México en 2027",
+            "extracto": "La inteligencia artificial, la ciberseguridad y el bajo crecimiento económico encabezan las 10 tendencias que transformarán a las empresas en México."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El peso mexicano cerró 2026 con su mayor depreciación frente al dólar desde 2024",
+      "fuente": "Expansión",
+      "fecha": "2026-12-31T22:24:16.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En el último cuatrimestre del año el peso perdió 15.73% de su valor frente al dólar, derivado del cierre de la brecha entre las tasas de interés de México y EU, riesgos geopolíticos y tecnológicos.",
+      "url": "https://expansion.mx/mercados/2026/12/31/peso-mexicano-cerro-2026-mayor-derpeciacion-desde-2024",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/ca24a77/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fd8%2Fee%2F4215b3a2485d8d975c98fe082a0f%2Fcierre-del-peso-mexicano-2026.jpg",
+        "alt": "Imagen de la nota: El peso mexicano cerró 2026 con su mayor depreciación frente al dólar desde 2024",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/mercados/2026/12/31/peso-mexicano-cerro-2026-mayor-derpeciacion-desde-2024",
+            "titulo": "El peso mexicano cerró 2026 con su mayor depreciación frente al dólar desde 2024",
+            "extracto": "En el último cuatrimestre del año el peso perdió 15.73% de su valor frente al dólar, derivado del cierre de la brecha entre las tasas de interés de México y EU, riesgos geopolíticos y tecnológicos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Desesperadas y sin dinero, dos tamaulipecas piden ayuda para salir de Cuba tras ataque de EU",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-31T21:13:12.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sin poder regresar a México, con sus recursos económicos cada vez más limitados y en medio de la incertidumbre, dos mujeres originarias de Tamaulipas permanecen varadas .",
+      "url": "https://www.excelsior.com.mx/nacional/desesperadas-sin-dinero-tamaulipecas-piden-ayuda-salir-cuba",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/31/6b36c42dd77ce.jpeg",
+        "alt": "Imagen de la nota: Desesperadas y sin dinero, dos tamaulipecas piden ayuda para salir de Cuba tras ataque de EU",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/desesperadas-sin-dinero-tamaulipecas-piden-ayuda-salir-cuba",
+            "titulo": "Desesperadas y sin dinero, dos tamaulipecas piden ayuda para salir de Cuba tras ataque de EU",
+            "extracto": "Sin poder regresar a México, con sus recursos económicos cada vez más limitados y en medio de la incertidumbre, dos mujeres originarias de Tamaulipas permanecen varadas ."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México firma Convención de la ONU contra la ciberdelincuencia; reafirma compromiso con prevención y combate al delito",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2026-12-31T20:55:17.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Durante la firma, nuestro país promovió el fortalecimiento de los mecanismos de cooperación internacional",
+      "url": "https://www.eluniversal.com.mx/nacion/mexico-firma-convencion-de-la-onu-contra-la-ciberdelincuencia-reafirma-compromiso-con-prevencion-y-combate-al-delito",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/GTK2SZPJMNDKPJXBKURP5LZC44.jpg?auth=cd0cb608aa0407e4a0fce2cbbf04a9132bd08e1059826e2f608bdac35d0d7fb9&smart=true&width=500",
+        "alt": "México firma la Convención de la ONU contra la ciberdelincuencia. Foto: Tomada de X (@MexOnu)",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/mexico-firma-convencion-de-la-onu-contra-la-ciberdelincuencia-reafirma-compromiso-con-prevencion-y-combate-al-delito",
+            "titulo": "México firma Convención de la ONU contra la ciberdelincuencia; reafirma compromiso con prevención y combate al delito",
+            "extracto": "Durante la firma, nuestro país promovió el fortalecimiento de los mecanismos de cooperación internacional"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los ‘bestsellers’ de 2027 ya no nacen en librerías: los elige TikTok y la IA",
+      "fuente": "Expansión",
+      "fecha": "2026-12-31T20:02:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En México, seis de cada 10 compradores de libros recurren a internet. Las redes sociales, la IA y la logística abren oportunidades de crecimiento para una industria que enfrenta una caída en la venta de ejemplares.",
+      "url": "https://expansion.mx/tecnologia/2026/12/31/venta-libros-comercio-electronico-inteligencia-artificial",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://cdn-3.expansion.mx/dims4/default/b501f8c/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F53%2F2c%2F23f2040540a1bce0bf68143acc76%2Flibros-tecnologia-y-lectura-%D1%83%D1%8E%D1%82edora.png",
+        "alt": "Imagen de la nota: Los ‘bestsellers’ de 2027 ya no nacen en librerías: los elige TikTok y la IA",
+        "credito": "Expansión"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/tecnologia/2026/12/31/venta-libros-comercio-electronico-inteligencia-artificial",
+            "titulo": "Los ‘bestsellers’ de 2027 ya no nacen en librerías: los elige TikTok y la IA",
+            "extracto": "En México, seis de cada 10 compradores de libros recurren a internet. Las redes sociales, la IA y la logística abren oportunidades de crecimiento para una industria que enfrenta una caída en la venta de ejemplares."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Un nuevo informe señala las fallas que permitieron a Jeffrey Epstein perpetuar sus abusos en el rancho Zorro en Nuevo México",
+      "fuente": "El País México",
+      "fecha": "2026-12-31T19:22:29.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El nuevo informe de la Comisión de la Verdad, encargada por la Legislatura de ese Estado para investigar el caso, apunta a denuncias que se remontan a 1996",
+      "url": "https://elpais.com/us/2026-12-31/fallas-institucionales-permitieron-a-jeffrey-epstein-perpetuar-sus-abusos-en-el-rancho-zorro-en-nuevo-mexico-senala-un-reporte.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/324KU4CMC5IU5LJYZZTSR2TKEI.jpg?auth=a8361f1a13cc296fa8d021b32b6727c77c4ed590047994f04b7df2896d04cb13",
+        "alt": "FILE PHOTO: Zorro Ranch is seen in an aerial view near Stanley, New Mexico",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/us/2026-12-31/fallas-institucionales-permitieron-a-jeffrey-epstein-perpetuar-sus-abusos-en-el-rancho-zorro-en-nuevo-mexico-senala-un-reporte.html",
+            "titulo": "Un nuevo informe señala las fallas que permitieron a Jeffrey Epstein perpetuar sus abusos en el rancho Zorro en Nuevo México",
+            "extracto": "El nuevo informe de la Comisión de la Verdad, encargada por la Legislatura de ese Estado para investigar el caso, apunta a denuncias que se remontan a 1996"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Zarina antidrogas de EU advierte sobre posible acción contra cárteles en México",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-31T18:06:26.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sara Carter aseguró que una operación contra el crimen organizado en territorio mexicano podría ocurrir en cualquier momento, si Trump lo decide.",
+      "url": "https://www.excelsior.com.mx/internacional/zarina-antidrogas-eu-advierte-posible-accion-contra-carteles-mexico",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/09/21/6ab151783b9e7.jpeg",
+        "alt": "Imagen de la nota: Zarina antidrogas de EU advierte sobre posible acción contra cárteles en México",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/zarina-antidrogas-eu-advierte-posible-accion-contra-carteles-mexico",
+            "titulo": "Zarina antidrogas de EU advierte sobre posible acción contra cárteles en México",
+            "extracto": "Sara Carter aseguró que una operación contra el crimen organizado en territorio mexicano podría ocurrir en cualquier momento, si Trump lo decide."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La zar antidrogas de Estados Unidos amenaza con atacar a los cárteles mexicanos “por tierra, mar y aire”",
+      "fuente": "El País México",
+      "fecha": "2026-12-31T16:26:59.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las declaraciones de la funcionaria ocurren tras una confrontación verbal debida a la operación militar relámpago sobre Cuba entre los presidentes de Estados Unidos y México",
+      "url": "https://elpais.com/mexico/2026-12-31/la-zar-antidrogas-de-estados-unidos-amenaza-con-atacar-a-los-carteles-mexicanos-por-tierra-mar-y-aire.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/PYLZOSD74RATFPUMGDQXSO5CCY.jpg?auth=43786d5b9a5dfd21f1f01c4c757cd145d43be9bee5f9a44babc1cad3d39dcf51",
+        "alt": "SARA CARTER",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2026-12-31/la-zar-antidrogas-de-estados-unidos-amenaza-con-atacar-a-los-carteles-mexicanos-por-tierra-mar-y-aire.html",
+            "titulo": "La zar antidrogas de Estados Unidos amenaza con atacar a los cárteles mexicanos “por tierra, mar y aire”",
+            "extracto": "Las declaraciones de la funcionaria ocurren tras una confrontación verbal debida a la operación militar relámpago sobre Cuba entre los presidentes de Estados Unidos y México"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México amplió el uso de datos personales en 2026 entre fallas de ciberseguridad",
+      "fuente": "El Economista",
+      "fecha": "2026-12-31T16:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La identificación de los usuarios de telefonía móvil y el reconocimiento de la CURP digital para contratar servicios financieros coincidieron con un año en el que las filtraciones de información representaron 79% de los incidentes de ciberseguridad documentados por IQSEC.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/mexico-amplio-datos-personales-2026-fallas-ciberseguridad-20261231-851419.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/image_1200_600/uploads/2026/05/06/69fc203394c8a.jpeg",
+        "alt": "Imagen de la nota: México amplió el uso de datos personales en 2026 entre fallas de ciberseguridad",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/mexico-amplio-datos-personales-2026-fallas-ciberseguridad-20261231-851419.html",
+            "titulo": "México amplió el uso de datos personales en 2026 entre fallas de ciberseguridad",
+            "extracto": "La identificación de los usuarios de telefonía móvil y el reconocimiento de la CURP digital para contratar servicios financieros coincidieron con un año en el que las filtraciones de información representaron 79% de los incidentes de ciberseguridad documentados por IQSEC."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El último día de 2026 cierra con mala calidad del aire en el Valle de México",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-31T15:40:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Cinco de las 13 estaciones que monitorean la CDMX y el Estado de México registraban condiciones desfavorables hasta las 13:00 horas pero no se habían rebasado los límites de las normas ambientales",
+      "url": "https://oem.com.mx/elsoldemexico/metropoli/el-ultimo-dia-de-2026-cierra-con-mala-calidad-del-aire-en-el-valle-de-mexico-33784148",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/metropoli/el-ultimo-dia-de-2026-cierra-con-mala-calidad-del-aire-en-el-valle-de-mexico-33784148",
+            "titulo": "El último día de 2026 cierra con mala calidad del aire en el Valle de México",
+            "extracto": "Cinco de las 13 estaciones que monitorean la CDMX y el Estado de México registraban condiciones desfavorables hasta las 13:00 horas pero no se habían rebasado los límites de las normas ambientales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Con hallacas, pozole y partidas de dominó, migrantes despedirán el Año Viejo lejos de casa",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-31T14:00:05.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Colombianos, venezolanos y cubanos que viven en la Ciudad de México prepararán sus cenas de Año Nuevo con platillos tradicionales, reuniones familiares y costumbres que los acercan a sus países de origen",
+      "url": "https://oem.com.mx/elsoldemexico/metropoli/con-hallacas-pozole-y-partidas-de-domino-migrantes-despediran-el-ano-viejo-lejos-de-casa-33783242",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/metropoli/con-hallacas-pozole-y-partidas-de-domino-migrantes-despediran-el-ano-viejo-lejos-de-casa-33783242",
+            "titulo": "Con hallacas, pozole y partidas de dominó, migrantes despedirán el Año Viejo lejos de casa",
+            "extracto": "Colombianos, venezolanos y cubanos que viven en la Ciudad de México prepararán sus cenas de Año Nuevo con platillos tradicionales, reuniones familiares y costumbres que los acercan a sus países de origen"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Trasplantes de corazón en México: solo CDMX, Edomex, Jalisco y Nuevo León lograron alguno en hospitales de gobierno en 2026",
+      "fuente": "El Sol de México",
+      "fecha": "2026-12-31T12:53:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De acuerdo con el Registro Nacional de Trasplantes, la capital del país encabezó la lista con 32 de los 39 procedimientos registrados entre enero y septiembre pasado",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/trasplantes-de-corazon-en-mexico-solo-cdmx-edomex-jalisco-y-nuevo-leon-lograron-alguno-en-hospitales-de-gobierno-en-2026-33784056",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/trasplantes-de-corazon-en-mexico-solo-cdmx-edomex-jalisco-y-nuevo-leon-lograron-alguno-en-hospitales-de-gobierno-en-2026-33784056",
+            "titulo": "Trasplantes de corazón en México: solo CDMX, Edomex, Jalisco y Nuevo León lograron alguno en hospitales de gobierno en 2026",
+            "extracto": "De acuerdo con el Registro Nacional de Trasplantes, la capital del país encabezó la lista con 32 de los 39 procedimientos registrados entre enero y septiembre pasado"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Aseguró el gobierno más de 7 toneladas de material pirotécnico en diciembre",
       "fuente": "La Jornada",
       "fecha": "2026-12-31T09:44:51.000Z",
@@ -328,6 +733,10 @@
         {
           "fuente": "El Sol de México",
           "url": "https://oem.com.mx/elsoldemexico/mexico/la-embajada-de-cuba-en-mexico-cortesia-del-viejo-pri-en-una-de-las-zonas-mas-lujosas-de-la-cdmx-33779590"
+        },
+        {
+          "fuente": "El Financiero (Nacional)",
+          "url": "https://www.elfinanciero.com.mx/nacional/2026/12/31/mexico-recomienda-a-sus-ciudadanos-valorar-la-reprogramacion-de-viajes-no-indispensables-a-cuba"
         }
       ],
       "relevancia": 15,
@@ -359,6 +768,12 @@
             "url": "https://oem.com.mx/elsoldemexico/mexico/habilitan-vuelo-especial-desde-cuba-para-traer-a-connacionales-33778541",
             "titulo": "Habilitan vuelo especial desde Cuba para traer a connacionales",
             "extracto": "La embajada de México en Cuba y los consulados han atendido a 124 connacionales, brindando información sobre opciones de viaje, orientación y asistencia consular"
+          },
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2026/12/31/mexico-recomienda-a-sus-ciudadanos-valorar-la-reprogramacion-de-viajes-no-indispensables-a-cuba",
+            "titulo": "México recomienda a sus ciudadanos valorar la reprogramación de viajes no indispensables a Cuba",
+            "extracto": "El Consulado de México en La Habana pidió a los connacionales revisar sus itinerarios y considerar posibles afectaciones a sus viajes a Cuba."
           }
         ]
       }
@@ -654,6 +1069,626 @@
       }
     },
     {
+      "titulo": "Trump aumenta aranceles a los autos canadienses del 25 al 35 por ciento",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-31T23:26:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las piezas fundamentales de autos canadienses pagarán un arancel ad valorem de 35 por ciento, informó la Casa Blanca",
+      "url": "https://www.excelsior.com.mx/internacional/trump-aumenta-aranceles-autos-canadienses-25-35-por-ciento",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2025/07/31/69208622dd421.jpeg",
+        "alt": "Imagen de la nota: Trump aumenta aranceles a los autos canadienses del 25 al 35 por ciento",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/internacional/trump-aumenta-aranceles-autos-canadienses-25-35-por-ciento",
+            "titulo": "Trump aumenta aranceles a los autos canadienses del 25 al 35 por ciento",
+            "extracto": "Las piezas fundamentales de autos canadienses pagarán un arancel ad valorem de 35 por ciento, informó la Casa Blanca"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Enero inicia con afectaciones a estos coches por Hoy no Circula del viernes",
+      "fuente": "Excélsior",
+      "fecha": "2026-12-31T23:23:51.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Así opera el Hoy No Circula del viernes 1 de enero de 2027 en CDMX y Edomex; las multas por infringir el programa van hasta los 3 mil 500 pesos",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/hoy-no-circula-cdmx-edomex-viernes-1-enero-2027",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/31/6b36e3b05e62f.jpeg",
+        "alt": "Imagen de la nota: Enero inicia con afectaciones a estos coches por Hoy no Circula del viernes",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/hoy-no-circula-cdmx-edomex-viernes-1-enero-2027",
+            "titulo": "Enero inicia con afectaciones a estos coches por Hoy no Circula del viernes",
+            "extracto": "Así opera el Hoy No Circula del viernes 1 de enero de 2027 en CDMX y Edomex; las multas por infringir el programa van hasta los 3 mil 500 pesos"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Los 10 deportistas que rompieron los límites en 2026",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-31T22:57:43.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Dominar una temporada sin rival o remontar desde la dificultad para alcanzar la gloria. Los mejores atletas del año no conocen fronteras. Del fútbol al ciclismo, con una mención a los deportes de invierno, France 24 en Español presenta su selección de las figuras más destacadas…",
+      "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261231-los-10-deportistas-que-rompieron-los-l%C3%ADmites-en-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/9388bff8-f4d4-11f1-90a9-f7e012e49acf/w:1024/p:16x9/WEB-PORTADA-08DIC-4-DEPORTISTAS.png",
+        "alt": "Imagen de la nota: Los 10 deportistas que rompieron los límites en 2026",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261231-los-10-deportistas-que-rompieron-los-l%C3%ADmites-en-2026",
+            "titulo": "Los 10 deportistas que rompieron los límites en 2026",
+            "extracto": "Dominar una temporada sin rival o remontar desde la dificultad para alcanzar la gloria. Los mejores atletas del año no conocen fronteras. Del fútbol al ciclismo, con una mención a los deportes de invierno, France 24 en Español presenta su selección de las figuras más destacadas…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Por qué todo se ve igual?: la estética de la IA invade el espacio público",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-31T22:44:06.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La publicidad generada con IA está en todas partes. Sus patrones visuales están transformando el paisaje urbano y cambiando la estética de nuestras ciudades. Pero esta estética, con sus colores brillantes, tipografía similar y destellos cinematográficos, no se queda en la…",
+      "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261231-por-qu%C3%A9-todo-se-ve-igual-la-est%C3%A9tica-de-la-ia-invade-el-espacio-p%C3%BAblico",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/81ce9dec-fd39-11f1-8c51-c96e65c7c051/w:1024/p:16x9/WEB-PORTADA-ESPECIALES-16DIC-ARTISTAS-IA.jpg",
+        "alt": "Imagen de la nota: ¿Por qué todo se ve igual?: la estética de la IA invade el espacio público",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20261231-por-qu%C3%A9-todo-se-ve-igual-la-est%C3%A9tica-de-la-ia-invade-el-espacio-p%C3%BAblico",
+            "titulo": "¿Por qué todo se ve igual?: la estética de la IA invade el espacio público",
+            "extracto": "La publicidad generada con IA está en todas partes. Sus patrones visuales están transformando el paisaje urbano y cambiando la estética de nuestras ciudades. Pero esta estética, con sus colores brillantes, tipografía similar y destellos cinematográficos, no se queda en la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Informe desde Ciudad del Vaticano: León XIV hace un llamado a la paz de cara al 2027",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-31T22:18:34.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El papa León XIV cerró el año con un mensaje desde la basílica de San Pedro, en el que cuestionó las lógicas de poder que dominan el mundo y pidió a la Iglesia priorizar a los más vulnerables. Su discurso estuvo marcado por un llamado a la solidaridad y la reflexión, en…",
+      "url": "https://www.france24.com/es/video/20261231-informe-desde-ciudad-del-vaticano-le%C3%B3n-xiv-hace-un-llamado-a-la-paz-de-cara-al-2027",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/fd9d6b02-0567-11f2-8b90-c96e65c7c051/w:1024/p:16x9/ES-20261231-161132-161311-CS.jpg",
+        "alt": "Imagen de la nota: Informe desde Ciudad del Vaticano: León XIV hace un llamado a la paz de cara al 2027",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261231-informe-desde-ciudad-del-vaticano-le%C3%B3n-xiv-hace-un-llamado-a-la-paz-de-cara-al-2027",
+            "titulo": "Informe desde Ciudad del Vaticano: León XIV hace un llamado a la paz de cara al 2027",
+            "extracto": "El papa León XIV cerró el año con un mensaje desde la basílica de San Pedro, en el que cuestionó las lógicas de poder que dominan el mundo y pidió a la Iglesia priorizar a los más vulnerables. Su discurso estuvo marcado por un llamado a la solidaridad y la reflexión, en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Qué le espera a Cuba en 2027 ante la política de máxima presión de Donald Trump?",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-31T21:10:14.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La política de máxima presión de Donald Trump contra Cuba ha elevado las tensiones entre Washington y La Habana. En medio de sanciones económicas, acciones militares y versiones contradictorias sobre posibles negociaciones, Hugo Llorens, exdiplomático estadounidense, analiza el…",
+      "url": "https://www.france24.com/es/video/20261231-qu%C3%A9-le-espera-a-cuba-en-2027-ante-la-pol%C3%ADtica-de-m%C3%A1xima-presi%C3%B3n-de-donald-trump",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/0d5b66fc-055e-11f2-ab02-c96e65c7c051/w:1024/p:16x9/ES-20261231-151019-151514-CS.jpg",
+        "alt": "Imagen de la nota: ¿Qué le espera a Cuba en 2027 ante la política de máxima presión de Donald Trump?",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261231-qu%C3%A9-le-espera-a-cuba-en-2027-ante-la-pol%C3%ADtica-de-m%C3%A1xima-presi%C3%B3n-de-donald-trump",
+            "titulo": "¿Qué le espera a Cuba en 2027 ante la política de máxima presión de Donald Trump?",
+            "extracto": "La política de máxima presión de Donald Trump contra Cuba ha elevado las tensiones entre Washington y La Habana. En medio de sanciones económicas, acciones militares y versiones contradictorias sobre posibles negociaciones, Hugo Llorens, exdiplomático estadounidense, analiza el…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "António Guterres se despide de la ONU: logros, críticas y conflictos que marcaron su gestión",
+      "fuente": "France 24 Español",
+      "fecha": "2026-12-31T21:08:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "António Guterres concluye sus diez años al frente de la ONU tras dos mandatos marcados por guerras, crisis internacionales y cuestionamientos al multilateralismo. Aunque su gestión deja avances en materia humanitaria y de igualdad de género, también enfrenta críticas por las…",
+      "url": "https://www.france24.com/es/video/20261231-ant%C3%B3nio-guterres-se-despide-de-la-onu-logros-cr%C3%ADticas-y-conflictos-que-marcaron-su-gesti%C3%B3n",
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8Bguterres-se-despide-de-la-onu-sin-hacerse-muchas-ilusiones/a-80327681"
+        },
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261231-onu-concluye-mandato-de-ant%C3%B3nio-guterres-tras-diez-a%C3%B1os-marcados-por-guerras-y-desastres-naturales"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/3be6c742-f991-11f1-a894-c96e65c7c051/w:1024/p:16x9/2026-12-16T174635Z-1521227410-RC249PA6DXBA-RTRMADP-3-UN-SECRETARYGENERAL.jpg",
+        "alt": "Imagen de la nota: ONU: concluye mandato de António Guterres tras diez años marcados por guerras y desastres naturales",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20261231-ant%C3%B3nio-guterres-se-despide-de-la-onu-logros-cr%C3%ADticas-y-conflictos-que-marcaron-su-gesti%C3%B3n",
+            "titulo": "António Guterres se despide de la ONU: logros, críticas y conflictos que marcaron su gestión",
+            "extracto": "António Guterres concluye sus diez años al frente de la ONU tras dos mandatos marcados por guerras, crisis internacionales y cuestionamientos al multilateralismo. Aunque su gestión deja avances en materia humanitaria y de igualdad de género, también enfrenta críticas por las…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8B%E2%80%8Bguterres-se-despide-de-la-onu-sin-hacerse-muchas-ilusiones/a-80327681",
+            "titulo": "Guterres se despide de la ONU sin hacerse muchas \"ilusiones\"",
+            "extracto": "Guerras, tensiones geopolíticas y crisis financiera y de prestigio en la organización: el secretario general deja su cargo en momentos difíciles para las Naciones Unidas con su sucesión definitiva aún sin decidir."
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261231-onu-concluye-mandato-de-ant%C3%B3nio-guterres-tras-diez-a%C3%B1os-marcados-por-guerras-y-desastres-naturales",
+            "titulo": "ONU: concluye mandato de António Guterres tras diez años marcados por guerras y desastres naturales",
+            "extracto": "A António Guterres le tocó una pandemia, una miríada de catástrofes naturales y varias guerras por las que trabajó en busca del cese de las hostilidades. No obstante, su cargo siempre fue limitado. “Está claro que el Consejo de Seguridad no quiere que el secretario general sea…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-31T20:56:54.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks",
+            "titulo": "Virginia declares state of emergency over escalating AI cyberattacks",
+            "extracto": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Dólar vive su mejor año desde 2015",
+      "fuente": "El Economista",
+      "fecha": "2026-12-31T19:47:50.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La moneda estadounidense acumula una apreciación del 9% en 2026, impulsada por la política monetaria restrictiva de la Reserva Federal y los flujos de capital hacia inversiones en inteligencia artificial.",
+      "url": "https://www.eleconomista.com.mx/videos/dolar-vive-mejor-ano-20261231-851457.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/12/31/6b36b15b1ee5d.webp",
+        "alt": "Imagen de la nota: Dólar vive su mejor año desde 2015",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/videos/dolar-vive-mejor-ano-20261231-851457.html",
+            "titulo": "Dólar vive su mejor año desde 2015",
+            "extracto": "La moneda estadounidense acumula una apreciación del 9% en 2026, impulsada por la política monetaria restrictiva de la Reserva Federal y los flujos de capital hacia inversiones en inteligencia artificial."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "River-1-Base: 2.66T-parameter open-weight model",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-31T18:35:42.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://river.ai/river-1-base Comments URL: https://news.ycombinator.com/item?id=51136885 Points: 418 # Comments: 90",
+      "url": "https://river.ai/river-1-base",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://river.ai/river-1-base",
+            "titulo": "River-1-Base: 2.66T-parameter open-weight model",
+            "extracto": "Article URL: https://river.ai/river-1-base Comments URL: https://news.ycombinator.com/item?id=51136885 Points: 418 # Comments: 90"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Qué es el agua gris y cómo un pueblo la está usando para evitar los peores efectos de la sequía",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-31T17:59:52.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Un revolucionario sistema de filtración permite que el agua de la cocina y los baños pueda ser reutilizada sin riesgo sanitario para la irrigación de plantas y cultivos.",
+      "url": "https://www.bbc.com/mundo/articles/cm3wgzxj38wdo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/43c0/live/41de10d0-ef3a-11f1-a094-5fdc692f3e33.jpg",
+        "alt": "Imagen de la nota: Qué es el agua gris y cómo un pueblo la está usando para evitar los peores efectos de la sequía",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm3wgzxj38wdo",
+            "titulo": "Qué es el agua gris y cómo un pueblo la está usando para evitar los peores efectos de la sequía",
+            "extracto": "Un revolucionario sistema de filtración permite que el agua de la cocina y los baños pueda ser reutilizada sin riesgo sanitario para la irrigación de plantas y cultivos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Evacuada la catedral de Estrasburgo por una falsa alarma yihadista",
+      "fuente": "DW Español",
+      "fecha": "2026-12-31T16:58:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Sendos detenidos por gritar \"Alá es grande\" en la catedral estrasburguesa y en otra iglesia de la ciudad francesa que alberga una de las sedes del Parlamento Europeo.",
+      "url": "https://www.dw.com/es/evacuada-la-catedral-de-estrasburgo-por-una-falsa-alarma-yihadista/a-80327486",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80327411_6.jpg",
+        "alt": "El soldado patrulla en el lateral de la catedral, con el rosetón de la nave transversal del templo, con la torre al fondo.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/evacuada-la-catedral-de-estrasburgo-por-una-falsa-alarma-yihadista/a-80327486",
+            "titulo": "Evacuada la catedral de Estrasburgo por una falsa alarma yihadista",
+            "extracto": "Sendos detenidos por gritar \"Alá es grande\" en la catedral estrasburguesa y en otra iglesia de la ciudad francesa que alberga una de las sedes del Parlamento Europeo."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "¿Está África en condiciones de fabricar sus propios robots humanoides?",
+      "fuente": "DW Español",
+      "fecha": "2026-12-31T16:27:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Desde las aulas de Kenia hasta los laboratorios de Etiopía, los robots humanoides ganan terreno en África. ¿Se limitará el continente a importar estas máquinas o desarrollará y controlará las suyas propias?",
+      "url": "https://www.dw.com/es/%C2%BFest%C3%A1-%C3%A1frica-en-condiciones-de-fabricar-sus-propios-robots-humanoides/a-80324201",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/%C2%BFest%C3%A1-%C3%A1frica-en-condiciones-de-fabricar-sus-propios-robots-humanoides/a-80324201",
+            "titulo": "¿Está África en condiciones de fabricar sus propios robots humanoides?",
+            "extracto": "Desde las aulas de Kenia hasta los laboratorios de Etiopía, los robots humanoides ganan terreno en África. ¿Se limitará el continente a importar estas máquinas o desarrollará y controlará las suyas propias?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Claude Sift Beacon Evidence",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2026-12-31T16:22:24.000Z",
+      "categoria": "tecnologia",
+      "resumen": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain: https://www.tomshardware.com/tech-industry/cyber-security/cl... ---------------------------------------- Comments URL:…",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+            "titulo": "Claude Sift Beacon Evidence",
+            "extracto": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain: https://www.tomshardware.com/tech-industry/cyber-security/cl... ---------------------------------------- Comments URL:…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La historia de 1.500 millones de personas: cómo es el museo más grande del mundo que inaugura India",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-31T16:18:13.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En 2027 se inaugurará la primera fase del ambicioso museo \"civilizacional\" de India. El arquitecto revela cómo narrará los 5.000 años de historia del país.",
+      "url": "https://www.bbc.com/mundo/articles/c6d914vv78dyo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0451/live/ce7efdc0-f7e0-11f1-a177-cdd300155b36.jpg",
+        "alt": "Imagen de la nota: La historia de 1.500 millones de personas: cómo es el museo más grande del mundo que inaugura India",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c6d914vv78dyo",
+            "titulo": "La historia de 1.500 millones de personas: cómo es el museo más grande del mundo que inaugura India",
+            "extracto": "En 2027 se inaugurará la primera fase del ambicioso museo \"civilizacional\" de India. El arquitecto revela cómo narrará los 5.000 años de historia del país."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-31T16:14:11.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach",
+            "titulo": "Anthropic confirms failed cyberattacks amid Google AI breach",
+            "extracto": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "fuente": "BleepingComputer",
+      "fecha": "2026-12-31T15:49:47.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests",
+            "titulo": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+            "extracto": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "EE. UU. identifica algoritmos de cifrado vulnerables a los avances de la inteligencia artificial",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-31T15:40:04.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La Agencia de Seguridad Nacional estadounidense instó a las organizaciones a adoptar sistemas de cifrado más robustos ante los recientes descubrimientos realizados con ayuda de la inteligencia artificial. Entre los algoritmos afectados figuran algunos de uso generalizado en…",
+      "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261231-ee-uu-identifica-algoritmos-de-cifrado-vulnerables-a-los-avances-de-la-inteligencia-artificial",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/b6a4d658-b806-11f1-86d3-712f76118fd1/w:1024/p:16x9/flyd-FGH69mi53Mw-unsplash.jpg",
+        "alt": "Imagen de la nota: EE. UU. identifica algoritmos de cifrado vulnerables a los avances de la inteligencia artificial",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/am%C3%A9ricas/20261231-ee-uu-identifica-algoritmos-de-cifrado-vulnerables-a-los-avances-de-la-inteligencia-artificial",
+            "titulo": "EE. UU. identifica algoritmos de cifrado vulnerables a los avances de la inteligencia artificial",
+            "extracto": "La Agencia de Seguridad Nacional estadounidense instó a las organizaciones a adoptar sistemas de cifrado más robustos ante los recientes descubrimientos realizados con ayuda de la inteligencia artificial. Entre los algoritmos afectados figuran algunos de uso generalizado en…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Explota la creación de contenido pedófilo producido con IA en 2026",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-31T14:47:11.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El año 2026 ha sido el año de la explosión de contenidos producidos por la inteligencia artificial: desde consultas a ChatGPT a ediciones de fotos, análisis profesionales de todo tipo y coches que se conducen solos. Sin embargo, la facilidad con la que se puede acceder a esta…",
+      "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261231-explota-la-creaci%C3%B3n-de-contenido-ped%C3%B3filo-producido-con-ia-en-2026",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/2286102c-f997-11f1-bbdb-c96e65c7c051/w:1024/p:16x9/2026-12-16T130012Z-476455841-RC2B6OAQ9T30-RTRMADP-3-AI-HEALTH-ANXIETY.jpg",
+        "alt": "Imagen de la nota: Explota la creación de contenido pedófilo producido con IA en 2026",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/enfoque-internacional/20261231-explota-la-creaci%C3%B3n-de-contenido-ped%C3%B3filo-producido-con-ia-en-2026",
+            "titulo": "Explota la creación de contenido pedófilo producido con IA en 2026",
+            "extracto": "El año 2026 ha sido el año de la explosión de contenidos producidos por la inteligencia artificial: desde consultas a ChatGPT a ediciones de fotos, análisis profesionales de todo tipo y coches que se conducen solos. Sin embargo, la facilidad con la que se puede acceder a esta…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "De un increíble eclipse solar a un robot atleta que se desploma: 15 de las imágenes más impactantes de 2026",
+      "fuente": "BBC News Mundo",
+      "fecha": "2026-12-31T14:38:28.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Te ofrecemos una guía de un historiador del arte sobre algunas de las fotografías más llamativas del año y cómo evocan obras maestras del pasado.",
+      "url": "https://www.bbc.com/mundo/articles/cm700zjyz64wo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/523b/live/4b5df480-fef4-11f1-b2da-2b3f653cd9b4.jpg",
+        "alt": "Imagen de la nota: De un increíble eclipse solar a un robot atleta que se desploma: 15 de las imágenes más impactantes de 2026",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cm700zjyz64wo",
+            "titulo": "De un increíble eclipse solar a un robot atleta que se desploma: 15 de las imágenes más impactantes de 2026",
+            "extracto": "Te ofrecemos una guía de un historiador del arte sobre algunas de las fotografías más llamativas del año y cómo evocan obras maestras del pasado."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El ejercicio físico protege de la obesidad durante toda la vida",
+      "fuente": "RFI Español",
+      "fecha": "2026-12-31T14:17:31.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El ejercicio físico nos protege de la obesidad durante toda nuestra vida. Así lo revela un estudio publicado en la revista científica Diabetes, Obesity and Metabolism y coordinado por el Hospital del Mar de Barcelona. El estudio analizó los datos de 15 mil personas de la…",
+      "url": "https://www.rfi.fr/es/programas/salud-y-bienestar/20261231-el-ejercicio-f%C3%ADsico-protege-de-la-obesidad-durante-toda-la-vida",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/59690304-038f-11f2-9a72-dda51d11c6f2/w:1024/p:16x9/woman-cycling-seaside-promenade-active-outdoor-leisure-near-coast.jpg",
+        "alt": "Imagen de la nota: El ejercicio físico protege de la obesidad durante toda la vida",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/salud-y-bienestar/20261231-el-ejercicio-f%C3%ADsico-protege-de-la-obesidad-durante-toda-la-vida",
+            "titulo": "El ejercicio físico protege de la obesidad durante toda la vida",
+            "extracto": "El ejercicio físico nos protege de la obesidad durante toda nuestra vida. Así lo revela un estudio publicado en la revista científica Diabetes, Obesity and Metabolism y coordinado por el Hospital del Mar de Barcelona. El estudio analizó los datos de 15 mil personas de la…"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "\"El mejor año de la década\": cines celebran un 2026 taquillero",
       "fuente": "El Economista",
       "fecha": "2026-12-31T14:07:48.000Z",
@@ -810,7 +1845,12 @@
       "categoria": "mexico-mundo",
       "resumen": "Desde las islas del Pacífico hasta las costas de América, millones de personas despiden 2026 y dan la bienvenida a 2027 entre fuegos artificiales, música y celebraciones. Así se vive la llegada del Año Nuevo en distintos rincones del mundo, en imágenes.",
       "url": "https://www.france24.com/es/cultura/20261231-de-un-continente-a-otro-las-celebraciones-que-dan-la-bienvenida-al-a%C3%B1o-2027",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/alemania-celebra-la-llegada-del-a%C3%B1o-nuevo-2027/a-80328337"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.france24.com/media/display/5dc26dd2-0506-11f2-8f99-dda51d11c6f2/w:1024/p:16x9/2026-12-31T101133Z-1917667224-RC2YIPA6SGW9-RTRMADP-3-NEW-YEAR-AUSTRALIA-FIREWORKS.jpg",
@@ -818,7 +1858,6 @@
         "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -829,6 +1868,12 @@
             "url": "https://www.france24.com/es/cultura/20261231-de-un-continente-a-otro-las-celebraciones-que-dan-la-bienvenida-al-a%C3%B1o-2027",
             "titulo": "De un continente a otro: las celebraciones que dan la bienvenida al año 2027",
             "extracto": "Desde las islas del Pacífico hasta las costas de América, millones de personas despiden 2026 y dan la bienvenida a 2027 entre fuegos artificiales, música y celebraciones. Así se vive la llegada del Año Nuevo en distintos rincones del mundo, en imágenes."
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/alemania-celebra-la-llegada-del-a%C3%B1o-nuevo-2027/a-80328337",
+            "titulo": "Alemania celebra la llegada del Año Nuevo 2027",
+            "extracto": "Berlín acoge de nuevo un gran evento en la Puerta de Brandeburgo que será retransmitido por televisión."
           }
         ]
       }
@@ -900,7 +1945,12 @@
       "categoria": "mexico-mundo",
       "resumen": "A pocos meses de las elecciones presidenciales en Francia, Emmanuel Macron dirigirá este jueves 31 de diciembre su último mensaje de Año Nuevo a los franceses cerca de completar una década en el poder. Se espera que el mandatario haga un balance de su gestión y aborde los…",
       "url": "https://www.france24.com/es/francia/20261231-en-directo-emmanuel-macron-se-prepara-para-su-%C3%BAltimo-discurso-de-a%C3%B1o-nuevo-como-presidente-de-francia",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/francia/20261231-francia-moviliza-a-93-000-polic%C3%ADas-y-gendarmes-para-las-celebraciones-de-a%C3%B1o-nuevo"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://s.france24.com/media/display/e85de760-ffc4-11f1-b447-93f4f5b28d02/w:1024/p:16x9/bbd3405c6c84b53478c825eaed86d4104d00ec5f.jpg",
@@ -908,7 +1958,6 @@
         "credito": "France 24 Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -919,6 +1968,12 @@
             "url": "https://www.france24.com/es/francia/20261231-en-directo-emmanuel-macron-se-prepara-para-su-%C3%BAltimo-discurso-de-a%C3%B1o-nuevo-como-presidente-de-francia",
             "titulo": "En directo: Emmanuel Macron se prepara para su último discurso de Año Nuevo como presidente de Francia",
             "extracto": "A pocos meses de las elecciones presidenciales en Francia, Emmanuel Macron dirigirá este jueves 31 de diciembre su último mensaje de Año Nuevo a los franceses cerca de completar una década en el poder. Se espera que el mandatario haga un balance de su gestión y aborde los…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/francia/20261231-francia-moviliza-a-93-000-polic%C3%ADas-y-gendarmes-para-las-celebraciones-de-a%C3%B1o-nuevo",
+            "titulo": "Francia moviliza a 93.000 policías y gendarmes para las celebraciones de Año Nuevo",
+            "extracto": "El gobierno francés reforzó el dispositivo de seguridad con respecto al año pasado y anunció importantes controles en las grandes ciudades. En la aglomeración parisina se desplegarán 10.500 agentes."
           }
         ]
       }
@@ -1020,7 +2075,12 @@
       "categoria": "mexico-mundo",
       "resumen": "La medida entra en vigor el primer día del 2027 y se duplicará al 30 % en 2028 por razones de \"seguridad nacional\". El anuncio disparó más de un 12 % los precios del metal en Europa.",
       "url": "https://www.dw.com/es/trump-anuncia-arancel-del-15-a-las-importaciones-de-cobre/a-80324952",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "Expansión",
+          "url": "https://expansion.mx/economia/2026/12/31/trump-aranceles-cobre-refinado-mexico-2027"
+        }
+      ],
       "relevancia": 5,
       "imagen": {
         "url": "https://static.dw.com/image/80325246_6.jpg",
@@ -1028,7 +2088,6 @@
         "credito": "DW Español"
       },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1039,6 +2098,12 @@
             "url": "https://www.dw.com/es/trump-anuncia-arancel-del-15-a-las-importaciones-de-cobre/a-80324952",
             "titulo": "Trump anuncia arancel del 15 % a las importaciones de cobre",
             "extracto": "La medida entra en vigor el primer día del 2027 y se duplicará al 30 % en 2028 por razones de \"seguridad nacional\". El anuncio disparó más de un 12 % los precios del metal en Europa."
+          },
+          {
+            "fuente": "Expansión",
+            "url": "https://expansion.mx/economia/2026/12/31/trump-aranceles-cobre-refinado-mexico-2027",
+            "titulo": "Trump pone arancel de 15% al cobre refinado, un negocio pequeño pero al alza para México",
+            "extracto": "Las exportaciones mexicanas de los productos de cobre que EU gravará en 2027 crecieron 240.5% anual entre enero y octubre."
           }
         ]
       }
@@ -1455,10 +2520,19 @@
       "categoria": "mexico-mundo",
       "resumen": "La medida tendrá una vigencia de 15 años desde la promulgación de la ley; la legislación además alcanza a Rusia, Irán y Corea del Norte.",
       "url": "https://www.dw.com/es/ley-que-restringe-veh%C3%ADculos-chinos-en-ee-uu-es-firmada-por-trump/a-80323570",
-      "tambien_en": [],
+      "tambien_en": [
+        {
+          "fuente": "BBC News Mundo",
+          "url": "https://www.bbc.com/mundo/articles/c6wyyql0yl4ro"
+        }
+      ],
       "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2663/live/16824510-052d-11f2-99bc-6bc8f8b395ce.jpg",
+        "alt": "Imagen de la nota: Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
+        "credito": "BBC News Mundo"
+      },
       "contraste": {
-        "estado": "una sola fuente",
         "se_sabe": [],
         "difieren": [],
         "sin_confirmar": [],
@@ -1469,6 +2543,12 @@
             "url": "https://www.dw.com/es/ley-que-restringe-veh%C3%ADculos-chinos-en-ee-uu-es-firmada-por-trump/a-80323570",
             "titulo": "Ley que restringe vehículos chinos en EE.UU. es firmada por Trump",
             "extracto": "La medida tendrá una vigencia de 15 años desde la promulgación de la ley; la legislación además alcanza a Rusia, Irán y Corea del Norte."
+          },
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c6wyyql0yl4ro",
+            "titulo": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
+            "extracto": "La nueva ley cierra hasta 2042 el mercado estadounidense a los fabricantes chinos de automóviles, cuya expansión mundial preocupa cada vez más a sus competidores occidentales."
           }
         ]
       }
@@ -1724,6 +2804,35 @@
             "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography",
             "titulo": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
             "extracto": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "fuente": "Hugging Face Blog",
+      "fecha": "2026-12-30T00:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "tambien_en": [],
+      "relevancia": 2,
+      "imagen": {
+        "url": "https://huggingface.co/blog/assets/agentic-resource-discovery/thumbnail.gif",
+        "alt": "Imagen de la nota: Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+        "credito": "Hugging Face Blog"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hugging Face Blog",
+            "url": "https://huggingface.co/blog/agentic-resource-discovery",
+            "titulo": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
           }
         ]
       }
