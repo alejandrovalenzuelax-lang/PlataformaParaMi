@@ -1,6 +1,281 @@
 {
   "noticias": [
     {
+      "titulo": "El Valle de México y Guadalajara inauguran 2027 con su primera contingencia ambiental",
+      "fuente": "El País México",
+      "fecha": "2027-01-01T17:22:39.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Las restricciones por el exceso de partículas PM10 aplica para la Zona Noreste mientras que en la capital de Jalisco también es por PM2.5",
+      "url": "https://elpais.com/mexico/2027-01-01/el-valle-de-mexico-y-guadalajara-inauguran-2027-con-su-primera-contingencia-ambiental.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/B74HIQWNMZBGRPCH3CLNRB4NNM.jpg?auth=5dd60be92e72ce02e9ef825091aff1a20fa59d08dfbed4e87b8e8dae64f00968",
+        "alt": "MÉXICO - CONTINGENCIA",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2027-01-01/el-valle-de-mexico-y-guadalajara-inauguran-2027-con-su-primera-contingencia-ambiental.html",
+            "titulo": "El Valle de México y Guadalajara inauguran 2027 con su primera contingencia ambiental",
+            "extracto": "Las restricciones por el exceso de partículas PM10 aplica para la Zona Noreste mientras que en la capital de Jalisco también es por PM2.5"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Activan contingencia ambiental; CDMX y Edomex arrancan 2027 muy contaminados",
+      "fuente": "Excélsior",
+      "fecha": "2027-01-01T16:33:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Revisa aquí cómo quedan las restricciones a la circulación de vehículos particulares en todo el Valle de México",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/activan-contingencia-ambiental-cdmx-edomex-arrancan-2027-contaminados",
+      "tambien_en": [
+        {
+          "fuente": "El Sol de México",
+          "url": "https://oem.com.mx/elsoldemexico/metropoli/activan-contigencia-ambiental-en-el-valle-de-mexico-que-autos-no-circulan-el-sabado-33791727"
+        }
+      ],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2027/01/01/6b37d4271276d.jpeg",
+        "alt": "Imagen de la nota: Activan contingencia ambiental; CDMX y Edomex arrancan 2027 muy contaminados",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/activan-contingencia-ambiental-cdmx-edomex-arrancan-2027-contaminados",
+            "titulo": "Activan contingencia ambiental; CDMX y Edomex arrancan 2027 muy contaminados",
+            "extracto": "Revisa aquí cómo quedan las restricciones a la circulación de vehículos particulares en todo el Valle de México"
+          },
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/metropoli/activan-contigencia-ambiental-en-el-valle-de-mexico-que-autos-no-circulan-el-sabado-33791727",
+            "titulo": "Activan contigencia ambiental en el Valle de México, ¿qué autos no circulan el sábado?",
+            "extracto": "La CAMe activó el doble hoy no circula para el sábado 2 de enero debido a los niveles de contaminantes registrados tras la celebración de año nuevo"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "México pondrá a prueba su ciberseguridad en las elecciones y los pagos digitales de 2027",
+      "fuente": "El Economista",
+      "fecha": "2027-01-01T16:00:00.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La reducción del uso de efectivo en las carreteras y gasolineras del país coincidirá con la renovación de la Cámara de Diputados y con una mayor capacidad de los ciberdelincuentes para automatizar sus operaciones mediante inteligencia artificial.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/mexico-pondra-prueba-ciberseguridad-elecciones-pagos-digitales-20270101-851425.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/11/18/6afe4ba47052c.png",
+        "alt": "Imagen de la nota: México pondrá a prueba su ciberseguridad en las elecciones y los pagos digitales de 2027",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/mexico-pondra-prueba-ciberseguridad-elecciones-pagos-digitales-20270101-851425.html",
+            "titulo": "México pondrá a prueba su ciberseguridad en las elecciones y los pagos digitales de 2027",
+            "extracto": "La reducción del uso de efectivo en las carreteras y gasolineras del país coincidirá con la renovación de la Cámara de Diputados y con una mayor capacidad de los ciberdelincuentes para automatizar sus operaciones mediante inteligencia artificial."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Eventos y manifestaciones HOY 1 de enero de 2027 en CDMX",
+      "fuente": "Excélsior",
+      "fecha": "2027-01-01T15:16:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En el primer día del año 2027, la Ciudad de México tendrá al menos dos manifestaciones, una de ellas de trabajadores del IMSS.",
+      "url": "https://www.excelsior.com.mx/ciudad-de-mexico/eventos-manifestaciones-hoy-1-enero-2027-cdmx",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/26/6b306fd30a921.jpeg",
+        "alt": "Imagen de la nota: Eventos y manifestaciones HOY 1 de enero de 2027 en CDMX",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/ciudad-de-mexico/eventos-manifestaciones-hoy-1-enero-2027-cdmx",
+            "titulo": "Eventos y manifestaciones HOY 1 de enero de 2027 en CDMX",
+            "extracto": "En el primer día del año 2027, la Ciudad de México tendrá al menos dos manifestaciones, una de ellas de trabajadores del IMSS."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Las mejores roscas de reyes en Ciudad de México",
+      "fuente": "El País México",
+      "fecha": "2027-01-01T15:13:02.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El cierre de las fiestas se acerca y con él llega el momento de degustar uno de los postres más populares",
+      "url": "https://elpais.com/mexico/2027-01-01/las-mejores-roscas-de-reyes-en-ciudad-de-mexico.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/GGOXRMWDHBDCPHRY67SZVTA4Q4.jpg?auth=0d2d8feb5c69fb682d600fd94bc2e930c5feb99107aa680e5951f98b58237603",
+        "alt": "Rosca de Reyes",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2027-01-01/las-mejores-roscas-de-reyes-en-ciudad-de-mexico.html",
+            "titulo": "Las mejores roscas de reyes en Ciudad de México",
+            "extracto": "El cierre de las fiestas se acerca y con él llega el momento de degustar uno de los postres más populares"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Aplica la Unión Europea ley contra la deforestación: los desafíos para siete sectores exportadores de México",
+      "fuente": "El Sol de México",
+      "fecha": "2027-01-01T12:35:18.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De acuerdo con información de la Comisión Europea, a partir del 30 de diciembre, los productores mexicanos deberán demostrar que sus productos cumplen con los requisitos ambientales",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/aplica-la-union-europea-ley-contra-la-deforestacion-cuales-son-los-desafios-para-siete-sectores-exportadores-de-mexico-33792010",
+      "tambien_en": [],
+      "relevancia": 15,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/aplica-la-union-europea-ley-contra-la-deforestacion-cuales-son-los-desafios-para-siete-sectores-exportadores-de-mexico-33792010",
+            "titulo": "Aplica la Unión Europea ley contra la deforestación: los desafíos para siete sectores exportadores de México",
+            "extracto": "De acuerdo con información de la Comisión Europea, a partir del 30 de diciembre, los productores mexicanos deberán demostrar que sus productos cumplen con los requisitos ambientales"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rosa Barrancos, la falsa psiquiatra del Estado de México que ejercía con el título de otra persona y sin autorización legal",
+      "fuente": "El País México",
+      "fecha": "2027-01-01T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Tras varias denuncias de personas afectadas, la mujer, de 54 años, fue detenida el pasado 9 de diciembre en Atizapán de Zaragoza tras años de dar consulta en varios domicilios",
+      "url": "https://elpais.com/mexico/2027-01-01/rosa-barrancos-la-falsa-psiquiatra-del-estado-de-mexico-que-ejercia-con-el-titulo-de-otra-persona-y-sin-autorizacion-legal.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/NYVEI2WEB5CPDB2UMCAMEQ2T7Q.jpg?auth=4a920a93d494f997f53a6aa21fb315399c01c8ef2bb4d243daaa60d12790bb32",
+        "alt": "MÉXICO - ROSA BARRANCOS - FALSA PSIQUIATRA",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/2027-01-01/rosa-barrancos-la-falsa-psiquiatra-del-estado-de-mexico-que-ejercia-con-el-titulo-de-otra-persona-y-sin-autorizacion-legal.html",
+            "titulo": "Rosa Barrancos, la falsa psiquiatra del Estado de México que ejercía con el título de otra persona y sin autorización legal",
+            "extracto": "Tras varias denuncias de personas afectadas, la mujer, de 54 años, fue detenida el pasado 9 de diciembre en Atizapán de Zaragoza tras años de dar consulta en varios domicilios"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La desaceleración de los ingresos tributarios pondrá a prueba las finanzas públicas de México en 2027",
+      "fuente": "El País México",
+      "fecha": "2027-01-01T09:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "De enero a noviembre de este año, la recaudación del ISR y de los impuestos especiales sobre combustibles cayó, mientras que los recursos del IVA aumentaron más del 15%, a tasa anual",
+      "url": "https://elpais.com/mexico/economia/2027-01-01/la-desaceleracion-de-los-ingresos-tributarios-pondra-a-prueba-las-finanzas-publicas-de-mexico-en-2027.html",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.elpais.com/resizer/v2/YMT2JIMZXFCJLKJYNL5VG6JRM4.jpg?auth=b77b518c45316e1600401dcb6762840da4507c73cc3126b98cfbd09c98e9d158",
+        "alt": "MÉXICO-MONEDA-PESO MEXICANO-ECONOMÍA",
+        "credito": "El País México"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El País México",
+            "url": "https://elpais.com/mexico/economia/2027-01-01/la-desaceleracion-de-los-ingresos-tributarios-pondra-a-prueba-las-finanzas-publicas-de-mexico-en-2027.html",
+            "titulo": "La desaceleración de los ingresos tributarios pondrá a prueba las finanzas públicas de México en 2027",
+            "extracto": "De enero a noviembre de este año, la recaudación del ISR y de los impuestos especiales sobre combustibles cayó, mientras que los recursos del IVA aumentaron más del 15%, a tasa anual"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Baja la cortina 2026 con inédita caída de pobreza; también mejoraron los ingresos laborales",
+      "fuente": "Excélsior",
+      "fecha": "2027-01-01T08:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Consulta los avances y retos de México al cierre de 2026: pobreza multidimensional, homicidios, extorsión, informalidad laboral, acceso a la salud y agua.",
+      "url": "https://www.excelsior.com.mx/nacional/nacional-pobreza-mexico-avances-retos-salud-empleo-2026",
+      "tambien_en": [],
+      "relevancia": 15,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/31/6b36e14c3a76e.jpeg",
+        "alt": "Imagen de la nota: Baja la cortina 2026 con inédita caída de pobreza; también mejoraron los ingresos laborales",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/nacional-pobreza-mexico-avances-retos-salud-empleo-2026",
+            "titulo": "Baja la cortina 2026 con inédita caída de pobreza; también mejoraron los ingresos laborales",
+            "extracto": "Consulta los avances y retos de México al cierre de 2026: pobreza multidimensional, homicidios, extorsión, informalidad laboral, acceso a la salud y agua."
+          }
+        ]
+      }
+    },
+    {
       "titulo": "México da la bienvenida al 2027 con música y festejos masivos",
       "fuente": "Excélsior",
       "fecha": "2027-01-01T06:00:43.000Z",
@@ -181,6 +456,61 @@
       }
     },
     {
+      "titulo": "¿Qué cambia en México a partir del 1 de enero de 2027?; conoce las nuevas reglas en salud y trabajo",
+      "fuente": "El Universal (Nación)",
+      "fecha": "2027-01-01T07:30:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "EL UNIVERSAL explica modificaciones en los ámbitos de la salud y el trabajo",
+      "url": "https://www.eluniversal.com.mx/nacion/que-cambia-en-mexico-a-partir-de-2027-conoce-las-nuevas-reglas-en-salud-y-trabajo",
+      "tambien_en": [],
+      "relevancia": 14,
+      "imagen": {
+        "url": "https://www.eluniversal.com.mx/resizer/v2/LUZBSFIM2FHUBOJTPKLUR4FQ2A.jpeg?auth=ae47be15300941e4d84ef2dedb7150c0bf78a4b19ff184b1addb1e74fa931c1e&smart=true&width=500",
+        "alt": "Aumento al salario mínimo y Servicio Universal de Salud, las nuevas reglas en salud y trabajo para el 2027 / Foto: iStock",
+        "credito": "El Universal (Nación)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Universal (Nación)",
+            "url": "https://www.eluniversal.com.mx/nacion/que-cambia-en-mexico-a-partir-de-2027-conoce-las-nuevas-reglas-en-salud-y-trabajo",
+            "titulo": "¿Qué cambia en México a partir del 1 de enero de 2027?; conoce las nuevas reglas en salud y trabajo",
+            "extracto": "EL UNIVERSAL explica modificaciones en los ámbitos de la salud y el trabajo"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Advierten organismos internacionales riesgos políticos y de seguridad para México en 2027",
+      "fuente": "El Sol de México",
+      "fecha": "2027-01-01T06:00:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Elecciones bajo presión del crimen organizado, tensiones con EU y posibles acciones militares unilaterales figuran entre los escenarios de riesgo que identifican centros de investigación y consultoras internacionales",
+      "url": "https://oem.com.mx/elsoldemexico/mexico/advierten-organismos-internacionales-riesgos-politicos-y-de-seguridad-para-mexico-en-2027-33786073",
+      "tambien_en": [],
+      "relevancia": 14,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Sol de México",
+            "url": "https://oem.com.mx/elsoldemexico/mexico/advierten-organismos-internacionales-riesgos-politicos-y-de-seguridad-para-mexico-en-2027-33786073",
+            "titulo": "Advierten organismos internacionales riesgos políticos y de seguridad para México en 2027",
+            "extracto": "Elecciones bajo presión del crimen organizado, tensiones con EU y posibles acciones militares unilaterales figuran entre los escenarios de riesgo que identifican centros de investigación y consultoras internacionales"
+          }
+        ]
+      }
+    },
+    {
       "titulo": "Pide Consulado de México en La Habana reprogramar viajes no indispensables a Cuba",
       "fuente": "El Sol de México",
       "fecha": "2026-12-31T18:46:06.000Z",
@@ -201,6 +531,755 @@
             "url": "https://oem.com.mx/elsoldemexico/mexico/pide-consulado-de-mexico-en-la-habana-reprogramar-viajes-no-indispensables-a-cuba-33787061",
             "titulo": "Pide Consulado de México en La Habana reprogramar viajes no indispensables a Cuba",
             "extracto": "La sede diplomática en la isla advirtió sobre posibles afectaciones en la estancia y para salir de la nación caribeña"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Rescatan a tigrillo que ingresó a una vivienda en Cancún; permanece bajo observación",
+      "fuente": "Excélsior",
+      "fecha": "2027-01-01T19:39:45.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El ejemplar juvenil fue localizado en un domicilio; debido a que presenta indicios de apego al ser humano, permanecerá bajo observación en un centro especializado.",
+      "url": "https://www.excelsior.com.mx/nacional/tigrillo-vivienda-cancun-permanece-bajo-observacion",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2027/01/01/6b3800974809c.jpeg",
+        "alt": "Imagen de la nota: Rescatan a tigrillo que ingresó a una vivienda en Cancún; permanece bajo observación",
+        "credito": "Excélsior"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Excélsior",
+            "url": "https://www.excelsior.com.mx/nacional/tigrillo-vivienda-cancun-permanece-bajo-observacion",
+            "titulo": "Rescatan a tigrillo que ingresó a una vivienda en Cancún; permanece bajo observación",
+            "extracto": "El ejemplar juvenil fue localizado en un domicilio; debido a que presenta indicios de apego al ser humano, permanecerá bajo observación en un centro especializado."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Asciende a 72 el número de muertos por avalanchas en Cachemira india",
+      "fuente": "DW Español",
+      "fecha": "2027-01-01T19:31:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "La peor tormenta invernal en más de medio siglo en la región mantiene aisladas a comunidades remotas y bajo casi cuatro metros de nieve. El ejército desplegó tropas y apoyo aéreo en la zona.",
+      "url": "https://www.dw.com/es/asciende-a-72-el-n%C3%BAmero-de-muertos-por-avalanchas-en-cachemira-india/a-80332888",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80332219_6.jpg",
+        "alt": "Búsqueda de supervivientes tras una grave avalancha en Cachemira.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/asciende-a-72-el-n%C3%BAmero-de-muertos-por-avalanchas-en-cachemira-india/a-80332888",
+            "titulo": "Asciende a 72 el número de muertos por avalanchas en Cachemira india",
+            "extracto": "La peor tormenta invernal en más de medio siglo en la región mantiene aisladas a comunidades remotas y bajo casi cuatro metros de nieve. El ejército desplegó tropas y apoyo aéreo en la zona."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Colombia: bombardeo contra grupo paramilitar deja unos 29 muertos, según De la Espriella",
+      "fuente": "France 24 Español",
+      "fecha": "2027-01-01T18:43:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Colombia: bombardeo contra grupo paramilitar deja unos 29 muertos, según De la Espriella",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20270101-colombia-bombardeo-contra-grupo-paramilitar-deja-unos-29-muertos-seg%C3%BAn-de-la-espriella",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/f0cf04ca-ca58-11f1-a756-6313a763b466/w:1280/p:16x9/FOTO-PORTADA-COLOMBIA-DE-LA-ESPRIELLA-CULTURA.jpg",
+        "alt": "Imagen de la nota: Colombia: bombardeo contra grupo paramilitar deja unos 29 muertos, según De la Espriella",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20270101-colombia-bombardeo-contra-grupo-paramilitar-deja-unos-29-muertos-seg%C3%BAn-de-la-espriella",
+            "titulo": "Colombia: bombardeo contra grupo paramilitar deja unos 29 muertos, según De la Espriella"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Ataques israelíes dejan al menos 18 muertos en Gaza en el primer día de 2027",
+      "fuente": "France 24 Español",
+      "fecha": "2027-01-01T18:31:32.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los palestinos de Gaza vivieron un sombrío inicio de 2027, marcado por nuevos ataques de Israel, que se repiten a diario pese al cese al fuego que rige desde octubre de 2025. Según la Defensa Civil gazatí y fuentes sanitarias de La Franja, al menos 18 personas, entre ellas dos…",
+      "url": "https://www.france24.com/es/video/20270101-ataques-israel%C3%ADes-dejan-al-menos-18-muertos-en-gaza-en-el-primer-d%C3%ADa-de-2027",
+      "tambien_en": [
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/13-muertos-en-gaza-tras-ataques-israel%C3%ADes-en-primeras-horas-de-2027/a-80331760"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.france24.com/media/display/2e0b0426-0611-11f2-b68e-c96e65c7c051/w:1024/p:16x9/capture-5221b636.jpg",
+        "alt": "Imagen de la nota: Ataques israelíes dejan al menos 18 muertos en Gaza en el primer día de 2027",
+        "credito": "France 24 Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/video/20270101-ataques-israel%C3%ADes-dejan-al-menos-18-muertos-en-gaza-en-el-primer-d%C3%ADa-de-2027",
+            "titulo": "Ataques israelíes dejan al menos 18 muertos en Gaza en el primer día de 2027",
+            "extracto": "Los palestinos de Gaza vivieron un sombrío inicio de 2027, marcado por nuevos ataques de Israel, que se repiten a diario pese al cese al fuego que rige desde octubre de 2025. Según la Defensa Civil gazatí y fuentes sanitarias de La Franja, al menos 18 personas, entre ellas dos…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/13-muertos-en-gaza-tras-ataques-israel%C3%ADes-en-primeras-horas-de-2027/a-80331760",
+            "titulo": "13 muertos en Gaza tras ataques israelíes en primeras horas de 2027",
+            "extracto": "Entre las víctimas se encuentran los siete miembros de una familia, incluidos dos niños. Hamás acusó a Israel de intensificar las operaciones militares en una “peligrosa escalada”."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Irán informa de dos superpetroleros incendiados en Ormuz tras el impacto de minas navales",
+      "fuente": "El Economista",
+      "fecha": "2027-01-01T18:25:06.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "La Guardia Revolucionaria iraní acusó a los dos buques de participar en operaciones de contrabando de petróleo y advirtió a las navieras sobre las garantías de seguridad ofrecidas por Estados Unidos.",
+      "url": "https://www.eleconomista.com.mx/internacionales/iran-informa-dos-superpetroleros-incendiados-ormuz-impacto-minas-navales-20270101-851519.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/09/13/6aa772ce4bdfa.jpeg",
+        "alt": "Imagen de la nota: Irán informa de dos superpetroleros incendiados en Ormuz tras el impacto de minas navales",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/internacionales/iran-informa-dos-superpetroleros-incendiados-ormuz-impacto-minas-navales-20270101-851519.html",
+            "titulo": "Irán informa de dos superpetroleros incendiados en Ormuz tras el impacto de minas navales",
+            "extracto": "La Guardia Revolucionaria iraní acusó a los dos buques de participar en operaciones de contrabando de petróleo y advirtió a las navieras sobre las garantías de seguridad ofrecidas por Estados Unidos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La tormenta Éric deja a 400.000 hogares sin electricidad en Francia y provoca alteraciones en el transporte",
+      "fuente": "France 24 Español",
+      "fecha": "2027-01-01T18:07:23.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Mientras la tormenta Éric atraviesa Francia este viernes, las autoridades llaman a la prudencia en este primer día de 2027. Se esperan ráfagas de viento de hasta 140 km/h y precipitaciones acumuladas que podrían alcanzar los 150 milímetros en las Landas y la Gironda.",
+      "url": "https://www.france24.com/es/francia/20270101-la-tormenta-%C3%A9ric-deja-a-400-000-hogares-sin-electricidad-en-francia-y-provoca-alteraciones-en-el-transporte",
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/francia/20270101-francia-lluvias-intensas-nieve-y-400-000-hogares-sin-electricidad-por-una-inusual-tormenta"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/15e6ff28-05fb-11f2-8fb6-59ec80bf33d0/w:1024/p:16x9/AP27001442580995.jpg",
+        "alt": "Imagen de la nota: Francia: lluvias intensas, nieve y 400 000 hogares sin electricidad por una inusual tormenta",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/francia/20270101-la-tormenta-%C3%A9ric-deja-a-400-000-hogares-sin-electricidad-en-francia-y-provoca-alteraciones-en-el-transporte",
+            "titulo": "La tormenta Éric deja a 400.000 hogares sin electricidad en Francia y provoca alteraciones en el transporte",
+            "extracto": "Mientras la tormenta Éric atraviesa Francia este viernes, las autoridades llaman a la prudencia en este primer día de 2027. Se esperan ráfagas de viento de hasta 140 km/h y precipitaciones acumuladas que podrían alcanzar los 150 milímetros en las Landas y la Gironda."
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/francia/20270101-francia-lluvias-intensas-nieve-y-400-000-hogares-sin-electricidad-por-una-inusual-tormenta",
+            "titulo": "Francia: lluvias intensas, nieve y 400 000 hogares sin electricidad por una inusual tormenta",
+            "extracto": "La tormenta Éric atraviesa Francia este viernes acompañada de fuertes vientos, nieve y precipitaciones intensas, especialmente en los departamentos de Landes y Gironde (suroeste), bajo alerta roja por lluvias e inundaciones. Las autoridades locales de Gironda aseguran que en la…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Pensión Bienestar 2027: ¿Cuándo cae el primer pago y quiénes recibirán un aumento?",
+      "fuente": "El Financiero (Nacional)",
+      "fecha": "2027-01-01T18:02:37.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Conoce quiénes recibirán el aumento, cuánto podrían cobrar y cuándo comenzarán los pagos de la Pensión Bienestar 2027.",
+      "url": "https://www.elfinanciero.com.mx/nacional/2027/01/01/pension-bienestar-2027-cuando-cae-el-primer-pago-y-quienes-recibiran-un-aumento",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://elfinanciero-elfinanciero-prod.cdn.arcpublishing.com/resizer/tFw1hXTaVvjaLGfcBUwDob2zb5w=/cloudfront-us-east-1.images.arcpublishing.com/elfinanciero/MS2HRYI6F5FDXB7V3AWGYMILHA.jpeg",
+        "alt": "Te contamos qué se sabe sobre los nuevos montos y el calendario de depósitos de la Pensión del Bienestar.",
+        "credito": "El Financiero (Nacional)"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Financiero (Nacional)",
+            "url": "https://www.elfinanciero.com.mx/nacional/2027/01/01/pension-bienestar-2027-cuando-cae-el-primer-pago-y-quienes-recibiran-un-aumento",
+            "titulo": "Pensión Bienestar 2027: ¿Cuándo cae el primer pago y quiénes recibirán un aumento?",
+            "extracto": "Conoce quiénes recibirán el aumento, cuánto podrían cobrar y cuándo comenzarán los pagos de la Pensión Bienestar 2027."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "A un año de la intervención de Estados Unidos en Venezuela, ¿qué cambió para los venezolanos?",
+      "fuente": "France 24 Español",
+      "fecha": "2027-01-01T16:56:50.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Doce meses después del operativo militar estadounidense que sacó a Nicolás Maduro del poder, el 81,6% de los venezolanos califica de \"mala o muy mala\" la situación financiera de su hogar, según una encuesta de Meganálisis. Para los ciudadanos consultados por France 24, los…",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20270101-a-un-a%C3%B1o-de-la-intervenci%C3%B3n-de-estados-unidos-en-venezuela-qu%C3%A9-cambi%C3%B3-para-los-venezolanos",
+      "tambien_en": [
+        {
+          "fuente": "RFI Español",
+          "url": "https://www.rfi.fr/es/programas/programa-especial/20270101-masacre-del-mozote-45-a%C3%B1os-de-impunidad-y-complicidad-entre-el-salvador-y-estados-unidos"
+        },
+        {
+          "fuente": "DW Español",
+          "url": "https://www.dw.com/es/la-habana-tensa-calma-tras-el-ataque-de-estados-unidos/a-80331665"
+        }
+      ],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/78e530e2-05ef-11f2-95be-59ec80bf33d0/w:1024/p:16x9/HA-61-2-3-1982-01-01-W-Cadaver-Casa-Claros-Guevara-El-Mozote-Moraz%C3%A1n-ES-Ulf-Aneer.jpg",
+        "alt": "Imagen de la nota: Masacre del Mozote: 45 años de impunidad y complicidad entre El Salvador y Estados Unidos",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "France 24 Español",
+            "url": "https://www.france24.com/es/am%C3%A9rica-latina/20270101-a-un-a%C3%B1o-de-la-intervenci%C3%B3n-de-estados-unidos-en-venezuela-qu%C3%A9-cambi%C3%B3-para-los-venezolanos",
+            "titulo": "A un año de la intervención de Estados Unidos en Venezuela, ¿qué cambió para los venezolanos?",
+            "extracto": "Doce meses después del operativo militar estadounidense que sacó a Nicolás Maduro del poder, el 81,6% de los venezolanos califica de \"mala o muy mala\" la situación financiera de su hogar, según una encuesta de Meganálisis. Para los ciudadanos consultados por France 24, los…"
+          },
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/programa-especial/20270101-masacre-del-mozote-45-a%C3%B1os-de-impunidad-y-complicidad-entre-el-salvador-y-estados-unidos",
+            "titulo": "Masacre del Mozote: 45 años de impunidad y complicidad entre El Salvador y Estados Unidos",
+            "extracto": "En diciembre de 1981, un escuadrón de élite salvadoreño, entrenado por los Estados Unidos, perpetró una de las mayores masacres cometidas contra la población civil en la historia contemporánea latinoamericana. 45 años después sigue en la impunidad. Dos periodistas suecos fueron…"
+          },
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/la-habana-tensa-calma-tras-el-ataque-de-estados-unidos/a-80331665",
+            "titulo": "La Habana: tensa calma tras el ataque de Estados Unidos",
+            "extracto": "Los mercados están abiertos, los cafés, llenos. La Habana parece en calma. Sin embargo, tras los ataques estadounidenses el temor se cierne sobre la capital cubana. ¿Habrá nuevos bombardeos o se impondrá la diplomacia?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Meet the NSA's top secret hidden figures: the Queens of Code",
+      "fuente": "Ars Technica",
+      "fecha": "2027-01-01T16:21:15.000Z",
+      "categoria": "tecnologia",
+      "resumen": "Eileen Buckholtz's new book tells the stories of NSA's computing women from the '60s, '70s, and '80s",
+      "url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/codequeensTOP-500x500-1798727981.jpg",
+        "alt": "Imagen de la nota: Meet the NSA's top secret hidden figures: the Queens of Code",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code",
+            "titulo": "Meet the NSA's top secret hidden figures: the Queens of Code",
+            "extracto": "Eileen Buckholtz's new book tells the stories of NSA's computing women from the '60s, '70s, and '80s"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "7 momentos clave de la turbulenta relación entre EE.UU. y Cuba",
+      "fuente": "BBC News Mundo",
+      "fecha": "2027-01-01T16:20:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En 1898 estadounidenses y cubanos lucharon juntos para liberar a la isla de España, pero el siglo que siguió los encontró más veces enfrentados que aliados.",
+      "url": "https://www.bbc.com/mundo/watch/crz663184w99o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/38a6/live/33fc46f0-05fe-11f2-857b-116d6e26972c.jpg",
+        "alt": "Imagen de la nota: 7 momentos clave de la turbulenta relación entre EE.UU. y Cuba",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/watch/crz663184w99o",
+            "titulo": "7 momentos clave de la turbulenta relación entre EE.UU. y Cuba",
+            "extracto": "En 1898 estadounidenses y cubanos lucharon juntos para liberar a la isla de España, pero el siglo que siguió los encontró más veces enfrentados que aliados."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"Una escena oscura y violenta\": el cuadro de 1927 que presagió la caída de Alemania y el surgimiento del nazismo",
+      "fuente": "BBC News Mundo",
+      "fecha": "2027-01-01T15:29:01.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Una nueva exposición del pintor alemán Max Beckman incluye una obra perturbadora que plasma una escena caótica en un cabaret. ¿Qué auguraba?",
+      "url": "https://www.bbc.com/mundo/articles/c8e2dz1w30wo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/36c9/live/41f0c140-67fd-11f1-8094-9970ec1ebecd.jpg",
+        "alt": "Imagen de la nota: \"Una escena oscura y violenta\": el cuadro de 1927 que presagió la caída de Alemania y el surgimiento del nazismo",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/c8e2dz1w30wo",
+            "titulo": "\"Una escena oscura y violenta\": el cuadro de 1927 que presagió la caída de Alemania y el surgimiento del nazismo",
+            "extracto": "Una nueva exposición del pintor alemán Max Beckman incluye una obra perturbadora que plasma una escena caótica en un cabaret. ¿Qué auguraba?"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "fuente": "Hacker News (más de 300 puntos)",
+      "fecha": "2027-01-01T15:04:49.000Z",
+      "categoria": "ia",
+      "resumen": "Article URL: https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/ Comments URL: https://news.ycombinator.com/item?id=51147543 Points: 357 # Comments: 297",
+      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Hacker News (más de 300 puntos)",
+            "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion",
+            "titulo": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+            "extracto": "Article URL: https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/ Comments URL: https://news.ycombinator.com/item?id=51147543 Points: 357 # Comments: 297"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Disputas sobre derechos de autor e IA llegan a 2027 con importantes fallos judiciales a la vista",
+      "fuente": "El Economista",
+      "fecha": "2027-01-01T14:40:56.000Z",
+      "categoria": "mexico-latam",
+      "resumen": "Los tribunales estadounidenses podrían definir en 2027 los límites legales del uso de obras protegidas por derechos de autor para entrenar sistemas de inteligencia artificial.",
+      "url": "https://www.eleconomista.com.mx/tecnologia/disputas-sobre-derechos-autor-e-ia-llegan-2027-importantes-fallos-judiciales-vista-20270101-851505.html",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2026/02/13/698f5c8d5c0b0.webp",
+        "alt": "Imagen de la nota: Disputas sobre derechos de autor e IA llegan a 2027 con importantes fallos judiciales a la vista",
+        "credito": "El Economista"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "El Economista",
+            "url": "https://www.eleconomista.com.mx/tecnologia/disputas-sobre-derechos-autor-e-ia-llegan-2027-importantes-fallos-judiciales-vista-20270101-851505.html",
+            "titulo": "Disputas sobre derechos de autor e IA llegan a 2027 con importantes fallos judiciales a la vista",
+            "extracto": "Los tribunales estadounidenses podrían definir en 2027 los límites legales del uso de obras protegidas por derechos de autor para entrenar sistemas de inteligencia artificial."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "La nueva estrategia de Alemania: \"América Latina es la gran ausente\"",
+      "fuente": "DW Español",
+      "fecha": "2027-01-01T14:31:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Alemania presenta una nueva estrategia para América Latina y el Caribe, centrada en seguridad, comercio y prosperidad. Expertos critican que priorice los intereses alemanes sobre los de la región.",
+      "url": "https://www.dw.com/es/la-nueva-estrategia-de-alemania-am%C3%A9rica-latina-es-la-gran-ausente/a-80331768",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/69958042_6.jpg",
+        "alt": "Campo de litio a vista de pájaro.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/la-nueva-estrategia-de-alemania-am%C3%A9rica-latina-es-la-gran-ausente/a-80331768",
+            "titulo": "La nueva estrategia de Alemania: \"América Latina es la gran ausente\"",
+            "extracto": "Alemania presenta una nueva estrategia para América Latina y el Caribe, centrada en seguridad, comercio y prosperidad. Expertos critican que priorice los intereses alemanes sobre los de la región."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Por qué los científicos están cambiando nuestra forma de medir el tiempo (y qué implicaciones tiene para la vida cotidiana)",
+      "fuente": "BBC News Mundo",
+      "fecha": "2027-01-01T14:16:33.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Los expertos, en su mayoría físicos, acordaron poner fin al uso de los segundos intercalares debido a los desafíos que suponían para las infraestructuras digitales y al avance de relojes más precisos.",
+      "url": "https://www.bbc.com/mundo/articles/cv8e05nj2e57o",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/fe96/live/74d0a900-e8c1-11f1-ac76-db9e97f93d67.jpg",
+        "alt": "Imagen de la nota: Por qué los científicos están cambiando nuestra forma de medir el tiempo (y qué implicaciones tiene para la vida cotidiana)",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/cv8e05nj2e57o",
+            "titulo": "Por qué los científicos están cambiando nuestra forma de medir el tiempo (y qué implicaciones tiene para la vida cotidiana)",
+            "extracto": "Los expertos, en su mayoría físicos, acordaron poner fin al uso de los segundos intercalares debido a los desafíos que suponían para las infraestructuras digitales y al avance de relojes más precisos."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Bélgica: tras miles de accidentes, Bruselas prohíbe los monopatines eléctricos de alquiler",
+      "fuente": "RFI Español",
+      "fecha": "2027-01-01T13:52:48.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "En Bruselas, el nuevo año comienza sin monopatines eléctricos de alquiler en las calles. Al igual que París, Madrid o Praga, la capital belga decidió prohibir definitivamente estos vehículos tras ocho años de presencia en las calles, durante los cuales llegó a haber hasta…",
+      "url": "https://www.rfi.fr/es/europa/20270101-b%C3%A9lgica-tras-miles-de-accidentes-bruselas-proh%C3%ADbe-los-monopatines-el%C3%A9ctricos-de-alquiler",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/b8390fdc-05d8-11f2-96e0-c96e65c7c051/w:1024/p:16x9/AP23263409300551.jpg",
+        "alt": "Imagen de la nota: Bélgica: tras miles de accidentes, Bruselas prohíbe los monopatines eléctricos de alquiler",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20270101-b%C3%A9lgica-tras-miles-de-accidentes-bruselas-proh%C3%ADbe-los-monopatines-el%C3%A9ctricos-de-alquiler",
+            "titulo": "Bélgica: tras miles de accidentes, Bruselas prohíbe los monopatines eléctricos de alquiler",
+            "extracto": "En Bruselas, el nuevo año comienza sin monopatines eléctricos de alquiler en las calles. Al igual que París, Madrid o Praga, la capital belga decidió prohibir definitivamente estos vehículos tras ocho años de presencia en las calles, durante los cuales llegó a haber hasta…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "fuente": "BleepingComputer",
+      "fecha": "2027-01-01T13:31:39.000Z",
+      "categoria": "ciberseguridad",
+      "resumen": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies",
+      "tambien_en": [],
+      "relevancia": 5,
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies",
+            "titulo": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+            "extracto": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Alemania comienza a invertir en la futura jubilación de los niños a partir de los seis años",
+      "fuente": "RFI Español",
+      "fecha": "2027-01-01T13:21:03.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "Este viernes 1 de enero entra en vigor en Alemania una reforma que busca cambiar la forma en que las personas se preparan para la jubilación. Entre las medidas figura la creación de un programa de ahorro previsional privado para niños a partir de los seis años. El objetivo es…",
+      "url": "https://www.rfi.fr/es/europa/20270101-alemania-comienza-a-invertir-en-la-futura-jubilaci%C3%B3n-de-los-ni%C3%B1os-a-partir-de-los-seis-a%C3%B1os",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/89afcfb4-05d5-11f2-a2cd-595a5dbdf734/w:1024/p:16x9/AP25287364459006.jpg",
+        "alt": "Imagen de la nota: Alemania comienza a invertir en la futura jubilación de los niños a partir de los seis años",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/europa/20270101-alemania-comienza-a-invertir-en-la-futura-jubilaci%C3%B3n-de-los-ni%C3%B1os-a-partir-de-los-seis-a%C3%B1os",
+            "titulo": "Alemania comienza a invertir en la futura jubilación de los niños a partir de los seis años",
+            "extracto": "Este viernes 1 de enero entra en vigor en Alemania una reforma que busca cambiar la forma en que las personas se preparan para la jubilación. Entre las medidas figura la creación de un programa de ahorro previsional privado para niños a partir de los seis años. El objetivo es…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "El lago Lemán, el mayor lago de Europa Occidental",
+      "fuente": "RFI Español",
+      "fecha": "2027-01-01T13:04:59.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El lago Lemán, también conocido como lago de Ginebra, es el mayor lago de Europa Occidental y se sitúa al norte de los Alpes, entre Francia y Suiza. Gracias a la gran cantidad de agua que contiene, crea alrededor de él un verdadero microclima. En este reportaje abordamos sus…",
+      "url": "https://www.rfi.fr/es/programas/mundo-ciencia/20270101-el-lago-lem%C3%A1n-el-mayor-lago-de-europa-occidental-lago-ginebra-lake-geneva-genfer-see",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://s.rfi.fr/media/display/ca75d496-05d8-11f2-a729-c96e65c7c051/w:1024/p:16x9/Lake-Geneva-from-Chillon-Castle.jpg",
+        "alt": "Imagen de la nota: El lago Lemán, el mayor lago de Europa Occidental",
+        "credito": "RFI Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "RFI Español",
+            "url": "https://www.rfi.fr/es/programas/mundo-ciencia/20270101-el-lago-lem%C3%A1n-el-mayor-lago-de-europa-occidental-lago-ginebra-lake-geneva-genfer-see",
+            "titulo": "El lago Lemán, el mayor lago de Europa Occidental",
+            "extracto": "El lago Lemán, también conocido como lago de Ginebra, es el mayor lago de Europa Occidental y se sitúa al norte de los Alpes, entre Francia y Suiza. Gracias a la gran cantidad de agua que contiene, crea alrededor de él un verdadero microclima. En este reportaje abordamos sus…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Meet the new tech laws of 2027",
+      "fuente": "The Verge",
+      "fecha": "2027-01-01T13:00:00.000Z",
+      "categoria": "ia",
+      "resumen": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for…",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK470_AI_LAW_CVIRGINIA_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "alt": "Digital photo collage of a statue of justice with too many arms.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+            "titulo": "Meet the new tech laws of 2027",
+            "extracto": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "What to expect at CES 2027",
+      "fuente": "The Verge",
+      "fecha": "2027-01-01T13:00:00.000Z",
+      "categoria": "tecnologia",
+      "resumen": "The biggest tech show of the year gets rolling next week, bringing the main players in the industry to Las Vegas. We'll be on-site to catch the best product demos, the most unique new gadgets, and the most confounding flops. It's the best place you can be to preview the…",
+      "url": "https://www.theverge.com/tech/1063871/ces-2027-what-to-expect",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268918_CES_2027_art_SHaddad.png?quality=90&strip=all&crop=0%2C10.601766195594%2C100%2C78.796467608813&w=1200",
+        "alt": "Graphic illustration featuring a variety of tech products around the CES logo.",
+        "credito": "The Verge"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "The Verge",
+            "url": "https://www.theverge.com/tech/1063871/ces-2027-what-to-expect",
+            "titulo": "What to expect at CES 2027",
+            "extracto": "The biggest tech show of the year gets rolling next week, bringing the main players in the industry to Las Vegas. We'll be on-site to catch the best product demos, the most unique new gadgets, and the most confounding flops. It's the best place you can be to preview the…"
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "\"No quiero bombas ni muertos, pero sí un cambio\": cómo cumplen los cubanos casi 70 años de revolución días después del ataque de EE.UU. sobre La Habana",
+      "fuente": "BBC News Mundo",
+      "fecha": "2027-01-01T12:31:12.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El 1 de enero los cubanos cumplen dos hitos. Entrarle a un nuevo año y vivir un año más del triunfo de la revolución, del que este enero se cumplen 68.",
+      "url": "https://www.bbc.com/mundo/articles/ck5yypej3jyqo",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/09f2/live/29bd6e10-05b0-11f2-b03f-5522e3439497.jpg",
+        "alt": "Imagen de la nota: \"No quiero bombas ni muertos, pero sí un cambio\": cómo cumplen los cubanos casi 70 años de revolución días después del ataque de EE.UU. sobre La Habana",
+        "credito": "BBC News Mundo"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "BBC News Mundo",
+            "url": "https://www.bbc.com/mundo/articles/ck5yypej3jyqo",
+            "titulo": "\"No quiero bombas ni muertos, pero sí un cambio\": cómo cumplen los cubanos casi 70 años de revolución días después del ataque de EE.UU. sobre La Habana",
+            "extracto": "El 1 de enero los cubanos cumplen dos hitos. Entrarle a un nuevo año y vivir un año más del triunfo de la revolución, del que este enero se cumplen 68."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Physical AI’s big year came with warning signs of a possible slowdown",
+      "fuente": "Ars Technica",
+      "fecha": "2027-01-01T12:00:59.000Z",
+      "categoria": "ia",
+      "resumen": "Physical AI trends to watch are remaking work, war, and robotics supply chains.",
+      "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Amazon-delivery-drones-in-Papillon-500x500.jpg",
+        "alt": "Imagen de la nota: Physical AI’s big year came with warning signs of a possible slowdown",
+        "credito": "Ars Technica"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "Ars Technica",
+            "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing",
+            "titulo": "Physical AI’s big year came with warning signs of a possible slowdown",
+            "extracto": "Physical AI trends to watch are remaking work, war, and robotics supply chains."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "De Beethoven a García Márquez: las grandes citas culturales de 2027",
+      "fuente": "DW Español",
+      "fecha": "2027-01-01T11:21:00.000Z",
+      "categoria": "mexico-mundo",
+      "resumen": "El bicentenario de Beethoven, los 100 años de García Márquez y los 80 de David Bowie marcan un 2027 repleto de aniversarios, exposiciones y grandes acontecimientos culturales en Alemania y el resto de Europa.",
+      "url": "https://www.dw.com/es/de-beethoven-a-garc%C3%ADa-m%C3%A1rquez-las-grandes-citas-culturales-de-2027/a-80330423",
+      "tambien_en": [],
+      "relevancia": 5,
+      "imagen": {
+        "url": "https://static.dw.com/image/80279207_6.jpg",
+        "alt": "Parte superior de una escultura de Beethoven vista desde abajo.",
+        "credito": "DW Español"
+      },
+      "contraste": {
+        "estado": "una sola fuente",
+        "se_sabe": [],
+        "difieren": [],
+        "sin_confirmar": [],
+        "para_pensar": [],
+        "como_lo_cuenta": [
+          {
+            "fuente": "DW Español",
+            "url": "https://www.dw.com/es/de-beethoven-a-garc%C3%ADa-m%C3%A1rquez-las-grandes-citas-culturales-de-2027/a-80330423",
+            "titulo": "De Beethoven a García Márquez: las grandes citas culturales de 2027",
+            "extracto": "El bicentenario de Beethoven, los 100 años de García Márquez y los 80 de David Bowie marcan un 2027 repleto de aniversarios, exposiciones y grandes acontecimientos culturales en Alemania y el resto de Europa."
           }
         ]
       }
